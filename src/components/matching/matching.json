@@ -1,7 +1,7 @@
 {
   "tagname": "tp-matching",
   "classname": "TpMatching",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Groups related items from two or more lists.",
   "examples": [
     {
@@ -31,20 +31,35 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
-      "description": "Clears all groups and reshuffles every list; emits change when values changed."
+      "description": "Clears all groups and reshuffles every list; emits tp-matching-change when values changed."
     }
   ],
   "events": [
     {
-      "name": "change",
+      "name": "tp-matching-change",
       "emitted": true,
       "description": "Emitted after associations change; ranks refer to the original lists.",
       "detail": "{ value: TpMatchingValue; complete: boolean }"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-matching-columns",
       "default": "2",

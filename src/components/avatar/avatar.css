@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-avatar-icon-size: 2em;
+}
+
 tp-avatar {
   display: inline-flex;
   flex: none;

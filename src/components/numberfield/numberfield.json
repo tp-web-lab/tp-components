@@ -1,7 +1,7 @@
 {
   "tagname": "tp-numberfield",
   "classname": "TpNumberfield",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a numeric field with an optional native range slider.",
   "examples": [
     {
@@ -170,6 +170,11 @@
       "name": "getValue(): string",
       "inherited": false,
       "description": "Return the current value for clipboard actions."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     }
   ],
   "events": [
@@ -186,13 +191,23 @@
       "detail": "void"
     },
     {
-      "name": "tp-clear",
+      "name": "tp-numberfield-clear",
       "emitted": true,
       "description": "Emitted after clearing a number or resetting the slider.",
       "detail": "void"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-numberfield-background",
       "default": "var(--tp-paper-color)",
@@ -244,9 +259,19 @@
       "description": "Color of the asterisk marking a required field."
     },
     {
+      "name": "--tp-numberfield-type-icon-size",
+      "default": "1.25em",
+      "description": "Size of the field type marker."
+    },
+    {
       "name": "--tp-numberfield-value-font-weight",
       "default": "400",
       "description": "Font weight of the displayed input value."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the field toolbar."
     }
   ],
   "dependencies": [

@@ -23,7 +23,7 @@
 // tp-docgen:dependencies:end
 
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -72,8 +72,12 @@ function isSaveAudioFormat(value: string): value is TpSaveAudioFormat {
  * </audio>
  * <tp-save-audio anchor="#save-audio-example" filename="glass-break"></tp-save-audio>
  */
-export class TpSaveAudio extends TpBase {
-	private static readonly styleId = "tp-save-audio-styles";
+export class TpSaveAudio extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-save-audio-styles",
+		cssText: style,
+	};
+
 	private static nextId = 0;
 	private dropdownEl: TpDropdown | null = null;
 	public target: AudioSaveTarget | null = null;
@@ -139,12 +143,11 @@ export class TpSaveAudio extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpSaveAudio.styleId, style);
-		this.ensureControl();
+		this.render();
 	}
 
 	protected attributeChangedCallback(): void {
-		if (this.isConnected) this.ensureControl();
+		if (this.isConnected) this.render();
 	}
 
 	/**
@@ -155,7 +158,7 @@ export class TpSaveAudio extends TpBase {
 		if (!isSaveAudioFormat(format))
 			throw new TypeError(`Unsupported audio format: ${format}`);
 		this.saving = true;
-		this.ensureControl();
+		this.render();
 		this.dropdownEl?.hide();
 		try {
 			const target = this.target ?? this.resolveTarget();
@@ -198,7 +201,7 @@ export class TpSaveAudio extends TpBase {
 			throw error;
 		} finally {
 			this.saving = false;
-			this.ensureControl();
+			this.render();
 		}
 	}
 
@@ -257,7 +260,7 @@ export class TpSaveAudio extends TpBase {
 		return true;
 	}
 
-	private ensureControl(): void {
+	protected override render(): void {
 		let trigger = this.querySelector<HTMLElement>(":scope > tp-icon-button");
 		if (!trigger) {
 			trigger = document.createElement("tp-icon-button");
@@ -354,7 +357,7 @@ export class TpSaveAudio extends TpBase {
 
 	private readonly handleTriggerClick = (): void => {
 		if (!this.disabled && !this.saving) {
-			this.ensureControl();
+			this.render();
 			this.dropdownEl?.toggle();
 		}
 	};

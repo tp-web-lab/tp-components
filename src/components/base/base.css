@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-base-help-check-size: 1em;
+  --tp-base-help-drawer-width: 75%;
+}
+
 :root,
 .tp-light,
 .tp-dark {

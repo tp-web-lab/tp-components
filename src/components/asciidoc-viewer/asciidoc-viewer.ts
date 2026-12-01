@@ -40,8 +40,13 @@
  * @tp-dependency tp-switcher
  * @summary Switches between horizontal and vertical layouts based on available space.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
 import { getComponentSourceBaseUrl } from "../../utilities/source-url.js";
 import {
@@ -69,7 +74,7 @@ const OUTPUT_MODES: readonly MarkupViewerMode<AdocViewerMode>[] = [
 ];
 
 /** Extracts consecutive titled AsciiDoc example blocks. */
-function extractTitledExamples(source: string): MarkupViewerExample[] {
+export function extractTitledExamples(source: string): MarkupViewerExample[] {
 	const lines = source.split("\n");
 	const examples: MarkupViewerExample[] = [];
 	let index = 0;
@@ -107,6 +112,9 @@ function extractTitledExamples(source: string): MarkupViewerExample[] {
  *
  * @summary Provides an interactive AsciiDoc viewer with editable source and parser outputs.
  * @tagname tp-asciidoc-viewer
+ * @cssprop [--tp-asciidoc-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-asciidoc-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-asciidoc-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {string} src = "" - Comma-separated URLs of external AsciiDoc example files.
  * @keyboard {Shift+Enter} Run the current source.
@@ -131,7 +139,7 @@ export class TpAsciidocViewer extends TpMarkupViewer<
 
 	protected readInlineSource(): MarkupViewerExample<URL | undefined> {
 		const script = this.querySelector(
-			':scope > script:is([type="tp/asciidoc"], [type="tp/asciidoc-viewer"])',
+			componentScriptSelector(this, "tp/asciidoc", "tp/asciidoc-viewer"),
 		);
 		if (script instanceof HTMLScriptElement && script.textContent !== null) {
 			return {

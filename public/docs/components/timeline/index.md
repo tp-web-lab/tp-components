@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="timeline" library="components" size="1.25em"></tp-icon> Timeline
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-timeline>` element arranges chronological events on a vertical or horizontal timeline.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-timeline>
@@ -34,12 +26,6 @@ The custom `<tp-timeline>` element arranges chronological events on a vertical o
 </tp-timeline>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -47,6 +33,110 @@ The custom `<tp-timeline>` element arranges chronological events on a vertical o
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-timeline></tp-timeline>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/timeline/timeline.js";
+  import "/components/icon/icon.js";
+
+  const component = document.createElement("tp-timeline");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Time";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "09:00";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Icon";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  const icon = document.createElement("tp-icon");
+  icon.setAttribute("name", "home");
+  dd2.append(icon);
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Title";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  dd3.textContent = "Welcome";
+  dl.append(dd3);
+  const dt4 = document.createElement("dt");
+  dt4.textContent = "Content";
+  dl.append(dt4);
+  const dd4 = document.createElement("dd");
+  dd4.textContent = "Meet the team and explore the project.";
+  dl.append(dd4);
+  component.append(dl);
+  const dl2 = document.createElement("dl");
+  const dt5 = document.createElement("dt");
+  dt5.textContent = "Time";
+  dl2.append(dt5);
+  const dd5 = document.createElement("dd");
+  dd5.textContent = "10:00";
+  dl2.append(dd5);
+  const dt6 = document.createElement("dt");
+  dt6.textContent = "Title";
+  dl2.append(dt6);
+  const dd6 = document.createElement("dd");
+  dd6.textContent = "Workshop";
+  dl2.append(dd6);
+  const dt7 = document.createElement("dt");
+  dt7.textContent = "Content";
+  dl2.append(dt7);
+  const dd7 = document.createElement("dd");
+  dd7.textContent = "Build your first component together.";
+  dl2.append(dd7);
+  component.append(dl2);
+  const dl3 = document.createElement("dl");
+  const dt8 = document.createElement("dt");
+  dt8.textContent = "Time";
+  dl3.append(dt8);
+  const dd8 = document.createElement("dd");
+  dd8.textContent = "12:00";
+  dl3.append(dd8);
+  const dt9 = document.createElement("dt");
+  dt9.textContent = "Title";
+  dl3.append(dt9);
+  const dd9 = document.createElement("dd");
+  dd9.textContent = "Closing session";
+  dl3.append(dd9);
+  component.append(dl3);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To scroll the event list left, press <kbd>ArrowLeft</kbd> on the timeline.
+- To scroll the event list right, press <kbd>ArrowRight</kbd> on the timeline.
 
 ### Authoring
 
@@ -84,7 +174,7 @@ import
   import "/path/to/components/timeline/timeline.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/timeline/timeline.js";
   ```
@@ -93,30 +183,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the three workshop events in order: time appears opposite the title and content, and events without an icon use an empty circle.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/timeline/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

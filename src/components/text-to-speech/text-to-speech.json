@@ -1,7 +1,7 @@
 {
   "tagname": "tp-text-to-speech",
   "classname": "TpTextToSpeech",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Reads text aloud.",
   "examples": [
     {
@@ -166,6 +166,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "pause(): void",
       "inherited": false,
       "description": "Pauses speech or a scheduled silence."
@@ -189,50 +194,83 @@
   "events": [
     {
       "name": "tp-text-to-speech-end",
+      "emitted": true,
       "description": "Emitted when the complete reading finishes.",
       "detail": "{ text: string }"
     },
     {
       "name": "tp-text-to-speech-error",
+      "emitted": true,
       "description": "Emitted when loading or speech synthesis fails.",
       "detail": "{ error: string }"
     },
     {
       "name": "tp-text-to-speech-pause",
+      "emitted": true,
       "description": "Emitted when active playback is paused.",
       "detail": "{ }"
     },
     {
       "name": "tp-text-to-speech-ready",
+      "emitted": true,
       "description": "Emitted when the current source is loaded and the controls are ready.",
       "detail": "{ }"
     },
     {
       "name": "tp-text-to-speech-resume",
+      "emitted": true,
       "description": "Emitted when paused playback resumes.",
       "detail": "{ }"
     },
     {
       "name": "tp-text-to-speech-start",
+      "emitted": true,
       "description": "Emitted when speech starts.",
       "detail": "{ text: string }"
     },
     {
       "name": "tp-text-to-speech-stop",
+      "emitted": true,
       "description": "Emitted when active playback is cancelled, including source changes.",
       "detail": "{ }"
     },
     {
       "name": "tp-text-to-speech-trigger",
+      "emitted": true,
       "description": "Emitted when a named trigger command is reached during playback; commands are never spoken or shown.",
       "detail": "{ name: string; offset: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-dropdown-available-height",
+      "default": "100dvh",
+      "description": "Available vertical space for the scrollable menu."
+    },
+    {
+      "name": "--tp-dropdown-padding",
+      "default": ".25rem",
+      "description": "Padding around the dropdown menu."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
     },
     {
       "name": "tp-button-group",

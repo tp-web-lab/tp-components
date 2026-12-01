@@ -1,7 +1,7 @@
 {
   "tagname": "tp-global-listof",
   "classname": "TpGlobalListof",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Lists labelled elements across the pages of a multi-page document, with links to their pages and anchors.",
   "examples": [
     {
@@ -58,6 +58,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "refresh(): Promise<void>",
       "inherited": false,
       "description": "Reloads the document index after files have changed."
@@ -71,7 +76,18 @@
       "detail": "{ count: number; failures: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-accordion",

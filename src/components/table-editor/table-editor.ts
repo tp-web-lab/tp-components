@@ -1,3 +1,5 @@
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { importedTableBorders, tableBorderCss } from "./table-borders.js";
 import { cachedLatexData, prepareLatexData } from "./table-latex-embedded.js";
 import {
@@ -34,6 +36,10 @@ import {
 /**
  * @tp-dependency tp-divider
  * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
+/**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
  */
 /**
  * @tp-dependency tp-fullscreen
@@ -97,6 +103,7 @@ import {
  */
 // tp-docgen:dependencies:end
 
+import "../dropdown/dropdown.js";
 import "../button/button.js";
 import "../checkbox-list/checkbox-list.js";
 import "../divider/divider.js";
@@ -118,7 +125,7 @@ import type { TableCellType } from "./table-markup.js";
 import "../menu/menu.js";
 import "../save-image/save-image.js";
 import "../screen/screen.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpScreen } from "../screen/screen.js";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
@@ -278,6 +285,12 @@ const formatLabels: Record<TableFormat, string> = {
  *
  * @summary Builds and edits tables and exports them as markup, spreadsheet data or images.
  * @tagname tp-table-editor
+ * @cssprop [--tp-table-editor-cell-rows=1] Initial number of rows in a multiline table cell.
+ * @cssprop [--tp-table-editor-format-icon-size=1.25em] Size of the table format icons.
+ * @cssprop --tp-table-editor-cell-align Horizontal text alignment inside a cell editor.
+ * @cssprop --tp-table-editor-cell-vertical Vertical alignment of the multiline cell editor.
+ * @cssprop --tp-toolbar-section-gap Spacing between controls in the toolbar section.
+ * @cssprop --tp-toolbar-divider-size Length of the toolbar divider.
  * @attr {number} rows = 3 - Number of rows, including the optional header; between 1 and 100.
  * @attr {number} columns = 3 - Number of columns; between 1 and 30.
  * @attr {boolean} heading - Uses the first row as column headings; reflects the Heading checkbox.
@@ -309,7 +322,12 @@ const formatLabels: Record<TableFormat, string> = {
  *   </table>
  * </tp-table-editor>
  */
-export class TpTableEditor extends TpBase {
+export class TpTableEditor extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-table-editor-styles", cssText: style },
+		{ id: "tp-table-editor-preview-styles", cssText: previewStyle },
+	];
+
 	private static nextId = 0;
 	private readonly controlId =
 		`tp-table-editor-controls-${++TpTableEditor.nextId}`;
@@ -343,7 +361,7 @@ export class TpTableEditor extends TpBase {
 
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"src",
 			"rows",
 			"columns",
@@ -491,9 +509,18 @@ export class TpTableEditor extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-table-editor-styles", style);
-		this.ensureGlobalStyle("tp-table-editor-preview-styles", previewStyle);
-		if (!this.initialized) this.readInitialTable(this.querySelector("table"));
+		if (!this.initialized) {
+			const source = this.querySelector(
+				componentScriptSelector(this),
+			)?.textContent;
+			const table =
+				source == null
+					? this.querySelector("table")
+					: new DOMParser()
+							.parseFromString(source, "text/html")
+							.querySelector("table");
+			this.readInitialTable(table);
+		}
 		this.initial ??= this.getData();
 		this.reflect();
 		this.render();
@@ -507,7 +534,7 @@ export class TpTableEditor extends TpBase {
 		const merges: TableMerge[] = [];
 		if (source?.rows.length) {
 			const occupied = new Set<string>();
-			Array.from(source.rows).forEach((row, r) => {
+			for (const [r, row] of Array.from(source.rows).entries()) {
 				sourceCells[r] ??= [];
 				let column = 0;
 				for (const cell of Array.from(row.cells)) {
@@ -526,7 +553,7 @@ export class TpTableEditor extends TpBase {
 						merges.push({ row: r, column, rowspan, colspan });
 					column += colspan;
 				}
-			});
+			}
 		}
 		const width = Math.max(
 			1,
@@ -1428,7 +1455,7 @@ export class TpTableEditor extends TpBase {
 	private announce(message: string): void {
 		if (this.status) this.status.textContent = message;
 	}
-	private render(): void {
+	protected override render(): void {
 		if (!this.isConnected) return;
 		const dropdown = (
 			key: string,
@@ -1495,7 +1522,7 @@ export class TpTableEditor extends TpBase {
 				(
 					format,
 					index,
-				) => `<dt><tp-icon library="languages" name="file_type_${format}" size="1.25em" aria-hidden="true"></tp-icon> ${markupTabLabels[index]}</dt><dd data-format-panel="${format}">${exportDescription(format)}<tp-tabs data-markup-tabs><dl>
+				) => `<dt><tp-icon library="languages" name="file_type_${format}" size="var(--tp-table-editor-format-icon-size)" aria-hidden="true"></tp-icon> ${markupTabLabels[index]}</dt><dd data-format-panel="${format}">${exportDescription(format)}<tp-tabs data-markup-tabs><dl>
     <dt>Code</dt><dd><div class="tp-table-editor-code-tools"><tp-icon-button data-save-markup="${format}" name="file-upload" label="Save ${formatLabels[format]} as" data-help-description="Choose a filename and save this markup source." pill></tp-icon-button></div><div data-markup aria-label="${formatLabels[format]} code"></div></dd>
     <dt>Render</dt><dd><div class="tp-table-editor-preview-tools"><tp-screen data-table-screen disabled></tp-screen></div><div class="tp-table-editor-preview" data-markup-preview></div></dd>
    </dl></tp-tabs></dd>`,
@@ -1503,7 +1530,7 @@ export class TpTableEditor extends TpBase {
 			.join("")}
   </dl></tp-tabs>
   <details data-spreadsheet-details><summary>Spreadsheet</summary><tp-tabs data-spreadsheet-tabs><dl>
-   ${(["csv", "json", "xlsx"] as const).map((format) => `<dt><tp-icon library="tp" name="file-${format}" size="1.25em" aria-hidden="true"></tp-icon> ${format}</dt><dd data-spreadsheet-panel="${format}">${exportDescription(format)}<tp-tabs data-spreadsheet-view-tabs><dl><dt>Code</dt><dd><div class="tp-table-editor-code-tools"><tp-icon-button data-save-spreadsheet="${format}" name="file-upload" label="Save ${format.toUpperCase()} as" data-help-description="Choose a filename and save the spreadsheet data." pill></tp-icon-button></div>${format === "xlsx" ? "<p>xl/worksheets/sheet1.xml — Save downloads the complete XLSX workbook.</p>" : ""}<div data-spreadsheet-code aria-label="${format.toUpperCase()} code"></div></dd><dt>Render</dt><dd><div class="tp-table-editor-preview" data-markup-preview data-spreadsheet-render aria-label="${format.toUpperCase()} table"></div></dd></dl></tp-tabs></dd>`).join("")}
+   ${(["csv", "json", "xlsx"] as const).map((format) => `<dt><tp-icon library="tp" name="file-${format}" size="var(--tp-table-editor-format-icon-size)" aria-hidden="true"></tp-icon> ${format}</dt><dd data-spreadsheet-panel="${format}">${exportDescription(format)}<tp-tabs data-spreadsheet-view-tabs><dl><dt>Code</dt><dd><div class="tp-table-editor-code-tools"><tp-icon-button data-save-spreadsheet="${format}" name="file-upload" label="Save ${format.toUpperCase()} as" data-help-description="Choose a filename and save the spreadsheet data." pill></tp-icon-button></div>${format === "xlsx" ? "<p>xl/worksheets/sheet1.xml — Save downloads the complete XLSX workbook.</p>" : ""}<div data-spreadsheet-code aria-label="${format.toUpperCase()} code"></div></dd><dt>Render</dt><dd><div class="tp-table-editor-preview" data-markup-preview data-spreadsheet-render aria-label="${format.toUpperCase()} table"></div></dd></dl></tp-tabs></dd>`).join("")}
   </dl></tp-tabs></details>
 `;
 		this.surface = this.querySelector(".tp-table-editor-surface");
@@ -1784,10 +1811,15 @@ export class TpTableEditor extends TpBase {
 			caption.textContent = this.data.caption;
 		}
 		const body = table.createTBody();
-		this.data.cells.forEach((row, r) => {
+		const cellRows = initialIntegerAttribute(
+			this,
+			"--tp-table-editor-cell-rows",
+			1,
+		);
+		for (const [r, row] of this.data.cells.entries()) {
 			const tr = this.ownerDocument.createElement("tr");
-			row.forEach((value, c) => {
-				if (tableCellCovered(this.data, r, c)) return;
+			for (const [c, value] of row.entries()) {
+				if (tableCellCovered(this.data, r, c)) continue;
 				const merge = tableMergeAt(this.data, r, c);
 				const cell = this.ownerDocument.createElement(
 					this.data.header && r === 0 ? "th" : "td",
@@ -1797,7 +1829,7 @@ export class TpTableEditor extends TpBase {
 				const vertical = this.data.cellVerticalAlignments?.[r]?.[c] ?? "top";
 				cell.style.verticalAlign = vertical;
 				cell.style.setProperty(
-					"--tp-table-cell-vertical",
+					"--tp-table-editor-cell-vertical",
 					vertical === "middle"
 						? "center"
 						: vertical === "bottom"
@@ -1837,7 +1869,7 @@ export class TpTableEditor extends TpBase {
 				);
 				if (["text", "math"].includes(this.getCellType(r, c))) {
 					field.setAttribute("multiline", "");
-					field.setAttribute("rows", "1");
+					field.setAttribute("rows", cellRows);
 				}
 				field.dataset.row = String(r);
 				field.dataset.column = String(c);
@@ -1885,7 +1917,7 @@ export class TpTableEditor extends TpBase {
 						this.readonly;
 				}
 				field.style.setProperty(
-					"--tp-table-cell-align",
+					"--tp-table-editor-cell-align",
 					this.data.cellHorizontalAlignments?.[r]?.[c] ??
 						this.data.alignments[c] ??
 						"left",
@@ -1974,9 +2006,9 @@ export class TpTableEditor extends TpBase {
 				});
 				cell.append(field);
 				tr.append(cell);
-			});
+			}
 			body.append(tr);
-		});
+		}
 		this.surface.replaceChildren(table);
 		this.installColumnResize(table);
 	}
@@ -2003,12 +2035,12 @@ export class TpTableEditor extends TpBase {
 			});
 		const apply = (): void => {
 			if (!this.data.columnWidths) return;
-			this.data.columnWidths.forEach((width, column) => {
+			for (const [column, width] of this.data.columnWidths.entries()) {
 				(group.children[column] as HTMLElement).style.width = `${width}px`;
 				cells[column]
 					?.querySelector("[data-column-resize]")
 					?.setAttribute("aria-valuenow", String(width));
-			});
+			}
 			table.style.tableLayout = "fixed";
 			table.style.maxInlineSize = "none";
 			table.style.maxWidth = "none";
@@ -2016,7 +2048,7 @@ export class TpTableEditor extends TpBase {
 		};
 		apply();
 		if (this.readonly) return;
-		cells.forEach((cell) => {
+		for (const cell of cells) {
 			const column = Number(cell.dataset.gridColumn) + cell.colSpan - 1;
 			const handle = this.ownerDocument.createElement("span");
 			handle.dataset.columnResize = String(column);
@@ -2093,7 +2125,7 @@ export class TpTableEditor extends TpBase {
 				}
 			});
 			cell.append(handle);
-		});
+		}
 	}
 	private async refreshPreview(): Promise<void> {
 		const panel = this.querySelector(`[data-format-panel="${this.format}"]`);

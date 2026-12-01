@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="console" library="components" size="1.25em"></tp-icon> Console
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-console>` element provides a visual console for playground output.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-console>` element provides a visual console for playground outpu
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,45 @@ The custom `<tp-console>` element provides a visual console for playground outpu
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-console></tp-console>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/console/console.js";
+
+  const component = document.createElement("tp-console");
+  document.body.append(component);
+  component.log("Ready");
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -88,7 +113,7 @@ import
   import "/path/to/components/console/console.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/console/console.js";
   ```
@@ -97,45 +122,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the sample messages and use Clear to empty the console.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Values and tables
-: Inspect how the console displays structured values and tabular data.
-
-Groups and timers
-: Inspect grouped console output and timing information.
-
-Redirect global console
-: Observe global console messages redirected into the component.
-
-Message levels
-: Compare standard, informative, warning and error messages in the console, then clear its output.
-
-Console presentation modes
-: Compare the same message, information and error in default, lite and simple modes. Default shows the toolbar and entry metadata, lite hides the toolbar, and simple shows only the results; simple starts with a light theme, while default and lite start with a dark theme.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/console/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

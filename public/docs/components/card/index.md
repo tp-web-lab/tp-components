@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="card" library="components" size="1.25em"></tp-icon> Card
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-card>` element displays a structured card.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-card>
@@ -24,12 +16,6 @@ The custom `<tp-card>` element displays a structured card.
       </tp-card>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -37,6 +23,63 @@ The custom `<tp-card>` element displays a structured card.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-card></tp-card>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/card/card.js";
+
+  const component = document.createElement("tp-card");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "header";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "content header";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "footer";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "content footer";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "main";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  dd3.textContent = "content body";
+  dl.append(dd3);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -97,7 +140,7 @@ import
   import "/path/to/components/card/card.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/card/card.js";
   ```
@@ -106,36 +149,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the placement of the card header, main content and footer.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Image card
-: Inspect the image and main content inside the card.
-
-Icon card
-: Inspect the icon and main content inside the card.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/card/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

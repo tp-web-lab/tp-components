@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="exercise" library="components" size="1.25em"></tp-icon> Exercise
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-exercise>` element groups a shared context and an ordered list of questions, with an optional countdown for the whole activity.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-exercise open="">
@@ -39,12 +31,6 @@ The custom `<tp-exercise>` element groups a shared context and an ordered list o
 </tp-exercise>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -52,6 +38,72 @@ The custom `<tp-exercise>` element groups a shared context and an ordered list o
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-exercise></tp-exercise>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/exercise/exercise.js";
+
+  const component = document.createElement("tp-exercise");
+  component.setAttribute("open", "");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "At the museum";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Context";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "Admission costs 8 euros.";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Questions";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  const ol = document.createElement("ol");
+  const li = document.createElement("li");
+  li.textContent = "How much do two tickets cost?";
+  ol.append(li);
+  dd3.append(ol);
+  dl.append(dd3);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To expand the exercise on load, add the boolean `open` attribute.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To expand or collapse the exercise, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the summary.
 
 ### Authoring
 
@@ -84,7 +136,7 @@ import
   import "/path/to/components/exercise/exercise.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/exercise/exercise.js";
   ```
@@ -93,36 +145,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the shared museum context, answer both questions and submit each answer to inspect its feedback and solution.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Timed exercise
-: Select Start to reveal the context and both questions for ten seconds. After expiry, select Continue to recover the answers without restarting the countdown.
-
-Nested exercises
-: Answer a standalone question, then expand the nested exercise to read its own context and answer its question. Collapse and reopen either exercise: answers are preserved.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/exercise/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

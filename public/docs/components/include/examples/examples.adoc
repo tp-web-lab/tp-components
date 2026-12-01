@@ -9,13 +9,6 @@
 ====
 ======
 
-.Raw HTML
-======
-[tp-include,src="/docs/components/include/examples/welcome.html",mode="raw"]
-====
-====
-======
-
 .Javascript API
 ======
 [script,type="module"]
@@ -30,6 +23,13 @@ element1.setAttribute("loading", "Loading the shared notice…");
 example.append(element1);
 
 document.body.append(example);
+====
+======
+
+.Raw HTML
+======
+[tp-include,src="/docs/components/include/examples/welcome.html",mode="raw"]
+====
 ====
 ======
 

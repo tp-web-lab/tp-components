@@ -143,6 +143,10 @@ function createBody(project: TpTypescriptProject): string {
  *
  * @summary Edits and runs a TypeScript project.
  * @tagname tp-typescript-playground
+ * @cssprop [--tp-typescript-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-typescript-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-typescript-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-typescript-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a TypeScript playground project to load at initialization.
  * @attr {string} src = "" - JSON project or typescript source file to load.

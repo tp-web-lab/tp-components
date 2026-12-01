@@ -4,7 +4,7 @@ const browser=await chromium.launch();
 try {
  const page=await browser.newPage();
  await page.goto(`${process.env.TP_CONTROL_TEST_URL ?? 'http://127.0.0.1:4197'}/#/components/control/index.md`);
- await page.locator('.tp-component-doc-example tp-control').waitFor();
+ await page.locator('.tp-markdown-output tp-box[data-tp-color-scope] > tp-control').first().waitFor();
  await page.evaluate(()=>{const scope=document.createElement('section');scope.dataset.brandInheritanceTest='';scope.innerHTML='<tp-control value="color,theme"></tp-control>';document.querySelector('.tp-markup-multi-pages-root').append(scope);});
  const control=page.locator('[data-brand-inheritance-test] tp-control');
  await control.locator(':scope > tp-icon-button button').click();

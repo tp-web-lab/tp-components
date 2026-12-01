@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-lorem-ipsum" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read a generated paragraph with two eight-word sentences. The fixed seed makes the output repeatable in all four markup languages.">
       <tp-lorem-ipsum length="1" words-per-sentence="8" sentences-per-paragraph="2" seed="42"></tp-lorem-ipsum>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/lorem-ipsum/lorem-ipsum.js";
 

@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-cryptarithm" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Assign digits to letters so that the displayed arithmetic equation is correct.">
       <tp-cryptarithm equation="SEND + MORE = MONEY" solution="9567 + 1085 = 10652"></tp-cryptarithm>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/cryptarithm/cryptarithm.js";
 
@@ -19,15 +19,15 @@
       </script>
     </div>
 
-    <div role="example" label="UN + UN + NEUF = ONZE">
+    <div role="example" label="UN + UN + NEUF = ONZE" data-description="Assign digits to letters to solve the equation UN + UN + NEUF = ONZE.">
       <tp-cryptarithm equation="UN + UN + NEUF = ONZE" solution="81 + 81 + 1987 = 2149"></tp-cryptarithm>
     </div>
 
-    <div role="example" label="CINQ + CINQ + VINGT = TRENTE">
+    <div role="example" label="CINQ + CINQ + VINGT = TRENTE" data-description="Assign digits to letters to solve the equation CINQ + CINQ + VINGT = TRENTE.">
       <tp-cryptarithm equation="CINQ + CINQ + VINGT = TRENTE" solution="6483 + 6483 + 94851 = 107817"></tp-cryptarithm>
     </div>
 
-    <div role="example" label="ZERO + NEUF + NEUF + DOUZE = TRENTE">
+    <div role="example" label="ZERO + NEUF + NEUF + DOUZE = TRENTE" data-description="Assign digits to letters to solve the equation ZERO + NEUF + NEUF + DOUZE = TRENTE.">
       <tp-cryptarithm equation="ZERO + NEUF + NEUF + DOUZE = TRENTE" solution="9206 + 3257 + 3257 + 86592 = 102312"></tp-cryptarithm>
     </div>
   </template>

@@ -1,0 +1,118 @@
+{
+  "tagname": "tp-draft",
+  "classname": "TpDraft",
+  "superclass": "TpRenderable",
+  "description": "Displays a transparent, scalable ink stamp.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-box>\n  <tp-lorem-ipsum id=\"draft-preview\" length=\"5\" seed=\"42\"></tp-lorem-ipsum>\n  <tp-draft for=\"draft-preview\" rotate=\"-8\" style=\"--tp-draft-width: 100%\">DRAFT</tp-draft>\n</tp-box>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "for",
+      "description": "ID of the element to stamp at its center, with an optional leading hash. An empty value keeps the stamp inline.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "pill",
+      "description": "Rounds the ends of the stamp frame.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "rotate",
+      "description": "Clockwise rotation in degrees about the center of the stamp.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
+    },
+    {
+      "name": "scale",
+      "description": "Positive multiplier applied to the natural stamp dimensions.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    }
+  ],
+  "methods": [
+    {
+      "name": "exportSvg(): string",
+      "inherited": false,
+      "description": "Returns a standalone transparent SVG with the displayed dimensions and resolved ink and border colors."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-draft-border-color",
+      "default": "var(--tp-draft-color)",
+      "description": "Color of the stamp outline."
+    },
+    {
+      "name": "--tp-draft-border-dasharray",
+      "default": "none",
+      "description": "SVG stroke dash pattern for the outline."
+    },
+    {
+      "name": "--tp-draft-border-width",
+      "default": "2px",
+      "description": "Thickness of the inside border in SVG units."
+    },
+    {
+      "name": "--tp-draft-color",
+      "default": "var(--tp-brand-text-colorful, currentColor)",
+      "description": "Ink color for the label and default border."
+    },
+    {
+      "name": "--tp-draft-width",
+      "default": "auto",
+      "description": "Display width; use 100% to fill the available line."
+    },
+    {
+      "name": "--tp-draft-z-index",
+      "default": "11000",
+      "description": "Stacking order of the stamp within its stacking context."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "userHelp": {
+    "displayName": "Draft",
+    "introduction": "The custom `<tp-draft>` element displays a framed text stamp on a transparent background.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Read the stamp. It has no dedicated mouse action. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Component itself | No dedicated keyboard action. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

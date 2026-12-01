@@ -1,7 +1,7 @@
 {
   "tagname": "tp-graph-geometry",
   "classname": "TpGraphGeometry",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Creates interactive geometric constructions whose dependent objects follow changes to their defining objects.",
   "examples": [
     {
@@ -105,6 +105,11 @@
       "name": "fit(): void",
       "inherited": false,
       "description": "Runs the fit construction command, retaining selection and readonly guards."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "lastStep(): void",
@@ -214,19 +219,39 @@
   ],
   "events": [
     {
-      "name": "tp-geometry-change",
+      "name": "tp-graph-geometry-change",
       "emitted": true,
       "description": "Fired after a construction change; detail contains source and undefined object names.",
       "detail": "{ source: string; undefined: string[] }"
     },
     {
-      "name": "tp-geometry-error",
+      "name": "tp-graph-geometry-error",
       "emitted": true,
       "description": "Fired when a file cannot be loaded or source cannot be parsed; detail contains message.",
       "detail": "{ message: string }"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-geometry-palette-height",
+      "default": "min(65vh,32rem)",
+      "description": "Maximum height of the tool palette before runtime measurement."
+    },
+    {
+      "name": "--tp-graph-geometry-rename-left",
+      "default": "50%",
+      "description": "Horizontal position of the inline rename control."
+    },
     {
       "name": "--tp-plot-height",
       "default": "auto",
@@ -237,6 +262,10 @@
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
     },
     {
       "name": "tp-button-group",
@@ -259,6 +288,10 @@
       "summary": "Dropdown menu component."
     },
     {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
       "name": "tp-icon-button",
       "summary": "Accessible icon button component."
     },
@@ -277,6 +310,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

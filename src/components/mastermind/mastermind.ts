@@ -1,3 +1,4 @@
+import "../button/button.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/mastermind
@@ -8,6 +9,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
+ */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
  */
 /**
  * @tp-dependency tp-chronometer
@@ -45,10 +50,14 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import { mountGameHeader } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./mastermind.css?inline";
 import "../chronometer/chronometer.js";
 import "../dropdown/dropdown.js";
@@ -90,6 +99,9 @@ interface MastermindSnapshot {
  *
  * @summary Displays an interactive Mastermind game.
  * @tagname tp-mastermind
+ * @cssprop [--tp-mastermind-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-mastermind-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
  *
  * @attr {string} solution = "" - Secret color sequence separated by spaces or commas.
  * @attr {string} colors = "red blue green yellow orange purple" - Available colors separated by spaces or commas.
@@ -98,8 +110,12 @@ interface MastermindSnapshot {
  * @example
  * <tp-mastermind solution="red blue green yellow" attempts="8"></tp-mastermind>
  */
-export class TpMastermind extends TpBase {
-	private static readonly styleId = "tp-mastermind-styles";
+export class TpMastermind extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-mastermind-styles",
+		cssText: style,
+	};
+
 	private solution: MastermindColor[] = [];
 	private colors: MastermindColor[] = [];
 	private maxAttempts = 10;
@@ -116,7 +132,6 @@ export class TpMastermind extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpMastermind.styleId, style);
 		this.classList.add("tp-mastermind");
 
 		try {
@@ -223,7 +238,7 @@ export class TpMastermind extends TpBase {
 		this.historyIndex = this.history.length - 1;
 	}
 
-	private render(): void {
+	protected override render(): void {
 		const rows = this.guesses
 			.map((guess, row) => this.renderRow(guess, row))
 			.join("");
@@ -363,7 +378,7 @@ export class TpMastermind extends TpBase {
 			? `<span class="tp-mastermind-feedback-exact" title="Exact">● ${result.exact}</span><span class="tp-mastermind-feedback-misplaced" title="Misplaced">○ ${result.misplaced}</span>`
 			: '<span aria-hidden="true">—</span>';
 		const action = isCurrent
-			? '<button class="tp-mastermind-check" type="button">Play</button>'
+			? '<tp-button class="tp-mastermind-check" variant="brand" type="button">Play</tp-button>'
 			: "";
 
 		return `

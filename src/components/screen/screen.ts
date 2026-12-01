@@ -26,10 +26,17 @@
  * @tp-dependency tp-modal
  * @summary Modal overlay component.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
+import "../toolbar/toolbar.js";
 import { syncIframeColor } from "../../utilities/iframe-color.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -92,7 +99,7 @@ export const TP_SCREEN_DEVICES = {
  * @summary Previews and applies absolute device sizes or relative aspect ratios to the page.
  * @attr {TpScreenDevice} device = "default" - Device preset in CSS pixels, or a ratio fitted to the available preview area.
  * @attr {string} src = "" - Page URL to preview; empty uses the current document URL, including its route.
- * @attr {string} srcdoc = "" - Inline HTML document to preview, taking precedence over src.
+ * @attr {string} srcdoc = "" - Inline HTML document to preview, when src is absent.
  * @attr {boolean} disabled = false - Disables and closes the preview.
  * @attr {TpVariantType} variant = "neutral" - Trigger color variant.
  * @attr {TpSizeType} size = "m" - Trigger size.
@@ -108,7 +115,12 @@ export const TP_SCREEN_DEVICES = {
  * @example
  * <tp-screen src="/docs/components/screen/examples/responsive.html"></tp-screen>
  */
-export class TpScreen extends TpBase {
+export class TpScreen extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-screen-styles",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["device", "src", "srcdoc", "disabled", "variant", "size"];
 	}
@@ -127,7 +139,7 @@ export class TpScreen extends TpBase {
 	public set src(value: string) {
 		this.setAttribute("src", value);
 	}
-	/** Inline HTML document to preview, taking precedence over src. @attr srcdoc */
+	/** Inline HTML document to preview, when src is absent. @attr srcdoc */
 	public get srcdoc(): string {
 		return this.getAttribute("srcdoc") ?? "";
 	}
@@ -172,7 +184,6 @@ export class TpScreen extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-screen-styles", style);
 		try {
 			this.nested = Boolean(
 				this.ownerDocument.defaultView?.frameElement?.hasAttribute(
@@ -191,7 +202,7 @@ export class TpScreen extends TpBase {
 			);
 			this.frameElement?.dispatchEvent(new CustomEvent("tp-screen-ready"));
 		}
-		this.renderTrigger();
+		this.render();
 		this.ownerDocument.defaultView?.addEventListener(
 			"resize",
 			this.updateWindowTitle,
@@ -200,7 +211,7 @@ export class TpScreen extends TpBase {
 	}
 	protected override attributeChangedCallback(name: string): void {
 		if (!this.isConnected || this.nested) return;
-		this.renderTrigger();
+		this.render();
 		if (this.disabled) this.reset();
 		else if (this.modal?.open) {
 			if (name === "src" || name === "srcdoc") this.loadPage();
@@ -210,7 +221,7 @@ export class TpScreen extends TpBase {
 			}
 		}
 	}
-	private renderTrigger(): void {
+	protected override render(): void {
 		let trigger = this.querySelector(":scope > tp-icon-button");
 		if (!trigger) {
 			trigger = this.ownerDocument.createElement("tp-icon-button");
@@ -324,8 +335,10 @@ export class TpScreen extends TpBase {
 		for (const attribute of ["fixed", "backdrop", "breakout"])
 			modal.setAttribute(attribute, "");
 		modal.setAttribute("aria-label", "Screen preview");
-		const header = this.ownerDocument.createElement("div");
-		header.className = "tp-screen-header";
+		const header = this.ownerDocument.createElement("tp-toolbar");
+		header.className = "tp-screen-header tp-toolbar-embedded";
+		header.setAttribute("role", "toolbar");
+		header.setAttribute("aria-label", "Preview settings");
 		const menus = this.ownerDocument.createElement("div");
 		menus.className = "tp-screen-menus";
 		for (const relative of [false, true]) {
@@ -377,8 +390,11 @@ export class TpScreen extends TpBase {
 		this.viewport = this.ownerDocument.createElement("div");
 		this.viewport.className = "tp-screen-viewport";
 		this.stage.append(this.viewport);
-		const footer = this.ownerDocument.createElement("div");
-		footer.className = "tp-screen-actions";
+		const footer = this.ownerDocument.createElement("tp-toolbar");
+		footer.className = "tp-screen-actions tp-toolbar-embedded";
+		footer.setAttribute("role", "toolbar");
+		footer.setAttribute("aria-label", "Preview actions");
+		footer.setAttribute("placement", "bottom");
 		const cancel = this.ownerDocument.createElement("tp-button");
 		cancel.textContent = "Cancel";
 		cancel.addEventListener("click", () => this.close());
@@ -405,6 +421,13 @@ export class TpScreen extends TpBase {
 			modal,
 		);
 	}
+	private get inlinePage(): string {
+		return this.src.trim()
+			? ""
+			: this.srcdoc ||
+					this.querySelector(componentScriptSelector(this))?.textContent ||
+					"";
+	}
 	private loadPage(): void {
 		this.stopPreviewColor?.();
 		this.stopPreviewColor = null;
@@ -413,12 +436,12 @@ export class TpScreen extends TpBase {
 		this.previewDocument = null;
 		let url: URL | null = null;
 		try {
-			url = new URL(this.src || this.ownerDocument.URL, this.baseURI);
+			url = resolveComponentSourceUrl(this, this.src || this.ownerDocument.URL);
 		} catch {
 			/* Invalid source is reported in the preview. */
 		}
 		this.sourceError =
-			!this.srcdoc &&
+			!this.inlinePage &&
 			(!url || !["http:", "https:", "file:"].includes(url.protocol));
 		if (this.sourceError) {
 			this.frame?.remove();
@@ -444,7 +467,7 @@ export class TpScreen extends TpBase {
 				}
 				this.stopPreviewColor?.();
 				this.stopPreviewColor =
-					this.srcdoc && this.previewDocument
+					this.inlinePage && this.previewDocument
 						? syncIframeColor(this, this.previewDocument)
 						: null;
 				this.previewDocument?.addEventListener("keydown", this.escapePreview);
@@ -462,8 +485,10 @@ export class TpScreen extends TpBase {
 				this.modal?.setAttribute("data-page-screen", ""),
 			);
 		}
-		if (this.srcdoc) this.frame.srcdoc = this.srcdoc;
-		else {
+		if (this.inlinePage) {
+			this.frame.src = "";
+			this.frame.srcdoc = this.inlinePage;
+		} else {
 			this.frame.srcdoc = "";
 			this.frame.src = url?.href ?? "";
 		}

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-code-comment",
   "classname": "TpCodeComment",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Associates an ordered annotation list with numbered comments in a code editor.",
   "examples": [
     {
@@ -29,9 +29,31 @@
       "default": "false"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-code-comment-marker-size",
+      "default": "1.25em",
+      "description": "Size of a numbered comment marker."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

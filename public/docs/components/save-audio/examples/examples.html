@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-save-audio" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Play the local sound of breaking glass, then open Save audio and choose MP3 to download it. Only MP3 is shown, matching the recording’s format.">
       <p>Listen to the sound of breaking glass, then save the MP3 file.</p>
       <audio id="save-audio-example" controls="" preload="metadata" aria-label="Sound of breaking glass">
         <source src="/docs/medias/audios/glass-break.mp3" type="audio/mpeg">
@@ -8,7 +8,7 @@
       <tp-save-audio anchor="#save-audio-example" filename="glass-break"></tp-save-audio>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/save-audio/save-audio.js";
 

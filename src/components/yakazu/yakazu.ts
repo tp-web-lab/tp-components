@@ -77,6 +77,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
@@ -87,7 +91,7 @@ import {
 	gameActivity,
 	mountLegacyGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
 import style from "./yakazu.css?inline";
@@ -98,6 +102,12 @@ import style from "./yakazu.css?inline";
  * @summary Presents a Yakazu number puzzle with pencil marks, validation and undo controls.
  * @element tp-yakazu
  * @tagname tp-yakazu
+ * @cssprop [--tp-yakazu-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-yakazu-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
+ * @cssprop --tp-game-symbol-font-size Font size of the symbols inside game cells.
+ * @cssprop --tp-game-symbol-font-weight Font weight of the symbols inside game cells.
+ * @cssprop --tp-game-columns Number of columns in the game grid.
  * @example
  * <tp-yakazu>
  *       <ol>
@@ -113,11 +123,12 @@ import style from "./yakazu.css?inline";
  *       </ol>
  *       </tp-yakazu>
  */
-export class TpYakazu extends TpBase {
-	/**
-	 * Global stylesheet identifier injected once per document.
-	 */
-	private static readonly styleId = "tp-yakazu-styles";
+export class TpYakazu extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-yakazu-styles",
+		cssText: style,
+	};
+
 	/**
 	 * Core puzzle engine managing game logic and validation.
 	 * @private
@@ -173,7 +184,6 @@ export class TpYakazu extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpYakazu.styleId, style);
 		this.classList.add("tp-yakazu");
 		const puzzle = this.dataset.yakazuPuzzle ?? this.parsePuzzleFromLists();
 
@@ -229,7 +239,7 @@ export class TpYakazu extends TpBase {
 	 *
 	 * @private
 	 */
-	private render(): void {
+	protected override render(): void {
 		this.innerHTML = `
       <div class="tp-yakazu-container">
         <div class="tp-yakazu-header">

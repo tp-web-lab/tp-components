@@ -67,22 +67,29 @@
  * @tp-dependency tp-timefield
  * @summary Native time field with labels, constraints, picker access, and clearing.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { type DefaultTreeAdapterTypes, parseFragment } from "parse5";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import {
 	gameMouseInstructions,
 	isGameButtonLabel,
 	isGameComponent,
 } from "../../utilities/game-help.js";
 import { createHelpButtonTable } from "../../utilities/help-buttons.js";
+import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { latexMarkup } from "../../utilities/latex-markup.js";
 import { nativeMarkup } from "../../utilities/native-markup.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../icon/icon.js";
 import "../checkbox-list/checkbox-list.js";
@@ -234,6 +241,9 @@ function fieldTag(item: ApiItem): string {
  * The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example.
  *
  * @tagname tp-component-viewer
+ * @cssprop [--tp-component-viewer-content-rows=2] Initial number of rows in the HTML content editor.
+ * @cssprop [--tp-component-viewer-help-icon-size=2em] Size of an action icon in the help table.
+ * @cssprop [--tp-component-viewer-icon-size=1.25em] Size of the component and source-format icons.
  * @summary Documents a component and lets readers try its attributes on a live example.
  * @attr {string} tag = "" - Component tag; inferred from supplied HTML when omitted.
  * @attr {string} src = "" - HTML example file, resolved relative to the author document.
@@ -241,7 +251,12 @@ function fieldTag(item: ApiItem): string {
  * @example
  * <tp-component-viewer tag="tp-button"></tp-component-viewer>
  */
-export class TpComponentViewer extends TpBase {
+export class TpComponentViewer extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-component-viewer-styles",
+		cssText: style,
+	};
+
 	private toggleSourceAction: () => void | Promise<void> = () => {};
 
 	private inlineSource: string | null = null;
@@ -250,6 +265,7 @@ export class TpComponentViewer extends TpBase {
 	private baseUrl = "";
 	private componentTag = "";
 	private activePanel: "Doc" | "Demo" | "API" = "Doc";
+	private editable = false;
 	private api: Api | null = null;
 	private values = new Map<string, string | null>();
 	private cleared = new Set<string>();
@@ -260,7 +276,7 @@ export class TpComponentViewer extends TpBase {
 	private pendingPreviewValues = new Map<string, string | null>();
 
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "tag", "src", "api-src"];
+		return [...TpRenderable.observedAttributes, "tag", "src", "api-src"];
 	}
 	public get tag(): string {
 		return this.getAttribute("tag") ?? "";
@@ -283,10 +299,9 @@ export class TpComponentViewer extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-component-viewer-styles", style);
 		this.inlineSource ??=
 			this.querySelector(
-				':scope > script[type="tp/html"], :scope > script[type="tp/component-viewer"]',
+				componentScriptSelector(this, "tp/html", "tp/component-viewer"),
 			)?.textContent?.trim() ?? "";
 		void this.load();
 	}
@@ -325,7 +340,7 @@ export class TpComponentViewer extends TpBase {
 			let source = this.inlineSource ?? "";
 			if (this.src.trim()) {
 				this.baseUrl = resolveComponentSourceUrl(this, this.src).href;
-				const response = await fetch(this.baseUrl, { signal });
+				const response = await fetchSourceFile(this.baseUrl, { signal });
 				if (!response.ok)
 					throw new Error(`Unable to load example (${response.status}).`);
 				source = await response.text();
@@ -349,14 +364,15 @@ export class TpComponentViewer extends TpBase {
 			const original = new DOMParser()
 				.parseFromString(this.source, "text/html")
 				.querySelector(tag);
-			if (!original) throw new Error(`The example does not contain <${tag}>.`);
+			// A contextual example may load the component from a chapter or another document.
 			this.values = new Map(
 				this.attributesApi.map((item) => [
 					item.name,
-					original.getAttribute(item.name),
+					original?.getAttribute(item.name) ?? null,
 				]),
 			);
 			this.cleared.clear();
+			this.editable = original !== null;
 			this.render();
 		} catch (error) {
 			if (revision !== this.revision || signal.aborted) return;
@@ -420,10 +436,13 @@ export class TpComponentViewer extends TpBase {
 		}
 		return [...new Set(values)].map((value) => ({ label: value, value }));
 	}
-	private render(): void {
+	protected override render(): void {
 		const api = this.api;
 		if (!api) return;
-		this.innerHTML = `<header class="tp-component-viewer-header"><h2 data-component-title><tp-icon library="components" name="${escapeHtml(this.componentTag.slice(3))}" size="1.25em" aria-hidden="true"></tp-icon><span data-component-title-text>${escapeHtml(this.componentTag)}</span></h2><tp-radio-list data-component-mode orientation="horizontal" aria-label="Displayed panel" value="${this.activePanel === "Doc" ? "1" : this.activePanel === "Demo" ? "2" : "3"}"><ul><li>Doc</li><li>Demo</li><li>API</li></ul></tp-radio-list></header><div class="tp-component-viewer-layout"><section class="tp-component-viewer-docs" aria-label="Component API"><tp-tabs><dl>${commandsTable(api)}${table("Attributes", this.attributesApi, ["name", "type", "default", "description"])}${table(
+		const editing = this.editable
+			? `<h3>Attributes setting</h3><div data-component-controls></div><h3>Content setting</h3><tp-textfield data-component-content label="Content (HTML)" clearable multiline rows="${initialIntegerAttribute(this, "--tp-component-viewer-content-rows", 2)}"></tp-textfield><div class="tp-component-viewer-actions"><tp-button data-component-reset>Reset defaults</tp-button><tp-button data-component-reload>Reload preview</tp-button></div><p>Reload preview applies initialization-only settings.</p>`
+			: `<p>The example does not contain an editable &lt;${escapeHtml(this.componentTag)}&gt; element.</p>`;
+		this.innerHTML = `<header class="tp-component-viewer-header"><h2 data-component-title><tp-icon library="components" name="${escapeHtml(this.componentTag.slice(3))}" size="var(--tp-component-viewer-icon-size)" aria-hidden="true"></tp-icon><span data-component-title-text>${escapeHtml(this.componentTag)}</span></h2><tp-radio-list data-component-mode orientation="horizontal" aria-label="Displayed panel" value="${this.activePanel === "Doc" ? "1" : this.activePanel === "Demo" ? "2" : "3"}"><ul><li>Doc</li><li>Demo</li><li>API</li></ul></tp-radio-list></header><div class="tp-component-viewer-layout"><section class="tp-component-viewer-docs" aria-label="Component API"><tp-tabs><dl>${commandsTable(api)}${table("Attributes", this.attributesApi, ["name", "type", "default", "description"])}${table(
 			"Methods",
 			api.methods ?? [],
 			["name", "description"],
@@ -433,7 +452,7 @@ export class TpComponentViewer extends TpBase {
 				(item) => item.emitted === true && !item.inherited,
 			),
 			["name", "detail", "description"],
-		)}${table("CSS Properties", api.cssproperties ?? [], ["name", "default", "description"])}</dl></tp-tabs></section><section class="tp-component-viewer-demo" aria-label="Component demo"><div data-component-preview></div><tp-icon-button data-component-source-toggle name="code" label="Show markup source" aria-pressed="false"></tp-icon-button><div data-component-source hidden></div><h3>Attributes setting</h3><div data-component-controls></div><h3>Content setting</h3><tp-textfield data-component-content label="Content (HTML)" clearable multiline rows="2"></tp-textfield><div class="tp-component-viewer-actions"><tp-button data-component-reset>Reset defaults</tp-button><tp-button data-component-reload>Reload preview</tp-button></div><p>Reload preview applies initialization-only settings.</p></section><section class="tp-component-viewer-api" aria-label="Full component API"></section></div>`;
+		)}${table("CSS Properties", api.cssproperties ?? [], ["name", "default", "description"])}</dl></tp-tabs></section><section class="tp-component-viewer-demo" aria-label="Component demo"><div data-component-preview></div><tp-icon-button data-component-source-toggle name="code" label="Show markup source" aria-pressed="false"></tp-icon-button><div data-component-source hidden></div>${editing}</section><section class="tp-component-viewer-api" aria-label="Full component API"></section></div>`;
 		const interactions = this.querySelector<HTMLElement>(
 			"[data-component-interactions]",
 		);
@@ -726,7 +745,7 @@ export class TpComponentViewer extends TpBase {
 				const icon = document.createElement("tp-icon");
 				icon.setAttribute("library", "languages");
 				icon.setAttribute("name", `file_type_${language}`);
-				icon.setAttribute("size", "1.25em");
+				icon.setAttribute("size", "var(--tp-component-viewer-icon-size)");
 				icon.setAttribute("aria-hidden", "true");
 				term.append(icon, document.createTextNode(` ${label}`));
 				const content = document.createElement("dd");

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-tabs",
   "classname": "TpTabs",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an accessible tab group.",
   "examples": [
     {
@@ -55,6 +55,11 @@
       "description": "Returns the selected tab value."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "moveTab(fromIndex: number, toIndex: number): void",
       "inherited": false,
       "description": "Moves a tab from one index to another."
@@ -102,6 +107,16 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-tabs-border-color",
       "default": "var(--tp-neutral-stroke-soft)",
       "description": "Border color of inactive tab headers and the content panel."
@@ -110,6 +125,11 @@
       "name": "--tp-tabs-border-selected-color",
       "default": "var(--tp-brand-stroke-soft)",
       "description": "Border color of the selected tab header."
+    },
+    {
+      "name": "--tp-tabs-close-icon-size",
+      "default": "0.75em",
+      "description": "Size of the tab close icon."
     },
     {
       "name": "--tp-tabs-panel-bg",

@@ -1,0 +1,46 @@
+tp-draft {
+  --tp-draft-width: auto;
+  --tp-draft-color: var(--tp-brand-text-colorful, currentColor);
+  --tp-draft-border-color: var(--tp-draft-color);
+  --tp-draft-border-width: 2px;
+  --tp-draft-border-dasharray: none;
+  --tp-draft-z-index: 11000;
+  position: relative;
+  z-index: var(--tp-draft-z-index);
+  display: inline-block;
+  inline-size: var(--tp-draft-width);
+  vertical-align: middle;
+}
+tp-draft > [data-tp-draft-generated] > svg[data-tp-draft-generated] {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+tp-draft > [data-tp-draft-generated] > svg text { fill: var(--tp-draft-color); }
+tp-draft > [data-tp-draft-generated] > svg rect {
+  stroke: var(--tp-draft-border-color);
+  /* The frame viewport clips the outer half of this centered stroke. */
+  stroke-width: calc(2 * var(--tp-draft-border-width));
+  stroke-dasharray: var(--tp-draft-border-dasharray);
+}
+
+tp-draft > span[data-tp-draft-generated] { display: contents; }
+tp-draft[data-tp-draft-anchored] {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+tp-draft[data-tp-draft-anchored] > span[data-tp-draft-generated] {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+tp-draft[data-tp-draft-anchored] > span[data-tp-draft-generated] > svg {
+  flex: none;
+  inline-size: var(--tp-draft-width);
+}
+tp-draft > span[data-tp-draft-generated][hidden] { display: none; }

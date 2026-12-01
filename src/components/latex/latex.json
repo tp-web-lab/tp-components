@@ -1,7 +1,7 @@
 {
   "tagname": "tp-latex",
   "classname": "TpLatex",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders LaTeX documents, mathematical formulas and TikZ drawings.",
   "examples": [
     {
@@ -29,7 +29,13 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [
     {
       "name": "tp-latex-error",
@@ -46,9 +52,19 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-latex-listing-tab-size",
       "default": "2",
-      "description": "Controls the listing tab size."
+      "description": "Width of a tab character in a LaTeX code listing, measured in spaces."
     }
   ],
   "dependencies": [
@@ -95,11 +111,6 @@
       "name": "highlight.js",
       "url": "https://highlightjs.org/",
       "summary": "Source-code syntax highlighting."
-    },
-    {
-      "name": "tp-latex",
-      "url": "https://www.npmjs.com/package/@tp/tp-latex",
-      "summary": "LaTeX.js conversion and patched TikZJax assets."
     }
   ],
   "userHelp": {

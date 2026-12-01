@@ -67,6 +67,9 @@ import { createOCamlSession, OCAML_RUNTIME_URL } from "./ocaml-runtime.js";
  *
  * @summary Provides an interactive OCaml interpreter.
  * @tagname tp-ocaml
+ * @cssprop [--tp-ocaml-query-rows=1] Initial number of visible rows in a multiline query.
+ * @cssprop [--tp-ocaml-language-icon-size=1.5em] Size of the language icon in the toolbar.
+ * @cssprop [--tp-ocaml-trace-drawer-width=75%] Width of the trace drawer.
  * @keyboard {Shift+Enter} Reload changed source, then execute the current query from its input field.
  * @attr {boolean} tracer = false - Enables tracing the current source and query in a drawer initially 75% wide.
  * @attr {string} src = "" - External OCaml source; takes precedence over value and an inline script.

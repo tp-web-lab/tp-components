@@ -1,7 +1,7 @@
 {
   "tagname": "tp-markdown",
   "classname": "TpMarkdown",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders Markdown documents.",
   "examples": [
     {
@@ -22,6 +22,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "setSafeMarkdown(source: string): Promise<void>",
       "inherited": false,
       "description": "Renders generated Markdown with restricted formatting and source-backed formulas only."
@@ -35,7 +40,18 @@
       "detail": "void"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

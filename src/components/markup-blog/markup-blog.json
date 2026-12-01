@@ -1,7 +1,7 @@
 {
   "tagname": "tp-markup-blog",
   "classname": "TpMarkupBlog",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Lists dated articles with summaries, category and tag filters, pagination and a reader.",
   "examples": [
     {
@@ -85,6 +85,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "nextPage(): void",
       "inherited": false,
       "description": "Displays the next page of articles unless already on the last page."
@@ -108,21 +113,35 @@
   "events": [
     {
       "name": "tp-markup-blog-error",
+      "emitted": true,
       "description": "Emitted when loading or parsing fails; message describes the failure.",
       "detail": "{ message: string }"
     },
     {
       "name": "tp-markup-blog-load",
+      "emitted": true,
       "description": "Emitted after the index is parsed successfully; count is the number of articles.",
       "detail": "{ count: number }"
     },
     {
       "name": "tp-markup-blog-open",
+      "emitted": true,
       "description": "Emitted after an article is displayed; id identifies the article.",
       "detail": "{ id: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

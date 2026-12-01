@@ -1,7 +1,7 @@
 {
   "tagname": "tp-markup-single-page",
   "classname": "TpMarkupSinglePage",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders one Markdown, AsciiDoc, reStructuredText, LaTeX or HTML document.",
   "examples": [
     {
@@ -76,6 +76,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "setDocumentLanguage(language: string): void",
       "inherited": false,
       "description": "Select a translation discovered for this document."
@@ -99,7 +104,18 @@
       "detail": "{ language: \"html\" | \"markdown\" | \"asciidoc\" | \"restructuredtext\" | \"latex\"; src: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

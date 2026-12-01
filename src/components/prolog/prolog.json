@@ -1,7 +1,7 @@
 {
   "tagname": "tp-prolog",
   "classname": "TpProlog",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an interactive Prolog interpreter.",
   "examples": [
     {
@@ -92,6 +92,11 @@
       "description": "Returns the current program, including unsaved editor changes."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "loadLibrary(name: string): Promise<void>",
       "inherited": false,
       "description": "Loads a supported SWI-Prolog library, as from the libraries dropdown."
@@ -123,7 +128,38 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-prolog-check-icon-size",
+      "default": "1em",
+      "description": "Size of the library selection checkmark."
+    },
+    {
+      "name": "--tp-prolog-language-icon-size",
+      "default": "1.5em",
+      "description": "Size of the language icon in the toolbar."
+    },
+    {
+      "name": "--tp-prolog-query-rows",
+      "default": "1",
+      "description": "Initial number of visible rows in a multiline query."
+    },
+    {
+      "name": "--tp-prolog-trace-drawer-width",
+      "default": "75%",
+      "description": "Width of the trace drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

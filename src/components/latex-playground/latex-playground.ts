@@ -90,6 +90,7 @@
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import type { TpFile } from "../filesystem/filesystem.types.js";
 import {
 	type TpExecutionDocument,
@@ -105,6 +106,10 @@ export { TpLatexProject } from "./latex-project.js";
  *
  * @summary Edits and previews LaTeX projects.
  * @tagname tp-latex-playground
+ * @cssprop [--tp-latex-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-latex-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-latex-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-latex-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  * @attr {string} src = "" - LaTeX source file or JSON project to load.
  * @attr {string} repository = "" - Directory containing a playground project.
  *  @see tp-latex-viewer - Present editable examples with rendered and generated HTML views.
@@ -133,7 +138,7 @@ export class TpLatexPlayground extends TpPlayground<TpLatexProject> {
 	protected override createInitialProject(): TpLatexProject {
 		const project = this.createEmptyProject();
 		const scripts = this.querySelectorAll<HTMLScriptElement>(
-			':scope > script[type="tp/latex"]',
+			componentScriptSelector(this, "tp/latex"),
 		);
 		for (const [index, script] of scripts.entries()) {
 			const filename =

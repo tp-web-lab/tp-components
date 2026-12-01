@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-flip-card" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Flip the card to inspect its front and back content.">
       <tp-flip-card>
       <dl>
         <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>
@@ -9,7 +9,7 @@
       </tp-flip-card>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/flip-card/flip-card.js";
 
@@ -60,7 +60,7 @@
       </script>
     </div>
 
-    <div role="example" label="Hearts suit">
+    <div role="example" label="Hearts suit" data-description="Flip each of the thirteen hearts cards in the cluster by clicking it, or using Enter or Space when focused. Each card turns independently and the cluster wraps to fit the available width.">
       <p>Click any card to turn it over. You can also focus a card with Tab and press Enter or Space.</p>
       <tp-cluster>
       <tp-flip-card button-position="none" style="--tp-flip-card-padding: 0" aria-label="Ace of hearts"><dl><dt>recto</dt><dd><tp-icon src="/src/components/card/cards/hearts/ha.svg" size="100%" style="display: block" role="img" aria-label="Ace of hearts"></tp-icon></dd><dt>verso</dt><dd><tp-center intrinsic="" style="height: 100%; justify-content: center"><tp-icon name="logo-tp" size="10em" role="img" aria-label="tp-components logo"></tp-icon></tp-center></dd></dl></tp-flip-card>

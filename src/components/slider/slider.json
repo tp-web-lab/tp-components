@@ -1,7 +1,7 @@
 {
   "tagname": "tp-slider",
   "classname": "TpSlider",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Arranges content in a horizontally or vertically scrollable strip.",
   "examples": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "name": "scrollback-thumb-color",
-      "description": "Scrollbar thumb color, using --tp-scrollbar-thumb-color when absent. Defaults to the theme's neutral scrollbar color.",
+      "description": "Scrollbar thumb color, using --tp-slider-scrollbar-thumb-color when absent. Defaults to the theme's neutral scrollbar color.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -57,7 +57,7 @@
     },
     {
       "name": "scrollbar-track-color",
-      "description": "Scrollbar track color, using --tp-scrollbar-track-color when absent.",
+      "description": "Scrollbar track color, using --tp-slider-scrollbar-track-color when absent.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -74,9 +74,25 @@
       "default": "\"auto\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-slider-gap",
       "default": "1rem",
@@ -91,6 +107,21 @@
       "name": "--tp-slider-native-scrollbar-size",
       "default": "0px",
       "description": "Measured native scrollbar thickness, written internally to reserve space without duplicating the browser gutter."
+    },
+    {
+      "name": "--tp-slider-scrollbar-size",
+      "default": "1rem",
+      "description": "Thickness of the scrollbar."
+    },
+    {
+      "name": "--tp-slider-scrollbar-thumb-color",
+      "default": "var(--tp-neutral-fill-mid)",
+      "description": "Fill color of the scrollbar thumb."
+    },
+    {
+      "name": "--tp-slider-scrollbar-track-color",
+      "default": "transparent",
+      "description": "Background of the scrollbar track."
     }
   ],
   "dependencies": [

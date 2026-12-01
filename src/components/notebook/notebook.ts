@@ -1,3 +1,6 @@
+import { componentScriptLanguage } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import "../toolbar/toolbar.js";
 import { releaseInterpreterScope } from "../interpreter/interpreter-scope.js";
 import {
 	createNotebookInterpreter,
@@ -111,6 +114,10 @@ import {
  * @summary Compact SQL code viewer and runner.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @tp-dependency tp-typescript
  * @summary Provides an interactive TypeScript interpreter.
  */
@@ -146,7 +153,7 @@ import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 type NotebookLanguage =
 	| "javascript"
@@ -253,6 +260,11 @@ export function getNotebookLoaderUrl(
  * The custom `<tp-notebook>` element combines editable markup cells and executable programming-language cells.
  *
  * @tagname tp-notebook
+ * @cssprop [--tp-notebook-add-icon-size=1.25rem] Size of the add-cell icon.
+ * @cssprop [--tp-notebook-language-icon-size=1.25em] Size of language icons in cell controls.
+ * @cssprop [--tp-notebook-menu-offset=4px] Distance between the dropdown and its anchor.
+ * @cssprop [--tp-notebook-title-icon-size=1.75em] Size of the component title icon.
+ * @cssprop [--tp-notebook-export-brand=unset] Brand seed captured from the computed --tp-brand-seed when exporting standalone HTML. Written on the exported body only when a seed is available, as a fallback for its color theme.
  * @summary Combines editable markup cells and executable programming-language cells.
  * @attr {string} language = "javascript" - Programming language enforced by a specialized notebook.
  * @attr {string} src = "" - JSON notebook file.
@@ -321,8 +333,12 @@ export function getNotebookLoaderUrl(
  *   </script>
  * </tp-notebook>
  */
-export class TpNotebook extends TpBase {
-	private static readonly styleId = "tp-notebook-styles";
+export class TpNotebook extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-notebook-styles",
+		cssText: style,
+	};
+
 	private static nextId = 0;
 	private cells: NotebookCell[] = [];
 	private initialCells: NotebookCell[] = [];
@@ -340,7 +356,7 @@ export class TpNotebook extends TpBase {
 
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"language",
 			"src",
 			"repository",
@@ -408,18 +424,19 @@ export class TpNotebook extends TpBase {
 	);
 
 	public connectedCallback(): void {
+		super.connectedCallback();
 		this.addEventListener("keydown", this.handleRunShortcut, true);
-		this.ensureGlobalStyle(TpNotebook.styleId, style);
 		this.renderShell();
 		void this.load();
 	}
 
 	public disconnectedCallback(): void {
+		this.loadRevision++;
 		releaseInterpreterScope(this);
 		this.removeEventListener("keydown", this.handleRunShortcut, true);
-		this.viewerObservers.forEach((observer) => {
+		for (const observer of this.viewerObservers) {
 			observer.disconnect();
-		});
+		}
 		this.viewerObservers = [];
 	}
 
@@ -438,7 +455,10 @@ export class TpNotebook extends TpBase {
 			this.syncSelection();
 	}
 
+	private loadRevision = 0;
+
 	private async load(): Promise<void> {
+		const revision = ++this.loadRevision;
 		let source: "inline" | "src" | "repository" = "inline";
 		let data: NotebookData;
 		const src = this.getAttribute("src")?.trim() ?? "";
@@ -456,11 +476,12 @@ export class TpNotebook extends TpBase {
 			data = { cells: this.readInlineCells() };
 		}
 
+		if (revision !== this.loadRevision || !this.isConnected) return;
 		this.cells = structuredClone(data.cells);
 		this.initialCells = structuredClone(data.cells);
 		this.notebookName = data.name?.trim() || "notebook";
 		this.selectedIndex = this.cells.length > 0 ? 0 : -1;
-		this.renderCells();
+		this.render();
 		this.dispatchEvent(
 			new CustomEvent("tp-notebook-load", {
 				bubbles: true,
@@ -470,7 +491,7 @@ export class TpNotebook extends TpBase {
 	}
 
 	private async fetchJson(url: string): Promise<NotebookData> {
-		const response = await fetch(url, { cache: "no-store" });
+		const response = await fetchSourceFile(url, { cache: "no-store" });
 		if (!response.ok) throw new Error(`Unable to load notebook: ${url}`);
 		return response.json() as Promise<NotebookData>;
 	}
@@ -478,16 +499,19 @@ export class TpNotebook extends TpBase {
 	private async loadRepository(base: string): Promise<NotebookData> {
 		const root = base.replace(/\/$/, "");
 		const project = await this.fetchJson(`${root}/project.json`);
-		const manifestResponse = await fetch(`${root}/.files.json`, {
+		const manifestResponse = await fetchSourceFile(`${root}/.files.json`, {
 			cache: "no-store",
 		});
 		const manifest = (await manifestResponse.json()) as { files?: string[] };
 		const contents = new Map<string, string>();
 		await Promise.all(
 			(manifest.files ?? []).map(async (path) => {
-				const response = await fetch(`${root}/${path.replace(/^\//, "")}`, {
-					cache: "no-store",
-				});
+				const response = await fetchSourceFile(
+					`${root}/${path.replace(/^\//, "")}`,
+					{
+						cache: "no-store",
+					},
+				);
 				contents.set(path, await response.text());
 				contents.set(`/${path.replace(/^\//, "")}`, contents.get(path) ?? "");
 			}),
@@ -515,7 +539,7 @@ export class TpNotebook extends TpBase {
 		const cells: NotebookCell[] = [];
 		let codeCell: NotebookCell | null = null;
 		for (const script of scripts) {
-			const language = script.type.replace("tp/", "");
+			const language = componentScriptLanguage(this, script, this.language);
 			const content = dedent(script.textContent ?? "");
 			if (MARKUP_LANGUAGES.includes(language as MarkupLanguage)) {
 				codeCell = null;
@@ -562,7 +586,10 @@ export class TpNotebook extends TpBase {
 		this.previewing = false;
 		const root = document.createElement("section");
 		root.setAttribute("data-tp-notebook-root", "");
-		const toolbar = document.createElement("div");
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.classList.add("tp-toolbar-embedded");
+		toolbar.setAttribute("role", "toolbar");
+		toolbar.setAttribute("aria-label", "Notebook controls");
 		toolbar.setAttribute("data-tp-notebook-toolbar", "");
 		const title = document.createElement("span");
 		title.setAttribute("data-tp-notebook-title", "");
@@ -572,7 +599,7 @@ export class TpNotebook extends TpBase {
 			const componentIcon = document.createElement("tp-icon");
 			componentIcon.setAttribute("library", "components");
 			componentIcon.setAttribute("name", this.localName.replace(/^tp-/, ""));
-			componentIcon.setAttribute("size", "1.75em");
+			componentIcon.setAttribute("size", "var(--tp-notebook-title-icon-size)");
 			componentIcon.setAttribute("aria-hidden", "true");
 			title.append(componentIcon);
 		}
@@ -622,7 +649,7 @@ export class TpNotebook extends TpBase {
 		};
 		dropdown.setAttribute("anchor", `#${anchorId}`);
 		dropdown.setAttribute("placement", "bottom");
-		dropdown.setAttribute("offset", "4px");
+		dropdown.setAttribute("offset", "var(--tp-notebook-menu-offset)");
 		dropdown.setAttribute("outside-click", "");
 		dropdown.setAttribute("data-tp-notebook-files-menu", "");
 		const list = document.createElement("ul");
@@ -695,7 +722,7 @@ export class TpNotebook extends TpBase {
 			data.name?.trim() || file.name.replace(/\.json$/i, "") || "notebook";
 		this.fileHandle = null;
 		this.selectedIndex = this.cells.length > 0 ? 0 : -1;
-		this.renderCells();
+		this.render();
 		this.dispatchEvent(
 			new CustomEvent("tp-notebook-load", {
 				bubbles: true,
@@ -733,7 +760,7 @@ export class TpNotebook extends TpBase {
 			data.name?.trim() || file.name.replace(/\.html?$/i, "") || "notebook";
 		this.fileHandle = null;
 		this.selectedIndex = this.cells.length > 0 ? 0 : -1;
-		this.renderCells();
+		this.render();
 		this.dispatchEvent(
 			new CustomEvent("tp-notebook-load", {
 				bubbles: true,
@@ -1022,21 +1049,21 @@ ${bodyOpening}
 				"data-tp-notebook-preview",
 			);
 			this.updatePreviewButton();
-			this.renderCells();
+			this.render();
 			return;
 		}
 
 		this.captureAllCells();
 		this.previewing = true;
-		this.viewerObservers.forEach((observer) => {
+		for (const observer of this.viewerObservers) {
 			observer.disconnect();
-		});
+		}
 		this.viewerObservers = [];
 		const preview = document.createElement("section");
 		preview.setAttribute("data-tp-notebook-preview-content", "");
-		this.cells.forEach((cell, index) => {
+		for (const [index, cell] of this.cells.entries()) {
 			preview.append(this.createRenderedCell(cell, index));
-		});
+		}
 		this.cellsEl.replaceChildren(preview);
 		this.querySelector("[data-tp-notebook-root]")?.setAttribute(
 			"data-tp-notebook-preview",
@@ -1159,12 +1186,12 @@ ${bodyOpening}
 		const add = group.querySelector("[data-action]");
 		add?.setAttribute("label", `Add ${language} block`);
 		add?.setAttribute("title", `Add ${language} block`);
-		menu.querySelectorAll<HTMLElement>("[data-language]").forEach((item) => {
+		for (const item of menu.querySelectorAll<HTMLElement>("[data-language]")) {
 			const selected = item.dataset.language === language;
 			item.setAttribute("aria-current", String(selected));
 			const check = item.querySelector<HTMLElement>("[data-language-check]");
 			if (check) check.style.visibility = selected ? "visible" : "hidden";
-		});
+		}
 	}
 
 	private languageMenu(anchorId: string, programming = false): HTMLElement {
@@ -1173,7 +1200,7 @@ ${bodyOpening}
 		};
 		dropdown.setAttribute("anchor", `#${anchorId}`);
 		dropdown.setAttribute("placement", "bottom");
-		dropdown.setAttribute("offset", "4px");
+		dropdown.setAttribute("offset", "var(--tp-notebook-menu-offset)");
 		dropdown.setAttribute("outside-click", "");
 		dropdown.setAttribute(
 			"data-tp-notebook-language-menu",
@@ -1188,7 +1215,7 @@ ${bodyOpening}
 			const icon = document.createElement("tp-icon");
 			icon.setAttribute("library", "languages");
 			icon.setAttribute("name", LANGUAGE_ICONS[language]);
-			icon.setAttribute("size", "1.25em");
+			icon.setAttribute("size", "var(--tp-notebook-language-icon-size)");
 			icon.setAttribute("aria-hidden", "true");
 			const label = document.createElement("span");
 			label.textContent = language;
@@ -1228,13 +1255,13 @@ ${bodyOpening}
 		const languageIcon = document.createElement("tp-icon");
 		languageIcon.setAttribute("library", "languages");
 		languageIcon.setAttribute("name", LANGUAGE_ICONS[this.language]);
-		languageIcon.setAttribute("size", "1.25em");
+		languageIcon.setAttribute("size", "var(--tp-notebook-language-icon-size)");
 		languageIcon.setAttribute("aria-hidden", "true");
 		const label = document.createElement("span");
 		label.textContent = LANGUAGE_LABELS[this.language];
 		const plus = document.createElement("tp-icon");
 		plus.setAttribute("name", "plus");
-		plus.setAttribute("size", "1.25rem");
+		plus.setAttribute("size", "var(--tp-notebook-add-icon-size)");
 		plus.setAttribute("aria-hidden", "true");
 		button.append(languageIcon, label, plus);
 		return button;
@@ -1250,11 +1277,11 @@ ${bodyOpening}
 		return button;
 	}
 
-	private renderCells(): void {
+	protected override render(): void {
 		if (this.cellsEl === null) return;
-		this.viewerObservers.forEach((observer) => {
+		for (const observer of this.viewerObservers) {
 			observer.disconnect();
-		});
+		}
 		this.viewerObservers = [];
 		this.cellsEl.replaceChildren();
 		if (this.cells.length === 0) {
@@ -1265,9 +1292,9 @@ ${bodyOpening}
 			this.syncSelection();
 			return;
 		}
-		this.cells.forEach((cell, index) => {
+		for (const [index, cell] of this.cells.entries()) {
 			this.cellsEl?.append(this.renderCell(cell, index));
-		});
+		}
 		this.syncSelection();
 	}
 
@@ -1343,17 +1370,15 @@ ${bodyOpening}
 		let observer: MutationObserver;
 		const sync = (): void => {
 			const editors = viewer.querySelectorAll<HTMLElement>("tp-code-editor");
-			editors.forEach((editor) => {
+			for (const editor of editors) {
 				editor.toggleAttribute("readonly", this.readonly);
-			});
+			}
 			this.syncEditorToolbarButton();
-			viewer
-				.querySelectorAll<HTMLElement>(
-					'[data-role="reset"], [data-tp-playground-reset]',
-				)
-				.forEach((button) => {
-					button.toggleAttribute("disabled", this.readonly);
-				});
+			for (const button of viewer.querySelectorAll<HTMLElement>(
+				'[data-role="reset"], [data-tp-playground-reset]',
+			)) {
+				button.toggleAttribute("disabled", this.readonly);
+			}
 			if (!sourceOpened) {
 				const sourceButton = viewer.querySelector<HTMLElement>(
 					'[data-role="toggle-source"][aria-pressed="false"], [data-tp-programming-viewer-code][aria-pressed="false"]',
@@ -1416,9 +1441,9 @@ ${bodyOpening}
 				selected?.querySelectorAll<HTMLElement>("tp-code-editor") ?? [],
 			);
 			const next = !editors.some((editor) => editor.hasAttribute("toolbar"));
-			editors.forEach((editor) => {
+			for (const editor of editors) {
 				editor.toggleAttribute("toolbar", next);
-			});
+			}
 			this.querySelector<HTMLElement>(
 				'[data-action="editor-toolbar"]',
 			)?.setAttribute("aria-pressed", String(next));
@@ -1465,7 +1490,7 @@ ${bodyOpening}
 				this.selectedIndex = index + 1;
 		}
 		if (!["run-all", "preview"].includes(action)) {
-			this.renderCells();
+			this.render();
 			this.emitChange();
 		}
 	}
@@ -1491,7 +1516,7 @@ ${bodyOpening}
 			this.selectedIndex < 0 ? this.cells.length : this.selectedIndex + 1;
 		this.cells.splice(insertionIndex, 0, cell);
 		this.selectedIndex = insertionIndex;
-		this.renderCells();
+		this.render();
 		this.emitChange();
 	}
 
@@ -1506,13 +1531,13 @@ ${bodyOpening}
 	}
 
 	private syncSelection(): void {
-		this.querySelectorAll<HTMLElement>("[data-tp-notebook-cell]").forEach(
-			(cell, index) => {
-				const selected = index === this.selectedIndex;
-				cell.toggleAttribute("data-selected", selected);
-				cell.toggleAttribute("aria-current", selected);
-			},
-		);
+		for (const [index, cell] of this.querySelectorAll<HTMLElement>(
+			"[data-tp-notebook-cell]",
+		).entries()) {
+			const selected = index === this.selectedIndex;
+			cell.toggleAttribute("data-selected", selected);
+			cell.toggleAttribute("aria-current", selected);
+		}
 		const states: Record<string, boolean> = {
 			up: this.previewing || this.readonly || this.selectedIndex <= 0,
 			down:
@@ -1530,16 +1555,16 @@ ${bodyOpening}
 				`[data-tp-notebook-toolbar] [data-action="${action}"]`,
 			)?.toggleAttribute("disabled", disabled);
 		}
-		this.querySelectorAll<HTMLElement>(
+		for (const button of this.querySelectorAll<HTMLElement>(
 			'[data-tp-dropdown-target$="-markup-menu"], [data-tp-dropdown-target$="-language-menu"]',
-		).forEach((button) => {
+		)) {
 			button.toggleAttribute("disabled", this.previewing || this.readonly);
-		});
-		this.querySelectorAll<HTMLElement>(
+		}
+		for (const button of this.querySelectorAll<HTMLElement>(
 			'[data-action="add-language"], [data-action="add-markup"]',
-		).forEach((button) => {
+		)) {
 			button.toggleAttribute("disabled", this.previewing || this.readonly);
-		});
+		}
 		this.syncReadonly();
 		this.syncEditorToolbarButton();
 	}
@@ -1562,19 +1587,19 @@ ${bodyOpening}
 	}
 
 	private syncReadonly(): void {
-		this.querySelectorAll<HTMLElement>(
+		for (const viewer of this.querySelectorAll<HTMLElement>(
 			"[data-tp-notebook-cell-body] > *",
-		).forEach((viewer) => {
+		)) {
 			viewer.toggleAttribute("readonly", this.readonly);
-		});
-		this.querySelectorAll<HTMLElement>("tp-code-editor").forEach((editor) => {
+		}
+		for (const editor of this.querySelectorAll<HTMLElement>("tp-code-editor")) {
 			editor.toggleAttribute("readonly", this.readonly);
-		});
-		this.querySelectorAll<HTMLElement>(
+		}
+		for (const button of this.querySelectorAll<HTMLElement>(
 			'[data-role="reset"], [data-tp-playground-reset]',
-		).forEach((button) => {
+		)) {
 			button.toggleAttribute("disabled", this.readonly);
-		});
+		}
 	}
 
 	private captureAllCells(): void {
@@ -1582,9 +1607,9 @@ ${bodyOpening}
 			? this.cellsEl?.querySelector("[data-tp-notebook-preview-content]")
 					?.children
 			: this.cellsEl?.children;
-		Array.from(cells ?? []).forEach((element, index) => {
+		for (const [index, element] of Array.from(cells ?? []).entries()) {
 			this.captureCell(index, element as HTMLElement);
-		});
+		}
 	}
 
 	private captureCell(index: number, element: HTMLElement | null): void {
@@ -1624,7 +1649,7 @@ ${bodyOpening}
 		if (cell.type === "markup")
 			cell.content = editors[0]?.getValue() ?? cell.content ?? "";
 		else
-			cell.files?.forEach((file, fileIndex) => {
+			for (const [fileIndex, file] of (cell.files ?? []).entries()) {
 				const filename = file.filename?.replace(/^\//, "");
 				const editor = filename
 					? editors.find(
@@ -1634,7 +1659,7 @@ ${bodyOpening}
 						)
 					: editors[fileIndex];
 				if (editor) file.content = editor.getValue();
-			});
+			}
 	}
 
 	private emitChange(): void {

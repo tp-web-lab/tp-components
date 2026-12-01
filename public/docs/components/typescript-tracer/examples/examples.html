@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-typescript-tracer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Record the nested arrays, follow the two arrows to shared and observe push(5) updating the shared object.">
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/nested-arrays.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/typescript/typescript.js";
       import "/components/typescript-tracer/typescript-tracer.js";
@@ -19,53 +19,53 @@
       </script>
     </div>
 
-    <div role="example" label="Subexpressions on one line">
+    <div role="example" label="Subexpressions on one line" data-description="Record execution, then use Next and Previous to follow the two additions and their multiplication on the same source line. The output is 30; consecutive snapshots with unchanged highlighted source and visible state are grouped, including after Save trace and Load trace.">
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/same-line.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Recursion">
+    <div role="example" label="Recursion" data-description="Record factorial(5), inspect the five call frames and follow return values up to 120.">
       <p>Record factorial(5), inspect the five call frames and follow return values up to 120.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/recursion.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Independent closures">
+    <div role="example" label="Independent closures" data-description="Follow count in the two captured makeCounter environments. The first counter returns 1 then 2; the second returns 1.">
       <p>Follow count in the two captured makeCounter environments. The first counter returns 1 then 2; the second returns 1.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/closures.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Class and shared instance">
+    <div role="example" label="Class and shared instance" data-description="Follow this.value from 3 to 4 and check that counter and alias point to the same instance. The output is 4, 4, true.">
       <p>Follow this.value from 3 to 4 and check that counter and alias point to the same instance. The output is 4, 4, true.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/classes.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Inheritance and super">
+    <div role="example" label="Inheritance and super" data-description="Follow StepCounter extending Counter, the super(value) constructor call and the overridden increment method calling super.increment(). Inspect the same instance through both classes; the output is 5, 7, true.">
       <p>Follow StepCounter extending Counter, the super(value) constructor call and the overridden increment method calling super.increment(). Inspect the same instance through both classes; the output is 5, 7, true.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/inheritance.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Caught exception">
+    <div role="example" label="Caught exception" data-description="Follow the exception from divide into catch, then continue through finally. The error event uses the danger color and execution continues.">
       <p>Follow the exception from divide into catch, then continue through finally. The error event uses the danger color and execution continues.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/caught-exception.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Uncaught exception">
+    <div role="example" label="Uncaught exception" data-description="Inspect the TypeError and its call stack. Recording ends at the error; previous steps remain available.">
       <p>Inspect the TypeError and its call stack. Recording ends at the error; previous steps remain available.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/uncaught-exception.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Loop and local variables">
+    <div role="example" label="Loop and local variables" data-description="Step through the loop to inspect n and the growing squares array. The final output contains 1, 4, 9 and 16.">
       <p>Step through the loop to inspect n and the growing squares array. The final output contains 1, 4, 9 and 16.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/loops.ts"></tp-typescript-tracer>
     </div>
 
-    <div role="example" label="Replay a saved trace">
+    <div role="example" label="Replay a saved trace" data-description="Navigate the nested-arrays recording without executing the program. Save trace and Load trace let you save and reopen the complete JSON recording.">
       <tp-typescript-tracer trace="/docs/components/typescript-tracer/examples/nested-arrays.trace.json"></tp-typescript-tracer>
     </div>
-    <div role="example" label="Nested calls and a separate query">
+    <div role="example" label="Nested calls and a separate query" data-description="Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.">
       <p>Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/nested-calls.ts" query="console.log(fact(4));"></tp-typescript-tracer>
     </div>
-    <div role="example" label="Constant expressions and intermediate values">
+    <div role="example" label="Constant expressions and intermediate values" data-description="Record execution and use Next to follow the highlighted operations and their Expression value until the result is 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running the program again.">
       <p>Record execution and use Next to follow the highlighted operations and their Expression value until the result is 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running the program again.</p>
       <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/constant-expressions.ts"></tp-typescript-tracer>
     </div>

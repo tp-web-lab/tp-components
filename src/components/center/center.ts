@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./center.css?inline";
 
 /**
@@ -35,14 +35,11 @@ import style from "./center.css?inline";
  *       <tp-box>Centered content</tp-box>
  *     </tp-center>
  */
-export class TpCenter extends TpBase {
-	/**
-	 * Identifier of the global stylesheet injected once for all center instances.
-	 *
-	 * @summary Global style element identifier.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-center-styles";
+export class TpCenter extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-center-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Attributes observed by `<tp-center>`.
@@ -134,8 +131,7 @@ export class TpCenter extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
@@ -145,7 +141,7 @@ export class TpCenter extends TpBase {
 	 * @internal
 	 */
 	protected attributeChangedCallback(): void {
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
@@ -158,19 +154,7 @@ export class TpCenter extends TpBase {
 		super.connectedCallback();
 	}
 
-	private ensureStyles(): void {
-		if (document.getElementById(TpCenter.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpCenter.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
-	}
-
-	private updateStyles(): void {
+	protected override render(): void {
 		this.style.maxInlineSize = this.maxInlineSize;
 		this.style.textAlign = this.centerText ? "center" : "";
 

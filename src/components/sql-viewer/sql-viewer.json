@@ -75,6 +75,11 @@
       "description": "Returns an independent copy of the current project and its files."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importProject(): Promise<void>",
       "inherited": true,
       "description": "Opens a JSON project chooser and replaces the current project with the selected project."
@@ -183,16 +188,69 @@
   "events": [
     {
       "name": "tp-playground-repository-load",
+      "emitted": false,
       "description": "Emitted after a project configured with `repository` has loaded.",
       "detail": "{ repository: string; project: TpProject }"
     },
     {
       "name": "tp-playground-src-load",
+      "emitted": false,
       "description": "Emitted after a project configured with `src` has loaded.",
       "detail": "{ src: string; project: TpProject }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-filesystem-bg",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Background of the playground file browser."
+    },
+    {
+      "name": "--tp-sql-playground-help-icon-size",
+      "default": "1em",
+      "description": "Size of the language help icon."
+    },
+    {
+      "name": "--tp-sql-playground-sidebar-position",
+      "default": "30%",
+      "description": "Initial file panel width as a percentage of the layout."
+    },
+    {
+      "name": "--tp-sql-playground-workspace-gap",
+      "default": "0.75rem",
+      "description": "Space between workspace panels."
+    },
+    {
+      "name": "--tp-sql-playground-workspace-threshold",
+      "default": "52rem",
+      "description": "Width below which the workspace stacks."
+    },
+    {
+      "name": "--tp-sql-viewer-language-icon-size",
+      "default": "1.5em",
+      "description": "Size of the language icon in the viewer toolbar."
+    },
+    {
+      "name": "--tp-sql-viewer-panel-gap",
+      "default": "0",
+      "description": "Space between viewer panels."
+    },
+    {
+      "name": "--tp-sql-viewer-panel-threshold",
+      "default": "60rem",
+      "description": "Width below which viewer panels stack."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-sql-playground",

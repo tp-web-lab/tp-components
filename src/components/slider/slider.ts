@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./slider.css?inline";
 
 /**
@@ -20,13 +20,16 @@ import style from "./slider.css?inline";
  * - `scrollback-thumb-color`
  * @summary Arranges content in a horizontally or vertically scrollable strip.
  * @tagname tp-slider
+ * @cssprop --tp-slider-scrollbar-size Thickness of the scrollbar.
+ * @cssprop --tp-slider-scrollbar-track-color Background of the scrollbar track.
+ * @cssprop --tp-slider-scrollbar-thumb-color Fill color of the scrollbar thumb.
  * @attr {"horizontal" | "vertical"} orientation = "horizontal" - Scrolling direction. Vertical sliders need a bounded slider-height.
  * @attr {string} gap = "1rem" - Gap between items, using --tp-slider-gap when absent.
  * @attr {string} item-width = "auto" - Preferred width of non-image items. By default, each item uses its own width or content-based size.
  * @attr {string} slider-height = "auto" - Height of the scrolling area. By default, follows the content height.
  * @attr {boolean} scrollbar = false - Shows the scrollbar when present and hides it when absent, regardless of the attribute's text value.
- * @attr {string} scrollbar-track-color = "transparent" - Scrollbar track color, using --tp-scrollbar-track-color when absent.
- * @attr {string} scrollback-thumb-color = "var(--tp-neutral-fill-mid)" - Scrollbar thumb color, using --tp-scrollbar-thumb-color when absent. Defaults to the theme's neutral scrollbar color.
+ * @attr {string} scrollbar-track-color = "transparent" - Scrollbar track color, using --tp-slider-scrollbar-track-color when absent.
+ * @attr {string} scrollback-thumb-color = "var(--tp-neutral-fill-mid)" - Scrollbar thumb color, using --tp-slider-scrollbar-thumb-color when absent. Defaults to the theme's neutral scrollbar color.
  * @keyboard {Tab} Moves focus to the slider, then to its focusable children.
  * @keyboard {ArrowLeft / ArrowRight} Scrolls the focused slider left or right by 80% of its visible width.
  * @keyboard {ArrowUp / ArrowDown} Scrolls the focused vertical slider up or down by 80% of its visible height.
@@ -41,8 +44,11 @@ import style from "./slider.css?inline";
  *   </tp-slider>
  * </tp-box>
  */
-export class TpSlider extends TpBase {
-	private static readonly styleId = "tp-slider-styles";
+export class TpSlider extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-slider-styles",
+		cssText: style,
+	};
 
 	private resizeObserver: ResizeObserver | null = null;
 	private mutationObserver: MutationObserver | null = null;
@@ -208,8 +214,7 @@ export class TpSlider extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 		this.updateOverflowState();
 		this.observeLayout();
 		if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
@@ -218,7 +223,7 @@ export class TpSlider extends TpBase {
 	}
 
 	protected attributeChangedCallback(): void {
-		this.updateStyles();
+		this.render();
 		this.updateOverflowState();
 	}
 
@@ -229,17 +234,6 @@ export class TpSlider extends TpBase {
 		this.mutationObserver?.disconnect();
 		this.mutationObserver = null;
 		this.removeEventListener("scroll", this.handleScroll);
-	}
-
-	private ensureStyles(): void {
-		if (document.getElementById(TpSlider.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpSlider.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	private observeLayout(): void {
@@ -260,7 +254,7 @@ export class TpSlider extends TpBase {
 		});
 	}
 
-	private updateStyles(): void {
+	protected override render(): void {
 		if (this.sliderHeight === "") {
 			this.style.removeProperty("block-size");
 		} else {
@@ -280,19 +274,19 @@ export class TpSlider extends TpBase {
 		}
 
 		if (this.scrollbarTrackColor === "") {
-			this.style.removeProperty("--tp-scrollbar-track-color");
+			this.style.removeProperty("--tp-slider-scrollbar-track-color");
 		} else {
 			this.style.setProperty(
-				"--tp-scrollbar-track-color",
+				"--tp-slider-scrollbar-track-color",
 				this.scrollbarTrackColor,
 			);
 		}
 
 		if (this.scrollbackThumbColor === "") {
-			this.style.removeProperty("--tp-scrollbar-thumb-color");
+			this.style.removeProperty("--tp-slider-scrollbar-thumb-color");
 		} else {
 			this.style.setProperty(
-				"--tp-scrollbar-thumb-color",
+				"--tp-slider-scrollbar-thumb-color",
 				this.scrollbackThumbColor,
 			);
 		}

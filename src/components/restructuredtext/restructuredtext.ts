@@ -1,5 +1,7 @@
 import { reportToolLoaded } from "@tp/tp-utilities";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/restructuredtext
  * @summary reStructuredText rendering component.
@@ -38,7 +40,7 @@ import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./restructuredtext.css?inline";
 
 const STYLE_ID = "tp-restructuredtext-styles";
@@ -214,7 +216,7 @@ function loadHighlightJs(ownerDocument: Document): Promise<HighlightJsApi> {
  * @event tp-restructuredtext-rendered Emitted after conversion completes.
  * @eventdetail tp-restructuredtext-rendered void
  * @event tp-restructuredtext-doctest Emitted after the document doctests have run.
- * @eventdetail tp-restructuredtext-doctest TpRestructuredTextDoctestResult
+ * @eventdetail tp-restructuredtext-doctest { attempted: number; passed: number; failed: number; blocks: { index: number; attempted: number; passed: number; failed: number; output: string }[] }
  * @example
  * <tp-restructuredtext>
  *   <script type="tp/restructuredtext">
@@ -222,7 +224,12 @@ function loadHighlightJs(ownerDocument: Document): Promise<HighlightJsApi> {
  *   </script>
  * </tp-restructuredtext>
  */
-export class TpRestructuredText extends TpBase {
+export class TpRestructuredText extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	/** Attributes that trigger a new source load and conversion. */
 	public static get observedAttributes(): string[] {
 		return ["src", "doctest"];
@@ -231,7 +238,7 @@ export class TpRestructuredText extends TpBase {
 	private readonly outputElement = document.createElement("div");
 	private renderToken = 0;
 	private readonly pendingVisibility = new DeferredVisibility(this, () => {
-		void this.renderRestructuredText();
+		void this.render();
 	});
 
 	public disconnectedCallback(): void {
@@ -245,13 +252,12 @@ export class TpRestructuredText extends TpBase {
 		this.classList.add("tp-restructuredtext");
 		this.outputElement.className = "tp-restructuredtext-output";
 		this.inlineSourceSnapshot = this.readInlineSource();
-		this.ensureGlobalStyle(STYLE_ID, style);
 		this.replaceChildren(this.outputElement);
-		void this.renderRestructuredText();
+		void this.render();
 	}
 
 	protected attributeChangedCallback(): void {
-		if (this.isConnected) void this.renderRestructuredText();
+		if (this.isConnected) void this.render();
 	}
 
 	/**
@@ -279,7 +285,7 @@ export class TpRestructuredText extends TpBase {
 		this.toggleAttribute("doctest", value);
 	}
 
-	private async renderRestructuredText(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const token = ++this.renderToken;
 		await Promise.resolve();
 		if (token !== this.renderToken || !this.isConnected) return;
@@ -366,7 +372,9 @@ export class TpRestructuredText extends TpBase {
 		}
 
 		const currentUrl = resolveComponentSourceUrl(this, rawSrc);
-		const response = await fetch(currentUrl.href, { cache: "no-store" });
+		const response = await fetchSourceFile(currentUrl.href, {
+			cache: "no-store",
+		});
 		if (!response.ok) {
 			throw new Error(
 				`Unable to load reStructuredText file: ${currentUrl.pathname} (${String(response.status)})`,
@@ -377,7 +385,7 @@ export class TpRestructuredText extends TpBase {
 
 	private readInlineSource(): string {
 		const script = this.querySelector(
-			':scope > script[type="tp/restructuredtext"]',
+			componentScriptSelector(this, "tp/restructuredtext"),
 		);
 		if (script instanceof HTMLScriptElement && script.textContent !== null) {
 			return dedentRestructuredTextSource(script.textContent);

@@ -3,6 +3,8 @@
  * @summary Shared project loading helpers for playground components.
  */
 
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { z } from "zod";
 
 import type { TpFile } from "../filesystem/filesystem.types.js";
@@ -54,7 +56,7 @@ function toProjectPath(path: string): string {
 }
 
 async function fetchJson(url: string): Promise<unknown> {
-	const response = await fetch(url, { cache: "no-store" });
+	const response = await fetchSourceFile(url, { cache: "no-store" });
 
 	if (!response.ok) {
 		throw new Error(`Unable to load JSON: ${url} (${String(response.status)})`);
@@ -73,7 +75,7 @@ async function fetchJson(url: string): Promise<unknown> {
 }
 
 async function fetchText(url: string): Promise<string> {
-	const response = await fetch(url, { cache: "no-store" });
+	const response = await fetchSourceFile(url, { cache: "no-store" });
 
 	if (!response.ok) {
 		throw new Error(`Unable to load file: ${url} (${String(response.status)})`);
@@ -103,9 +105,11 @@ export async function loadPlaygroundProjectJson(
 export function readInlinePlaygroundProjectJson(
 	host: ParentNode,
 ): TpPlaygroundProjectData | null {
-	const script = host.querySelector<HTMLScriptElement>(
-		':scope > script[type="tp/json"]',
-	);
+	const script =
+		host.querySelector<HTMLScriptElement>(':scope > script[type="tp/json"]') ??
+		(host instanceof Element
+			? host.querySelector<HTMLScriptElement>(componentScriptSelector(host))
+			: null);
 
 	if (script === null) {
 		return null;
@@ -116,7 +120,19 @@ export function readInlinePlaygroundProjectJson(
 		return null;
 	}
 
-	return parsePlaygroundProjectJson(JSON.parse(source));
+	if (script.type === "tp/json")
+		return parsePlaygroundProjectJson(JSON.parse(source));
+	// Named scripts may contain either native source or a complete project.
+	if (!source.startsWith("{")) return null;
+	let data: unknown;
+	try {
+		data = JSON.parse(source);
+	} catch {
+		return null;
+	}
+	return data && typeof data === "object" && "files" in data
+		? parsePlaygroundProjectJson(data)
+		: null;
 }
 
 export async function loadPlaygroundRepository(

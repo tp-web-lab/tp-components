@@ -21,11 +21,9 @@ it("includes the self-contained example viewers without nesting another viewer",
 		"public/docs/components/lsystem/index.md",
 		"utf8",
 	);
-	["html", "adoc", "md", "rst"].forEach((extension) => {
-		expect(documentation).toContain(
-			`::include{examples/examples.${extension}}`,
-		);
-	});
+	expect(documentation).toContain(
+		'::: tp-markup-converter { lite src="/docs/components/lsystem/examples/examples.html" }',
+	);
 	expect(documentation).not.toMatch(
 		/<tp-[\w-]*viewer\s+src="examples\/examples\./,
 	);

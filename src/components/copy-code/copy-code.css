@@ -18,8 +18,8 @@ tp-copy-code [data-tp-copy-code-animation] {
 }
 
 tp-copy-code [data-tp-copy-code-icon] {
-  --tp-button-success: var(--tp-copy-code-success-color, var(--tp-success-text-colorful));
-  --tp-button-danger: var(--tp-copy-code-error-color, var(--tp-danger-text-colorful));
+  --tp-icon-button-success: var(--tp-copy-code-success-color, var(--tp-success-text-colorful));
+  --tp-icon-button-danger: var(--tp-copy-code-error-color, var(--tp-danger-text-colorful));
 }
 
 pre.tp-code-block-copy {

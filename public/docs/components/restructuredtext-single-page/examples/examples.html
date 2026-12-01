@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-restructuredtext-single-page" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the rendered restructuredtext document. The toolbar is hidden unless explicitly enabled.">
       <tp-restructuredtext-single-page>
         <script type="tp/restructuredtext">
       A short guide
@@ -17,7 +17,7 @@
       </tp-restructuredtext-single-page>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/restructuredtext/restructuredtext.js";
       import "/components/restructuredtext-single-page/restructuredtext-single-page.js";

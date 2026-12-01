@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-prolog" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Enter color(X). and use Next solution or ; to enumerate red, green and blue. Assert a new fact and query it again to observe the persistent session.">
       <tp-prolog>
         <script type="tp/prolog">
           color(red).
@@ -10,7 +10,7 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/prolog/prolog.js";
 
@@ -30,7 +30,7 @@
       </script>
     </div>
 
-    <div role="example" label="Integer constraints">
+    <div role="example" label="Integer constraints" data-description="Enter digit(X). to inspect its residual constraint, then digit(X), labeling([], [X]). to enumerate 1, 2 and 3. Accept the current answer before submitting another query.">
       <tp-prolog query="digit(X), labeling([], [X]).">
         <script type="tp/prolog">
           :- use_module(library(clpfd)).
@@ -40,11 +40,11 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="External Prolog file">
+    <div role="example" label="External Prolog file" data-description="Open colors.pl with Edit source, then run color(X). or warm(X). Apply an edit to test the modified program; Reset restores the loaded file.">
       <tp-prolog src="/docs/components/prolog/examples/colors.pl"></tp-prolog>
     </div>
 
-    <div role="example" label="DOM elements and click events">
+    <div role="example" label="DOM elements and click events" data-description="Click Run, then click the generated button to update the paragraph from Prolog. The dom library loads automatically on first use; inspect its check in the libraries menu, or load it explicitly there before running the query.">
       <p>Click Run to execute the prefilled <code>setup_dom.</code> query, then click the generated button. SWI-Prolog automatically loads <code>dom</code> when append_html/2 or bind/4 is first used. Open the SWI-Prolog libraries menu afterward to see its check; loading dom there beforehand is optional.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="setup_dom."></tp-textfield>
       <script type="module">
@@ -72,7 +72,7 @@
       <div id="prolog-dom-demo" aria-live="polite"></div>
     </div>
 
-    <div role="example" label="Library aggregate: Aggregate values">
+    <div role="example" label="Library aggregate: Aggregate values" data-description="Click Run directly without loading a library from the menu (expected: `Total = 100`). Totals the two salaries.">
       <p>Click Run directly. SWI-Prolog loads aggregate automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="aggregate_all(sum(Amount), salary(_, Amount), Total)."></tp-textfield>
       <p>Expected: <code>Total = 100</code>. Totals the two salaries.</p>
@@ -84,7 +84,7 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Library apply: Map a predicate">
+    <div role="example" label="Library apply: Map a predicate" data-description="Click Run directly without loading a library from the menu (expected: `Doubles = [2,4,6]`). Applies double/2 to every list item.">
       <p>Click Run directly. SWI-Prolog loads apply automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="maplist(double, [1, 2, 3], Doubles)."></tp-textfield>
       <p>Expected: <code>Doubles = [2,4,6]</code>. Applies double/2 to every list item.</p>
@@ -95,7 +95,7 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Library assoc: Key-value associations">
+    <div role="example" label="Library assoc: Key-value associations" data-description="Click Run directly without loading a library from the menu (expected: `Score = 42`). Builds an association tree and retrieves a value by key.">
       <p>Click Run directly. SWI-Prolog loads assoc automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="lookup_score(Score)."></tp-textfield>
       <p>Expected: <code>Score = 42</code>. Builds an association tree and retrieves a value by key.</p>
@@ -109,28 +109,28 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Library clpfd: Finite-domain constraints">
+    <div role="example" label="Library clpfd: Finite-domain constraints" data-description="Select **clpfd** in the SWI-Prolog libraries menu, then click Run (expected: `A = 1, B = 2`). Use Next solution to obtain A = 1, B = 3, then A = 2, B = 3.">
       <p>This example requires clpfd: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="[A, B] ins 1..3, A #&lt; B, all_distinct([A, B]), labeling([], [A, B])."></tp-textfield>
       <p>Expected: <code>A = 1, B = 2</code>. Use Next solution to obtain A = 1, B = 3, then A = 2, B = 3.</p>
       <tp-prolog query="[A, B] ins 1..3, A #&lt; B, all_distinct([A, B]), labeling([], [A, B])."></tp-prolog>
     </div>
 
-    <div role="example" label="Library clpq: Exact rational constraints">
+    <div role="example" label="Library clpq: Exact rational constraints" data-description="Select **clpq** in the SWI-Prolog libraries menu, then click Run (expected: `X = 1r2`). Solves an exact rational equation; 1r2 means one half. Use this independent interpreter rather than loading clpr in the same session.">
       <p>This example requires clpq: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="{X = 1/3 + 1/6}."></tp-textfield>
       <p>Expected: <code>X = 1r2</code>. Solves an exact rational equation; 1r2 means one half. Use this independent interpreter rather than loading clpr in the same session.</p>
       <tp-prolog query="{X = 1/3 + 1/6}."></tp-prolog>
     </div>
 
-    <div role="example" label="Library clpr: Real-number constraints">
+    <div role="example" label="Library clpr: Real-number constraints" data-description="Select **clpr** in the SWI-Prolog libraries menu, then click Run (expected: `X = 1.5`). Solves a real-number equation. Use this independent interpreter rather than loading clpq in the same session.">
       <p>This example requires clpr: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="{2 * X = 3}."></tp-textfield>
       <p>Expected: <code>X = 1.5</code>. Solves a real-number equation. Use this independent interpreter rather than loading clpq in the same session.</p>
       <tp-prolog query="{2 * X = 3}."></tp-prolog>
     </div>
 
-    <div role="example" label="Library dcg/basics: Parse an integer">
+    <div role="example" label="Library dcg/basics: Parse an integer" data-description="Select **dcg/basics** in the SWI-Prolog libraries menu, then click Run (expected: `Number = 42`). Parses text with the integer//1 grammar rule.">
       <p>This example requires dcg/basics: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="parse_number(&quot;42&quot;, Number)."></tp-textfield>
       <p>Expected: <code>Number = 42</code>. Parses text with the integer//1 grammar rule.</p>
@@ -143,14 +143,14 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Library dif: Disequality constraints">
+    <div role="example" label="Library dif: Disequality constraints" data-description="Click Run directly without loading a library from the menu (expected: `X = green`). Excludes red before X is known. Next solution produces X = blue.">
       <p>Click Run directly. SWI-Prolog loads dif automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="dif(X, red), member(X, [red, green, blue])."></tp-textfield>
       <p>Expected: <code>X = green</code>. Excludes red before X is known. Next solution produces X = blue.</p>
       <tp-prolog query="dif(X, red), member(X, [red, green, blue])."></tp-prolog>
     </div>
 
-    <div role="example" label="Library lists: Reverse a list">
+    <div role="example" label="Library lists: Reverse a list" data-description="Click Run directly without loading a library from the menu (expected: `Cities = [paris,lyon,nice], Return = [nice,lyon,paris]`). Reverses the route using reverse/2.">
       <p>Click Run directly. SWI-Prolog loads lists automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="route(Cities), reverse(Cities, Return)."></tp-textfield>
       <p>Expected: <code>Cities = [paris,lyon,nice], Return = [nice,lyon,paris]</code>. Reverses the route using reverse/2.</p>
@@ -161,21 +161,21 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Library ordsets: Union of ordered sets">
+    <div role="example" label="Library ordsets: Union of ordered sets" data-description="Click Run directly without loading a library from the menu (expected: `Colors = [blue,green,red]`). Combines sorted sets without duplicating red.">
       <p>Click Run directly. SWI-Prolog loads ordsets automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="ord_union([blue, red], [green, red], Colors)."></tp-textfield>
       <p>Expected: <code>Colors = [blue,green,red]</code>. Combines sorted sets without duplicating red.</p>
       <tp-prolog query="ord_union([blue, red], [green, red], Colors)."></tp-prolog>
     </div>
 
-    <div role="example" label="Library pairs: Group values by key">
+    <div role="example" label="Library pairs: Group values by key" data-description="Click Run directly without loading a library from the menu (expected: `Groups = [fruit-[apple,pear],vegetable-[carrot]]`). Groups consecutive pairs with the same key.">
       <p>Click Run directly. SWI-Prolog loads pairs automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="group_pairs_by_key([fruit-apple, fruit-pear, vegetable-carrot], Groups)."></tp-textfield>
       <p>Expected: <code>Groups = [fruit-[apple,pear],vegetable-[carrot]]</code>. Groups consecutive pairs with the same key.</p>
       <tp-prolog query="group_pairs_by_key([fruit-apple, fruit-pear, vegetable-carrot], Groups)."></tp-prolog>
     </div>
 
-    <div role="example" label="Library plunit: Unit tests">
+    <div role="example" label="Library plunit: Unit tests" data-description="Click Run to execute the two tests; the source already imports plunit. Both tests pass. Change the expected 4 to 5 in the source, click Run to see a failing test.">
       <p>Click Run directly. The source imports plunit before declaring the tests; no dropdown action is needed. Its check appears in the libraries menu after execution.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="run_tests(arithmetic)."></tp-textfield>
       <p>Expected: <code>true.</code>. Both tests pass. Change the expected 4 to 5 in the source, click Run to see a failing test.</p>
@@ -198,28 +198,28 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Library random: Roll a die">
+    <div role="example" label="Library random: Roll a die" data-description="Click Run directly without loading a library from the menu (expected: `Die = an integer from 1 to 6`). Run the query several times; results may repeat.">
       <p>Click Run directly. SWI-Prolog loads random automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="random_between(1, 6, Die)."></tp-textfield>
       <p>Expected: <code>Die = an integer from 1 to 6</code>. Run the query several times; results may repeat.</p>
       <tp-prolog query="random_between(1, 6, Die)."></tp-prolog>
     </div>
 
-    <div role="example" label="Library wasm: Call JavaScript">
+    <div role="example" label="Library wasm: Call JavaScript" data-description="Click Run directly without loading a library from the menu (expected: `Maximum = 7`). Calls JavaScript Math.max through the := operator. The runtime already loads wasm; its check appears after initialization.">
       <p>Click Run directly. The runtime provides wasm at initialization; no dropdown action is needed.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="Maximum := 'Math'.max(3, 7)."></tp-textfield>
       <p>Expected: <code>Maximum = 7</code>. Calls JavaScript Math.max through the := operator. The runtime already loads wasm; its check appears after initialization.</p>
       <tp-prolog query="Maximum := 'Math'.max(3, 7)."></tp-prolog>
     </div>
 
-    <div role="example" label="Library when: Delay a goal">
+    <div role="example" label="Library when: Delay a goal" data-description="Click Run directly without loading a library from the menu (expected: `X = 21, Y = 42`). Delays the multiplication until X has a value.">
       <p>Click Run directly. SWI-Prolog loads when automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.</p>
       <tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly copy-code value="when(nonvar(X), Y is X * 2), X = 21."></tp-textfield>
       <p>Expected: <code>X = 21, Y = 42</code>. Delays the multiplication until X has a value.</p>
       <tp-prolog query="when(nonvar(X), Y is X * 2), X = 21."></tp-prolog>
     </div>
 
-    <div role="example" label="Presentation modes and automatic reload">
+    <div role="example" label="Presentation modes and automatic reload" data-description="In each mode, run answer(X). to obtain X = 10, select Next solution for X = 20, then All solutions for X = 30. All solutions can also run the query directly. Change answer(10). to answer(100). and Run again to verify automatic reloading. The solution buttons remain visible in simple mode.">
       <p>Each interpreter has its own session. Default and lite show the normal controls; simple opens the editor and hides the header and welcome information. Prolog keeps its query buttons and Libraries dropdown, including Next solution, All solutions and Accept.</p>
       <p>In each mode, click Run to obtain X = 10, then Next solution to obtain X = 20, and All solutions to display the remaining answer, X = 30. Click All solutions again after the query has finished to display all three answers at once; Run is not required first. These buttons remain available in simple mode.</p>
       <p>In default and lite, open Edit source; simple already shows it. Change answer(10). to answer(100)., then click Run or press Return in the query field. The first answer becomes X = 100 and “> Program reloaded.” appears. Run again without editing: no new reload message appears. Shift+Return works too.</p>
@@ -249,7 +249,7 @@
       </tp-prolog>
     </div>
 
-    <div role="example" label="Execution trace drawer">
+    <div role="example" label="Execution trace drawer" data-description="With tracer enabled, open Trace execution to follow ancestor(ann, Who) in a drawer initially 75% wide. Edit the source or query and reopen it; the independent recording preserves the interpreter session and its pending solutions.">
       <tp-prolog tracer src="/docs/components/prolog-tracer/examples/family.pl" query="ancestor(ann, Who)."></tp-prolog>
     </div>
   </template>

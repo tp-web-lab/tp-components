@@ -1,6 +1,7 @@
 import { getCodeFromScript } from "../../utilities/code.js";
+import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { claimInterpreterEngineNotice } from "../../utilities/interpreter-engine-notice.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	releaseInterpreterScope,
 	scopedInterpreterEngine,
@@ -25,7 +26,12 @@ export interface InterpreterEngine {
 }
 let sequence = 0;
 /** Shared light-DOM interface and lifecycle for imperative language interpreters. */
-export abstract class TpInterpreter extends TpBase {
+export abstract class TpInterpreter extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-interpreter-style",
+		cssText: style,
+	};
+
 	protected abstract readonly language: string;
 	protected abstract readonly languageName: string;
 	protected abstract readonly extension: string;
@@ -96,7 +102,7 @@ export abstract class TpInterpreter extends TpBase {
 	set mode(value: "default" | "lite" | "simple") {
 		this.setAttribute("mode", value);
 	}
-	private updateMode(): void {
+	protected override render(): void {
 		if (!this.panel) return;
 		const simple = this.mode === "simple";
 		for (const node of this.panel.querySelectorAll<HTMLElement>(
@@ -121,7 +127,7 @@ export abstract class TpInterpreter extends TpBase {
 		return ["filename", "src", "query", "mode"];
 	}
 	protected attributeChangedCallback(name: string): void {
-		if (name === "mode") this.updateMode();
+		if (name === "mode") this.render();
 		if (name === "query" && this.input) this.input.value = this.query;
 		const label = this.panel?.querySelector("[data-interpreter-filename]");
 		if (label) label.textContent = this.filename;
@@ -129,14 +135,13 @@ export abstract class TpInterpreter extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-interpreter-style", style);
 		if (this.panel) return;
 		if (!this.id) this.id = `tp-interpreter-${++sequence}`;
 		this.panel = document.createElement("div");
 		this.panel.dataset.tpGenerated = "";
 		this.panel.className = "tp-interpreter-panel";
 		this.panel.innerHTML = `<tp-toolbar class="tp-interpreter-toolbar">
-   <span section="start" class="tp-interpreter-title"><tp-icon library="languages" name="file_type_${this.language}" size="1.5em"></tp-icon> ${this.languageName}</span>
+   <span section="start" class="tp-interpreter-title"><tp-icon library="languages" name="file_type_${this.language}" size="var(--${this.localName}-language-icon-size, 1.5em)"></tp-icon> ${this.languageName}</span>
    <span section="center" class="tp-interpreter-file" data-interpreter-filename></span>
    <tp-icon-button section="end" name="code" label="Edit source" data-command="edit" aria-expanded="false"></tp-icon-button>
    
@@ -159,7 +164,10 @@ export abstract class TpInterpreter extends TpBase {
 				this.query.includes("\n")
 			) {
 				this.input.multiline = true;
-				this.input.setAttribute("rows", "1");
+				this.input.setAttribute(
+					"rows",
+					initialIntegerAttribute(this, `--${this.localName}-query-rows`, 1),
+				);
 			}
 			this.input.value = this.query;
 		}
@@ -220,7 +228,7 @@ export abstract class TpInterpreter extends TpBase {
 			true,
 		);
 		this.greeting();
-		this.updateMode();
+		this.render();
 		if (this.eagerEngine && this.mode !== "simple")
 			void this.perform(async () => {
 				await this.runtime();
@@ -312,7 +320,7 @@ export abstract class TpInterpreter extends TpBase {
 			this.updateBusyControls();
 			if (this.modePending) {
 				this.modePending = false;
-				this.updateMode();
+				this.render();
 			}
 		}
 	}

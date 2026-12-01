@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-logigram" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Match three readers with their books and drinks using the triangular grid, and use Assist… → Show all incorrect boxes to verify the matches.">
       <tp-logigram label="The reading club">
         <dl>
           <dt>Prompt</dt>
@@ -34,7 +34,7 @@
       </tp-logigram>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/logigram/logigram.js";
 
@@ -249,7 +249,7 @@
       </script>
     </div>
 
-    <div role="example" label="Automatic exclusions">
+    <div role="example" label="Automatic exclusions" data-description="Solve the reading club puzzle across three matrices. Observe automatic exclusions and use Undo to reverse a move.">
       <tp-logigram label="The reading club" auto-exclude="">
         <dl>
           <dt>Prompt</dt>

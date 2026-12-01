@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-animation" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Watch shakeX play three times on load, with 1.2 seconds per cycle. Click the box to replay, or focus it and press Enter or Space.">
       <tp-animation in="shakeX" trigger="click" autoplay duration="1200ms" iterations="3">
         <tp-box>This box shakes three times on load. Click to replay.</tp-box>
       </tp-animation>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/animation/animation.js";
       import "/components/box/box.js";
@@ -31,7 +31,7 @@
       </script>
     </div>
 
-    <div role="example" label="Attention seekers">
+    <div role="example" label="Attention seekers" data-description="Click Bounce, Shake and Pulse to compare translation and scale; Pulse repeats three times.">
       <p>Click each box to compare three ways of drawing attention.</p>
       <tp-stack>
       <tp-animation in="bounce" trigger="click" duration="1200ms">
@@ -46,7 +46,7 @@
       </tp-stack>
     </div>
 
-    <div role="example" label="Directional entrances">
+    <div role="example" label="Directional entrances" data-description="Click the boxes to compare slideInLeft with bounceInDown. Each click replays the chosen entrance.">
       <p>Click each box to compare a sliding entrance with a bouncing entrance.</p>
       <tp-stack>
       <tp-animation in="slideInLeft" trigger="click" duration="1200ms">
@@ -58,7 +58,7 @@
       </tp-stack>
     </div>
 
-    <div role="example" label="Zoom and rotation">
+    <div role="example" label="Zoom and rotation" data-description="Compare zoomIn and rotateIn by clicking the boxes; observe scale, rotation and opacity changes.">
       <p>Click a box to play its entrance again.</p>
       <tp-stack>
       <tp-animation in="zoomIn" trigger="click" duration="1200ms">
@@ -70,14 +70,14 @@
       </tp-stack>
     </div>
 
-    <div role="example" label="Three-dimensional flip">
+    <div role="example" label="Three-dimensional flip" data-description="Hover over or focus the box to play flipInY. Leave and return to replay the vertical-axis flip.">
       <p>Hover over the box, or focus it with the keyboard, to flip it around its vertical axis. Leave and return to replay.</p>
       <tp-animation in="flipInY" trigger="hover" duration="1500ms">
         <tp-box>Flip in around the vertical axis.</tp-box>
       </tp-animation>
     </div>
 
-    <div role="example" label="Entrance and exit">
+    <div role="example" label="Entrance and exit" data-description="Use Enter or Exit, then Pause to freeze the movement and Resume to continue from the same position. Each animation lasts three seconds; Reset restores the original visible box.">
       <p>Use Enter or Exit, then Pause during the movement. Resume continues from the same position; Reset restores the box.</p>
       <tp-cluster>
         <tp-button id="animation-enter">Enter</tp-button>

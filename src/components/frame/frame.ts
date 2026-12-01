@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./frame.css?inline";
 
 /**
@@ -76,11 +76,11 @@ function parseAspectRatio(value: string): FrameAspectRatio | null {
  *   <img src="/docs/medias/logos/logo-tp.svg" alt="tp-components logo">
  * </tp-frame>
  */
-export class TpFrame extends TpBase {
-	/**
-	 * Identifiant de la feuille de styles globale injectée une seule fois.
-	 */
-	private static readonly styleId = "tp-frame-styles";
+export class TpFrame extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-frame-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Liste des attributs observés.
@@ -120,15 +120,14 @@ export class TpFrame extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
 	 * Réagit aux changements des attributs observés.
 	 */
 	protected attributeChangedCallback(): void {
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
@@ -138,27 +137,12 @@ export class TpFrame extends TpBase {
 	}
 
 	/**
-	 * Injecte la feuille de styles globale une seule fois.
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpFrame.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpFrame.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
-	}
-
-	/**
 	 * Met à jour les variables CSS de l'instance à partir de `aspect-ratio`.
 	 *
 	 * Si l'attribut est absent ou invalide, les variables CSS inline sont retirées
 	 * afin de laisser agir les valeurs par défaut définies dans la feuille CSS.
 	 */
-	private updateStyles(): void {
+	protected override render(): void {
 		const parsed = parseAspectRatio(this.getAttribute("aspect-ratio") ?? "");
 
 		if (parsed === null) {

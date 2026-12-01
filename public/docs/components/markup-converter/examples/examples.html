@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-markup-converter" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit a Markdown document containing a formula and an image in a table, choose Run and compare all five formats.">
       <tp-markup-converter><script type="tp/markdown">
       # Workshop
 
@@ -13,7 +13,7 @@
       </script></tp-markup-converter>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/markup-converter/markup-converter.js";
 
@@ -31,7 +31,7 @@
       </script>
     </div>
 
-    <div role="example" label="Markdown source">
+    <div role="example" label="Markdown source" data-description="Edit the source document, choose Run and compare the formula and image table across the five formats.">
       <tp-markup-converter><script type="tp/markdown">
       # Workshop
 
@@ -44,7 +44,7 @@
       </script></tp-markup-converter>
     </div>
 
-    <div role="example" label="HTML source">
+    <div role="example" label="HTML source" data-description="Edit the source document, choose Run and compare the formula and image table across the five formats.">
       <tp-markup-converter><script type="tp/html">
       <h1>Workshop</h1>
       <p>A <strong>practical</strong> introduction to markup.</p>
@@ -52,7 +52,7 @@
       </script></tp-markup-converter>
     </div>
 
-    <div role="example" label="AsciiDoc source">
+    <div role="example" label="AsciiDoc source" data-description="Edit the source document, choose Run and compare the formula and image table across the five formats.">
       <tp-markup-converter><script type="tp/asciidoc">
       = Workshop
       :showtitle:
@@ -68,7 +68,7 @@
       </script></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX source">
+    <div role="example" label="LaTeX source" data-description="Edit the source document, choose Run and compare the formula and image table across the five formats.">
       <tp-markup-converter><script type="tp/latex">
       \documentclass{article}
       \usepackage{graphicx}
@@ -86,7 +86,7 @@
       </script></tp-markup-converter>
     </div>
 
-    <div role="example" label="reStructuredText source">
+    <div role="example" label="reStructuredText source" data-description="Edit the source document, choose Run and compare the formula and image table across the five formats.">
       <tp-markup-converter><script type="tp/restructuredtext">
       Workshop
       ========
@@ -105,7 +105,7 @@
       </script></tp-markup-converter>
     </div>
 
-    <div role="example" label="Rich text">
+    <div role="example" label="Rich text" data-description="Convert formatted text, a quotation, a list, an image, a video and an audio player; inspect their code and rendering.">
       <tp-markup-converter><script type="tp/html">
       <h1>A riverside workshop</h1>
       <p>Explore <strong>bold text</strong>, <em>emphasis</em>, <u>underlining</u> and <a href="https://example.org">a link</a>.</p>
@@ -117,95 +117,95 @@
       </script></tp-markup-converter>
     </div>
 
-    <div role="example" label="External source">
+    <div role="example" label="External source" data-description="Load an AsciiDoc file and observe that its source tab is selected initially.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/workshop.adoc"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Native HTML comparison">
+    <div role="example" label="Native HTML comparison" data-description="Start with the native HTML test document and compare headings, references, numbered lists, tables, formulas, code and images in all five formats.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-native.html"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Native Markdown comparison">
+    <div role="example" label="Native Markdown comparison" data-description="Start with the native Markdown test document and compare its code and rendering in all five formats.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-native.md"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Native AsciiDoc comparison">
+    <div role="example" label="Native AsciiDoc comparison" data-description="Start with the native AsciiDoc test document and compare its code and rendering in all five formats.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-native.adoc"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Native reStructuredText comparison">
+    <div role="example" label="Native reStructuredText comparison" data-description="Start with the native reStructuredText test document and compare its code and rendering in all five formats.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-native.rst"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Media and subtitles comparison">
+    <div role="example" label="Media and subtitles comparison" data-description="Compare formatting, a quotation, an image, audio and video with subtitle tracks. Both alternative video sources use the same local MP4 clip.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-rich-media.html"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Merged table comparison">
+    <div role="example" label="Merged table comparison" data-description="Compare the caption, fixed column widths, merged cells, alignment and formatted cell content.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-table-layout.html"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Math and code comparison">
+    <div role="example" label="Math and code comparison" data-description="Compare inline LaTeX and AsciiMath, display math, Python highlighting and preserved code indentation.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-math-and-code.html"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX text environments comparison">
+    <div role="example" label="LaTeX text environments comparison" data-description="Compare alignment, quotations, verse, verbatim, a minipage, tabbing, a figure and a table; inspect the native LaTeX returned from each format.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-text-environments.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX flexible table comparison">
+    <div role="example" label="LaTeX flexible table comparison" data-description="Compare a tabularray table with a fixed-width column, a flexible column, alignment and a bold heading.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-tables.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX table rules comparison">
+    <div role="example" label="LaTeX table rules comparison" data-description="Compare booktabs top, middle, bottom and partial rules with the other four formats.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-rules.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX lists comparison">
+    <div role="example" label="LaTeX lists comparison" data-description="Compare custom enumitem labels, nested lists, a starting index and resumed numbering.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-lists.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX theorems and references comparison">
+    <div role="example" label="LaTeX theorems and references comparison" data-description="Compare a definition, theorem and proof with shared counters, formulas and forward references. The definition uses the plain default appearance; the theorem has a brand background and a custom ◆ ending, while the proof keeps its default □ ending.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-theorems.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX units comparison">
+    <div role="example" label="LaTeX units comparison" data-description="Compare siunitx quantities, French decimal formatting, units and ranges.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-units.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX image transformations comparison">
+    <div role="example" label="LaTeX image transformations comparison" data-description="Compare graphicx dimensions, aspect ratio, rotation and clipping on the canoe image.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-graphics.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX code listings comparison">
+    <div role="example" label="LaTeX code listings comparison" data-description="Compare an external JavaScript listing with a line range and numbering starting at 20, followed by an indented Python listing.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-listings.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX array and tabularx comparison">
+    <div role="example" label="LaTeX array and tabularx comparison" data-description="Compare custom column types, fixed and flexible widths, merged cells and top/middle/bottom alignment. Convert to another language, run it, then return to LaTeX to check that the table layout is preserved.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-array-tabularx.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX indexes comparison">
+    <div role="example" label="LaTeX indexes comparison" data-description="Compare two alphabetical indexes with repeated occurrences, three-level entries, sort keys and see/see also links. Follow the occurrence links, then convert back to LaTeX to recover native makeindex, index and printindex commands.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-imakeidx.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX core math environments comparison">
+    <div role="example" label="LaTeX core math environments comparison" data-description="Compare inline math, displaymath with a matrix, numbered eqnarray rows with references and an unnumbered eqnarray*. Switch among the five languages to compare the formulas, display mode and equation numbering.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-core-math-environments.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX AMS equations comparison">
+    <div role="example" label="LaTeX AMS equations comparison" data-description="Compare numbered equations, aligned lines, an unnumbered line, cases and gathered equations. Follow the equation references and convert back to LaTeX to check the formulas and numbering.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-ams-environments.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="LaTeX multilingual quotations comparison">
+    <div role="example" label="LaTeX multilingual quotations comparison" data-description="Compare quotation marks in English, French, German, Spanish, Italian, Portuguese and Dutch, with three nesting levels and a block quotation with bold text. Convert in both directions to check language scopes, punctuation and emphasis.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-csquotes.tex"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Index components comparison">
+    <div role="example" label="Index components comparison" data-description="Start with tp-index definitions and visible or silent tp-ref occurrences. Compare the five languages, including native imakeidx commands supplemented by TP commands for interactive labels and descriptions.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-index-components.html"></tp-markup-converter>
     </div>
 
-    <div role="example" label="Native comments comparison">
+    <div role="example" label="Native comments comparison" data-description="Compare native comment syntax across all five languages, including inline comments, multiline text and a commented-out component.">
       <tp-markup-converter src="/docs/components/markup-converter/examples/comparison-comments.html"></tp-markup-converter>
     </div>
   </template>

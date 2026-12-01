@@ -74,6 +74,13 @@ export async function renderProtectedMarkdown(
 	source: string,
 	pivot = false,
 ): Promise<string> {
+	// Keep the source examples wrapper-free and group only generated component pages.
+	if (!pivot && source.startsWith("<!-- tp-docgen:page-layout:v2 -->")) {
+		source = source.replace(
+			/^(<tp-toc position="end" expand-all><\/tp-toc>\n[\s\S]*?^<!-- tp-docgen:introduction:start -->)\n([\s\S]*?^<!-- tp-docgen:introduction:end -->)/m,
+			'<section class="tp-component-doc-introduction">\n$1\n\n<div class="tp-component-doc-demonstration">\n\n$2\n\n</div>\n</section>',
+		);
+	}
 	const protectedSource = protectMarkdownRawTextElements(source, pivot);
 	const rendered = protectedSource.restore(
 		await parser.renderAsync(protectedSource.source),

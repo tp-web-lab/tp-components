@@ -1,7 +1,7 @@
 {
   "tagname": "tp-avatar",
   "classname": "TpAvatar",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays an image, initials or an icon in a circle or square.",
   "examples": [
     {
@@ -74,9 +74,31 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-avatar-icon-size",
+      "default": "2em",
+      "description": "Size of the avatar icon."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

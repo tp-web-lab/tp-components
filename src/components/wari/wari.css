@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-wari-clock-size: 0.85rem;
+  --tp-wari-game-icon-size: 2em;
+}
+
 tp-wari { display:block; max-inline-size:100%; color:var(--tp-color-text,#222); }
 tp-wari .tp-wari-ui { max-inline-size:100%; box-sizing:border-box; padding:.75rem; border:1px solid var(--tp-neutral-border-normal,#bbb); border-radius:.6rem; background:var(--tp-color-background,#fff); }
 tp-wari .tp-wari-toolbar { display:flex; flex-wrap:wrap; gap:.35rem; margin-block-end:.8rem; }
@@ -23,3 +28,25 @@ tp-wari .tp-wari-seed { display:block; aspect-ratio:1; background:#fff0c2; borde
 tp-wari .tp-wari-footer { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-block-start:.7rem; }
 tp-wari .tp-wari-status { margin:0; flex:1; min-inline-size:0; font-size:.9em; overflow-wrap:anywhere; }
 tp-wari .tp-wari-playback { display:flex; flex-shrink:0; gap:.35rem; align-items:center; }
+
+tp-wari[data-tp-game-scope]:fullscreen .tp-wari-board-column {
+  grid-template-columns: minmax(0, 1fr);
+}
+tp-wari:fullscreen :is(.tp-wari-layout, .tp-wari-ui, .tp-wari-sidebar, .tp-wari-footer) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+tp-wari:fullscreen :is(.tp-wari-scores, .tp-wari-status, .tp-wari-sidebar) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+tp-wari:fullscreen .tp-wari-footer { flex-wrap: wrap; }
+tp-wari:fullscreen .tp-wari-status { flex: 1 1 12rem; }
+tp-wari:fullscreen .tp-wari-playback {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+}

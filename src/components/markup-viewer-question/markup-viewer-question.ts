@@ -1,4 +1,5 @@
 /** @module components/markup-viewer-question */
+import { copyComponentScripts } from "../../utilities/component-script.js";
 import { TpEditorQuestion } from "../editor-question/editor-question.js";
 import type { TpFile } from "../filesystem/filesystem.types.js";
 import { buildBrowserTestDocument } from "../playground/browser-test-document.js";
@@ -44,7 +45,9 @@ export abstract class TpMarkupViewerQuestion<
 	protected abstract createViewer(): TViewer;
 	/** Adapts the viewer factory to shared question lifecycle handling. */
 	protected override createEditor(): TViewer {
-		return this.createViewer();
+		const viewer = this.createViewer();
+		copyComponentScripts(this, viewer);
+		return viewer;
 	}
 	/** Submits the current markup source as the response value. */
 	protected override responseValue(control: TViewer): string {

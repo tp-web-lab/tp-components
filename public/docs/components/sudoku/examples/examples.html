@@ -1,22 +1,22 @@
 <tp-html-viewer label="tp-sudoku" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Fill the Sudoku grid while respecting its row, column and region constraints.">
       <tp-sudoku>
               <ol>
-                <li>39465!7!1!8!2</li>
-                <li>2!85913!4!67</li>
-                <li>6!718!4!2395</li>
-                <li>7!2!63!8!95!41!</li>
-                <li>4!38!5612!79!</li>
-                <li>159!27483!6!</li>
-                <li>8674!2!5!913!</li>
-                <li>9127!38654!</li>
-                <li>54!3!1!9!6728</li>
+                <li>36!518927!4!</li>
+                <li>18472!36!59</li>
+                <li>729!65!43!18</li>
+                <li>93281!7546!</li>
+                <li>5!4!1936827!</li>
+                <li>876245!9!31</li>
+                <li>2!1!7368!495!</li>
+                <li>4!98!57!2163</li>
+                <li>6534!9!1782</li>
               </ol>
             </tp-sudoku>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/sudoku/sudoku.js";
 
@@ -29,47 +29,47 @@
       element2.append(document.createTextNode("\n          "));
 
       const element3 = document.createElement("li");
-      element3.append(document.createTextNode("39465!7!1!8!2"));
+      element3.append(document.createTextNode("36!518927!4!"));
       element2.append(element3);
       element2.append(document.createTextNode("\n          "));
 
       const element4 = document.createElement("li");
-      element4.append(document.createTextNode("2!85913!4!67"));
+      element4.append(document.createTextNode("18472!36!59"));
       element2.append(element4);
       element2.append(document.createTextNode("\n          "));
 
       const element5 = document.createElement("li");
-      element5.append(document.createTextNode("6!718!4!2395"));
+      element5.append(document.createTextNode("729!65!43!18"));
       element2.append(element5);
       element2.append(document.createTextNode("\n          "));
 
       const element6 = document.createElement("li");
-      element6.append(document.createTextNode("7!2!63!8!95!41!"));
+      element6.append(document.createTextNode("93281!7546!"));
       element2.append(element6);
       element2.append(document.createTextNode("\n          "));
 
       const element7 = document.createElement("li");
-      element7.append(document.createTextNode("4!38!5612!79!"));
+      element7.append(document.createTextNode("5!4!1936827!"));
       element2.append(element7);
       element2.append(document.createTextNode("\n          "));
 
       const element8 = document.createElement("li");
-      element8.append(document.createTextNode("159!27483!6!"));
+      element8.append(document.createTextNode("876245!9!31"));
       element2.append(element8);
       element2.append(document.createTextNode("\n          "));
 
       const element9 = document.createElement("li");
-      element9.append(document.createTextNode("8674!2!5!913!"));
+      element9.append(document.createTextNode("2!1!7368!495!"));
       element2.append(element9);
       element2.append(document.createTextNode("\n          "));
 
       const element10 = document.createElement("li");
-      element10.append(document.createTextNode("9127!38654!"));
+      element10.append(document.createTextNode("4!98!57!2163"));
       element2.append(element10);
       element2.append(document.createTextNode("\n          "));
 
       const element11 = document.createElement("li");
-      element11.append(document.createTextNode("54!3!1!9!6728"));
+      element11.append(document.createTextNode("6534!9!1782"));
       element2.append(element11);
       element2.append(document.createTextNode("\n        "));
       element1.append(element2);
@@ -80,34 +80,50 @@
       </script>
     </div>
 
-    <div role="example" label="sudoku ⭐⭐">
+    <div role="example" label="Intermediate" data-description="Solve the intermediate puzzle from the Prolog walkthrough.">
       <tp-sudoku>
               <ol>
-                <li>837!45!92!1!6!</li>
-                <li>5!2!6!7!13498</li>
-                <li>9!41826537</li>
-                <li>6!7498!5!32!1!</li>
-                <li>2!8364!1759!</li>
-                <li>1!5!92!3!7684!</li>
-                <li>3921648!75!</li>
-                <li>415378!9!6!2!</li>
-                <li>7!6!8!59!21!43</li>
+                <li>758!23!649!1</li>
+                <li>2!319475!86</li>
+                <li>946581!723!</li>
+                <li>67!4329!8!1!5</li>
+                <li>81!26!7!5349</li>
+                <li>39!5!4!18672</li>
+                <li>4!297!53168!</li>
+                <li>1!638942!57</li>
+                <li>58716!293!4</li>
               </ol>
             </tp-sudoku>
     </div>
 
-    <div role="example" label="sudoku ⭐⭐⭐">
+    <div role="example" label="Advanced" data-description="Solve the advanced puzzle from the Prolog walkthrough.">
       <tp-sudoku>
               <ol>
-                <li>34!2!9!567!81!</li>
-                <li>765481923</li>
-                <li>8!912374!5!6</li>
-                <li>4!5!67!1329!8!</li>
-                <li>93!762!8!145</li>
-                <li>12!859!4367</li>
-                <li>6!1!487!9532!</li>
-                <li>579!367814</li>
-                <li>28!3145!679!</li>
+                <li>863!5!14729</li>
+                <li>5!1!9!2!7863!4</li>
+                <li>27463!98!51</li>
+                <li>48!71!52396</li>
+                <li>395!48!6!17!2</li>
+                <li>1267934!85!</li>
+                <li>7!5!2861943</li>
+                <li>9413!275!68</li>
+                <li>6389!4!521!7</li>
+              </ol>
+            </tp-sudoku>
+    </div>
+
+    <div role="example" label="Expert" data-description="Solve the expert puzzle from the Prolog walkthrough.">
+      <tp-sudoku>
+              <ol>
+                <li>7!43821!6!59</li>
+                <li>8!29!56!7431</li>
+                <li>561!4!39782</li>
+                <li>17!6!28!5!3!94</li>
+                <li>398174265</li>
+                <li>254!6!9!31!78!</li>
+                <li>6857!42913!</li>
+                <li>9!1235!68!4!7</li>
+                <li>43791!8!5!26</li>
               </ol>
             </tp-sudoku>
     </div>

@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="markup-single-page" library="components" size="1.25em"></tp-icon> Markup single-page
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-markup-single-page>` element renders one Markdown, AsciiDoc, reStructuredText, LaTeX or HTML document.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -31,12 +23,6 @@ This document is rendered as a single page.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -52,6 +38,9 @@ no content
 : ```html
   <tp-markup-single-page></tp-markup-single-page>
   ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
 
 internal script
 : ```html
@@ -69,11 +58,46 @@ internal script
   </tp-markup-single-page>
   ```
 
+  The component also accepts `tp/markup-single-page` and `tp/tp-markup-single-page`.
+
 external file
 : ```html
   <tp-markup-single-page src="/docs/components/markup-single-page/examples/initial-content.md"></tp-markup-single-page>
   ```
+
+Javascript API
+: ```js
+  import "/components/markup-single-page/markup-single-page.js";
+
+  const component = document.createElement("tp-markup-single-page");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/markdown");
+  script.textContent = "## A short guide\n\nThis document is rendered as a single page.\n\n### Getting started\n\n- Read the introduction\n- Try a component";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To link the toolbar to the source repository, set `git` to the repository URL.
+- To title the toolbar, set `label` to the title text.
+- To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To choose where the toolbar logo links, set `logo-href` to the destination URL.
+- To load a document using its file extension to select the renderer, set `src` to its URL.
+- To choose the toolbar controls, set `toolbar` to a comma-separated list of control names.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To select the focused annotation target, press <kbd>Enter</kbd> in target selection mode.
+- To cancel annotation target selection, press <kbd>Escape</kbd>.
 
 ### Configuration
 
@@ -135,7 +159,7 @@ import
   import "/path/to/components/markup-single-page/markup-single-page.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/markup-single-page/markup-single-page.js";
   ```
@@ -144,33 +168,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the rendered markup document. The toolbar is hidden unless explicitly enabled.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Toolbar controls
-: Compare the complete toolbar with a selection of Code, Calculator and Theme. Open a drawer or change the appearance without replacing the document.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/markup-single-page/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -206,6 +205,24 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-calculator>`](#/components/calculator/index.md) | Provides a scientific calculator with an editable expression and degree/radian modes. |
+| [`<tp-clock>`](#/components/clock/index.md) | Live clock component with digital or analogic display and date tooltip. |
+| [`<tp-color>`](#/components/color/index.md) | Brand color preset controller scoped to the containing element. |
+| [`<tp-drawer>`](#/components/drawer/index.md) | Drawer overlay component. |
+| [`<tp-fullscreen>`](#/components/fullscreen/index.md) | Fullscreen controller button. |
+| [`<tp-lang>`](#/components/lang/index.md) | Documentation language selector. |
+| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures. |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
+| [`<tp-post-it-editor>`](#/components/post-it-editor/index.md) | Creates and edits persistent personal annotations attached to document elements. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
+| [`<tp-screen>`](#/components/screen/index.md) | Responsive page preview in selectable device viewports. |
+| [`<tp-source>`](#/components/source/index.md) | Source repository link button. |
+| [`<tp-theme>`](#/components/theme/index.md) | Parent-scoped light/dark/auto theme controller with embedded UI. |
+| [`<tp-toolbar>`](#/components/toolbar/index.md) | Sticky toolbar with start / center / end sections, |
 
 ### External
 

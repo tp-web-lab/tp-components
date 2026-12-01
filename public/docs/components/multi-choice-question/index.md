@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="multi-choice-question" library="components" size="1.25em"></tp-icon> Multi-choice question
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-multi-choice-question>` element presents and grades a question with multiple selectable answers.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-multi-choice-question answer="1,3,5" random="">
@@ -26,12 +18,6 @@ The custom `<tp-multi-choice-question>` element presents and grades a question w
 </tp-multi-choice-question>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -39,6 +25,128 @@ The custom `<tp-multi-choice-question>` element presents and grades a question w
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-multi-choice-question></tp-multi-choice-question>
+  ```
+
+value attribute
+: Set `value` to a comma-separated list of 1-based option indexes to preselect answers.
+
+internal script
+: Use a child script of type `tp/multi-choice-question` or `tp/tp-multi-choice-question` containing a JSON question definition.
+
+external file
+: ```html
+  <tp-multi-choice-question src="/docs/components/multi-choice-question/examples/attributes-src-file1.json"></tp-multi-choice-question>
+  ```
+
+Javascript API
+: ```js
+  import "/components/multi-choice-question/multi-choice-question.js";
+
+  const component = document.createElement("tp-multi-choice-question");
+  component.setAttribute("answer", "1,3,5");
+  component.setAttribute("random", "");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "Web languages";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Prompt";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "Select the styling languages, including CSS preprocessors.";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Form";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  const ul = document.createElement("ul");
+  const li = document.createElement("li");
+  li.textContent = "CSS";
+  ul.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "HTML";
+  ul.append(li2);
+  const li3 = document.createElement("li");
+  li3.textContent = "Sass";
+  ul.append(li3);
+  const li4 = document.createElement("li");
+  li4.textContent = "JavaScript";
+  ul.append(li4);
+  const li5 = document.createElement("li");
+  li5.textContent = "Less";
+  ul.append(li5);
+  dd3.append(ul);
+  dl.append(dd3);
+  const dt4 = document.createElement("dt");
+  dt4.textContent = "Feedback";
+  dl.append(dt4);
+  const dd4 = document.createElement("dd");
+  const ul2 = document.createElement("ul");
+  const li6 = document.createElement("li");
+  li6.textContent = "Correct. CSS describes presentation.";
+  ul2.append(li6);
+  const li7 = document.createElement("li");
+  li7.textContent = "HTML structures content.";
+  ul2.append(li7);
+  const li8 = document.createElement("li");
+  li8.textContent = "Correct. Sass is a CSS preprocessor.";
+  ul2.append(li8);
+  const li9 = document.createElement("li");
+  li9.textContent = "JavaScript is a programming language.";
+  ul2.append(li9);
+  const li10 = document.createElement("li");
+  li10.textContent = "Correct. Less is a CSS preprocessor.";
+  ul2.append(li10);
+  dd4.append(ul2);
+  dl.append(dd4);
+  const dt5 = document.createElement("dt");
+  dt5.textContent = "Solution";
+  dl.append(dt5);
+  const dd5 = document.createElement("dd");
+  dd5.textContent = "CSS, Sass and Less are used to define styles.";
+  dl.append(dd5);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To allow sending AI prompts to the selected provider, add the boolean `ai-api` attribute.
+- To choose an AI provider and model, set `ai-assistant` to a provider name or a `provider/model` pair.
+- To load a saved Markdown explanation, set `ai-explanation-src` to its URL.
+- To enable AI explanations for solutions, set `ai-help` to a supported assistance mode such as `solution`.
+- To identify the correct answers, set `answer` to their comma-separated 1-based indexes in the original list.
+- To choose how blanks accept answers, set `mode` to `opened`, `closed` or `mixed`.
+- To name the field in form data, set `name` to the field name.
+- To open the question’s input or output panel, set `open` to `input`, `output` or `both`.
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To shuffle items on connection and reset, add the boolean `random` attribute.
+- To display the numerical score in submission feedback, add the boolean `score` attribute.
+- To load a question definition, set `src` to its URL.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To preselect several options, set `value` to comma-separated 1-based indexes such as `1,3`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To submit the selected answers, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the Submit button.
+- To toggle the focused answer, press <kbd>Space</kbd> in a multiple-choice question.
 
 ### Configuration
 
@@ -87,7 +195,7 @@ import
   import "/path/to/components/multi-choice-question/multi-choice-question.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/multi-choice-question/multi-choice-question.js";
   ```
@@ -96,39 +204,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Select the styling languages and submit the question to inspect the feedback and solution.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Derivatives of tan(x)
-: Select all correct derivatives of the tangent among five MathJax-rendered LaTeX expressions, then submit to compare the equivalent formulas and the distractors.
-
-Markup languages
-: Select the three markup languages among six SVG language logos, then submit to distinguish document markup from programming languages.
-
-No correct choices
-: Submit without checking a box to obtain full credit and unlock the solution. Reset, select a distractor and submit again to compare the feedback.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/multi-choice-question/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

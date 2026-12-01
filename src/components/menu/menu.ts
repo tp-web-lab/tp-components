@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./menu.css?inline";
 
 /**
@@ -64,8 +64,12 @@ function isOrientation(value: string): value is TpMenuOrientation {
  * </tp-menu>
  * <script src="/docs/components/menu/examples/navigation.js"></script>
  */
-export class TpMenu extends TpBase {
-	private static readonly styleId = "tp-menu-styles";
+export class TpMenu extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-menu-styles",
+		cssText: style,
+		refresh: true,
+	};
 
 	public static get observedAttributes(): string[] {
 		return ["orientation"];
@@ -87,13 +91,12 @@ export class TpMenu extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 
 		if (!this.hasAttribute("orientation")) {
 			this.setAttribute("orientation", "vertical");
 		}
 
-		this.updateMenu();
+		this.render();
 
 		document.addEventListener("pointerdown", this.handleDocumentPointerDown);
 	}
@@ -103,7 +106,7 @@ export class TpMenu extends TpBase {
 			return;
 		}
 
-		this.updateMenu();
+		this.render();
 	}
 
 	public disconnectedCallback(): void {
@@ -132,21 +135,7 @@ export class TpMenu extends TpBase {
 	 * @summary Refreshes the menu structure after content changes.
 	 */
 	public refresh(): void {
-		this.updateMenu();
-	}
-
-	private ensureStyles(): void {
-		const existing = document.getElementById(TpMenu.styleId);
-
-		if (existing instanceof HTMLStyleElement) {
-			existing.textContent = style;
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpMenu.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
+		this.render();
 	}
 
 	private getRootMenu(): HTMLUListElement | null {
@@ -188,7 +177,7 @@ export class TpMenu extends TpBase {
 		this.closeAll();
 	};
 
-	private updateMenu(): void {
+	protected override render(): void {
 		const rootMenu = this.getRootMenu();
 
 		if (rootMenu === null) {

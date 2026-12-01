@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-javascript-notebook" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Run the javascript notebook cells and inspect their outputs.">
       <tp-javascript-notebook>
           <script type="tp/markdown"># Interactive JavaScript
 
@@ -9,7 +9,7 @@
         </tp-javascript-notebook>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/javascript/javascript.js";
       import "/components/javascript-notebook/javascript-notebook.js";
@@ -37,7 +37,7 @@
       </script>
     </div>
 
-    <div role="example" label="Messages, errors and HTML export">
+    <div role="example" label="Messages, errors and HTML export" data-description="Run each cell with &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Return&lt;/kbd> to see its message or error directly in the output. Export HTML and repeat the same actions; these interpreters have a required prefilled query and no separate console.">
       <tp-javascript-notebook label="Messages and errors">
         <script type="tp/markdown">
           # Messages and errors
@@ -71,7 +71,7 @@
       </tp-javascript-notebook>
     </div>
 
-    <div role="example" label="Program queries and automatic reload">
+    <div role="example" label="Program queries and automatic reload" data-description="Run the prefilled query to obtain 10. Change 10 to 20 in the program and press Return in the query field or Shift+Return in the editor. A successful reload displays “> Program reloaded.” before the query. Export HTML and repeat the change: the source and query remain editable. Clear the query to verify that no program is executed without one.">
       <tp-javascript-notebook>
         <script type="tp/markdown">
           # Program and query

@@ -14,7 +14,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../blank/blank.js";
 import { isTpBlank } from "../blank/blank.js";
 import { type BlankField, getBlankFields } from "./fields.js";
@@ -59,14 +59,11 @@ type TpFillBlankSerializableValue = Record<string, string>;
  *   <p>The capital of France is <tp-textfield name="capital" placeholder="City name" aria-label="Capital of France" clearable=""></tp-textfield>.</p>
  * </tp-fill-blank>
  */
-export class TpFillBlank extends TpBase {
-	/**
-	 * Global stylesheet identifier for the component.
-	 *
-	 * @summary Identifier of the fill-blank stylesheet.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-fill-blank-styles";
+export class TpFillBlank extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-fill-blank-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Incremental counter used to generate fallback field names.
@@ -91,8 +88,7 @@ export class TpFillBlank extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpFillBlank.styleId, style);
-		this.initializeBlanks();
+		this.render();
 		this.captureInitialValues();
 		this.addEventListener("input", this.handleBlankChange);
 		this.addEventListener("change", this.handleBlankChange);
@@ -211,7 +207,7 @@ export class TpFillBlank extends TpBase {
 	 * @summary Normalizes and resets blanks on connect.
 	 * @internal
 	 */
-	private initializeBlanks(): void {
+	protected override render(): void {
 		for (const blank of this.getBlanks()) {
 			// Authored custom fields may not have upgraded when their parent connects.
 			customElements.upgrade(blank);

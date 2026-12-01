@@ -17,7 +17,7 @@ import {
  * @summary Displays a single HTML document.
  * @tagname tp-html-single-page
  * @event tp-html-single-page-rendered Emitted after this page finishes rendering, immediately after tp-markup-single-page-rendered. language identifies the renderer and src is the resolved source used for this render.
- * @eventdetail tp-html-single-page-rendered { language: "html" | "markdown" | "asciidoc" | "restructuredtext"; src: string }
+ * @eventdetail tp-html-single-page-rendered { language: "html"; src: string }
  * @example
  * <tp-html-single-page>
  *   <script type="tp/html">

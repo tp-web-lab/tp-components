@@ -44,15 +44,19 @@ describe("<tp-menu>", () => {
 		expect(element).toBeInstanceOf(TpMenu);
 	});
 
-	it("injects CSS once", () => {
-		const first = createMenu();
+	it("restores its stylesheet on connection without duplicating it", () => {
+		createMenu();
+		const sheet = document.head.querySelector("#tp-menu-styles");
+		if (!sheet) throw new Error("Missing menu stylesheet");
+		const original = sheet.textContent;
+		sheet.textContent = "";
 
 		const second = document.createElement("tp-menu");
 		second.innerHTML = "<ul><li>One</li></ul>";
 		document.body.append(second);
 
 		expect(document.head.querySelectorAll("#tp-menu-styles")).toHaveLength(1);
-		expect(first).toBeInstanceOf(TpMenu);
+		expect(sheet.textContent).toBe(original);
 	});
 
 	it('assigns role="menu" to root ul', () => {

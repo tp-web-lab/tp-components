@@ -10,9 +10,11 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./icon.css?inline";
 import { getTpIcon } from "./icon-registry.js";
 import { setupTpIcons } from "./icon-setup.js";
@@ -134,7 +136,7 @@ const cache = new Map<string, string | null>();
  * @tagname tp-icon
  * @attr {string} name = "" - Icon identifier in the selected library, for example heart or settings. Used when no inline SVG or successfully loaded src is available.
  * @attr {string} library = "tp" - Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, chess, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.
- * @attr {string} src = "" - URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. Inline SVG takes precedence; a failed load falls back to name, then the fallback settings.
+ * @attr {string} src = "" - URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. The file takes precedence over inline SVG. A failed load falls back to inline SVG, name, then the fallback settings.
  * @attr {string} size = "1em" - Base width and height as a CSS length, for example 24px, 2rem or 1.5em. The scale factor multiplies both dimensions; 1em follows the surrounding font size.
  * @attr {string} color = "" - CSS color applied to the SVG and its colorizable fills and strokes, for example red, #2563eb or var(--brand-color). Empty inherits the surrounding text color; explicit fixed SVG colors are preserved.
  * @attr {number} scale = 1 - Positive numeric multiplier for size, for example 0.5 to halve it or 2 to double it. Zero, negative and invalid values use 1. Changes the space occupied by the icon.
@@ -148,12 +150,12 @@ const cache = new Map<string, string | null>();
  * @example
  * <tp-icon name="heart" size="3rem" aria-label="Heart"></tp-icon>
  */
-export class TpIcon extends TpBase {
-	/**
-	 * @summary Component global style ID.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-icon-styles";
+export class TpIcon extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-icon-styles",
+		cssText: style,
+	};
+
 	private static nextSvgId = 0;
 
 	/**
@@ -168,7 +170,7 @@ export class TpIcon extends TpBase {
 	 */
 	private requestId = 0;
 	private readonly deferredVisibility = new DeferredVisibility(this, () => {
-		void this.update();
+		void this.render();
 	});
 
 	/**
@@ -234,7 +236,7 @@ export class TpIcon extends TpBase {
 	}
 
 	/**
-	 * @summary URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. Inline SVG takes precedence; a failed load falls back to name, then the fallback settings.
+	 * @summary URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. The file takes precedence over inline SVG. A failed load falls back to inline SVG, name, then the fallback settings.
 	 * @attr src
 	 */
 	public get src(): string {
@@ -452,7 +454,7 @@ export class TpIcon extends TpBase {
 			return;
 		}
 
-		void this.update();
+		void this.render();
 	};
 
 	/**
@@ -461,9 +463,8 @@ export class TpIcon extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureContainer();
-		void this.update();
+		void this.render();
 		window.addEventListener(
 			"tp-icon-library-registered",
 			this.handleIconLibraryChange,
@@ -485,7 +486,7 @@ export class TpIcon extends TpBase {
 	 */
 	protected attributeChangedCallback(): void {
 		if (!this.isConnected) return;
-		void this.update();
+		void this.render();
 	}
 
 	// --------------------------
@@ -497,7 +498,7 @@ export class TpIcon extends TpBase {
 	 * @returns Return value.
 	 * @internal
 	 */
-	private async update(): Promise<void> {
+	protected override async render(): Promise<void> {
 		if (!this.container) return;
 
 		// Reserve the authored size before the asynchronous SVG request finishes.
@@ -576,15 +577,6 @@ export class TpIcon extends TpBase {
 		svg: string | null;
 		source: TpIconSource;
 	}> {
-		const inlineSvg = this.getInlineSvg();
-
-		if (inlineSvg !== null) {
-			return {
-				svg: inlineSvg,
-				source: "inline",
-			};
-		}
-
 		const src = this.src;
 
 		if (src !== "") {
@@ -596,6 +588,15 @@ export class TpIcon extends TpBase {
 					source: "src",
 				};
 			}
+		}
+
+		const inlineSvg = this.getInlineSvg();
+
+		if (inlineSvg !== null) {
+			return {
+				svg: inlineSvg,
+				source: "inline",
+			};
 		}
 
 		const name = this.name;
@@ -664,6 +665,13 @@ export class TpIcon extends TpBase {
 	 * @internal
 	 */
 	private getInlineSvg(): string | null {
+		const script = this.querySelector(componentScriptSelector(this));
+		if (script?.textContent) {
+			const template = this.ownerDocument.createElement("template");
+			template.innerHTML = script.textContent;
+			const vector = template.content.querySelector("svg");
+			if (vector) return vector.outerHTML;
+		}
 		const svg = this.querySelector(":scope > svg");
 		return svg ? svg.outerHTML : null;
 	}
@@ -682,7 +690,7 @@ export class TpIcon extends TpBase {
 		}
 
 		try {
-			const res = await globalThis.fetch(sourceUrl);
+			const res = await fetchSourceFile(sourceUrl);
 			if (!res.ok) {
 				cache.set(sourceUrl, null);
 				return null;
@@ -807,19 +815,6 @@ export class TpIcon extends TpBase {
 		span.setAttribute("data-tp-icon-container", "");
 		this.append(span);
 		this.container = span;
-	}
-
-	/**
-	 * @summary API documentation summary.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpIcon.styleId)) return;
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpIcon.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 }
 

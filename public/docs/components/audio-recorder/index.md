@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="audio-recorder" library="components" size="1.25em"></tp-icon> Audio recorder
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-audio-recorder>` element records audio for playback, download and optional speech transcription.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-audio-recorder></tp-audio-recorder>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,48 @@ The custom `<tp-audio-recorder>` element records audio for playback, download an
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-audio-recorder></tp-audio-recorder>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/audio-recorder/audio-recorder.js";
+
+  const component = document.createElement("tp-audio-recorder");
+  component.setAttribute("legend", "Reading aloud");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To caption the group of controls, set `legend` to the legend text.
+- To send Safari speech recognition results to another element, set `transcript` to its CSS selector.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To save the audio file, press <kbd>Enter</kbd> on Download recording.
 
 ### Authoring
 
@@ -52,7 +80,7 @@ Transcription uses the browser's Web Speech API, whose availability varies. Some
 
 When embedding the component in an iframe, its containing page must permit microphone access. Do not request permission on page load; the component requests it only after the user selects Record.
 
-Listen for `tp-audio-recorded` to obtain the completed recording as `event.detail.blob`. The component does not upload this data. Its recording controls are user-facing; `start`, `stop` and `clear` are not public JavaScript methods.
+Listen for `tp-audio-recorder-recorded` to obtain the completed recording as `event.detail.blob`. The component does not upload this data. Its recording controls are user-facing; `start`, `stop` and `clear` are not public JavaScript methods.
 
 ### Importing
 
@@ -75,7 +103,7 @@ import
   import "/path/to/components/audio-recorder/audio-recorder.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/audio-recorder/audio-recorder.js";
   ```
@@ -84,33 +112,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Record a short response, stop, replay it and download the audio. Clear removes the local recording.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Spoken answer
-: In Safari, record the word blue, then stop and review the transcription in the answer field. Other browsers record audio only and show a warning. Submit checks the editable answer as a single blank.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/audio-recorder/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

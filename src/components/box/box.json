@@ -1,7 +1,7 @@
 {
   "tagname": "tp-box",
   "classname": "TpBox",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Wraps content in a configurable bordered box.",
   "examples": [
     {
@@ -47,9 +47,25 @@
       "default": "\"1rem\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-box-background",
       "default": "var(--tp-paper-color, transparent)",

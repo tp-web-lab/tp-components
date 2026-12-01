@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-exercise" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the shared museum context, answer both questions and submit each answer to inspect its feedback and solution.">
       <tp-exercise open="">
         <dl>
           <dt>Title</dt><dd>A day at the museum</dd>
@@ -25,7 +25,7 @@
       </tp-exercise>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/exercise/exercise.js";
       import "/components/question/question.js";
@@ -198,7 +198,7 @@
       </script>
     </div>
 
-    <div role="example" label="Timed exercise">
+    <div role="example" label="Timed exercise" data-description="Select Start to reveal the context and both questions for ten seconds. After expiry, select Continue to recover the answers without restarting the countdown.">
       <tp-exercise timing="00:00:10" open="">
         <dl>
           <dt>Title</dt><dd>A day at the museum</dd>
@@ -223,7 +223,7 @@
       </tp-exercise>
     </div>
 
-    <div role="example" label="Nested exercises">
+    <div role="example" label="Nested exercises" data-description="Answer a standalone question, then expand the nested exercise to read its own context and answer its question. Collapse and reopen either exercise: answers are preserved.">
       <tp-exercise open=""><dl>
       <dt>Title</dt><dd>A museum visit</dd>
       <dt>Context</dt><dd>The museum opens at 9 a.m.</dd>

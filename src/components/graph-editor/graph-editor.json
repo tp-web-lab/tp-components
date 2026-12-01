@@ -1,7 +1,7 @@
 {
   "tagname": "tp-graph-editor",
   "classname": "TpGraphEditor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Edits and animates domain-specific graphs.",
   "examples": [
     {
@@ -127,9 +127,14 @@
       "description": "Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importJson(source: string): void",
       "inherited": false,
-      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement."
+      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement."
     },
     {
       "name": "moveMeasurement(id: string, position: number): void",
@@ -239,7 +244,7 @@
     {
       "name": "step(simulatorName: string): Promise<void>",
       "inherited": false,
-      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator."
+      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator."
     },
     {
       "name": "syncGraphCode(): void",
@@ -289,43 +294,74 @@
   ],
   "events": [
     {
-      "name": "tp-graph-change",
+      "name": "tp-graph-editor-change",
       "emitted": true,
       "description": "Emitted after a recorded graph mutation, JSON edit, undo or redo. reason identifies the operation and graph contains the resulting snapshot.",
       "detail": "{ reason: string; graph: TpGraphDocument }"
     },
     {
-      "name": "tp-graph-error",
+      "name": "tp-graph-editor-error",
       "emitted": true,
       "description": "Emitted when loading src or creating/reconnecting an edge fails. operation identifies the failed action; src is included only for load-src.",
       "detail": "{ error: unknown; operation: \"load-src\" | \"reconnect-edge\" | \"add-edge\"; src?: string }"
     },
     {
-      "name": "tp-graph-export",
+      "name": "tp-graph-editor-export",
       "emitted": true,
       "description": "Emitted after the graph export has been saved; graph contains the exported graph snapshot.",
       "detail": "{ graph: TpGraphDocument }"
     },
     {
-      "name": "tp-graph-import",
+      "name": "tp-graph-editor-import",
       "emitted": true,
       "description": "Emitted after importJSON validates and installs a graph; graph contains the imported snapshot.",
       "detail": "{ graph: TpGraphDocument }"
     },
     {
-      "name": "tp-graph-selection-change",
+      "name": "tp-graph-editor-selection-change",
       "emitted": true,
       "description": "Emitted when the selection is synchronized. id is the primary selection or null, and ids lists all selected element identifiers.",
       "detail": "{ id: string | null; ids: string[] }"
     },
     {
-      "name": "tp-graph-simulation-step",
+      "name": "tp-graph-editor-simulation-step",
       "emitted": true,
       "description": "Emitted after a registered simulator step and its transition animation complete; simulator is its registered name and graph is the resulting snapshot.",
       "detail": "{ simulator: string; graph: TpGraphDocument }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-editor-edge-color",
+      "default": "var(--tp-neutral-text-colorful, #657084)",
+      "description": "Stroke color of graph edges."
+    },
+    {
+      "name": "--tp-graph-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-graph-editor-node-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-editor-node-stroke",
+      "default": "var(--tp-brand-stroke-mid, #5268d8)",
+      "description": "Outline color of graph nodes."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-accordion",
@@ -348,6 +384,10 @@
       "summary": "Brand color preset controller scoped to the containing element."
     },
     {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
       "name": "tp-dropdown",
       "summary": "Dropdown menu component."
     },
@@ -366,6 +406,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [

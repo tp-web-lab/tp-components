@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-fill-blank-question-answer-list-width: 10rem;
+}
+
 tp-fill-blank-question [data-tp-closed-bank] {
 	display: flex;
 	gap: 0.5rem;

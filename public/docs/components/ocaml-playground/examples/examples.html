@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-ocaml-playground" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit and run the supplied ocaml example, then compare the source with its output.">
       <tp-ocaml-playground src="/docs/components/_shared/intro-projects/ocaml.json"></tp-ocaml-playground>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/ocaml/ocaml.js";
       import "/components/ocaml-playground/ocaml-playground.js";
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="OCaml tests">
+    <div role="example" label="OCaml tests" data-description="Run tests to see three passing assertions. Replace x * 2 with x and run tests again to see failed checks.">
       <tp-ocaml-playground src="/docs/components/ocaml-playground/examples/test-project.json"></tp-ocaml-playground>
     </div>
 
-    <div role="example" label="Alcotest tests">
+    <div role="example" label="Alcotest tests" data-description="Run the native test suite and compare passed and skipped cases in the shared results table. Change double to return x, run tests again and inspect the failure details; expand Engine output for the full log.">
       <tp-ocaml-playground src="/docs/components/ocaml-playground/examples/framework-tests.json"></tp-ocaml-playground>
     </div>
   </template>

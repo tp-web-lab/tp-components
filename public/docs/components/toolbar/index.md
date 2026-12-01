@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="toolbar" library="components" size="1.25em"></tp-icon> Toolbar
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-toolbar>` element provides a sticky, zoned toolbar for tp-* components.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box padding="0">
@@ -28,12 +20,6 @@ The custom `<tp-toolbar>` element provides a sticky, zoned toolbar for tp-* comp
 </tp-box>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -41,6 +27,75 @@ The custom `<tp-toolbar>` element provides a sticky, zoned toolbar for tp-* comp
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-toolbar></tp-toolbar>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/toolbar/toolbar.js";
+  import "/components/icon/icon.js";
+
+  const component = document.createElement("tp-toolbar");
+  const icon = document.createElement("tp-icon");
+  icon.setAttribute("section", "start");
+  icon.setAttribute("name", "home");
+  icon.setAttribute("aria-label", "Home");
+  component.append(icon);
+  const icon2 = document.createElement("tp-icon");
+  icon2.setAttribute("section", "start");
+  icon2.setAttribute("name", "menu");
+  icon2.setAttribute("aria-label", "Menu");
+  component.append(icon2);
+  const span = document.createElement("span");
+  span.setAttribute("section", "center");
+  span.textContent = "Document";
+  component.append(span);
+  const icon3 = document.createElement("tp-icon");
+  icon3.setAttribute("section", "end");
+  icon3.setAttribute("name", "github");
+  icon3.setAttribute("aria-label", "GitHub");
+  component.append(icon3);
+  const icon4 = document.createElement("tp-icon");
+  icon4.setAttribute("section", "end");
+  icon4.setAttribute("name", "settings");
+  icon4.setAttribute("aria-label", "Settings");
+  component.append(icon4);
+  const icon5 = document.createElement("tp-icon");
+  icon5.setAttribute("section", "end");
+  icon5.setAttribute("name", "help");
+  icon5.setAttribute("aria-label", "Help");
+  component.append(icon5);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To position the tab bar, set `placement` to `top`, `bottom`, `start` or `end`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -80,7 +135,7 @@ import
   import "/path/to/components/toolbar/toolbar.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/toolbar/toolbar.js";
   ```
@@ -89,30 +144,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the document toolbar and the placement of its controls.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/toolbar/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

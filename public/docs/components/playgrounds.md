@@ -72,7 +72,7 @@ Playground components combine project files, source editing, execution and previ
 
 ## Further reading
 
-<tp-toc position="end" open expand-all></tp-toc>
+<tp-toc position="end" expand-all></tp-toc>
 
 Playgrounds are interactive workspaces for editing a small project and running it in an isolated preview.
 They all share the same structure: a file tree, file tabs, a code editor, a preview iframe and a console.

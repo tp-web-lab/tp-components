@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-cryptarithm-clock-size: 0.85rem;
+  --tp-cryptarithm-game-icon-size: 2em;
+}
+
 tp-cryptarithm.tp-cryptarithm {
   display: flow-root;
   box-sizing: border-box;
@@ -105,4 +110,77 @@ tp-cryptarithm.tp-cryptarithm {
   background: var(--tp-neutral-fill-softer);
   color: var(--tp-neutral-text-on-soft);
   border-radius: var(--tp-border-radius-md);
+}
+
+tp-cryptarithm:fullscreen {
+  container-type: size;
+}
+
+tp-cryptarithm:fullscreen .tp-cryptarithm-container {
+  block-size: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+tp-cryptarithm:fullscreen .tp-cryptarithm-board {
+  grid-template: minmax(6rem, 1fr) auto auto / minmax(0, 1fr);
+}
+
+tp-cryptarithm:fullscreen .tp-cryptarithm-equation {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  container-type: size;
+}
+
+tp-cryptarithm:fullscreen .tp-cryptarithm-equation-row {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  min-block-size: 0;
+  flex: 0 1 calc(125cqi / (var(--tp-cryptarithm-cols) + 0.65));
+  container-type: size;
+}
+
+/* Each column has the same 4:5 proportions, including the leading empty places. */
+tp-cryptarithm:fullscreen .tp-cryptarithm-equation-row > * {
+  flex: 0 0 min(80cqb, calc(100cqi / (var(--tp-cryptarithm-cols) + 0.65)));
+  min-block-size: 0;
+  min-inline-size: 0;
+  font-size: 35cqb;
+  line-height: 1;
+}
+
+tp-cryptarithm:fullscreen .tp-cryptarithm-equation-row > .tp-cryptarithm-operator {
+  flex-basis: min(52cqb, calc(65cqi / (var(--tp-cryptarithm-cols) + 0.65)));
+}
+
+tp-cryptarithm:fullscreen .tp-cryptarithm-result-separator { display: none; }
+tp-cryptarithm:fullscreen .tp-cryptarithm-equation-row:last-child > * {
+  border-block-start: 2px solid currentColor;
+}
+tp-cryptarithm:fullscreen .tp-cryptarithm-preview {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+tp-cryptarithm:fullscreen .tp-cryptarithm-assignments { justify-content: center; }
+
+/* On a short, wide screen, reserve the height of the playing area for the addition. */
+@container (min-aspect-ratio: 3/2) and (min-width: 38rem) {
+  tp-cryptarithm:fullscreen .tp-cryptarithm-board {
+    grid-template: minmax(0, 1fr) auto minmax(0, max-content) minmax(0, 1fr) / minmax(0, 1fr) min(32%, 18rem);
+  }
+  tp-cryptarithm:fullscreen .tp-cryptarithm-equation { grid-area: 1 / 1 / -1 / 2; }
+  tp-cryptarithm:fullscreen .tp-cryptarithm-preview { grid-area: 2 / 2; }
+  tp-cryptarithm:fullscreen .tp-cryptarithm-assignments {
+    grid-area: 3 / 2;
+    overflow: auto;
+    gap: 0.35rem;
+  }
+  tp-cryptarithm:fullscreen .tp-cryptarithm-assignment {
+    flex-basis: 2.8rem;
+    padding: 0.25rem;
+    gap: 0.15rem;
+    grid-template-rows: auto auto;
+  }
+  tp-cryptarithm:fullscreen .tp-cryptarithm-assignment-input { height: 1.8rem; }
 }

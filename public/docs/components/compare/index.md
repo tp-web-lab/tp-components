@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="compare" library="components" size="1.25em"></tp-icon> Compare
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-compare>` element compares two views of content with an adjustable dividing line.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-compare position="50%" before-label="Before" after-label="After" style="height: 12rem;">
@@ -21,12 +13,6 @@ The custom `<tp-compare>` element compares two views of content with an adjustab
 </tp-compare>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -34,6 +20,74 @@ The custom `<tp-compare>` element compares two views of content with an adjustab
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-compare></tp-compare>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/compare/compare.js";
+  import "/components/box/box.js";
+
+  const component = document.createElement("tp-compare");
+  component.setAttribute("position", "50%");
+  component.setAttribute("before-label", "Before");
+  component.setAttribute("after-label", "After");
+  component.setAttribute("style", "height: 12rem;");
+  const box = document.createElement("tp-box");
+  box.setAttribute("slot", "before");
+  box.setAttribute("style", "height: 100%; background: var(--tp-neutral-fill-softer); color: var(--tp-neutral-text-on-soft);");
+  box.textContent = "Before: the original design";
+  component.append(box);
+  const box2 = document.createElement("tp-box");
+  box2.setAttribute("slot", "after");
+  box2.setAttribute("style", "height: 100%; background: var(--tp-brand-fill-softer); color: var(--tp-brand-text-on-soft);");
+  box2.textContent = "After: the updated design";
+  component.append(box2);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To label the after layer, set `after-label` to the label text.
+- To label the before layer, set `before-label` to the label text.
+- To choose the split direction, set `orientation` to `horizontal` or `vertical`.
+- To choose the initial divider position, set `position` to a percentage such as `40%`.
+- To persist the position between visits, set `storage-key` to a local storage key.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To move the separator to its minimum position, press <kbd>Home</kbd>.
+- To move the separator to its maximum position, press <kbd>End</kbd>.
+- To move the separator left by 1 percentage point, press <kbd>ArrowLeft</kbd>.
+- To move the separator left by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>.
+- To move the separator up by 1 percentage point, press <kbd>ArrowUp</kbd>.
+- To move the separator up by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowUp</kbd>.
+- To move the separator right by 1 percentage point, press <kbd>ArrowRight</kbd>.
+- To move the separator right by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd>.
+- To move the separator down by 1 percentage point, press <kbd>ArrowDown</kbd>.
+- To move the separator down by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
 
 ### Authoring
 
@@ -67,7 +121,7 @@ import
   import "/path/to/components/compare/compare.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/compare/compare.js";
   ```
@@ -76,30 +130,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Move the comparison handle to reveal more of the before or after content.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/compare/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-callout" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the highlighted workshop notice and its heading.">
       <tp-callout variant="info" heading="Information">
         The workshop starts at 9:00.
       </tp-callout>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/callout/callout.js";
 
@@ -22,11 +22,11 @@
       </script>
     </div>
 
-    <div role="example" label="Dismissible notice">
+    <div role="example" label="Dismissible notice" data-description="Dismiss the saved confirmation with its Close button.">
       <tp-callout variant="success" heading="Saved" closable="">Your changes have been saved.</tp-callout>
     </div>
 
-    <div role="example" label="Outlined warning">
+    <div role="example" label="Outlined warning" data-description="Compare the outlined warning with the filled introductory notice.">
       <tp-callout variant="warning" heading="Before leaving" outlined="">Save your work before closing this page.</tp-callout>
     </div>
   </template>

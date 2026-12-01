@@ -32,6 +32,11 @@
       "description": "Opens the AI explanation for an unlocked solution when AI assistance is available."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "openSolutionPanel(): void",
       "inherited": true,
       "description": "Opens the Solution panel."
@@ -68,7 +73,43 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-details-radius",
+      "default": "0.5rem",
+      "description": "Corner radius of the details panel."
+    },
+    {
+      "name": "--tp-question-panel-gap",
+      "default": "1rem",
+      "description": "Space between question panels."
+    },
+    {
+      "name": "--tp-question-panel-threshold",
+      "default": "48rem",
+      "description": "Width below which question panels stack."
+    },
+    {
+      "name": "--tp-question-title-icon-size",
+      "default": "1.25em",
+      "description": "Size of the question title icon."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-callout",

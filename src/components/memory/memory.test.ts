@@ -40,7 +40,9 @@ describe("<tp-memory>", () => {
 			"Memory",
 		);
 		expect(
-			element.querySelector(".tp-game-header-actions > tp-chronometer"),
+			element.querySelector(
+				"tp-toolbar.tp-game-header .tp-game-header-actions > tp-chronometer",
+			),
 		).not.toBeNull();
 		expect(
 			element

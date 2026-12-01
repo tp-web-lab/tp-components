@@ -5,9 +5,9 @@ import { TpAvatar } from "./avatar.js";
 /** Connects an avatar after assigning its initial attributes. */
 function mount(attributes: Record<string, string> = {}): TpAvatar {
 	const avatar = document.createElement("tp-avatar");
-	Object.entries(attributes).forEach(([name, value]) => {
+	for (const [name, value] of Object.entries(attributes)) {
 		avatar.setAttribute(name, value);
-	});
+	}
 	document.body.append(avatar);
 	return avatar;
 }
@@ -18,12 +18,14 @@ describe("tp-avatar", () => {
 	it("supports all shared sizes and gives the icon more room than initials", () => {
 		const avatar = mount();
 		const sizes: TpSizeType[] = ["xxs", "xs", "s", "m", "l", "xl", "xxl"];
-		sizes.forEach((size) => {
+		for (const size of sizes) {
 			avatar.size = size;
 			expect(avatar.size).toBe(size);
 			expect(avatar.dataset.size).toBe(size);
-			expect(avatar.querySelector("tp-icon")?.getAttribute("size")).toBe("2em");
-		});
+			expect(avatar.querySelector("tp-icon")?.getAttribute("size")).toBe(
+				"var(--tp-avatar-icon-size)",
+			);
+		}
 		avatar.removeAttribute("size");
 		expect(avatar.size).toBe("m");
 	});
@@ -74,7 +76,9 @@ describe("tp-avatar", () => {
 			label: "Ada",
 		});
 		const image = avatar.querySelector("img");
-		expect(image?.getAttribute("src")).toBe("/portrait.svg");
+		expect(image?.getAttribute("src")).toBe(
+			new URL("/portrait.svg", document.baseURI).href,
+		);
 		expect(image?.alt).toBe("");
 		image?.dispatchEvent(new Event("error"));
 		expect(avatar.querySelector("img")).toBeNull();
@@ -83,7 +87,7 @@ describe("tp-avatar", () => {
 		expect(avatar.querySelector("tp-icon")).not.toBeNull();
 		avatar.src = "/another.svg";
 		expect(avatar.querySelector("img")?.getAttribute("src")).toBe(
-			"/another.svg",
+			new URL("/another.svg", document.baseURI).href,
 		);
 		avatar.removeAttribute("src");
 		expect(avatar.querySelector("img")).toBeNull();

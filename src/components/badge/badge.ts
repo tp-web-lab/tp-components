@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -42,12 +42,11 @@ import style from "./badge.css?inline";
  *   Build status: <tp-badge variant="success" pulse="">Ready</tp-badge>
  * </p>
  */
-export class TpBadge extends TpBase {
-	/**
-	 * @summary Component global style ID.
-	 * @internal
-	 */
-	private static readonly badgeStyleId = "tp-badge-styles";
+export class TpBadge extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-badge-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary Declares observed attributes.
@@ -150,8 +149,7 @@ export class TpBadge extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpBadge.badgeStyleId, style);
-		this.updateBadge();
+		this.render();
 	}
 
 	/**
@@ -167,7 +165,7 @@ export class TpBadge extends TpBase {
 		newValue: string | null,
 	): void {
 		if (oldValue !== newValue) {
-			this.updateBadge();
+			this.render();
 		}
 	}
 
@@ -175,7 +173,7 @@ export class TpBadge extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private updateBadge(): void {
+	protected override render(): void {
 		this.setAttribute("variant", this.variant);
 		this.setAttribute("size", this.size);
 	}

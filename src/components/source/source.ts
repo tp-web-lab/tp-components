@@ -18,7 +18,7 @@ import style from "./source.css?inline";
 
 import "../icon-button/icon-button.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 const STYLE_ID = "tp-source-styles";
 
@@ -44,7 +44,12 @@ function readSourceIconName(url: string): TpSourceIconName {
  *   <tp-source url="https://github.com/tp-web-lab/tp-components"></tp-source>
  * </tp-box>
  */
-export class TpSource extends TpBase {
+export class TpSource extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["url"];
 	}
@@ -64,7 +69,6 @@ export class TpSource extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(STYLE_ID, style);
 		this.render();
 	}
 
@@ -73,7 +77,7 @@ export class TpSource extends TpBase {
 		this.render();
 	}
 
-	private render(): void {
+	protected override render(): void {
 		const url = this.url.trim();
 		this.toggleAttribute("hidden", url === "");
 

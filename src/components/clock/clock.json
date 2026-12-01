@@ -1,7 +1,7 @@
 {
   "tagname": "tp-clock",
   "classname": "TpClock",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays the current time as a digital or analog clock.",
   "examples": [
     {
@@ -29,9 +29,55 @@
       "default": "\"digital\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-clock-center-radius",
+      "default": "3px",
+      "description": "Radius of the central dot."
+    },
+    {
+      "name": "--tp-clock-dial-font-size",
+      "default": "8px",
+      "description": "Font size of the dial numerals."
+    },
+    {
+      "name": "--tp-clock-face-stroke-width",
+      "default": "4",
+      "description": "Stroke width of the clock face."
+    },
+    {
+      "name": "--tp-clock-hour-stroke-width",
+      "default": "4",
+      "description": "Stroke width of the hour hand."
+    },
+    {
+      "name": "--tp-clock-minute-stroke-width",
+      "default": "3",
+      "description": "Stroke width of the minute hand."
+    },
+    {
+      "name": "--tp-clock-second-stroke-width",
+      "default": "2",
+      "description": "Stroke width of the second hand."
+    },
     {
       "name": "--tp-clock-size",
       "default": "1rem",

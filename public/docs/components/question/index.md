@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="question" library="components" size="1.25em"></tp-icon> Question
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-question>` element organizes a question’s prompt, response, feedback and solution.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-question>
@@ -26,12 +18,6 @@ The custom `<tp-question>` element organizes a question’s prompt, response, fe
   </tp-question>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -39,6 +25,95 @@ The custom `<tp-question>` element organizes a question’s prompt, response, fe
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-question></tp-question>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: Use a child script of type `tp/question` or `tp/tp-question` containing a JSON question definition.
+
+external file
+: ```html
+  <tp-question src="/docs/components/question/examples/attributes-src-file1.json"></tp-question>
+  ```
+
+Javascript API
+: ```js
+  import "/components/question/question.js";
+  import "/components/textfield/textfield.js";
+
+  const component = document.createElement("tp-question");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "Reflection";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Prompt";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "Describe one benefit of web components.";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Form";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  const textfield = document.createElement("tp-textfield");
+  textfield.setAttribute("multiline", "");
+  textfield.setAttribute("rows", "3");
+  textfield.setAttribute("placeholder", "Type your answer...");
+  dd3.append(textfield);
+  dl.append(dd3);
+  const dt4 = document.createElement("dt");
+  dt4.textContent = "Feedback";
+  dl.append(dt4);
+  const dd4 = document.createElement("dd");
+  dd4.textContent = "Think about encapsulation and reuse.";
+  dl.append(dd4);
+  const dt5 = document.createElement("dt");
+  dt5.textContent = "Solution";
+  dl.append(dt5);
+  const dd5 = document.createElement("dd");
+  dd5.textContent = "They package reusable behavior behind a custom element.";
+  dl.append(dd5);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To allow sending AI prompts to the selected provider, add the boolean `ai-api` attribute.
+- To choose an AI provider and model, set `ai-assistant` to a provider name or a `provider/model` pair.
+- To load a saved Markdown explanation, set `ai-explanation-src` to its URL.
+- To enable AI explanations for solutions, set `ai-help` to a supported assistance mode such as `solution`.
+- To choose how blanks accept answers, set `mode` to `opened`, `closed` or `mixed`.
+- To open the question’s input or output panel, set `open` to `input`, `output` or `both`.
+- To display the numerical score in submission feedback, add the boolean `score` attribute.
+- To load a question definition, set `src` to its URL.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To expand or collapse the question, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
+- To copy the prompt and request an explanation when ai-api is enabled and AI is configured, press <kbd>Enter</kbd>/<kbd>Space</kbd> on Explain the solution.
+- To toggle the question panels, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
 
 ### Configuration
 
@@ -152,7 +227,7 @@ import
   import "/path/to/components/question/question.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/question/question.js";
   ```
@@ -161,36 +236,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Write an answer, submit it and inspect the feedback and solution panels.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Timed question
-: Open the question and select Start to reveal its content for ten seconds. The Solution tab stays disabled during the countdown unless automatic grading confirms a correct answer. After expiry, select Continue to recover your answer and access the solution.
-
-Optional score
-: Type blue and submit to see the numerical grade enabled by score. Remove score in the source and submit again: correction remains available, but the grade is hidden.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/question/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -261,6 +308,12 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-switcher>`](#/components/switcher/index.md) : Switches between horizontal and vertical layouts based on available space.
 - [`<tp-tabs>`](#/components/tabs/index.md) : Accessible tabs component with keyboard and reorder support.
 - [`<tp-timer>`](#/components/timer/index.md) : Countdown timer with stop control and optional ring.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

@@ -18,7 +18,7 @@ import style from "./fullscreen.css?inline";
 
 import "../icon-button/icon-button.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -60,7 +60,12 @@ function isCustomElement(element: HTMLElement): boolean {
  *       <p>Press Esc to exit fullscreen mode.</p>
  *     </tp-box>
  */
-export class TpFullscreen extends TpBase {
+export class TpFullscreen extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	private static readonly changeEventName = "tp-fullscreen-change";
 
 	public static get observedAttributes(): string[] {
@@ -74,8 +79,7 @@ export class TpFullscreen extends TpBase {
 	private lastFullscreenState: boolean | null = null;
 	private screenFrame: Element | null = null;
 	private screenDocument: Document | null = null;
-	private readonly handleScreenFullscreenChange = (): void =>
-		this.updateControl();
+	private readonly handleScreenFullscreenChange = (): void => this.render();
 
 	public get anchor(): string {
 		return this.getAttribute("anchor") ?? "";
@@ -118,7 +122,6 @@ export class TpFullscreen extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(STYLE_ID, style);
 		try {
 			const frame = this.ownerDocument.defaultView?.frameElement;
 			if (frame?.hasAttribute("data-tp-screen-preview")) {
@@ -133,7 +136,7 @@ export class TpFullscreen extends TpBase {
 			/* Cross-origin documents cannot delegate fullscreen control. */
 		}
 		this.ensureControl();
-		this.updateControl();
+		this.render();
 		this.ownerDocument.addEventListener(
 			"fullscreenchange",
 			this.handleFullscreenChange,
@@ -156,7 +159,7 @@ export class TpFullscreen extends TpBase {
 
 	protected attributeChangedCallback(): void {
 		if (!this.isConnected) return;
-		this.updateControl();
+		this.render();
 	}
 
 	private ensureControl(): void {
@@ -174,7 +177,7 @@ export class TpFullscreen extends TpBase {
 		this.controlEl = control;
 	}
 
-	private updateControl(): void {
+	protected override render(): void {
 		this.ensureControl();
 
 		if (!(this.controlEl instanceof HTMLElement)) {
@@ -207,7 +210,7 @@ export class TpFullscreen extends TpBase {
 	async toggleFullscreen(): Promise<void> {
 		if (this.hasScreenFullscreen()) {
 			await this.screenDocument?.exitFullscreen();
-			this.updateControl();
+			this.render();
 			return;
 		}
 		const target = this.resolveFullscreenTarget();
@@ -217,7 +220,7 @@ export class TpFullscreen extends TpBase {
 
 		if (this.ownerDocument.fullscreenElement === target) {
 			await this.ownerDocument.exitFullscreen();
-			this.updateControl();
+			this.render();
 			return;
 		}
 
@@ -225,7 +228,7 @@ export class TpFullscreen extends TpBase {
 
 		try {
 			await target.requestFullscreen();
-			this.updateControl();
+			this.render();
 		} catch (error) {
 			this.cleanupFullscreenTarget();
 			throw error;
@@ -308,7 +311,7 @@ export class TpFullscreen extends TpBase {
 			this.cleanupFullscreenTarget();
 		}
 
-		this.updateControl();
+		this.render();
 		const target = this.fullscreenTarget ?? previousTarget;
 		if (target instanceof HTMLElement) {
 			this.emitChange(target, this.ownerDocument.fullscreenElement === target);

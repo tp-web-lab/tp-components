@@ -47,7 +47,7 @@ test("clearing leaves an attribute control empty even after synchronization; Res
 		control.value = "";
 		control.dispatchEvent(new window.Event("input", { bubbles: true }));
 		control.dispatchEvent(
-			new window.CustomEvent("tp-clear", { bubbles: true }),
+			new window.CustomEvent("tp-textfield-clear", { bubbles: true }),
 		);
 		assert.equal(control.value, "");
 		const html = await preview.read();

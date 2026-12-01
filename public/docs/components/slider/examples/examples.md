@@ -70,7 +70,7 @@ Browse the illustrations by scrolling horizontally. Press Tab to focus the galle
 :::::: tp-box { style="max-inline-size: 32rem" }
 ::::: tp-slider { scrollbar item-width="14rem" gap="1rem" aria-label="Illustration gallery" }
 :::: tp-box
-::: tp-stack { style="--stack-gap: 0.5rem" }
+::: tp-stack { style="--tp-stack-gap: 0.5rem" }
 :img:`…`{src="/docs/medias/images/canoe.svg" alt="A red canoe on blue water" width="160" height="160"}
 
 Canoe
@@ -78,7 +78,7 @@ Canoe
 ::::
 
 :::: tp-box
-::: tp-stack { style="--stack-gap: 0.5rem" }
+::: tp-stack { style="--tp-stack-gap: 0.5rem" }
 :img:`…`{src="/docs/medias/images/basketball.svg" alt="An orange basketball" width="160" height="160"}
 
 Basketball
@@ -86,7 +86,7 @@ Basketball
 ::::
 
 :::: tp-box
-::: tp-stack { style="--stack-gap: 0.5rem" }
+::: tp-stack { style="--tp-stack-gap: 0.5rem" }
 :img:`…`{src="/docs/medias/images/walking-shoe.svg" alt="A walking shoe" width="160" height="160"}
 
 Walking shoe
@@ -94,7 +94,7 @@ Walking shoe
 ::::
 
 :::: tp-box
-::: tp-stack { style="--stack-gap: 0.5rem" }
+::: tp-stack { style="--tp-stack-gap: 0.5rem" }
 :img:`…`{src="/docs/medias/images/lightsaber.svg" alt="A lightsaber" width="160" height="160"}
 
 Lightsaber

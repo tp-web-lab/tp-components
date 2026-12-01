@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./switcher.css?inline";
 
 /**
@@ -42,11 +42,11 @@ function isPositiveInteger(value: string): boolean {
  *   <tp-box>5. Publish the result.</tp-box>
  * </tp-switcher>
  */
-export class TpSwitcher extends TpBase {
-	/**
-	 * Identifiant de la feuille de styles globale injectée une seule fois.
-	 */
-	private static readonly styleId = "tp-switcher-styles";
+export class TpSwitcher extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-switcher-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Élément `<style>` propre à l'instance, utilisé pour la règle `max-horizontal`.
@@ -133,9 +133,8 @@ export class TpSwitcher extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureInstanceId();
-		this.updateStyles();
+		this.render();
 		this.updateMaxHorizontalStyle();
 	}
 
@@ -144,7 +143,7 @@ export class TpSwitcher extends TpBase {
 	 * @internal
 	 */
 	protected attributeChangedCallback(name: string): void {
-		this.updateStyles();
+		this.render();
 
 		if (name === "max-horizontal") {
 			this.updateMaxHorizontalStyle();
@@ -158,21 +157,6 @@ export class TpSwitcher extends TpBase {
 	public disconnectedCallback(): void {
 		super.connectedCallback();
 		this.removeMaxHorizontalStyle();
-	}
-
-	/**
-	 * Injecte la feuille de styles globale une seule fois.
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpSwitcher.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpSwitcher.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
 	}
 
 	/**
@@ -191,7 +175,7 @@ export class TpSwitcher extends TpBase {
 	/**
 	 * Met à jour les variables CSS de l'instance.
 	 */
-	private updateStyles(): void {
+	protected override render(): void {
 		if (this.threshold === "") {
 			this.style.removeProperty("--tp-switcher-threshold");
 		} else {

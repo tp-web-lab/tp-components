@@ -37,6 +37,11 @@ export {
 	type TpAvatarGroupOrientation,
 } from "./components/avatar-group/avatar-group.js";
 export { TpBadge } from "./components/badge/badge.js";
+export {
+	TpBase,
+	type TpComponentStyle,
+	TpRenderable,
+} from "./components/base/base.js";
 export { TpBinary } from "./components/binary/binary.js";
 export { TpBlank } from "./components/blank/blank.js";
 export { TpBox } from "./components/box/box.js";
@@ -75,6 +80,7 @@ export {
 	TpDivider,
 	type TpDividerOrientation,
 } from "./components/divider/divider.js";
+export { TpDraft } from "./components/draft/draft.js";
 export { TpDrawer } from "./components/drawer/drawer.js";
 export {
 	setupTpDrawerTriggers,
@@ -297,6 +303,7 @@ export { TpJavascriptViewerQuestion } from "./components/javascript-viewer-quest
 export { TpKakuro } from "./components/kakuro/kakuro.js";
 export { TpLang } from "./components/lang/lang.js";
 export { TpListTable } from "./components/list-table/list-table.js";
+export { TpLogiku } from "./components/logiku/logiku.js";
 export { TpLoremIpsum } from "./components/lorem-ipsum/lorem-ipsum.js";
 export { TpLoto, type TpLotoDrawDetail } from "./components/loto/loto.js";
 export { TpLsystem } from "./components/lsystem/lsystem.js";
@@ -431,7 +438,8 @@ export {
 } from "./components/sql-playground/sql-playground.js";
 export { TpSqlViewer } from "./components/sql-viewer/sql-viewer.js";
 export { TpStack } from "./components/stack/stack.js";
-export { TpSudoku } from "./components/sudoku/sudoku.js";
+export { readSudokuClues, showSudokuBoard, sudokuExamples, type SudokuGrid, TpSudoku } from "./components/sudoku/sudoku.js";
+export { TpSuguru } from "./components/suguru/suguru.js";
 export { TpSwitcher } from "./components/switcher/switcher.js";
 export {
 	getSymbolMetadata,

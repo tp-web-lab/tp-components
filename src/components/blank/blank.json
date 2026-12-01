@@ -1,7 +1,7 @@
 {
   "tagname": "tp-blank",
   "classname": "TpBlank",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an answer slot for text, images or drawings.",
   "examples": [
     {
@@ -72,6 +72,11 @@
       "description": "Empties the blank and notifies its form."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "setAnswer(value: string, content: Node): void",
       "inherited": false,
       "description": "Assigns an identity and clones its visual content without moving the source."
@@ -91,12 +96,22 @@
     },
     {
       "name": "tp-blank-mode-change",
-      "emitted": false,
+      "emitted": true,
       "description": "Emitted when closed or type changes while connected, after the blank has been rendered in its new mode.",
       "detail": "void"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-blank-filled-border-color",
       "default": "var(--tp-brand-stroke-mid)",

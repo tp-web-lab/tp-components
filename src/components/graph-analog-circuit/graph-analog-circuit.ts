@@ -4,8 +4,16 @@
  */
 // tp-docgen:dependencies:start
 /**
+ * @tp-dependency tp-button-group
+ * @summary Button group component for organizing multiple buttons.
+ */
+/**
  * @tp-dependency tp-graph-editor
  * @summary Extensible interactive graph editor.
+ */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
  */
 /**
  * @tp-dependency tp-markdown
@@ -13,6 +21,9 @@
  */
 // tp-docgen:dependencies:end
 
+import "../button-group/button-group.js";
+import "../icon-button/icon-button.js";
+import type { TpComponentStyle } from "../base/base.js";
 import {
 	graphEdgeMeasurements,
 	TP_GRAPH_COMMENT,
@@ -816,14 +827,18 @@ function renderCircuitEquations(
  *
  * @summary Provides an interactive analog-circuit editor and transient simulator.
  * @tagname tp-graph-analog-circuit
- *  @event tp-analog-simulate Emitted after transient simulation completes and updates the graph. samples contains time/value records keyed by measurement label or probe label/ID; time, duration and step are in seconds, with voltage in volts and current in amperes.
- * @eventdetail tp-analog-simulate { samples: readonly TpAnalogSample[]; duration: number; step: number }
+ *  @event tp-graph-analog-circuit-simulate Emitted after transient simulation completes and updates the graph. samples contains time/value records keyed by measurement label or probe label/ID; time, duration and step are in seconds, with voltage in volts and current in amperes.
+ * @eventdetail tp-graph-analog-circuit-simulate { samples: readonly TpAnalogSample[]; duration: number; step: number }
  * @example
  * <tp-graph-analog-circuit grid="" grid-size="20" message="Run the transient analysis and inspect Vin and Vout." src="/docs/components/graph-analog-circuit/examples/rc-filter.json"></tp-graph-analog-circuit>
  */
 export class TpGraphAnalogCircuit extends TpGraphEditor {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-graph-analog-circuit-styles",
+		cssText: style,
+	};
+
 	private static instanceCounter = 0;
-	private static readonly analogStyleId = "tp-graph-analog-circuit-styles";
 	private readonly analogInstanceId = ++TpGraphAnalogCircuit.instanceCounter;
 	private timeZoom = 1;
 	private voltageZoom = 1;
@@ -1006,16 +1021,12 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 			],
 		});
 		this.portsVisible = true;
-		this.addEventListener("tp-graph-selection-change", (event) => {
+		this.addEventListener("tp-graph-editor-selection-change", (event) => {
 			this.selectedAnalogId = (
 				event as CustomEvent<{ id: string | null }>
 			).detail.id;
 			this.updateAnalogControls();
 		});
-	}
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle(TpGraphAnalogCircuit.analogStyleId, style);
 	}
 	/**
 	 * @summary Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph.
@@ -1075,13 +1086,16 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 			throw new TypeError(`Unsupported analog link: ${type}`);
 	}
 	/**
-	 * @summary Runs transient analysis with positive duration and time step in seconds (defaults: 0.02 and 0.0002), refreshes the graph and emits tp-analog-simulate. Returns sampled results; invalid circuits or timings throw.
+	 * @summary Runs transient analysis with positive duration and time step in seconds (defaults: 0.02 and 0.0002), refreshes the graph and emits tp-graph-analog-circuit-simulate. Returns sampled results; invalid circuits or timings throw.
 	 */
 	public simulate(duration?: number, step?: number): TpAnalogSimulation {
 		const result = simulateAnalogCircuit(this.value, duration, step);
 		super.setGraph(this.value);
 		this.dispatchEvent(
-			new CustomEvent("tp-analog-simulate", { bubbles: true, detail: result }),
+			new CustomEvent("tp-graph-analog-circuit-simulate", {
+				bubbles: true,
+				detail: result,
+			}),
 		);
 		return result;
 	}

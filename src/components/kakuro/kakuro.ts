@@ -1,3 +1,4 @@
+import "../toolbar/toolbar.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/kakuro
  * @summary Interactive cross-sum puzzle with notes, history and assistance.
@@ -47,6 +48,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -54,7 +59,7 @@ import {
 	mountGameHeader,
 	updateGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
 import "../button/button.js";
 import type { TpButton } from "../button/button.js";
@@ -75,6 +80,9 @@ interface Snapshot {
  *
  * @summary Displays an interactive Kakuro puzzle.
  * @tagname tp-kakuro
+ * @cssprop [--tp-kakuro-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-kakuro-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-kakuro-columns=grid.columns] Column count assigned from the current puzzle.
  * @attr {string} puzzle = "" - Whitespace-separated cells in newline-separated rows: #, ., fixed digits or down/across clues. Overrides the initial list.
  * @event tp-kakuro-change Emitted after a move, assistance action, reset or history change.
  * @eventdetail tp-kakuro-change { values: number[][], complete: boolean }
@@ -104,7 +112,12 @@ interface Snapshot {
  *   </ol>
  * </tp-kakuro>
  */
-export class TpKakuro extends TpBase {
+export class TpKakuro extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-kakuro-styles",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["puzzle"];
 	}
@@ -130,7 +143,6 @@ export class TpKakuro extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-kakuro-styles", style);
 		if (this.initialSource === undefined) {
 			const list = Array.from(this.children).find((child) =>
 				child.matches("ol,ul"),
@@ -171,13 +183,15 @@ export class TpKakuro extends TpBase {
 			this.replaceChildren(message);
 		}
 	}
-	private render(): void {
+	protected override render(): void {
 		const grid = this.grid;
 		if (!grid) return;
 		const wrapper = document.createElement("div");
 		wrapper.className = "tp-kakuro-game";
-		const toolbar = document.createElement("div");
-		toolbar.className = "tp-kakuro-toolbar";
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.className = "tp-kakuro-toolbar tp-toolbar-embedded";
+		toolbar.setAttribute("role", "toolbar");
+		toolbar.setAttribute("aria-label", "Kakuro controls");
 		toolbar.dataset.helpGroup = "Game controls";
 		const actions: [string, string, () => void][] = [
 			["notes", "Game", () => this.toggleEntryMode()],
@@ -210,7 +224,7 @@ export class TpKakuro extends TpBase {
 		}
 		const board = document.createElement("div");
 		board.className = "tp-kakuro-grid";
-		board.style.setProperty("--columns", String(grid.columns));
+		board.style.setProperty("--tp-kakuro-columns", String(grid.columns));
 		board.setAttribute("role", "group");
 		board.setAttribute("aria-label", "Kakuro grid");
 		board.dir = "ltr";
@@ -279,7 +293,7 @@ export class TpKakuro extends TpBase {
 		this.status = status;
 		const entryBoard = document.createElement("div");
 		entryBoard.className = "tp-kakuro-entry-board";
-		entryBoard.style.setProperty("--columns", String(grid.columns));
+		entryBoard.style.setProperty("--tp-kakuro-columns", String(grid.columns));
 		entryBoard.append(toolbar, board);
 		wrapper.append(entryBoard, status);
 		this.replaceChildren(wrapper);

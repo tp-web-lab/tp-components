@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="logigram" library="components" size="1.25em"></tp-icon> Logigram
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-logigram>` element solves logic-grid puzzles by matching items across categories using written clues.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-logigram label="The reading club">
@@ -48,12 +40,6 @@ The custom `<tp-logigram>` element solves logic-grid puzzles by matching items a
 </tp-logigram>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -61,6 +47,55 @@ The custom `<tp-logigram>` element solves logic-grid puzzles by matching items a
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-logigram></tp-logigram>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: Use a child script of type `tp/logigram` or `tp/tp-logigram` containing the HTML lists defining the puzzle.
+
+external file
+: ```html
+  <tp-logigram src="/docs/components/logigram/examples/attributes-src-file1.md"></tp-logigram>
+  ```
+
+Javascript API
+: ```js
+  import "/components/logigram/logigram.js";
+
+  const component = document.createElement("tp-logigram");
+  component.setAttribute("label", "Visitors and drinks");
+  component.setAttribute("src", "/docs/components/logigram/examples/attributes-src-file1.md");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To rule out competing matches after a positive match, add the boolean `auto-exclude` attribute.
+- To prevent playing and using game controls, add the boolean `disabled` attribute.
+- To title the puzzle, set `label` to the title text.
+- To load a Markdown logic puzzle, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To clear its mark, press <kbd>Delete</kbd>/<kbd>Backspace</kbd> in a cell.
+- To change the mark in the focused matrix cell, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To move to the adjacent matrix cell, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd>.
 
 ### Authoring
 
@@ -184,7 +219,7 @@ import
   import "/path/to/components/logigram/logigram.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/logigram/logigram.js";
   ```
@@ -193,33 +228,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Match three readers with their books and drinks using the triangular grid, and use Assist… → Show all incorrect boxes to verify the matches.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Automatic exclusions
-: Solve the reading club puzzle across three matrices. Observe automatic exclusions and use Undo to reverse a move.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/logigram/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -277,6 +287,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
@@ -290,6 +304,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 

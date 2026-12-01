@@ -1,6 +1,6 @@
 # Components
 
-<tp-toc position="end" expand-all open></tp-toc>
+<tp-toc position="end" expand-all></tp-toc>
 
 Each component in the `tp-components` library is a [custom element](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements) that complies with HTML standards.
 It is used just like any standard HTML element and inserts its content into the main [%DOM] tree ([lightDOM](/docs/appendices/dom/index.md)).
@@ -23,7 +23,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | [Layouts](#layouts) | 20 | Page structure, spacing, alignment, and responsive composition. |
 | [Markup Languages](#markup-languages) | 5 | Markup-language rendering components. |
 | [Medias](#medias) | 9 | Audio and video playback, recording, image comparison, media export and speech tools. |
-| [Overlays](#overlays) | 8 | Dialogs, menus, popovers, and floating contextual content. |
+| [Overlays](#overlays) | 9 | Dialogs, menus, popovers, and floating contextual content. |
 | [Pickers](#pickers) | 5 | Visual selection of colors, emoji, formulas, icons, and symbols. |
 | [Plots](#plots) | 8 | Geometric constructions, programmatic drawing and mathematical plotting. |
 | [Programming](#programming) | 44 | Components in the Programming family. |
@@ -151,12 +151,14 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="cryptarithm" library="components" size="1.25em"></tp-icon> [`<tp-cryptarithm>`](cryptarithm/index.md) | Interactive cryptarithm puzzle. |
 | <tp-icon name="kakuro" library="components" size="1.25em"></tp-icon> [`<tp-kakuro>`](kakuro/index.md) | Interactive cross-sum puzzle. |
 | <tp-icon name="logigram" library="components" size="1.25em"></tp-icon> [`<tp-logigram>`](logigram/index.md) | Solve a logic-grid puzzle by using written clues to match items across categories. Each item matches exactly one item in every other category. |
+| <tp-icon name="logiku" library="components" size="1.25em"></tp-icon> [`<tp-logiku>`](logiku/index.md) | Detective puzzle with named rooms and witness clues. |
 | <tp-icon name="loto" library="components" size="1.25em"></tp-icon> [`<tp-loto>`](loto/index.md) | Interactive French loto game. |
 | <tp-icon name="mastermind" library="components" size="1.25em"></tp-icon> [`<tp-mastermind>`](mastermind/index.md) | Interactive Mastermind game. |
 | <tp-icon name="memory" library="components" size="1.25em"></tp-icon> [`<tp-memory>`](memory/index.md) | Interactive Memory matching game. |
 | <tp-icon name="puzzle" library="components" size="1.25em"></tp-icon> [`<tp-puzzle>`](puzzle/index.md) | Image puzzle with movable and rotatable pieces. |
 | <tp-icon name="solitaire" library="components" size="1.25em"></tp-icon> [`<tp-solitaire>`](solitaire/index.md) | Interactive Klondike solitaire. |
 | <tp-icon name="sudoku" library="components" size="1.25em"></tp-icon> [`<tp-sudoku>`](sudoku/index.md) | Interactive Sudoku puzzle. |
+| <tp-icon name="suguru" library="components" size="1.25em"></tp-icon> [`<tp-suguru>`](suguru/index.md) | Suguru logic puzzle with irregular regions. |
 | <tp-icon name="tangram" library="components" size="1.25em"></tp-icon> [`<tp-tangram>`](tangram/index.md) | The custom `<tp-tangram>` element presents seven rigid pieces and a central silhouette at exactly the same scale. Reproduce the silhouette without overlapping pieces. |
 | <tp-icon name="wari" library="components" size="1.25em"></tp-icon> [`<tp-wari>`](wari/index.md) | Oware Abapa games and interactive endgames. |
 | <tp-icon name="yakazu" library="components" size="1.25em"></tp-icon> [`<tp-yakazu>`](yakazu/index.md) | Interactive Yakazu puzzle. |
@@ -216,6 +218,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | --- | --- |
 | <tp-icon name="contextmenu" library="components" size="1.25em"></tp-icon> [`<tp-contextmenu>`](contextmenu/index.md) | Context menu. |
 | <tp-icon name="dialog" library="components" size="1.25em"></tp-icon> [`<tp-dialog>`](dialog/index.md) | Confirm/cancel dialog. |
+| <tp-icon name="draft" library="components" size="1.25em"></tp-icon> [`<tp-draft>`](draft/index.md) | Transparent SVG text stamp. |
 | <tp-icon name="drawer" library="components" size="1.25em"></tp-icon> [`<tp-drawer>`](drawer/index.md) | Sliding drawer panel. |
 | <tp-icon name="dropdown" library="components" size="1.25em"></tp-icon> [`<tp-dropdown>`](dropdown/index.md) | Anchored dropdown menu. |
 | <tp-icon name="mask" library="components" size="1.25em"></tp-icon> [`<tp-mask>`](mask/index.md) | Replaces an anchored component with a message while active. |

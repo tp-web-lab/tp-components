@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-text-to-speech" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Start reading the supplied text aloud and try the playback controls in a browser with speech synthesis.">
       <tp-text-to-speech lang="en-GB" show-text="">
         <script type="tp/txt">
           Welcome to tp-components. This example uses the browser speech synthesis service.
@@ -8,7 +8,7 @@
       </tp-text-to-speech>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/text-to-speech/text-to-speech.js";
 
@@ -30,17 +30,17 @@
       </script>
     </div>
 
-    <div role="example" label="English voices">
+    <div role="example" label="English voices" data-description="Choose among available English voices and compare their readings of the same text.">
       <tp-text-to-speech id="voice-comparison" value="Welcome to tp-components. You can pause this reading and resume it whenever you want." lang="en-US" show-text=""></tp-text-to-speech>
             <script type="module" src="/docs/components/text-to-speech/examples/voice-comparison.js"></script>
     </div>
 
-    <div role="example" label="French voices">
+    <div role="example" label="French voices" data-description="Choose among available French voices and compare their readings of the same text.">
       <tp-text-to-speech id="voice-comparison" value="Bienvenue dans tp-components. Vous pouvez mettre cette lecture en pause, puis la reprendre à votre rythme." lang="fr-FR" show-text=""></tp-text-to-speech>
             <script type="module" src="/docs/components/text-to-speech/examples/voice-comparison.js"></script>
     </div>
 
-    <div role="example" label="Synchronized speech">
+    <div role="example" label="Synchronized speech" data-description="Press Speak to reveal the words as the selected voice pronounces them. Try Pause, Resume and Stop; voices without word boundaries leave the full text visible.">
       <p>Press Speak, then try Pause, Resume and Stop. Some voices do not report word boundaries; the full text remains visible in that case.</p>
       <tp-typewriting id="spoken-text" word="">
         <p>Welcome to <strong>tp-components</strong>. You can pause this reading and resume it whenever you want.</p>
@@ -48,7 +48,7 @@
       <tp-text-to-speech for="spoken-text" lang="en"></tp-text-to-speech>
     </div>
 
-    <div role="example" label="Read an element">
+    <div role="example" label="Read an element" data-description="Press Speak to read the article referenced by its ID. Its paragraphs and formatting stay unchanged; Pause, Resume and Stop control speech only.">
       <article id="reading-article">
       <p>Welcome to <strong>tp-components</strong>. This article stays visible while it is read aloud.</p>
       <p>You can pause the reading, resume it, or stop it whenever you want.</p>
@@ -56,7 +56,7 @@
       <tp-text-to-speech for="reading-article" lang="en"></tp-text-to-speech>
     </div>
 
-    <div role="example" label="Pauses">
+    <div role="example" label="Pauses" data-description="Read the illustration prompt and four choices with 800-millisecond line pauses. The introduction uses a longer explicit pause and choice A adds a short inline pause. Try Pause, Resume and Stop during silence.">
       <tp-text-to-speech lang="en-GB" show-text="" pause-between-lines="800">
         <script type="tp/txt">
           Look at the illustration. [pause=1500]
@@ -68,7 +68,7 @@
       </tp-text-to-speech>
     </div>
 
-    <div role="example" label="Dialogue">
+    <div role="example" label="Dialogue" data-description="Read a dialogue using named browser voices and pauses. Unavailable names fall back to the component voice; [voice=default] restores it explicitly.">
       <p>Voice names depend on your browser and system. This dialogue uses Daniel and Kate when available; otherwise it uses the component voice. Open Speech voice settings to see the available names for this language.</p>
       <tp-text-to-speech lang="en-GB" show-text="" pause-between-lines="400"><script type="tp/txt">[voice=Daniel] Hello! How are you?
       [voice=Kate] Very well, thank you. [pause=600]
@@ -76,11 +76,11 @@
       [voice=default] End of the dialogue.</script></tp-text-to-speech>
     </div>
 
-    <div role="example" label="Named triggers">
+    <div role="example" label="Named triggers" data-description="Press Speak and watch the counter change exactly when each named trigger is reached. Pause and Stop prevent queued triggers from firing.">
       <tp-text-to-speech data-trigger-demo="" lang="en-GB" show-text=""><script type="tp/txt">Listen to the first idea. [trigger=clic] Now the second idea. [pause=500] [trigger=clic] Finished.</script></tp-text-to-speech><div data-trigger-status="" role="status">No trigger yet.</div><script type="module" src="/docs/components/text-to-speech/examples/triggers.js"></script>
     </div>
 
-    <div role="example" label="Automatic pauses">
+    <div role="example" label="Automatic pauses" data-description="Press Speak to hear configurable punctuation and blank-line pauses without commands in the text. Pause freezes the remaining silence and Stop cancels it.">
       <tp-text-to-speech lang="en-GB" show-text="" pause-after-comma="200" pause-after-semicolon="400" pause-after-colon="400" pause-after-sentence="600" pause-per-blank-line="1000"><script type="tp/txt">First, listen to this idea; then consider the next one: punctuation sets the pace. Do you hear the pauses? Good!
 
       A new paragraph follows one blank line.

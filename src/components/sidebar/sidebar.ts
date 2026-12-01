@@ -1,8 +1,12 @@
 // tp-docgen:dependencies:start
-
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base";
+import { TpRenderable } from "../base/base";
+import type { TpComponentStyle } from "../base/base.js";
 import style from "./sidebar.css?inline";
 
 /**
@@ -54,11 +58,11 @@ function isPercentage(value: string): boolean {
  *   <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>
  * </tp-sidebar>
  */
-export class TpSidebar extends TpBase {
-	/**
-	 * Identifiant de la feuille de styles globale injectée une seule fois.
-	 */
-	private static readonly styleId = "tp-sidebar-styles";
+export class TpSidebar extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-sidebar-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Liste des attributs observés.
@@ -145,8 +149,7 @@ export class TpSidebar extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
@@ -158,7 +161,7 @@ export class TpSidebar extends TpBase {
 		newValue: string | null,
 	): void {
 		super.attributeChangedCallback(name, oldValue, newValue);
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
@@ -167,24 +170,9 @@ export class TpSidebar extends TpBase {
 	public disconnectedCallback(): void {}
 
 	/**
-	 * Injecte la feuille de styles globale une seule fois.
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpSidebar.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpSidebar.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
-	}
-
-	/**
 	 * Met à jour les variables CSS et styles inline de l'instance.
 	 */
-	private updateStyles(): void {
+	protected override render(): void {
 		if (this.sideWidth === "") {
 			this.style.removeProperty("--tp-sidebar-side-width");
 		} else {

@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="crossword" library="components" size="1.25em"></tp-icon> Crossword
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-crossword>` element displays an interactive crossword puzzle.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-crossword>
@@ -24,12 +16,6 @@ The custom `<tp-crossword>` element displays an interactive crossword puzzle.
 </tp-crossword>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -37,6 +23,105 @@ The custom `<tp-crossword>` element displays an interactive crossword puzzle.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-crossword></tp-crossword>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/crossword/crossword.js";
+
+  const component = document.createElement("tp-crossword");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "solution";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  const ol = document.createElement("ol");
+  const li = document.createElement("li");
+  li.textContent = "BALL";
+  ol.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "AREA";
+  ol.append(li2);
+  const li3 = document.createElement("li");
+  li3.textContent = "LEAD";
+  ol.append(li3);
+  const li4 = document.createElement("li");
+  li4.textContent = "LADY";
+  ol.append(li4);
+  dd.append(ol);
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "across";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  const ol2 = document.createElement("ol");
+  const li5 = document.createElement("li");
+  li5.textContent = "A. A round toy used in many sports";
+  ol2.append(li5);
+  const li6 = document.createElement("li");
+  li6.textContent = "B. The size of a surface";
+  ol2.append(li6);
+  const li7 = document.createElement("li");
+  li7.textContent = "C. A heavy metal";
+  ol2.append(li7);
+  const li8 = document.createElement("li");
+  li8.textContent = "D. A polite word for a woman";
+  ol2.append(li8);
+  dd2.append(ol2);
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "down";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  const ol3 = document.createElement("ol");
+  const li9 = document.createElement("li");
+  li9.textContent = "1. A round toy used in many sports";
+  ol3.append(li9);
+  const li10 = document.createElement("li");
+  li10.textContent = "2. The size of a surface";
+  ol3.append(li10);
+  const li11 = document.createElement("li");
+  li11.textContent = "3. A heavy metal";
+  ol3.append(li11);
+  const li12 = document.createElement("li");
+  li12.textContent = "4. A polite word for a woman";
+  ol3.append(li12);
+  dd3.append(ol3);
+  dl.append(dd3);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To supply the crossword puzzle, set `data-crossword-puzzle` to the puzzle definition.
+- To mute the crossword, set `data-crossword-silent` to `true`.
+- To enable silent mode, add the boolean `silent` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -97,7 +182,7 @@ import
   import "/path/to/components/crossword/crossword.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/crossword/crossword.js";
   ```
@@ -106,30 +191,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Use the across and down clues to complete the crossword grid.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/crossword/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -179,6 +242,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-chronometer>`](#/components/chronometer/index.md) : Chronometer component with play, pause and stop controls.
@@ -190,6 +257,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

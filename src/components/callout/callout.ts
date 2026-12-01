@@ -18,7 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { isTpVariantType, type TpVariantType } from "../base/base.types.js";
 import style from "./callout.css?inline";
 import "../icon/icon.js";
@@ -37,7 +37,7 @@ import "../icon-button/icon-button.js";
  * @attr {boolean} outlined = false - Removes the filled background.
  * @attr {string} title = "" - Native title text observed for authored callouts.
  * @method toast Displays the callout as a temporary toast notification in the top-right corner of the viewport.
- *  @cssprop [--tp-callout-accent=var(--tp-neutral-text-colorful)] Color of the leading emphasis border; depends on variant.
+ * @cssprop [--tp-callout-accent=var(--tp-neutral-text-colorful)] Color of the leading emphasis border; depends on variant.
  * @cssprop [--tp-callout-background=var(--tp-neutral-fill-softer)] Background color of the callout; depends on variant and appearance.
  * @cssprop [--tp-callout-border-color=var(--tp-neutral-stroke-soft)] Color of the thin outer border, excluding the leading emphasis border.
  * @cssprop [--tp-callout-border-width=4px] Thickness of the leading emphasis border.
@@ -47,17 +47,17 @@ import "../icon-button/icon-button.js";
  * @cssprop [--tp-callout-padding-block=0.875rem] Inner spacing above and below the callout content.
  * @cssprop [--tp-callout-padding-inline=1rem] Inner spacing before and after the callout content.
  * @cssprop [--tp-callout-radius=0.75rem] Corner radius of the callout panel.
+ * @cssprop [--tp-callout-size=1.75em] Width and height of the heading icon.
  * @example
  * <tp-callout variant="info" heading="Information">
  *   The workshop starts at 9:00.
  * </tp-callout>
  */
-export class TpCallout extends TpBase {
-	/**
-	 * @summary Component global style ID.
-	 * @internal
-	 */
-	private static readonly calloutStyleId = "tp-callout-styles";
+export class TpCallout extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-callout-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary API documentation summary.
@@ -219,10 +219,9 @@ export class TpCallout extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpCallout.calloutStyleId, style);
 		this.migrateNativeTitleAttribute();
 		this.ensureHeadingElement();
-		this.updateCallout();
+		this.render();
 	}
 
 	/**
@@ -246,7 +245,7 @@ export class TpCallout extends TpBase {
 		}
 
 		this.ensureHeadingElement();
-		this.updateCallout();
+		this.render();
 	}
 
 	/**
@@ -313,7 +312,7 @@ export class TpCallout extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private updateCallout(): void {
+	protected override render(): void {
 		this.setAttribute("variant", this.variant);
 		this.syncHeading();
 	}
@@ -342,7 +341,7 @@ export class TpCallout extends TpBase {
 
 		if (iconName !== "") {
 			const icon = document.createElement("tp-icon");
-			icon.setAttribute("size", "1.75em");
+			icon.setAttribute("size", "var(--tp-callout-size)");
 			icon.setAttribute("name", iconName);
 			icon.setAttribute("aria-hidden", "true");
 

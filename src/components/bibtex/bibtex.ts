@@ -16,8 +16,10 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../code-editor/code-editor.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import {
@@ -49,7 +51,13 @@ export {
  * @example
  * <tp-bibtex src="/docs/components/bibtex/examples/books.bib"></tp-bibtex>
  */
-export class TpBibtex extends TpBase {
+export class TpBibtex extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-bibtex-styles",
+		cssText:
+			"tp-bibtex { display: block; } tp-bibtex > [data-tp-bibtex-generated=error] { color: var(--tp-danger-text-colorful); }",
+	};
+
 	private editor?: TpCodeEditor;
 	private status?: HTMLParagraphElement;
 	private code = "";
@@ -96,10 +104,6 @@ export class TpBibtex extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(
-			"tp-bibtex-styles",
-			"tp-bibtex { display: block; } tp-bibtex > [data-tp-bibtex-generated=error] { color: var(--tp-danger-text-colorful); }",
-		);
 		if (!this.editor) {
 			this.editor = document.createElement("tp-code-editor");
 			this.editor.setAttribute("readonly", "");
@@ -137,6 +141,10 @@ export class TpBibtex extends TpBase {
 	}
 	/** Reload the source and update the code. Await this before calling getCode for a remote source. Fetch/parse errors are displayed and emitted through tp-bibtex-error. */
 	public async refresh(): Promise<void> {
+		return this.render();
+	}
+
+	protected override async render(): Promise<void> {
 		const revision = ++this.revision;
 		this.controller?.abort();
 		this.controller = new AbortController();
@@ -162,12 +170,10 @@ export class TpBibtex extends TpBase {
 							"application/json",
 						];
 			let source =
-				[...this.children].find(
-					(child) =>
-						child instanceof HTMLScriptElement && types.includes(child.type),
-				)?.textContent ?? "";
+				this.querySelector(componentScriptSelector(this, ...types))
+					?.textContent ?? "";
 			if (this.src) {
-				const response = await fetch(
+				const response = await fetchSourceFile(
 					resolveComponentSourceUrl(this, this.src),
 					{ signal: this.controller.signal },
 				);

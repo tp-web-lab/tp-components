@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="restructuredtext" library="components" size="1.25em"></tp-icon> reStructuredText
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-restructuredtext>` element renders reStructuredText documents.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -23,12 +15,6 @@ The custom `<tp-restructuredtext>` element renders reStructuredText documents.
 </tp-restructuredtext>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -48,6 +34,9 @@ no content
 
   An empty component produces an empty document.
 
+value attribute
+: This component does not use a `value` attribute for initial content.
+
 internal script
 : ```html
   <tp-restructuredtext>
@@ -64,6 +53,8 @@ internal script
   the browser from interpreting markup-like content before the component is initialized. Its
   indentation is removed before the source is passed to Docutils.
 
+  The component also accepts `tp/restructuredtext` and `tp/tp-restructuredtext`.
+
 external file
 : ```html
   <tp-restructuredtext src="./example.rst"></tp-restructuredtext>
@@ -71,7 +62,32 @@ external file
 
   Set `src` to load an external `.rst`, `.rest`, or text file. Relative URLs are resolved from the
   current documentation source.
+
+Javascript API
+: ```js
+  import "/components/restructuredtext/restructuredtext.js";
+
+  const component = document.createElement("tp-restructuredtext");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/restructuredtext");
+  script.textContent = "Hello, **Docutils**!";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To run Python doctest blocks and report their results, add the boolean `doctest` attribute.
+- To load a reStructuredText document, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Rendering from JavaScript
 
@@ -248,7 +264,6 @@ See the [programmatic conversion API](../markup-converter/index.md#javascript-ap
 
 The first conversion loads Pyodide and Docutils. The Pyodide bootstrap script is retried once after a network error or a 15-second timeout. Two failed attempts produce an error rather than leaving later conversions blocked; a new conversion can retry initialization. Runtime initialization also has a 60-second deadline: if WebAssembly loading stalls, the conversion reports an error and a later conversion can initialize the runtime again. The parser API accepts `initializationTimeout` in milliseconds for slower networks. This limits the wait without cancelling Pyodide’s internal requests; late initialization results are ignored. Before converting, the parser also checks that Docutils and Pygments were actually installed. A failed download reports the missing package; retrying after connection recovery preserves the working runtime and restores highlighting. See the [package download recovery audit](../../appendices/restructuredtext-package-loading.md). Package loading has a separate 60-second deadline, configurable as `packageTimeout` through the parser API. After expiration, retrying the same parser creates a fresh runtime so that an unfinished package installation cannot block it. The old internal requests are not cancelled. See the [loading verification](../../appendices/restructuredtext-loading.md).
 
-
 ### Importing
 
 ::: tp-tabs
@@ -270,7 +285,7 @@ import
   import "/path/to/components/restructuredtext/restructuredtext.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/restructuredtext/restructuredtext.js";
   ```
@@ -279,33 +294,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect how the embedded restructuredtext source is rendered as a formatted document.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-External document
-: Load a reStructuredText document through src instead of an internal script.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/restructuredtext/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -321,6 +311,10 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
 
 ### External
 

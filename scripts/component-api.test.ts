@@ -29,7 +29,37 @@ export class TpExample {}`,
 			`tp-example { --tp-example-color: red; gap: var(--tp-example-gap, 1rem); width: var(--tp-example-width, 12rem); }
 tp-example[active] { --tp-example-color: blue; }`,
 		);
+		const child = join(root, "src/components/child");
+		await mkdir(child, { recursive: true });
+		await writeFile(
+			join(child, "child.ts"),
+			`import { TpExample } from "../example/example.js";
+import shared from "./shared.css?inline";
+/** @tagname tp-child */
+export class TpChild extends TpExample {}`,
+		);
+		await writeFile(join(child, "shared.css"), '@import "./palette.css";');
+		await writeFile(
+			join(child, "palette.css"),
+			"/* @cssprop --shared-paint Color of the frame. */ .frame { --tp-example-gap: 2rem; color: var(--shared-paint, var(--ink, navy)) }",
+		);
 		await generateComponentApiFiles(root, "src/components");
+		const childApi = JSON.parse(
+			await readFile(join(child, "child.json"), "utf8"),
+		);
+		assert.equal(childApi.cssproperties.length, 5);
+		assert.equal(
+			childApi.cssproperties.find(
+				(p: { name: string }) => p.name === "--shared-paint",
+			).default,
+			"var(--ink, navy)",
+		);
+		assert.equal(
+			childApi.cssproperties.find(
+				(p: { name: string }) => p.name === "--tp-example-gap",
+			).default,
+			"2rem",
+		);
 		const serialized = await readFile(join(dir, "example.json"), "utf8");
 		await generateComponentApiFiles(root, "src/components");
 		assert.equal(await readFile(join(dir, "example.json"), "utf8"), serialized);
@@ -88,6 +118,8 @@ test("event API preserves reviewed payloads and discovers component-native notif
  * @tagname tp-example
  * @event tp-example-error Reports either loading or editing failures.
  * @eventdetail tp-example-error { operation: "load" | "edit"; error: unknown; src?: string }
+ * @event tp-example-progress Reports the number of completed steps.
+ * @eventdetail tp-example-progress { count: number }
  * @event tp-example-mode Emitted when the rendering mode changes.
  * @eventdetail tp-example-mode void
  */
@@ -95,6 +127,7 @@ export class TpExample {
  load() { this.dispatchEvent(new CustomEvent("tp-example-error", {detail: {operation: "load", error: null, src: "test"}})); }
  edit() { this.dispatchEvent(new CustomEvent("tp-example-error", {detail: {operation: "edit", error: null}})); }
  mode() { this.dispatchEvent(new Event("tp-example-mode", {bubbles:true})); }
+ progress(count) { const name = "tp-example-progress"; this.dispatchEvent(new CustomEvent(name, {detail: {count}})); }
  internal(dialog) { dialog.dispatchEvent(new Event("close")); }
  discovered() { this.dispatchEvent(new Event("tp-example-undocumented")); }
 }`,
@@ -113,13 +146,19 @@ export class TpExample {
 			},
 			{
 				name: "tp-example-mode",
-				emitted: false,
+				emitted: true,
 				description: "Emitted when the rendering mode changes.",
 				detail: "void",
 			},
 			{
+				name: "tp-example-progress",
+				emitted: true,
+				description: "Reports the number of completed steps.",
+				detail: "{ count: number }",
+			},
+			{
 				name: "tp-example-undocumented",
-				emitted: false,
+				emitted: true,
 				description: "Emitted when example undocumented occurs.",
 				detail: "void",
 			},
@@ -163,6 +202,7 @@ test("reader interactions are loaded from the dedicated help file and refreshed 
 		assert.match(api.userHelp.interactions, /Dismiss the notice with Close/);
 		assert.doesNotMatch(api.userHelp.interactions, /Import the module/);
 		const withoutHeading = help.split("### User interactions\n\n")[1];
+		assert.ok(withoutHeading);
 		await writeFile(join(docs, "interactions.md"), withoutHeading);
 		await generateComponentApiFiles(root, "src/components");
 		api = JSON.parse(await readFile(join(dir, "example.json"), "utf8"));
@@ -176,9 +216,9 @@ test("document shells retain inherited attributes through multiple levels", asyn
 	const root = await mkdtemp(join(tmpdir(), "tp-document-api-"));
 	try {
 		const sources: Record<string, string> = {
-			base: "/** @tagname tp-base\n * @attr {string} generic - Base only.\n */\nexport class TpBase {}",
+			base: "/** @tagname tp-base\n * @attr {string} generic - Base only.\n */\nexport class TpBase { help(): void {} static prepare(): void {} choose(index: number): void; choose(name: string): void; choose(value: string | number): void {} }",
 			"markup-multi-pages":
-				'import { TpBase } from "../base/base.js";\n/** @tagname tp-markup-multi-pages\n * @attr {string} repository = "/docs" - Root directory.\n * @attr {string} label = "" - Toolbar title.\n */\nexport class TpMarkupMultiPages extends TpBase {\n/** Returns to the cover. */\ngoToCover(): void {}\nprivate hidden(): void {}\n}',
+				'import { TpBase } from "../base/base";\n/** @tagname tp-markup-multi-pages\n * @attr {string} repository = "/docs" - Root directory.\n * @attr {string} label = "" - Toolbar title.\n */\nexport class TpMarkupMultiPages extends TpBase {\n/** Returns to the cover. */\ngoToCover(): void {}\nprivate hidden(): void {}\n}',
 			"markup-multi-slides":
 				'import { TpMarkupMultiPages } from "../markup-multi-pages/markup-multi-pages.js";\n/** @tagname tp-markup-multi-slides\n * @attr {number} timing = 5000 - Step duration.\n */\nexport class TpMarkupMultiSlides extends TpMarkupMultiPages {}',
 			"latex-multi-slides":
@@ -203,10 +243,19 @@ test("document shells retain inherited attributes through multiple levels", asyn
 		assert.equal(api.attributes[0].default, '"Slides"');
 		assert.equal(api.attributes[1].inherited, true);
 		assert.equal(api.attributes[2].default, "5000");
-		assert.equal(api.methods.length, 1);
-		assert.equal(api.methods[0].name, "goToCover(): void");
-		assert.equal(api.methods[0].inherited, true);
-		assert.equal(api.methods[0].description, "Returns to the cover.");
+		assert.deepEqual(
+			api.methods.map((method: { name: string }) => method.name),
+			[
+				"choose(index: number): void",
+				"choose(name: string): void",
+				"goToCover(): void",
+				"help(): void",
+				"static prepare(): void",
+			],
+		);
+		assert.equal(api.methods[2].name, "goToCover(): void");
+		assert.equal(api.methods[2].inherited, true);
+		assert.equal(api.methods[2].description, "Returns to the cover.");
 	} finally {
 		await rm(root, { recursive: true, force: true });
 	}

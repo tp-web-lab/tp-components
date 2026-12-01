@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-carousel-slide-gap: 0px;
+}
+
 /* Keep carousel sizing and contain fitting ahead of the slider defaults, regardless of load order. */
 tp-carousel { display: block; min-inline-size: 0; }
 tp-carousel > tp-slider[data-carousel-viewport] { inline-size: 100%; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; border-radius: var(--tp-border-radius-sm, .25rem); background: transparent; }

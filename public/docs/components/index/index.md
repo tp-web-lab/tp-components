@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="index" library="components" size="1.25em"></tp-icon> Index
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-index>` element defines an alphabetical index entry with optional descriptive content and links to its occurrences.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <div data-tp-reference-scope="">
@@ -24,12 +16,6 @@ The custom `<tp-index>` element defines an alphabetical index entry with optiona
 </div>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,56 @@ The custom `<tp-index>` element defines an alphabetical index entry with optiona
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-index></tp-index>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/index/index.js";
+
+  const component = document.createElement("tp-index");
+  component.setAttribute("ref", "matrix");
+  component.setAttribute("title", "Matrix");
+  const p = document.createElement("p");
+  p.textContent = "A rectangular array of numbers.";
+  component.append(p);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To select the index to use, set `index` to its name.
+- To nest an entry in the index, set `parent` to the parent entry’s identifier.
+- To give the entry a reference key, set `ref` to an identifier unique within its scope.
+- To add a see cross-reference, set `see` to an entry identifier or a JSON array of references.
+- To add a see-also cross-reference, set `see-also` to an entry identifier or a JSON array of references.
+- To override the alphabetical sorting key, set `sort-key` to the text to sort on.
+- To change the displayed index term, set `title` to the term text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
+### Reference scope
 
 See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
 
@@ -48,6 +84,8 @@ Define a term with `ref` and its displayed `title`. Use `sort-key` for an altern
 Write `<tp-ref href="!term">visible term</tp-ref>` at each occurrence. With no label, the reference uses the entry title. Add `silent` for a zero-content marker without a keyboard stop; its location still appears in the index. Unlike notes, each occurrence has its own link.
 
 Place `<tp-listof selector="tp-index" title="Subject index">` where the index belongs. Entries are sorted alphabetically and nested by parent. Occurrence links follow document order. `see` and `see-also` name another entry in the same index.
+
+For multiple cross-references, `see` and `see-also` also accept a JSON array of identifiers, or objects such as `[{"ref":"target","label":"Original wording"}]`. The optional label preserves the wording of a source index while linking to the corresponding entry. Unresolved targets remain visible as text.
 
 Use the same `index="people"` on definitions, references and the list to select a named index. The default name is `default`. References and lists use the nearest reference scope, rendered markup document, article or main. Duplicate entry identifiers use the first definition in a group; missing parents and cyclic parent chains are displayed at the root. Unresolved references remain disabled, and missing see targets are omitted. Edits to attributes, definitions and references update the list automatically.
 
@@ -76,7 +114,7 @@ import
   import "/path/to/components/index/index.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/index/index.js";
   ```
@@ -85,33 +123,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read a visible index reference and mark a second occurrence silently. Follow the generated links and inspect the parent/child terms in the index.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Named indexes and cross-references
-: Compare subject and people indexes, follow occurrence links and use see/see also cross-references within each group.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/index/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -140,5 +153,3 @@ No external dependency
 - [`<tp-listof>`](#/components/listof/index.md) : Builds the alphabetical index with links to occurrences.
 - [`<tp-ref>`](#/components/ref/index.md) : Marks visible or silent occurrences of this entry.
 <!-- tp-docgen:dependencies:end -->
-
-For multiple cross-references, `see` and `see-also` also accept a JSON array of identifiers, or objects such as `[{"ref":"target","label":"Original wording"}]`. The optional label preserves the wording of a source index while linking to the corresponding entry. Unresolved targets remain visible as text.

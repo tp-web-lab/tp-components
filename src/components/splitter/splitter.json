@@ -1,7 +1,7 @@
 {
   "tagname": "tp-splitter",
   "classname": "TpSplitter",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Divides content into two resizable panels.",
   "examples": [
     {
@@ -40,6 +40,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
       "description": "Restores the divider to its initial position."
@@ -54,6 +59,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-splitter-divider-color",
       "default": "var(--tp-brand-fill-mid, #2563eb)",

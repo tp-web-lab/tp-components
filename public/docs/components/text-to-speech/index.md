@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="text-to-speech" library="components" size="1.25em"></tp-icon> Text to speech
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-text-to-speech>` element reads text aloud.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -23,12 +15,6 @@ The custom `<tp-text-to-speech>` element reads text aloud.
 </tp-text-to-speech>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -46,7 +32,7 @@ no content
   <tp-text-to-speech></tp-text-to-speech>
   ```
 
-`value` attribute
+value attribute
 : ```html
   <tp-text-to-speech value="Welcome to tp-components. This example uses the browser speech synthesis service."></tp-text-to-speech>
   ```
@@ -60,11 +46,59 @@ internal script
   </tp-text-to-speech>
   ```
 
+  The component also accepts `tp/text-to-speech` and `tp/tp-text-to-speech`.
+
 external file
 : ```html
   <tp-text-to-speech src="/docs/components/text-to-speech/examples/initial-content.txt"></tp-text-to-speech>
   ```
+
+Javascript API
+: ```js
+  import "/components/text-to-speech/text-to-speech.js";
+
+  const component = document.createElement("tp-text-to-speech");
+  component.setAttribute("lang", "en-GB");
+  component.setAttribute("show-text", "");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/txt");
+  script.textContent = "Welcome to tp-components. This example uses the browser speech synthesis service.";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To start reading after the source is loaded when browser policy permits it, add the boolean `autoplay` attribute.
+- To read text from another element, set `for` to that element’s ID.
+- To caption the group of controls, set `legend` to the legend text.
+- To replace playback controls with a single speak/stop icon button, add the boolean `lite` attribute.
+- To adjust the pause after colons, set `pause-after-colon` to a duration in milliseconds.
+- To adjust the pause after commas, set `pause-after-comma` to a duration in milliseconds.
+- To adjust the pause after semicolons, set `pause-after-semicolon` to a duration in milliseconds.
+- To adjust the pause after sentences, set `pause-after-sentence` to a duration in milliseconds.
+- To adjust the pause between nonempty lines, set `pause-between-lines` to a duration in milliseconds.
+- To adjust the pause between paragraphs, set `pause-per-blank-line` to a duration in milliseconds.
+- To adjust the speech pitch, set `pitch` to a number from 0 to 2.
+- To adjust the speaking rate, set `rate` to a number from 0.1 to 10.
+- To display the source text alongside the playback controls, add the boolean `show-text` attribute.
+- To load a text file, set `src` to its URL.
+- To supply text inline, set `value` to its text.
+- To request a particular speech voice, set `voice` to an installed voice name or a language tag.
+- To adjust the speech volume, set `volume` to a number from 0 to 1.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To activate the focused speech control, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Voices in a dialogue
 
@@ -218,7 +252,7 @@ import
   import "/path/to/components/text-to-speech/text-to-speech.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/text-to-speech/text-to-speech.js";
   ```
@@ -237,54 +271,8 @@ The same examples are available in every markup language. **Basic usage** reprod
 
 In **English voices** and **French voices**, choose a regional language variant (locale), then a voice and press Speak. The initial `lang` attribute determines the language family: `en` or `en-*` offers available English locales, `fr` or `fr-*` offers available French locales, and so on. **English voices** starts with `lang="en-US"` and **French voices** with `lang="fr-FR"`. The initial locale remains available for Automatic selection even when no matching voice is listed. The voice list is filtered by the selected locale. English and French sample texts are supplied automatically; for other languages, enter your own text in the editable field. Changing the locale or voice stops the current reading without starting another one. Changing locale resets the voice to Automatic. The selected voice name can be reused in the `voice` attribute; choosing Automatic removes that override. The selector is an example helper, not an additional control in the component itself. Its [JavaScript source](examples/voice-comparison.js) is shared by the four markup examples.
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Start reading the supplied text aloud and try the playback controls in a browser with speech synthesis.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-English voices
-: Choose among available English voices and compare their readings of the same text.
-
-French voices
-: Choose among available French voices and compare their readings of the same text.
-
-Synchronized speech
-: Press Speak to reveal the words as the selected voice pronounces them. Try Pause, Resume and Stop; voices without word boundaries leave the full text visible.
-
-Read an element
-: Press Speak to read the article referenced by its ID. Its paragraphs and formatting stay unchanged; Pause, Resume and Stop control speech only.
-
-Pauses
-: Read the illustration prompt and four choices with 800-millisecond line pauses. The introduction uses a longer explicit pause and choice A adds a short inline pause. Try Pause, Resume and Stop during silence.
-
-Dialogue
-: Read a dialogue using named browser voices and pauses. Unavailable names fall back to the component voice; [voice=default] restores it explicitly.
-
-Named triggers
-: Press Speak and watch the counter change exactly when each named trigger is reached. Pause and Stop prevent queued triggers from firing.
-
-Automatic pauses
-: Press Speak to hear configurable punctuation and blank-line pauses without commands in the text. Pause freezes the remaining silence and Stop cancels it.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/text-to-speech/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -297,6 +285,10 @@ All tp-components and external tools used by this component are loaded automatic
 <!--
 @tp-dependency tp-base
 @summary Shared base class for tp-* components.
+-->
+<!--
+@tp-dependency tp-button
+@summary Button component that supports native button and link rendering.
 -->
 <!--
 @tp-dependency tp-button-group
@@ -320,6 +312,7 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-button-group>`](#/components/button-group/index.md) : Button group component for organizing multiple buttons.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.

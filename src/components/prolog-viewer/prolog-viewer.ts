@@ -9,6 +9,7 @@
  * @summary Prolog playground component.
  */
 // tp-docgen:dependencies:end
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import "../prolog-playground/prolog-playground.js";
 import { dedent } from "../../utilities/code.js";
 import { TpPrologPlayground } from "../prolog-playground/prolog-playground.js";
@@ -18,6 +19,9 @@ import { TpPrologProject } from "../prolog-playground/prolog-project.js";
  * The custom `<tp-prolog-viewer>` element displays and runs one Prolog example in a compact interface.
  *
  * @tagname tp-prolog-viewer
+ * @cssprop [--tp-prolog-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-prolog-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-prolog-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one Prolog example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or prolog source file to load.
@@ -42,7 +46,7 @@ export class TpPrologViewer extends TpPrologPlayground {
 		const project = super.createInitialProject();
 		const scripts = Array.from(
 			this.querySelectorAll<HTMLScriptElement>(
-				':scope > script:is([type="tp/prolog"], [type="tp/prolog-viewer"])',
+				componentScriptSelector(this, "tp/prolog", "tp/prolog-viewer"),
 			),
 		);
 

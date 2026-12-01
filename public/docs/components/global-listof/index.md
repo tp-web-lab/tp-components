@@ -1,23 +1,80 @@
 <!-- tp-docgen:page-layout:v2 -->
+<!-- -->
 # <tp-icon name="global-listof" library="components" size="1.25em"></tp-icon> Global list of elements
+
+<tp-toc position="end" expand-all></tp-toc>
 
 The custom `<tp-global-listof>` element lists labelled elements across the pages of a multi-page document, with links to their pages and anchors.
 
-<div class="tp-component-doc-example">
 <!-- tp-docgen:introduction:start -->
 <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
   <tp-html-multi-pages repository="/docs/components/global-listof/examples/guide" label="Global lists" menu=""></tp-html-multi-pages>
 </tp-box>
 <!-- tp-docgen:introduction:end -->
-</div>
 
+<!-- -->
 ## Component viewer
 
 <tp-component-viewer tag="tp-global-listof" src="/docs/components/global-listof/examples/component-viewer.html"></tp-component-viewer>
 
+<!-- -->
 ## Usage
 
-Place the component in a page loaded by any `tp-*-multi-pages` shell. Set `selector` to the elements to collect, for example `figure`, `table`, `tp-biblio`, `tp-note`, `tp-glossary`, `tp-index`, `tp-theorem` or `tp-equanum`. The introductory guide groups ten pages under **Appendices** in its navigation: **List of figures**, **List of tables**, **List of equations**, **List of codes**, **List of theorems**, **List of definitions**, **List of notes**, **Glossary**, **Bibliography** and **Index**. Both chapters define terms, bibliography entries and index subjects; their local references and lists make the definitions readable. Each appendix contains its own global list:
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-global-listof></tp-global-listof>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/html-multi-pages/html-multi-pages.js";
+  import "/components/global-listof/global-listof.js";
+
+  const guide = document.createElement("tp-html-multi-pages");
+  guide.setAttribute("repository", "/docs/components/global-listof/examples/guide");
+  document.body.append(guide);
+
+  const component = document.createElement("tp-global-listof");
+  component.setAttribute("selector", "figure");
+  guide.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To group merged index entries alphabetically, set `group-by` to `letter`.
+- To select the index to use, set `index` to its name.
+- To merge entries from all source pages into one list, add the boolean `merge` attribute.
+- To choose which entries appear in the list, set `selector` to a CSS selector.
+- To title the generated list, set `title` to the heading text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To move between section headings, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd>.
+- To focus the first section heading, press <kbd>Home</kbd>.
+- To focus the last section heading, press <kbd>End</kbd>.
+
+### Lists across chapters
+
+To collect entries across chapters, place the component in a page loaded by a `tp-*-multi-pages` shell. To choose the entries, set `selector` to match elements such as `figure`, `table`, `tp-biblio`, `tp-note`, `tp-glossary`, `tp-index`, `tp-theorem` or `tp-equanum`. The introductory guide groups ten pages under **Appendices** in its navigation: **List of figures**, **List of tables**, **List of equations**, **List of codes**, **List of theorems**, **List of definitions**, **List of notes**, **Glossary**, **Bibliography** and **Index**. Both chapters define terms, bibliography entries and index subjects; their local references and lists make the definitions readable. Each appendix contains its own global list:
 
 ```html
 <tp-global-listof selector="figure" title="List of figures"></tp-global-listof>
@@ -146,6 +203,8 @@ The introductory **Index** appendix demonstrates `parent`, `see` and `see-also`.
 
 Children use nested description lists and retain their contents and occurrence links. Siblings sort by `sort-key`, falling back to `ref`, as in `tp-listof`. Relationships prefer a unique definition in the original scope; otherwise they can target a unique global entry in the selected index. An ambiguous or missing parent leaves the child at the root; an unresolved renvoi shows its key without a link. Parent cycles spanning indexed pages remain at the root. This does not extend the lookup scope of local `tp-ref` elements.
 
+For an alphabetical subject index, combine `selector="tp-index"`, `merge` and `group-by="letter"`. Each letter has its own initially closed `tp-accordion`; non-letter sorting keys appear under “Symbols”. Subentries stay with their parent, and a cross-reference opens the destination letter before scrolling to its entry.
+
 ### Independent reference scopes
 
 Source definitions remain independent even when their ref or id values match. Definition copies with identical content are grouped only in the global display. This does not renumber notes/equations, change tp-ref lookup, or create cross-page reference tooltips. Local numbering starts and behaves exactly as before. Nested reference scopes are not merged; this component only lists navigation targets across them.
@@ -167,7 +226,9 @@ Missing pages produce a status message while available entries remain usable. In
 Attributes
 : | Attribute | Type | Default | Description |
   | --- | --- | --- | --- |
+  | <code>group-by</code> | <code>string</code> | <code>&quot;&quot;</code> | Set to letter to group a merged index in closed alphabetical accordion panels. |
   | <code>index</code> | <code>string</code> | <code>&quot;default&quot;</code> | Named index used when selecting tp-index definitions. |
+  | <code>merge</code> | <code>boolean</code> | <code>false</code> | Combines source pages into a global list instead of closed per-page accordion panels. |
   | <code>selector</code> | <code>string</code> | <code>&quot;&quot;</code> | CSS selector identifying the elements to list on each page. |
   | <code>title</code> | <code>string</code> | <code>&quot;&quot;</code> | Heading displayed above the generated list. |
   | <code>data-tp-help-src</code> | <code>string</code> | <code>&quot;&quot;</code> | URL of the component API manifest used by the help system. *(inherited from <code>tp-base</code>)* |
@@ -179,6 +240,7 @@ Attributes
 Methods
 : | Method | Signature | Description |
   | --- | --- | --- |
+  | <code>help</code> | <code>help(): Promise&lt;void&gt;</code> | Opens generated component help. |
   | <code>refresh</code> | <code>refresh(): Promise&lt;void&gt;</code> | Reloads the document index after files have changed. |
   [Public methods of `TpGlobalListof`]
 
@@ -191,7 +253,8 @@ Events
 CSS properties
 : | CSS property | Default | Description |
   | --- | --- | --- |
-  | None. |  |  |
+  | <code>&#45;&#45;tp-base-help-check-size</code> | <code>1em</code> | Size of the selected entry checkmark in contextual help. |
+  | <code>&#45;&#45;tp-base-help-drawer-width</code> | <code>75%</code> | Width of the contextual help drawer. |
   [CSS properties of `<tp-global-listof>`]
 :::
 <!-- /tp-docgen:api -->
@@ -199,91 +262,6 @@ CSS properties
 <!-- tp-docgen:typedoc:start -->
 [More details…](/api/classes/components_global-listof_global-listof.TpGlobalListof.html)
 <!-- tp-docgen:typedoc:end -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -317,68 +295,19 @@ import
   import "/path/to/components/global-listof/global-listof.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/global-listof/global-listof.js";
   ```
 :::
 
+<!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Open Appendices to browse List of figures, List of tables, List of equations, List of codes, List of theorems, List of definitions, List of notes, Glossary, Bibliography and Index. Follow the entries to both chapters and compare authored and generated anchors while references remain local.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Markdown guide
-: Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.
-
-AsciiDoc guide
-: Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.
-
-LaTeX guide
-: Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.
-
-reStructuredText guide
-: Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.
-
-Mixed markup guide
-: Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.
-
-Bibliography across pages
-: Follow four bibliography links across two chapters. Compare independent entries with the same ref, authored anchors and generated anchors, then read the local bibliography.
-
-Glossary across pages
-: Open the glossary definitions on each chapter page. The shared Model term retains its page-specific definition; local references and lists expose its content.
-
-Index across pages
-: Navigate to four definitions in the topics index across two chapters. The other index is excluded, and local occurrence links retain their page scope.
-
-Compare merge modes
-: Toggle Merge across pages to compare two chapter panels with one merged bibliography. The shared definition and all four citation links remain available; switching back restores closed panels.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/global-listof/examples/examples.html" }
+:::
 
 <!-- -->
-
 <!-- tp-docgen:dependencies:start -->
 ## Dependencies
 
@@ -403,6 +332,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-theorem>`](#/components/theorem/index.md) : Theorems, definitions, examples, remarks and proofs.
 
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
+
 ### External
 
 <!--
@@ -415,5 +349,3 @@ No external dependency
 - [`<tp-listof>`](#/components/listof/index.md) : Lists elements in the current document scope.
 - [`<tp-markup-multi-pages>`](#/components/markup-multi-pages/index.md) : Provides pages and navigation for mixed markup documents.
 <!-- tp-docgen:dependencies:end -->
-
-For an alphabetical subject index, combine `selector="tp-index"`, `merge` and `group-by="letter"`. Each letter has its own initially closed `tp-accordion`; non-letter sorting keys appear under “Symbols”. Subentries stay with their parent, and a cross-reference opens the destination letter before scrolling to its entry.

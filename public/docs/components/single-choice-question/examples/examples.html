@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-single-choice-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Choose the capital of France and submit the question to inspect its feedback and solution.">
       <tp-single-choice-question answer="1" random="">
           <dl>
             <dt>Title</dt><dd>Geography</dd>
@@ -12,7 +12,7 @@
         </tp-single-choice-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/single-choice-question/single-choice-question.js";
 
@@ -106,7 +106,7 @@
       </script>
     </div>
 
-    <div role="example" label="Derivative of tan(x)">
+    <div role="example" label="Derivative of tan(x)" data-description="Choose the derivative of the tangent function from four MathJax-rendered LaTeX expressions, then submit the answer to inspect the feedback and solution.">
       <tp-single-choice-question answer="2" random="" lang="en">
         <dl>
           <dt>Title</dt><dd>Derivative of the tangent function</dd>
@@ -137,7 +137,7 @@
       <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
     </div>
 
-    <div role="example" label="Regular heptagon">
+    <div role="example" label="Regular heptagon" data-description="Identify the regular heptagon among five SVG polygons with five through nine sides, then submit your choice to check the number of sides.">
       <tp-single-choice-question answer="3" random="" lang="en">
         <dl>
           <dt>Title</dt><dd>Recognize a regular heptagon</dd>

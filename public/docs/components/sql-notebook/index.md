@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="sql-notebook" library="components" size="1.25em"></tp-icon> SQL Notebook
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-sql-notebook>` element combines written explanations and executable SQL code in an interactive notebook.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -26,12 +18,6 @@ INSERT INTO language VALUES ('SQL');</script>
   </tp-sql-notebook>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -49,7 +35,10 @@ no content
   <tp-sql-notebook></tp-sql-notebook>
   ```
 
-inline scripts
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : ```html
   <tp-sql-notebook>
     <script type="tp/sql" filename="tables.sql">CREATE TABLE item (name TEXT);</script>
@@ -57,16 +46,58 @@ inline scripts
   </tp-sql-notebook>
   ```
 
+  The component also accepts `tp/sql-notebook` and `tp/tp-sql-notebook`.
+
 external file
 : ```html
   <tp-sql-notebook src="./notebook.json"></tp-sql-notebook>
   ```
 
-repository
-: ```html
+  ```html
   <tp-sql-notebook repository="./notebook/"></tp-sql-notebook>
   ```
+
+Javascript API
+: ```js
+  import "/components/sql-notebook/sql-notebook.js";
+
+  const component = document.createElement("tp-sql-notebook");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/markdown");
+  script.textContent = "# Interactive SQL\n\nSelect **Run all cells** to execute the program. Use the code button in a cell to edit its source.";
+  component.append(script);
+  const script2 = document.createElement("script");
+  script2.setAttribute("type", "tp/sql");
+  script2.setAttribute("filename", "tables.sql");
+  script2.textContent = "CREATE TABLE language (name TEXT);\nINSERT INTO language VALUES ('SQL');";
+  component.append(script2);
+  const script3 = document.createElement("script");
+  script3.setAttribute("type", "tp/sql");
+  script3.setAttribute("filename", "query.sql");
+  script3.textContent = "SELECT * FROM language;";
+  component.append(script3);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To title the exported notebook toolbar, set `label` to the title text.
+- To restrict code cells to one programming language, set `language` to the language name.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To prevent edits to notebook cells and structure, add the boolean `readonly` attribute.
+- To load the notebook project, set `repository` to the directory path.
+- To load a notebook from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To execute or render only the current cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
 ### Authoring
 
@@ -103,7 +134,7 @@ import
   import "/path/to/components/sql-notebook/sql-notebook.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/sql-notebook/sql-notebook.js";
   ```
@@ -112,33 +143,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Run the sql notebook cells and inspect their outputs.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Messages, errors and HTML export
-: Run each cell separately with <kbd>Shift</kbd>+<kbd>Return</kbd> to observe a SQL result message and automatic console opening on an error. Export HTML and repeat the same actions in the downloaded notebook.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/sql-notebook/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

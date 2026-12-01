@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="markup-multi-slides" library="components" size="1.25em"></tp-icon> Markup multi-slides
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-markup-multi-slides>` element presents multi-format pages as a responsive slide deck.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-iframe src="/docs/components/markup-multi-slides/examples/introduction-frame.html" title="tp-markup-multi-slides — Basic usage" style="display: flow-root; inline-size: auto; height: 32rem;"></tp-iframe>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,67 @@ The custom `<tp-markup-multi-slides>` element presents multi-format pages as a r
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-markup-multi-slides></tp-markup-multi-slides>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: ```html
+  <tp-markup-multi-slides repository="/docs/components/markup-multi-slides/docs"></tp-markup-multi-slides>
+  ```
+
+  The `repository` directory supplies the guide’s documents.
+
+Javascript API
+: ```js
+  import "/components/markup-multi-slides/markup-multi-slides.js";
+
+  const component = document.createElement("tp-markup-multi-slides");
+  component.setAttribute("repository", "/docs/components/markup-multi-slides/docs");
+  component.setAttribute("label", "Mixed markup slides");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose how slides advance automatically, set `auto` to `notes` or `timing`.
+- To retain a legacy brand setting, set `brand` to the legacy preset; use the toolbar to change the appearance.
+- To link the toolbar to the source repository, set `git` to the repository URL.
+- To title the document toolbar, set `label` to the title text.
+- To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To choose where the toolbar logo links, set `logo-href` to the destination URL.
+- To open the navigation sidebar, add the boolean `menu` attribute.
+- To load the documentation, set `repository` to the directory path.
+- To retain a legacy theme setting, set `theme` to the legacy preset; use the toolbar to change the appearance.
+- To choose the time per progressive slide step, set `timing` to a positive duration in milliseconds.
+- To choose the toolbar controls, set `toolbar` to a comma-separated list of control names.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To reveal the next step or advance to the next slide, press <kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>ArrowRight</kbd> outside editing controls.
+- To hide the preceding step or return to the previous slide, press <kbd>ArrowLeft</kbd>/<kbd>Backspace</kbd> outside editing controls.
+- To change the selected slide, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> on the slide slider.
+- To select the first slide, press <kbd>Home</kbd> on the slide slider.
+- To select the last slide, press <kbd>End</kbd> on the slide slider.
 
 ### Configuration
 
@@ -65,7 +112,7 @@ Use the equivalent native component syntax in Markdown, AsciiDoc and reStructure
 
 All slide variants share content width and padding, paragraph spacing, brand-colored titles and emphasis, and responsive limits for images and included SVGs. These rules are scoped to slide content; toolbar and note controls retain their own sizing. Content-specific compositions (logo galleries, comparisons, positioned diagrams) stay in the presentation stylesheet.
 
-Customize the shared defaults on the presentation with `--tp-slide-content-width`, `--tp-slide-content-padding`, `--tp-slide-font-size`, `--tp-slide-title-size`, `--tp-slide-image-height`, `--tp-slide-image-height-small` and `--tp-slide-svg-height`. The smaller image limit applies below 650px. Local figure and image styles can override these defaults.
+Customize the shared defaults on the presentation with `--tp-markup-multi-slides-content-width`, `--tp-markup-multi-slides-content-padding`, `--tp-markup-multi-slides-font-size`, `--tp-markup-multi-slides-title-size`, `--tp-markup-multi-slides-image-height`, `--tp-markup-multi-slides-image-height-small` and `--tp-markup-multi-slides-svg-height`. The smaller image limit applies below 650px. Local figure and image styles can override these defaults.
 
 Slide content uses relative `em` dimensions for headings, code, tables, content spacing, figure padding, rounded corners, shadows and the default grid, cluster and stack gaps. These dimensions follow the responsive slide font size in all markup variants. The toolbar, slide navigation and speaker notes keep their interface sizing.
 
@@ -147,7 +194,7 @@ import
   import "/path/to/components/markup-multi-slides/markup-multi-slides.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/markup-multi-slides/markup-multi-slides.js";
   ```
@@ -156,39 +203,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Move between the slides rendered from the markup source.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Slides navigation menu
-: Open the slide navigation menu and use it to move between the supplied slides.
-
-Automatic notes
-: Press Play to read the speaker notes; each clic trigger reveals a step or opens the next slide. Try Pause, Resume and Stop.
-
-Timed steps
-: Press Play to reveal each progressive step and change slides every five seconds. Pause preserves the remaining interval; manual navigation stops playback.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/markup-multi-slides/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -198,6 +214,10 @@ All tp-components and external tools used by this component are loaded automatic
 
 ### Internal
 
+<!--
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
 <!--
 @tp-dependency tp-markup-multi-pages
 @summary Multi-page documentation with support for multiple markup languages.
@@ -219,6 +239,7 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Reads textual component content aloud with the Web Speech API.
 -->
 
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-markup-multi-pages>`](#/components/markup-multi-pages/index.md) : Multi-page documentation with support for multiple markup languages.
 - [`<tp-menu>`](#/components/menu/index.md) : Accessible menu component.
 - [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.

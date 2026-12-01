@@ -1,7 +1,7 @@
 {
   "tagname": "tp-contextmenu",
   "classname": "TpContextmenu",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Opens a menu of actions at the pointer position.",
   "examples": [
     {
@@ -36,6 +36,11 @@
       "description": "Collapses all expanded submenus without closing the context-menu container."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "hide(): void",
       "inherited": false,
       "description": "Closes the context menu by clearing its open state."
@@ -55,6 +60,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-contextmenu-background",
       "default": "Canvas",

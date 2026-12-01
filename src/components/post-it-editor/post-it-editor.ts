@@ -64,13 +64,16 @@ import {
 	annotationMarkups,
 	PersonalAnnotations,
 } from "../../utilities/personal-annotations.js";
-import { TpBase } from "../base/base.js";
+import { TpRenderable } from "../base/base.js";
 
 /**
  * The custom `<tp-post-it-editor>` element creates and edits persistent personal annotations attached to document elements.
  *
  * @summary Creates and edits persistent personal annotations attached to document elements.
  * @tagname tp-post-it-editor
+ * @cssprop [--tp-post-it-editor-note-rows=2] Initial number of rows in the annotation editor.
+ * @cssprop [--tp-post-it-editor-range-gap=0.75rem] Space between annotation range controls.
+ * @cssprop [--tp-post-it-editor-settings-gap=0.5rem] Space between annotation settings.
  * @attr {string} for = "" - CSS selector of the document container to annotate; without it, use setTarget().
  * @attr {"html" | "markdown" | "asciidoc" | "restructuredtext" | "none"} markup = "none" - Default language for new notes; changes also apply to the active draft.
  * @attr {string} page = "" - Stable document identifier for localStorage; defaults to the current URL without its fragment.
@@ -85,14 +88,14 @@ import { TpBase } from "../base/base.js";
  * </tp-box>
  * <tp-post-it-editor for="#post-it-editor-example" page="post-it-editor-example"></tp-post-it-editor>
  */
-export class TpPostItEditor extends TpBase {
+export class TpPostItEditor extends TpRenderable {
 	/** Shared annotation workflow, created once a valid target is available. */
 	private controller: PersonalAnnotations | null = null;
 	/** Explicit target supplied by a documentation renderer. */
 	private targetElement: HTMLElement | null = null;
 	/** Local configuration attributes alongside shared base attributes. */
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "for", "page", "markup"];
+		return [...TpRenderable.observedAttributes, "for", "page", "markup"];
 	}
 	/** Language for new notes, synchronized with the editor dropdown. @attr markup */
 	public get markup():
@@ -124,13 +127,13 @@ export class TpPostItEditor extends TpBase {
 	/** Supplies a target without relying on a document-wide selector. */
 	public setTarget(target: HTMLElement): void {
 		this.targetElement = target;
-		if (this.isConnected) this.initialize();
+		if (this.isConnected) this.render();
 	}
 	/** Installs the reusable editor when connected. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.style.display = "contents";
-		this.initialize();
+		this.render();
 	}
 	/** Releases floating notes and listeners on removal. */
 	public disconnectedCallback(): void {
@@ -141,13 +144,13 @@ export class TpPostItEditor extends TpBase {
 		if (!this.isConnected) return;
 		if (name === "for") {
 			this.targetElement = null;
-			this.initialize();
+			this.render();
 		} else if (name === "markup") this.controller?.setMarkup(this.markup);
 		else if (name === "page")
 			this.controller?.setPage(this.getAttribute("page") ?? this.page);
 	}
 	/** Resolves an external document target and creates one controller. */
-	private initialize(): void {
+	protected override render(): void {
 		this.dispose();
 		let target = this.targetElement;
 		try {

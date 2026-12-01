@@ -48,7 +48,7 @@
 // tp-docgen:dependencies:end
 
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import interpreterStyles from "../interpreter/interpreter.css?inline";
 import styles from "./prolog-tracer.css?inline";
 import { createTraceRuntime } from "./prolog-tracer-runtime.js";
@@ -75,7 +75,12 @@ import "../fullscreen/fullscreen.js";
  * @example
  * <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/family.pl" query="ancestor(ann, Who)."></tp-prolog-tracer>
  */
-export class TpPrologTracer extends TpBase {
+export class TpPrologTracer extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-prolog-tracer-styles", cssText: styles },
+		{ id: "tp-interpreter-style", cssText: interpreterStyles },
+	];
+
 	private runtime?: ReturnType<typeof createTraceRuntime>;
 	private readonly source = new TpDeclarativeTextSource(this, {
 		scriptTypes: ["tp/prolog"],
@@ -122,8 +127,6 @@ export class TpPrologTracer extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-prolog-tracer-styles", styles);
-		this.ensureGlobalStyle("tp-interpreter-style", interpreterStyles);
 		this.source.capture();
 		if (!this.runtime)
 			this.runtime = createTraceRuntime(this, (init: RequestInit) =>
@@ -145,6 +148,10 @@ export class TpPrologTracer extends TpBase {
 	}
 	/** Reloads the trace or source according to attribute precedence. */
 	async refresh(): Promise<void> {
+		return this.render();
+	}
+
+	protected override async render(): Promise<void> {
 		await this.runtime?.loadAttributes();
 	}
 	/** Shows or hides the Prolog editor without changing the recording. */

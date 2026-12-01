@@ -253,13 +253,15 @@ describe("<tp-question>", () => {
 			"components",
 		);
 		expect(summary?.querySelector("tp-icon")?.getAttribute("size")).toBe(
-			"1.25em",
+			"var(--tp-question-title-icon-size)",
 		);
 		expect(
 			summary?.querySelector("[data-tp-question-title]")?.textContent,
 		).toBe("Arithmetic");
 		expect(panels?.tagName).toBe("TP-SWITCHER");
-		expect(panels?.getAttribute("threshold")).toBe("48rem");
+		expect(panels?.getAttribute("threshold")).toBe(
+			"var(--tp-question-panel-threshold)",
+		);
 		expect(
 			element.querySelector("[data-tp-question-prompt] p")?.textContent,
 		).toContain("3 × 3");

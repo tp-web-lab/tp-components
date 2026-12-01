@@ -537,6 +537,11 @@ export function nativeMarkup(
   }
 		if (name === "dl" && !attributes(node).length) {
 			const rows = [];
+   let delimiter = "::";
+   if (language === "adoc") {
+    for (let parent = node.parentNode; parent?.tagName === "dd" && parent.parentNode?.tagName === "dl"; parent = parent.parentNode.parentNode)
+     delimiter += ":";
+   }
 			let term = "";
 			for (const child of kids(node)) {
 				if (child.tagName === "dt")
@@ -549,7 +554,7 @@ export function nativeMarkup(
 					language === "md"
 						? `${term}\n:\n${indent(body, 2)}`
 						: language === "adoc"
-							? `${term}::\n+\n${definitionBody}`
+							? `${term}${delimiter}\n+\n${definitionBody}`
 							: `${term}\n${indent(body, 3)}`,
 				);
 			}

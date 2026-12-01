@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="markup-converter" library="components" size="1.25em"></tp-icon> Markup converter
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-markup-converter>` element provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -29,12 +21,6 @@ A **practical** introduction to markup.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -43,31 +29,98 @@ A **practical** introduction to markup.
 <!-- -->
 ## Usage
 
-### Numbered equations and previews
-
-`tp-equanum` with a single LaTeX `tp-math` exports to native `equation`, `tag` and `label`; `tp-ref href="=…"` exports to `ref` or `eqref`. Native LaTeX equation labels become preview definitions in HTML, keeping MathJax tags intact. Aligned groups preserve all row labels and numbers; each align, alignat, flalign, gather or eqnarray reference previews only its labelled row. Markdown, AsciiDoc and reStructuredText retain the preview association in TP custom-element syntax. Complex wrappers, AsciiMath, duplicated scoped keys and targets without recoverable native source keep custom-element notation rather than losing their behavior.
-
-
 ### Initial content
 
 ::: tp-tabs
-Inline source
-: Place source in a child `script` with `type="tp/html"`, `tp/asciidoc`, `tp/latex`, `tp/markdown` or `tp/restructuredtext`. The script determines its language unless `language` is present.
+no content
+: ```html
+  <tp-markup-converter></tp-markup-converter>
+  ```
 
-Attributes
+value attribute
 : Set `value` and `language`. An empty `value` intentionally clears the source.
 
-External file
+  An explicit `value` takes precedence over inline script content.
+
+internal script
+: Place source in a child `script` with `type="tp/html"`, `tp/asciidoc`, `tp/latex`, `tp/markdown` or `tp/restructuredtext`. The script determines its language unless `language` is present.
+
+  The component also accepts `tp/markup-converter` and `tp/tp-markup-converter`.
+
+external file
 : Set `src` to an HTML, AsciiDoc, LaTeX, Markdown or reStructuredText file. The extension determines the language. Relative URLs resolve against the containing document.
+
+  A nonempty `src` takes precedence over `value` and inline script content.
+
+Javascript API
+: ```js
+  import "/components/markup-converter/markup-converter.js";
+
+  const component = document.createElement("tp-markup-converter");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/markdown");
+  script.textContent = "# Workshop\n\nA **practical** introduction to markup.\n\n| Formula | Image |\n| :--- | :--- |\n| :tp-math:`E = mc^2`{mode=\"latexmath\"} | ![Canoe](/medias/image/canoe.svg){width=160} |\n[Science and illustration]";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
 
-Source precedence is `src`, then `value`, then inline script content. Supported aliases are `adoc`, `tex`, `md` and `rst`. Unknown formats and failed conversions display an error. A source change selects its language tab.
+### Initial configuration
+
+- To specify the source language, set `language` to the language name or a supported alias such as `adoc`, `tex`, `md` or `rst`.
+- To display only the five language tabs with their own frame, add the boolean `lite` attribute.
+- To show the source alongside the rendered output on load, add the boolean `show-code` attribute.
+- To load one or more files, set `src` to their comma-separated URLs. Each file extension determines its source language.
+- To supply source text inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To close the Files menu, press <kbd>Escape</kbd>.
+
+### Named examples
+
+Choose **Example** above the language tabs to switch all five conversions together. The selector appears when the source supplies several examples, including in `lite` mode. Switching examples opens the selected example from its original source and keeps the current language tab selected. Reset restores that example.
+
+To show a description beside the selector, add `data-description` to the HTML example wrapper that also carries `role="example"` and `label`. For other formats, a direct child `<dl>` can supply descriptions by example label.
+
+Use the same syntax as the source language’s viewer:
+
+| Source language | Example boundary |
+| --- | --- |
+| HTML | A `<div role="example" label="Title">` per example inside a `<template>`. In an HTML file, use the divs directly. |
+| Markdown | A fenced block with the info string `example {label="Title"}`. |
+| AsciiDoc | A block title `.Title` followed by a block delimited by `====` lines. |
+| LaTeX | A line containing `% !tp-example Title` before each document. |
+| reStructuredText | A `.. example:: Title` directive with an indented body. |
+
+```html
+<tp-markup-converter lite>
+  <template>
+    <div role="example" label="Heading"><h2>Workshop</h2></div>
+    <div role="example" label="List"><ul><li>Materials</li></ul></div>
+  </template>
+</tp-markup-converter>
+```
+
+With `src="intro.md,appendix.html"`, named blocks from both files appear in file order. A file without named blocks contributes one example labeled with its filename.
+
+### Numbered equations and previews
+
+`tp-equanum` with a single LaTeX `tp-math` exports to native `equation`, `tag` and `label`; `tp-ref href="=…"` exports to `ref` or `eqref`. Native LaTeX equation labels become preview definitions in HTML, keeping MathJax tags intact. Aligned groups preserve all row labels and numbers; each align, alignat, flalign, gather or eqnarray reference previews only its labelled row. Markdown, AsciiDoc and reStructuredText retain the preview association in TP custom-element syntax. Complex wrappers, AsciiMath, duplicated scoped keys and targets without recoverable native source keep custom-element notation rather than losing their behavior.
 
 ### Configuration
 
 Relative image candidates in `srcset` are resolved against the source document URL before conversion. Their descriptors and the `sizes` expression are preserved, so relocating an export does not redirect its images to the export folder.
 
 ### Conversion
+
+Unknown formats and failed conversions display an error. A source change selects its language tab.
 
 #### HTML as the intermediate language
 
@@ -189,7 +242,6 @@ Exercises and examples have independent automatic counters, with default labels 
 
 ::: tp-markup-converter {src="/docs/components/markup-converter/examples/exercises-examples-numbering.md"}
 :::
-
 
 #### HTML-to-markup mapping
 
@@ -374,7 +426,7 @@ import
   import "/path/to/components/markup-converter/markup-converter.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/markup-converter/markup-converter.js";
   ```
@@ -385,117 +437,8 @@ bundler
 
 The comparison examples below reuse the inputs from the [conversion regression tests](../../appendices/tests.md). Select an example, then compare code and rendered output using the lite viewer in its HTML, tp-asciidoc, tp-latex, tp-markdown and tp-restructuredtext tabs. The initial tab identifies the source language. Choose Run in another language to test the reverse direction; Reset restores the original document. Test placeholders for media have been replaced with local demonstration files.
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit a Markdown document containing a formula and an image in a table, choose Run and compare all five formats.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Markdown source
-: Edit the source document, choose Run and compare the formula and image table across the five formats.
-
-HTML source
-: Edit the source document, choose Run and compare the formula and image table across the five formats.
-
-AsciiDoc source
-: Edit the source document, choose Run and compare the formula and image table across the five formats.
-
-LaTeX source
-: Edit the source document, choose Run and compare the formula and image table across the five formats.
-
-reStructuredText source
-: Edit the source document, choose Run and compare the formula and image table across the five formats.
-
-Rich text
-: Convert formatted text, a quotation, a list, an image, a video and an audio player; inspect their code and rendering.
-
-External source
-: Load an AsciiDoc file and observe that its source tab is selected initially.
-
-Native HTML comparison
-: Start with the native HTML test document and compare headings, references, numbered lists, tables, formulas, code and images in all five formats.
-
-Native Markdown comparison
-: Start with the native Markdown test document and compare its code and rendering in all five formats.
-
-Native AsciiDoc comparison
-: Start with the native AsciiDoc test document and compare its code and rendering in all five formats.
-
-Native reStructuredText comparison
-: Start with the native reStructuredText test document and compare its code and rendering in all five formats.
-
-Media and subtitles comparison
-: Compare formatting, a quotation, an image, audio and video with subtitle tracks. Both alternative video sources use the same local MP4 clip.
-
-Merged table comparison
-: Compare the caption, fixed column widths, merged cells, alignment and formatted cell content.
-
-Math and code comparison
-: Compare inline LaTeX and AsciiMath, display math, Python highlighting and preserved code indentation.
-
-LaTeX text environments comparison
-: Compare alignment, quotations, verse, verbatim, a minipage, tabbing, a figure and a table; inspect the native LaTeX returned from each format.
-
-LaTeX flexible table comparison
-: Compare a tabularray table with a fixed-width column, a flexible column, alignment and a bold heading.
-
-LaTeX table rules comparison
-: Compare booktabs top, middle, bottom and partial rules with the other four formats.
-
-LaTeX lists comparison
-: Compare custom enumitem labels, nested lists, a starting index and resumed numbering.
-
-LaTeX theorems and references comparison
-: Compare a definition, theorem and proof with shared counters, formulas and forward references. The definition uses the plain default appearance; the theorem has a brand background and a custom ◆ ending, while the proof keeps its default □ ending.
-
-LaTeX units comparison
-: Compare siunitx quantities, French decimal formatting, units and ranges.
-
-LaTeX image transformations comparison
-: Compare graphicx dimensions, aspect ratio, rotation and clipping on the canoe image.
-
-LaTeX code listings comparison
-: Compare an external JavaScript listing with a line range and numbering starting at 20, followed by an indented Python listing.
-
-LaTeX array and tabularx comparison
-: Compare custom column types, fixed and flexible widths, merged cells and top/middle/bottom alignment. Convert to another language, run it, then return to LaTeX to check that the table layout is preserved.
-
-LaTeX indexes comparison
-: Compare two alphabetical indexes with repeated occurrences, three-level entries, sort keys and see/see also links. Follow the occurrence links, then convert back to LaTeX to recover native makeindex, index and printindex commands.
-
-LaTeX core math environments comparison
-: Compare inline math, displaymath with a matrix, numbered eqnarray rows with references and an unnumbered eqnarray*. Switch among the five languages to compare the formulas, display mode and equation numbering.
-
-LaTeX AMS equations comparison
-: Compare numbered equations, aligned lines, an unnumbered line, cases and gathered equations. Follow the equation references and convert back to LaTeX to check the formulas and numbering.
-
-LaTeX multilingual quotations comparison
-: Compare quotation marks in English, French, German, Spanish, Italian, Portuguese and Dutch, with three nesting levels and a block quotation with bold text. Convert in both directions to check language scopes, punctuation and emphasis.
-
-Index components comparison
-: Start with tp-index definitions and visible or silent tp-ref occurrences. Compare the five languages, including native imakeidx commands supplemented by TP commands for interactive labels and descriptions.
-
-Native comments comparison
-: Compare native comment syntax across all five languages, including inline comments, multiline text and a commented-out component.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/markup-converter/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -586,6 +529,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-tabs>`](#/components/tabs/index.md) : Accessible tabs component with keyboard and reorder support.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

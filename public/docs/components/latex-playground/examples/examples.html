@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-latex-playground" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit main.tex, then run the project to update the heading and MathJax formula. Reset restores the original source.">
       <tp-latex-playground><script type="tp/latex">\section{Hello}A formula $x^2$.</script></tp-latex-playground>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/latex/latex.js";
       import "/components/latex-playground/latex-playground.js";
@@ -23,11 +23,11 @@
       </script>
     </div>
 
-    <div role="example" label="A document in sections">
+    <div role="example" label="A document in sections" data-description="Edit the introduction, calculation or conclusion file, then run main.tex to assemble the document with input commands.">
       <tp-latex-playground repository="/examples/playgrounds/latex-playground/09-sectioned-document"></tp-latex-playground>
     </div>
 
-    <div role="example" label="A document with a TikZ figure">
+    <div role="example" label="A document with a TikZ figure" data-description="Edit the explanation and the separate TikZ figure, then run main.tex to render both in one document.">
       <tp-latex-playground repository="/examples/playgrounds/latex-playground/10-illustrated-document"></tp-latex-playground>
     </div>
   </template>

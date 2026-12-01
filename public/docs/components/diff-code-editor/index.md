@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="diff-code-editor" library="components" size="1.25em"></tp-icon> Diff code editor
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-diff-code-editor>` element compares and edits two source documents side by side.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -39,12 +31,6 @@ console.log("Done");
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -53,14 +39,111 @@ console.log("Done");
 <!-- -->
 ## Usage
 
-### Configuration
+### Initial content
 
-```
-<!-- tp-docgen:introduction:end -->
+::::: tp-tabs
+no content
+: ```html
+  <tp-diff-code-editor></tp-diff-code-editor>
+  ```
+
+value attribute
+: Use `value-left` and `value-right` to initialize the two editors independently.
+
+internal script
+: ```html
+  <tp-diff-code-editor>
+    <dl>
+      <dt>left</dt>
+      <dd><script type="tp/javascript" filename="before.js">
+  const message = "Hello";
+  const count = 3;
+  const prefix = "Greeting:";
+  console.log(prefix, message, count);
+  console.log("Done");
+      </script></dd>
+      <dt>right</dt>
+      <dd><script type="tp/javascript" filename="after.js">
+  const message = "Hello world";
+  const count = 3;
+  const prefix = "Greeting:";
+  console.log(prefix, message);
+  console.log("Done");
+      </script></dd>
+    </dl>
+  </tp-diff-code-editor>
+  ```
+
+  The component also accepts `tp/diff-code-editor` and `tp/tp-diff-code-editor`.
+
+external file
+: Use `src-left` and `src-right` for the URLs of the two files to compare.
+
+Javascript API
+: ```js
+  import "/components/diff-code-editor/diff-code-editor.js";
+
+  const component = document.createElement("tp-diff-code-editor");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "left";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/javascript");
+  script.setAttribute("filename", "before.js");
+  script.textContent = "const message = \"Hello\";\nconst count = 3;\nconst prefix = \"Greeting:\";\nconsole.log(prefix, message, count);\nconsole.log(\"Done\");";
+  dd.append(script);
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "right";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  const script2 = document.createElement("script");
+  script2.setAttribute("type", "tp/javascript");
+  script2.setAttribute("filename", "after.js");
+  script2.textContent = "const message = \"Hello world\";\nconst count = 3;\nconst prefix = \"Greeting:\";\nconsole.log(prefix, message);\nconsole.log(\"Done\");";
+  dd2.append(script2);
+  dl.append(dd2);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To name the left document for display and saving, set `filename-left` to its filename.
+- To name the right document for display and saving, set `filename-right` to its filename.
+- To use the same syntax for both documents, set `language` to the language name.
+- To prevent editing and applying differences, add the boolean `readonly` attribute.
+- To load the left document, set `src-left` to its URL.
+- To load the right document, set `src-right` to its URL.
+- To initialize the left editor directly, set `value-left` to the source text.
+- To initialize the right editor directly, set `value-right` to the source text.
+- To wrap long lines in both editors, add the boolean `wrap` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To show or hide the toolbar while the editor is visible, press <kbd>F1</kbd>.
+- To show or hide the editor while the toolbar is visible, press <kbd>F2</kbd>.
+- To open the focused editor’s command palette, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>.
+- To save the focused document with a chosen filename, press <kbd>Mod</kbd>+<kbd>S</kbd>.
+- To select the next differing block, press <kbd>Alt</kbd>+<kbd>ArrowDown</kbd>.
+- To select the previous differing block, press <kbd>Alt</kbd>+<kbd>ArrowUp</kbd>.
+- To undo the last edit, press <kbd>Mod</kbd>+<kbd>Z</kbd> in an editable pane.
+- To redo the last edit, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> in an editable pane.
+- To select all text, press <kbd>Mod</kbd>+<kbd>A</kbd> in the focused pane.
+- To copy the selected source, press <kbd>Mod</kbd>+<kbd>C</kbd> in the focused pane.
 
 ### Height and shared scrolling
 
-Set `style="--tp-diff-max-height:65vh"` on the component to limit the comparison viewport. Both sources share its vertical scrollbar, so corresponding lines remain aligned, including around additions and deletions. The common comparison toolbar stays above the viewport. Without this CSS property, the editor grows with its content.
+Set `style="--tp-diff-code-editor-max-height:65vh"` on the component to limit the comparison viewport. Both sources share its vertical scrollbar, so corresponding lines remain aligned, including around additions and deletions. The common comparison toolbar stays above the viewport. Without this CSS property, the editor grows with its content.
 
 ### Importing
 
@@ -83,34 +166,7 @@ import
   import "/path/to/components/diff-code-editor/diff-code-editor.js";
   ```
 
-bundler
-: ```js
-  import "@tp/tp-components/components/diff-code-editor/diff-code-editor.js";
-  ```
-:::
-
-### Importing
-
-::: tp-tabs
-script
-: Autoloading:
-
-  ```html
-  <script type="module" src="tp-loader.js"></script>
-  ```
-
-  Cherry picking:
-
-  ```html
-  <script type="module" src="/path/to/components/diff-code-editor/diff-code-editor.js"></script>
-  ```
-
-import
-: ```js
-  import "/path/to/components/diff-code-editor/diff-code-editor.js";
-  ```
-
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/diff-code-editor/diff-code-editor.js";
   ```
@@ -119,36 +175,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Compare two JavaScript versions, edit either side and apply a selected difference in either direction.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Read-only files
-: Compare two JavaScript files without editing them; navigate differences and save either source.
-
-Wrapped Markdown
-: Compare Markdown sources with wrapped lines, heading colors and list markers.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/diff-code-editor/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -190,6 +218,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
@@ -199,6 +231,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

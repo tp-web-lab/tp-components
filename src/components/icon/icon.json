@@ -1,7 +1,7 @@
 {
   "tagname": "tp-icon",
   "classname": "TpIcon",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays icons and vector images.",
   "examples": [
     {
@@ -111,7 +111,7 @@
     },
     {
       "name": "src",
-      "description": "URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. Inline SVG takes precedence; a failed load falls back to name, then the fallback settings.",
+      "description": "URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. The file takes precedence over inline SVG. A failed load falls back to inline SVG, name, then the fallback settings.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -119,9 +119,25 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-icon-size",
       "default": "1em",

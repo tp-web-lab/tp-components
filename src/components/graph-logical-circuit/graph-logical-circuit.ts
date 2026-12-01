@@ -9,11 +9,17 @@
  * @summary Extensible interactive graph editor.
  */
 /**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+/**
  * @tp-dependency tp-markdown
  * @summary Markdown rendering component.
  */
 // tp-docgen:dependencies:end
 
+import "../icon-button/icon-button.js";
+import type { TpComponentStyle } from "../base/base.js";
 import {
 	graphEdgeMeasurements,
 	TP_GRAPH_COMMENT,
@@ -395,15 +401,19 @@ function gateMarkup(
  * @tagname tp-graph-logical-circuit
  * @accessibility Makes logical input and output terminals operable by pointer and keyboard.
  * @keyboard {Enter / Space} Toggles the focused input or output terminal.
- *  @event tp-logic-toggle Emitted after an input node is toggled; id identifies the input, value is its new Boolean level, and graph contains the resulting snapshot.
- * @eventdetail tp-logic-toggle { id: string; value: boolean; graph: TpGraphDocument }
- * @event tp-logic-evaluate Emitted after combinational outputs are recomputed; graph contains the resulting snapshot.
- * @eventdetail tp-logic-evaluate { graph: TpGraphDocument }
+ *  @event tp-graph-logical-circuit-toggle Emitted after an input node is toggled; id identifies the input, value is its new Boolean level, and graph contains the resulting snapshot.
+ * @eventdetail tp-graph-logical-circuit-toggle { id: string; value: boolean; graph: TpGraphDocument }
+ * @event tp-graph-logical-circuit-evaluate Emitted after combinational outputs are recomputed; graph contains the resulting snapshot.
+ * @eventdetail tp-graph-logical-circuit-evaluate { graph: TpGraphDocument }
  * @example
  * <tp-graph-logical-circuit id="logic-example" grid="" grid-size="20" src="/docs/components/graph-logical-circuit/examples/xor.json"></tp-graph-logical-circuit>
  */
 export class TpGraphLogicalCircuit extends TpGraphEditor {
-	private static readonly logicStyleId = "tp-graph-logical-circuit-styles";
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-graph-logical-circuit-styles",
+		cssText: style,
+	};
+
 	private gateRepresentation: TpLogicGateRepresentation = "iso";
 	private logicalEquationNotation: TpLogicalEquationNotation = "electronic";
 
@@ -533,10 +543,6 @@ export class TpGraphLogicalCircuit extends TpGraphEditor {
 		this.portsVisible = true;
 	}
 
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle(TpGraphLogicalCircuit.logicStyleId, style);
-	}
 	protected isSupportedLogicNode(type: string): boolean {
 		return (
 			type === TP_GRAPH_COMMENT ||
@@ -657,7 +663,7 @@ export class TpGraphLogicalCircuit extends TpGraphEditor {
 				: graph,
 		);
 		this.dispatchEvent(
-			new CustomEvent("tp-logic-toggle", {
+			new CustomEvent("tp-graph-logical-circuit-toggle", {
 				bubbles: true,
 				detail: { id, value, graph: this.value },
 			}),
@@ -665,12 +671,12 @@ export class TpGraphLogicalCircuit extends TpGraphEditor {
 		return value;
 	}
 	/**
-	 * @summary Recomputes combinational logic, replaces the displayed graph and emits tp-logic-evaluate.
+	 * @summary Recomputes combinational logic, replaces the displayed graph and emits tp-graph-logical-circuit-evaluate.
 	 */
 	public evaluate(): void {
 		this.setGraph(evaluateLogicalCircuit(this.value));
 		this.dispatchEvent(
-			new CustomEvent("tp-logic-evaluate", {
+			new CustomEvent("tp-graph-logical-circuit-evaluate", {
 				bubbles: true,
 				detail: { graph: this.value },
 			}),

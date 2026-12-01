@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
 import style from "./word-cloud.css?inline";
 
@@ -182,7 +182,7 @@ export function insideCloud(x: number, y: number, shape: string): boolean {
 	}
 	return true;
 }
-type Word = { text: string; rank: number; icon?: Element };
+type Word = { text: string; rank: number; media?: Element };
 type Box = { x: number; y: number; w: number; h: number };
 
 /**
@@ -190,6 +190,8 @@ type Box = { x: number; y: number; w: number; h: number };
  *
  * @summary Generates a responsive SVG word cloud inside a chosen silhouette.
  * @tagname tp-word-cloud
+ * @cssprop [--tp-word-cloud-font-weight=600] Font weight of words in the cloud.
+ * @cssprop [--tp-word-cloud-icon-size=100%] Size of an icon inside its allocated cloud cell.
  * @attr {"circle"|"triangle"|"square"|"pentagon"|"hexagon"|"cloud"|"heart"|"puzzle"} shape = "circle" - Outer silhouette, using English names only.
  * @attr {"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} color = "glaz" - Brand palette, with varied levels for individual words.
  * @attr {""|"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} bg-color = "glaz" - Brand palette for the shape background at level 100; an explicit empty value leaves it transparent.
@@ -212,7 +214,12 @@ type Box = { x: number; y: number; w: number; h: number };
  *   </ol>
  * </tp-word-cloud>
  */
-export class TpWordCloud extends TpBase {
+export class TpWordCloud extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-word-cloud-styles",
+		cssText: style,
+	};
+
 	private observer = new MutationObserver((records) => {
 		if (
 			records.some(
@@ -235,7 +242,7 @@ export class TpWordCloud extends TpBase {
 	private svg: SVGSVGElement | null = null;
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"shape",
 			"color",
 			"bg-color",
@@ -245,9 +252,9 @@ export class TpWordCloud extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-word-cloud-styles", style);
 		this.observe();
 		this.resize.observe(this);
+		this.addEventListener("load", this.onImageLoad, true);
 		this.ownerDocument.fonts?.addEventListener("loadingdone", this.schedule);
 		void this.ownerDocument.fonts?.ready.then(() => {
 			if (this.isConnected) this.schedule();
@@ -255,6 +262,7 @@ export class TpWordCloud extends TpBase {
 		this.schedule();
 	}
 	public disconnectedCallback(): void {
+		this.removeEventListener("load", this.onImageLoad, true);
 		this.resize.disconnect();
 		this.measuredWidth = -1;
 		this.observer.disconnect();
@@ -265,6 +273,13 @@ export class TpWordCloud extends TpBase {
 	protected override attributeChangedCallback(): void {
 		if (this.isConnected) this.schedule();
 	}
+	private onImageLoad = (event: Event): void => {
+		if (
+			event.target instanceof HTMLImageElement &&
+			event.target.closest("tp-word-cloud") === this
+		)
+			this.schedule();
+	};
 	private observe(): void {
 		this.observer.observe(this, {
 			childList: true,
@@ -275,6 +290,8 @@ export class TpWordCloud extends TpBase {
 				"name",
 				"library",
 				"src",
+				"srcset",
+				"sizes",
 				"color",
 				"fallback",
 				"fallback-icon",
@@ -301,32 +318,35 @@ export class TpWordCloud extends TpBase {
 			? Math.min(max, Math.max(min, value))
 			: fallback;
 	}
-	private render(): void {
+	protected override render(): void {
 		const words: Word[] = [];
-		this.querySelector(":scope > ol")
-			?.querySelectorAll(":scope > li")
-			.forEach((li, rank) => {
-				// Empty items deliberately consume a rank without generating words.
-				let buffer = "";
-				const flush = (): void => {
-					for (const text of buffer
-						.split(",")
-						.map((value) => value.trim())
-						.filter(Boolean))
-						words.push({ text, rank });
-					buffer = "";
-				};
-				const read = (node: Node): void => {
-					if (node instanceof Element && node.localName === "tp-icon") {
-						flush();
-						words.push({ text: "", rank, icon: node });
-					} else if (node.nodeType === Node.TEXT_NODE)
-						buffer += node.textContent ?? "";
-					else for (const child of node.childNodes) read(child);
-				};
-				for (const child of li.childNodes) read(child);
-				flush();
-			});
+		for (const [rank, li] of (
+			this.querySelector(":scope > ol")?.querySelectorAll(":scope > li") ?? []
+		).entries()) {
+			// Empty items deliberately consume a rank without generating words.
+			let buffer = "";
+			const flush = (): void => {
+				for (const text of buffer
+					.split(",")
+					.map((value) => value.trim())
+					.filter(Boolean))
+					words.push({ text, rank });
+				buffer = "";
+			};
+			const read = (node: Node): void => {
+				if (
+					node instanceof Element &&
+					(node.localName === "tp-icon" || node.localName === "img")
+				) {
+					flush();
+					words.push({ text: "", rank, media: node });
+				} else if (node.nodeType === Node.TEXT_NODE)
+					buffer += node.textContent ?? "";
+				else for (const child of node.childNodes) read(child);
+			};
+			for (const child of li.childNodes) read(child);
+			flush();
+		}
 		this.observer.disconnect();
 		this.svg?.remove();
 		this.removeAttribute("data-cloud-ready");
@@ -385,25 +405,30 @@ export class TpWordCloud extends TpBase {
 		const scale = this.number("scale", 1, 0.1, 4);
 		const rotation = this.number("rotate", 0, -90, 90);
 		const nodes = words.map((word, index) => {
+			const media = word.media;
 			const node = this.ownerDocument.createElementNS(
 				NS,
-				word.icon ? "g" : "text",
+				media instanceof HTMLImageElement
+					? "image"
+					: media
+						? "foreignObject"
+						: "text",
 			);
-			if (word.icon) {
+			if (media instanceof HTMLImageElement) {
+				node.dataset.wordCloudImage = "";
+				const url =
+					media.currentSrc || (media.getAttribute("src") ? media.src : "");
+				if (url) node.setAttribute("href", url);
+				node.setAttribute("preserveAspectRatio", "xMidYMid meet");
+			} else if (media) {
 				node.dataset.wordCloudIcon = "";
-				const viewport = this.ownerDocument.createElementNS(
-					NS,
-					"foreignObject",
-				);
-				const icon = word.icon.cloneNode(true) as HTMLElement;
+				const icon = media.cloneNode(true) as HTMLElement;
 				// Keep the author source; let tp-icon resolve registry, URL and inline SVG sources.
-				icon
-					.querySelectorAll(
-						":scope > [data-tp-icon-container], :scope > [data-tp-icon-fallback]",
-					)
-					.forEach((child) => {
-						child.remove();
-					});
+				for (const child of icon.querySelectorAll(
+					":scope > [data-tp-icon-container], :scope > [data-tp-icon-fallback]",
+				)) {
+					child.remove();
+				}
 				for (const attribute of [
 					"id",
 					"data-source",
@@ -413,15 +438,16 @@ export class TpWordCloud extends TpBase {
 					"spin",
 				])
 					icon.removeAttribute(attribute);
-				icon.setAttribute("size", "100%");
+				icon.setAttribute("size", "var(--tp-word-cloud-icon-size)");
 				icon.setAttribute("data-tp-render-eager", "");
 				icon.setAttribute("aria-hidden", "true");
-				viewport.append(icon);
-				node.append(viewport);
+				const cell = this.ownerDocument.createElement("div");
+				cell.append(icon);
+				node.append(cell);
 			} else {
 				node.textContent = word.text;
 				node.setAttribute("font-family", "sans-serif");
-				node.setAttribute("font-weight", "600");
+				node.setAttribute("font-weight", "var(--tp-word-cloud-font-weight)");
 			}
 			node.style.color = `var(--tp-brand-${[600, 800, 500, 700][index % 4]})`;
 			node.setAttribute(
@@ -443,10 +469,11 @@ export class TpWordCloud extends TpBase {
 				const size = (52 * scale * 0.88 ** attempt) / (1 + word.rank * 0.3);
 				node.setAttribute("font-size", String(size));
 				node.removeAttribute("transform");
-				const viewport = node.querySelector("foreignObject");
-				viewport?.setAttribute("width", String(size));
-				viewport?.setAttribute("height", String(size));
-				const measured = word.icon
+				if (word.media) {
+					node.setAttribute("width", String(size));
+					node.setAttribute("height", String(size));
+				}
+				const measured = word.media
 					? { x: 0, y: 0, width: size, height: size }
 					: node.getBBox();
 				const angle = [0, rotation, -rotation][i % 3] ?? 0;
@@ -475,10 +502,17 @@ export class TpWordCloud extends TpBase {
 					)
 						continue;
 					boxes.push({ x, y, w, h });
-					node.setAttribute(
-						"transform",
-						`translate(${x} ${y}) rotate(${angle}) translate(${-measured.x - measured.width / 2} ${-measured.y - measured.height / 2})`,
-					);
+					if (word.media) {
+						node.setAttribute("x", String(x - size / 2));
+						node.setAttribute("y", String(y - size / 2));
+						if (angle)
+							node.setAttribute("transform", `rotate(${angle} ${x} ${y})`);
+					} else {
+						node.setAttribute(
+							"transform",
+							`translate(${x} ${y}) rotate(${angle}) translate(${-measured.x - measured.width / 2} ${-measured.y - measured.height / 2})`,
+						);
+					}
 					placed = true;
 					break;
 				}

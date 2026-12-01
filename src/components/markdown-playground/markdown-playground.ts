@@ -122,6 +122,10 @@ export {
  *
  * @summary Edits and renders a Markdown project.
  * @tagname tp-markdown-playground
+ * @cssprop [--tp-markdown-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-markdown-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-markdown-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-markdown-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a Markdown playground project to load at initialization.
  * @attr {string} src = "" - JSON project or markdown source file to load.

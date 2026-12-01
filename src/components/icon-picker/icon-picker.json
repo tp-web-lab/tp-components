@@ -1,7 +1,7 @@
 {
   "tagname": "tp-icon-picker",
   "classname": "TpIconPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Browses and selects icons from the available libraries.",
   "examples": [
     {
@@ -49,6 +49,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "selectIcon(name: string, library = \"tp\"): Promise<void>",
       "inherited": false,
       "description": "Selects an icon, copies it using the current copy format, and emits tp-icon-picker-select. Clipboard access may require a user gesture."
@@ -68,7 +73,18 @@
       "detail": "{ name: string; library: string; sourcePath: string; format: TpIconPickerCopyFormat; value: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

@@ -75,6 +75,7 @@
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
+import { componentScriptLanguage } from "../../utilities/component-script.js";
 import {
 	convertMarkup,
 	htmlToMarkup,
@@ -86,7 +87,9 @@ import {
 } from "../../utilities/markup-conversion.js";
 import { extractMarkupIncludes } from "../../utilities/markup-includes.js";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
-import { TpBase } from "../base/base.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../tabs/tabs.js";
 import { TpDropdown } from "../dropdown/dropdown.js";
 import "../menu/menu.js";
@@ -97,22 +100,63 @@ import "../toolbar/toolbar.js";
 import "../color/color.js";
 import "../theme/theme.js";
 import "../fullscreen/fullscreen.js";
-import "../html-viewer/html-viewer.js";
-import "../asciidoc-viewer/asciidoc-viewer.js";
-import "../latex-viewer/latex-viewer.js";
-import "../markdown-viewer/markdown-viewer.js";
+import { extractTitledExamples } from "../asciidoc-viewer/asciidoc-viewer.js";
+import { extractHtmlExamples } from "../html-viewer/html-viewer.js";
+import { extractLatexExamples } from "../latex-viewer/latex-viewer.js";
+import { extractFencedExamples } from "../markdown-viewer/markdown-viewer.js";
 import "../restructuredtext-viewer/restructuredtext-viewer.js";
+
+import { extractRstViewerExamples } from "@tp/tp-restructuredtext";
 import type { TpHtmlViewer } from "../html-viewer/html-viewer.js";
 import style from "./markup-converter.css?inline";
+
+type ConverterExample = {
+	description?: string;
+	label: string;
+	source: string;
+	language: MarkupLanguage;
+	base: string;
+	filename: string;
+};
+
+const exampleReaders = {
+	html: extractHtmlExamples,
+	markdown: extractFencedExamples,
+	asciidoc: extractTitledExamples,
+	latex: extractLatexExamples,
+	restructuredtext: (value: string) =>
+		/^\.\.\s+example::/m.test(value) ? extractRstViewerExamples(value) : [],
+};
+
+function documentExamples(
+	source: string,
+	language: MarkupLanguage,
+	base: string,
+	filename: string,
+	label: string,
+): ConverterExample[] {
+	const entries = exampleReaders[language](source);
+	return (entries.length ? entries : [{ source, label }]).map((entry) => ({
+		...entry,
+		language,
+		base,
+		filename,
+	}));
+}
 
 /**
  * The custom `<tp-markup-converter>` element provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews.
  *
  * @summary Provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews.
  * @tagname tp-markup-converter
+ * @cssprop [--tp-markup-converter-menu-icon-size=1.25em] Size of format and action icons.
+ * @cssprop [--tp-markup-converter-title-icon-size=1.5em] Size of the converter title icon.
+ * @cssprop --tp-toolbar-section-gap Spacing between controls in the toolbar section.
+ * @cssprop --tp-toolbar-divider-size Length of the toolbar divider.
  * @attr {string} value = "" - Source text; takes precedence over inline script content.
  * @attr {"html" | "asciidoc" | "latex" | "markdown" | "restructuredtext"} language = "markdown" - Source language; aliases adoc, tex, md and rst are accepted.
- * @attr {string} src = "" - Source file URL; takes precedence over value and its extension determines the language.
+ * @attr {string} src = "" - One or more comma-separated source URLs. Each file extension determines its language; src takes precedence over value.
+ * @attr {boolean} lite = false - Shows only the five language tabs and their frame.
  * @attr {boolean} show-code = false - Initially displays code and rendered output together in every language viewer.
  * @event tp-markup-converter-change Emitted after a source document has been loaded and converted.
  * @eventdetail tp-markup-converter-change { language: string; value: string }
@@ -132,13 +176,21 @@ import style from "./markup-converter.css?inline";
  * [Science and illustration]
  * </script></tp-markup-converter>
  */
-export class TpMarkupConverter extends TpBase {
+export class TpMarkupConverter extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-markup-converter-styles",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
-		return ["value", "language", "src", "show-code"];
+		return ["value", "language", "src", "show-code", "lite"];
 	}
 	private static sequence = 0;
 	private inlineSource = "";
 	private inlineLanguage = "markdown";
+	private examples: ConverterExample[] = [];
+	private selectedExample = 0;
+	private readonly exampleDescriptions = new Map<string, string>();
 	private initialized = false;
 	private revision = 0;
 	private request?: AbortController;
@@ -172,18 +224,42 @@ export class TpMarkupConverter extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-markup-converter-styles", style);
 		if (!this.initialized) {
 			const script = this.querySelector<HTMLScriptElement>(
 				":scope > script[type^='tp/']",
 			);
-			this.inlineSource = dedent(script?.textContent ?? "");
-			this.inlineLanguage = script?.type.slice(3) ?? "markdown";
+			const template =
+				this.querySelector<HTMLTemplateElement>(":scope > template");
+			const html =
+				template?.innerHTML ??
+				(this.querySelector(':scope > div[role="example"]')
+					? this.innerHTML
+					: "");
+			this.inlineSource = dedent(script?.textContent ?? html);
+			this.inlineLanguage = script
+				? componentScriptLanguage(this, script, "markdown")
+				: html
+					? "html"
+					: "markdown";
+			for (const term of this.querySelectorAll(":scope > dl > dt")) {
+				const detail = term.nextElementSibling;
+				if (detail?.localName === "dd")
+					this.exampleDescriptions.set(
+						term.textContent.trim(),
+						detail.textContent.trim(),
+					);
+			}
 			this.initialized = true;
 		}
 		this.ready = this.load();
 	}
-	protected attributeChangedCallback(): void {
+	protected attributeChangedCallback(name: string): void {
+		if (name === "lite") return;
+		if (name === "show-code") {
+			for (const viewer of this.querySelectorAll("[data-converter-viewer]"))
+				viewer.toggleAttribute("show-code", this.hasAttribute("show-code"));
+			return;
+		}
 		if (this.isConnected && this.initialized && !this.batch)
 			this.ready = this.load();
 	}
@@ -204,12 +280,15 @@ export class TpMarkupConverter extends TpBase {
 	/** Replaces the source and selects its language tab. */
 	public setSource(value: string, language: string): void {
 		const normalized = normalizeMarkupLanguage(language);
+		this.reflectSource(value, normalized);
+		if (this.isConnected) this.ready = this.load();
+	}
+	private reflectSource(value: string, language: MarkupLanguage): void {
 		this.batch = true;
 		this.removeAttribute("src");
-		this.language = normalized;
+		this.language = language;
 		this.value = value;
 		this.batch = false;
-		if (this.isConnected) this.ready = this.load();
 	}
 	private fail(error: unknown): void {
 		const message = error instanceof Error ? error.message : String(error);
@@ -225,38 +304,74 @@ export class TpMarkupConverter extends TpBase {
 			}),
 		);
 	}
-	private async load(keepEditors = false): Promise<void> {
+	private async readExamples(signal: AbortSignal): Promise<ConverterExample[]> {
+		if (!this.src)
+			return documentExamples(
+				this.value,
+				normalizeMarkupLanguage(this.language),
+				this.baseURI,
+				this.filename,
+				"Example",
+			);
+		const files = this.src.startsWith("data:")
+			? [this.src]
+			: this.src
+					.split(",")
+					.map((path) => path.trim())
+					.filter(Boolean);
+		const examples: ConverterExample[] = [];
+		for (const file of files) {
+			const url = resolveComponentSourceUrl(this, file);
+			const response = await fetchSourceFile(url.href, { signal });
+			if (!response.ok)
+				throw new Error(`Unable to load document (${response.status}).`);
+			const label = url.pathname.split("/").pop() || "document";
+			examples.push(
+				...documentExamples(
+					await response.text(),
+					markupLanguageFromPath(url.href),
+					url.href,
+					label.replace(/\.[^.]+$/, ""),
+					label,
+				),
+			);
+		}
+		return examples;
+	}
+	private async load(
+		selection?: number,
+		edit?: { source: string; language: MarkupLanguage },
+	): Promise<void> {
 		const revision = ++this.revision;
 		this.request?.abort();
 		this.request = new AbortController();
 		this.outputs.clear();
 		this.loadError = undefined;
 		this.setAttribute("aria-busy", "true");
-		if (!keepEditors)
+		if (!edit && selection === undefined) {
+			this.examples = [];
+			this.originalOutputs.clear();
 			this.innerHTML =
 				'<p data-converter-status role="status">Loading document…</p>';
+		}
 		try {
-			let source = this.value;
-			const base = this.src
-				? new URL(this.src, this.baseURI).href
-				: keepEditors && this.sourceBase
-					? this.sourceBase
-					: this.baseURI;
-			const language = this.src
-				? markupLanguageFromPath(base)
-				: normalizeMarkupLanguage(this.language);
-			if (this.src) {
-				const response = await fetch(base, { signal: this.request.signal });
-				if (!response.ok)
-					throw new Error(`Unable to load document (${response.status}).`);
-				source = await response.text();
-				this.filename =
-					new URL(base).pathname
-						.split("/")
-						.pop()
-						?.replace(/\.[^.]+$/, "") || "document";
+			let source = edit?.source ?? this.value;
+			let base = this.sourceBase || this.baseURI;
+			let language = edit?.language ?? normalizeMarkupLanguage(this.language);
+			if (!edit) {
+				const examples =
+					selection === undefined
+						? await this.readExamples(this.request.signal)
+						: this.examples;
+				if (revision !== this.revision || !this.isConnected) return;
+				const index = selection ?? 0;
+				const active = examples[index];
+				if (!active) throw new Error("Missing document example.");
+				this.examples = examples;
+				this.selectedExample = index;
+				({ source, base, language } = active);
+				this.filename = active.filename;
 			}
-
 			const html = extractMarkupIncludes(source, language).includes.length
 				? undefined
 				: await markupToHtml(source, language, base);
@@ -280,14 +395,27 @@ export class TpMarkupConverter extends TpBase {
 			if (revision !== this.revision || !this.isConnected) return;
 			this.sourceBase = base;
 			this.outputs = outputs;
-			if (!keepEditors) {
+			if (!edit) {
 				this.originalOutputs = new Map(outputs);
 				this.originalLanguage = language;
 				this.originalBase = base;
 			}
 			this.loadedLanguage = language;
-			if (keepEditors) this.syncEditors();
-			else this.render();
+			if (edit) this.syncEditors();
+			else {
+				const tabs = this.querySelector("tp-tabs[data-converter-formats]");
+				const selectedTab =
+					selection === undefined ? null : tabs?.getAttribute("selected");
+				const pickerFocused =
+					this.ownerDocument.activeElement?.matches(
+						"[data-converter-example]",
+					) && this.contains(this.ownerDocument.activeElement);
+				this.render(selectedTab == null ? undefined : Number(selectedTab));
+				if (pickerFocused)
+					this.querySelector<HTMLSelectElement>(
+						"[data-converter-example]",
+					)?.focus();
+			}
 			this.dispatchEvent(
 				new CustomEvent("tp-markup-converter-change", {
 					bubbles: true,
@@ -297,21 +425,59 @@ export class TpMarkupConverter extends TpBase {
 		} catch (error) {
 			if (revision !== this.revision || !this.isConnected) return;
 			this.loadError = error;
+			if (!edit) {
+				this.originalOutputs.clear();
+				this.innerHTML = '<p data-converter-status role="status"></p>';
+				this.addExampleSelector(this);
+			}
 			this.fail(error);
 		} finally {
 			if (revision === this.revision) this.removeAttribute("aria-busy");
 		}
 	}
+	private addExampleSelector(host: Element): void {
+		if (this.examples.length <= 1) return;
+		const select = document.createElement("select");
+		select.dataset.converterExample = "";
+		select.setAttribute("aria-label", "Example");
+		for (const example of this.examples) select.add(new Option(example.label));
+		select.selectedIndex = this.selectedExample;
+		select.addEventListener("change", () => {
+			this.ready = this.load(select.selectedIndex);
+		});
+		const label = document.createElement("label");
+		label.className = "tp-markup-converter-example-label";
+		label.append("Example", select);
+		const row = document.createElement("div");
+		row.className = "tp-markup-converter-example";
+		row.append(label);
+		const example = this.examples[this.selectedExample];
+		const description =
+			example?.description ||
+			this.exampleDescriptions.get(example?.label ?? "");
+		if (description) {
+			const note = document.createElement("span");
+			note.id = `tp-markup-converter-description-${++TpMarkupConverter.sequence}`;
+			note.textContent = description;
+			select.setAttribute("aria-describedby", note.id);
+			row.append(note);
+		}
+		host.prepend(row);
+	}
 	private sourceLabel(): string {
 		const format = markupFormats.find(
 			(item) => item.language === this.loadedLanguage,
 		);
-		return `Source: <tp-icon library="languages" name="${format?.icon ?? "file_type_html"}" size="1.25em" aria-hidden="true"></tp-icon><span data-converter-source-name>${format?.language === "html" ? "HTML" : (format?.label ?? this.loadedLanguage)}</span>`;
+		return `Source: <tp-icon library="languages" name="${format?.icon ?? "file_type_html"}" size="var(--tp-markup-converter-menu-icon-size)" aria-hidden="true"></tp-icon><span data-converter-source-name>${format?.language === "html" ? "HTML" : (format?.label ?? this.loadedLanguage)}</span>`;
 	}
-	private render(): void {
+	protected override render(
+		selectedTab = markupFormats.findIndex(
+			(f) => f.language === this.loadedLanguage,
+		),
+	): void {
 		const id = `tp-markup-converter-files-${++TpMarkupConverter.sequence}`;
 		const icon = (name: string) =>
-			`<tp-icon library="languages" name="${name}" size="1.25em" aria-hidden="true"></tp-icon>`;
+			`<tp-icon library="languages" name="${name}" size="var(--tp-markup-converter-menu-icon-size)" aria-hidden="true"></tp-icon>`;
 		const items = (action: string) =>
 			markupFormats
 				.map(
@@ -320,15 +486,15 @@ export class TpMarkupConverter extends TpBase {
 				)
 				.join("");
 		this.innerHTML = `<tp-toolbar class="tp-markup-converter-toolbar" data-help-group="Files">
-   <span section="start" class="tp-markup-converter-title"><tp-icon library="components" name="markup-converter" size="1.5em"></tp-icon> Markup converter</span>
+   <span section="start" class="tp-markup-converter-title"><tp-icon library="components" name="markup-converter" size="var(--tp-markup-converter-title-icon-size)"></tp-icon> Markup converter</span>
    <tp-divider section="start" orientation="vertical" inline class="tp-markup-converter-title-divider"></tp-divider>
    <tp-icon-button section="start" id="${id}" name="file" label="Files" data-help-description="Import a document or save it in another markup format." pill></tp-icon-button>
    <tp-dropdown section="start" data-converter-files anchor="#${id}" placement="bottom" outside-click><tp-menu><ul>
-   <li><span class="tp-markup-converter-menu-label"><tp-icon name="file-import" size="1.25em"></tp-icon> Import</span><ul>${items("import")}</ul></li>
-   <li><span class="tp-markup-converter-menu-label"><tp-icon name="file-upload-as" size="1.25em"></tp-icon> Export as</span><ul>${items("save")}</ul></li>
+   <li><span class="tp-markup-converter-menu-label"><tp-icon name="file-import" size="var(--tp-markup-converter-menu-icon-size)"></tp-icon> Import</span><ul>${items("import")}</ul></li>
+   <li><span class="tp-markup-converter-menu-label"><tp-icon name="file-upload-as" size="var(--tp-markup-converter-menu-icon-size)"></tp-icon> Export as</span><ul>${items("save")}</ul></li>
    </ul></tp-menu></tp-dropdown><span section="center" data-converter-source aria-live="polite">${this.sourceLabel()}</span><input data-converter-file type="file" hidden><tp-color section="end"></tp-color><tp-theme section="end"></tp-theme><tp-fullscreen section="end"></tp-fullscreen></tp-toolbar>
    <p data-converter-status role="status"></p>
-   <tp-tabs data-converter-formats selected="${markupFormats.findIndex((f) => f.language === this.loadedLanguage)}"><dl>
+   <tp-tabs data-converter-formats selected="${selectedTab}"><dl>
    ${markupFormats
 			.map(
 				(
@@ -338,6 +504,8 @@ export class TpMarkupConverter extends TpBase {
 			)
 			.join("")}
    </dl></tp-tabs>`;
+		const formats = this.querySelector("[data-converter-formats]");
+		if (formats) this.addExampleSelector(formats);
 		const candidate = this.querySelector("[data-converter-files]");
 		const dropdown = candidate instanceof TpDropdown ? candidate : null;
 		const trigger = this.querySelector<HTMLElement>(`#${id}`);
@@ -412,11 +580,9 @@ export class TpMarkupConverter extends TpBase {
 		if (!this.originalOutputs.size) return;
 		++this.revision;
 		this.request?.abort();
-		this.batch = true;
-		this.removeAttribute("src");
-		this.language = this.originalLanguage;
-		this.value = this.originalOutputs.get(this.originalLanguage) ?? "";
-		this.batch = false;
+		const value = this.originalOutputs.get(this.originalLanguage) ?? "";
+		if (this.examples.length <= 1)
+			this.reflectSource(value, this.originalLanguage);
 		this.sourceBase = this.originalBase;
 		this.outputs = new Map(this.originalOutputs);
 		this.loadedLanguage = this.originalLanguage;
@@ -427,7 +593,7 @@ export class TpMarkupConverter extends TpBase {
 		this.dispatchEvent(
 			new CustomEvent("tp-markup-converter-change", {
 				bubbles: true,
-				detail: { language: this.language, value: this.value },
+				detail: { language: this.originalLanguage, value },
 			}),
 		);
 	}
@@ -441,12 +607,8 @@ export class TpMarkupConverter extends TpBase {
 		const value = editor.hasAttribute("data-tp-viewer-ready")
 			? editor.getValue()
 			: (this.outputs.get(normalized) ?? "");
-		this.batch = true;
-		this.removeAttribute("src");
-		this.language = normalized;
-		this.value = value;
-		this.batch = false;
-		this.ready = this.load(true);
+		if (this.examples.length <= 1) this.reflectSource(value, normalized);
+		this.ready = this.load(undefined, { source: value, language: normalized });
 		await this.ready;
 		if (this.loadError) throw this.loadError;
 	}

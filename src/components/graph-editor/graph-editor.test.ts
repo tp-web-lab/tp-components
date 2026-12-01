@@ -84,7 +84,7 @@ describe("<tp-graph-editor>", () => {
 			editor.src = "/graphs/example.json";
 			document.body.append(editor);
 			await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
-			expect(fetchMock).toHaveBeenCalledWith("/graphs/example.json");
+			expect(fetchMock).toHaveBeenCalledWith(new URL("/graphs/example.json", document.baseURI).href, { cache: "no-store" });
 			expect(editor.value.title).toBe("Remote graph");
 			expect(editor.value.nodes[0]?.id).toBe("remote");
 			const prompt = vi.spyOn(window, "prompt").mockReturnValue(null);
@@ -113,7 +113,7 @@ describe("<tp-graph-editor>", () => {
 			editor.src = "/graphs/invalid.json";
 			const errorEvent = new Promise<CustomEvent>((resolve) => {
 				editor.addEventListener(
-					"tp-graph-error",
+					"tp-graph-editor-error",
 					(event) => resolve(event as CustomEvent),
 					{ once: true },
 				);
@@ -408,7 +408,7 @@ describe("<tp-graph-editor>", () => {
 		};
 		document.body.append(editor);
 		const listener = vi.fn();
-		editor.addEventListener("tp-graph-simulation-step", listener);
+		editor.addEventListener("tp-graph-editor-simulation-step", listener);
 		editor.registerSimulator("move", () => ({
 			nodes: { a: { x: 42 } },
 			duration: 0,
@@ -994,7 +994,7 @@ describe("<tp-graph-editor>", () => {
 		const source = editor.exportJson();
 		const imported = new TpGraphEditor();
 		const listener = vi.fn();
-		imported.addEventListener("tp-graph-import", listener);
+		imported.addEventListener("tp-graph-editor-import", listener);
 		imported.importJson(source);
 		expect(imported.value.nodes[0]).toMatchObject({
 			id: "exported",
@@ -1092,13 +1092,13 @@ describe("<tp-graph-editor>", () => {
 			),
 		).not.toBeNull();
 		const color = editor.querySelector(
-			`.tp-graph-toolbar > tp-color[anchor="#${editor.id}"]`,
+			`tp-toolbar.tp-graph-toolbar tp-color[anchor="#${editor.id}"]`,
 		);
-		const theme = editor.querySelector(".tp-graph-toolbar > tp-theme");
+		const theme = editor.querySelector("tp-toolbar.tp-graph-toolbar tp-theme");
 		expect(color).not.toBeNull();
 		expect(color?.nextElementSibling).toBe(theme);
 		expect(
-			editor.querySelector(".tp-graph-toolbar > tp-fullscreen"),
+			editor.querySelector("tp-toolbar.tp-graph-toolbar tp-fullscreen"),
 		).not.toBeNull();
 		expect(editor.querySelector(".tp-graph-specific-toolbar")).not.toBeNull();
 		expect(editor.querySelector(".tp-graph-toolbar-message")).not.toBeNull();
@@ -1114,7 +1114,7 @@ describe("<tp-graph-editor>", () => {
 		editor.addNode("node", { x: 30, y: 30 });
 		expect(
 			editor
-				.querySelector(".tp-graph-toolbar > tp-color")
+				.querySelector("tp-toolbar.tp-graph-toolbar tp-color")
 				?.getAttribute("preset"),
 		).toBe("tp-red");
 	});

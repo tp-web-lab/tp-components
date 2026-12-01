@@ -125,7 +125,7 @@ describe("tp-matching", () => {
 		expect(element.querySelectorAll("li.tp-blue")).toHaveLength(4);
 		expect(element.querySelectorAll("li.tp-violet")).toHaveLength(3);
 		const change = vi.fn();
-		element.addEventListener("change", change);
+		element.addEventListener("tp-matching-change", change);
 		control(element, 0).click();
 		control(element, 2).click();
 		expect(change).not.toHaveBeenCalled();
@@ -211,7 +211,7 @@ describe("tp-matching", () => {
 		const element = fixture();
 		const audio = element.querySelector("audio");
 		const change = vi.fn();
-		element.addEventListener("change", change);
+		element.addEventListener("tp-matching-change", change);
 		audio?.click();
 		expect(element.value).toEqual([]);
 		control(element, 0).click();

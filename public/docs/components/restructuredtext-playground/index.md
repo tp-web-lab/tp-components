@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="restructuredtext-playground" library="components" size="1.25em"></tp-icon> reStructuredText Playground
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-restructuredtext-playground>` element edits and renders a reStructuredText project.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-restructuredtext-playground src="/docs/components/_shared/intro-projects/restructuredtext.json"></tp-restructuredtext-playground>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -40,23 +26,53 @@ no content
   <tp-restructuredtext-playground></tp-restructuredtext-playground>
   ```
 
-internal project
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : ```html
   <tp-restructuredtext-playground>
     <script type="tp/json">{"files":[]}</script>
   </tp-restructuredtext-playground>
   ```
 
-external project
+  The component also accepts `tp/restructuredtext-playground` and `tp/tp-restructuredtext-playground`.
+
+external file
 : ```html
   <tp-restructuredtext-playground src="./project.json"></tp-restructuredtext-playground>
   ```
 
-repository
-: ```html
+  ```html
   <tp-restructuredtext-playground repository="./project/"></tp-restructuredtext-playground>
   ```
+
+Javascript API
+: ```js
+  import "/components/restructuredtext-playground/restructuredtext-playground.js";
+
+  const component = document.createElement("tp-restructuredtext-playground");
+  component.setAttribute("src", "/docs/components/_shared/intro-projects/restructuredtext.json");
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To open the compact interface when no mode is specified, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To load a project, set `repository` to the directory path.
+- To load a JSON project or a source file, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
 ### Authoring
 
@@ -109,7 +125,7 @@ import
   import "/path/to/components/restructuredtext-playground/restructuredtext-playground.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/restructuredtext-playground/restructuredtext-playground.js";
   ```
@@ -118,33 +134,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit and run the supplied restructuredtext example, then compare the source with its output.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Single source file
-: Load the standalone restructuredtext file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/restructuredtext-playground/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

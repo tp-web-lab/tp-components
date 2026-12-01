@@ -162,6 +162,7 @@ describe("<tp-include>", () => {
 
 		expect(requestedPath).toBe("/fragment.html");
 		expect(firstCall?.[1]).toEqual({
+			cache: "no-store",
 			mode: "same-origin",
 		});
 	});

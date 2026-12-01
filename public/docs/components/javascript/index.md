@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="javascript" library="components" size="1.25em"></tp-icon> JavaScript
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-javascript>` element provides an interactive JavaScript interpreter.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -26,12 +18,6 @@ The custom `<tp-javascript>` element provides an interactive JavaScript interpre
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -43,7 +29,17 @@ The custom `<tp-javascript>` element provides an interactive JavaScript interpre
 ### Initial content
 
 ::: tp-tabs
-script
+no content
+: ```html
+  <tp-javascript></tp-javascript>
+  ```
+
+value attribute
+: ```html
+  <tp-javascript value="let count = 0;" query="++count"></tp-javascript>
+  ```
+
+internal script
 : ```html
   <tp-javascript query="square(7)">
     <script type="tp/javascript">
@@ -52,16 +48,47 @@ script
   </tp-javascript>
   ```
 
-value
-: ```html
-  <tp-javascript value="let count = 0;" query="++count"></tp-javascript>
-  ```
+  The component also accepts `tp/javascript` and `tp/tp-javascript`.
 
-src
+external file
 : ```html
   <tp-javascript src="/docs/components/javascript/examples/squares.js" query="square(9)"></tp-javascript>
   ```
+
+Javascript API
+: ```js
+  import "/components/javascript/javascript.js";
+
+  const component = document.createElement("tp-javascript");
+  component.setAttribute("query", "square(7)");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/javascript");
+  script.textContent = "function square(x) {\n  return x * x;\n}";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To supply the initial query, set `query` to the query text.
+- To load a JavaScript program, set `src` to its URL.
+- To enable tracing the current source and query in a drawer initially 75% wide, add the boolean `tracer` attribute.
+- To supply program inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To recall the previous command, press <kbd>ArrowUp</kbd> in the query field.
+- To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
+- To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 
 ### Configuration
 
@@ -124,7 +151,7 @@ import
   import "/path/to/components/javascript/javascript.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/javascript/javascript.js";
   ```
@@ -133,51 +160,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Run square(7), then change the command and explore the persistent JavaScript session.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Persistent session
-: Run the command repeatedly to increment count. Clear keeps the value; Reset restores it to zero.
-
-Promises and console
-: Run the prefilled await expression to display a console message followed by the resolved result, 42.
-
-External JavaScript file
-: Run the command to get 81. Open the source editor, change the function and click Run; Reset restores the external file.
-
-DOM elements and click events
-: Run setupDom(), then click the generated button to update the paragraph and log the click. Run again to rebuild the demonstration. parent.document targets the page containing the interpreter; document alone targets its execution context.
-
-Errors and recovery
-: Run divide(12, 0) to display an error. Replace the command with divide(12, 3) and Run again: the result is 4 and the same session remains usable without Reset.
-
-Presentation modes and automatic reload
-: Compare default, lite and simple using the same program. Run the query to obtain 10, edit the source to return 20, then use Run or Return in the query field. Only a changed program displays “> Program reloaded.”; run again without editing to keep the session.
-
-Execution trace drawer
-: Open Trace execution to record factorial(5) and its console output in a drawer initially 75% wide. Edit the source or query and reopen the trace to compare the recursive calls without changing the interpreter session.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/javascript/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -233,6 +217,12 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-drawer>`](#/components/drawer/index.md) | Drawer overlay component. |
+| [`<tp-javascript-tracer>`](#/components/javascript-tracer/index.md) | Records and replays JavaScript execution with variables, call frames and object references. |
 
 ### External
 

@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-binary-clock-size: 0.85rem;
+  --tp-binary-game-icon-size: 2em;
+}
+
 .tp-binary {
   --tp-game-cell-size: 3rem;
   --tp-game-symbol-font-size: 1.5rem;

@@ -32,7 +32,7 @@ import { isSafariBrowser } from "../../utilities/safari-browser.js";
 
 import speechControlsStyle from "../../utilities/speech-controls.css?inline";
 import { TpAudioRecorder } from "../audio-recorder/audio-recorder.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import recordingStyle from "./speech-to-text.css?inline";
 import "../button-group/button-group.js";
 import "../button/button.js";
@@ -71,11 +71,16 @@ import type {
  * @example
  * <tp-speech-to-text lang="en-US" interim-results=""></tp-speech-to-text>
  */
-export class TpSpeechToText extends TpBase {
+export class TpSpeechToText extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-speech-controls-styles", cssText: speechControlsStyle },
+		{ id: "tp-speech-recording-styles", cssText: recordingStyle },
+	];
+
 	/** Attributes affecting recognition configuration, editing and the transcript. */
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"legend",
 			"value",
 			"continuous",
@@ -114,8 +119,8 @@ export class TpSpeechToText extends TpBase {
 		} else if (!this.audioRecorder?.isConnected) {
 			this.audioRecorder = new TpAudioRecorder();
 			this.audioRecorder.setAttribute("data-speech-recording", "");
-			this.audioRecorder.addEventListener("tp-audio-recorded", () =>
-				this.updateUI(),
+			this.audioRecorder.addEventListener("tp-audio-recorder-recorded", () =>
+				this.render(),
 			);
 			this.querySelector(":scope > .tp-speech-fieldset")?.append(
 				this.audioRecorder,
@@ -158,8 +163,6 @@ export class TpSpeechToText extends TpBase {
 	/** Builds library controls using the shared speech-control styles, loaded once. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-speech-controls-styles", speechControlsStyle);
-		this.ensureGlobalStyle("tp-speech-recording-styles", recordingStyle);
 		this.innerHTML = `<fieldset class="tp-speech-fieldset"><legend></legend><tp-stack>
       <tp-button-group class="tp-speech-controls" role="group" aria-label="Speech recognition controls">
         <tp-button size="s" data-action="start">Start</tp-button>
@@ -180,7 +183,7 @@ export class TpSpeechToText extends TpBase {
 		}
 		this.querySelector("tp-textfield")?.addEventListener("input", this.onInput);
 		this.syncRecorder();
-		this.updateUI();
+		this.render();
 	}
 	/** Aborts before applying author edits or recognition setting changes. */
 	protected attributeChangedCallback(name: string): void {
@@ -202,7 +205,7 @@ export class TpSpeechToText extends TpBase {
 			this.abort();
 		if (this.isConnected) {
 			if (name === "record") this.syncRecorder();
-			this.updateUI();
+			this.render();
 		}
 	}
 	/** Releases the microphone and detaches all recognition listeners. */
@@ -233,7 +236,7 @@ export class TpSpeechToText extends TpBase {
 			engine.addEventListener("end", this.onEnd);
 			this.state = "starting";
 			this.status = "Waiting for microphone permission…";
-			this.updateUI();
+			this.render();
 			engine.start();
 		} catch (error) {
 			this.fail(error instanceof Error ? error.message : String(error));
@@ -245,7 +248,7 @@ export class TpSpeechToText extends TpBase {
 		this.audioRecorder?.stop();
 		this.state = "stopping";
 		this.status = "Finishing transcription…";
-		this.updateUI();
+		this.render();
 		try {
 			this.recognition.stop();
 		} catch (error) {
@@ -263,7 +266,7 @@ export class TpSpeechToText extends TpBase {
 			/* The browser may already have ended the session. */
 		}
 		this.status = "Stopped.";
-		this.updateUI();
+		this.render();
 		this.emit("end", { value: this.value });
 	}
 	/** Clears the transcript after cancelling active recognition. */
@@ -276,7 +279,7 @@ export class TpSpeechToText extends TpBase {
 		this.value = "";
 		this.interim = "";
 		this.status = "Ready.";
-		this.updateUI();
+		this.render();
 	}
 	/** Resolves the standard API or the browser-prefixed implementation. */
 	private recognitionConstructor(): RecognitionConstructor | undefined {
@@ -295,7 +298,7 @@ export class TpSpeechToText extends TpBase {
 			this.status = "Listening…";
 			void this.audioRecorder?.start();
 		}
-		this.updateUI();
+		this.render();
 		this.emit("start", { value: this.value });
 	};
 	/** Rebuilds cumulative results to avoid duplication when interim results change. */
@@ -313,7 +316,7 @@ export class TpSpeechToText extends TpBase {
 		this.value = final.filter(Boolean).join(" ");
 		this.writingResult = false;
 		this.interim = this.interimResults ? interim.filter(Boolean).join(" ") : "";
-		this.updateUI();
+		this.render();
 		this.emit("result", { value: this.value, interim: this.interim });
 	};
 	/** Preserves the browser's error code for permission and service diagnostics. */
@@ -325,7 +328,7 @@ export class TpSpeechToText extends TpBase {
 		this.audioRecorder?.stop();
 		this.release();
 		this.status = "Ready.";
-		this.updateUI();
+		this.render();
 		this.emit("end", { value: this.value });
 	};
 	/** Keeps manually edited text authoritative over pending recognition results. */
@@ -349,11 +352,11 @@ export class TpSpeechToText extends TpBase {
 	private fail(error: string): void {
 		this.abort();
 		this.status = `Error: ${error}`;
-		this.updateUI();
+		this.render();
 		this.emit("error", { error });
 	}
 	/** Synchronizes existing controls without replacing focused elements. */
-	private updateUI(): void {
+	protected override render(): void {
 		const supported = Boolean(this.recognitionConstructor());
 		const recordingWarning = this.querySelector<HTMLElement>(
 			'[data-role="recording-warning"]',

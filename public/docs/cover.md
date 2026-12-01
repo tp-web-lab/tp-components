@@ -104,16 +104,16 @@ footer
 
 ::::: center { intrinsic }
 :::: tp-badge {variant=brand}
-Components <tp-divider orientation="vertical"></tp-divider> 246
+Components <tp-divider orientation="vertical"></tp-divider> 249
 ::::
 :::: tp-badge {variant=brand}
-Examples <tp-divider orientation="vertical"></tp-divider> 1008
+Examples <tp-divider orientation="vertical"></tp-divider> 1024
 ::::
 :::: tp-badge {variant=brand}
-Tests <tp-divider orientation="vertical"></tp-divider> 5053
+Tests <tp-divider orientation="vertical"></tp-divider> 5101
 ::::
 
-Update 2026/11/27
+Update 2026/12/01
 
 :::::
 :::::::::

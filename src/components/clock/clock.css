@@ -1,3 +1,12 @@
+:where(:root) {
+  --tp-clock-center-radius: 3px;
+  --tp-clock-dial-font-size: 8px;
+  --tp-clock-face-stroke-width: 4;
+  --tp-clock-hour-stroke-width: 4;
+  --tp-clock-minute-stroke-width: 3;
+  --tp-clock-second-stroke-width: 2;
+}
+
 tp-clock {
   --tp-clock-size: 1rem;
 

@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="listof" library="components" size="1.25em"></tp-icon> List of elements
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-listof>` element builds a list of reference entries or links to labelled document elements.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <div data-tp-reference-scope="">
@@ -22,12 +14,6 @@ The custom `<tp-listof>` element builds a list of reference entries or links to 
 </div>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -36,6 +22,68 @@ The custom `<tp-listof>` element builds a list of reference entries or links to 
 <!-- -->
 ## Usage
 
+### Initial content
+
+:::::: tp-tabs
+no content
+: ```html
+  <tp-listof></tp-listof>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/listof/listof.js";
+
+  const div = document.createElement("div");
+  div.setAttribute("data-tp-reference-scope", "");
+  const component = document.createElement("tp-listof");
+  component.setAttribute("selector", "figure");
+  div.append(component);
+  const figure = document.createElement("figure");
+  const p = document.createElement("p");
+  p.textContent = "A diagram of the water cycle.";
+  figure.append(p);
+  const figcaption = document.createElement("figcaption");
+  figcaption.textContent = "The water cycle";
+  figure.append(figcaption);
+  div.append(figure);
+  const figure2 = document.createElement("figure");
+  const p2 = document.createElement("p");
+  p2.textContent = "A diagram of a food chain.";
+  figure2.append(p2);
+  const figcaption2 = document.createElement("figcaption");
+  figcaption2.textContent = "A food chain";
+  figure2.append(figcaption2);
+  div.append(figure2);
+  document.body.append(div);
+  ```
+::::::
+
+### Initial configuration
+
+- To select the index to use, set `index` to its name.
+- To include the index heading in the table of contents when exporting to native LaTeX, add the boolean `intoc` attribute.
+- To choose which entries appear in the list, set `selector` to a CSS selector.
+- To title the generated list, set `title` to the heading text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
+### Reference scope
 
 See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
 
@@ -84,7 +132,7 @@ import
   import "/path/to/components/listof/listof.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/listof/listof.js";
   ```
@@ -93,33 +141,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Follow the generated figure links to their captions in the document.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Notes, bibliography and glossary
-: Compare repeated note citations sharing one superscript number, bibliography citations and dotted glossary terms. Read the numbered notes and alphabetically sorted description lists at the end.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/listof/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -155,6 +178,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-glossary>`](#/components/glossary/index.md) : Defines a hidden glossary entry for reference tooltips and generated lists.
 - [`<tp-index>`](#/components/index/index.md) : Defines an alphabetical index entry with optional descriptive content and links to its occurrences.
 - [`<tp-note>`](#/components/note/index.md) : Defines a hidden HTML note for reference tooltips and generated lists.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

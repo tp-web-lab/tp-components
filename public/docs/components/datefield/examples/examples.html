@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-datefield" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Choose or enter a date using the field and its date controls.">
       <tp-datefield label="Date" value="2026-09-03" clearable=""></tp-datefield>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/datefield/datefield.js";
 
@@ -20,7 +20,7 @@
       </script>
     </div>
 
-    <div role="example" label="Inline named field">
+    <div role="example" label="Inline named field" data-description="Edit the inline field. Its role content supplies the form name, while value supplies the initial data; inspect the source to compare the shared convention across markup languages.">
       <p>Value: <tp-datefield name="identifier" value="2026-10-05" placeholder="Enter a value"></tp-datefield></p>
     </div>
   </template>

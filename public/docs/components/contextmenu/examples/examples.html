@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-contextmenu" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Open the context menu from its trigger and select a documentation link.">
       <tp-box data-intro-action="contextmenu" data-allow-script="">
         <tp-button id="intro-contextmenu-trigger" data-demo-trigger="">Right-click this button</tp-button>
         <tp-contextmenu anchor="#intro-contextmenu-trigger" outside-click=""><ul><li><a href="/#/components/button/index.md">Buttons</a></li><li><a href="/#/components/tree/index.md">Trees</a></li></ul></tp-contextmenu>
@@ -9,7 +9,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/button/button.js";

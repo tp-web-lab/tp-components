@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="scheme-playground" library="components" size="1.25em"></tp-icon> Scheme Playground
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-scheme-playground>` element edits and runs a Scheme project with LIPS.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-scheme-playground src="/docs/components/_shared/intro-projects/scheme.json"></tp-scheme-playground>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,62 @@ The custom `<tp-scheme-playground>` element edits and runs a Scheme project with
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-scheme-playground></tp-scheme-playground>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: ```html
+  <tp-scheme-playground>
+    <script type="tp/scheme">
+      (define (square x) (* x x))
+    </script>
+  </tp-scheme-playground>
+  ```
+
+  The component also accepts `tp/scheme-playground` and `tp/tp-scheme-playground`.
+
+external file
+: ```html
+  <tp-scheme-playground src="/docs/components/_shared/intro-projects/scheme.json"></tp-scheme-playground>
+  ```
+
+Javascript API
+: ```js
+  import "/components/scheme-playground/scheme-playground.js";
+
+  const component = document.createElement("tp-scheme-playground");
+  component.setAttribute("src", "/docs/components/_shared/intro-projects/scheme.json");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To open the compact interface when no mode is specified, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To load a project, set `repository` to the directory path.
+- To load a JSON project or a source file, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### Output
 
 Results, printed messages, JavaScript console calls (including `console.log`, warnings and errors), DOM event messages and asynchronous errors appear directly in the rendered output. There is no separate console.
 
@@ -101,7 +143,7 @@ import
   import "/path/to/components/scheme-playground/scheme-playground.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/scheme-playground/scheme-playground.js";
   ```
@@ -110,36 +152,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit and run the supplied scheme example, then compare the source with its output.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Scheme tests
-: Run tests to see three passing assertions. Change double to return x and run tests again to see the failed checks.
-
-SRFI-64 tests
-: Run the native test suite and compare passed and skipped cases in the shared results table. Change double to return x, run tests again and inspect the failure details; expand Engine output for the full log.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/scheme-playground/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

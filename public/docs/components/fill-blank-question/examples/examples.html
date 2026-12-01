@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-fill-blank-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Enter the capitals in the open blanks and submit the question to check the answers.">
       <tp-fill-blank-question case-sensitive="">
         <dl>
           <dt>Answers</dt><dd><ol><li>Paris</li><li>Rome</li></ol></dd>
@@ -24,7 +24,7 @@
       </tp-fill-blank-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/blank/blank.js";
       import "/components/fill-blank/fill-blank.js";
@@ -158,7 +158,7 @@
       </script>
     </div>
 
-    <div role="example" label="Geography">
+    <div role="example" label="Geography" data-description="Complete the three European capitals and submit the open question to check the answers.">
       <tp-fill-blank-question lang="en">
       <dl>
       <dt>Answers</dt><dd><ol><li>Paris</li><li>Berlin</li><li>Rome</li></ol></dd>
@@ -171,7 +171,7 @@
       </tp-fill-blank-question>
     </div>
 
-    <div role="example" label="Irregular verbs">
+    <div role="example" label="Irregular verbs" data-description="Enter the past simple forms of the three irregular verbs and submit the answers.">
       <tp-fill-blank-question lang="en">
       <dl>
       <dt>Answers</dt><dd><ol><li>went</li><li>saw</li><li>took</li></ol></dd>
@@ -184,7 +184,7 @@
       </tp-fill-blank-question>
     </div>
 
-    <div role="example" label="Baltic capitals and flags">
+    <div role="example" label="Baltic capitals and flags" data-description="Match each Baltic country with its capital and flag using the closed blanks.">
       <tp-fill-blank-question mode="closed" lang="en">
       <dl>
       <dt>Answers</dt><dd><ol><li>Tallinn</li><li><tp-icon name="ee" library="flags" aria-label="Flag of Estonia"></tp-icon></li><li>Riga</li><li><tp-icon name="lv" library="flags" aria-label="Flag of Latvia"></tp-icon></li><li>Vilnius</li><li><tp-icon name="lt" library="flags" aria-label="Flag of Lithuania"></tp-icon></li></ol></dd>
@@ -197,7 +197,7 @@
       </tp-fill-blank-question>
     </div>
 
-    <div role="example" label="Square root">
+    <div role="example" label="Square root" data-description="Assign the mathematical expressions to the domain, differentiability domain and derivative blanks, then check the completed sentence.">
       <tp-fill-blank-question mode="closed" lang="en">
           <dl>
             <dt>Answers</dt>

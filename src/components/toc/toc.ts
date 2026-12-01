@@ -18,7 +18,7 @@ import { navigateDocumentAnchor } from "../../utilities/document-history.js";
 import style from "./toc.css?inline";
 
 import "../tree/tree.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 type TpTocPosition = "start" | "end" | "center";
 
@@ -68,8 +68,12 @@ function isTpTreeElement(value: Element): value is TpTreeElement {
  *   <h3>First component</h3><p>Add your first interactive component.</p>
  * </tp-box>
  */
-export class TpToc extends TpBase {
-	private static readonly styleId = "tp-toc-styles";
+export class TpToc extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-toc-styles",
+		cssText: style,
+	};
+
 	private observer: MutationObserver | null = null;
 	private observedScope: HTMLElement | null = null;
 	private renderQueued = false;
@@ -131,7 +135,6 @@ export class TpToc extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpToc.styleId, style);
 		this.syncPositionAttribute();
 		this.render();
 		this.observeScope();
@@ -201,7 +204,7 @@ export class TpToc extends TpBase {
 		});
 	}
 
-	private render(): void {
+	protected override render(): void {
 		this.observer?.disconnect();
 		this.observer = null;
 		this.observedScope = null;

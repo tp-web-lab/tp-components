@@ -94,7 +94,7 @@ import {
 import { Compartment, EditorState, type Extension } from "@codemirror/state";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
 import "../divider/divider.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { codeCommentMarkers } from "./code-comment-markers.js";
 import style from "./code-editor.css?inline";
 import {
@@ -119,10 +119,7 @@ import {
 	type ViewUpdate,
 } from "@codemirror/view";
 import { getCodeFromFile, getCodeFromScript } from "../../utilities/code.js";
-import {
-	hasComponentMarkdownSourceBase,
-	resolveComponentSourceUrl,
-} from "../../utilities/source-url.js";
+import { selectComponentSource } from "../../utilities/component-script.js";
 import "../badge/badge.js";
 import "../button/button.js";
 import "../copy-code/copy-code.js";
@@ -866,9 +863,9 @@ export const tpMarkdownSyntaxTheme = EditorView.baseTheme({
  *
  * Possible sources:
  * 1. content defined by `setValue()`
- * 2. content of a direct child `<script type="tp/<language>">`
- * 3. content loaded from `src`
- * 4. content of the `value` attribute
+ * 2. content loaded from `src`
+ * 3. content of the `value` attribute
+ * 4. content of a direct child declarative script
  *
  * The component automatically adds an internal CodeMirror panel above the editor, containing:
  * - a badge showing the current language
@@ -877,10 +874,11 @@ export const tpMarkdownSyntaxTheme = EditorView.baseTheme({
  * - a `<tp-dropdown>` button for keyboard shortcuts and editor actions
  *
  * This panel is displayed when the `toolbar` attribute is present and can be
- * toggled with F1.
+ * toggled with F1 while the editor is visible. F2 toggles the editor while the toolbar is visible.
  *
  * @summary Displays and edits source code.
  * @tagname tp-code-editor
+ * @cssprop [--tp-code-editor-comment-marker-size=1.25em] Size of numbered editor comment markers.
  *
  * @attr {string} dir = "inherited" - Text direction inherited from HTMLElement (`ltr`, `rtl`, `auto`).
  * @attr {string} filename = "" - Logical filename associated with the current content.
@@ -939,14 +937,11 @@ export const tpMarkdownSyntaxTheme = EditorView.baseTheme({
  *   </script>
  * </tp-code-editor>
  */
-export class TpCodeEditor extends TpBase {
-	/**
-	 * Identifiant unique de la feuille de styles injectée globalement.
-	 *
-	 * @summary Identifiant du style global du composant.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-code-editor-styles";
+export class TpCodeEditor extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-code-editor-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Instance CodeMirror active.
@@ -976,7 +971,7 @@ export class TpCodeEditor extends TpBase {
 		this.wordWrap = source.wrap;
 		this.toolbar = true;
 		this.lineNumbers = true;
-		this.ensureStyles();
+		this.ensureComponentStyles();
 		this.ensureThemeTargetId();
 		this.ensureContainer();
 		this.ensureActionPanel();
@@ -1443,10 +1438,10 @@ export class TpCodeEditor extends TpBase {
 	 * @internal
 	 */
 	protected connectedCallback(): void {
+		this.addEventListener("keydown", this.handleViewShortcut, true);
 		if (this.mergeManaged) {
 			super.connectedCallback();
-			this.ensureStyles();
-			this.syncActionPanel();
+			this.render();
 			return;
 		}
 		if (
@@ -1466,14 +1461,9 @@ export class TpCodeEditor extends TpBase {
 			this.removeAttribute("data-tp-editor-pending");
 		}
 		super.connectedCallback();
-		this.ensureStyles();
-		this.ensureThemeTargetId();
-		this.ensureContainer();
-		this.ensureActionPanel();
-		this.createEditor();
+		this.render();
 		this.startPanelObserver();
 		this.startLayoutObserver();
-		this.syncActionPanel();
 		void this.requestLoadSourceAndSyncEditor();
 
 		void document.fonts?.ready.then(() => {
@@ -1488,6 +1478,15 @@ export class TpCodeEditor extends TpBase {
 		);
 	}
 
+	protected override render(): void {
+		if (!this.mergeManaged) {
+			this.ensureThemeTargetId();
+			this.ensureContainer();
+			if (!this.editor) this.createEditor();
+		}
+		this.syncActionPanel();
+	}
+
 	/**
 	 * Callback du cycle de vie appelée lorsqu’un attribut observé change.
 	 *
@@ -1499,6 +1498,8 @@ export class TpCodeEditor extends TpBase {
 		oldValue: string | null,
 		newValue: string | null,
 	): void {
+		if (name === "toolbar" && newValue === null && this.container)
+			this.container.hidden = false;
 		if (!this.isConnected || oldValue === newValue) {
 			return;
 		}
@@ -1546,6 +1547,7 @@ export class TpCodeEditor extends TpBase {
 	 * @internal
 	 */
 	public disconnectedCallback(): void {
+		this.removeEventListener("keydown", this.handleViewShortcut, true);
 		this.languageLoadRevision++;
 		this.panelObserver?.disconnect();
 		this.panelObserver = null;
@@ -1934,6 +1936,44 @@ export class TpCodeEditor extends TpBase {
 		}
 	}
 
+	private readonly handleViewShortcut = (event: KeyboardEvent): void => {
+		if (
+			(event.key !== "F1" && event.key !== "F2") ||
+			(event.key === "F1" && this.container?.hidden) ||
+			(event.key === "F2" && !this.toolbar) ||
+			event.altKey ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey
+		)
+			return;
+		event.preventDefault();
+		event.stopPropagation();
+		if (event.repeat) return;
+		if (event.key === "F1") {
+			const restoreFocus = this.toolbar && !this.editor?.hasFocus;
+			this.toolbar = !this.toolbar;
+			if (restoreFocus) this.focus();
+		} else {
+			this.toggleEditorVisibility();
+		}
+	};
+
+	private toggleEditorVisibility(): void {
+		if (!this.toolbar || !this.container || !this.editor) return;
+		this.container.hidden = !this.container.hidden;
+		this.scheduleSyncHeight();
+		this.keyboardDropdownEl?.hide();
+		if (this.container.hidden) {
+			this.querySelector<HTMLElement>(
+				'tp-icon-button[name="keyboard-f2"] button',
+			)?.focus();
+		} else {
+			this.editor.requestMeasure();
+			this.focus();
+		}
+	}
+
 	private readonly handleKeyboardDropdownClick = (event: Event): void => {
 		const target = event.target;
 
@@ -2043,26 +2083,10 @@ export class TpCodeEditor extends TpBase {
 			};
 		}
 
-		const fromScript = getCodeFromScript(undefined, this);
-		if (fromScript !== null) {
-			this.currentLanguage = this.resolveLanguage(
-				fromScript.language,
-				explicitLanguage,
-			);
-			this.clearInlineSourceError();
-			return {
-				filename: fromScript.filename || this.filename,
-				source: "script",
-				value: fromScript.value,
-			};
-		}
-
-		if (this.src !== "") {
+		const declared = selectComponentSource(this);
+		if (declared.kind === "src") {
 			try {
-				const source = hasComponentMarkdownSourceBase(this)
-					? resolveComponentSourceUrl(this, this.src).href
-					: this.src;
-				const fromFile = await getCodeFromFile(source);
+				const fromFile = await getCodeFromFile(declared.text, undefined, this);
 				this.currentLanguage = this.resolveLanguage(
 					fromFile.language === "plaintext"
 						? (getCatalogLanguageFromFilename(fromFile.filename) ??
@@ -2093,13 +2117,27 @@ export class TpCodeEditor extends TpBase {
 			}
 		}
 
-		if (this.value !== "") {
+		if (declared.kind === "value") {
 			this.currentLanguage = explicitLanguage ?? "html";
 			this.clearInlineSourceError();
 			return {
 				filename: this.filename,
 				source: "value",
-				value: this.value,
+				value: declared.text,
+			};
+		}
+
+		const fromScript = getCodeFromScript(undefined, this);
+		if (fromScript !== null) {
+			this.currentLanguage = this.resolveLanguage(
+				fromScript.language,
+				explicitLanguage,
+			);
+			this.clearInlineSourceError();
+			return {
+				filename: fromScript.filename || this.filename,
+				source: "script",
+				value: fromScript.value,
 			};
 		}
 
@@ -2308,13 +2346,6 @@ export class TpCodeEditor extends TpBase {
 				},
 			},
 			{
-				key: "F1",
-				run: () => {
-					this.toolbar = !this.toolbar;
-					return true;
-				},
-			},
-			{
 				key: "Mod-Shift-p",
 				run: (view) => {
 					view.focus();
@@ -2472,6 +2503,11 @@ export class TpCodeEditor extends TpBase {
 	 */
 	private syncHeight(): void {
 		if (this.container === null) {
+			return;
+		}
+
+		if (this.container.hidden) {
+			this.style.blockSize = "auto";
 			return;
 		}
 
@@ -2641,6 +2677,16 @@ export class TpCodeEditor extends TpBase {
 			save.addEventListener("click", () => this.requestSave());
 		}
 		if (save.parentElement !== endSection) endSection.append(save);
+		if (!endSection.querySelector('[name="keyboard-f2"]')) {
+			const toggle = document.createElement("tp-icon-button");
+			toggle.setAttribute("name", "keyboard-f2");
+			toggle.setAttribute("library", "tp");
+			toggle.setAttribute("size", "xs");
+			toggle.setAttribute("label", "Show or hide editor");
+			toggle.setAttribute("title", "Show or hide editor (F2)");
+			toggle.addEventListener("click", () => this.toggleEditorVisibility());
+			save.before(toggle);
+		}
 
 		let copy = panel.querySelector("tp-copy-code[data-tp-code-editor-copy]");
 
@@ -2839,7 +2885,7 @@ export class TpCodeEditor extends TpBase {
         </li>
 
         <li data-tp-code-editor-keyboard-action="toggle-toolbar">
-          <span>Toggle toolbar</span><kbd>F1</kbd>
+          <span>Toggle toolbar</span>
         </li>
 
       </ul>
@@ -2889,6 +2935,7 @@ export class TpCodeEditor extends TpBase {
 		keyboardDropdown.setAttribute("placement", "bottom");
 		keyboardDropdown.setAttribute("data-tp-dropdown-align", "end");
 		keyboardDropdown.setAttribute("outside-click", "");
+		keyboardDropdown.addEventListener("keydown", this.handleViewShortcut, true);
 
 		// --- Comportement ---
 		keyboardButton.onclick = (event) => {
@@ -3108,24 +3155,6 @@ export class TpCodeEditor extends TpBase {
 			this.scheduleLayoutSync();
 		});
 		this.layoutObserver.observe(this.container);
-	}
-
-	/**
-	 * Injecte la feuille de styles du composant dans `document.head`
-	 * si elle n’existe pas encore.
-	 *
-	 * @summary Injecte la feuille de styles globale du composant.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpCodeEditor.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpCodeEditor.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	private readExplicitLanguage(): string | undefined {

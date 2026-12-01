@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="asciidoc-multi-pages" library="components" size="1.25em"></tp-icon> AsciiDoc multi-pages
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-asciidoc-multi-pages>` element presents AsciiDoc documents with navigation between pages.
-
-<tp-box class="tp-component-doc-example" border-radius="0.5rem">
 
 <!-- tp-docgen:introduction:start -->
 <tp-iframe src="/docs/components/asciidoc-multi-pages/examples/introduction-frame.html" title="tp-asciidoc-multi-pages — Basic usage" style="display: flow-root; inline-size: auto; height: 32rem;"></tp-iframe>
 <!-- tp-docgen:introduction:end -->
-
-</tp-box>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,65 @@ The custom `<tp-asciidoc-multi-pages>` element presents AsciiDoc documents with 
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-asciidoc-multi-pages></tp-asciidoc-multi-pages>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: ```html
+  <tp-asciidoc-multi-pages repository="/docs/components/_shared/intro-documents/asciidoc"></tp-asciidoc-multi-pages>
+  ```
+
+  The `repository` directory supplies the guide’s documents.
+
+Javascript API
+: ```js
+  import "/components/asciidoc-multi-pages/asciidoc-multi-pages.js";
+
+  const component = document.createElement("tp-asciidoc-multi-pages");
+  component.setAttribute("repository", "/docs/components/_shared/intro-documents/asciidoc");
+  component.setAttribute("label", "A small guide");
+  component.setAttribute("menu", "");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To retain a legacy brand setting, set `brand` to the legacy preset; use the toolbar to change the appearance.
+- To link the toolbar to the source repository, set `git` to the repository URL.
+- To title the document toolbar, set `label` to the title text.
+- To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To choose where the toolbar logo links, set `logo-href` to the destination URL.
+- To open the navigation sidebar, add the boolean `menu` attribute.
+- To load the documentation, set `repository` to the directory path.
+- To retain a legacy theme setting, set `theme` to the legacy preset; use the toolbar to change the appearance.
+- To choose the toolbar controls, set `toolbar` to a comma-separated list of control names.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To scroll to the next result, wrapping to the first, press <kbd>Enter</kbd> in sidebar search.
+- To close and clear search, then return focus to its button, press <kbd>Escape</kbd> in sidebar search.
+- To select the focused annotation target, press <kbd>Enter</kbd> in target selection mode.
+- To cancel annotation target selection, press <kbd>Escape</kbd>.
 
 ### Configuration
 
@@ -73,7 +118,6 @@ Use `logo="logo.svg"` with `logo-href="https://example.org/"` to display the log
 
 Internal links to a section, another page, or a section on another page create browser history entries. Sidebar links and the Home, Previous page and Next page controls use the same history. Back restores the previous page and reading position; Forward returns to the destination. This also works when the guide is embedded in another document, without changing the parent document’s address.
 
-
 The reading position is also saved when leaving the document for another site or guide. Repeated Back and Forward actions restore the full page URL, including its anchor, and the last horizontal and vertical reading position. A saved reading position takes precedence over the initial anchor location. This is automatic; no page-specific script or attribute is required. Pages visited internally before leaving also retain their saved positions after the document reloads. Each multi-pages instance has its own saved position. Give instances stable, unique IDs if their order can change between visits.
 
 Restoration follows asynchronous content layout and stops as soon as the reader scrolls, touches, clicks or types, so later rendering cannot pull the reader back. It preserves reading navigation, not arbitrary unsaved editor state. See the [cross-browser reading-history verification](../../appendices/multi-pages-reading-history.md) for tested scenarios, measured positions and reproduction commands.
@@ -105,7 +149,7 @@ import
   import "/path/to/components/asciidoc-multi-pages/asciidoc-multi-pages.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/asciidoc-multi-pages/asciidoc-multi-pages.js";
   ```
@@ -114,30 +158,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Navigate between the asciidoc documentation pages and observe dynamic page loading inside the isolated example.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/asciidoc-multi-pages/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

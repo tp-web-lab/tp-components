@@ -41,12 +41,17 @@
  * @summary Switches between horizontal and vertical layouts based on available space.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-restructuredtext https://www.npmjs.com/package/@tp/tp-restructuredtext
  * @summary reStructuredText parsing and rendering.
  */
 // tp-docgen:dependencies:end
 
 import { extractRstViewerExamples } from "@tp/tp-restructuredtext";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
 import { getComponentSourceBaseUrl } from "../../utilities/source-url.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
@@ -82,6 +87,9 @@ const OUTPUT_MODES: readonly MarkupViewerMode<RstViewerMode>[] = [
  *
  * @summary Provides an interactive reStructuredText viewer with editable source and parser outputs.
  * @tagname tp-restructuredtext-viewer
+ * @cssprop [--tp-restructuredtext-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-restructuredtext-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-restructuredtext-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {boolean} doctest = false - Runs standard Python doctest blocks in rendered output.
  * @attr {string} src = "" - Comma-separated URLs of external reStructuredText example files.
@@ -123,7 +131,11 @@ export class TpRestructuredTextViewer extends TpMarkupViewer<
 
 	protected readInlineSource(): RstViewerExample {
 		const script = this.querySelector(
-			':scope > script:is([type="tp/restructuredtext"], [type="tp/restructuredtext-viewer"])',
+			componentScriptSelector(
+				this,
+				"tp/restructuredtext",
+				"tp/restructuredtext-viewer",
+			),
 		);
 		if (script instanceof HTMLScriptElement && script.textContent !== null) {
 			return {

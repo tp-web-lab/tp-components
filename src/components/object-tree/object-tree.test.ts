@@ -42,7 +42,7 @@ describe('<tp-object-tree>', () => {
     document.body.append(element);
     await vi.waitFor(() => expect(loaded).toHaveBeenCalledOnce());
 
-    expect(fetch).toHaveBeenCalledWith('/project.json');
+    expect(fetch).toHaveBeenCalledWith(new URL('/project.json', document.baseURI).href, { cache: 'no-store' });
     expect(element.textContent).toContain('JavaScript');
     expect((loaded.mock.calls[0]?.[0] as CustomEvent).detail.source).toBe('src');
   });

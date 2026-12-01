@@ -1,7 +1,7 @@
 {
   "tagname": "tp-word-cloud",
   "classname": "TpWordCloud",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Generates a responsive SVG word cloud inside a chosen silhouette.",
   "examples": [
     {
@@ -56,9 +56,36 @@
       "default": "\"circle\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-word-cloud-font-weight",
+      "default": "600",
+      "description": "Font weight of words in the cloud."
+    },
+    {
+      "name": "--tp-word-cloud-icon-size",
+      "default": "100%",
+      "description": "Size of an icon inside its allocated cloud cell."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

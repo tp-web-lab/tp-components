@@ -11,7 +11,7 @@
 // tp-docgen:dependencies:end
 
 import animateCss from "animate.css/animate.css?inline";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./animation.css?inline";
 
 type TpAnimationTrigger =
@@ -96,8 +96,11 @@ function parseThreshold(value: string | null): number | number[] {
  *   <tp-box>This box shakes three times on load. Click to replay.</tp-box>
  * </tp-animation>
  */
-export class TpAnimation extends TpBase {
-	private static readonly styleId = "tp-animation-styles";
+export class TpAnimation extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-animation-styles",
+		cssText: `${animateCss}\n${style}`,
+	};
 
 	private targetEl: HTMLElement | null = null;
 	private animation: Animation | null = null;
@@ -233,7 +236,7 @@ export class TpAnimation extends TpBase {
 			)
 				return;
 			this.unbindTrigger();
-			this.ensureTarget();
+			this.render();
 			this.bindTrigger();
 			this.hasAutoPlayed = true;
 			void this.playIn();
@@ -291,8 +294,7 @@ export class TpAnimation extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.ensureTarget();
+		this.render();
 		this.bindTrigger();
 		this.bindIntersectionTrigger();
 
@@ -317,7 +319,7 @@ export class TpAnimation extends TpBase {
 		}
 
 		this.unbindTrigger();
-		this.ensureTarget();
+		this.render();
 		this.bindTrigger();
 		this.unbindIntersectionTrigger();
 		this.bindIntersectionTrigger();
@@ -404,18 +406,7 @@ export class TpAnimation extends TpBase {
 		return this.playIn();
 	}
 
-	private ensureStyles(): void {
-		if (document.getElementById(TpAnimation.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpAnimation.styleId;
-		styleEl.textContent = `${animateCss}\n${style}`;
-		document.head.append(styleEl);
-	}
-
-	private ensureTarget(): void {
+	protected override render(): void {
 		const allMarked = this.querySelectorAll("[data-tp-animation-target]");
 		for (const element of allMarked) {
 			element.removeAttribute("data-tp-animation-target");

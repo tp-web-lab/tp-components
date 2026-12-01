@@ -1,5 +1,6 @@
 /** @module components/editor-question */
 
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	rebaseSourceContent,
 	resolveComponentSourceUrl,
@@ -102,7 +103,7 @@ export abstract class TpEditorQuestion<
 			["value", "query", "test"].map((name) => [name, this.getAttribute(name)]),
 		);
 		try {
-			const response = await fetch(url);
+			const response = await fetchSourceFile(url);
 			if (!response.ok)
 				throw new Error(`Unable to load exercise (HTTP ${response.status}).`);
 			const { renderMarkdownFragment } = await import(
@@ -368,7 +369,7 @@ export abstract class TpEditorQuestion<
 			const build = control ? this.captureTests(control) : null;
 			this.pending = new AbortController();
 			const url = resolveComponentSourceUrl(this, this.test);
-			const response = await fetch(url.href, {
+			const response = await fetchSourceFile(url.href, {
 				signal: this.pending.signal,
 				cache: "no-store",
 			});

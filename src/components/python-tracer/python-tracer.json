@@ -1,7 +1,7 @@
 {
   "tagname": "tp-python-tracer",
   "classname": "TpPythonTracer",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Records and replays Python execution with variables, call frames and object references.",
   "examples": [
     {
@@ -73,6 +73,11 @@
       "description": "Displays a zero-based snapshot index, clamped to the available steps."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "lastStep(): void",
       "inherited": false,
       "description": "Displays the final recorded step."
@@ -139,7 +144,28 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--reference-exit-space",
+      "default": "0px",
+      "description": "Extra space below a reference connector."
+    },
+    {
+      "name": "--reference-gutter",
+      "default": "4rem",
+      "description": "Space reserved for reference connectors."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

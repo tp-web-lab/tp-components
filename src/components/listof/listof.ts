@@ -36,7 +36,7 @@ import {
 	referenceLabel,
 	referenceScope,
 } from "../../utilities/references.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./listof.css?inline";
 /**
  * The custom `<tp-listof>` element builds a list of reference entries or links to labelled document elements.
@@ -58,7 +58,12 @@ import style from "./listof.css?inline";
  *   <figure><p>A diagram of a food chain.</p><figcaption>A food chain</figcaption></figure>
  * </div>
  */
-export class TpListof extends TpBase {
+export class TpListof extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-listof-styles",
+		cssText: style,
+	};
+
 	private unsubscribe: (() => void) | null = null;
 	private output: HTMLDivElement | null = null;
 	private signature = "";
@@ -80,7 +85,6 @@ export class TpListof extends TpBase {
 	protected override connectedCallback(): void {
 		if (!this.isConnected) return;
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-listof-styles", style);
 		if (this.closest("[data-tp-reference-output], tp-tooltip")) return;
 		if (!this.output) {
 			this.output = document.createElement("div");
@@ -88,17 +92,17 @@ export class TpListof extends TpBase {
 			this.replaceChildren(this.output);
 		}
 		this.unsubscribe?.();
-		this.refresh();
-		this.unsubscribe = observeReferences(this, () => this.refresh());
+		this.render();
+		this.unsubscribe = observeReferences(this, () => this.render());
 	}
 	public disconnectedCallback(): void {
 		this.unsubscribe?.();
 		this.unsubscribe = null;
 	}
 	protected override attributeChangedCallback(): void {
-		if (this.isConnected) this.refresh();
+		if (this.isConnected) this.render();
 	}
-	private refresh(): void {
+	protected override render(): void {
 		if (!this.output) return;
 		let targets: Element[] = [];
 		let invalid = false;

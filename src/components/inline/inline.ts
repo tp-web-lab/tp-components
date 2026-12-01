@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./inline.css?inline";
 
 /**
@@ -39,11 +39,11 @@ import style from "./inline.css?inline";
  *     <tp-button>Previous</tp-button><span>Page 2 of 5</span><tp-button>Next</tp-button>
  *   </tp-inline>
  */
-export class TpInline extends TpBase {
-	/**
-	 * Identifier of the global stylesheet injected once.
-	 */
-	private static readonly styleId = "tp-inline-styles";
+export class TpInline extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-inline-styles",
+		cssText: style,
+	};
 
 	/**
 	 * List of observed attributes.
@@ -121,15 +121,14 @@ export class TpInline extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
 	 * Reacts to changes in the observed attributes.
 	 */
 	protected attributeChangedCallback(): void {
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
@@ -139,24 +138,9 @@ export class TpInline extends TpBase {
 	}
 
 	/**
-	 * Injects the global stylesheet once.
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpInline.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpInline.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
-	}
-
-	/**
 	 * Updates the instance inline styles.
 	 */
-	private updateStyles(): void {
+	protected override render(): void {
 		if (this.gap === "") {
 			this.style.removeProperty("--tp-inline-gap");
 		} else {

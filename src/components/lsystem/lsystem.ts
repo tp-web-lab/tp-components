@@ -36,7 +36,7 @@ import {
 	renderLSystemSvg,
 } from "@tp/tp-utilities/l-system";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../button-group/button-group.js";
 import "../callout/callout.js";
@@ -71,7 +71,12 @@ import style from "./lsystem.css?inline";
  *   </script>
  * </tp-lsystem>
  */
-export class TpLsystem extends TpBase {
+export class TpLsystem extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-lsystem-styles",
+		cssText: style,
+	};
+
 	/** Unique anchor identifiers for independent export controls. */
 	private static nextId = 0;
 	/** Source snapshot shared with other content-driven components. */
@@ -98,7 +103,7 @@ export class TpLsystem extends TpBase {
 	/** Attributes affecting the definition, presentation or playback. */
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"src",
 			"preset",
 			"iterations",
@@ -111,7 +116,6 @@ export class TpLsystem extends TpBase {
 	/** Initializes common styling and waits for parser-inserted script content. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-lsystem-styles", style);
 		this.addEventListener("click", this.handleClick);
 		this.source.observe(() => this.schedule());
 		this.schedule();
@@ -212,7 +216,7 @@ export class TpLsystem extends TpBase {
 				<tp-save-image anchor="#${this.viewportId}" filename="lsystem"></tp-save-image>
 			</tp-button-group><p data-lsystem-status role="status" aria-live="polite"></p>
 			<figure><div id="${this.viewportId}" data-lsystem-viewport></div><figcaption></figcaption></figure>`;
-			this.draw();
+			this.render();
 		} catch (error) {
 			if (revision === this.revision && this.isConnected) this.fail(error);
 		} finally {
@@ -220,7 +224,7 @@ export class TpLsystem extends TpBase {
 		}
 	}
 	/** Converts the current generation to accessible SVG using the shared engine. */
-	private draw(): void {
+	protected override render(): void {
 		if (!this.definition) return;
 		try {
 			const definition = { ...this.definition, iterations: this.iteration };
@@ -286,7 +290,7 @@ export class TpLsystem extends TpBase {
 		if (!this.definition) return;
 		this.iteration =
 			this.iteration >= this.definition.iterations ? 0 : this.iteration + 1;
-		this.draw();
+		this.render();
 	}
 	/** Starts user-requested playback, stopping at the final iteration without looping. */
 	public play(): void {
@@ -299,13 +303,13 @@ export class TpLsystem extends TpBase {
 			return;
 		if (this.iteration >= this.definition.iterations) {
 			this.iteration = 0;
-			this.draw();
+			this.render();
 		}
 		this.querySelector("[data-play-label]")?.replaceChildren("Pause");
 		this.timer = setInterval(
 			() => {
 				this.iteration++;
-				this.draw();
+				this.render();
 				if (this.definition && this.iteration >= this.definition.iterations)
 					this.pause();
 			},
@@ -322,7 +326,7 @@ export class TpLsystem extends TpBase {
 	public reset(): void {
 		this.pause();
 		this.iteration = 0;
-		this.draw();
+		this.render();
 	}
 	/** Returns the current standalone SVG for export integrations. */
 	public exportSvg(): string {

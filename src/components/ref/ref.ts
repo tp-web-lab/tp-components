@@ -33,7 +33,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpButton } from "../button/button.js";
 import { TpTooltip } from "../tooltip/tooltip.js";
 import "../tooltip/tooltip.js";
@@ -71,7 +71,12 @@ import style from "./ref.css?inline";
  *   <tp-note ref="detail" title="Detail"><p>A note with <strong>formatted content</strong>.</p></tp-note>
  * </div>
  */
-export class TpRef extends TpBase {
+export class TpRef extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-ref-styles",
+		cssText: style,
+	};
+
 	private link: TpButton | null = null;
 	private labelElement: HTMLSpanElement | null = null;
 	private tooltip: TpTooltip | null = null;
@@ -108,7 +113,6 @@ export class TpRef extends TpBase {
 	protected override connectedCallback(): void {
 		if (!this.isConnected) return;
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-ref-styles", style);
 		// A preview may contain another reference; never recursively create tooltips.
 		if (this.closest("tp-tooltip, tp-note, tp-biblio, tp-glossary, tp-index"))
 			return;
@@ -148,17 +152,17 @@ export class TpRef extends TpBase {
 				this.tooltip?.setAttribute("anchor", `#${this.link.id} > button`);
 		});
 		this.unsubscribe?.();
-		this.refresh();
-		this.unsubscribe = observeReferences(this, () => this.refresh());
+		this.render();
+		this.unsubscribe = observeReferences(this, () => this.render());
 	}
 	public disconnectedCallback(): void {
 		this.unsubscribe?.();
 		this.unsubscribe = null;
 	}
 	protected override attributeChangedCallback(): void {
-		if (this.isConnected) this.refresh();
+		if (this.isConnected) this.render();
 	}
-	private refresh(): void {
+	protected override render(): void {
 		if (!this.link || !this.labelElement || !this.tooltip) return;
 		if (this.silent) {
 			this.link.hidden = true;

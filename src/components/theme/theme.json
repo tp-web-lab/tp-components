@@ -1,7 +1,7 @@
 {
   "tagname": "tp-theme",
   "classname": "TpTheme",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Switches the visual theme of the surrounding content.",
   "examples": [
     {
@@ -67,6 +67,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "selectMode(mode: TpThemeMode): void",
       "inherited": false,
       "description": "Applies the chosen mode and closes its menu, unless the controller is disabled."
@@ -85,16 +90,29 @@
   "events": [
     {
       "name": "tp-theme-change",
+      "emitted": true,
       "description": "Emitted when the effective theme applied to a target changes.",
       "detail": "{ mode: \"light\" | \"dark\" | \"auto\"; theme: \"light\" | \"dark\"; anchor: string; target: HTMLElement }"
     },
     {
       "name": "tp-theme-refresh",
+      "emitted": true,
       "description": "Emitted when a controller asks other theme controllers to refresh their effective scope; source is the initiating controller and scope is its target element. This is a synchronization notification, distinct from tp-theme-change.",
       "detail": "{ source: TpTheme; scope: HTMLElement }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

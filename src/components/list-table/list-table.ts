@@ -16,7 +16,7 @@ import {
 	type ContentTableRows,
 	createContentTable,
 } from "../../utilities/content-table.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 
 /**
@@ -37,7 +37,12 @@ import "../callout/callout.js";
  *   </ul>
  * </tp-list-table>
  */
-export class TpListTable extends TpBase {
+export class TpListTable extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-content-table-styles",
+		cssText: tableStyle,
+	};
+
 	/** Original cell nodes, retained for heading changes without cloning content. */
 	private rows: ContentTableRows | null = null;
 	/** Batches streaming parser mutations before capturing list structure. */
@@ -57,7 +62,7 @@ export class TpListTable extends TpBase {
 	});
 	/** Attributes that update the generated table. */
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "heading"];
+		return [...TpRenderable.observedAttributes, "heading"];
 	}
 	/** Whether the first row contains column headings. */
 	public get heading(): boolean {
@@ -70,7 +75,6 @@ export class TpListTable extends TpBase {
 	/** Installs shared table layout and waits for author list content. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-content-table-styles", tableStyle);
 		if (!this.rows)
 			this.observer.observe(this, { childList: true, subtree: true });
 		this.schedule();
@@ -94,7 +98,7 @@ export class TpListTable extends TpBase {
 		}, 0);
 	}
 	/** Converts outer list items to rows and inner list items to cells. */
-	private render(): void {
+	protected override render(): void {
 		if (!this.rows) {
 			const lists = this.querySelectorAll(":scope > ul, :scope > ol");
 			const list = lists[0];

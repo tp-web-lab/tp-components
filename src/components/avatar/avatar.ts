@@ -13,7 +13,8 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { isTpSizeType, type TpSizeType } from "../base/base.types.js";
 import "../icon/icon.js";
 import style from "./avatar.css?inline";
@@ -28,6 +29,7 @@ export type TpAvatarSize = TpSizeType;
  *
  * @summary Displays an image, initials or an icon in a circle or square.
  * @tagname tp-avatar
+ * @cssprop [--tp-avatar-icon-size=2em] Size of the avatar icon.
  * @attr {string} src = "" - Image URL; falls back to initials or an icon if loading fails.
  * @attr {string} initials = "" - Initials displayed when no image is available.
  * @attr {string} icon = "user" - Fallback tp-icon name.
@@ -43,13 +45,18 @@ export type TpAvatarSize = TpSizeType;
  *   <tp-avatar icon="user" shape="square" label="Guest"></tp-avatar>
  * </tp-cluster>
  */
-export class TpAvatar extends TpBase {
+export class TpAvatar extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-avatar-styles",
+		cssText: style,
+	};
+
 	/** URL that failed to load; reset when src changes. */
 	private failedSource: string | null = null;
 	/** Declares attributes that update the visual identity. */
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"src",
 			"initials",
 			"icon",
@@ -148,7 +155,6 @@ export class TpAvatar extends TpBase {
 	/** Installs shared component styles and renders the identity. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-avatar-styles", style);
 		this.render();
 	}
 	/** Updates connected avatars and allows retrying a changed image URL. */
@@ -162,7 +168,7 @@ export class TpAvatar extends TpBase {
 		if (this.isConnected) this.render();
 	}
 	/** Creates decorative visual content inside a labelled image wrapper. */
-	private render(): void {
+	protected override render(): void {
 		this.dataset.shape = this.shape;
 		this.dataset.size = this.size;
 		const visual = document.createElement("span");
@@ -177,7 +183,7 @@ export class TpAvatar extends TpBase {
 		if (source && source !== this.failedSource) {
 			const image = document.createElement("img");
 			image.alt = "";
-			image.src = source;
+			image.src = resolveComponentSourceUrl(this, source).href;
 			image.addEventListener(
 				"error",
 				() => {
@@ -198,7 +204,7 @@ export class TpAvatar extends TpBase {
 			const icon = document.createElement("tp-icon");
 			icon.setAttribute("name", this.icon);
 			icon.setAttribute("library", this.library);
-			icon.setAttribute("size", "2em");
+			icon.setAttribute("size", "var(--tp-avatar-icon-size)");
 			icon.setAttribute("aria-hidden", "true");
 			visual.append(icon);
 		}

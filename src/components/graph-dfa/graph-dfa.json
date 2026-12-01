@@ -72,9 +72,14 @@
       "description": "Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importJson(source: string): void",
       "inherited": true,
-      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement."
+      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement."
     },
     {
       "name": "moveMeasurement(id: string, position: number): void",
@@ -134,7 +139,7 @@
     {
       "name": "reset(word = this.inputWord): void",
       "inherited": false,
-      "description": "Restarts reading word at the initial state and clears rejection and transition highlights; omitted word reuses the current input. Emits tp-dfa-reset."
+      "description": "Restarts reading word at the initial state and clears rejection and transition highlights; omitted word reuses the current input. Emits tp-graph-dfa-reset."
     },
     {
       "name": "resetZoom(): void",
@@ -199,7 +204,7 @@
     {
       "name": "step(simulatorName: string): Promise<void>",
       "inherited": true,
-      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator."
+      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator."
     },
     {
       "name": "syncGraphCode(): void",
@@ -249,23 +254,58 @@
   ],
   "events": [
     {
-      "name": "tp-dfa-reset",
+      "name": "tp-graph-dfa-reset",
       "emitted": true,
       "description": "Emitted after the input word, consumed-symbol count and active state are reset. stateId is null when no initial state is available; graph is the resulting snapshot.",
       "detail": "{ word: string; stateId: string | null; graph: TpGraphDocument }"
     },
     {
-      "name": "tp-dfa-step",
+      "name": "tp-graph-dfa-step",
       "emitted": true,
       "description": "Emitted after consuming one symbol and completing its transition animation. position is the number of consumed symbols; accepted and rejected describe the resulting state.",
       "detail": "{ symbol: string; position: number; stateId: string | null; accepted: boolean; rejected: boolean; graph: TpGraphDocument }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-editor-edge-color",
+      "default": "var(--tp-neutral-text-colorful, #657084) (edges), currentColor (initial arrow)",
+      "description": "Stroke color of graph edges and the initial-state arrow."
+    },
+    {
+      "name": "--tp-graph-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-graph-editor-node-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-editor-node-stroke",
+      "default": "var(--tp-brand-stroke-mid, #5268d8)",
+      "description": "Outline color of graph nodes."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-graph-editor",
       "summary": "Extensible interactive graph editor."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
     }
   ],
   "credits": [],

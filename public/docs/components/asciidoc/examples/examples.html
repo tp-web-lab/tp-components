@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-asciidoc" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect how the embedded asciidoc source is rendered as a formatted document.">
       <tp-asciidoc>
         <script type="tp/asciidoc">
       == A short document
@@ -14,7 +14,7 @@
       </tp-asciidoc>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/asciidoc/asciidoc.js";
 
@@ -34,7 +34,7 @@
       </script>
     </div>
 
-    <div role="example" label="Advanced example">
+    <div role="example" label="Advanced example" data-description="Inspect the richer document supplied through the advanced asciidoc source example.">
       <tp-asciidoc>
               <script type="tp/asciidoc">
                 include::advanced-example.adoc[]

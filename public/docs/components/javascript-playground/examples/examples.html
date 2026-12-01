@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-javascript-playground" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit and run the supplied javascript example, then compare the source with its output.">
       <tp-javascript-playground src="/docs/components/_shared/intro-projects/javascript.json"></tp-javascript-playground>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/javascript/javascript.js";
       import "/components/javascript-playground/javascript-playground.js";
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="Single source file">
+    <div role="example" label="Single source file" data-description="Load the standalone javascript file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.">
       <tp-javascript-playground src="/docs/components/_shared/single-source/example.js"></tp-javascript-playground>
     </div>
 
-    <div role="example" label="Mocha and Chai results">
+    <div role="example" label="Mocha and Chai results" data-description="Run tests to compare passing and skipped cases in the common results table, then change double to return its input and inspect the failures. Expand Engine output for messages; the Python example also shows subtests and an expected failure.">
       <tp-javascript-playground src="/docs/components/javascript-playground/examples/framework-tests.json"></tp-javascript-playground>
     </div>
   </template>

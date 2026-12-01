@@ -6,7 +6,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./typewriting.css?inline";
 
 /**
@@ -26,7 +26,12 @@ import style from "./typewriting.css?inline";
  *   <p>Welcome to <strong>tp-components</strong>. Make your words appear progressively.</p>
  * </tp-typewriting>
  */
-export class TpTypewriting extends TpBase {
+export class TpTypewriting extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-typewriting-styles",
+		cssText: style,
+	};
+
 	/** Text fragments in document order; opacity preserves layout and accessible text. */
 	private units: HTMLSpanElement[] = [];
 	/** Pending reveal or initialization task. */
@@ -149,7 +154,13 @@ export class TpTypewriting extends TpBase {
 	private readonly motionChanged = (): void => this.schedule();
 	/** Attributes controlling timing and segmentation. */
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "speed", "delay", "loop", "word"];
+		return [
+			...TpRenderable.observedAttributes,
+			"speed",
+			"delay",
+			"loop",
+			"word",
+		];
 	}
 	/** Reads a nonnegative finite timing, falling back for missing or invalid values. */
 	private timing(name: string, fallback: number): number {
@@ -194,7 +205,6 @@ export class TpTypewriting extends TpBase {
 	/** Installs shared base styles, motion handling and reader interruption. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-typewriting-styles", style);
 		this.motion =
 			typeof matchMedia === "function"
 				? matchMedia("(prefers-reduced-motion: reduce)")
@@ -246,7 +256,7 @@ export class TpTypewriting extends TpBase {
 	public beginSpeech(controller: HTMLElement): void {
 		if (this.speechController !== controller) return;
 		this.cancel();
-		this.prepare(true);
+		this.render(true);
 		for (const unit of this.units) unit.removeAttribute("data-pending");
 		this.speechBoundarySeen = false;
 	}
@@ -330,7 +340,7 @@ export class TpTypewriting extends TpBase {
 	/** Coalesces changes until declarative content has arrived. */
 	private schedule(): void {
 		this.cancel();
-		this.timer = setTimeout(() => this.prepare(), 0);
+		this.timer = setTimeout(() => this.render(), 0);
 	}
 	/** Removes only owned fragment wrappers, retaining author elements and listeners. */
 	private unwrap(): void {
@@ -346,7 +356,7 @@ export class TpTypewriting extends TpBase {
 		this.ownsTabindex = false;
 	}
 	/** Builds visual fragments without duplicating semantic or interactive content. */
-	private prepare(speech = false): void {
+	protected override render(speech = false): void {
 		this.timer = null;
 		this.observer.disconnect();
 		this.finish();

@@ -1,9 +1,9 @@
 .tp-markup-multi-slides-host .tp-markup-multi-pages-content {
 	padding-block-end: 4rem;
-	max-inline-size: var(--tp-slide-content-width, 65em);
+	max-inline-size: var(--tp-markup-multi-slides-content-width, 65em);
     margin-inline: auto;
-    padding-inline: var(--tp-slide-content-padding, clamp(1em, 3vw, 3em));
-    font-size: var(--tp-slide-font-size, clamp(1rem, calc(0.65rem + 1.15vw), 2.5rem));
+    padding-inline: var(--tp-markup-multi-slides-content-padding, clamp(1em, 3vw, 3em));
+    font-size: var(--tp-markup-multi-slides-font-size, clamp(1rem, calc(0.65rem + 1.15vw), 2.5rem));
     line-height: 1.4;
 }
 
@@ -28,7 +28,7 @@
 	--tp-inset-shadow-louder: inset 0 1.5em 1.5em -1.5em color-mix(in oklab, black, transparent 82%);
 	--tp-grid-gap: 1em;
 	--tp-cluster-gap: 1em;
-	--stack-gap: 1em;
+	--tp-stack-gap: 1em;
 }
 
 :where(.tp-markup-multi-slides-host) .tp-markup-multi-pages-content :where(pre, table):not(:where([data-slide-notes], [data-slide-notes] *)) {
@@ -45,7 +45,7 @@
 
 /* Headings scale with slide typography; author styles can still override them. */
 :where(.tp-markup-multi-slides-host) .tp-markup-multi-pages-content :where(h1, .tp-h1) {
-	font-size: var(--tp-slide-title-size, 2.488em);
+	font-size: var(--tp-markup-multi-slides-title-size, 2.488em);
     color: var(--tp-brand-text-colorful);
     line-height: 1.15;
     margin-block: .35em .7em;
@@ -165,17 +165,17 @@
 }
 :where(.tp-markup-multi-slides-host .tp-markup-multi-pages-content img) {
   max-inline-size: 100%;
-  max-block-size: var(--tp-slide-image-height, 13em);
+  max-block-size: var(--tp-markup-multi-slides-image-height, 13em);
   object-fit: contain;
 }
 :where(.tp-markup-multi-slides-host .tp-markup-multi-pages-content tp-include svg) {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  max-block-size: var(--tp-slide-svg-height, 22em);
+  max-block-size: var(--tp-markup-multi-slides-svg-height, 22em);
 }
 @media (max-width: 650px) {
   :where(.tp-markup-multi-slides-host .tp-markup-multi-pages-content img) {
-    max-block-size: var(--tp-slide-image-height-small, 10em);
+    max-block-size: var(--tp-markup-multi-slides-image-height-small, 10em);
   }
 }

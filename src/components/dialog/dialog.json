@@ -1,7 +1,7 @@
 {
   "tagname": "tp-dialog",
   "classname": "TpDialog",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays a confirm/cancel dialog.",
   "examples": [
     {
@@ -15,6 +15,11 @@
       "name": "close(action: \"confirm\" | \"cancel\" = \"cancel\"): void",
       "inherited": false,
       "description": "Closes the dialog with action confirm or cancel and emits tp-dialog-close carrying that action; defaults to cancel."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "setContent(options: {\n\t\ttitle?: string;\n\t\tbody?: Node[];\n\t\tconfirmText?: string;\n\t\tcancelText?: string;\n\t}): void",
@@ -35,8 +40,28 @@
       "detail": "{ action: \"confirm\" | \"cancel\" }"
     }
   ],
-  "cssproperties": [],
-  "dependencies": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    }
+  ],
   "credits": [],
   "userHelp": {
     "displayName": "Dialog",

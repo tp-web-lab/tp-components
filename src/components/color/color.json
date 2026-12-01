@@ -1,7 +1,7 @@
 {
   "tagname": "tp-color",
   "classname": "TpColor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Changes the color scheme of the surrounding content.",
   "examples": [
     {
@@ -67,6 +67,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "selectPreset(preset: TpColorPreset): void",
       "inherited": false,
       "description": "Applies the chosen brand preset and closes its menu, unless the controller is disabled."
@@ -85,11 +90,28 @@
   "events": [
     {
       "name": "tp-color-change",
+      "emitted": true,
       "description": "Emitted when the selected brand preset is applied to a target.",
       "detail": "{ preset: string; brand: string; anchor: string; target: HTMLElement }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-color-swatch-size",
+      "default": "1.5em",
+      "description": "Size of the color swatch."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

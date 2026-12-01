@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-formula-picker" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Browse the formulas and select one using the picker controls.">
       <tp-formula-picker></tp-formula-picker>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/formula-picker/formula-picker.js";
 
@@ -17,7 +17,7 @@
       </script>
     </div>
 
-    <div role="example" label="Selection event">
+    <div role="example" label="Selection event" data-description="Select a formula to copy the emitted formula text into a clearable textfield.">
       <tp-formula-picker id="formula-event-picker"></tp-formula-picker><tp-textfield id="formula-event-result" label="Selected formula" placeholder="Select a formula" clearable=""></tp-textfield><script type="module">const picker = document.querySelector("#formula-event-picker");
       const result = document.querySelector("#formula-event-result");
       await customElements.whenDefined("tp-textfield");

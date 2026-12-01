@@ -17,7 +17,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 import "../icon/icon.js";
 import style from "./timeline.css?inline";
@@ -53,13 +53,18 @@ export type TpTimelineOrientation = "vertical" | "horizontal";
  *   </dl>
  * </tp-timeline>
  */
-export class TpTimeline extends TpBase {
+export class TpTimeline extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-timeline-styles",
+		cssText: style,
+	};
+
 	/** Watches for event lists supplied after connection. */
-	private readonly observer = new MutationObserver(() => this.renderEntries());
+	private readonly observer = new MutationObserver(() => this.render());
 
 	/** Attributes whose changes affect the layout. */
 	public static get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "orientation"];
+		return [...TpRenderable.observedAttributes, "orientation"];
 	}
 
 	/** Returns the axis, falling back to vertical for unknown values. */
@@ -77,8 +82,7 @@ export class TpTimeline extends TpBase {
 	/** Installs shared styles and converts the author-provided event lists. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-timeline-styles", style);
-		this.renderEntries();
+		this.render();
 		this.addEventListener("keydown", this.handleKeydown);
 	}
 
@@ -124,7 +128,7 @@ export class TpTimeline extends TpBase {
 	}
 
 	/** Consumes complete event lists and retains invalid author content with a diagnostic. */
-	private renderEntries(): void {
+	protected override render(): void {
 		this.observer.disconnect();
 		for (const error of this.querySelectorAll(":scope > [data-timeline-error]"))
 			error.remove();

@@ -47,7 +47,7 @@
 // tp-docgen:dependencies:end
 
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import interpreterStyles from "../interpreter/interpreter.css?inline";
 import styles from "../trace/trace.css?inline";
 import { createTraceRuntime } from "./python-tracer-runtime.js";
@@ -73,7 +73,12 @@ import "../fullscreen/fullscreen.js";
  * @example
  * <tp-python-tracer src="/docs/components/python-tracer/examples/students.py"></tp-python-tracer>
  */
-export class TpPythonTracer extends TpBase {
+export class TpPythonTracer extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-trace-styles", cssText: styles },
+		{ id: "tp-interpreter-style", cssText: interpreterStyles },
+	];
+
 	private runtime?: ReturnType<typeof createTraceRuntime>;
 	private readonly source = new TpDeclarativeTextSource(this, {
 		scriptTypes: ["tp/python"],
@@ -121,8 +126,6 @@ export class TpPythonTracer extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-trace-styles", styles);
-		this.ensureGlobalStyle("tp-interpreter-style", interpreterStyles);
 		this.source.capture();
 		if (!this.runtime)
 			this.runtime = createTraceRuntime(this, (init: RequestInit) =>
@@ -144,6 +147,10 @@ export class TpPythonTracer extends TpBase {
 	}
 	/** Reloads the trace or source according to attribute precedence. */
 	async refresh(): Promise<void> {
+		return this.render();
+	}
+
+	protected override async render(): Promise<void> {
 		await this.runtime?.loadAttributes();
 	}
 	/** Shows or hides the Python editor without changing the recording. */

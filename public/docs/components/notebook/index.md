@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="notebook" library="components" size="1.25em"></tp-icon> Notebook
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-notebook>` element combines editable markup cells and executable programming-language cells.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -73,12 +65,6 @@ The custom `<tp-notebook>` element combines editable markup cells and executable
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -86,12 +72,6 @@ The custom `<tp-notebook>` element combines editable markup cells and executable
 
 <!-- -->
 ## Usage
-
-### Programs and queries
-
-Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
-
-Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
 
 ### Initial content
 
@@ -101,7 +81,10 @@ no content
   <tp-notebook></tp-notebook>
   ```
 
-internal scripts
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : ```html
   <tp-notebook>
     <script type="tp/markdown"># Calculation</script>
@@ -109,18 +92,81 @@ internal scripts
   </tp-notebook>
   ```
 
+  The component also accepts `tp/notebook` and `tp/tp-notebook`.
+
 external file
 : ```html
   <tp-notebook src="./notebook.json"></tp-notebook>
   ```
 
-repository
-: ```html
+  ```html
   <tp-notebook repository="./notebook/"></tp-notebook>
+  ```
+
+Javascript API
+: ```js
+  import "/components/notebook/notebook.js";
+
+  const component = document.createElement("tp-notebook");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/markdown");
+  script.textContent = "# Notebook example\nHere is a notebook that combines AsciiDoc, HTML, LaTeX, Markdown and reStructuredText as markup languages, and Python and JavaScript as programming languages.\n\n## Calculation\nWe perform a simple multiplication in Python to demonstrate the calculation.";
+  component.append(script);
+  const script2 = document.createElement("script");
+  script2.setAttribute("type", "tp/python");
+  script2.setAttribute("query", "x");
+  script2.textContent = "x = 6 * 7";
+  component.append(script2);
+  const script3 = document.createElement("script");
+  script3.setAttribute("type", "tp/restructuredtext");
+  script3.setAttribute("doctest", "");
+  script3.textContent = ".. h2::\n\n   Verification\n\nWe use the doctest blocks in reStructuredText to verify the output of the Python code.\n\n>>> print(6 * 7)\n42";
+  component.append(script3);
+  const script4 = document.createElement("script");
+  script4.setAttribute("type", "tp/html");
+  script4.textContent = "In JavaScript, we would have written the following code:";
+  component.append(script4);
+  const script5 = document.createElement("script");
+  script5.setAttribute("type", "tp/javascript");
+  script5.setAttribute("query", "x");
+  script5.textContent = "const x = 6 * 7;";
+  component.append(script5);
+  const script6 = document.createElement("script");
+  script6.setAttribute("type", "tp/asciidoc");
+  script6.textContent = "== Result\nThe result of the multiplication is displayed using Asciidoc and Mathjax:\n\nlatexmath:[x = 6 * 7 = 42]";
+  component.append(script6);
+  const script7 = document.createElement("script");
+  script7.setAttribute("type", "tp/latex");
+  script7.textContent = "\\section*{LaTeX and TP styles}\nThe same result can be written in LaTeX: $6 \\times 7 = 42$.\n\n\\begin{itemize}\n  \\item Ordinary lists use the shared TP styles.\n  \\item Nested lists keep their hierarchy.\n    \\begin{itemize}\n      \\item This is a nested item.\n    \\end{itemize}\n\\end{itemize}\n\n\\wcTpCallout[variant=info,heading=LaTeX inside a component]{\n  \\textbf{The component controls its appearance.}\n  \\begin{itemize}\n    \\item Keep the LaTeX source readable.\n    \\item Reuse the same TP typography and list styles.\n  \\end{itemize}\n}";
+  component.append(script7);
+  document.body.append(component);
   ```
 :::
 
-Add `readonly` to preserve rendering, execution, and navigation while preventing changes to programming cells.
+### Initial configuration
+
+- To title the exported notebook toolbar, set `label` to the title text.
+- To restrict code cells to one programming language, set `language` to the language name.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To prevent changes to programming cells while preserving rendering, execution and navigation, add `readonly`.
+- To load the notebook project, set `repository` to the directory path.
+- To load a notebook from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To execute the current programming cell or render the current markup cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### Programs and queries
+
+Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
+
+Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
 
 ### Configuration
 
@@ -164,7 +210,7 @@ import
   import "/path/to/components/notebook/notebook.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/notebook/notebook.js";
   ```
@@ -173,36 +219,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Run the notebook cells and inspect their outputs.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Messages, errors and HTML export
-: Run each cell with <kbd>Shift</kbd>+<kbd>Return</kbd> to see its message or error directly in the output. Export HTML and repeat the same actions; these interpreters have a required prefilled query and no separate console.
-
-Program queries and automatic reload
-: Run the prefilled query to obtain 10. Change 10 to 20 in the program and press Return in the query field or Shift+Return in the editor. A successful reload displays “> Program reloaded.” before the query. Export HTML and repeat the change: the source and query remain editable. Clear the query to verify that no program is executed without one.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/notebook/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -285,6 +303,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Compact SQL code viewer and runner.
 -->
 <!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
+<!--
 @tp-dependency tp-typescript
 @summary Provides an interactive TypeScript interpreter.
 -->
@@ -307,7 +329,13 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-restructuredtext-viewer>`](#/components/restructuredtext-viewer/index.md) : Interactive reStructuredText viewer with editable source and parser outputs.
 - [`<tp-scheme>`](#/components/scheme/index.md) : Provides an interactive Scheme interpreter.
 - [`<tp-sql-viewer>`](#/components/sql-viewer/index.md) : Compact SQL code viewer and runner.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 - [`<tp-typescript>`](#/components/typescript/index.md) : Provides an interactive TypeScript interpreter.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

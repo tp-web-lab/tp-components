@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="save-audio" library="components" size="1.25em"></tp-icon> Save audio
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-save-audio>` element saves the associated audio in its original format.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <p>Listen to the sound of breaking glass, then save the MP3 file.</p>
@@ -22,12 +14,6 @@ The custom `<tp-save-audio>` element saves the associated audio in its original 
 <tp-save-audio anchor="#save-audio-example" filename="glass-break"></tp-save-audio>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -35,6 +21,66 @@ The custom `<tp-save-audio>` element saves the associated audio in its original 
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-save-audio></tp-save-audio>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/save-audio/save-audio.js";
+
+  const p = document.createElement("p");
+  p.textContent = "Listen to the sound of breaking glass, then save the MP3 file.";
+  const audio = document.createElement("audio");
+  audio.setAttribute("id", "save-audio-example");
+  audio.setAttribute("controls", "");
+  audio.setAttribute("preload", "metadata");
+  audio.setAttribute("aria-label", "Sound of breaking glass");
+  const source = document.createElement("source");
+  source.setAttribute("src", "/docs/medias/audios/glass-break.mp3");
+  source.setAttribute("type", "audio/mpeg");
+  audio.append(source);
+  const component = document.createElement("tp-save-audio");
+  component.setAttribute("anchor", "#save-audio-example");
+  component.setAttribute("filename", "glass-break");
+  document.body.append(p, audio, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To select the audio to save, set `anchor` to the CSS selector of the audio element or exporting component.
+- To disable the trigger, add the boolean `disabled` attribute.
+- To suggest a download filename, set `filename` to the base name without a file extension.
+- To preselect the audio format, set `format` to the format name.
+- To choose the icon to display, set `name` to its registered name.
+- To change the control size, set `size` to a size preset such as `s` or `l`.
+- To choose the color treatment, set `variant` to a supported variant such as `brand`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To close the menu, press <kbd>Escape</kbd>.
+- To save the audio in the focused format, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Authoring
 
@@ -67,7 +113,7 @@ import
   import "/path/to/components/save-audio/save-audio.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/save-audio/save-audio.js";
   ```
@@ -76,30 +122,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Play the local sound of breaking glass, then open Save audio and choose MP3 to download it. Only MP3 is shown, matching the recording’s format.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/save-audio/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

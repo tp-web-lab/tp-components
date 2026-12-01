@@ -1,7 +1,7 @@
 {
   "tagname": "tp-color-picker",
   "classname": "TpColorPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Browses and selects colors from the available palettes.",
   "examples": [
     {
@@ -15,6 +15,11 @@
       "name": "copyToken(tokenName: string): Promise<void>",
       "inherited": false,
       "description": "Copies a CSS token reference and emits the same selection event as a swatch click."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "scrollToSection(targetId: string): void",
@@ -36,7 +41,18 @@
       "detail": "{ token: string; value: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

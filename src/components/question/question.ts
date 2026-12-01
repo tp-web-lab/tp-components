@@ -54,12 +54,16 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import style from "./question.css?inline";
 import { QuestionAi, questionAiAssistant } from "./question-ai.js";
 import { QuestionTiming } from "./question-timing.js";
 
 import "../badge/badge.js";
 import "../button-group/button-group.js";
+import "../button/button.js";
+import type { TpButton } from "../button/button.js";
 import "../callout/callout.js";
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
@@ -67,7 +71,7 @@ import "../switcher/switcher.js";
 import "../tabs/tabs.js";
 
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 type TpQuestionSectionId =
 	| "title"
@@ -177,6 +181,11 @@ function isDdElement(node: Node | null | undefined): node is HTMLElement {
  *
  * @summary Organizes a question’s prompt, response, feedback and solution.
  * @tagname tp-question
+ * @cssprop [--tp-question-panel-gap=1rem] Space between question panels.
+ * @cssprop [--tp-question-panel-threshold=48rem] Width below which question panels stack.
+ * @cssprop [--tp-question-title-icon-size=1.25em] Size of the question title icon.
+ * @cssprop --tp-details-radius Corner radius of the details panel.
+ * @cssprop --tp-toolbar-section-gap Spacing between controls in the toolbar section.
  * @attr {string} src = "" - URL of a JSON, HTML, Markdown, reStructuredText, or AsciiDoc question definition.
  * @attr {string} mode = "mixed" - Blank mode: opened, closed, or mixed local choices.
  * @attr {string} ai-explanation-src = "" - URL of a saved Markdown explanation; the companion .prompt.md must match the current prompt.
@@ -201,7 +210,17 @@ function isDdElement(node: Node | null | undefined): node is HTMLElement {
  *     </dl>
  *   </tp-question>
  */
-export class TpQuestion extends TpBase {
+export class TpQuestion extends TpRenderable {
+	protected override render(): void {
+		const list = this.ensureDefinitionList();
+		this.renderQuestionLayout(list);
+	}
+
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-question-styles",
+		cssText: style,
+	};
+
 	private readonly questionTiming = new QuestionTiming(this);
 	private readonly questionAi = new QuestionAi(this);
 	/** Whether numerical scores are displayed in feedback. */
@@ -226,7 +245,7 @@ export class TpQuestion extends TpBase {
 	}
 	public static override get observedAttributes(): string[] {
 		return [
-			...(TpBase.observedAttributes ?? []),
+			...(TpRenderable.observedAttributes ?? []),
 			"src",
 			"open",
 			"mode",
@@ -341,14 +360,6 @@ export class TpQuestion extends TpBase {
 	}
 
 	/**
-	 * Global stylesheet identifier for the component.
-	 *
-	 * @summary Identifier of the question stylesheet.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-question-styles";
-
-	/**
 	 * Reference to the reset action button.
 	 *
 	 * @summary Reset button element.
@@ -419,11 +430,15 @@ export class TpQuestion extends TpBase {
 
 	private sourceRevision = 0;
 	private inlineSourceLoaded = false;
+	private inlineDefinition: string | null = null;
 	private sourceContentUrl: string | undefined;
 
 	/** Whether the question still needs its external definition. */
 	protected get usesExternalData(): boolean {
-		return Boolean(this.src) && !this.inlineSourceLoaded;
+		return (
+			Boolean(this.src.trim() || this.inlineDefinition) &&
+			!this.inlineSourceLoaded
+		);
 	}
 
 	// ── src attribute API ───────────────────────────────────────────────────────
@@ -447,6 +462,14 @@ export class TpQuestion extends TpBase {
 	 */
 	protected async fetchSrc(src: string): Promise<unknown | null> {
 		const revision = ++this.sourceRevision;
+		if (!src.trim() && this.inlineDefinition) {
+			try {
+				return JSON.parse(this.inlineDefinition);
+			} catch {
+				this.showSrcError("Invalid inline question JSON");
+				return null;
+			}
+		}
 		let url: string;
 		try {
 			url = resolveComponentSourceUrl(this, src).href;
@@ -455,7 +478,7 @@ export class TpQuestion extends TpBase {
 			return null;
 		}
 		try {
-			const response = await fetch(url);
+			const response = await fetchSourceFile(url);
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
 			const filename = new URL(url).pathname.split("/").pop() ?? "";
 			const extension = filename.includes(".")
@@ -762,10 +785,10 @@ export class TpQuestion extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.setAttribute("data-tp-question", "");
-		this.ensureGlobalStyle(TpQuestion.styleId, style);
+		this.inlineDefinition ??=
+			this.querySelector(componentScriptSelector(this))?.textContent ?? null;
 		this.beforeQuestionLayout();
-		const list = this.ensureDefinitionList();
-		this.renderQuestionLayout(list);
+		this.render();
 		this.questionTiming.configure();
 		this.questionAi.sync();
 		this.bindActions();
@@ -883,8 +906,12 @@ export class TpQuestion extends TpBase {
 
 		if (directDls.length === 0) {
 			const list = document.createElement("dl");
-			while (this.firstChild !== null) {
-				list.append(this.firstChild);
+			for (const child of [...this.childNodes]) {
+				// The embedded editor reads declarative scripts after the question layout exists.
+				if (
+					!(child instanceof HTMLScriptElement && child.type.startsWith("tp/"))
+				)
+					list.append(child);
 			}
 			this.append(list);
 			return list;
@@ -1235,7 +1262,7 @@ export class TpQuestion extends TpBase {
 		const titleIcon = document.createElement("tp-icon");
 		titleIcon.setAttribute("name", this.localName.replace(/^tp-/, ""));
 		titleIcon.setAttribute("library", "components");
-		titleIcon.setAttribute("size", "1.25em");
+		titleIcon.setAttribute("size", "var(--tp-question-title-icon-size)");
 		titleIcon.setAttribute("aria-hidden", "true");
 		const title = document.createElement("span");
 		title.setAttribute("data-tp-question-title", "");
@@ -1307,8 +1334,8 @@ export class TpQuestion extends TpBase {
 				: document.createElement("tp-switcher");
 
 		panels.setAttribute("data-tp-question-panels", "");
-		panels.setAttribute("gap", "1rem");
-		panels.setAttribute("threshold", "48rem");
+		panels.setAttribute("gap", "var(--tp-question-panel-gap)");
+		panels.setAttribute("threshold", "var(--tp-question-panel-threshold)");
 
 		if (existing === null) {
 			layout.append(panels);
@@ -1648,8 +1675,8 @@ export class TpQuestion extends TpBase {
 	 * @summary Builds a "See more in the solution…" CTA button.
 	 * @returns Ready-to-use button.
 	 */
-	protected createOpenSolutionButton(): HTMLButtonElement {
-		const button = document.createElement("button");
+	protected createOpenSolutionButton(): TpButton {
+		const button = document.createElement("tp-button");
 		button.type = "button";
 		button.textContent = "See more in the solution...";
 		button.setAttribute("data-tp-question-open-solution", "");

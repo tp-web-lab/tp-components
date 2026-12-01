@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-diff-code-editor-title-icon-size: 1.5em;
+}
+
 tp-diff-code-editor { display:block; inline-size:100%; min-inline-size:0; }
 tp-diff-code-editor .tp-diff-root { min-inline-size:0; }
 tp-diff-code-editor .tp-diff-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.5rem; }
@@ -27,9 +31,9 @@ tp-diff-code-editor tp-code-editor.tp-diff-editor-shell .cm-editor { block-size:
 
 /* Keep matching lines aligned even when one toolbar is hidden or a search panel opens. */
 tp-diff-code-editor tp-code-editor.tp-diff-editor-shell > [data-tp-code-editor-panels] {
-  min-block-size:var(--tp-diff-panel-height, 0px);
+  min-block-size:var(--tp-diff-code-editor-panel-height, 0px);
   align-content:start;
 }
 
 /* One viewport preserves MergeView alignment and scrolls both sources together. */
-tp-diff-code-editor .cm-mergeView { max-block-size:var(--tp-diff-max-height, none); overflow-y:auto; }
+tp-diff-code-editor .cm-mergeView { max-block-size:var(--tp-diff-code-editor-max-height, none); overflow-y:auto; }

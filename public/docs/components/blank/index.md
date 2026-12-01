@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="blank" library="components" size="1.25em"></tp-icon> Blank
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-blank>` element provides an answer slot for text, images or drawings.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-fill-blank-question mode="closed">
@@ -37,12 +29,6 @@ The custom `<tp-blank>` element provides an answer slot for text, images or draw
 </tp-fill-blank-question>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -50,6 +36,78 @@ The custom `<tp-blank>` element provides an answer slot for text, images or draw
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-blank></tp-blank>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content; assign the answer through the JavaScript `value` property.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/blank/blank.js";
+
+  const component = document.createElement("tp-blank");
+  component.setAttribute("name", "capital");
+  component.value = "Paris";
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To provide an accessible name, set `aria-label` to a short descriptive label.
+- To use an answer-bank destination unless the question overrides the mode, add the boolean `closed` attribute.
+- To disable interaction, add the boolean `disabled` attribute.
+- To name the field in form data, set `name` to the field name.
+- To show a hint when the field is empty, set `placeholder` to the hint text.
+- To choose an input type for the blank, set `type` to `text`, `number`, `math`, `date` or `time`.
+- To suggest autofill for a compatible open field, set `autocomplete` to a native autocomplete token.
+- To clear an open answer, use the built-in clear button; the editor enables `clearable` automatically.
+- To offer copying in a compatible open field, add the boolean `copy-code` attribute.
+- To prefix an open text field with an icon, set `icon` to the icon name.
+- To choose the library for the prefix icon, set `icon-library` to its registered name.
+- To label the open field, set `label` to the visible label text.
+- To position the open field’s label, set `label-position` to `top`, `bottom`, `start` or `end`.
+- To offer suggestions or range ticks on a number field, set `list` to the ID of a datalist.
+- To offer a visual LaTeX editor in a math blank, add the boolean `mathlive` attribute.
+- To limit a number, date or time blank, set `max` to the largest allowed value in the field’s format.
+- To limit a number, date or time blank, set `min` to the smallest allowed value in the field’s format.
+- To choose the notation of an open math blank, set `mode` to `latexmath` or `asciimath`.
+- To allow multiple lines in a text or math blank, add the boolean `multiline` attribute.
+- To open the rendered formula preview in a math blank, add the boolean `preview` attribute.
+- To display a numeric answer as a slider, add the boolean `range` attribute.
+- To prevent editing an open answer, add the boolean `readonly` attribute.
+- To grade an open text answer against a pattern, set `regexp` to the full-answer regular expression.
+- To require an answer in an open field that supports validation, add the boolean `required` attribute.
+- To set the minimum height of a multiline field, set `rows` to the number of lines.
+- To set the interval between numbers, dates or times, set `step` in numeric units, days or seconds respectively.
+- To initialize the answer, set the JavaScript `value` property; the HTML attribute is not forwarded to the field.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To move from the blank to the answer bank, press <kbd>ArrowRight</kbd>.
+- To assign the chosen answer to the highlighted blank, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To clear the focused blank, press <kbd>Delete</kbd>/<kbd>Backspace</kbd>.
+- To choose an answer, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd> in the answer bank.
+- To cancel the pending answer selection, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -105,7 +163,7 @@ import
   import "/path/to/components/blank/blank.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/blank/blank.js";
   ```
@@ -114,30 +172,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Assign text and image answers to the blanks in a closed question, then clear or replace them.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/blank/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

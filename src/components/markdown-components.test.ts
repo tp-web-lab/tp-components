@@ -774,7 +774,9 @@ import
 		expect(
 			document.getElementById("tp-markup-viewer-styles")?.textContent,
 		).toContain("padding: 6px");
-		expect(element.querySelector("tp-switcher")?.getAttribute("gap")).toBe("0");
+		expect(element.querySelector("tp-switcher")?.getAttribute("gap")).toBe(
+			`var(--${element.localName}-panel-gap, 0)`,
+		);
 		const preview = element.querySelector<HTMLIFrameElement>(
 			".tp-markdown-output iframe",
 		);

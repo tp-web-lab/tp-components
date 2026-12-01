@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="xy-plot" library="components" size="1.25em"></tp-icon> XY plot
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-xy-plot>` element plots functions, points and curves on labelled coordinate axes.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -27,12 +19,6 @@ curve Line = function(x, x/2)
   </tp-xy-plot>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -50,6 +36,9 @@ no content
   <tp-xy-plot></tp-xy-plot>
   ```
 
+value attribute
+: This component does not use a `value` attribute for initial content.
+
 internal script
 : ```html
   <tp-xy-plot label="Functions">
@@ -63,11 +52,50 @@ internal script
     </tp-xy-plot>
   ```
 
+  The component also accepts `tp/xy-plot` and `tp/tp-xy-plot`.
+
 external file
 : ```html
   <tp-xy-plot src="/docs/components/xy-plot/examples/initial-content.txt"></tp-xy-plot>
   ```
+
+Javascript API
+: ```js
+  import "/components/xy-plot/xy-plot.js";
+
+  const component = document.createElement("tp-xy-plot");
+  component.setAttribute("label", "Functions");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/xy-plot");
+  script.textContent = "label = \"Functions\"\nx-axis = [-10, 10]\ny-axis = [-5, 5]\ncurve Sine = function(x, 2*sin(x))\ncurve Line = function(x, x/2)";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To choose which axes and ticks to display, set `axis` to the axis selection.
+- To choose which grid directions to display, set `grid` to the grid selection.
+- To title the view toolbar, set `label` to the title text.
+- To hide curve legends, add the boolean `no-legend` attribute.
+- To show interactive settings below the graph and its controls, add the boolean `settings` attribute.
+- To load an XY graph definition, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To restore the original scale and position, press <kbd>Home</kbd> on the focused graph.
+- To close the enlarged graph, press <kbd>Escape</kbd>.
+- To pan the graph by 10% of its visible range, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> on the graph.
+- To toggle the source editor toolbar, press <kbd>F1</kbd> in Graph definition.
 
 ### Shared points, vectors and title
 
@@ -460,7 +488,7 @@ import
   import "/path/to/components/xy-plot/xy-plot.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/xy-plot/xy-plot.js";
   ```
@@ -469,51 +497,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the Functions label at the left of the toolbar. Use the bottom-left Code button to edit, load or save the source and try F1, Reset definition and Play.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Author directives
-: Use the settings below the graph to change the graph kind, axes, grid, curves and points. Use Code at the bottom left to edit the source, load or save a .txt file, toggle the editor toolbar with F1 and apply with Play.
-
-Numeric data (setData)
-: Plot numerical elevation measurements with setData(), a dashed reference line and a labelled marker. Add measurements to update the same graph and its automatic axis ranges, then use Reset to restore the initial data.
-
-Line styles and vectors
-: Compare solid, dashed, dotted and dash-dot curves with their legend samples and a displacement vector. Use the settings below the graph to edit curve styles, vector endpoints or curve intervals.
-
-Vectors only
-: Inspect two successive displacement vectors and their resultant without any function curves. Edit their endpoint coordinates in the settings below the graph.
-
-Step-by-step reveal
-: Use Next to reveal A, both curves f1 and f2 together, B, then vector u. Previous hides an entire step; the counter counts four steps and the reference curve stays visible.
-
-Shared points and vectors
-: Change a point and press Play to update its vector. Try the axis, grid and sampling assignments; the title, point and vector declarations are also accepted by Geometry.
-
-Named curves
-: Compare Cartesian, polar and parametric named curves. Open Code, edit an expression, range or style, then press Play; the interactive settings preserve the named syntax.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/xy-plot/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -539,11 +524,27 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-save-image>`](#/components/save-image/index.md) : Downloads an anchored image as SVG, PNG or WebP.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-button>`](#/components/button/index.md) | Button component that supports native button and link rendering. |
+| [`<tp-callout>`](#/components/callout/index.md) | Callout component for highlighted contextual content. |
+| [`<tp-cluster>`](#/components/cluster/index.md) | Flexible cluster layout component. |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-dropdown>`](#/components/dropdown/index.md) | Dropdown menu component. |
+| [`<tp-radio-list>`](#/components/radio-list/index.md) | Transforms a list into a group of radio buttons. |
+| [`<tp-stack>`](#/components/stack/index.md) | Vertical stack layout component. |
+| [`<tp-textfield>`](#/components/textfield/index.md) | Single-line and automatically growing multiline text field. |
 
 ### External
 

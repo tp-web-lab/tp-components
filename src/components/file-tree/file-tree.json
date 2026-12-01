@@ -1,7 +1,7 @@
 {
   "tagname": "tp-file-tree",
   "classname": "TpFileTree",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays folders and files as an expandable tree.",
   "examples": [
     {
@@ -35,6 +35,11 @@
       "name": "getNodes(): TpFileTreeNode[]",
       "inherited": false,
       "description": "Returns a detached, recursively sorted copy of the root nodes, with directories before files."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "setActivePath(path: string | null): void",
@@ -130,6 +135,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-file-tree-active-color",
       "default": "inherit",

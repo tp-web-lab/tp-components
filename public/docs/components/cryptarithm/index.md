@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="cryptarithm" library="components" size="1.25em"></tp-icon> Cryptarithm
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-cryptarithm>` element displays an interactive cryptarithm puzzle.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-cryptarithm equation="SEND + MORE = MONEY" solution="9567 + 1085 = 10652"></tp-cryptarithm>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,49 @@ The custom `<tp-cryptarithm>` element displays an interactive cryptarithm puzzle
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-cryptarithm></tp-cryptarithm>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/cryptarithm/cryptarithm.js";
+
+  const component = document.createElement("tp-cryptarithm");
+  component.setAttribute("equation", "SEND + MORE = MONEY");
+  component.setAttribute("solution", "9567 + 1085 = 10652");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the equation to solve, set `equation` to the equation text.
+- To provide the expected numeric solution, set `solution` to the solution matching the equation.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To assign a digit to the focused letter, press <kbd>0–9</kbd>.
 
 ### Authoring
 
@@ -64,7 +93,7 @@ import
   import "/path/to/components/cryptarithm/cryptarithm.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/cryptarithm/cryptarithm.js";
   ```
@@ -73,39 +102,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Assign digits to letters so that the displayed arithmetic equation is correct.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-UN + UN + NEUF = ONZE
-: Assign digits to letters to solve the equation UN + UN + NEUF = ONZE.
-
-CINQ + CINQ + VINGT = TRENTE
-: Assign digits to letters to solve the equation CINQ + CINQ + VINGT = TRENTE.
-
-ZERO + NEUF + NEUF + DOUZE = TRENTE
-: Assign digits to letters to solve the equation ZERO + NEUF + NEUF + DOUZE = TRENTE.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/cryptarithm/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -155,6 +153,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-chronometer>`](#/components/chronometer/index.md) : Chronometer component with play, pause and stop controls.
@@ -166,6 +168,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

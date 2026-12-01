@@ -51,6 +51,9 @@ import { createTypescriptEngine } from "./typescript-engine.js";
  *
  * @summary Provides an interactive TypeScript interpreter.
  * @tagname tp-typescript
+ * @cssprop [--tp-typescript-query-rows=1] Initial number of visible rows in a multiline query.
+ * @cssprop [--tp-typescript-language-icon-size=1.5em] Size of the language icon in the toolbar.
+ * @cssprop [--tp-typescript-trace-drawer-width=75%] Width of the trace drawer.
  * @keyboard {Shift+Enter} Reload changed source, then execute the current query from its input field.
  * @attr {boolean} tracer = false - Enables tracing the current source and query in a drawer initially 75% wide.
  * @attr {string} src = "" - External TypeScript source; takes precedence over value and an inline script.

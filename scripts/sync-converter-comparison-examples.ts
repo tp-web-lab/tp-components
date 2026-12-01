@@ -5,6 +5,11 @@ import {
 	packageExamples,
 } from "../src/utilities/markup-latex-package-fixtures.js";
 import { richSources } from "../src/utilities/markup-matrix-fixtures.js";
+import {
+	exampleFile,
+	namedExamples,
+	viewerSource,
+} from "./component-basic-examples.mjs";
 
 const folder = "public/docs/components/markup-converter/examples";
 const prefix = "/docs/components/markup-converter/examples/";
@@ -116,23 +121,16 @@ writeFileSync(
 	`${folder}/comparison-captions.vtt`,
 	"WEBVTT\n\n00:00:00.000 --> 00:00:05.000\nWater flowing over rocks.\n",
 );
-const start = "    <!-- conversion-comparisons:start -->",
-	end = "    <!-- conversion-comparisons:end -->";
-const examples = cases
-	.map(
-		([label, file]) =>
-			`    <div role="example" label="${label}">\n      <tp-markup-converter src="${prefix}${file}"></tp-markup-converter>\n    </div>`,
-	)
-	.join("\n\n");
-const path = `${folder}/examples.html`,
-	current = readFileSync(path, "utf8"),
-	block = `${start}\n${examples}\n${end}\n`;
-writeFileSync(
-	path,
-	current.includes(start)
-		? current.slice(0, current.indexOf(start)) +
-				block +
-				current.slice(current.indexOf(end) + end.length + 1)
-		: current.replace("  </template>", `${block}  </template>`),
+const path = `${folder}/examples.html`;
+const entries = namedExamples(
+	"html",
+	viewerSource("html", readFileSync(path, "utf8")),
 );
+for (const [label, file] of cases) {
+	const source = `<tp-markup-converter src="${prefix}${file}"></tp-markup-converter>`;
+	const entry = entries.find((example) => example.label === label);
+	if (entry) entry.source = source;
+	else entries.push({ label, source });
+}
+writeFileSync(path, exampleFile("html", "tp-markup-converter", entries));
 console.log(`Published ${cases.length} conversion comparison examples.`);

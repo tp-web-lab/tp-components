@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-code-comment" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Hover or focus a numbered code marker to read its explanation in a tooltip; press Escape to close it. Edit the code without changing how the original source is copied or saved.">
       <tp-code-editor id="commented-function" language="typescript">
         <script type="tp/typescript">
           function f(x: number): number {
@@ -17,7 +17,7 @@
       </tp-code-comment>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/code-comment/code-comment.js";
       import "/components/code-editor/code-editor.js";

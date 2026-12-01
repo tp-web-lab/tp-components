@@ -129,7 +129,9 @@ it("cancels a pending module load even when tracer is immediately enabled again"
 		host.querySelector('[data-command="trace"]')?.hasAttribute("disabled"),
 	).toBe(false);
 	await host.openTrace();
-	expect(host.querySelector("tp-drawer")?.getAttribute("width")).toBe("75%");
+	expect(host.querySelector("tp-drawer")?.getAttribute("width")).toBe(
+		`var(--${host.localName}-trace-drawer-width, 75%)`,
+	);
 });
 it("reconnects with a single enabled button and no old recording", async () => {
 	const host = mount(true);

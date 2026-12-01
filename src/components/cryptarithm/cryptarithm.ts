@@ -1,4 +1,3 @@
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/cryptarithm
  * @summary Cryptarithmetic puzzle web component.
@@ -66,6 +65,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
@@ -75,14 +78,15 @@ import {
 	CRYPTARITHM_CSS,
 	CRYPTARITHM_STYLE_ID,
 	CryptarithmEngine,
-	createCryptarithmShellMarkup,
 } from "@tp/tp-utilities/games/cryptarithm";
 import {
 	gameActivity,
-	mountLegacyGameHeader,
+	mountGameHeader,
+	showGameRules,
+	toggleGameHelp,
+	updateGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
-import type { TpIconButton } from "../icon-button/icon-button.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./cryptarithm.css?inline";
 
 /**
@@ -93,10 +97,12 @@ import style from "./cryptarithm.css?inline";
  *
  * @summary Displays an interactive cryptarithm puzzle.
  * @tagname tp-cryptarithm
+ * @cssprop [--tp-cryptarithm-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-cryptarithm-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  *
  * @attr {string} equation = "" - Equation to solve.
  * @attr {string} solution = "" - Numeric solution matching the equation.
- * @accessibility Uses native inputs, buttons and a select for every puzzle action; clicking a letter only moves focus to its corresponding input.
+ * @accessibility The shared game toolbar provides labelled icon buttons and a Help menu. Clicking a letter focuses its assignment input.
  * @accessibilityresponsibility Provide an equation whose letter and digit relationships remain understandable without relying on color alone.
  * @keyboard {Tab / Shift+Tab} Moves among assignments, assistance options, undo and redo controls.
  * @keyboard {Number keys} Enters a digit in the focused letter assignment.
@@ -104,11 +110,12 @@ import style from "./cryptarithm.css?inline";
  * @example
  * <tp-cryptarithm equation="SEND + MORE = MONEY" solution="9567 + 1085 = 10652"></tp-cryptarithm>
  */
-export class TpCryptarithm extends TpBase {
-	/**
-	 * Global stylesheet identifier injected once per document.
-	 */
-	private static readonly styleId = CRYPTARITHM_STYLE_ID;
+export class TpCryptarithm extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: CRYPTARITHM_STYLE_ID, cssText: CRYPTARITHM_CSS },
+		{ id: `${CRYPTARITHM_STYLE_ID}-component`, cssText: style },
+	];
+
 	/**
 	 * Core puzzle engine managing game logic and validation.
 	 * @private
@@ -128,24 +135,6 @@ export class TpCryptarithm extends TpBase {
 	private statusElement: HTMLElement | null = null;
 
 	/**
-	 * Button for undoing the last assignment.
-	 * @private
-	 */
-	private undoButton: TpIconButton | null = null;
-
-	/**
-	 * Button for redoing the last undone assignment.
-	 * @private
-	 */
-	private redoButton: TpIconButton | null = null;
-
-	/**
-	 * Dropdown menu for game assistance options.
-	 * @private
-	 */
-	private assistSelect: HTMLSelectElement | null = null;
-
-	/**
 	 * Lifecycle hook: invoked when element is inserted into DOM.
 	 * Reads puzzle definition and initializes the engine and UI.
 	 * If puzzle loading fails, renders an error message.
@@ -155,8 +144,6 @@ export class TpCryptarithm extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpCryptarithm.styleId, CRYPTARITHM_CSS);
-		this.ensureGlobalStyle(`${TpCryptarithm.styleId}-component`, style);
 		this.classList.add("tp-cryptarithm");
 
 		const attrs = this.readPuzzleDefinition();
@@ -253,69 +240,74 @@ export class TpCryptarithm extends TpBase {
 	}
 
 	/**
-	 * Renders the component UI using pre-built shell markup and CSS.
+	 * Renders the component UI with the shared game toolbar.
 	 * Initializes all DOM element references and attaches event listeners.
 	 *
 	 * @private
 	 */
-	private render(): void {
-		this.innerHTML = `
-      ${createCryptarithmShellMarkup()}
-    `;
+	protected override render(): void {
+		if (!this.engine) return;
+		const container = document.createElement("div");
+		container.className = "tp-cryptarithm-container";
+		const header = document.createElement("div");
+		this.boardElement = document.createElement("div");
+		this.boardElement.className = "tp-cryptarithm-board";
+		this.statusElement = document.createElement("div");
+		this.statusElement.className = "tp-cryptarithm-status";
+		container.append(header, this.boardElement, this.statusElement);
+		this.replaceChildren(container);
 
+		mountGameHeader(this, {
+			name: "Cryptarithm",
+			icon: "cryptarithm",
+			target: header,
+			reset: () => this.reset(),
+			undo: () => this.undo(),
+			redo: () => this.redo(),
+			canUndo: () => this.engine?.canUndo() ?? false,
+			canRedo: () => this.engine?.canRedo() ?? false,
+			help: () => [
+				{
+					id: "show-incorrect",
+					label: "Show all incorrect letters",
+					run: () => this.showIncorrect(),
+				},
+				{
+					id: "clear-incorrect",
+					label: "Clear the incorrect letters",
+					run: () => this.clearIncorrect(),
+				},
+				{
+					id: "show-letter",
+					label: "Show the letter",
+					run: () => this.revealLetter(),
+				},
+				{
+					id: "show-solution",
+					label: "Show the solution",
+					run: () => this.revealSolution(),
+				},
+			],
+		});
+		// Keep the active assignment focused when history is used with the mouse.
 		for (const action of ["undo", "redo"]) {
-			const old = this.querySelector<HTMLButtonElement>(
-				`.tp-cryptarithm-${action}`,
+			const button = container.querySelector(
+				`tp-icon-button[data-game-command="${action}"]`,
 			);
-			if (old) {
-				const button = document.createElement("tp-icon-button");
-				button.className = old.className;
-				button.setAttribute("name", action);
-				button.setAttribute("label", action);
-				button.toggleAttribute("disabled", old.disabled);
-				old.replaceWith(button);
-			}
+			button?.classList.add(`tp-cryptarithm-${action}`);
 		}
-		this.boardElement = this.querySelector(".tp-cryptarithm-board");
-		this.statusElement = this.querySelector(".tp-cryptarithm-status");
-		this.undoButton = this.querySelector(
-			".tp-cryptarithm-undo",
-		) as TpIconButton;
-		this.redoButton = this.querySelector(
-			".tp-cryptarithm-redo",
-		) as TpIconButton;
-		this.assistSelect = this.querySelector(
-			".tp-cryptarithm-assist",
-		) as HTMLSelectElement;
-		this.assistSelect?.setAttribute("aria-label", "Assistance actions");
-
-		if (!this.engine || !this.boardElement) {
-			return;
-		}
-
+		container.addEventListener(
+			"mousedown",
+			(event) => {
+				if (
+					event.target instanceof Element &&
+					event.target.closest(".tp-cryptarithm-undo, .tp-cryptarithm-redo")
+				)
+					event.preventDefault();
+			},
+			true,
+		);
 		this.engine.renderBoard(this.boardElement);
-		this.attachEventListeners();
-		mountLegacyGameHeader(this, "cryptarithm");
-		this.updateStatus();
-	}
-
-	/**
-	 * Attaches event listeners to interactive elements.
-	 * Handles undo/redo buttons, assists menu selection, and game logic.
-	 *
-	 * @private
-	 */
-	private attachEventListeners(): void {
-		if (
-			!this.engine ||
-			!this.boardElement ||
-			!this.undoButton ||
-			!this.redoButton ||
-			!this.assistSelect
-		) {
-			return;
-		}
-
 		this.boardElement.addEventListener("click", (event) => {
 			const target = event.target;
 			if (!(target instanceof Element)) {
@@ -337,25 +329,7 @@ export class TpCryptarithm extends TpBase {
 			}
 		});
 
-		this.undoButton.addEventListener("click", () => {
-			this.undo();
-		});
-
-		this.redoButton.addEventListener("click", () => {
-			this.redo();
-		});
-
-		this.assistSelect.addEventListener("change", () => {
-			if (!this.assistSelect) return;
-			this.applyAssistance(this.assistSelect.value);
-			this.assistSelect.value = "";
-		});
-
-		for (const button of [this.undoButton, this.redoButton]) {
-			button.addEventListener("mousedown", (event) => {
-				event.preventDefault();
-			});
-		}
+		this.updateStatus();
 	}
 
 	/**
@@ -367,19 +341,11 @@ export class TpCryptarithm extends TpBase {
 	 * @private
 	 */
 	private updateStatus(): void {
-		if (
-			!this.engine ||
-			!this.statusElement ||
-			!this.undoButton ||
-			!this.redoButton
-		) {
-			return;
-		}
+		if (!this.engine || !this.statusElement) return;
 
 		const validation = this.engine.getValidation();
 		gameActivity(this, this.engine.canUndo(), validation.isComplete);
-		this.undoButton.disabled = !this.engine.canUndo();
-		this.redoButton.disabled = !this.engine.canRedo();
+		updateGameHeader(this);
 		this.statusElement.className = "tp-cryptarithm-status";
 
 		if (validation.isSolved) {

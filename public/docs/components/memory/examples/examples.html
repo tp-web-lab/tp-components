@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-memory" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Reveal cards and find matching pairs, remembering their positions.">
       <tp-memory label="Match the fruits">
         <ol><li>Apple</li><li>Pear</li><li>Plum</li></ol>
       </tp-memory>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/memory/memory.js";
 
@@ -37,7 +37,7 @@
       </script>
     </div>
 
-    <div role="example" label="Numbers 0 to 9">
+    <div role="example" label="Numbers 0 to 9" data-description="Find pairs of matching number cards.">
       <tp-memory back="/medias/logos/logo-tp-components.svg">
               <ol>
                 <li><tp-icon name="0" library="numbers" size="5em"></tp-icon></li>
@@ -54,7 +54,7 @@
             </tp-memory>
     </div>
 
-    <div role="example" label="European Union flags">
+    <div role="example" label="European Union flags" data-description="Find matching pairs of flag images.">
       <tp-memory back="/medias/logos/logo-tp-markdown.svg">
               <ul>
                 <li><tp-icon name="at" library="flags" size="5em" title="Austria"></tp-icon></li>

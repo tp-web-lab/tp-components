@@ -57,7 +57,9 @@ it("adds a toolbar command and records current edited code and query in a 75% dr
 	await host.openTrace();
 	const drawer = host.querySelector("tp-drawer"),
 		trace = drawer?.querySelector("tp-javascript-tracer");
-	expect(drawer?.getAttribute("width")).toBe("75%");
+	expect(drawer?.getAttribute("width")).toBe(
+		`var(--${host.localName}-trace-drawer-width, 75%)`,
+	);
 	expect(drawer?.hasAttribute("open")).toBe(true);
 	expect(trace?.value).toBe("let x = 42;");
 	expect(trace?.query).toBe("console.log(x + 1)");

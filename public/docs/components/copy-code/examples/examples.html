@@ -1,13 +1,13 @@
 <tp-html-viewer label="tp-copy-code" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Copy the displayed code and observe the button’s confirmation state.">
       <tp-box>
         <tp-box id="intro-copy-code"><pre><code>const answer = 6 * 7;</code></pre></tp-box>
         <tp-copy-code for="intro-copy-code"></tp-copy-code>
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/copy-code/copy-code.js";

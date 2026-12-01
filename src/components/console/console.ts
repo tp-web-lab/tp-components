@@ -26,7 +26,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./console.css?inline";
 
 import "../icon-button/icon-button.js";
@@ -270,30 +270,31 @@ function formatTimestamp(timestamp: number): string {
  * @event tp-console-clear Emitted when the console is cleared.
  * @eventdetail tp-console-clear { removedCount: number }
  *  @cssprop [--tp-console-bg=var(--tp-paper-color)] Console background.
- * @cssprop [--tp-console-bigint-color=#bc8cff] BigInt value color.
- * @cssprop [--tp-console-boolean-color=#ffa657] Boolean value color.
+ * @cssprop --tp-console-bigint-color BigInt value color.
+ * @cssprop --tp-console-boolean-color Boolean value color.
  * @cssprop [--tp-console-border=var(--tp-neutral-stroke-mid)] Console border color.
- * @cssprop [--tp-console-circular-color=#f2cc60] Text color of circular-reference markers in expanded objects.
- * @cssprop [--tp-console-color=var(--tp-text-body)] Console text color.
- * @cssprop [--tp-console-date-color=#7ee787] Text color of Date values in expanded objects.
+ * @cssprop --tp-console-circular-color Text color of circular-reference markers in expanded objects.
+ * @cssprop --tp-console-color Console text color.
+ * @cssprop --tp-console-date-color Text color of Date values in expanded objects.
  * @cssprop [--tp-console-depth=0] Unitless group nesting depth of a log entry; each level adds 1rem of leading indentation. Assigned internally per entry.
- * @cssprop [--tp-console-empty-color=#8b949e] Empty state text color.
+ * @cssprop --tp-console-empty-color Empty state text color.
  * @cssprop [--tp-console-entry-bg=transparent] Background of an individual log entry.
  * @cssprop [--tp-console-entry-border=var(--tp-neutral-stroke-soft)] Entry separator color.
- * @cssprop [--tp-console-error-color=#ff7b72] Text color of Error values in expanded objects.
- * @cssprop [--tp-console-function-color=#d2a8ff] Text color of function summaries in expanded objects.
- * @cssprop [--tp-console-kind-accent=#8b949e] Text color and background tint of the log-level badge; assigned by the entry level.
- * @cssprop [--tp-console-nullish-color=#8b949e] Null and undefined value color.
- * @cssprop [--tp-console-number-color=#79c0ff] Number value color.
+ * @cssprop --tp-console-error-color Text color of Error values in expanded objects.
+ * @cssprop --tp-console-function-color Text color of function summaries in expanded objects.
+ * @cssprop --tp-console-kind-accent Text color and background tint of the log-level badge; assigned by the entry level.
+ * @cssprop [--tp-console-kind-background=var(--tp-neutral-fill-soft)] Background of the log-level badge. Log entries use the neutral fill. Info, warning and error entries use the info, warning and danger soft fills respectively.
+ * @cssprop --tp-console-nullish-color Null and undefined value color.
+ * @cssprop --tp-console-number-color Number value color.
  * @cssprop [--tp-console-object-bg=var(--tp-paper-color)] Object preview background.
  * @cssprop [--tp-console-object-border=var(--tp-neutral-stroke-mid)] Object preview border color.
- * @cssprop [--tp-console-object-key-color=var(--tp-text-body)] Object key color.
+ * @cssprop --tp-console-object-key-color Object key color.
  * @cssprop [--tp-console-object-panel-bg=var(--tp-paper-color)] Object tree panel background.
- * @cssprop [--tp-console-object-separator-color=var(--tp-text-body)] Color of the separator between a property name and its value in expanded objects.
+ * @cssprop --tp-console-object-separator-color Color of the separator between a property name and its value in expanded objects.
  * @cssprop [--tp-console-object-summary-bg=var(--tp-neutral-fill-softer)] Background of the clickable summary row of an object preview.
- * @cssprop [--tp-console-object-summary-color=var(--tp-text-body)] Object summary text color.
- * @cssprop [--tp-console-string-color=#a5d6ff] String value color.
- * @cssprop [--tp-console-time-color=#8b949e] Timestamp color.
+ * @cssprop --tp-console-object-summary-color Object summary text color.
+ * @cssprop --tp-console-string-color String value color.
+ * @cssprop --tp-console-time-color Timestamp color.
  * @example
  * <tp-box data-intro-action="console" data-allow-script="">
  *   <p>Inspect these example messages, then use Clear to empty the console.</p>
@@ -302,14 +303,12 @@ function formatTimestamp(timestamp: number): string {
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export class TpConsole extends TpBase {
-	/**
-	 * Identifiant unique de la feuille de styles globale.
-	 *
-	 * @summary Identifiant du style injecté.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-console-styles";
+export class TpConsole extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-console-styles",
+		cssText: style,
+	};
+
 	private static nextThemeId = 0;
 
 	/**
@@ -399,11 +398,11 @@ export class TpConsole extends TpBase {
 		root
 			.querySelector<HTMLElement>("[data-tp-console-header]")
 			?.toggleAttribute("hidden", this.mode !== "default");
-		root
-			.querySelectorAll<HTMLElement>("[data-tp-console-meta]")
-			.forEach((meta) => {
-				meta.toggleAttribute("hidden", this.mode === "simple");
-			});
+		for (const meta of root.querySelectorAll<HTMLElement>(
+			"[data-tp-console-meta]",
+		)) {
+			meta.toggleAttribute("hidden", this.mode === "simple");
+		}
 	}
 
 	/**
@@ -523,7 +522,6 @@ export class TpConsole extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureLayout();
 		this.render();
 	}
@@ -747,23 +745,6 @@ export class TpConsole extends TpBase {
 	}
 
 	/**
-	 * Injecte la feuille de styles globale si nécessaire.
-	 *
-	 * @summary Injecte le style global du composant.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpConsole.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpConsole.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
-	}
-
-	/**
 	 * Garantit que la structure DOM interne existe.
 	 *
 	 * @summary Crée ou réutilise la structure interne.
@@ -863,7 +844,7 @@ export class TpConsole extends TpBase {
 	 * @summary Reconstruit la liste des entrées.
 	 * @internal
 	 */
-	private render(): void {
+	protected override render(): void {
 		this.ensureLayout();
 
 		if (this.entriesEl === null) {

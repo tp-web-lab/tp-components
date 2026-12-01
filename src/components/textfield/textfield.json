@@ -1,7 +1,7 @@
 {
   "tagname": "tp-textfield",
   "classname": "TpTextfield",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a single-line and automatically growing multiline text field.",
   "examples": [
     {
@@ -177,7 +177,7 @@
     {
       "name": "clear(): void",
       "inherited": false,
-      "description": "Clears the field and emits `input`, `change`, and `tp-clear`."
+      "description": "Clears the field and emits `input`, `change`, and `tp-textfield-clear`."
     },
     {
       "name": "focus(options?: FocusOptions): void",
@@ -188,6 +188,11 @@
       "name": "getValue(): string",
       "inherited": false,
       "description": "Returns the current text for clipboard integration."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "select(): void",
@@ -209,13 +214,23 @@
       "detail": "void"
     },
     {
-      "name": "tp-clear",
+      "name": "tp-textfield-clear",
       "emitted": true,
       "description": "Emitted after the embedded button clears the value.",
       "detail": "void"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-textfield-background",
       "default": "var(--tp-paper-color)",
@@ -257,6 +272,11 @@
       "description": "Inner spacing before and after the input value; additional space is reserved for action buttons."
     },
     {
+      "name": "--tp-textfield-prefix-icon-size",
+      "default": "1.25em",
+      "description": "Size of the field prefix icon."
+    },
+    {
       "name": "--tp-textfield-radius",
       "default": "var(--tp-border-radius-sm)",
       "description": "Corner radius of the input control."
@@ -267,9 +287,19 @@
       "description": "Color of the asterisk marking a required field."
     },
     {
+      "name": "--tp-textfield-type-icon-size",
+      "default": "1.25em",
+      "description": "Size of the field type marker."
+    },
+    {
       "name": "--tp-textfield-value-font-weight",
       "default": "400",
       "description": "Font weight of the displayed input value."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
     }
   ],
   "dependencies": [

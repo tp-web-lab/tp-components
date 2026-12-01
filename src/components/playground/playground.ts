@@ -3,6 +3,7 @@
  * @summary Shared playground base for interactive execution components.
  */
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { createViewerFullscreen } from "../../utilities/viewer-fullscreen.js";
 import {
 	readViewerMode,
@@ -22,7 +23,7 @@ import "../icon/icon.js";
 import "../icon-button/icon-button.js";
 import "../iframe/iframe.js";
 import "../menu/menu.js";
-import "../splitter/splitter.js";
+import { initialSplitterPosition } from "../splitter/splitter.js";
 import "../switcher/switcher.js";
 import "../tabs/tabs.js";
 import "../toolbar/toolbar.js";
@@ -33,7 +34,7 @@ import {
 	type TpSaveTarget,
 } from "../../utilities/save-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import type {
 	TpConsole,
@@ -122,8 +123,11 @@ const EXAMPLE_GROUP_BY_PLAYGROUND_KIND = new Map<string, string>([
 
 export abstract class TpPlayground<
 	TProject extends TpProject = TpProject,
-> extends TpBase {
-	private static readonly styleId = "tp-playground-styles";
+> extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-playground-styles",
+		cssText: style,
+	};
 
 	private isSyncingEditor = false;
 
@@ -181,7 +185,13 @@ export abstract class TpPlayground<
 	}
 
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "repository", "src", "mode", "lite"];
+		return [
+			...TpRenderable.observedAttributes,
+			"repository",
+			"src",
+			"mode",
+			"lite",
+		];
 	}
 
 	public get repository(): string {
@@ -437,8 +447,7 @@ export abstract class TpPlayground<
 	protected connectedCallback(): void {
 		super.connectedCallback();
 		this.addEventListener("keydown", this.handleViewerRunShortcut, true);
-		this.ensureGlobalStyle(TpPlayground.styleId, style);
-		this.ensureLayout();
+		this.render();
 		this.bindEvents();
 		this.refreshMemoryMenu();
 		const initializeProject = (): void => {
@@ -655,7 +664,11 @@ export abstract class TpPlayground<
 		const language = this.getPlaygroundKind();
 		const scripts = Array.from(
 			this.querySelectorAll<HTMLScriptElement>(
-				`:scope > script:is([type="tp/${language}"], [type="tp/${language}-viewer"])`,
+				componentScriptSelector(
+					this,
+					`tp/${language}`,
+					`tp/${language}-viewer`,
+				),
 			),
 		);
 
@@ -1020,7 +1033,7 @@ export abstract class TpPlayground<
 `;
 	}
 
-	private ensureLayout(): void {
+	protected override render(): void {
 		if (this.querySelector("[data-tp-playground-root]") !== null) {
 			this.filesystemEl = this.queryElement<TpFilesystem>("tp-filesystem");
 			// With no open file, the shared editor is detached but still reusable.
@@ -1060,7 +1073,7 @@ export abstract class TpPlayground<
           <tp-icon
             name="${this.getLanguageIconName()}"
             library="languages"
-            size="1em"
+            size="var(--${this.localName}-help-icon-size, 1em)"
             aria-hidden="true"
           ></tp-icon>
         </li>
@@ -1153,7 +1166,14 @@ export abstract class TpPlayground<
 		const main = document.createElement("tp-splitter");
 		main.setAttribute("data-tp-playground-main-splitter", "");
 		main.setAttribute("axis", "horizontal");
-		main.setAttribute("position", "30%");
+		main.setAttribute(
+			"position",
+			initialSplitterPosition(
+				this,
+				`--${this.localName}-sidebar-position`,
+				"30%",
+			),
+		);
 
 		const splitterList = document.createElement("dl");
 
@@ -1194,8 +1214,14 @@ export abstract class TpPlayground<
 		const switcher = document.createElement("tp-switcher");
 
 		switcher.setAttribute("data-tp-playground-switcher", "");
-		switcher.setAttribute("threshold", "52rem");
-		switcher.setAttribute("gap", "0.75rem");
+		switcher.setAttribute(
+			"threshold",
+			`var(--${this.localName}-workspace-threshold, 52rem)`,
+		);
+		switcher.setAttribute(
+			"gap",
+			`var(--${this.localName}-workspace-gap, 0.75rem)`,
+		);
 
 		const workGroup = document.createElement("div");
 		workGroup.setAttribute("data-tp-playground-work-group", "");
@@ -1227,14 +1253,20 @@ export abstract class TpPlayground<
 		root.setAttribute("data-tp-playground-root", "");
 		root.setAttribute("data-tp-programming-viewer-root", "");
 
-		const toolbar = document.createElement("div");
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.classList.add("tp-toolbar-embedded");
+		toolbar.setAttribute("role", "toolbar");
+		toolbar.setAttribute("aria-label", "Viewer controls");
 		toolbar.setAttribute("data-tp-programming-viewer-toolbar", "");
 
 		const label = document.createElement("tp-icon");
 		label.setAttribute("data-tp-programming-viewer-language", "");
 		label.setAttribute("library", "components");
 		label.setAttribute("name", this.localName.replace(/^tp-/, ""));
-		label.setAttribute("size", "1.5em");
+		label.setAttribute(
+			"size",
+			`var(--${this.localName}-language-icon-size, 1.5em)`,
+		);
 		label.setAttribute("role", "img");
 		label.setAttribute("aria-label", this.getViewerLanguageLabel());
 		label.setAttribute("title", this.getViewerLanguageLabel());
@@ -1284,8 +1316,11 @@ export abstract class TpPlayground<
 
 		const panels = document.createElement("tp-switcher");
 		panels.setAttribute("data-tp-programming-viewer-panels", "");
-		panels.setAttribute("threshold", "60rem");
-		panels.setAttribute("gap", "0");
+		panels.setAttribute(
+			"threshold",
+			`var(--${this.localName}-panel-threshold, 60rem)`,
+		);
+		panels.setAttribute("gap", `var(--${this.localName}-panel-gap, 0)`);
 
 		const codePanel = document.createElement("section");
 		codePanel.setAttribute("data-tp-programming-viewer-panel", "code");

@@ -1,6 +1,6 @@
 tp-slider {
 	--tp-slider-gap: 1rem;
-	--tp-scrollbar-size: 1rem;
+	--tp-slider-scrollbar-size: 1rem;
 	block-size: auto;
 	display: flex;
 	flex-wrap: nowrap;
@@ -9,24 +9,24 @@ tp-slider {
 	overflow-x: auto;
 	overflow-y: hidden;
 	scrollbar-width: auto;
-	scrollbar-color: var(--tp-scrollbar-thumb-color, var(--tp-neutral-fill-mid))
-		var(--tp-scrollbar-track-color, transparent);
+	scrollbar-color: var(--tp-slider-scrollbar-thumb-color, var(--tp-neutral-fill-mid))
+		var(--tp-slider-scrollbar-track-color, transparent);
 }
 
 tp-slider::-webkit-scrollbar {
 	/* Native scrollbar pseudo-elements require a physical height in WebKit. */
-	height: var(--tp-scrollbar-size);
+	height: var(--tp-slider-scrollbar-size);
 }
 
 tp-slider::-webkit-scrollbar-track {
-	background-color: var(--tp-scrollbar-track-color, transparent);
+	background-color: var(--tp-slider-scrollbar-track-color, transparent);
 }
 
 tp-slider::-webkit-scrollbar-thumb {
-	background-color: var(--tp-scrollbar-thumb-color, var(--tp-neutral-fill-mid));
+	background-color: var(--tp-slider-scrollbar-thumb-color, var(--tp-neutral-fill-mid));
 	background-clip: padding-box;
-	border: 0.25rem solid var(--tp-scrollbar-track-color, transparent);
-	border-radius: var(--tp-scrollbar-size);
+	border: 0.25rem solid var(--tp-slider-scrollbar-track-color, transparent);
+	border-radius: var(--tp-slider-scrollbar-size);
 }
 
 /* Standard colors otherwise override the sized scrollbar in Chromium. */
@@ -64,7 +64,7 @@ tp-slider:focus-visible {
 tp-slider[scrollbar].overflowing {
 	padding-block-end: max(
 		0px,
-		calc(var(--tp-scrollbar-size) - var(--tp-slider-native-scrollbar-size, 0px))
+		calc(var(--tp-slider-scrollbar-size) - var(--tp-slider-native-scrollbar-size, 0px))
 	);
 }
 
@@ -86,9 +86,9 @@ tp-slider:not([scrollbar])::-webkit-scrollbar {
 /* Vertical strips retain the same native scrolling and scrollbar controls. */
 tp-slider[orientation="vertical"] { flex-direction: column; overflow-x: hidden; overflow-y: auto; }
 tp-slider[orientation="vertical"] > img { inline-size: 100%; block-size: auto; }
-tp-slider[orientation="vertical"]::-webkit-scrollbar { width: var(--tp-scrollbar-size); }
+tp-slider[orientation="vertical"]::-webkit-scrollbar { width: var(--tp-slider-scrollbar-size); }
 tp-slider[orientation="vertical"]:not([scrollbar])::-webkit-scrollbar { width: 0; }
 tp-slider[orientation="vertical"][scrollbar].overflowing {
  padding-block-end: 0;
- padding-inline-end: max(0px, calc(var(--tp-scrollbar-size) - var(--tp-slider-native-scrollbar-size, 0px)));
+ padding-inline-end: max(0px, calc(var(--tp-slider-scrollbar-size) - var(--tp-slider-native-scrollbar-size, 0px)));
 }

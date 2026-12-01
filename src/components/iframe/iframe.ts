@@ -10,8 +10,10 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { IframeOverlayBridge } from "../../utilities/iframe-overlay-bridge.js";
-import { TpBase } from "../base/base.js";
+import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./iframe.css?inline";
 
 const DEFAULT_ZOOM_LEVELS = "25% 50% 75% 100% 125% 150% 175% 200%";
@@ -103,8 +105,8 @@ function formatZoom(value: number): string {
  * @tagname tp-iframe
  * @attr {boolean} controls = false - Shows the internal toolbar for zoom and frame actions; controls="false" hides it.
  *
- * @attr {string} src = "" - URL of the document to embed; a nonempty srcdoc takes precedence.
- * @attr {string} srcdoc = "" - Inline HTML document to embed, taking precedence over src.
+ * @attr {string} src = "" - URL of the document to embed; takes precedence over inline HTML.
+ * @attr {string} srcdoc = "" - Inline HTML document to embed, when src is absent.
  * @attr {boolean} fullscreen = false - Allows the embedded document to request fullscreen when present.
  * @attr {string} loading = "" - Browser iframe loading policy: lazy defers offscreen loading; eager requests immediate loading. Absent leaves the browser default.
  * @attr {string} sandbox = "" - Space-separated iframe sandbox permissions, for example allow-scripts. In this component, empty or absent removes the sandbox; an empty attribute does not enable the fully restricted native sandbox.
@@ -125,14 +127,11 @@ function formatZoom(value: number): string {
  * @example
  * <tp-iframe src="/docs/components/iframe/examples/welcome.html" title="A document inside an iframe" style="height: 12rem;"></tp-iframe>
  */
-export class TpIframe extends TpBase {
-	/**
-	 * Identifiant unique de la feuille de styles injectée globalement.
-	 *
-	 * @summary Identifiant du style global du composant.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-iframe-styles";
+export class TpIframe extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-iframe-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Référence vers la vraie balise `<iframe>`.
@@ -205,7 +204,7 @@ export class TpIframe extends TpBase {
 						bubbles: true,
 						detail: {
 							contentHeight: this.getContentHeight(),
-							hasSrcdoc: this.srcdoc !== "",
+							hasSrcdoc: this.iframeEl?.hasAttribute("srcdoc") ?? false,
 							src: this.src,
 						},
 					}),
@@ -236,7 +235,7 @@ export class TpIframe extends TpBase {
 	}
 
 	/**
-	 * @summary URL of the document to embed; a nonempty srcdoc takes precedence.
+	 * @summary URL of the document to embed; takes precedence over inline HTML.
 	 * @attr src
 	 */
 	public get src(): string {
@@ -258,7 +257,7 @@ export class TpIframe extends TpBase {
 	}
 
 	/**
-	 * @summary Inline HTML document to embed, taking precedence over src.
+	 * @summary Inline HTML document to embed, when src is absent.
 	 * @attr srcdoc
 	 */
 	public get srcdoc(): string {
@@ -507,9 +506,10 @@ export class TpIframe extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
+		this.inlineDocument ??=
+			this.querySelector(componentScriptSelector(this))?.textContent ?? null;
 		this.ensureDom();
-		this.updateAll();
+		this.render();
 		this.observeLayout();
 	}
 
@@ -525,7 +525,7 @@ export class TpIframe extends TpBase {
 		}
 
 		this.ensureDom();
-		this.updateAll();
+		this.render();
 	}
 
 	/**
@@ -575,24 +575,6 @@ export class TpIframe extends TpBase {
 	 */
 	public resetZoom(value = 1): void {
 		this.zoom = value;
-	}
-
-	/**
-	 * Injecte la feuille de styles du composant dans `document.head`
-	 * si elle n’existe pas encore.
-	 *
-	 * @summary Injecte la feuille de styles globale du composant.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpIframe.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpIframe.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	/**
@@ -693,7 +675,7 @@ export class TpIframe extends TpBase {
 	 *
 	 * @internal
 	 */
-	private updateAll(): void {
+	protected override render(): void {
 		this.updateIframeAttributes();
 		this.updateZoom();
 		this.updateControls();
@@ -707,6 +689,8 @@ export class TpIframe extends TpBase {
 	 * @summary Synchronise les attributs de l’iframe native.
 	 * @internal
 	 */
+	private inlineDocument: string | null = null;
+
 	private updateIframeAttributes(): void {
 		if (this.iframeEl === null) {
 			return;
@@ -717,16 +701,17 @@ export class TpIframe extends TpBase {
 			this.getAttribute("title")?.trim() ||
 			"Embedded content";
 
-		if (this.src === "") {
+		if (!this.src.trim()) {
 			this.iframeEl.removeAttribute("src");
 		} else {
-			this.iframeEl.src = this.src;
+			this.iframeEl.src = resolveComponentSourceUrl(this, this.src).href;
 		}
 
-		if (this.srcdoc === "") {
+		const inline = this.srcdoc || this.inlineDocument;
+		if (this.src.trim() || !inline) {
 			this.iframeEl.removeAttribute("srcdoc");
 		} else {
-			this.iframeEl.srcdoc = this.srcdoc;
+			this.iframeEl.srcdoc = inline;
 		}
 
 		if (this.fullscreen) {

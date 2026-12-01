@@ -82,9 +82,14 @@
       "description": "Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importJson(source: string): void",
       "inherited": true,
-      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement."
+      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement."
     },
     {
       "name": "increaseTimeDivision(): void",
@@ -219,12 +224,12 @@
     {
       "name": "simulate(duration?: number, step?: number): TpAnalogSimulation",
       "inherited": false,
-      "description": "Runs transient analysis with positive duration and time step in seconds (defaults: 0.02 and 0.0002), refreshes the graph and emits tp-analog-simulate. Returns sampled results; invalid circuits or timings throw."
+      "description": "Runs transient analysis with positive duration and time step in seconds (defaults: 0.02 and 0.0002), refreshes the graph and emits tp-graph-analog-circuit-simulate. Returns sampled results; invalid circuits or timings throw."
     },
     {
       "name": "step(simulatorName: string): Promise<void>",
       "inherited": true,
-      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator."
+      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator."
     },
     {
       "name": "syncGraphCode(): void",
@@ -279,17 +284,56 @@
   ],
   "events": [
     {
-      "name": "tp-analog-simulate",
+      "name": "tp-graph-analog-circuit-simulate",
       "emitted": true,
       "description": "Emitted after transient simulation completes and updates the graph. samples contains time/value records keyed by measurement label or probe label/ID; time, duration and step are in seconds, with voltage in volts and current in amperes.",
       "detail": "{ samples: readonly TpAnalogSample[]; duration: number; step: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-editor-edge-color",
+      "default": "var(--tp-neutral-text-colorful, #657084)",
+      "description": "Stroke color of graph edges."
+    },
+    {
+      "name": "--tp-graph-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-graph-editor-node-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-editor-node-stroke",
+      "default": "var(--tp-brand-stroke-mid, #5268d8)",
+      "description": "Outline color of graph nodes."
+    }
+  ],
   "dependencies": [
+    {
+      "name": "tp-button-group",
+      "summary": "Button group component for organizing multiple buttons."
+    },
     {
       "name": "tp-graph-editor",
       "summary": "Extensible interactive graph editor."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
     },
     {
       "name": "tp-markdown",

@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-logigram-clock-size: 0.85rem;
+  --tp-logigram-game-icon-size: 2em;
+}
+
 tp-logigram { display:flow-root; color:var(--tp-text-body); padding:1rem; border:1px solid var(--tp-neutral-stroke-soft); border-radius:var(--tp-border-radius-md,0.5rem); background:var(--tp-paper-color); }
 tp-logigram .tp-logigram-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
 tp-logigram .tp-logigram-title { margin:0; font-size:1.25rem; font-weight:700; }

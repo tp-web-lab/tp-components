@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-global-listof" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Open Appendices to browse List of figures, List of tables, List of equations, List of codes, List of theorems, List of definitions, List of notes, Glossary, Bibliography and Index. Follow the entries to both chapters and compare authored and generated anchors while references remain local.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-html-multi-pages repository="/docs/components/global-listof/examples/guide" label="Global lists" menu=""></tp-html-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/html-multi-pages/html-multi-pages.js";
@@ -29,55 +29,55 @@
       </script>
     </div>
 
-    <div role="example" label="Markdown guide">
+    <div role="example" label="Markdown guide" data-description="Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-markdown-multi-pages repository="/docs/components/global-listof/examples/markdown-guide" label="Global lists" menu=""></tp-markdown-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="AsciiDoc guide">
+    <div role="example" label="AsciiDoc guide" data-description="Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-asciidoc-multi-pages repository="/docs/components/global-listof/examples/asciidoc-guide" label="Global lists" menu=""></tp-asciidoc-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="LaTeX guide">
+    <div role="example" label="LaTeX guide" data-description="Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-latex-multi-pages repository="/docs/components/global-listof/examples/latex-guide" label="Global lists" menu=""></tp-latex-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="reStructuredText guide">
+    <div role="example" label="reStructuredText guide" data-description="Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-restructuredtext-multi-pages repository="/docs/components/global-listof/examples/rst-guide" label="Global lists" menu=""></tp-restructuredtext-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="Mixed markup guide">
+    <div role="example" label="Mixed markup guide" data-description="Follow figure and note entries across the guide pages, including a figure without an authored ID. Return to Overview to compare targets on other pages.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-markup-multi-pages repository="/docs/components/global-listof/examples/mixed-guide" label="Global lists" menu=""></tp-markup-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="Bibliography across pages">
+    <div role="example" label="Bibliography across pages" data-description="Follow four bibliography links across two chapters. Compare independent entries with the same ref, authored anchors and generated anchors, then read the local bibliography.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-html-multi-pages repository="/docs/components/global-listof/examples/biblio-guide" label="Bibliography across pages" menu=""></tp-html-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="Glossary across pages">
+    <div role="example" label="Glossary across pages" data-description="Open the glossary definitions on each chapter page. The shared Model term retains its page-specific definition; local references and lists expose its content.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-html-multi-pages repository="/docs/components/global-listof/examples/glossary-guide" label="Glossary across pages" menu=""></tp-html-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="Index across pages">
+    <div role="example" label="Index across pages" data-description="Navigate to four definitions in the topics index across two chapters. The other index is excluded, and local occurrence links retain their page scope.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-html-multi-pages repository="/docs/components/global-listof/examples/index-guide" label="Index across pages" menu=""></tp-html-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="Compare merge modes">
+    <div role="example" label="Compare merge modes" data-description="Toggle Merge across pages to compare two chapter panels with one merged bibliography. The shared definition and all four citation links remain available; switching back restores closed panels.">
       <div data-merge-comparison>
         <tp-checkbox-list orientation="horizontal">
           <ul><li>Merge across pages</li></ul>

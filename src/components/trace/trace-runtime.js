@@ -3,6 +3,8 @@ import {currentFrame, stepOverIndex, stepOutIndex, queryStepIndex} from "./seman
 import {compactTraceSteps} from "./visible-steps.js";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
 import { createConnectors } from "./connectors.js";
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 import { traceTemplate } from "./template.js";
 import { parseTrace } from "./trace-file.js";
@@ -442,10 +444,10 @@ export function createTraceRuntime(host, readSource, options) {
 									.pop(),
 							)
 						: host
-								.querySelector(`script[type="tp/${options.language}"]`)
+								.querySelector(componentScriptSelector(host, `tp/${options.language}`))
 								?.getAttribute("filename") || options.filename,
 				};
-			const response = await fetch(resolveComponentSourceUrl(host, trace), {
+			const response = await fetchSourceFile(resolveComponentSourceUrl(host, trace), {
 				signal,
 			});
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);

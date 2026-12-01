@@ -19,7 +19,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { tpInternalIcons } from "../icon/icon-internal.js";
 import style from "./icon-picker.css?inline";
 import "../icon/icon.js";
@@ -324,14 +324,12 @@ function collectIconPickerItems(): TpIconPickerItem[] {
  * @example
  * <tp-icon-picker></tp-icon-picker>
  */
-export class TpIconPicker extends TpBase {
-	/**
-	 * Identifier used for the injected component stylesheet.
-	 *
-	 * @summary Global style identifier for the picker component.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-icon-picker-styles";
+export class TpIconPicker extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-icon-picker-styles",
+		cssText: style,
+	};
+
 	private static nextSearchInputId = 0;
 
 	/**
@@ -516,7 +514,6 @@ export class TpIconPicker extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpIconPicker.styleId, style);
 		this.ensureStructure();
 		this.render();
 	}
@@ -1127,7 +1124,7 @@ export class TpIconPicker extends TpBase {
 	 * @summary Renders the icon picker UI from current state.
 	 * @internal
 	 */
-	private render(): void {
+	protected override render(): void {
 		if (
 			!(this.librarySelect instanceof HTMLSelectElement) ||
 			!(this.searchInput instanceof HTMLInputElement) ||

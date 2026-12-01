@@ -1,7 +1,7 @@
 {
   "tagname": "tp-calculator",
   "classname": "TpCalculator",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a scientific calculator with an editable expression and degree/radian modes.",
   "examples": [
     {
@@ -42,6 +42,11 @@
       "description": "Evaluates the current expression and displays its result or error."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "insert(text: string): void",
       "inherited": false,
       "description": "Inserts a digit, operator or constant at the current selection."
@@ -75,7 +80,18 @@
       "detail": "{ expression: string; result: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

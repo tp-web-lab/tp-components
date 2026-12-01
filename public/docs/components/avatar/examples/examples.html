@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-avatar" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Compare an image, initials and a fallback icon, displayed in circular and square avatars.">
       <tp-cluster>
         <tp-avatar src="/docs/medias/logos/logo-tp.svg" label="tp-components"></tp-avatar>
         <tp-avatar initials="AL" label="Ada Lovelace"></tp-avatar>
@@ -8,7 +8,7 @@
       </tp-cluster>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/avatar/avatar.js";
       import "/components/cluster/cluster.js";
@@ -42,7 +42,7 @@
       </script>
     </div>
 
-    <div role="example" label="Initials fallback">
+    <div role="example" label="Initials fallback" data-description="Inspect the initials displayed when no portrait is supplied.">
       <tp-avatar initials="AL" label="Ada Lovelace"></tp-avatar>
     </div>
   </template>

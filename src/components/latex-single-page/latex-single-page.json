@@ -12,6 +12,11 @@
   "attributes": [],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "setDocumentLanguage(language: string): void",
       "inherited": true,
       "description": "Select a translation discovered for this document."
@@ -30,11 +35,23 @@
   "events": [
     {
       "name": "tp-latex-single-page-rendered",
+      "emitted": true,
       "description": "Emitted after this page finishes rendering, immediately after tp-markup-single-page-rendered. language identifies the renderer and src is the resolved source used for this render.",
-      "detail": "{ language: \"html\" | \"markdown\" | \"asciidoc\" | \"restructuredtext\" | \"latex\"; src: string }"
+      "detail": "{ language: \"latex\"; src: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-markup-single-page",

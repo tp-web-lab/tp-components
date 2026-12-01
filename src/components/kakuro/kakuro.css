@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-kakuro-clock-size: 0.85rem;
+  --tp-kakuro-game-icon-size: 2em;
+}
+
 tp-kakuro {
   display: block;
   box-sizing: border-box;
@@ -12,7 +17,7 @@ tp-kakuro {
 }
 tp-kakuro .tp-kakuro-game { display: grid; gap: 1rem; }
 tp-kakuro .tp-kakuro-toolbar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
-tp-kakuro .tp-kakuro-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0,1fr)); inline-size: 100%; box-sizing: border-box; border: 1px solid var(--tp-neutral-border-normal, #666); }
+tp-kakuro .tp-kakuro-grid { display: grid; grid-template-columns: repeat(var(--tp-kakuro-columns), minmax(0,1fr)); inline-size: 100%; box-sizing: border-box; border: 1px solid var(--tp-neutral-border-normal, #666); }
 tp-kakuro .tp-kakuro-cell { position: relative; aspect-ratio: 1; min-inline-size: 0; border: 1px solid var(--tp-neutral-border-normal, #666); box-sizing: border-box; background: var(--tp-neutral-fill-normal, #fff); color: var(--tp-neutral-text-normal, #222); }
 tp-kakuro .tp-kakuro-block { background: var(--tp-neutral-text-normal, #222); color: var(--tp-neutral-fill-normal, #fff); }
 tp-kakuro .tp-kakuro-clue { background-color:var(--tp-brand-fill-soft); color:var(--tp-brand-text-on-soft); background-image: linear-gradient(45deg, transparent calc(50% - .5px), currentColor 50%, transparent calc(50% + .5px)); }
@@ -31,7 +36,7 @@ tp-kakuro .tp-kakuro-status[data-success="true"] { background:var(--tp-success-f
 tp-kakuro .tp-kakuro-entry-board {
   display: grid;
   gap: .5rem;
-  inline-size: min(100%, calc(var(--columns) * var(--tp-kakuro-cell-size, 4rem)));
+  inline-size: min(100%, calc(var(--tp-kakuro-columns) * var(--tp-kakuro-cell-size, 4rem)));
   min-inline-size: 0;
   margin-inline: auto;
 }

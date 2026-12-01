@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-textfield-prefix-icon-size: 1.25em;
+  --tp-textfield-type-icon-size: 1.25em;
+}
+
 tp-textfield {
 	display: inline-block;
 	inline-size: var(--tp-textfield-inline-size, calc(20ch + 5rem));

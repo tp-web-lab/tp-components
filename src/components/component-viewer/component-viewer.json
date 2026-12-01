@@ -1,7 +1,7 @@
 {
   "tagname": "tp-component-viewer",
   "classname": "TpComponentViewer",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Documents a component and lets readers try its attributes on a live example.",
   "examples": [
     {
@@ -40,6 +40,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "renderPreview(): void",
       "inherited": false,
       "description": "Rebuilds the independent demo from the current attribute controls and source."
@@ -56,7 +61,33 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-component-viewer-content-rows",
+      "default": "2",
+      "description": "Initial number of rows in the HTML content editor."
+    },
+    {
+      "name": "--tp-component-viewer-help-icon-size",
+      "default": "2em",
+      "description": "Size of an action icon in the help table."
+    },
+    {
+      "name": "--tp-component-viewer-icon-size",
+      "default": "1.25em",
+      "description": "Size of the component and source-format icons."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -123,7 +154,13 @@
       "summary": "Native time field with labels, constraints, picker access, and clearing."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "userHelp": {
     "displayName": "Component viewer",
     "introduction": "The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example.",

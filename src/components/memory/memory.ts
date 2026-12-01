@@ -53,6 +53,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -64,7 +68,7 @@ import style from "./memory.css?inline";
 import "../chronometer/chronometer.js";
 import "../flip-card/flip-card.js";
 import "../switcher/switcher.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpChronometer } from "../chronometer/chronometer.js";
 import type { TpFlipCard } from "../flip-card/flip-card.js";
 
@@ -87,6 +91,8 @@ interface MemorySnapshot {
  *
  * @summary Creates a memory matching game.
  * @tagname tp-memory
+ * @cssprop [--tp-memory-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-memory-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} back = "" - Card-back URL, or blue/red for an OpenDecks back.
  * @attr {number} mismatch-delay = 1000 - Delay before unmatched cards turn back, in milliseconds.
  *
@@ -101,8 +107,12 @@ interface MemorySnapshot {
  *   <ol><li>Apple</li><li>Pear</li><li>Plum</li></ol>
  * </tp-memory>
  */
-export class TpMemory extends TpBase {
-	private static readonly styleId = "tp-memory-styles";
+export class TpMemory extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-memory-styles",
+		cssText: style,
+	};
+
 	private selectedCards: TpFlipCard[] = [];
 	private matchedPairs = 0;
 	private pairCount = 0;
@@ -137,9 +147,8 @@ export class TpMemory extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpMemory.styleId, style);
 		this.classList.add("tp-memory");
-		if (this.dataset.tpMemoryRendered !== "true") this.renderFromList();
+		if (this.dataset.tpMemoryRendered !== "true") this.render();
 	}
 
 	public disconnectedCallback(): void {
@@ -237,7 +246,7 @@ export class TpMemory extends TpBase {
 			this.restoreHistory();
 		}
 	}
-	private renderFromList(): void {
+	protected override render(): void {
 		const list = Array.from(this.children).find(
 			(child): child is HTMLOListElement | HTMLUListElement =>
 				child.tagName === "OL" || child.tagName === "UL",

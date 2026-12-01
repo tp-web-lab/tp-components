@@ -1,7 +1,7 @@
 {
   "tagname": "tp-screen",
   "classname": "TpScreen",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Previews and applies absolute device sizes or relative aspect ratios to the page.",
   "examples": [
     {
@@ -48,7 +48,7 @@
     },
     {
       "name": "srcdoc",
-      "description": "Inline HTML document to preview, taking precedence over src.",
+      "description": "Inline HTML document to preview, when src is absent.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -75,6 +75,11 @@
       "name": "confirm(): void",
       "inherited": false,
       "description": "Confirms the tentative format, or restores the original page for default."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "reset(): void",
@@ -119,7 +124,18 @@
       "detail": "void"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -144,6 +160,10 @@
     {
       "name": "tp-modal",
       "summary": "Modal overlay component."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

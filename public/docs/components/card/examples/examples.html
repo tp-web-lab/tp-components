@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-card" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the placement of the card header, main content and footer.">
       <tp-card>
               <dl>
                 <dt>header</dt><dd>content header</dd>
@@ -10,7 +10,7 @@
             </tp-card>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/card/card.js";
 
@@ -56,7 +56,7 @@
       </script>
     </div>
 
-    <div role="example" label="Image card">
+    <div role="example" label="Image card" data-description="Inspect the image and main content inside the card.">
       <tp-card>
               <dl>
                 <dt>main</dt>
@@ -65,7 +65,7 @@
             </tp-card>
     </div>
 
-    <div role="example" label="Icon card">
+    <div role="example" label="Icon card" data-description="Inspect the icon and main content inside the card.">
       <tp-card>
               <dl>
                 <dt>main</dt><dd><tp-icon name="logo-tp-components" size="5em"></tp-icon></dd>

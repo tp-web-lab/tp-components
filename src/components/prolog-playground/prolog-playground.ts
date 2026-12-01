@@ -114,6 +114,10 @@ export { TpPrologProject } from "./prolog-project.js";
  *
  * @summary Edits and runs Prolog projects.
  * @tagname tp-prolog-playground
+ * @cssprop [--tp-prolog-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-prolog-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-prolog-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-prolog-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a Prolog playground project to load at initialization.
  * @attr {string} src = "" - JSON project or prolog source file to load.

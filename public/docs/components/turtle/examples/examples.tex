@@ -39,3 +39,117 @@ example.append(element1);
 document.body.append(example);
 |
 \end{document}
+
+% !tp-example Dashed line
+\documentclass{article}
+\begin{document}
+\wcTpTurtle[width=420,height=220,label=Dashed line]{
+  \wcScript[type=tp/turtle]|
+    turtle color=navy shape=none
+    repeat(6) {
+      forward 12
+      move 6
+    }
+  |
+}
+\end{document}
+
+% !tp-example Olympic flag
+\documentclass{article}
+\begin{document}
+\wcTpTurtle[width=480,height=280,label=Olympic flag]{
+  \wcScript[type=tp/turtle]|
+    grid background=var(--tp-neutral-100) color=var(--tp-neutral-200)
+    # One white pen for the fabric and five pens in Olympic ring order.
+    turtle name=flag x=-200 y=-100 heading=0.47745 z-index=0 color=white strokeWidth=10 shape=none speed=10
+    turtle name=blue z-index=1 x=-82 y=-58 color=rgb(0,129,200) strokeWidth=5 shape=none
+    turtle name=black z-index=1 x=0 y=-58 color=black strokeWidth=5 shape=none
+    turtle name=red z-index=1 x=82 y=-58 color=rgb(238,51,78) strokeWidth=5 shape=none
+    turtle name=yellow z-index=1 x=-41 y=-21 color=rgb(252,177,49) strokeWidth=5 shape=none
+    turtle name=green z-index=1 x=41 y=-21 color=rgb(0,166,81) strokeWidth=5 shape=none
+
+    define ringStep(pen) {
+      use pen
+      forward 3.77
+      left 6
+    }
+
+    # Each round paints a white stripe and one segment of every ring.
+    define round(turn) {
+      use flag
+      forward 400.014
+      left turn
+      call ringStep(blue)
+      call ringStep(black)
+      call ringStep(red)
+      call ringStep(yellow)
+      call ringStep(green)
+    }
+    repeat(30) {
+      call round(179.0451)
+      call round(-179.0451)
+    }
+  |
+}
+\end{document}
+
+% !tp-example Polygon rosette
+\documentclass{article}
+\begin{document}
+\wcTpTurtle[width=420,height=220,label=Polygon rosette]{
+  \wcScript[type=tp/turtle]|
+    define polygon(sides, length) {
+      repeat(sides) {
+        forward length
+        right 360/sides
+      }
+    }
+    turtle color=purple shape=none
+    repeat(8) {
+      call polygon(3, 40)
+      right 45
+    }
+  |
+}
+\end{document}
+
+% !tp-example Recursive square spiral
+\documentclass{article}
+\begin{document}
+\wcTpTurtle[width=420,height=220,label=Recursive square spiral]{
+  \wcScript[type=tp/turtle]|
+    define spiral(count, length) {
+      forward length
+      right 90
+      if(count-1, call spiral(count-1, (length)*0.8), move 0)
+    }
+    turtle color=teal shape=none
+    call spiral(8, 80)
+  |
+}
+\end{document}
+
+% !tp-example Recursive tree
+\documentclass{article}
+\begin{document}
+\wcTpTurtle[width=420,height=220,label=Recursive tree]{
+  \wcScript[type=tp/turtle]|
+    define tree(depth, length) {
+      forward length
+      if(depth, call fork(depth, length), move 0)
+    }
+    define fork(depth, length) {
+      push
+      left 30
+      call tree(depth-1, (length)*0.7)
+      pop
+      push
+      right 30
+      call tree(depth-1, (length)*0.7)
+      pop
+    }
+    turtle heading=-90 color=seagreen shape=none
+    call tree(4, 60)
+  |
+}
+\end{document}

@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="prolog-tracer" library="components" size="1.25em"></tp-icon> Prolog tracer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-prolog-tracer>` element records and replays Prolog execution with the explored resolution tree and backtracking.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/family.pl" query="ancestor(ann, Who)."></tp-prolog-tracer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -34,9 +20,70 @@ The custom `<tp-prolog-tracer>` element records and replays Prolog execution wit
 
 ### Initial content
 
-Provide `src`, `value` or an inline `<script type="tp/prolog">` for the program and `query` for the initial goal. Loading source does not execute it. Edit source opens the program editor; the editable Query field supplies the current goal when recording. An optional `filename` overrides the source filename.
+::::: tp-tabs
+no content
+: ```html
+  <tp-prolog-tracer></tp-prolog-tracer>
+  ```
+
+value attribute
+: ```html
+  <tp-prolog-tracer value="answer(42)."></tp-prolog-tracer>
+  ```
+
+  Loading source initializes the editor without executing the program.
+
+internal script
+: ```html
+  <tp-prolog-tracer>
+    <script type="tp/prolog">
+      answer(42).
+    </script>
+  </tp-prolog-tracer>
+  ```
+
+  The component also accepts `tp/prolog-tracer` and `tp/tp-prolog-tracer`.
+
+external file
+: ```html
+  <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/cut.pl"></tp-prolog-tracer>
+  ```
+
+Javascript API
+: ```js
+  import "/components/prolog-tracer/prolog-tracer.js";
+
+  const component = document.createElement("tp-prolog-tracer");
+  component.setAttribute("src", "/docs/components/prolog-tracer/examples/family.pl");
+  component.setAttribute("query", "ancestor(ann, Who).");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To supply the initial Prolog goal, set `query` to the Prolog goal text.
+- To load a Prolog program, set `src` to its URL.
+- To replay a saved recording, set `trace` to the URL of its JSON trace.
+- To supply Prolog source inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To record the current query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
+- To return to the creation of a particular attempt, press <kbd>Enter</kbd>/<kbd>Space</kbd> on its tree node.
 
 ### Resolution tree
+
+Edit source opens the program editor. The editable Query field supplies the goal used when recording.
 
 Record resolution runs the query in an isolated SWI-Prolog Worker, requesting all solutions. The recorder uses [prolog_trace_interception/4](https://www.swi-prolog.org/pldoc/man?predicate=prolog_trace_interception%2F4), rather than reimplementing Prolog evaluation. Start at the query root, then use Next to reveal each native debugger event. Previous reconstructs the earlier tree. Selecting a node returns to its creation event.
 
@@ -89,7 +136,7 @@ import
   import "/path/to/components/prolog-tracer/prolog-tracer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/prolog-tracer/prolog-tracer.js";
   ```
@@ -98,45 +145,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Record ancestor(ann, Who), then follow the three solutions, failed branches and successive clause attempts.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Recursion
-: Record factorial(4, F) and follow the recursive goals and returned value 24.
-
-Failure
-: Follow both likes goals and see why no shared drink is found.
-
-Cut
-: Compare the single red solution with the pruned alternatives after the cut.
-
-Exception
-: Follow the arithmetic exception and its propagation through the call frames.
-
-Replay a saved trace
-: Explore a saved ancestor recording without starting SWI-Prolog. Save trace and Load trace preserve the complete event stream.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/prolog-tracer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

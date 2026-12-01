@@ -17,7 +17,7 @@ import {
  * @summary Displays a single AsciiDoc document.
  * @tagname tp-asciidoc-single-page
  * @event tp-asciidoc-single-page-rendered Emitted after this page finishes rendering, immediately after tp-markup-single-page-rendered. language identifies the renderer and src is the resolved source used for this render.
- * @eventdetail tp-asciidoc-single-page-rendered { language: "html" | "markdown" | "asciidoc" | "restructuredtext"; src: string }
+ * @eventdetail tp-asciidoc-single-page-rendered { language: "asciidoc"; src: string }
  * @example
  * <tp-asciidoc-single-page>
  *   <script type="tp/asciidoc">

@@ -1,4 +1,5 @@
 /** Shared game header: commands, assistance and locally scoped display controllers. */
+import "../components/toolbar/toolbar.js";
 import "../components/icon/icon.js";
 import "../components/icon-button/icon-button.js";
 import "../components/chronometer/chronometer.js";
@@ -12,6 +13,7 @@ import type { TpIconButton } from "../components/icon-button/icon-button.js";
 import "../components/divider/divider.js";
 import "../components/drawer/drawer.js";
 import type { TpDrawer } from "../components/drawer/drawer.js";
+import { watchFullscreenBoard } from "./game-fullscreen.js";
 import style from "./game-header.css?inline";
 import { GAME_RULES } from "./game-rules.js";
 export interface GameHelpAction {
@@ -69,7 +71,7 @@ export function resetGameClock(host: HTMLElement): void {
 }
 /** Opens or closes the game's assistance menu. */
 export function toggleGameHelp(host: HTMLElement): void {
-	headers.get(host)?.menu.toggle();
+	headers.get(host)?.toggleHelp();
 }
 /** Opens the game's rules drawer. */
 export function showGameRules(host: HTMLElement): void {
@@ -77,7 +79,7 @@ export function showGameRules(host: HTMLElement): void {
 }
 
 class GameHeader {
-	readonly root = document.createElement("div");
+	readonly root = document.createElement("tp-toolbar");
 	readonly actions = document.createElement("div");
 	readonly title = document.createElement("strong");
 	readonly menu = document.createElement("tp-dropdown") as TpDropdown;
@@ -94,7 +96,9 @@ class GameHeader {
 	private readonly theme = document.createElement("tp-theme");
 	private readonly fullscreen = document.createElement("tp-fullscreen");
 	private readonly anchor: string;
-	constructor(host: HTMLElement) {
+	private readonly refreshBoardSize: () => void;
+	constructor(private readonly host: HTMLElement) {
+		this.refreshBoardSize = watchFullscreenBoard(host);
 		const id = ++sequence;
 		host.setAttribute("data-tp-game-scope", String(id));
 		this.anchor = `[data-tp-game-scope="${id}"]`;
@@ -104,7 +108,8 @@ class GameHeader {
 			css.textContent = style;
 			document.head.append(css);
 		}
-		this.root.className = "tp-game-header";
+		this.root.className = "tp-game-header tp-toolbar-embedded";
+		this.root.setAttribute("role", "toolbar");
 		this.actions.className = "tp-game-header-actions";
 		this.actions.dataset.helpGroup = "Game controls";
 		this.title.className = "tp-game-header-title";
@@ -118,10 +123,7 @@ class GameHeader {
 		this.menu.setAttribute("anchor", `#${this.help.id}`);
 		this.menu.setAttribute("placement", "bottom");
 		this.menu.setAttribute("outside-click", "");
-		this.help.addEventListener("click", () => {
-			this.populateHelp();
-			this.menu.toggle();
-		});
+		this.help.addEventListener("click", () => this.toggleHelp());
 		this.menu.addEventListener("tp-dropdown-toggle", () =>
 			this.help.setAttribute("aria-expanded", String(this.menu.open)),
 		);
@@ -140,6 +142,7 @@ class GameHeader {
 	}
 	mount(options: GameHeaderOptions): void {
 		this.options = options;
+		this.root.setAttribute("aria-label", `${options.name} game controls`);
 		this.reset =
 			options.controls?.reset ??
 			this.reset ??
@@ -172,7 +175,10 @@ class GameHeader {
 		)
 			this.clock = options.chronometer;
 		this.clock.classList.add("tp-game-chronometer");
-		this.clock.setAttribute("size", "0.85rem");
+		this.clock.setAttribute(
+			"size",
+			`var(--${this.host.localName}-clock-size, 0.85rem)`,
+		);
 		if (
 			options.controls?.reset &&
 			!options.controls.reset.hasAttribute("data-game-clock-reset")
@@ -201,17 +207,26 @@ class GameHeader {
 
 		const icon = document.createElement("tp-icon");
 		icon.setAttribute("name", options.icon);
-		icon.setAttribute("size", "2em");
+		icon.setAttribute(
+			"size",
+			`var(--${this.host.localName}-game-icon-size, 2em)`,
+		);
 		icon.setAttribute("library", "components");
 		icon.setAttribute("aria-hidden", "true");
 		this.title.replaceChildren(icon, document.createTextNode(options.name));
 		if (options.target !== this.root) options.target.replaceWith(this.root);
+		if (this.host.ownerDocument.fullscreenElement === this.host)
+			this.refreshBoardSize();
 		this.update();
 	}
 	update(): void {
 		if (!this.options) return;
 		this.undo?.toggleAttribute("disabled", !this.options.canUndo());
 		this.redo?.toggleAttribute("disabled", !this.options.canRedo());
+	}
+	toggleHelp(): void {
+		if (!this.menu.open) this.populateHelp();
+		this.menu.toggle();
 	}
 	private populateHelp(): void {
 		const list = document.createElement("ul");
@@ -251,6 +266,8 @@ class GameHeader {
 	}
 	showRules(): void {
 		if (!this.options) return;
+		const guide = GAME_RULES[this.options.icon];
+		if (!guide) return;
 		if (!this.rulesDrawer) {
 			this.rulesDrawer = document.createElement("tp-drawer") as TpDrawer;
 			this.rulesDrawer.className = "tp-game-rules";
@@ -278,20 +295,38 @@ class GameHeader {
 			icon = document.createElement("tp-icon");
 			icon.className = "tp-game-rules-icon";
 			icon.setAttribute("library", "components");
-			icon.setAttribute("size", "2em");
+			icon.setAttribute(
+				"size",
+				`var(--${this.host.localName}-game-icon-size, 2em)`,
+			);
 			icon.setAttribute("aria-hidden", "true");
 			header.prepend(icon);
 		}
 		icon?.setAttribute("name", this.options.icon);
+		const objectives = document.createElement("section");
+		const objectiveHeading = document.createElement("h3");
+		objectiveHeading.textContent = "Objectives";
+		const objective = document.createElement("p");
+		objective.textContent = guide.objective;
+		objectives.append(objectiveHeading, objective);
+
+		const rules = document.createElement("section");
+		const heading = document.createElement("h3");
+		heading.textContent = "Rules";
+		rules.append(heading);
+		if (guide.introduction) {
+			const intro = document.createElement("p");
+			intro.textContent = guide.introduction;
+			rules.append(intro);
+		}
 		const list = document.createElement("ol");
-		for (const rule of GAME_RULES[this.options.icon] ?? []) {
+		for (const rule of guide.rules) {
 			const item = document.createElement("li");
 			item.textContent = rule;
 			list.append(item);
 		}
-		const heading = document.createElement("h3");
-		heading.textContent = "Rules of the game";
-		this.rulesDrawer.setContent([heading, list]);
+		rules.append(list);
+		this.rulesDrawer.setContent([objectives, rules]);
 		this.rulesDrawer.show();
 	}
 }

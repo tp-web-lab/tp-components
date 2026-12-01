@@ -165,15 +165,17 @@ it("always exposes definition without settings, preserves drafts when settings c
 
 it("keeps export and theme before zoom and exports only the visible graph", async () => {
 	const { plot } = await mount();
-	const toolbar = plot.querySelector(".tp-xy-plot-toolbar");
+	const toolbar = plot.querySelector("tp-toolbar.tp-xy-plot-toolbar");
 	const zoom = toolbar?.querySelector(".tp-xy-plot-zoom-button");
 	expect(zoom?.previousElementSibling?.tagName).toBe("TP-THEME");
 	expect(zoom?.previousElementSibling?.previousElementSibling?.tagName).toBe(
 		"TP-SAVE-IMAGE",
 	);
-	for (const control of plot.querySelectorAll(
-		".tp-xy-plot-toolbar > tp-save-image, .tp-xy-plot-toolbar > tp-theme, .tp-xy-plot-dialog-header > tp-save-image, .tp-xy-plot-dialog-header > tp-theme",
-	)) {
+	const controls = plot.querySelectorAll(
+		"tp-toolbar.tp-xy-plot-toolbar tp-save-image, tp-toolbar.tp-xy-plot-toolbar tp-theme, tp-toolbar.tp-xy-plot-dialog-header tp-save-image, tp-toolbar.tp-xy-plot-dialog-header tp-theme",
+	);
+	expect(controls).toHaveLength(4);
+	for (const control of controls) {
 		expect(
 			document.querySelector(control.getAttribute("anchor") ?? "missing"),
 		).toBe(plot);
@@ -216,7 +218,7 @@ it("moves the same source editor into zoom and restores it with its draft on tog
 
 it("toggles source in the normal view and navigates applied definitions with undo and redo", async () => {
 	const { plot, editor } = await mount();
-	const footer = plot.querySelector(".tp-xy-plot-footer");
+	const footer = plot.querySelector("tp-toolbar.tp-xy-plot-footer");
 	expect(
 		[...(footer?.querySelectorAll("tp-icon-button") ?? [])].map((b) =>
 			b.getAttribute("label"),

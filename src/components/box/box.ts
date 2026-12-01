@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./box.css?inline";
 
 /**
@@ -35,11 +35,11 @@ import style from "./box.css?inline";
  *       The custom HTML element <code>&lt;tp-box&gt;</code> wraps its content in various ways.
  *     </tp-box>
  */
-export class TpBox extends TpBase {
-	/**
-	 * Identifier of the global stylesheet injected once.
-	 */
-	private static readonly styleId = "tp-box-styles";
+export class TpBox extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-box-styles",
+		cssText: style,
+	};
 
 	/**
 	 * List of observed attributes.
@@ -124,30 +124,14 @@ export class TpBox extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
 	 * Reacts to changes in the observed attributes.
 	 */
 	protected attributeChangedCallback(): void {
-		this.updateStyles();
-	}
-
-	/**
-	 * Injects the global stylesheet once.
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpBox.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpBox.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
+		this.render();
 	}
 
 	/**
@@ -156,7 +140,7 @@ export class TpBox extends TpBase {
 	 * If an attribute is absent, the corresponding CSS variable is removed
 	 * so the default value defined in the stylesheet can apply.
 	 */
-	private updateStyles(): void {
+	protected override render(): void {
 		if (this.padding === "") {
 			this.style.removeProperty("--tp-box-padding");
 		} else {

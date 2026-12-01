@@ -5,11 +5,6 @@
 :::
 ```
 
-``` example {label="Raw HTML"}
-::: tp-include { src="/docs/components/include/examples/welcome.html" mode="raw" }
-:::
-```
-
 ``` example {label="Javascript API"}
 ::: script { type="module" }
 import "/components/include/include.js";
@@ -22,6 +17,11 @@ element1.setAttribute("loading", "Loading the shared notice…");
 example.append(element1);
 
 document.body.append(example);
+:::
+```
+
+``` example {label="Raw HTML"}
+::: tp-include { src="/docs/components/include/examples/welcome.html" mode="raw" }
 :::
 ```
 

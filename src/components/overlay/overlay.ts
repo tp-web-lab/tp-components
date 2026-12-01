@@ -2,9 +2,9 @@
  * Base commune pour les composants d’overlay comme `<tp-modal>`, superpositions
  * `<tp-drawer>` et `<tp-popover>`.
  */
-import { TpBase } from "../base/base.js";
+import { TpRenderable } from "../base/base.js";
 
-export abstract class TpOverlayElement extends TpBase {
+export abstract class TpOverlayElement extends TpRenderable {
 	private backdropEl: HTMLElement | null = null;
 	private instanceId = "";
 	private lastOpenState: boolean | null = null;
@@ -194,6 +194,10 @@ export abstract class TpOverlayElement extends TpBase {
 	 * Met à jour toute la logique commune de l’overlay.
 	 */
 	protected updateOverlayState(): void {
+		this.render();
+	}
+
+	protected override render(): void {
 		this.syncTopLayer();
 		this.setAttribute("data-open", String(this.open));
 		this.ensureBackdrop();

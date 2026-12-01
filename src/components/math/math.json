@@ -1,7 +1,7 @@
 {
   "tagname": "tp-math",
   "classname": "TpMath",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays mathematical expressions as inline formulas or separate equations.",
   "examples": [
     {
@@ -56,7 +56,18 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "static prepare(root: HTMLElement): Promise<void>",
+      "inherited": false,
+      "description": "Prepare detached document formulas before their surrounding text is displayed."
+    }
+  ],
   "events": [
     {
       "name": "tp-math-error",
@@ -71,7 +82,18 @@
       "detail": "{ value: string; mode: TpMathMode; displaystyle: boolean }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

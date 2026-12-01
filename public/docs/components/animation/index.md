@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="animation" library="components" size="1.25em"></tp-icon> Animation
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-animation>` element animates a target element and provides playback controls.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-animation in="shakeX" trigger="click" autoplay duration="1200ms" iterations="3">
   <tp-box>This box shakes three times on load. Click to replay.</tp-box>
 </tp-animation>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -33,6 +19,68 @@ The custom `<tp-animation>` element animates a target element and provides playb
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-animation></tp-animation>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/animation/animation.js";
+  import "/components/box/box.js";
+
+  const component = document.createElement("tp-animation");
+  component.setAttribute("in", "shakeX");
+  component.setAttribute("trigger", "click");
+  component.setAttribute("autoplay", "");
+  component.setAttribute("duration", "1200ms");
+  component.setAttribute("iterations", "3");
+  const box = document.createElement("tp-box");
+  box.textContent = "This box shakes three times on load. Click to replay.";
+  component.append(box);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To play the entrance on connection while retaining the selected interaction trigger for replay, add the boolean `autoplay` attribute.
+- To delay the start of the animation, set `delay` to a CSS time such as `200ms`.
+- To change the length of one animation cycle, set `duration` to a time such as `500ms`.
+- To change the animation pacing, set `easing` to a CSS timing function such as `ease-in-out`.
+- To keep animation styles before or after playback, set `fill` to the desired fill mode.
+- To choose the entrance animation, set `in` to an Animate.css animation name.
+- To repeat the animation, set `iterations` to the number of cycles or `infinite`.
+- To limit automatic click, hover/focus and intersection triggers to their first playback, add the boolean `once` attribute.
+- To choose the exit animation, set `out` to an Animate.css animation name.
+- To pause playback, add the boolean `paused` attribute.
+- To adjust the viewport margin used to trigger playback, set `root-margin` to a CSS margin such as `100px`.
+- To animate a specific descendant, set `target` to its CSS selector.
+- To choose when visibility triggers playback, set `threshold` to a number from 0 to 1 or a comma-separated list of thresholds.
+- To choose what starts playback, set `trigger` to a trigger such as `click`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To start a click-triggered animation when its target is not a native control, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Choosing an animation
 
@@ -88,7 +136,7 @@ import
   import "/path/to/components/animation/animation.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/animation/animation.js";
   ```
@@ -97,45 +145,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Watch shakeX play three times on load, with 1.2 seconds per cycle. Click the box to replay, or focus it and press Enter or Space.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Attention seekers
-: Click Bounce, Shake and Pulse to compare translation and scale; Pulse repeats three times.
-
-Directional entrances
-: Click the boxes to compare slideInLeft with bounceInDown. Each click replays the chosen entrance.
-
-Zoom and rotation
-: Compare zoomIn and rotateIn by clicking the boxes; observe scale, rotation and opacity changes.
-
-Three-dimensional flip
-: Hover over or focus the box to play flipInY. Leave and return to replay the vertical-axis flip.
-
-Entrance and exit
-: Use Enter or Exit, then Pause to freeze the movement and Resume to continue from the same position. Each animation lasts three seconds; Reset restores the original visible box.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/animation/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

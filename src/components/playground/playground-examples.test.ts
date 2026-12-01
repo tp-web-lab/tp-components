@@ -289,7 +289,7 @@ describe("TpPlayground example groups", () => {
 			toolbar
 				?.querySelector("[data-tp-playground-language-help] tp-icon")
 				?.getAttribute("size"),
-		).toBe("1em");
+		).toBe(`var(--${fixture.localName}-help-icon-size, 1em)`);
 		expect(
 			toolbar?.querySelector(
 				'tp-icon-button[data-tp-playground-reset][name="refresh"]',

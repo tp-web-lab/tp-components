@@ -25,6 +25,17 @@ function preservesDocumentStyles(targetDocument: Document): boolean {
 	);
 }
 
+/** A stylesheet installed in the document containing a TP element. */
+interface TpStyleSheet {
+	readonly id: string;
+	readonly cssText: string;
+	/** Restore the declared CSS if an existing stylesheet has been modified. */
+	readonly refresh?: boolean;
+}
+
+/** One component stylesheet, or several in cascade order. */
+export type TpComponentStyle = TpStyleSheet | readonly TpStyleSheet[];
+
 type TpHelpDrawerElement = HTMLElement & {
 	setContent?: (content: string | Node | readonly Node[]) => void;
 	show?: () => void;
@@ -45,6 +56,8 @@ type TpHelpDrawerElement = HTMLElement & {
  *
  * @summary Provides shared styling, attributes and contextual help for the component library.
  * @tagname tp-base
+ * @cssprop [--tp-base-help-check-size=1em] Size of the selected entry checkmark in contextual help.
+ * @cssprop [--tp-base-help-drawer-width=75%] Width of the contextual help drawer.
  * @attr {string} dir = "" - Text direction (`ltr`, `rtl`, or `auto`).
  * @attr {string} lang = "" - Language tag used by the component content.
  * @attr {string} data-tp-help-src = "" - URL of the component API manifest used by the help system.
@@ -53,6 +66,39 @@ type TpHelpDrawerElement = HTMLElement & {
  * <tp-base>This element provides the common tp-components foundation.</tp-base>
  */
 export class TpBase extends HTMLElement {
+	/** Styles contributed by this class, after those of its ancestors. */
+	protected static readonly componentStyle?: TpComponentStyle;
+	private static readonly stylesByClass = new WeakMap<
+		typeof TpBase,
+		readonly TpStyleSheet[]
+	>();
+
+	private static stylesFor(component: typeof TpBase): readonly TpStyleSheet[] {
+		const cached = TpBase.stylesByClass.get(component);
+		if (cached) return cached;
+		const inherited =
+			component === TpBase
+				? []
+				: TpBase.stylesFor(Object.getPrototypeOf(component));
+		const own = Object.hasOwn(component, "componentStyle")
+			? component.componentStyle
+			: undefined;
+		const styles = own
+			? [...inherited, ...("id" in own ? [own] : own)]
+			: inherited;
+		TpBase.stylesByClass.set(component, styles);
+		return styles;
+	}
+
+	/** Also usable when preparing a component before it connects. */
+	protected ensureComponentStyles(): void {
+		for (const { id, cssText, refresh } of TpBase.stylesFor(
+			this.constructor as typeof TpBase,
+		)) {
+			this.ensureGlobalStyle(id, cssText, this.ownerDocument, refresh);
+		}
+	}
+
 	/**
 	 * Unique identifier of the globally injected stylesheet.
 	 *
@@ -116,7 +162,8 @@ export class TpBase extends HTMLElement {
 	 */
 	protected connectedCallback(): void {
 		this.captureInitialHelpMarkup();
-		this.ensureBaseStyles();
+		this.ensureBaseStyles(this.ownerDocument);
+		this.ensureComponentStyles();
 		ensureTableColumnWidths(this.ownerDocument);
 		this.setAttribute("data-tp-base-host", "");
 		TpBase.ensureGlobalHelpKeydown();
@@ -264,6 +311,9 @@ export class TpBase extends HTMLElement {
 			this.localName,
 			new URL(apiSource, document.baseURI).href,
 			snapshot,
+			getComputedStyle(this)
+				.getPropertyValue("--tp-base-help-drawer-width")
+				.trim(),
 		);
 	}
 
@@ -330,6 +380,11 @@ export class TpBase extends HTMLElement {
 			"position:fixed;width:0;height:0;pointer-events:none";
 		const menu = new TpDropdown();
 		menu.id = "tp-help-hierarchy";
+		const checkSize = getComputedStyle(selected)
+			.getPropertyValue("--tp-base-help-check-size")
+			.trim();
+		if (checkSize)
+			menu.style.setProperty("--tp-base-help-check-size", checkSize);
 		menu.setAttribute("anchor", `#${anchor.id}`);
 		menu.setAttribute("outside-click", "");
 		menu.setAttribute("aria-label", "Choose a component for help");
@@ -368,12 +423,12 @@ export class TpBase extends HTMLElement {
 		const list = document.createElement("ul");
 		const previous = TpBase.helpHierarchyChoices.get(selected);
 		const chosen = previous && entries.includes(previous) ? previous : selected;
-		entries.forEach((entry) => {
+		for (const entry of entries) {
 			const item = document.createElement("li");
 			item.textContent = entry.localName + (entry.id ? ` #${entry.id}` : "");
 			const check = document.createElement("tp-icon");
 			check.setAttribute("name", "check");
-			check.setAttribute("size", "1em");
+			check.setAttribute("size", "var(--tp-base-help-check-size)");
 			check.setAttribute("aria-hidden", "true");
 			check.style.visibility = entry === chosen ? "visible" : "hidden";
 			item.prepend(check, " ");
@@ -394,7 +449,7 @@ export class TpBase extends HTMLElement {
 				{ capture: true },
 			);
 			list.append(item);
-		});
+		}
 		menu.append(list);
 		parent.append(anchor, menu);
 		menu.addEventListener("tp-dropdown-toggle", () => {
@@ -423,6 +478,7 @@ export class TpBase extends HTMLElement {
 		tag: string,
 		apiSource: string,
 		snapshot: string,
+		drawerWidth: string,
 	): Promise<void> {
 		await import("../drawer/drawer.js");
 		await import("../component-viewer/component-viewer.js");
@@ -432,7 +488,10 @@ export class TpBase extends HTMLElement {
 		const drawer = TpBase.getOrCreateHelpDrawer();
 		drawer.setAttribute("label", "User help");
 		drawer.setAttribute("placement", "end");
-		drawer.setAttribute("width", "75%");
+		drawer.setAttribute(
+			"width",
+			drawerWidth || "var(--tp-base-help-drawer-width)",
+		);
 		drawer.setAttribute("outside-click", "");
 		drawer.setAttribute("backdrop", "");
 
@@ -510,9 +569,18 @@ export class TpBase extends HTMLElement {
 	protected ensureGlobalStyle(
 		styleId: string,
 		cssText: string,
-		targetDocument: Document = document,
+		targetDocument: Document = this.ownerDocument,
+		refresh = false,
 	): void {
-		if (targetDocument.getElementById(styleId)) {
+		const existing = targetDocument.getElementById(styleId);
+		if (existing) {
+			if (
+				refresh &&
+				existing.localName === "style" &&
+				existing.textContent !== cssText
+			) {
+				existing.textContent = cssText;
+			}
 			return;
 		}
 
@@ -924,29 +992,28 @@ export class TpBase extends HTMLElement {
 				"tabindex",
 			]);
 			// Use author content, but preserve current public attribute values.
-			[...clone.attributes].forEach((attribute) => {
+			for (const attribute of [...clone.attributes]) {
 				if (!this.hasAttribute(attribute.name))
 					clone.removeAttribute(attribute.name);
-			});
-			[...this.attributes]
-				.filter(
-					(attribute) =>
-						!this.isInternalSourceAttribute(attribute) &&
-						!authoredGlobals.has(attribute.name) &&
-						!attribute.name.startsWith("aria-"),
-				)
-				.forEach((attribute) => {
+			}
+			for (const attribute of this.attributes) {
+				if (
+					!this.isInternalSourceAttribute(attribute) &&
+					!authoredGlobals.has(attribute.name) &&
+					!attribute.name.startsWith("aria-")
+				) {
 					clone.setAttribute(attribute.name, attribute.value);
-				});
+				}
+			}
 			const base = this.getCurrentDocumentBaseHref() ?? document.baseURI;
-			[clone, ...clone.querySelectorAll("*")].forEach((element) => {
-				[
+			for (const element of [clone, ...clone.querySelectorAll("*")]) {
+				for (const name of [
 					"src",
 					"href",
 					"poster",
 					"repository",
 					"data-tp-markdown-source",
-				].forEach((name) => {
+				]) {
 					const value = element.getAttribute(name);
 					if (value && !value.startsWith("#")) {
 						try {
@@ -955,33 +1022,33 @@ export class TpBase extends HTMLElement {
 							/* Keep non-URL values. */
 						}
 					}
-				});
-			});
+				}
+			}
 			// Do not run author scripts again merely because help was opened.
-			clone.querySelectorAll("script").forEach((script) => {
+			for (const script of clone.querySelectorAll("script")) {
 				if (
 					!script.type.startsWith("tp/") &&
 					script.type !== "application/json"
 				)
 					script.remove();
-			});
+			}
 			const ids = new Map<string, string>();
-			[clone, ...clone.querySelectorAll("[id]")].forEach((element) => {
+			for (const element of [clone, ...clone.querySelectorAll("[id]")]) {
 				if (element.id) {
 					const id = `tp-help-${crypto.randomUUID()}`;
 					ids.set(element.id, id);
 					element.id = id;
 				}
-			});
-			[clone, ...clone.querySelectorAll("*")].forEach((element) => {
-				[
+			}
+			for (const element of [clone, ...clone.querySelectorAll("*")]) {
+				for (const name of [
 					"for",
 					"aria-labelledby",
 					"aria-describedby",
 					"aria-controls",
 					"aria-owns",
 					"list",
-				].forEach((name) => {
+				]) {
 					const value = element.getAttribute(name);
 					if (value)
 						element.setAttribute(
@@ -991,11 +1058,11 @@ export class TpBase extends HTMLElement {
 								.map((id) => ids.get(id) ?? id)
 								.join(" "),
 						);
-				});
+				}
 				const href = element.getAttribute("href");
 				if (href?.startsWith("#") && ids.has(href.slice(1)))
 					element.setAttribute("href", `#${ids.get(href.slice(1))}`);
-			});
+			}
 			return clone.outerHTML;
 		}
 		return this.getStoredHelpMarkup();
@@ -1262,6 +1329,12 @@ export class TpBase extends HTMLElement {
 
 		return classNames.length === 0 ? null : classNames.join(" ");
 	}
+}
+
+/** Shared rendering contract for components that manage their own presentation. */
+export abstract class TpRenderable extends TpBase {
+	/** Updates the light DOM when the component’s own lifecycle or state requires it. */
+	protected abstract render(): void | Promise<void>;
 }
 
 function escapeHtml(value: string): string {

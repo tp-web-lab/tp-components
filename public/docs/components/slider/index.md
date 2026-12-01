@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="slider" library="components" size="1.25em"></tp-icon> Slider
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-slider>` element arranges content in a horizontally or vertically scrollable strip.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box style="max-inline-size: 28rem">
@@ -22,12 +14,6 @@ The custom `<tp-slider>` element arranges content in a horizontally or verticall
 </tp-box>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -35,6 +21,74 @@ The custom `<tp-slider>` element arranges content in a horizontally or verticall
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-slider></tp-slider>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/slider/slider.js";
+  import "/components/box/box.js";
+
+  const component = document.createElement("tp-slider");
+  component.setAttribute("scrollbar", "");
+  component.setAttribute("item-width", "10rem");
+  component.setAttribute("gap", "1rem");
+  component.setAttribute("style", "max-block-size: 8rem");
+  const box = document.createElement("tp-box");
+  box.textContent = "First";
+  component.append(box);
+  const box2 = document.createElement("tp-box");
+  box2.textContent = "Second";
+  component.append(box2);
+  const box3 = document.createElement("tp-box");
+  box3.textContent = "Third";
+  component.append(box3);
+  const box4 = document.createElement("tp-box");
+  box4.textContent = "Fourth";
+  component.append(box4);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To adjust the spacing between items, set `gap` to a CSS length such as `1rem`.
+- To set the preferred width of non-image items, set `item-width` to a CSS length.
+- To choose the scrolling direction, set `orientation` to `horizontal` or `vertical`.
+- To change the scrollbar thumb color, set `scrollback-thumb-color` to a CSS color.
+- To keep the scrollbar visible, add the boolean `scrollbar` attribute.
+- To change the scrollbar track color, set `scrollbar-track-color` to a CSS color.
+- To set the viewport height, set `slider-height` to a CSS length.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To scroll left by 80% of the viewport width, press <kbd>ArrowLeft</kbd> on the horizontal slider.
+- To scroll right by 80% of the viewport width, press <kbd>ArrowRight</kbd> on the horizontal slider.
+- To scroll up by 80% of the viewport height, press <kbd>ArrowUp</kbd> on the vertical slider.
+- To scroll down by 80% of the viewport height, press <kbd>ArrowDown</kbd> on the vertical slider.
+- To scroll to the start, press <kbd>Home</kbd> on the slider.
+- To scroll to the end, press <kbd>End</kbd> on the slider.
 
 ### Authoring
 
@@ -77,7 +131,7 @@ import
   import "/path/to/components/slider/slider.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/slider/slider.js";
   ```
@@ -86,33 +140,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Scroll horizontally to reveal any of the four content panels that do not fit in the available width.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Image gallery
-: Browse four captioned illustrations in a width-constrained gallery. Scroll horizontally or focus the slider and use Left/Right Arrow, Home and End to reach the images outside the visible area.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/slider/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

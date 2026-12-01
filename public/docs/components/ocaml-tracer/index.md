@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="ocaml-tracer" library="components" size="1.25em"></tp-icon> OCaml tracer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-ocaml-tracer>` element records and replays OCaml execution with variables, call frames and object references.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-ocaml-tracer src="/docs/components/ocaml-tracer/examples/recursion.ml"></tp-ocaml-tracer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -34,7 +20,64 @@ The custom `<tp-ocaml-tracer>` element records and replays OCaml execution with 
 
 ### Initial content
 
-Use `src` to load an OCaml file, `value` for source text, or an inline `<script type="tp/ocaml">`. Loading code does not execute it. The `trace` attribute takes precedence and replays a saved JSON recording without starting the OCaml runtime.
+::::: tp-tabs
+no content
+: ```html
+  <tp-ocaml-tracer></tp-ocaml-tracer>
+  ```
+
+value attribute
+: ```html
+  <tp-ocaml-tracer value="let x = 42;;"></tp-ocaml-tracer>
+  ```
+
+  Loading source initializes the editor without executing the program.
+
+internal script
+: ```html
+  <tp-ocaml-tracer>
+    <script type="tp/ocaml">
+      let x = 42;;
+    </script>
+  </tp-ocaml-tracer>
+  ```
+
+  The component also accepts `tp/ocaml-tracer` and `tp/tp-ocaml-tracer`.
+
+external file
+: ```html
+  <tp-ocaml-tracer src="/docs/components/ocaml-tracer/examples/caught.ml"></tp-ocaml-tracer>
+  ```
+
+  Set `trace` to load a saved JSON recording in place of the source program. Replaying the recording does not start the OCaml runtime.
+
+Javascript API
+: ```js
+  import "/components/ocaml-tracer/ocaml-tracer.js";
+
+  const component = document.createElement("tp-ocaml-tracer");
+  component.setAttribute("src", "/docs/components/ocaml-tracer/examples/recursion.ml");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To supply the initial query, set `query` to the query text.
+- To load an OCaml program, set `src` to its URL.
+- To replay a saved recording, set `trace` to the URL of its JSON trace.
+- To supply OCaml source inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Recording and navigation
 
@@ -93,7 +136,7 @@ import
   import "/path/to/components/ocaml-tracer/ocaml-tracer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/ocaml-tracer/ocaml-tracer.js";
   ```
@@ -102,78 +145,8 @@ bundler
 <!-- -->
 ## Examples
 
-Basic usage
-: Record factorial 5 and follow the call frames and returned values up to 120.
-
-Subexpressions on one line
-: Step through both additions and the multiplication on the same line. The output is 30.
-
-Shared arrays and references
-: Follow mutations through shared references: both aliases point to the same array.
-
-Closures
-: Inspect count captured by the counter and its mutation from 0 to 2.
-
-Pattern matching
-: Follow recursive list matching and inspect the head and tail of each list cell.
-
-Caught exception
-: Inspect the Division_by_zero event and continue through its handler.
-
-Uncaught exception
-: Inspect the failure and its recorded source position; previous steps remain available.
-
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Record factorial 5 and follow the call frames and returned values up to 120.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Subexpressions on one line
-: Record execution, then use Next and Previous to follow the two additions and their multiplication on the same source line. The output is 30; consecutive snapshots with unchanged highlighted source and visible state are grouped, including after Save trace and Load trace.
-
-Shared arrays and references
-: Follow mutations through shared references: both aliases point to the same array.
-
-Closures
-: Inspect count captured by the counter and its mutation from 0 to 2.
-
-Pattern matching
-: Follow recursive list matching and inspect the head and tail of each list cell.
-
-Caught exception
-: Inspect the Division_by_zero event and continue through its handler.
-
-Uncaught exception
-: Inspect the failure and its recorded source position; previous steps remain available.
-
-Replay a saved trace
-: Browse the saved factorial recording without starting OCaml. Load trace and Save trace let you reopen and save the complete JSON recording.
-
-Nested calls and a separate query
-: Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.
-
-Constant expressions and intermediate values
-: Record execution and use Next to follow the highlighted operations and their Expression value until the result is 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running the program again. Follow the order reported by the OCaml engine: it differs from the JavaScript and Scheme examples.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/ocaml-tracer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

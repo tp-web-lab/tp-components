@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./cluster.css?inline";
 
 /**
@@ -34,11 +34,11 @@ import style from "./cluster.css?inline";
  *       </tp-cluster>
  *     </tp-box>
  */
-export class TpCluster extends TpBase {
-	/**
-	 * Identifier of the global stylesheet injected once.
-	 */
-	private static readonly styleId = "tp-cluster-styles";
+export class TpCluster extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-cluster-styles",
+		cssText: style,
+	};
 
 	/**
 	 * List of observed attributes for the custom element.
@@ -100,15 +100,14 @@ export class TpCluster extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
 	 * Reacts to changes in the observed attributes.
 	 */
 	protected attributeChangedCallback(): void {
-		this.updateStyles();
+		this.render();
 	}
 
 	/**
@@ -119,24 +118,9 @@ export class TpCluster extends TpBase {
 	}
 
 	/**
-	 * Ensures a single global stylesheet is present in the document.
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpCluster.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpCluster.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
-	}
-
-	/**
 	 * Updates the instance inline styles from the reactive attributes.
 	 */
-	private updateStyles(): void {
+	protected override render(): void {
 		this.style.justifyContent = this.justify || "flex-start";
 		this.style.alignItems = this.align || "center";
 		this.style.gap = this.gap || "var(--tp-cluster-gap, 1rem)";

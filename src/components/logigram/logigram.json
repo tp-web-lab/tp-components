@@ -1,7 +1,7 @@
 {
   "tagname": "tp-logigram",
   "classname": "TpLogigram",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Solves logic-grid puzzles by matching items across categories using written clues.",
   "examples": [
     {
@@ -59,6 +59,11 @@
       "description": "Clears incorrect marks from the grid."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "redo(): void",
       "inherited": false,
       "description": "Reapplies an undone move."
@@ -113,7 +118,28 @@
       "detail": "{ correct: number; total: number; errors: number[]; complete: boolean }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-logigram-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-logigram-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -162,6 +188,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

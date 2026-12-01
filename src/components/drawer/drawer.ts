@@ -18,6 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import style from "./drawer.css?inline";
 import "../icon-button/icon-button.js";
 import "../divider/divider.js";
@@ -67,6 +68,11 @@ function isPlacement(value: string): value is TpDrawerPlacement {
  * </tp-box>
  */
 export class TpDrawer extends TpOverlayElement {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-drawer-styles",
+		cssText: style,
+	};
+
 	/** Apply the outside-click setting to the backdrop as well. */
 	protected override get closesOnBackdropClick(): boolean {
 		return this.outsideClick;
@@ -81,7 +87,6 @@ export class TpDrawer extends TpOverlayElement {
 	protected readonly backdropTagName = "tp-drawer-backdrop";
 	protected readonly toggleEventName = "tp-drawer-toggle";
 
-	private static readonly styleId = "tp-drawer-styles";
 	private static readonly collapsedWidth = "24rem";
 	private static readonly expandedWidth = "100vw";
 
@@ -219,7 +224,6 @@ export class TpDrawer extends TpOverlayElement {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureDom();
 		this.updateOverlayState();
 	}
@@ -274,17 +278,6 @@ export class TpDrawer extends TpOverlayElement {
 			this.titleEl.textContent = this.label;
 			this.titleEl.hidden = this.label === "";
 		}
-	}
-
-	private ensureStyles(): void {
-		if (document.getElementById(TpDrawer.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpDrawer.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	private ensureDom(): void {

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-filesystem",
   "classname": "TpFilesystem",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Organizes project files and folders in an editable tree.",
   "examples": [
     {
@@ -45,6 +45,11 @@
       "name": "getState(): TpFilesystemState",
       "inherited": false,
       "description": "Returns a snapshot of copied files and the current active, open and dirty paths."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "moveFile(oldPath: string, newPath: string): void",
@@ -143,6 +148,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-font-family",
       "default": "system-ui, sans-serif",

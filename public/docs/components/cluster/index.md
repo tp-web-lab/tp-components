@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="cluster" library="components" size="1.25em"></tp-icon> Cluster
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-cluster>` element arranges content in rows that wrap to fit the available width.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box>
@@ -24,12 +16,6 @@ The custom `<tp-cluster>` element arranges content in rows that wrap to fit the 
     </tp-box>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -37,6 +23,58 @@ The custom `<tp-cluster>` element arranges content in rows that wrap to fit the 
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-cluster></tp-cluster>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/cluster/cluster.js";
+  import "/components/button/button.js";
+
+  const component = document.createElement("tp-cluster");
+  component.setAttribute("justify", "center");
+  component.setAttribute("gap", "0.5rem");
+  const button = document.createElement("tp-button");
+  button.textContent = "Alpha";
+  component.append(button);
+  const button2 = document.createElement("tp-button");
+  button2.textContent = "Beta";
+  component.append(button2);
+  const button3 = document.createElement("tp-button");
+  button3.textContent = "Gamma";
+  component.append(button3);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To align items on the cross axis, set `align` to a CSS `align-items` value.
+- To adjust the spacing between items, set `gap` to a CSS length such as `1rem`.
+- To align items on the main axis, set `justify` to a CSS `justify-content` value.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -75,7 +113,7 @@ import
   import "/path/to/components/cluster/cluster.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/cluster/cluster.js";
   ```
@@ -84,36 +122,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Resize the example to see how the items share a row and wrap when space runs out.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Space between
-: Inspect the items placed at opposite ends of the available row.
-
-Wrapping items
-: Reduce the available width to see the items wrap onto additional rows.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/cluster/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

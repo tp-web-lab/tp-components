@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="timefield" library="components" size="1.25em"></tp-icon> Time field
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-timefield>` element collects a time within optional limits.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-timefield label="Time" value="14:30" clearable=""></tp-timefield>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,64 @@ The custom `<tp-timefield>` element collects a time within optional limits.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-timefield></tp-timefield>
+  ```
+
+value attribute
+: ```html
+  <tp-timefield value="14:30"></tp-timefield>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/timefield/timefield.js";
+
+  const component = document.createElement("tp-timefield");
+  component.setAttribute("label", "Time");
+  component.setAttribute("value", "14:30");
+  component.setAttribute("clearable", "");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To suggest an autofill category to the browser, set `autocomplete` to a native autocomplete token.
+- To show an embedded clear button while the field has a value, add the boolean `clearable` attribute.
+- To show a button to copy the current value, add the boolean `copy-code` attribute.
+- To disable the field and its action buttons, add the boolean `disabled` attribute.
+- To display a label for the field, set `label` to the label text.
+- To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
+- To limit the selectable time range, set `max` to the maximum time in `HH:mm` or `HH:mm:ss` format.
+- To limit the selectable time range, set `min` to the minimum time in `HH:mm` or `HH:mm:ss` format.
+- To name the field in form data, set `name` to the field name.
+- To show a hint when the field is empty, set `placeholder` to the hint text.
+- To prevent value editing, add the boolean `readonly` attribute.
+- To mark the field as required, add the boolean `required` attribute.
+- To adjust the selectable time interval, set `step` to the step in seconds.
+- To preselect a time, set `value` to a time in `HH:mm` or `HH:mm:ss` format.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To clear the field, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the clear button.
 
 ### Configuration
 
@@ -53,7 +97,7 @@ Set `label` to associate a visible label with the time input. `label-position` a
 | Select or type a time | Updates `value` and emits `input`. |
 | Commit the time | Emits `change`. |
 | Select the clock button | Opens the browser's native time picker. |
-| Select the clear button | Clears `value` and emits `input`, `change`, and `tp-clear`. |
+| Select the clear button | Clears `value` and emits `input`, `change`, and `tp-timefield-clear`. |
 
 ### Importing
 
@@ -76,7 +120,7 @@ import
   import "/path/to/components/timefield/timefield.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/timefield/timefield.js";
   ```
@@ -85,33 +129,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Enter or choose a time using the field and its time controls.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Inline named field
-: Edit the inline field. Its role content supplies the form name, while value supplies the initial data; inspect the source to compare the shared convention across markup languages.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/timefield/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

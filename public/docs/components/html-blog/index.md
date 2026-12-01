@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="html-blog" library="components" size="1.25em"></tp-icon> HTML blog
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-html-blog>` element lists dated articles with summaries, category and tag filters, pagination and a reader.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -52,12 +44,6 @@ The custom `<tp-html-blog>` element lists dated articles with summaries, categor
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -72,15 +58,51 @@ The custom `<tp-html-blog>` element lists dated articles with summaries, categor
 no content
 : Displays “No articles yet.”
 
-attribute
+value attribute
 : Set `value` to the markup index. Escape markup characters in HTML attribute values.
 
 internal script
 : Place the index in a `<script type="tp/html">` child, as in the introduction.
 
+  The component also accepts `tp/html-blog` and `tp/tp-html-blog`.
+
 external file
 : Use `src="articles.html"`. Article and image paths resolve relative to that file.
+
+Javascript API
+: ```js
+  import "/components/html-blog/html-blog.js";
+
+  const component = document.createElement("tp-html-blog");
+  component.setAttribute("page-size", "2");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/html");
+  script.textContent = "<h2>A small garden</h2>\n<dl>\n  <dt>Id</dt><dd>garden</dd>\n  <dt>Date</dt><dd>2026-06-03</dd>\n  <dt>Summary</dt><dd>Three ideas for a greener balcony.</dd>\n  <dt>Categories</dt><dd>Life</dd>\n  <dt>Tags</dt><dd>plants, outdoors</dd>\n</dl>\n<p>Start with herbs, choose a sunny spot, and water regularly.</p>\n\n<h2>Learning together</h2>\n<dl>\n  <dt>Id</dt><dd>learning</dd>\n  <dt>Date</dt><dd>2026-06-02</dd>\n  <dt>Summary</dt><dd>Notes from our first workshop.</dd>\n  <dt>Categories</dt><dd>Learning</dd>\n  <dt>Tags</dt><dd>community, ideas</dd>\n</dl>\n<p>A short shared exercise makes a good starting point for discussion.</p>\n\n<h2>Welcome</h2>\n<dl>\n  <dt>Id</dt><dd>welcome</dd>\n  <dt>Date</dt><dd>2026-06-01</dd>\n  <dt>Summary</dt><dd>What you will find in this blog.</dd>\n  <dt>Categories</dt><dd>Life</dd>\n  <dt>Tags</dt><dd>community</dd>\n</dl>\n<p>We share practical ideas and small discoveries. Come back for the next article.</p>";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To open a specific article, set `article` to its identifier.
+- To filter articles by category, set `category` to the exact category.
+- To choose a fallback language for the index, set `language` to the markup language name.
+- To open a specific results page, set `page` to its 1-based page number.
+- To limit the number of articles per page, set `page-size` to a positive integer.
+- To load the article index, set `src` to its URL.
+- To filter articles by tag, set `tag` to the exact tag.
+- To supply markup index inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Article structure
 
@@ -123,7 +145,7 @@ import
   import "/path/to/components/html-blog/html-blog.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/html-blog/html-blog.js";
   ```
@@ -132,33 +154,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Browse pages, combine the category and tag filters, and open an article before returning to the list.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-External articles
-: Open A small garden to load its complete article from a separate file relative to the index.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/html-blog/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

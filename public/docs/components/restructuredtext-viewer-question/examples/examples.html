@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-restructuredtext-viewer-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Submit the initial paragraph to see two failures. Use the source editor to mark Hello with strong emphasis, then submit again to pass both DOM tests.">
       <tp-restructuredtext-viewer-question open="" src="/docs/components/markup-viewer-question/examples/emphasis.rst" test="/docs/components/markup-viewer-question/examples/emphasis.test.js">
         <dl>
           <dt>Title</dt><dd>Semantic emphasis</dd>
@@ -10,7 +10,7 @@
       </tp-restructuredtext-viewer-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/restructuredtext/restructuredtext.js";
       import "/components/restructuredtext-viewer/restructuredtext-viewer.js";

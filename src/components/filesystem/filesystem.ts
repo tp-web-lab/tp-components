@@ -18,7 +18,7 @@ import style from "./filesystem.css?inline";
 
 import "../file-tree/file-tree.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 import type { TpFileTree } from "../file-tree/file-tree.js";
 
@@ -178,8 +178,11 @@ function filesToTreeNodes(files: readonly TpFile[]): TpFilesystemTreeNode[] {
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export class TpFilesystem extends TpBase {
-	private static readonly styleId = "tp-filesystem-styles";
+export class TpFilesystem extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-filesystem-styles",
+		cssText: style,
+	};
 
 	private files: TpFile[] = [];
 
@@ -197,9 +200,8 @@ export class TpFilesystem extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpFilesystem.styleId, style);
 		this.ensureTree();
-		this.syncTree();
+		this.render();
 	}
 
 	/**
@@ -216,7 +218,7 @@ export class TpFilesystem extends TpBase {
 	public setFiles(files: readonly TpFile[]): void {
 		this.files = cloneFiles(files);
 		this.pruneState();
-		this.syncTree();
+		this.render();
 		this.dispatchChange();
 	}
 
@@ -245,7 +247,7 @@ export class TpFilesystem extends TpBase {
 		}
 
 		this.pruneState();
-		this.syncTree();
+		this.render();
 		this.dispatchChange();
 	}
 
@@ -296,7 +298,7 @@ export class TpFilesystem extends TpBase {
 			}),
 		);
 
-		this.syncTree();
+		this.render();
 		this.dispatchChange();
 	}
 
@@ -321,7 +323,7 @@ export class TpFilesystem extends TpBase {
 			}),
 		);
 
-		this.syncTree();
+		this.render();
 		this.dispatchChange();
 	}
 
@@ -353,7 +355,7 @@ export class TpFilesystem extends TpBase {
 			}),
 		);
 
-		this.syncTree();
+		this.render();
 		this.dispatchChange();
 	}
 
@@ -402,7 +404,7 @@ export class TpFilesystem extends TpBase {
 			}),
 		);
 
-		this.syncTree();
+		this.render();
 		this.dispatchChange();
 	}
 
@@ -452,7 +454,7 @@ export class TpFilesystem extends TpBase {
 			this.dispatchActive(normalizedPath);
 		}
 
-		this.syncTree();
+		this.render();
 	}
 
 	/**
@@ -467,7 +469,7 @@ export class TpFilesystem extends TpBase {
 			this.activePath = Array.from(this.openPaths).at(-1) ?? null;
 		}
 
-		this.syncTree();
+		this.render();
 	}
 
 	/**
@@ -476,7 +478,7 @@ export class TpFilesystem extends TpBase {
 	public setActivePath(path: string | null, emitEvent = true): void {
 		if (path === null) {
 			this.activePath = null;
-			this.syncTree();
+			this.render();
 			return;
 		}
 
@@ -492,7 +494,7 @@ export class TpFilesystem extends TpBase {
 			this.dispatchActive(normalizedPath);
 		}
 
-		this.syncTree();
+		this.render();
 	}
 
 	/**
@@ -512,7 +514,7 @@ export class TpFilesystem extends TpBase {
 			this.dirtyPaths.add(normalizePath(path));
 		}
 
-		this.syncTree();
+		this.render();
 	}
 
 	/**
@@ -536,7 +538,7 @@ export class TpFilesystem extends TpBase {
 		this.bindTreeEvents();
 	}
 
-	private syncTree(): void {
+	protected override render(): void {
 		this.ensureTree();
 
 		this.treeEl?.setState({
@@ -775,7 +777,7 @@ export class TpFilesystem extends TpBase {
 			}),
 		);
 
-		this.syncTree();
+		this.render();
 		this.dispatchChange();
 	}
 

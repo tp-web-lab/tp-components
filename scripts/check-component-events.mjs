@@ -12,6 +12,9 @@ for (const component of readdirSync(root)) {
  const names = new Set();
  for (const event of manifest.events ?? []) {
   count++; names.add(event.name);
+  const own = event.name.startsWith(manifest.tagname + '-');
+  if (own !== (event.emitted === true))
+   problems.push(`${component}.${event.name}: incorrect visibility in the Events panel`);
   const description = String(event.description ?? '').trim();
   const inferred = `Emitted when ${event.name.replace(/^tp-/, '').replaceAll('-', ' ')} occurs.`;
   if (!description || description === inferred || /^(?:Event\.|\*|[-–—]\s)/.test(description))
@@ -26,6 +29,8 @@ for (const component of readdirSync(root)) {
   if (ts.isNewExpression(node) && ['CustomEvent', 'Event'].includes(node.expression.getText(source)) &&
    ts.isCallExpression(node.parent) && node.parent.expression.getText(source) === 'this.dispatchEvent') {
    const name = node.arguments?.[0];
+   if (name && ts.isStringLiteral(name) && node.expression.getText(source) === 'CustomEvent' && !name.text.startsWith(manifest.tagname + '-'))
+    problems.push(`${component}.${name.text}: prefix this custom event with ${manifest.tagname}-`);
    if (name && ts.isStringLiteral(name) && !names.has(name.text))
     problems.push(`${component}.${name.text}: dispatched event is absent from the API`);
   }

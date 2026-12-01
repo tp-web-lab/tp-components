@@ -37,7 +37,7 @@ describe("<tp-timefield>", () => {
 		field.setAttribute("clearable", "");
 		document.body.append(field);
 		const listener = vi.fn();
-		field.addEventListener("tp-clear", listener);
+		field.addEventListener("tp-timefield-clear", listener);
 		field.querySelector<HTMLElement>("[data-tp-timefield-clear]")?.click();
 		expect(field.value).toBe("");
 		expect(listener).toHaveBeenCalledOnce();

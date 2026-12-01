@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="code-editor" library="components" size="1.25em"></tp-icon> Code editor
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-code-editor>` element displays and edits source code.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -24,12 +16,6 @@ console.log(greeting);
 </tp-code-editor>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -44,15 +30,13 @@ console.log(greeting);
 ::: tp-tabs
 no content
 : ``` html
-  <tp-code-editor language="python"></tp-code-editor>
+  <tp-code-editor></tp-code-editor>
   ```
-  If the `language` attribute is not specified, the language used is `html`.
 
-`value` attribute
+value attribute
 : ``` html
   <tp-code-editor value="<p>hello, world!</p>"></tp-code-editor>
   ```
-  If the `language` attribute is not specified, the language used is `html`.
 
 internal script
 : ``` html
@@ -62,20 +46,77 @@ internal script
     </script>
   </tp-code-editor>
   ```
-  The script must have a `type` attribute in the form `tp/language`, where `language` is the language used in the script.
+  Use `tp/language` to select the editing language from the script type.
+
+  With `tp/code-editor` or `tp/tp-code-editor`, set `language` or supply a script filename. A configured `src` takes precedence over `value`, followed by the inline script.
 
 external file
 : ``` html
   <tp-code-editor src="/path/to/filename.ext"></tp-code-editor>
   ```
   The file extension specifies the language used.
+
+Javascript API
+: ```js
+  import "/components/code-editor/code-editor.js";
+
+  const component = document.createElement("tp-code-editor");
+  component.setAttribute("language", "javascript");
+  component.setAttribute("value", "console.log(42);");
+  document.body.append(component);
+  ```
 :::
 
-Add the boolean `toolbar` attribute to display the editor toolbar initially. Save as saves the current source with a filename and extension suggested from `src` or the detected language. It is also the first command in the keyboard menu. Press <kbd>Ctrl</kbd>+<kbd>S</kbd> (or <kbd>Cmd</kbd>+<kbd>S</kbd> on macOS) while the editor is focused, even when its toolbar is hidden or the source is read-only. Browsers without a native save dialog ask for a filename before downloading the file.
+### Initial configuration
 
-### Configuration
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To show fold markers in the gutter, add the boolean `fold-gutter` attribute.
+- To choose a fallback syntax for the editor, set `language` to the language name, for example `python` (the default is `html`).
+- To start line numbering at a different number, set `line-number-start` to a positive integer.
+- To show line numbers, add the boolean `line-numbers` attribute.
+- To show a hint when the field is empty, set `placeholder` to the hint text.
+- To enable read-only mode, add the boolean `readonly` attribute.
+- To load a source file, set `src` to its URL.
+- To display the toolbar, add the boolean `toolbar` attribute.
+- To prefill the editor, set `value` to the source text.
+- To enable soft wrapping, add the boolean `word-wrap` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
-When a filename is available, the toolbar displays it immediately after the language badge. Save As uses that filename as its suggestion.
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To revert the last editor change, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To reapply the last reverted editor change, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.
+- To copy the current selection, press <kbd>Mod</kbd>+<kbd>C</kbd>.
+- To cut the current selection, press <kbd>Mod</kbd>+<kbd>X</kbd>.
+- To paste clipboard text at the current selection, press <kbd>Mod</kbd>+<kbd>V</kbd>.
+- To select the whole editor content, press <kbd>Mod</kbd>+<kbd>A</kbd>.
+- To fold the current foldable code block, press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>ArrowDown</kbd>.
+- To unfold the current folded code block, press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>ArrowUp</kbd>.
+- To show or hide the fold gutter, press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>.
+- To show or hide line numbers, press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd>.
+- To indent the current line or selection, press <kbd>Tab</kbd>.
+- To dedent the current line or selection, press <kbd>Shift</kbd>+<kbd>Tab</kbd>.
+- To open the search panel, press <kbd>Mod</kbd>+<kbd>F</kbd>.
+- To open the search and replacement panel, press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>.
+- To open the go-to-line prompt, press <kbd>Mod</kbd>+<kbd>G</kbd>.
+- To toggle line comments for the current line or selection, press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>.
+- To toggle block comments for the current selection, press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>.
+- To open or close the command palette, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>.
+- To show or hide the toolbar while the editor is visible, press <kbd>F1</kbd>.
+- To show or hide the editor while the toolbar is visible, press <kbd>F2</kbd>.
+- To activate the focused command, press <kbd>Enter</kbd>/<kbd>Space</kbd> in the open palette.
+- To close the palette, press <kbd>Escape</kbd> in the open palette.
+- To save the current source with a chosen filename, press <kbd>Mod</kbd>+<kbd>S</kbd> in the editor.
+- To move between commands, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd> in the open palette.
+- To dismiss the numbered comment tooltip, press <kbd>Escape</kbd> when it is open.
+- To request navigation before the document when the caret is at the start, press <kbd>ArrowUp</kbd>/<kbd>Backspace</kbd>.
+- To request navigation after the document when the caret is at the end, press <kbd>ArrowDown</kbd>/<kbd>Delete</kbd>.
+- To close the open code comment tooltip, press <kbd>Escape</kbd>.
 
 ### Line numbering and additional languages
 
@@ -103,6 +144,10 @@ extensions are accepted as language identifiers. Additional file types such as
 remain available. An unknown language remains plain text; the component does
 not download arbitrary grammar URLs. Syntax highlighting does not execute code.
 
+### Saving the source
+
+Save As suggests a filename and extension based on `src` or the detected language. When available, the filename appears after the toolbar’s language badge. Save As is also the first command in the keyboard menu. With the editor focused, press <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>Cmd</kbd>+<kbd>S</kbd> on macOS), including when the toolbar is hidden or the source is read-only. Browsers without a native save dialog prompt for a filename before downloading.
+
 ### Importing
 
 ::: tp-tabs
@@ -124,7 +169,7 @@ import
   import "/path/to/components/code-editor/code-editor.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/code-editor/code-editor.js";
   ```
@@ -133,36 +178,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit the sample code and try the editor controls.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Using an internal script
-: Edit code initialized from an embedded script.
-
-Read-only code
-: Select and copy the code while editing is disabled.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md loading=lazy}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/code-editor/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

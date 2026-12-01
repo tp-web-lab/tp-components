@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-asciidoc-multi-slides" allow-script preserve-source style="--tp-html-viewer-frame-min-height: 32rem">
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Move between the slides rendered from the asciidoc source.">
       <tp-asciidoc-multi-slides repository="/docs/components/asciidoc-multi-pages/docs"></tp-asciidoc-multi-slides>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/asciidoc/asciidoc.js";
       import "/components/asciidoc-multi-slides/asciidoc-multi-slides.js";
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="Automatic notes">
+    <div role="example" label="Automatic notes" data-description="Press Play to read the speaker notes; each clic trigger reveals a step or opens the next slide. Try Pause, Resume and Stop.">
       <tp-asciidoc-multi-slides repository="/docs/components/markup-multi-slides/automatic/adoc" auto="notes" timing="5000" label="Automatic notes"></tp-asciidoc-multi-slides>
     </div>
 
-    <div role="example" label="Timed steps">
+    <div role="example" label="Timed steps" data-description="Press Play to reveal each progressive step and change slides every five seconds. Pause preserves the remaining interval; manual navigation stops playback.">
       <tp-asciidoc-multi-slides repository="/docs/components/markup-multi-slides/automatic/adoc" auto="timing" timing="5000" label="Timed steps"></tp-asciidoc-multi-slides>
     </div>
   </template>

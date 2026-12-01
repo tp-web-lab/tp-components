@@ -14,7 +14,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./tabs.css?inline";
 
 import "../icon/icon.js";
@@ -106,6 +106,7 @@ let instanceCount = 0;
  *
  * @summary Provides an accessible tab group.
  * @tagname tp-tabs
+ * @cssprop [--tp-tabs-close-icon-size=0.75em] Size of the tab close icon.
  * @attr {string} activation = "auto" - Keyboard activation mode (`auto` or `manual`).
  * @attr {string} orientation = "horizontal" - Tab list orientation (`horizontal` or `vertical`).
  * @attr {number} selected = 0 - Zero-based index of the selected tab: 0 selects the first tab.
@@ -147,12 +148,11 @@ let instanceCount = 0;
  *         </dl>
  *       </tp-tabs>
  */
-export class TpTabs extends TpBase {
-	/**
-	 * @summary Global style ID.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-tabs-styles";
+export class TpTabs extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-tabs-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary API documentation summary.
@@ -251,11 +251,10 @@ export class TpTabs extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureInstanceId();
 		this.ensureDl();
 		this.observeMutations();
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -278,7 +277,7 @@ export class TpTabs extends TpBase {
 		}
 
 		this.ensureDl();
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -334,7 +333,7 @@ export class TpTabs extends TpBase {
 				this.setTabLabel(existingTab, label);
 			}
 
-			this.update();
+			this.render();
 			return existingIndex;
 		}
 
@@ -350,7 +349,7 @@ export class TpTabs extends TpBase {
 		const closeButton = document.createElement("tp-icon");
 		closeButton.setAttribute("data-tp-tab-close", "");
 		closeButton.setAttribute("name", "close");
-		closeButton.setAttribute("size", "0.75em");
+		closeButton.setAttribute("size", "var(--tp-tabs-close-icon-size)");
 		closeButton.setAttribute("aria-hidden", "true");
 
 		dt.append(labelEl, closeButton);
@@ -361,7 +360,7 @@ export class TpTabs extends TpBase {
 
 		this.dlEl.append(dt);
 		this.append(dd);
-		this.update();
+		this.render();
 
 		return this.getTabs().findIndex(
 			(tab) => tab.getAttribute("data-value") === value,
@@ -391,7 +390,7 @@ export class TpTabs extends TpBase {
 
 		if (nextTabsCount === 0) {
 			this.selected = 0;
-			this.update();
+			this.render();
 			return;
 		}
 
@@ -399,7 +398,7 @@ export class TpTabs extends TpBase {
 			this.selected = nextTabsCount - 1;
 		}
 
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -450,7 +449,7 @@ export class TpTabs extends TpBase {
 			this.selectValue(selectedValue);
 		}
 
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -466,7 +465,7 @@ export class TpTabs extends TpBase {
 		this.dlEl.replaceChildren();
 		for (const panel of this.getPanels()) panel.remove();
 		this.selected = 0;
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -483,22 +482,7 @@ export class TpTabs extends TpBase {
 	 */
 	public refresh(): void {
 		this.ensureDl();
-		this.update();
-	}
-
-	/**
-	 * @summary Injects the style global.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpTabs.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpTabs.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
+		this.render();
 	}
 
 	/**
@@ -524,7 +508,7 @@ export class TpTabs extends TpBase {
 
 		this.mutationObserver = new MutationObserver(() => {
 			this.ensureDl();
-			this.update();
+			this.render();
 		});
 
 		this.mutationObserver.observe(this, {
@@ -566,7 +550,7 @@ export class TpTabs extends TpBase {
 					const closeButton = document.createElement("tp-icon");
 					closeButton.setAttribute("data-tp-tab-close", "");
 					closeButton.setAttribute("name", "close");
-					closeButton.setAttribute("size", "0.75em");
+					closeButton.setAttribute("size", "var(--tp-tabs-close-icon-size)");
 					closeButton.setAttribute("aria-hidden", "true");
 					dt.append(closeButton);
 				}
@@ -688,7 +672,7 @@ export class TpTabs extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private update(): void {
+	protected override render(): void {
 		if (this.dlEl === null) {
 			return;
 		}

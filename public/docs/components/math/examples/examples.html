@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-math" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the Pythagorean identity inline with its surrounding sentence. The formula is rendered as SVG, not as editable source text.">
       <p>The identity <tp-math value="a^2 + b^2 = c^2" label="a squared plus b squared equals c squared"></tp-math> describes a right triangle.</p>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/math/math.js";
 
@@ -24,17 +24,17 @@
       </script>
     </div>
 
-    <div role="example" label="Script and display style">
+    <div role="example" label="Script and display style" data-description="Compare the same fraction in inline and display style, supplied by inert tp/math scripts. Display style enlarges the fraction and places it in a centered block.">
       <tp-math><script type="tp/math">\frac{1}{2\sqrt{x}}</script></tp-math>
       <tp-math displaystyle=""><script type="tp/math">\frac{1}{2\sqrt{x}}</script></tp-math>
     </div>
 
-    <div role="example" label="AsciiMath">
+    <div role="example" label="AsciiMath" data-description="Compare an AsciiMath square-root expression inline and in display style. Both formulas use the same source notation and SVG renderer.">
       <p>An inline expression: <tp-math mode="asciimath" value="1/(2sqrt(x))" label="One divided by twice the square root of x"></tp-math>.</p>
       <tp-math mode="asciimath" value="1/(2sqrt(x))" displaystyle="" label="One divided by twice the square root of x"></tp-math>
     </div>
 
-    <div role="example" label="External expression">
+    <div role="example" label="External expression" data-description="Read the identity loaded from a reviewed local text file. The file contains only the expression, without math delimiters.">
       <tp-math src="/docs/components/math/examples/identity.txt" displaystyle=""></tp-math>
     </div>
   </template>

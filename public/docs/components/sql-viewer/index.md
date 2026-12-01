@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="sql-viewer" library="components" size="1.25em"></tp-icon> SQL Viewer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-sql-viewer>` element displays and runs one SQL example in a compact interface.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box>
@@ -20,12 +12,6 @@ The custom `<tp-sql-viewer>` element displays and runs one SQL example in a comp
   <tp-sql-viewer src="/docs/components/_shared/intro-projects/sql.json"></tp-sql-viewer>
 </tp-box>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -44,7 +30,10 @@ no content
   ```
   Without explicit content, the viewer opens its default SQL example in two editors: `tables.sql` and `query.sql`.
 
-script without filename
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : ```html
   <tp-sql-viewer>
     <script type="tp/sql">
@@ -55,8 +44,7 @@ script without filename
   ```
   A single script without `filename` initializes `tables.sql`; the viewer creates an empty `query.sql` editor.
 
-scripts with filename
-: ```html
+  ```html
   <tp-sql-viewer>
     <script type="tp/sql" filename="tables.sql">
       CREATE TABLE users (name TEXT NOT NULL);
@@ -72,20 +60,48 @@ scripts with filename
   Internal scripts may use `type="tp/sql"` (recommended) or `type="tp/sql-viewer"`.
   Use `filename="tables.sql"` and `filename="query.sql"` to initialize the two editors. Their content is dedented before it is added to the project.
 
-external project
+  Define the database tables and initial data in `tables.sql`, then write the statement to execute in `query.sql`.
+
+  The component also accepts `tp/sql-viewer` and `tp/tp-sql-viewer`.
+
+external file
 : ```html
   <tp-sql-viewer src="./example.json"></tp-sql-viewer>
   ```
   The `src` file describes the complete project, including its entry point and files.
 
-project directory
-: ```html
+  ```html
   <tp-sql-viewer repository="./example/"></tp-sql-viewer>
   ```
   The `repository` directory contains the project metadata and files.
+
+Javascript API
+: ```js
+  import "/components/sql-viewer/sql-viewer.js";
+
+  const component = document.createElement("tp-sql-viewer");
+  component.setAttribute("src", "/docs/components/_shared/intro-projects/sql.json");
+  document.body.append(component);
+  ```
 :::
 
-The SQL viewer displays `tables.sql` and `query.sql` in two labeled editors. Define the database tables and initial data in `tables.sql`, then write the statement to execute in `query.sql`.
+### Initial configuration
+
+- To open the compact interface when no mode is specified, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To load a project, set `repository` to the directory path.
+- To load a JSON project or a source file, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+- To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
 ### Authoring
 
@@ -126,7 +142,7 @@ import
   import "/path/to/components/sql-viewer/sql-viewer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/sql-viewer/sql-viewer.js";
   ```
@@ -135,48 +151,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the rendered output of the supplied sql example and open the source panel to compare it with the code.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-src
-: Inspect the output produced by loading the external source file.
-
-script without filename
-: Inspect the output produced from the embedded source script.
-
-scripts with filename
-: Inspect the output produced from embedded scripts with explicit filenames.
-
-error
-: Run the intentionally failing example and inspect the reported error.
-
-Single source file
-: Load the standalone sql file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.
-
-Compare presentation modes
-: Trigger an intentional SQL error to open the console, then remove the invalid query. Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) from the editor to update only that viewer.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/sql-viewer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

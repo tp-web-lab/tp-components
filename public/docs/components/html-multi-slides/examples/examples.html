@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-html-multi-slides" allow-script preserve-source style="--tp-html-viewer-frame-min-height: 32rem">
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Move between the slides rendered from the html source.">
       <tp-html-multi-slides repository="/docs/components/html-multi-pages/docs"></tp-html-multi-slides>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/html-multi-slides/html-multi-slides.js";
 
@@ -18,11 +18,11 @@
       </script>
     </div>
 
-    <div role="example" label="Automatic notes">
+    <div role="example" label="Automatic notes" data-description="Press Play to read the speaker notes; each clic trigger reveals a step or opens the next slide. Try Pause, Resume and Stop.">
       <tp-html-multi-slides repository="/docs/components/markup-multi-slides/automatic/html" auto="notes" timing="5000" label="Automatic notes"></tp-html-multi-slides>
     </div>
 
-    <div role="example" label="Timed steps">
+    <div role="example" label="Timed steps" data-description="Press Play to reveal each progressive step and change slides every five seconds. Pause preserves the remaining interval; manual navigation stops playback.">
       <tp-html-multi-slides repository="/docs/components/markup-multi-slides/automatic/html" auto="timing" timing="5000" label="Timed steps"></tp-html-multi-slides>
     </div>
   </template>

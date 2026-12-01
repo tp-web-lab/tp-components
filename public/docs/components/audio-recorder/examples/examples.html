@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-audio-recorder" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Record a short response, stop, replay it and download the audio. Clear removes the local recording.">
       <tp-audio-recorder></tp-audio-recorder>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/audio-recorder/audio-recorder.js";
 
@@ -17,7 +17,7 @@
       </script>
     </div>
 
-    <div role="example" label="Spoken answer">
+    <div role="example" label="Spoken answer" data-description="In Safari, record the word blue, then stop and review the transcription in the answer field. Other browsers record audio only and show a warning. Submit checks the editable answer as a single blank.">
       <tp-fill-blank-question open="">
         <dl>
           <dt>Title</dt><dd>A spoken answer</dd>

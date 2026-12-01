@@ -23,7 +23,7 @@ import style from "./alarm.css?inline";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 type AudioContextLike = {
 	createOscillator(): OscillatorNode;
@@ -53,8 +53,12 @@ type AudioContextLike = {
  * @example
  * <tp-alarm></tp-alarm>
  */
-export class TpAlarm extends TpBase {
-	private static readonly styleId = "tp-alarm-styles";
+export class TpAlarm extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-alarm-styles",
+		cssText: style,
+	};
+
 	private static readonly ringCount = 10;
 	private static readonly ringGapMs = 420;
 
@@ -139,10 +143,9 @@ export class TpAlarm extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpAlarm.styleId, style);
 		this.ensureDom();
 		this.startChecking();
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -165,7 +168,7 @@ export class TpAlarm extends TpBase {
 			this.lastTriggerKey = "";
 		}
 
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -207,7 +210,7 @@ export class TpAlarm extends TpBase {
 			this.time = value.length === 5 ? `${value}:00` : value;
 			this.clearAlert(false);
 			this.removeAttribute("data-stopped");
-			this.updateDisplay();
+			this.render();
 		});
 
 		const display = document.createElement("span");
@@ -447,7 +450,7 @@ export class TpAlarm extends TpBase {
 	 *
 	 * @summary Updates the alarm UI state.
 	 */
-	private updateDisplay(): void {
+	protected override render(): void {
 		this.ensureDom();
 		if (
 			!(this.displayEl instanceof HTMLSpanElement) ||

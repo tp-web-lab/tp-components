@@ -1,7 +1,7 @@
 {
   "tagname": "tp-audio-recorder",
   "classname": "TpAudioRecorder",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Records audio for playback, download and optional speech transcription.",
   "examples": [
     {
@@ -36,6 +36,11 @@
       "description": "Removes the recording and optionally clears transcription."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "start(): Promise<void>",
       "inherited": false,
       "description": "Starts local recording after an explicit action."
@@ -48,13 +53,24 @@
   ],
   "events": [
     {
-      "name": "tp-audio-recorded",
+      "name": "tp-audio-recorder-recorded",
       "emitted": true,
       "description": "Emitted when a recording is ready.",
       "detail": "{ blob: Blob }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

@@ -252,11 +252,13 @@ describe("<tp-mathfield>", () => {
 		const cleared = vi.fn();
 		const rendered = vi.fn();
 		field.addEventListener("change", changed);
-		field.addEventListener("tp-clear", cleared);
-		field.addEventListener("tp-math-rendered", rendered);
+		field.addEventListener("tp-mathfield-clear", cleared);
+		field.addEventListener("tp-mathfield-rendered", rendered);
 		field.focus();
 		editor.dispatchEvent(new Event("change", { bubbles: true }));
-		editor.dispatchEvent(new CustomEvent("tp-clear", { bubbles: true }));
+		editor.dispatchEvent(
+			new CustomEvent("tp-textfield-clear", { bubbles: true }),
+		);
 		field
 			.querySelector("tp-markdown")
 			?.dispatchEvent(

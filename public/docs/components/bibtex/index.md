@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="bibtex" library="components" size="1.25em"></tp-icon> BibTeX
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-bibtex>` element converts BibTeX or CSL-JSON entries into tp-biblio or standard LaTeX bibliography source code.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-bibtex src="/docs/components/bibtex/examples/books.bib"></tp-bibtex>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,57 @@ The custom `<tp-bibtex>` element converts BibTeX or CSL-JSON entries into tp-bib
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-bibtex></tp-bibtex>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: ```html
+  <tp-bibtex>
+    <script type="tp/bibtex">
+      @book{ada, title={Notes}, author={Lovelace, Ada}, year={1843}}
+    </script>
+  </tp-bibtex>
+  ```
+
+  The component also accepts `tp/bibtex` and `tp/tp-bibtex`.
+
+external file
+: ```html
+  <tp-bibtex src="/docs/components/bibtex/examples/books.bib"></tp-bibtex>
+  ```
+
+Javascript API
+: ```js
+  import "/components/bibtex/bibtex.js";
+
+  const component = document.createElement("tp-bibtex");
+  component.setAttribute("src", "/docs/components/bibtex/examples/books.bib");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the bibliography input format, set `in` to `bibtex` or `clsjson`.
+- To choose the bibliography output format, set `out` to `tp-biblio` or `latex`.
+- To load a bibliography, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Input and output
 
@@ -96,7 +133,7 @@ import
   import "/path/to/components/bibtex/bibtex.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/bibtex/bibtex.js";
   ```
@@ -105,42 +142,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Load two BibTeX book entries and inspect their readable tp-biblio source code.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-BibTeX script
-: Convert a BibTeX entry supplied by an inline script, without fetching a file.
-
-LaTeX bibliography
-: Load two BibTeX books and inspect their standard thebibliography and bibitem output.
-
-CSL-JSON input
-: Convert an inline CSL-JSON record into tp-biblio source.
-
-CSL-JSON to LaTeX
-: Load a CSL-JSON file and generate a standard LaTeX bibliography.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/bibtex/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

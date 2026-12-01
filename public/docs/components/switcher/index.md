@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="switcher" library="components" size="1.25em"></tp-icon> Switcher
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-switcher>` element switches between horizontal and vertical layouts based on available space.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-switcher threshold="35rem" gap="1rem">
@@ -24,12 +16,6 @@ The custom `<tp-switcher>` element switches between horizontal and vertical layo
 </tp-switcher>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -37,6 +23,64 @@ The custom `<tp-switcher>` element switches between horizontal and vertical layo
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-switcher></tp-switcher>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/switcher/switcher.js";
+  import "/components/box/box.js";
+
+  const component = document.createElement("tp-switcher");
+  component.setAttribute("threshold", "35rem");
+  component.setAttribute("gap", "1rem");
+  const box = document.createElement("tp-box");
+  box.textContent = "1. Plan the content.";
+  component.append(box);
+  const box2 = document.createElement("tp-box");
+  box2.textContent = "2. Write a draft.";
+  component.append(box2);
+  const box3 = document.createElement("tp-box");
+  box3.textContent = "3. Review the text.";
+  component.append(box3);
+  const box4 = document.createElement("tp-box");
+  box4.textContent = "4. Add illustrations.";
+  component.append(box4);
+  const box5 = document.createElement("tp-box");
+  box5.textContent = "5. Publish the result.";
+  component.append(box5);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To adjust the spacing between items, set `gap` to a CSS length such as `1rem`.
+- To limit how many items share one row, set `max-horizontal` to the maximum count.
+- To stack items below a given width, set `threshold` to the width threshold.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -69,7 +113,7 @@ import
   import "/path/to/components/switcher/switcher.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/switcher/switcher.js";
   ```
@@ -78,30 +122,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Resize the example to switch the panels between a shared row and a vertical stack.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/switcher/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

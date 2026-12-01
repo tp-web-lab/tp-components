@@ -1,7 +1,7 @@
 {
   "tagname": "tp-bibtex",
   "classname": "TpBibtex",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Converts BibTeX or CSL-JSON entries into tp-biblio or standard LaTeX bibliography source code.",
   "examples": [
     {
@@ -45,6 +45,11 @@
       "description": "Return the latest successfully generated source, or an empty string while loading or after an error."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "refresh(): Promise<void>",
       "inherited": false,
       "description": "Reload the source and update the code. Await this before calling getCode for a remote source. Fetch/parse errors are displayed and emitted through tp-bibtex-error."
@@ -64,7 +69,18 @@
       "detail": "{ code: string; in: string; out: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

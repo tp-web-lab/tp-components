@@ -104,7 +104,10 @@ export class InterpreterTraceController {
 			if (!this.traceDrawer) {
 				const drawer = new TpDrawer();
 				this.traceDrawer = drawer;
-				drawer.setAttribute("width", "75%");
+				drawer.setAttribute(
+					"width",
+					`var(--${this.host.localName}-trace-drawer-width, 75%)`,
+				);
 				drawer.setAttribute("placement", "end");
 				drawer.setAttribute("backdrop", "");
 				drawer.setAttribute(

@@ -8,7 +8,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { isTpVariantType, type TpVariantType } from "../base/base.types.js";
 import style from "./theorem.css?inline";
 import { theoremNumbers } from "./theorem-numbering.js";
@@ -34,6 +34,9 @@ interface Scope {
  *
  * @summary Presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references.
  * @tagname tp-theorem
+ * @cssprop [--tp-theorem-accent=var(--tp-neutral-text-colorful)] Color of the inline-start border on a theorem with a color variant. The border is hidden when no variant is selected.
+ * @cssprop [--tp-theorem-background=transparent] Background of the theorem block. Selecting a color variant applies its softer fill.
+ * @cssprop [--tp-theorem-foreground=var(--tp-text-body)] Text color of the theorem body and its generated heading. Colored variants use their matching text-on-soft color.
  * @attr {string} type = "theorem" - Statement type: theorem, lemma, proposition, corollary, definition, example, remark or proof.
  * @attr {string} variant = "none" - Appearance: none (no border or background), neutral, brand, info, success, warning or danger.
  * @attr {string} heading = "" - Optional plain-text complementary title; a child with slot="heading" takes precedence.
@@ -47,7 +50,12 @@ interface Scope {
  *   <p>The square of every real number is nonnegative.</p>
  * </tp-theorem>
  */
-export class TpTheorem extends TpBase {
+export class TpTheorem extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-theorem-styles",
+		cssText: style,
+	};
+
 	private static scopes = new WeakMap<Node, Scope>();
 	private scope?: Scope;
 	private root?: Document | DocumentFragment;
@@ -166,8 +174,7 @@ export class TpTheorem extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-theorem-styles", style);
-		this.ensurePresentation();
+		this.render();
 		this.root = this.getRootNode() as Document | DocumentFragment;
 		let scope = TpTheorem.scopes.get(this.root);
 		if (!scope) {
@@ -214,7 +221,7 @@ export class TpTheorem extends TpBase {
 			TpTheorem.refresh(root);
 		});
 	}
-	private ensurePresentation(): void {
+	protected override render(): void {
 		for (const element of this.querySelectorAll(
 			":scope > [data-tp-theorem-generated]",
 		))
@@ -232,7 +239,7 @@ export class TpTheorem extends TpBase {
 	private static refresh(root: Document | DocumentFragment): void {
 		for (const [node, number] of theoremNumbers(root)) {
 			if (!(node instanceof TpTheorem)) continue;
-			node.ensurePresentation();
+			node.render();
 			node.currentNumber = number;
 			const rich =
 				node.querySelector(':scope > [slot="heading"]') ??

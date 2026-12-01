@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="tooltip" library="components" size="1.25em"></tp-icon> Tooltip
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-tooltip>` element displays anchored tooltip content.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-tooltip>` element displays anchored tooltip content.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,55 @@ The custom `<tp-tooltip>` element displays anchored tooltip content.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-tooltip></tp-tooltip>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/tooltip/tooltip.js";
+
+  const button = document.createElement("button");
+  button.setAttribute("id", "intro-tooltip-trigger");
+  button.textContent = "Options";
+  const component = document.createElement("tp-tooltip");
+  component.setAttribute("anchor", "#intro-tooltip-trigger");
+  component.textContent = "This help also appears when the trigger receives keyboard focus.";
+  document.body.append(button, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To anchor the overlay to an element, set `anchor` to its CSS selector.
+- To adjust the gap between the overlay and its anchor, set `offset` to the desired offset.
+- To open the tooltip, add the boolean `open` attribute.
+- To include the outside-click state in the toggle event, add the boolean `outside-click` attribute.
+- To position the overlay relative to its anchor, set `placement` to the desired placement.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To close the tooltip, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -74,7 +109,7 @@ import
   import "/path/to/components/tooltip/tooltip.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/tooltip/tooltip.js";
   ```
@@ -83,33 +118,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Hover over or focus the trigger to reveal the contextual help.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Links and scrollable content
-: Move from the trigger into the tooltip, scroll the long guide and follow its links. Try keyboard focus and <kbd>Escape</kbd>, then leave both areas to observe the delayed closure.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/tooltip/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

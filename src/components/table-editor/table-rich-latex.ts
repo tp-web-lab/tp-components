@@ -511,6 +511,7 @@ export function tableRichLatex(
 		if (
 			node instanceof HTMLElement &&
 			node.id &&
+			!node.localName.includes("-") &&
 			!["span", "img"].includes(node.localName)
 		) {
 			if (options.document && /^h[1-6]$/.test(node.localName))

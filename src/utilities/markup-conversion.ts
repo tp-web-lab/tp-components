@@ -313,6 +313,7 @@ export function htmlToMarkup(
 	}
 
 	if (
+		html.includes("data-tp-draft-generated") ||
 		html.includes("data-tp-equanum-generated") ||
 		html.includes("data-tp-theorem-generated") ||
 		html.includes("data-tp-bibtex-generated") ||
@@ -327,8 +328,12 @@ export function htmlToMarkup(
 		const clean = document.createElement("template");
 		clean.innerHTML = referenceSourceHtml(html);
 		stripTheoremPresentation(clean.content);
+		for (const source of clean.content.querySelectorAll(
+			"tp-draft > [data-tp-draft-source]",
+		))
+			source.replaceWith(...source.childNodes);
 		for (const n of clean.content.querySelectorAll(
-			"[data-tp-equanum-generated]",
+			"tp-draft > [data-tp-draft-generated], [data-tp-equanum-generated]",
 		))
 			n.remove();
 		cleanReferenceMarkup(clean.content);

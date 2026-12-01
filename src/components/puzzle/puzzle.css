@@ -1,3 +1,9 @@
+:where(:root) {
+  --tp-puzzle-clock-size: 0.85rem;
+  --tp-puzzle-game-icon-size: 2em;
+  --tp-puzzle-menu-offset: 2px;
+}
+
 tp-puzzle { display: block; max-inline-size: 100%; color: var(--tp-color-text, #242c33); }
 tp-puzzle .tp-puzzle-ui { padding: 1rem; border: 1px solid var(--tp-neutral-border-normal, #ccc); border-radius: .75rem; background: var(--tp-color-background, #fff); }
 tp-puzzle .tp-puzzle-toolbar { display: flex; flex-wrap: wrap; gap: .4rem; }

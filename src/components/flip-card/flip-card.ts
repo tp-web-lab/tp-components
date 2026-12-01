@@ -16,7 +16,7 @@
 
 import style from "./flip-card.css?inline";
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 type FlipCardSide = "recto" | "verso";
 type FlipCardBlockPosition = "top" | "bottom" | "none";
@@ -51,12 +51,15 @@ const FLIP_CARD_SIDES: FlipCardSide[] = ["recto", "verso"];
  * </dl>
  * </tp-flip-card>
  */
-export class TpFlipCard extends TpBase {
-	private static readonly styleId = "tp-flip-card-styles";
+export class TpFlipCard extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-flip-card-styles",
+		cssText: style,
+	};
 
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"disabled",
 			"flipped",
 			"button-position",
@@ -89,11 +92,10 @@ export class TpFlipCard extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpFlipCard.styleId, style);
 		this.classList.add("tp-flip-card");
 
 		if (this.dataset.tpFlipCardRendered !== "true") {
-			this.renderFromDefinitionList();
+			this.render();
 		}
 
 		this.syncState();
@@ -121,7 +123,7 @@ export class TpFlipCard extends TpBase {
 		return this.flipped;
 	}
 
-	private renderFromDefinitionList(): void {
+	protected override render(): void {
 		const definitionList = Array.from(this.children).find(
 			(child): child is HTMLDListElement => child.tagName === "DL",
 		);

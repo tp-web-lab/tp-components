@@ -1,7 +1,7 @@
 tp-graph-dfa { display: block; }
 .tp-dfa-state.is-active { fill: var(--tp-success-fill-softer, #dcfce7); stroke: var(--tp-success-stroke-mid, #16a34a); stroke-width: 4; }
-.tp-dfa-accepting { fill: none; stroke: var(--tp-graph-node-stroke, var(--tp-brand-stroke-mid, #5268d8)); stroke-width: 2; pointer-events: none; vector-effect: non-scaling-stroke; }
-.tp-dfa-initial-arrow { fill: none; stroke: var(--tp-graph-edge-color, currentColor); stroke-width: 2; pointer-events: none; vector-effect: non-scaling-stroke; }
+.tp-dfa-accepting { fill: none; stroke: var(--tp-graph-editor-node-stroke, var(--tp-brand-stroke-mid, #5268d8)); stroke-width: 2; pointer-events: none; vector-effect: non-scaling-stroke; }
+.tp-dfa-initial-arrow { fill: none; stroke: var(--tp-graph-editor-edge-color, currentColor); stroke-width: 2; pointer-events: none; vector-effect: non-scaling-stroke; }
 .tp-graph-edge .tp-graph-edge-line { transition: stroke .2s, stroke-width .2s; stroke-linecap: round; }
 .tp-graph-edge.is-active .tp-graph-edge-line { stroke: var(--tp-success-stroke-mid, #16a34a); stroke-width: 4; }
 .tp-dfa-word-label { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; }

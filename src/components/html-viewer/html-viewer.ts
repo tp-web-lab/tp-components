@@ -32,14 +32,21 @@
  * @tp-dependency tp-switcher
  * @summary Switches between horizontal and vertical layouts based on available space.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
+import type { TpComponentStyle } from "../base/base.js";
 import type {
 	MarkupViewerExample,
 	MarkupViewerMode,
@@ -836,6 +843,25 @@ ${normalized}
 </html>`;
 }
 
+/** Reads the named HTML fragments without applying viewer-specific formatting. */
+export function extractHtmlExamples(source: string) {
+	const parser = new DOMParser();
+	const doc = parser.parseFromString(source, "text/html");
+	const template = doc.body.querySelector<HTMLTemplateElement>(
+		":scope > tp-html-viewer:only-child > template",
+	);
+	const root = template?.content ?? doc.body;
+
+	return Array.from(root.querySelectorAll<HTMLElement>('div[role="example"]'))
+		.filter((example) => !template || example.parentNode === root)
+		.map((example, index) => ({
+			label:
+				example.getAttribute("label")?.trim() || `Example ${String(index + 1)}`,
+			source: dedent(example.innerHTML),
+			description: example.dataset.description?.trim(),
+		}));
+}
+
 /**
  * Reads `role="example"` blocks from an HTML fixture.
  *
@@ -853,16 +879,9 @@ function readExamples(
 		const sanitized = sanitizeViewerSource(value);
 		return loadTpComponents ? preferTpLoaderImport(sanitized) : sanitized;
 	};
-	const parser = new DOMParser();
-	const doc = parser.parseFromString(source, "text/html");
-	const root = doc.body;
-
-	const examples = Array.from(
-		root.querySelectorAll<HTMLElement>('div[role="example"]'),
-	).map((example, index) => ({
-		label:
-			example.getAttribute("label")?.trim() || `Example ${String(index + 1)}`,
-		source: prepareSource(example.innerHTML),
+	const examples = extractHtmlExamples(source).map((example) => ({
+		...example,
+		source: prepareSource(example.source),
 		context,
 	}));
 
@@ -881,6 +900,9 @@ function readExamples(
  *
  * @summary Provides an interactive HTML viewer with editable source, live rendering, and DOM inspection.
  * @tagname tp-html-viewer
+ * @cssprop [--tp-html-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-html-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-html-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @attr {boolean} allow-script = false - Allows executable scripts in the rendered example.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {boolean} no-loader = false - Disables automatic tp-loader injection when the example manages its own imports.
@@ -899,6 +921,11 @@ export class TpHtmlViewer extends TpMarkupViewer<
 	HtmlViewerMode,
 	HtmlViewerContext
 > {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	public static override get observedAttributes(): string[] {
 		return [...TpMarkupViewer.observedAttributes, "allow-script", "no-loader"];
 	}
@@ -935,15 +962,10 @@ export class TpHtmlViewer extends TpMarkupViewer<
 	}
 
 	protected override connectedCallback(): void {
-		if (
-			this.initialInlineExample === null &&
-			this.overrideSource === null &&
-			this.src.trim() === ""
-		) {
+		if (this.initialInlineExample === null && this.overrideSource === null) {
 			this.initialInlineExample = this.readInlineSource();
 		}
 		super.connectedCallback();
-		this.ensureGlobalStyle(STYLE_ID, style);
 	}
 
 	protected override async loadExamples(): Promise<HtmlViewerExample[]> {
@@ -967,7 +989,7 @@ export class TpHtmlViewer extends TpMarkupViewer<
 
 	protected readInlineSource(): HtmlViewerExample {
 		const script = this.querySelector(
-			':scope > script:is([type="tp/html"], [type="tp/html-viewer"])',
+			componentScriptSelector(this, "tp/html", "tp/html-viewer"),
 		);
 		const template = this.querySelector(":scope > template");
 		const source =
@@ -1030,7 +1052,9 @@ export class TpHtmlViewer extends TpMarkupViewer<
 		const rawSrc = this.src.trim();
 		if (rawSrc !== "") {
 			const sourceUrl = resolveComponentSourceUrl(this, rawSrc);
-			const response = await fetch(sourceUrl.href, { cache: "no-store" });
+			const response = await fetchSourceFile(sourceUrl.href, {
+				cache: "no-store",
+			});
 			if (!response.ok) {
 				throw new Error(
 					`Unable to load HTML file: ${sourceUrl.pathname} (${String(response.status)})`,

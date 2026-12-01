@@ -1,7 +1,7 @@
 {
   "tagname": "tp-spreadsheet-editor",
   "classname": "TpSpreadsheetEditor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an editable spreadsheet with Excel-style formulas, file import and export, cell selection and resizable columns.",
   "examples": [
     {
@@ -99,6 +99,11 @@
       "description": "Returns a row-by-row copy of raw cell strings, including formulas rather than calculated results."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importFile(file: File): Promise<void>",
       "inherited": false,
       "description": "Loads CSV, JSON or the first XLSX sheet into the editor, records undo state and emits tp-spreadsheet-editor-import. Resolves after application; unsupported or invalid files reject."
@@ -182,7 +187,23 @@
       "detail": "{ action: \"insert-row\" | \"delete-row\" | \"insert-column\" | \"delete-column\"; index: number; rows: number; columns: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-spreadsheet-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -203,6 +224,10 @@
     {
       "name": "tp-fullscreen",
       "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
     },
     {
       "name": "tp-icon-button",

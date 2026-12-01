@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { TpBase, type TpComponentStyle } from "../base/base.js";
 import style from "./note.css?inline";
 /**
  * The custom `<tp-note>` element defines a hidden HTML note for reference tooltips and generated lists.
@@ -24,15 +24,16 @@ import style from "./note.css?inline";
  * </div>
  */
 export class TpNote extends TpBase {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-note-styles",
+		cssText: style,
+	};
+
 	public get ref(): string {
 		return this.getAttribute("ref") ?? "";
 	}
 	public set ref(value: string) {
 		this.setAttribute("ref", value);
-	}
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle("tp-note-styles", style);
 	}
 }
 if (!customElements.get("tp-note")) customElements.define("tp-note", TpNote);

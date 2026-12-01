@@ -48,7 +48,7 @@ test("the code-editor help explains every palette command and distinguishes full
   commands.forEach(command => assert.ok(doc.includes(`Palette: ${command}`), command));
   assert.match(doc, /Copy the entire editor content/);
   assert.match(doc, /Copies the current selection/);
-  assert.match(doc, /\| <kbd>F1<\/kbd> \| Opens or closes the toolbar/);
+  assert.match(doc, /<kbd>F2<\/kbd> \| Show or hide the editor while the toolbar is visible/);
 });
 
 test("keyboard tables mark named keys and shortcut symbols with kbd", () => {

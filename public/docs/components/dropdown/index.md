@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="dropdown" library="components" size="1.25em"></tp-icon> Dropdown
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-dropdown>` element displays an anchored dropdown menu.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-dropdown>` element displays an anchored dropdown menu.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,76 @@ The custom `<tp-dropdown>` element displays an anchored dropdown menu.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-dropdown></tp-dropdown>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/dropdown/dropdown.js";
+
+  const button = document.createElement("button");
+  button.setAttribute("id", "intro-dropdown-trigger");
+  button.textContent = "Options";
+  const component = document.createElement("tp-dropdown");
+  component.setAttribute("anchor", "#intro-dropdown-trigger");
+  component.setAttribute("outside-click", "");
+  const ul = document.createElement("ul");
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.setAttribute("href", "/#/components/button/index.md");
+  a.textContent = "Buttons";
+  li.append(a);
+  ul.append(li);
+  const li2 = document.createElement("li");
+  const a2 = document.createElement("a");
+  a2.setAttribute("href", "/#/components/tree/index.md");
+  a2.textContent = "Trees";
+  li2.append(a2);
+  ul.append(li2);
+  component.append(ul);
+  document.body.append(button, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To anchor the overlay to an element, set `anchor` to its CSS selector.
+- To adjust the gap between the overlay and its anchor, set `offset` to the desired offset.
+- To open the dropdown, add the boolean `open` attribute.
+- To close the dropdown when the user clicks outside it, add the boolean `outside-click` attribute.
+- To position the overlay relative to its anchor, set `placement` to the desired placement.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To activate an item or toggle its submenu, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To close the menu, press <kbd>Escape</kbd>.
+- To focus the next menu item, press <kbd>ArrowDown</kbd>.
+- To focus the previous menu item, press <kbd>ArrowUp</kbd>.
+- To open the focused submenu, press <kbd>ArrowRight</kbd>.
+- To return to the parent menu, press <kbd>ArrowLeft</kbd>.
+- To focus the first menu item, press <kbd>Home</kbd>.
+- To focus the last menu item, press <kbd>End</kbd>.
 
 ### Authoring
 
@@ -68,7 +124,7 @@ import
   import "/path/to/components/dropdown/dropdown.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/dropdown/dropdown.js";
   ```
@@ -77,30 +133,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Open the dropdown and choose one of its documentation links.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/dropdown/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

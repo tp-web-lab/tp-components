@@ -94,6 +94,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
@@ -104,7 +108,7 @@ import {
 	gameActivity,
 	mountLegacyGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
 import style from "./crossword.css?inline";
 
@@ -113,6 +117,11 @@ import style from "./crossword.css?inline";
  *
  * @summary Displays an interactive crossword puzzle.
  * @tagname tp-crossword
+ * @cssprop [--tp-crossword-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-crossword-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
+ * @cssprop --tp-game-symbol-font-size Font size of the symbols inside game cells.
+ * @cssprop --tp-game-symbol-font-weight Font weight of the symbols inside game cells.
  *
  * @attr {string} data-crossword-puzzle = "" - Crossword puzzle definition.
  * @attr {string} data-crossword-silent = false - Enables silent mode when set to `true`.
@@ -127,11 +136,12 @@ import style from "./crossword.css?inline";
  *   </dl>
  * </tp-crossword>
  */
-export class TpCrossword extends TpBase {
-	/**
-	 * Global stylesheet identifier injected once per document.
-	 */
-	private static readonly styleId = "tp-crossword-styles";
+export class TpCrossword extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-crossword-styles",
+		cssText: style,
+	};
+
 	/**
 	 * Core puzzle engine managing game logic and word tracking.
 	 * @private
@@ -199,7 +209,6 @@ export class TpCrossword extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpCrossword.styleId, style);
 		this.classList.add("tp-crossword");
 		try {
 			// Check for data attribute or silent attribute (set by extension or user)
@@ -325,7 +334,7 @@ export class TpCrossword extends TpBase {
 	 *
 	 * @private
 	 */
-	private render(): void {
+	protected override render(): void {
 		this.innerHTML = `
       <div class="tp-crossword-container">
         <div class="tp-crossword-header">

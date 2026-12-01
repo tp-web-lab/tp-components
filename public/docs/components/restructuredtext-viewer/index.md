@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="restructuredtext-viewer" library="components" size="1.25em"></tp-icon> reStructuredText viewer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-restructuredtext-viewer>` element provides an interactive reStructuredText viewer with editable source and parser outputs.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -30,12 +22,6 @@ The custom `<tp-restructuredtext-viewer>` element provides an interactive reStru
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -44,10 +30,6 @@ The custom `<tp-restructuredtext-viewer>` element provides an interactive reStru
 <!-- -->
 ## Usage
 
-### External source (`src`)
-
-`src` accepts the URL of an external source file, or comma-separated URLs of example files. The viewer loads these examples into its source editor and renders them with its markup parser. The default is an empty string.
-
 ### Initial content
 
 ::: tp-tabs
@@ -55,6 +37,9 @@ no content
 : ```html
   <tp-restructuredtext-viewer></tp-restructuredtext-viewer>
   ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
 
 internal script
 : ```html
@@ -99,6 +84,8 @@ internal script
   </tp-restructuredtext-viewer>
   ```
 
+  The component also accepts `tp/restructuredtext-viewer` and `tp/tp-restructuredtext-viewer`.
+
 external file
 : ```html
   <tp-restructuredtext-viewer src="./example.rst"></tp-restructuredtext-viewer>
@@ -113,7 +100,41 @@ external file
     src="./introduction.rst, ./tables.rst"
   ></tp-restructuredtext-viewer>
   ```
+
+Javascript API
+: ```js
+  import "/components/restructuredtext-viewer/restructuredtext-viewer.js";
+
+  const component = document.createElement("tp-restructuredtext-viewer");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/restructuredtext");
+  script.textContent = "Live reStructuredText\n=====================\n\nEdit this source and select **Run**.\n\n* First item\n* Second item";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To run standard Python doctest blocks in rendered output, add the boolean `doctest` attribute.
+- To open the compact viewer, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To show the source alongside the rendered output on load, add the boolean `show-code` attribute.
+- To load reStructuredText examples, set `src` to one URL or a comma-separated list of URLs.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### External source (`src`)
+
+`src` accepts the URL of an external source file, or comma-separated URLs of example files. The viewer loads these examples into its source editor and renders them with its markup parser. The default is an empty string.
 
 ### Lite viewer
 
@@ -178,7 +199,7 @@ import
   import "/path/to/components/restructuredtext-viewer/restructuredtext-viewer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/restructuredtext-viewer/restructuredtext-viewer.js";
   ```
@@ -187,36 +208,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the rendered output of the supplied restructuredtext example and open the source panel to compare it with the code.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Multiple examples
-: Switch between the named examples and compare their source and rendered output.
-
-Compare presentation modes
-: Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) from the editor to update only that viewer.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/restructuredtext-viewer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -262,6 +255,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-switcher
 @summary Switches between horizontal and vertical layouts based on available space.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
@@ -272,6 +269,12 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-object-tree>`](#/components/object-tree/index.md) : Specialized tree for inspecting JavaScript values.
 - [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) : reStructuredText rendering component.
 - [`<tp-switcher>`](#/components/switcher/index.md) : Switches between horizontal and vertical layouts based on available space.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
 
 ### External
 

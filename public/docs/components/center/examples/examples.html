@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-center" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Resize the available area and observe how the content remains centered.">
       <tp-center intrinsic="">
             <tp-box>Centered content</tp-box>
           </tp-center>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/center/center.js";
@@ -27,7 +27,7 @@
       </script>
     </div>
 
-    <div role="example" label="Constrained region">
+    <div role="example" label="Constrained region" data-description="Compare the same text in two visibly outlined containers with centered regions limited to 18rem and 36rem. The narrower region wraps onto more lines; resize the preview to see both regions adapt to the available width.">
       <p>Compare the two centered regions: the narrow region wraps the same text onto more lines. Resize the preview to see both regions shrink when less space is available.</p>
       <tp-stack>
       <tp-box><p><strong>Maximum width: 18rem</strong></p><tp-center max-inline-size="18rem"><tp-box invert="">The same text appears in both regions. The maximum width controls the width of the region, not the alignment of its text. Equal space on either side keeps the region centered.</tp-box></tp-center></tp-box>

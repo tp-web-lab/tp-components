@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-markup-single-page" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the rendered markup document. The toolbar is hidden unless explicitly enabled.">
       <tp-markup-single-page>
         <script type="tp/markdown">
       ## A short guide
@@ -15,7 +15,7 @@
       </tp-markup-single-page>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/markup-single-page/markup-single-page.js";
 
@@ -35,7 +35,7 @@
       </script>
     </div>
 
-    <div role="example" label="Toolbar controls">
+    <div role="example" label="Toolbar controls" data-description="Compare the complete toolbar with a selection of Code, Calculator and Theme. Open a drawer or change the appearance without replacing the document.">
       <h3>Complete toolbar</h3>
       <tp-markup-single-page toolbar=""><script type="tp/markdown">## Reading tools
       Open the source, calculator or annotations; try the color and theme controls.</script></tp-markup-single-page>

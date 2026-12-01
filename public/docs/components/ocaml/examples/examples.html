@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-ocaml" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Wait for the OCaml engine to load, then run the prefilled expression.">
       <tp-ocaml query="square 7;;">
         <script type="tp/ocaml">
           let square x = x * x;;
@@ -8,7 +8,7 @@
       </tp-ocaml>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/ocaml/ocaml.js";
 
@@ -29,7 +29,7 @@
       </script>
     </div>
 
-    <div role="example" label="DOM elements and click events">
+    <div role="example" label="DOM elements and click events" data-description="Run setup_dom (), then click the generated button. Its callback updates the paragraph and prints a message.">
       <script type="module">
         import "/components/button/button.js";
         import "/components/ocaml/ocaml.js";
@@ -60,11 +60,11 @@
       <div id="ocaml-dom-demo" aria-live="polite"></div>
     </div>
 
-    <div role="example" label="Type errors and recovery">
+    <div role="example" label="Type errors and recovery" data-description="Run to see an OCaml type error, then enter square 7;; and run again. Earlier definitions remain available.">
       <tp-ocaml query='1 + "wrong";;'><script type="tp/ocaml">let square x = x * x;;</script></tp-ocaml>
     </div>
 
-    <div role="example" label="Lists and pattern matching">
+    <div role="example" label="Lists and pattern matching" data-description="Run the expression to pattern-match optional values and return a typed list of strings.">
       <tp-ocaml query="List.map describe [Some 3; None; Some 7];;">
         <script type="tp/ocaml">
           let describe = function
@@ -74,11 +74,11 @@
       </tp-ocaml>
     </div>
 
-    <div role="example" label="External OCaml file">
+    <div role="example" label="External OCaml file" data-description="Load a .ml source file, then run square 9;; to obtain 81.">
       <tp-ocaml src="/docs/components/ocaml/examples/functions.ml" query="square 9;;"></tp-ocaml>
     </div>
 
-    <div role="example" label="Presentation modes and automatic reload">
+    <div role="example" label="Presentation modes and automatic reload" data-description="Compare default, lite and simple using the same program. Run the query to obtain 10, edit the source to return 20, then use Run or Return in the query field. Only a changed program displays “> Program reloaded.”; run again without editing to keep the session.">
       <p>Each interpreter has its own session. Default and lite show the normal controls; simple opens the editor and hides the header and welcome information. Its query buttons are hidden.</p>
       <p>In default and lite, open Edit source. Run the prefilled query to obtain 10. Change 10 to 20 in the source, then click Run or press Return in the query field. In simple, use Return in the query field. Shift+Return works too.</p>
       <p>The result becomes 20 and “> Program reloaded.” appears before the query. Run again without editing: the result remains 20, with no new reload message. Merely editing the source does not execute it.</p>
@@ -102,7 +102,7 @@
       </tp-ocaml>
     </div>
 
-    <div role="example" label="Execution trace drawer">
+    <div role="example" label="Execution trace drawer" data-description="Enable tracer and open Trace execution to record the current program and query in a drawer initially 75% wide. Edit factorial or its argument and reopen the drawer; the recording is independent of the interpreter session.">
       <tp-ocaml tracer filename="factorial.ml" query="print_int (factorial 5);;">
         <script type="tp/ocaml">
           let rec factorial n =

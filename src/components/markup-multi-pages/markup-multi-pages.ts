@@ -1,5 +1,7 @@
 import { DocumentHistory } from "../../utilities/document-history.js";
+import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import "../global-listof/global-listof.js";
 import {
 	clearGlobalListCache,
@@ -96,7 +98,7 @@ import {
 
 import "../button/button.js";
 import "../icon/icon.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { observeCurrentSidebarPage } from "../markup-multi-pages/sidebar-current.js";
 import sidebarToolsStyle from "../markup-multi-pages/sidebar-tools.css?inline";
 import {
@@ -122,9 +124,9 @@ import "../fullscreen/fullscreen.js";
 import "../screen/screen.js";
 import "../theme/theme.js";
 import "../tree/tree.js";
-import "../splitter/splitter.js";
 import { resolveTextDirection } from "../../utilities/text-direction.js";
 import markdownStyle from "../markdown/markdown.css?inline";
+import { initialSplitterPosition } from "../splitter/splitter.js";
 import type { TpTree } from "../tree/tree.js";
 import style from "./markup-multi-pages.css?inline";
 import type {
@@ -177,6 +179,10 @@ function highlightRestructuredTextSource(source: string): string {
  *
  * @summary Presents documents in multiple markup languages with navigation between pages.
  * @tagname tp-markup-multi-pages
+ * @cssprop [--tp-markup-multi-pages-sidebar-level=2] Initial expansion depth of the sidebar tree.
+ * @cssprop [--tp-markup-multi-pages-sidebar-position=20%] Initial sidebar width as a percentage of the document layout.
+ * @cssprop [--tp-markup-multi-pages-brand=tp-default] Legacy brand preset name reflected from the brand attribute.
+ * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing the sidebar, cover and linked documents. The component selects the corresponding HTML, Markdown, AsciiDoc or reStructuredText files.
  * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
@@ -185,11 +191,16 @@ function highlightRestructuredTextSource(source: string): string {
  * @attr {TpMarkupMultiPagesTheme} theme = "" - Legacy light, dark or auto property. Attribute-driven styling is currently inactive; use the toolbar theme control.
  * @attr {string} brand = "tp-default" - Legacy brand preset property, such as tp-default. Attribute-driven styling is currently inactive; use the toolbar color control.
  *  @cssprop [--tp-markup-multi-pages-sidebar-width=12rem] Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter.
- * @event tp-global-pages-change Emitted after the sidebar links are refreshed and the global list cache is cleared. Read getGlobalListPages() for the current page list.
+ * @event tp-markup-multi-pages-page-list-change Emitted after the sidebar links are refreshed and the global list cache is cleared. Read getGlobalListPages() for the current page list.
  * @example
  * <tp-markup-multi-pages repository="/docs/components/markup-multi-pages/docs"></tp-markup-multi-pages>
  */
-export class TpMarkupMultiPages extends TpBase {
+export class TpMarkupMultiPages extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: STYLE_ID, cssText: style },
+		{ id: "tp-multi-pages-sidebar-tools", cssText: sidebarToolsStyle },
+	];
+
 	private toggleMenuAction: () => void | Promise<void> = () => {};
 
 	private navigationHistory?: DocumentHistory;
@@ -242,13 +253,11 @@ export class TpMarkupMultiPages extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.classList.add("tp-markup-multi-pages-host");
-		this.ensureGlobalStyle(STYLE_ID, style);
-		this.ensureGlobalStyle("tp-multi-pages-sidebar-tools", sidebarToolsStyle);
 		if (this.hasAttribute("data-tp-prerendered")) {
 			this.ensureGlobalStyle("tp-markdown-styles", markdownStyle);
 		}
 		if (!this.shellRendered) {
-			this.renderShell();
+			this.render();
 			this.stopOrientationObserver?.();
 			this.stopOrientationObserver = observeMultiPagesOrientation(this);
 			this.shellRendered = true;
@@ -517,7 +526,7 @@ export class TpMarkupMultiPages extends TpBase {
 		await this.navigate(initialHref);
 	}
 
-	private renderShell(): void {
+	protected override render(): void {
 		this.innerHTML = `
       <div class="tp-markup-multi-pages-root">
         <tp-toolbar class="tp-markup-multi-pages-toolbar" orientation="horizontal" placement="top">
@@ -534,7 +543,7 @@ export class TpMarkupMultiPages extends TpBase {
           <tp-screen section="end"></tp-screen>
           <tp-fullscreen section="end"></tp-fullscreen>
         </tp-toolbar>
-        <tp-splitter class="tp-markup-multi-pages" axis="horizontal" position="20%" storage-key="tp-markup-multi-pages-sidebar">
+        <tp-splitter class="tp-markup-multi-pages" axis="horizontal" position="${initialSplitterPosition(this, "--tp-markup-multi-pages-sidebar-position", "20%")}" storage-key="tp-markup-multi-pages-sidebar">
           <dl>
             <dt>start</dt>
             <dd class="tp-markup-multi-pages-sidebar-panel">
@@ -653,7 +662,9 @@ export class TpMarkupMultiPages extends TpBase {
 		this.wrapSidebarListWithTree(this.sidebarElement);
 		this.rewriteSidebarLinks(this.sidebarElement);
 		clearGlobalListCache(this);
-		this.dispatchEvent(new CustomEvent("tp-global-pages-change"));
+		this.dispatchEvent(
+			new CustomEvent("tp-markup-multi-pages-page-list-change"),
+		);
 	}
 
 	private wrapSidebarListWithTree(root: HTMLElement): void {
@@ -688,7 +699,15 @@ export class TpMarkupMultiPages extends TpBase {
 		const tree = document.createElement("tp-tree");
 		tree.className = "tp-markup-multi-pages-sidebar-tree";
 		tree.setAttribute("guides", "");
-		tree.setAttribute("level", "2");
+		tree.setAttribute(
+			"level",
+			initialIntegerAttribute(
+				this,
+				"--tp-markup-multi-pages-sidebar-level",
+				2,
+				0,
+			),
+		);
 		this.configureSidebarTree(tree);
 		for (const list of topLevelLists) {
 			tree.append(list);
@@ -1332,29 +1351,27 @@ export class TpMarkupMultiPages extends TpBase {
 			return null;
 		}
 
-		const nav = document.createElement("nav");
-		nav.className = "tp-markup-multi-pages-page-nav";
-		nav.setAttribute("aria-label", "Page navigation");
-		nav.dataset.helpGroup = "Bottom of page";
-		nav.dataset.helpOwner = this.localName;
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.className = "tp-markup-multi-pages-page-nav tp-toolbar-embedded";
+		toolbar.setAttribute("placement", "bottom");
+		toolbar.setAttribute("role", "navigation");
+		toolbar.setAttribute("aria-label", "Page navigation");
+		toolbar.dataset.helpGroup = "Bottom of page";
+		toolbar.dataset.helpOwner = this.localName;
 
-		nav.append(
-			this.createPageNavigationLink(previous, "previous"),
-			this.createPageNavigationTopButton(current),
-			this.createPageNavigationLink(next, "next"),
-		);
+		if (previous)
+			toolbar.append(this.createPageNavigationLink(previous, "previous"));
+		toolbar.append(this.createPageNavigationTopButton(current));
+		if (next) toolbar.append(this.createPageNavigationLink(next, "next"));
 
-		return nav;
+		return toolbar;
 	}
 
 	private createPageNavigationTopButton(
 		page: TpMarkupMultiPagesPageLink,
 	): HTMLElement {
-		const wrapper = document.createElement("span");
-		wrapper.className =
-			"tp-markup-multi-pages-page-nav-item tp-markup-multi-pages-page-nav-top";
-
 		const button = document.createElement("tp-button");
+		button.setAttribute("section", "center");
 		button.setAttribute("type", "button");
 		button.setAttribute("outlined", "");
 		button.setAttribute("variant", "brand");
@@ -1371,23 +1388,15 @@ export class TpMarkupMultiPages extends TpBase {
 		icon.setAttribute("name", "top");
 		icon.setAttribute("aria-hidden", "true");
 		button.append(icon, ` ${page.title}`);
-		wrapper.append(button);
-		return wrapper;
+		return button;
 	}
 
 	private createPageNavigationLink(
-		page: TpMarkupMultiPagesPageLink | null,
+		page: TpMarkupMultiPagesPageLink,
 		direction: "previous" | "next",
 	): HTMLElement {
-		const wrapper = document.createElement("span");
-		wrapper.className = `tp-markup-multi-pages-page-nav-item tp-markup-multi-pages-page-nav-${direction}`;
-
-		if (page === null) {
-			wrapper.setAttribute("aria-hidden", "true");
-			return wrapper;
-		}
-
 		const link = document.createElement("tp-button");
+		link.setAttribute("section", direction === "previous" ? "start" : "end");
 		link.setAttribute("outlined", "");
 		link.setAttribute("variant", "brand");
 		link.setAttribute("href", `#/${this.stripRepository(page.href)}`);
@@ -1405,8 +1414,7 @@ export class TpMarkupMultiPages extends TpBase {
 		icon.setAttribute("aria-hidden", "true");
 		if (direction === "previous") link.append(icon, ` ${page.title}`);
 		else link.append(`${page.title} `, icon);
-		wrapper.append(link);
-		return wrapper;
+		return link;
 	}
 
 	private rewriteSidebarLinks(root: ParentNode): void {
@@ -1598,7 +1606,7 @@ export class TpMarkupMultiPages extends TpBase {
 
 	private async fetchText(href: string): Promise<string | null> {
 		try {
-			const response = await fetch(href, { cache: "no-store" });
+			const response = await fetchSourceFile(href, { cache: "no-store" });
 			if (!response.ok) return null;
 			const source = await response.text();
 			if (this.isHtmlFallbackResponse(href, response, source)) return null;

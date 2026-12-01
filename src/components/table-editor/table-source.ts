@@ -1,3 +1,4 @@
+import { fetchSourceFile } from "../../utilities/source-file.js";
 /** Loads markup as an inert table; no component runtimes or source scripts execute. */
 export async function loadTableSource(
 	url: URL,
@@ -24,7 +25,7 @@ export async function loadTableSource(
 		throw new Error(
 			"Unsupported table file extension. Use html, md, adoc, tex, latex, rst, csv, json or xlsx.",
 		);
-	const response = await fetch(url.href, { signal });
+	const response = await fetchSourceFile(url.href, { signal });
 	if (!response.ok)
 		throw new Error(`Unable to load table (${response.status}).`);
 	const source =

@@ -70,3 +70,21 @@ tp-toc a {
 tp-toc a:hover {
   text-decoration: underline;
 }
+
+/* Let the example use the full line once it is below the floated contents. */
+.tp-component-doc-introduction {
+  display: flow-root;
+}
+
+.tp-component-doc-introduction > tp-toc[data-position='end'] {
+  inline-size: fit-content;
+  max-inline-size: min(18rem, 35%);
+  margin-block-end: 0;
+  overflow-wrap: anywhere;
+}
+
+.tp-component-doc-demonstration {
+  display: flow-root;
+  contain: inline-size;
+  overflow-x: auto;
+}

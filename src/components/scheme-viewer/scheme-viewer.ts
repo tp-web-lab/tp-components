@@ -16,6 +16,9 @@ import { TpSchemePlayground } from "../scheme-playground/scheme-playground.js";
  * The custom `<tp-scheme-viewer>` element displays and runs one Scheme example in a compact interface.
  *
  * @tagname tp-scheme-viewer
+ * @cssprop [--tp-scheme-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-scheme-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-scheme-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one Scheme example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or scheme source file to load.

@@ -1,13 +1,13 @@
 <tp-html-viewer label="tp-sidebar" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Resize the example to observe how the navigation and main content share the available space.">
       <tp-sidebar side-width="12rem" gap="1rem">
         <tp-box><h3>Navigation</h3><p>Overview</p><p>Examples</p></tp-box>
         <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>
       </tp-sidebar>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/sidebar/sidebar.js";

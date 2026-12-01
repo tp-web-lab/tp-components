@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="python-tracer" library="components" size="1.25em"></tp-icon> Python tracer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-python-tracer>` element records and replays Python execution with variables, call frames and object references.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-python-tracer src="/docs/components/python-tracer/examples/students.py"></tp-python-tracer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,6 +18,69 @@ The custom `<tp-python-tracer>` element records and replays Python execution wit
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-python-tracer></tp-python-tracer>
+  ```
+
+value attribute
+: ```html
+  <tp-python-tracer value="print(42)"></tp-python-tracer>
+  ```
+
+  Loading source initializes the editor without executing the program.
+
+internal script
+: ```html
+  <tp-python-tracer>
+    <script type="tp/python">
+      print(42)
+    </script>
+  </tp-python-tracer>
+  ```
+
+  Common indentation is removed while preserving the relative indentation of Python blocks.
+
+  The component also accepts `tp/python-tracer` and `tp/tp-python-tracer`.
+
+external file
+: ```html
+  <tp-python-tracer src="/docs/components/python-tracer/examples/caught-exception.py"></tp-python-tracer>
+  ```
+
+  Set `trace` to load a saved JSON recording in place of the source program. The first recorded step is displayed. The source URL is not fetched while `trace` is set. Removing it restores the source. Relative URLs resolve against the containing document.
+
+Javascript API
+: ```js
+  import "/components/python-tracer/python-tracer.js";
+
+  const component = document.createElement("tp-python-tracer");
+  component.setAttribute("src", "/docs/components/python-tracer/examples/students.py");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To supply the initial query, set `query` to the query text.
+- To load a Python program, set `src` to its URL.
+- To replay a saved recording, set `trace` to the URL of its JSON trace.
+- To supply Python source inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
 ### Expression-level stepping
 
 The Source panel highlights the evaluated subexpression, including expressions sharing a line. Next and Previous skip consecutive snapshots when the highlighted source, variables, call stack, objects and output are unchanged. Calls, mutations, results and errors remain visible; errors and the execution limit are never merged away.
@@ -39,12 +88,6 @@ The Source panel highlights the evaluated subexpression, including expressions s
 Python uses the executed instruction’s source position: the highlight identifies the operation about to execute. Compiler-folded constants may appear as a single expression. Internal operand stacks are not displayed.
 
 Saved traces retain these positions and grouped-step counts. Loading a trace applies the same grouping without running the program again. Older recordings without expression positions keep line highlighting. The recording limit counts internal events, before grouping.
-
-### Initial content
-
-Use `src` for a complete Python file, `value` for a source string, or an inline `<script type="tp/python">`. Inline scripts are dedented while preserving Python indentation. Loading source fills the editor without executing it.
-
-A nonempty `trace` loads a complete JSON recording and displays its first step. It takes precedence over `src`, `value` and the inline script; the source URL is not fetched. URLs resolve using the containing document's source location, as for other TP components. Changing an input attribute refreshes the content; removing `trace` falls back to the source.
 
 ### Toolbar and filename
 
@@ -137,7 +180,7 @@ import
   import "/path/to/components/python-tracer/python-tracer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/python-tracer/python-tracer.js";
   ```
@@ -148,69 +191,8 @@ bundler
 
 ### Interactive examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Load the Students Python program, record execution and navigate its variables and shared object references.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Subexpressions on one line
-: Record execution, then use Next and Previous to follow the two additions and their multiplication on the same source line. The output is 30; consecutive snapshots with unchanged highlighted source and visible state are grouped, including after Save trace and Load trace.
-
-Inline Python
-: Record factorial(5) from an inline script and compare the recursive call frames.
-
-Replay a saved trace
-: Navigate a saved Students recording without starting Python or fetching its source file.
-
-Save and reload
-: Save the full trace under a chosen filename, reload that JSON and navigate to the final output. The trace attribute takes precedence over src.
-
-Class and shared instance
-: Record Counter, follow value from 3 to 4 and check that counter and alias point to the same instance. The output is 4, 4, True.
-
-Inheritance and super
-: Follow StepCounter inheriting from Counter, super().__init__(value) and the overridden increment method calling super().increment(). Inspect self referring to the same instance in both classes; the output is 5, 7, True.
-
-References between instances
-: Record two linked Node instances. Inspect their next attributes, the two reciprocal arrows and alias pointing to the first node; the output is 2.
-
-Caught exception
-: Record execution, then step through the exception and its handler. Output continues with caught and done.
-
-Uncaught exception
-: Record execution and follow the exception from fail to the caller. The final event displays ValueError: test error; earlier steps remain available.
-
-Closure with nonlocal
-: Record execution and follow count from 0 to 1 to 2 in the retained make_counter frame. The two calls share the same captured variable and print 1 then 2.
-
-Nested lists and shared references
-: Record execution and inspect the three arrows from rows: the first and third point to the same shared list. Step through append(5) to see both references reflect the change, while the middle list stays unchanged.
-
-Nested calls and a separate query
-: Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.
-
-Constant expressions and intermediate values
-: Record execution and use Next to follow the highlighted operations and their Expression value: 8, 8, 16, 48, 3, 9, then 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running Python again.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/python-tracer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

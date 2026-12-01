@@ -32,7 +32,7 @@ import
   import "/path/to/components/${directory}/${directory}.js";
   \`\`\`
 
-bundler
+bundle
 : \`\`\`js
   import "@tp/tp-components/components/${directory}/${directory}.js";
   \`\`\`
@@ -42,7 +42,7 @@ bundler
 
 /** Synchronizes only Imports, preserving subsequent sections and authored prose. */
 export function syncImports(markdown, directory) {
-  const pattern = /^### Import(?:s|ing)[^\n]*\n[\s\S]*?(?=^#{1,3} |^<!-- -->|^<!-- tp-docgen:dependencies:start -->|^<!-- tp-docgen:typedoc:start -->|(?![\s\S]))/m;
+  const pattern = /^### Import(?:s|ing)[ \t]*\n[\s\S]*?(?=^#{1,3} |^<!-- -->|^<!-- tp-docgen:dependencies:start -->|^<!-- tp-docgen:typedoc:start -->|(?![\s\S]))/m;
   const heading = markdown.includes("<!-- tp-docgen:page-layout:v2 -->") ? "Importing" : "Imports";
   const block = `### ${heading}\n\n${imports(directory)}\n\n`;
   if (pattern.test(markdown)) return markdown.replace(pattern, (match, offset) =>

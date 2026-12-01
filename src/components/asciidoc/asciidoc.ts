@@ -1,6 +1,8 @@
 import { escapeAttributeWhitespace } from "@tp/tp-utilities";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { prepareAsciidocPivot } from "../../utilities/markup-asciidoc-pivot.js";
 import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/asciidoc
  * @summary Semantic AsciiDoc rendering component.
@@ -25,7 +27,7 @@ import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./asciidoc.css?inline";
 
 async function renderAdocViewers(
@@ -354,7 +356,12 @@ export async function renderAsciidocRuntimeIn(root: ParentNode): Promise<void> {
  *   </script>
  * </tp-asciidoc>
  */
-export class TpAsciidoc extends TpBase {
+export class TpAsciidoc extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	/** Attributes that trigger a new source load and conversion. */
 	public static get observedAttributes(): string[] {
 		return ["src"];
@@ -367,7 +374,7 @@ export class TpAsciidoc extends TpBase {
 	);
 	private renderToken = 0;
 	private readonly pendingVisibility = new DeferredVisibility(this, () => {
-		void this.renderAsciidoc();
+		void this.render();
 	});
 	private inlineSourceSnapshot = "";
 
@@ -376,13 +383,12 @@ export class TpAsciidoc extends TpBase {
 		this.classList.add("tp-asciidoc");
 		this.outputElement.className = "tp-asciidoc-output";
 		this.inlineSourceSnapshot = this.readInlineSource();
-		this.ensureGlobalStyle(STYLE_ID, style);
 		this.replaceChildren(this.outputElement);
 		this.mathObserver.observe(this.outputElement, {
 			childList: true,
 			subtree: true,
 		});
-		void this.renderAsciidoc();
+		void this.render();
 	}
 
 	/** Stops observing detached output and invalidates pending source requests. */
@@ -393,7 +399,7 @@ export class TpAsciidoc extends TpBase {
 	}
 
 	protected attributeChangedCallback(): void {
-		if (this.isConnected) void this.renderAsciidoc();
+		if (this.isConnected) void this.render();
 	}
 
 	/**
@@ -412,7 +418,7 @@ export class TpAsciidoc extends TpBase {
 		else this.setAttribute("src", value);
 	}
 
-	private async renderAsciidoc(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const token = ++this.renderToken;
 		await Promise.resolve();
 		if (token !== this.renderToken || !this.isConnected) return;
@@ -463,7 +469,9 @@ export class TpAsciidoc extends TpBase {
 		}
 
 		const currentUrl = resolveComponentSourceUrl(this, rawSrc);
-		const response = await fetch(currentUrl.href, { cache: "no-store" });
+		const response = await fetchSourceFile(currentUrl.href, {
+			cache: "no-store",
+		});
 		if (!response.ok) {
 			throw new Error(
 				`Unable to load AsciiDoc file: ${currentUrl.pathname} (${String(response.status)})`,
@@ -473,7 +481,9 @@ export class TpAsciidoc extends TpBase {
 	}
 
 	private readInlineSource(): string {
-		const script = this.querySelector(':scope > script[type="tp/asciidoc"]');
+		const script = this.querySelector(
+			componentScriptSelector(this, "tp/asciidoc"),
+		);
 		if (script instanceof HTMLScriptElement && script.textContent !== null) {
 			return dedentAsciidocSource(script.textContent);
 		}

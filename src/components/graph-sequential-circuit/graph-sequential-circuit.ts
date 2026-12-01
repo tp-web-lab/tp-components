@@ -8,8 +8,14 @@
  * @tp-dependency tp-graph-logical-circuit
  * @summary Interactive combinational logic circuit editor and simulator.
  */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
 // tp-docgen:dependencies:end
 
+import "../icon-button/icon-button.js";
+import type { TpComponentStyle } from "../base/base.js";
 import type {
 	TpGraphDocument,
 	TpGraphNode,
@@ -69,7 +75,7 @@ function memoryMarkup(
 }
 
 function clockMarkup(node: Readonly<TpGraphNode>, selected: boolean): string {
-	return `<circle r="22" class="tp-graph-shape tp-sequential-clock${selected ? " is-selected" : ""}" />
+	return `<circle r="22" class="tp-graph-shape tp-graph-sequential-circuit-clock${selected ? " is-selected" : ""}" />
     <path d="M-13 4H-5V-7H5V4H13" class="tp-sequential-clock-wave" />
     <text y="35" class="tp-graph-label" text-anchor="middle">${escapeXml(node.label ?? "Clock")}</text>`;
 }
@@ -241,20 +247,23 @@ export function evaluateSequentialCombinational(
  *
  * @summary Edits and simulates synchronous sequential logic circuits.
  * @tagname tp-graph-sequential-circuit
- *  @event tp-logic-toggle Emitted after an input node is toggled; id identifies the input, value is its new Boolean level, and graph contains the resulting snapshot.
- * @eventdetail tp-logic-toggle { id: string; value: boolean; graph: TpGraphDocument }
- * @event tp-logic-evaluate Emitted after combinational outputs are recomputed without advancing the clock; graph contains the resulting snapshot.
- * @eventdetail tp-logic-evaluate { graph: TpGraphDocument }
- * @event tp-sequential-clock Emitted after a clock cycle has updated memory and settled combinational outputs. values maps memory-element IDs to their new Boolean states.
- * @eventdetail tp-sequential-clock { values: Record<string, boolean>; graph: TpGraphDocument }
- * @event tp-sequential-reset Emitted after memory elements return to their initial states and the timeline is cleared; graph contains the reset snapshot.
- * @eventdetail tp-sequential-reset { graph: TpGraphDocument }
+ *  @event tp-graph-sequential-circuit-toggle Emitted after an input node is toggled; id identifies the input, value is its new Boolean level, and graph contains the resulting snapshot.
+ * @eventdetail tp-graph-sequential-circuit-toggle { id: string; value: boolean; graph: TpGraphDocument }
+ * @event tp-graph-sequential-circuit-evaluate Emitted after combinational outputs are recomputed without advancing the clock; graph contains the resulting snapshot.
+ * @eventdetail tp-graph-sequential-circuit-evaluate { graph: TpGraphDocument }
+ * @event tp-graph-sequential-circuit-clock Emitted after a clock cycle has updated memory and settled combinational outputs. values maps memory-element IDs to their new Boolean states.
+ * @eventdetail tp-graph-sequential-circuit-clock { values: Record<string, boolean>; graph: TpGraphDocument }
+ * @event tp-graph-sequential-circuit-reset Emitted after memory elements return to their initial states and the timeline is cleared; graph contains the reset snapshot.
+ * @eventdetail tp-graph-sequential-circuit-reset { graph: TpGraphDocument }
  * @example
  * <tp-graph-sequential-circuit id="sequential-counter" grid="" grid-size="20" message="Hubs distribute CLK, Q0, and Q1 along separate orthogonal lanes." src="/docs/components/graph-sequential-circuit/examples/two-bit-counter.json"></tp-graph-sequential-circuit>
  */
 export class TpGraphSequentialCircuit extends TpGraphLogicalCircuit {
-	private static readonly sequentialStyleId =
-		"tp-graph-sequential-circuit-styles";
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-graph-sequential-circuit-styles",
+		cssText: style,
+	};
+
 	private timer: number | null = null;
 	private timeline: SequentialSample[] = [];
 
@@ -353,7 +362,6 @@ export class TpGraphSequentialCircuit extends TpGraphLogicalCircuit {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpGraphSequentialCircuit.sequentialStyleId, style);
 		if (this.timeline.length === 0) {
 			this.recordSample(this.value, "Initial", false);
 			this.setGraph(this.value);
@@ -400,7 +408,7 @@ export class TpGraphSequentialCircuit extends TpGraphLogicalCircuit {
 		this.recordSample(result, node.label ?? node.id, false);
 		this.setGraph(result);
 		this.dispatchEvent(
-			new CustomEvent("tp-logic-toggle", {
+			new CustomEvent("tp-graph-sequential-circuit-toggle", {
 				bubbles: true,
 				detail: { id, value, graph: this.value },
 			}),
@@ -409,14 +417,14 @@ export class TpGraphSequentialCircuit extends TpGraphLogicalCircuit {
 	}
 
 	/**
-	 * @summary Recomputes combinational outputs without advancing the clock, records a timeline sample and emits tp-logic-evaluate.
+	 * @summary Recomputes combinational outputs without advancing the clock, records a timeline sample and emits tp-graph-sequential-circuit-evaluate.
 	 */
 	public override evaluate(): void {
 		const graph = evaluateSequentialCombinational(this.value);
 		this.recordSample(graph, "Evaluate", false);
 		this.setGraph(graph);
 		this.dispatchEvent(
-			new CustomEvent("tp-logic-evaluate", {
+			new CustomEvent("tp-graph-sequential-circuit-evaluate", {
 				bubbles: true,
 				detail: { graph: this.value },
 			}),
@@ -485,7 +493,7 @@ export class TpGraphSequentialCircuit extends TpGraphLogicalCircuit {
 		this.recordSample(settled, "Clock 0", false);
 		this.setGraph(settled);
 		this.dispatchEvent(
-			new CustomEvent("tp-sequential-clock", {
+			new CustomEvent("tp-graph-sequential-circuit-clock", {
 				bubbles: true,
 				detail: { values: Object.fromEntries(nextValues), graph: this.value },
 			}),
@@ -493,7 +501,7 @@ export class TpGraphSequentialCircuit extends TpGraphLogicalCircuit {
 	}
 
 	/**
-	 * @summary Restores memory elements to their initial Boolean states, clears the timeline, recomputes outputs and emits tp-sequential-reset.
+	 * @summary Restores memory elements to their initial Boolean states, clears the timeline, recomputes outputs and emits tp-graph-sequential-circuit-reset.
 	 */
 	public resetSequentialState(): void {
 		const graph = this.value;
@@ -510,7 +518,7 @@ export class TpGraphSequentialCircuit extends TpGraphLogicalCircuit {
 		this.recordSample(result, "Reset", false);
 		this.setGraph(result);
 		this.dispatchEvent(
-			new CustomEvent("tp-sequential-reset", {
+			new CustomEvent("tp-graph-sequential-circuit-reset", {
 				bubbles: true,
 				detail: { graph: this.value },
 			}),

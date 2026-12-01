@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-listof" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Follow the generated figure links to their captions in the document.">
       <div data-tp-reference-scope="">
         <tp-listof selector="figure"></tp-listof>
         <figure><p>A diagram of the water cycle.</p><figcaption>The water cycle</figcaption></figure>
@@ -8,7 +8,7 @@
       </div>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/listof/listof.js";
 
@@ -52,7 +52,7 @@
       </script>
     </div>
 
-    <div role="example" label="Notes, bibliography and glossary">
+    <div role="example" label="Notes, bibliography and glossary" data-description="Compare repeated note citations sharing one superscript number, bibliography citations and dotted glossary terms. Read the numbered notes and alphabetically sorted description lists at the end.">
       <div data-tp-reference-scope="">
       <p>Read a note <tp-ref href="^method"></tp-ref>, consult a source <tp-ref href="@book"></tp-ref>, or look up <tp-ref href="%ecosystem"></tp-ref>. Compare another note <tp-ref href="^weather"></tp-ref>, then read the first note again <tp-ref href="^method"></tp-ref>.</p>
       <tp-note ref="method" title="Method"><p>Observe the habitat at <strong>three different times</strong> of day.</p><ul><li>Record the weather.</li><li>Compare your observations.</li></ul></tp-note>

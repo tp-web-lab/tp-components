@@ -21,8 +21,11 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../button-group/button-group.js";
 import "../typewriting/typewriting.js";
@@ -33,6 +36,8 @@ import style from "./audio-playlist.css?inline";
  *
  * @summary Provides an audio playlist with playback controls and an elapsed-time seek bar.
  * @tagname tp-audio-playlist
+ * @cssprop [--tp-audio-playlist-title-delay=1500] Delay in milliseconds before the track title animation starts or repeats.
+ * @cssprop [--tp-audio-playlist-progress=0%] Filled portion of the playback or volume slider track. Each slider sets its own percentage from the current playback position or volume.
  * @attr {boolean} random = false - Shuffle tracks without repetition; changing this attribute preserves the current track.
  * @attr {string} src = "" - HTML file containing a ul or ol playlist; overrides inline content. Track URLs resolve relative to the file.
  *  @accessibility Preserves list semantics and keyboard-operable track links, marks the current track with aria-current, and announces status changes.
@@ -49,13 +54,18 @@ import style from "./audio-playlist.css?inline";
  * </ol>
  * </tp-audio-playlist>
  */
-export class TpAudioPlaylist extends TpBase {
+export class TpAudioPlaylist extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-audio-playlist-styles",
+		cssText: style,
+	};
+
 	private togglePlaybackAction: () => void | Promise<void> = () => {};
 
 	private toggleMuteAction: () => void | Promise<void> = () => {};
 
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "random", "src"];
+		return [...TpRenderable.observedAttributes, "random", "src"];
 	}
 	private audio: HTMLAudioElement | null = null;
 	private status: HTMLElement | null = null;
@@ -104,18 +114,23 @@ export class TpAudioPlaylist extends TpBase {
 	public set src(value: string) {
 		this.setAttribute("src", value);
 	}
+	private get scriptSource(): string | null {
+		return (
+			this.querySelector(componentScriptSelector(this))?.textContent ?? null
+		);
+	}
 	private syncInlineVisibility(): void {
 		for (const list of this.querySelectorAll<HTMLElement>(
 			":scope > ul, :scope > ol",
 		)) {
 			if (list === this.remoteList) continue;
-			if (this.src.trim()) {
+			if (this.src.trim() || this.scriptSource !== null) {
 				if (!this.hiddenLists.has(list))
 					this.hiddenLists.set(list, list.hidden);
 				list.hidden = true;
 			}
 		}
-		if (!this.src.trim()) {
+		if (!this.src.trim() && this.scriptSource === null) {
 			for (const [list, hidden] of this.hiddenLists) list.hidden = hidden;
 			this.hiddenLists.clear();
 		}
@@ -127,7 +142,7 @@ export class TpAudioPlaylist extends TpBase {
 		this.remoteList = null;
 		this.loading = false;
 		this.syncInlineVisibility();
-		if (!this.src.trim()) {
+		if (!this.src.trim() && this.scriptSource === null) {
 			this.refresh();
 			return;
 		}
@@ -140,9 +155,16 @@ export class TpAudioPlaylist extends TpBase {
 		this.request = controller;
 		try {
 			const url = resolveComponentSourceUrl(this, this.src.trim());
-			const response = await fetch(url.href, { signal: controller.signal });
-			if (!response.ok) throw new Error(`HTTP ${response.status}`);
-			const text = await response.text();
+			let text = this.scriptSource ?? "";
+			let base = url.href;
+			if (this.src.trim()) {
+				const response = await fetchSourceFile(url.href, {
+					signal: controller.signal,
+				});
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				text = await response.text();
+				base = response.url || base;
+			}
 			if (generation !== this.sourceGeneration || !this.isConnected) return;
 			const document = new DOMParser().parseFromString(text, "text/html");
 			const source = document.querySelector("ul, ol");
@@ -152,7 +174,7 @@ export class TpAudioPlaylist extends TpBase {
 				const link = item.querySelector("a[href]");
 				const href = link?.getAttribute("href")?.trim();
 				if (!href) continue;
-				const trackUrl = new URL(href, response.url || url.href);
+				const trackUrl = new URL(href, base);
 				if (!["http:", "https:", "file:", "blob:"].includes(trackUrl.protocol))
 					continue;
 				const li = this.ownerDocument.createElement("li");
@@ -193,7 +215,6 @@ export class TpAudioPlaylist extends TpBase {
 	};
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-audio-playlist-styles", style);
 		if (!this.audio) this.render();
 		void this.loadSource();
 		this.addEventListener("click", this.onClick);
@@ -221,7 +242,7 @@ export class TpAudioPlaylist extends TpBase {
 			this.update();
 		}
 	}
-	private render(): void {
+	protected override render(): void {
 		const controls = document.createElement("div");
 		controls.className = "tp-audio-playlist-controls";
 		const group = document.createElement("tp-button-group");
@@ -279,7 +300,10 @@ export class TpAudioPlaylist extends TpBase {
 		this.status.setAttribute("role", "status");
 		this.trackTitle = document.createElement("tp-typewriting");
 		this.trackTitle.setAttribute("loop", "");
-		this.trackTitle.setAttribute("delay", "1500");
+		this.trackTitle.setAttribute(
+			"delay",
+			initialIntegerAttribute(this, "--tp-audio-playlist-title-delay", 1500, 0),
+		);
 		controls.append(
 			group,
 			this.audio,
@@ -411,10 +435,11 @@ export class TpAudioPlaylist extends TpBase {
 
 	private refresh(): void {
 		if (this.loading) return;
-		const list = this.src.trim()
-			? this.remoteList
-			: this.querySelector(":scope > ul, :scope > ol");
-		if (this.src.trim() && !list) return;
+		const list =
+			this.src.trim() || this.scriptSource !== null
+				? this.remoteList
+				: this.querySelector(":scope > ul, :scope > ol");
+		if ((this.src.trim() || this.scriptSource !== null) && !list) return;
 		const tracks = list
 			? Array.from(
 					list.querySelectorAll<HTMLAnchorElement>(":scope > li a[href]"),

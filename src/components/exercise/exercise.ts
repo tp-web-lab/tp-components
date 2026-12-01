@@ -28,7 +28,7 @@
  * @summary Countdown timer with stop control and optional ring.
  */
 // tp-docgen:dependencies:end
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { QuestionTiming } from "../question/question-timing.js";
 import "../icon/icon.js";
 import "../question/question.js";
@@ -39,6 +39,7 @@ import style from "./exercise.css?inline";
  *
  * @summary Groups a shared context and an ordered list of questions, with an optional countdown for the whole activity.
  * @tagname tp-exercise
+ * @cssprop --tp-details-radius Corner radius of the details panel.
  * @attr {boolean} open = false - Initially expand the exercise.
  * @attr {string} timing = "" - Optional nonzero time limit in strict hh:mm:ss format.
  *  @accessibility Uses native details and summary for disclosure, preserves the authored title content and ordered questions, and hides the decorative title icon from assistive technology.
@@ -68,12 +69,17 @@ import style from "./exercise.css?inline";
  *   </dl>
  * </tp-exercise>
  */
-export class TpExercise extends TpBase {
+export class TpExercise extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-exercise-styles",
+		cssText: style,
+	};
+
 	private readonly exerciseTiming = new QuestionTiming(this, "exercise");
 	private sourceObserver: MutationObserver | null = null;
 
 	public static override get observedAttributes(): string[] {
-		return [...(TpBase.observedAttributes ?? []), "open", "timing"];
+		return [...(TpRenderable.observedAttributes ?? []), "open", "timing"];
 	}
 	public get open(): boolean {
 		return this.hasAttribute("open");
@@ -90,10 +96,15 @@ export class TpExercise extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-exercise-styles", style);
-		if (!this.render()) {
+		this.render();
+	}
+
+	protected override render(): void {
+		this.sourceObserver?.disconnect();
+		this.sourceObserver = null;
+		if (!this.tryRenderLayout()) {
 			this.sourceObserver = new MutationObserver(() => {
-				if (this.render()) {
+				if (this.tryRenderLayout()) {
 					this.sourceObserver?.disconnect();
 					this.sourceObserver = null;
 				}
@@ -120,7 +131,7 @@ export class TpExercise extends TpBase {
 		this.sourceObserver = null;
 		this.exerciseTiming.dispose();
 	}
-	private render(): boolean {
+	private tryRenderLayout(): boolean {
 		if (!this.querySelector(":scope > details > [data-tp-exercise-layout]")) {
 			const source = this.querySelector(":scope > dl");
 			if (!source) return false;

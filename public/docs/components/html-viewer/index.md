@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="html-viewer" library="components" size="1.25em"></tp-icon> HTML viewer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-html-viewer>` element provides an interactive HTML viewer with editable source, live rendering, and DOM inspection.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-html-viewer>` element provides an interactive HTML viewer with e
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -39,16 +25,6 @@ The custom `<tp-html-viewer>` element provides an interactive HTML viewer with e
 <!-- -->
 ## Usage
 
-### External source (`src`)
-
-`src` is the URL of the HTML source file to load, edit and render in the viewer. The default is an empty string.
-
-### Source comments
-
-HTML comments are preserved by default in the editable source, including commented-out elements and comments inside templates. They remain comments in the rendered document. This applies to inline sources, external files and named examples; `preserve-source` is not required.
-
-Use `preserve-source` only when the example needs to retain its source formatting and bypass the usual runtime-markup cleanup. Without it, generated controls are still removed while authored comments are kept.
-
 ### Initial content
 
 ::: tp-tabs
@@ -56,6 +32,9 @@ no content
 : ```html
   <tp-html-viewer></tp-html-viewer>
   ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
 
 internal script
 : ```html
@@ -86,12 +65,55 @@ internal script
   </tp-html-viewer>
   ```
 
+  The component also accepts `tp/html-viewer` and `tp/tp-html-viewer`.
+
 external file
 : ```html
   <tp-html-viewer src="./example.html"></tp-html-viewer>
   ```
   Relative URLs inside the loaded document are resolved from the external file directory.
+
+Javascript API
+: ```js
+  import "/components/html-viewer/html-viewer.js";
+
+  const component = document.createElement("tp-html-viewer");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/html");
+  script.textContent = "<h2>Hello, HTML!</h2>\n<p>This preview renders <strong>HTML content</strong>.</p>";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To run scripts in the rendered example, add the boolean `allow-script` attribute.
+- To open the compact viewer, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To disable automatic tp-loader injection when the example manages its own imports, add the boolean `no-loader` attribute.
+- To show the source alongside the rendered output on load, add the boolean `show-code` attribute.
+- To load an HTML example, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### External source (`src`)
+
+`src` is the URL of the HTML source file to load, edit and render in the viewer. The default is an empty string.
+
+### Source comments
+
+HTML comments are preserved by default in the editable source, including commented-out elements and comments inside templates. They remain comments in the rendered document. This applies to inline sources, external files and named examples; `preserve-source` is not required.
+
+Use `preserve-source` only when the example needs to retain its source formatting and bypass the usual runtime-markup cleanup. Without it, generated controls are still removed while authored comments are kept.
 
 ### Lite viewer
 
@@ -148,7 +170,7 @@ import
   import "/path/to/components/html-viewer/html-viewer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/html-viewer/html-viewer.js";
   ```
@@ -157,36 +179,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the rendered output of the supplied html example and open the source panel to compare it with the code.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Multiple examples
-: Switch between the named examples and compare their source and rendered output.
-
-Compare presentation modes
-: Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) from the editor to update only that viewer.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/html-viewer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -224,6 +218,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-switcher
 @summary Switches between horizontal and vertical layouts based on available space.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
@@ -232,6 +230,13 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-object-tree>`](#/components/object-tree/index.md) : Specialized tree for inspecting JavaScript values.
 - [`<tp-switcher>`](#/components/switcher/index.md) : Switches between horizontal and vertical layouts based on available space.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

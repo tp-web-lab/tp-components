@@ -31,7 +31,13 @@ try {
   const content=[...document.querySelectorAll('.cm-content')];
   return Math.abs(content[0].getBoundingClientRect().top-content[1].getBoundingClientRect().top)<2;
  });
+ await page.keyboard.press('F2');
+ assert.equal(await page.locator('.cm-content').first().isVisible(),true);
  await page.keyboard.press('F1');
+ await page.keyboard.press('F2');
+ assert.equal(await page.locator('.cm-content').first().isVisible(),false);
+ await page.keyboard.press('F2');
+ assert.equal(await page.locator('.cm-content').first().isVisible(),true);
  console.log("Toolbars aligned");
  const small=await page.locator('tp-diff-code-editor').evaluate(el=>el.getBoundingClientRect().height);
  await page.locator('tp-diff-code-editor').evaluate(el=>el.setValue('left',Array.from({length:80},(_,i)=>`line ${i}`).join('\n')));
@@ -49,7 +55,7 @@ try {
  await page.locator('tp-diff-code-editor').evaluate(el=>{
   const code=Array.from({length:160},(_,i)=>`line ${i}`).join('\n');
   el.setValue('left',code);el.setValue('right',code.replace('line 40','added line\nline 40'));
-  el.style.setProperty('--tp-diff-max-height','320px');
+  el.style.setProperty('--tp-diff-code-editor-max-height','320px');
  });
  await page.waitForFunction(()=>{
   const viewport=document.querySelector('.cm-mergeView');

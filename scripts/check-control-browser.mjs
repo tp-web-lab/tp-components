@@ -5,7 +5,7 @@ try {
  const page=await browser.newPage({viewport:{width:1200,height:900}});const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`${process.env.TP_CONTROL_TEST_URL ?? 'http://127.0.0.1:4197'}/#/components/control/index.md`);
- const control=page.locator('.tp-component-doc-example tp-control');
+ const control=page.locator('.tp-markdown-output tp-box[data-tp-color-scope] > tp-control').first();
  const trigger=control.locator(':scope > tp-icon-button button');
  await trigger.waitFor();
  const toolbar=control.locator('[data-control-toolbar]');

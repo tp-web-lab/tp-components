@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-index" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read a visible index reference and mark a second occurrence silently. Follow the generated links and inspect the parent/child terms in the index.">
       <div data-tp-reference-scope="">
         <p>A <tp-ref href="!matrix">matrix</tp-ref> represents a linear map.</p>
         <p>A square matrix<tp-ref href="!square" silent></tp-ref> has equal dimensions.</p>
@@ -10,7 +10,7 @@
       </div>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/index/index.js";
       import "/components/listof/listof.js";
@@ -72,7 +72,7 @@
       </script>
     </div>
 
-    <div role="example" label="Named indexes and cross-references">
+    <div role="example" label="Named indexes and cross-references" data-description="Compare subject and people indexes, follow occurrence links and use see/see also cross-references within each group.">
       <div data-tp-reference-scope="">
         <p><tp-ref href="!matrix">Matrices</tp-ref> and <tp-ref href="!vector">vectors</tp-ref> are useful in algebra.</p>
         <p><tp-ref href="!euler" index="people">Leonhard Euler</tp-ref> studied matrices.</p>

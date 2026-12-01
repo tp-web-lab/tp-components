@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-ocaml-viewer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the rendered output of the supplied ocaml example and open the source panel to compare it with the code.">
       <tp-ocaml-viewer src="/docs/components/_shared/intro-projects/ocaml.json"></tp-ocaml-viewer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/ocaml/ocaml.js";
       import "/components/ocaml-viewer/ocaml-viewer.js";
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="OCaml tests">
+    <div role="example" label="OCaml tests" data-description="Run tests to see three passing assertions. Replace x * 2 with x and run tests again to see failed checks.">
       <tp-ocaml-viewer src="/docs/components/ocaml-playground/examples/test-project.json"></tp-ocaml-viewer>
     </div>
 
-    <div role="example" label="Compare presentation modes">
+    <div role="example" label="Compare presentation modes" data-description="Compare the three modes and use &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Return&lt;/kbd> to display messages and errors directly in the output, without a separate console.">
       <section>
       <h3>mode="default" — Standard controls</h3>
       <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>

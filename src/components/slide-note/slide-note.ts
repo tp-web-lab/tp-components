@@ -10,6 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import { TpTextToSpeech } from "../text-to-speech/text-to-speech.js";
 import style from "./slide-note.css?inline";
 
@@ -17,10 +18,11 @@ import style from "./slide-note.css?inline";
  * The custom `<tp-slide-note>` element displays collapsible speaker notes for a presentation.
  *
  * @tagname tp-slide-note
+ * @cssprop [--tp-slide-note-anchor-bottom=0px (height limit), 4rem (bottom inset)] Distance from the bottom of the viewport to the top of the presentation menu or navigation, measured in pixels at runtime. Without a measurement, the CSS uses 0px to limit note height and 4rem to position a docked note.
  * @summary Displays collapsible speaker notes for a presentation.
  * @attr {boolean} open = false - Expands the notes panel; closing it does not stop narration.
- * @cssprop --tp-slide-note-width = 36rem - Maximum width of docked notes.
- * @cssprop --tp-slide-note-gap = .5rem - Space between docked notes and the presentation menu.
+ * @cssprop [--tp-slide-note-width=36rem] Maximum width of a docked note. The note also leaves at least 2rem of the viewport width free.
+ * @cssprop [--tp-slide-note-gap=.5rem] Vertical space between a docked note and its presentation menu or navigation anchor.
  * @keyboard {Enter / Space} Expands or collapses the focused notes summary.
  * @example
  * <tp-slide-note legend="Speaker notes" lang="en-GB" show-text="">
@@ -28,6 +30,11 @@ import style from "./slide-note.css?inline";
  * </tp-slide-note>
  */
 export class TpSlideNote extends TpTextToSpeech {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-slide-note-styles",
+		cssText: style,
+	};
+
 	public static override get observedAttributes(): string[] {
 		return [...TpTextToSpeech.observedAttributes, "open"];
 	}
@@ -49,7 +56,6 @@ export class TpSlideNote extends TpTextToSpeech {
 	protected override connectedCallback(): void {
 		this.setAttribute("data-slide-notes", "");
 		this.setAttribute("data-slide-notes-panel", "");
-		this.ensureGlobalStyle("tp-slide-note-styles", style);
 		super.connectedCallback();
 		const deck = this.closest(".tp-markup-multi-slides-host");
 		this.classList.toggle("tp-slide-note-docked", deck !== null);

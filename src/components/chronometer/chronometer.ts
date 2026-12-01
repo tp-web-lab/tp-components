@@ -23,7 +23,7 @@ import style from "./chronometer.css?inline";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 /**
  * The custom `<tp-chronometer>` element measures elapsed time.
@@ -35,8 +35,11 @@ import { TpBase } from "../base/base.js";
  * @example
  * <tp-chronometer></tp-chronometer>
  */
-export class TpChronometer extends TpBase {
-	private static readonly styleId = "tp-chronometer-styles";
+export class TpChronometer extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-chronometer-styles",
+		cssText: style,
+	};
 
 	private tickTimer: number | null = null;
 	private startedAtMs: number | null = null;
@@ -80,9 +83,8 @@ export class TpChronometer extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpChronometer.styleId, style);
 		this.ensureDom();
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -96,7 +98,7 @@ export class TpChronometer extends TpBase {
 			return;
 		}
 
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -169,7 +171,7 @@ export class TpChronometer extends TpBase {
 
 		this.startedAtMs = Date.now() - this.elapsedMs;
 		this.tickTimer = window.setInterval(() => {
-			this.updateDisplay();
+			this.render();
 		}, 100);
 	}
 
@@ -186,7 +188,7 @@ export class TpChronometer extends TpBase {
 		this.elapsedMs = Date.now() - this.startedAtMs;
 		this.startedAtMs = null;
 		this.stopTicking();
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -198,7 +200,7 @@ export class TpChronometer extends TpBase {
 		this.startedAtMs = null;
 		this.elapsedMs = 0;
 		this.stopTicking();
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -220,7 +222,7 @@ export class TpChronometer extends TpBase {
 	 *
 	 * @summary Updates the chronometer UI state.
 	 */
-	private updateDisplay(): void {
+	protected override render(): void {
 		this.ensureDom();
 		if (!(this.displayEl instanceof HTMLSpanElement)) {
 			return;

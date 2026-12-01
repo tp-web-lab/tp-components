@@ -17,7 +17,7 @@ import {
 	type TpChoiceLabelPosition,
 } from "../../utilities/choice-label.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./checkbox-list.css?inline";
 
 /**
@@ -93,14 +93,11 @@ function toCounterStyle(value: string): TpCheckboxListCounterStyle | null {
  *     <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
  *   </tp-checkbox-list>
  */
-export class TpCheckboxList extends TpBase {
-	/**
-	 * Global stylesheet identifier for the component.
-	 *
-	 * @summary Identifier of the checkbox-list stylesheet.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-checkbox-list-styles";
+export class TpCheckboxList extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-choice-label-styles", cssText: choiceLabelStyle },
+		{ id: "tp-checkbox-list-styles", cssText: style },
+	];
 
 	/**
 	 * Incremental counter used to generate fallback checkbox group names.
@@ -117,7 +114,7 @@ export class TpCheckboxList extends TpBase {
 	 */
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"name",
 			"orientation",
 			"value",
@@ -244,22 +241,24 @@ export class TpCheckboxList extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-choice-label-styles", choiceLabelStyle);
-		this.ensureGlobalStyle(TpCheckboxList.styleId, style);
 		this.normalizeOrientationAttribute();
 		this.addEventListener("change", this.handleInputChange);
 		queueMicrotask(() => {
 			if (!this.isConnected) {
 				return;
 			}
-			this.transformList();
-			this.choiceLabel.sync();
-			this.initializeValueAttribute();
-			this.syncSelectionFromValue();
+			this.render();
 			if (this.initialValue === null) {
 				this.initialValue = this.value;
 			}
 		});
+	}
+
+	protected override render(): void {
+		this.transformList();
+		this.choiceLabel.sync();
+		this.initializeValueAttribute();
+		this.syncSelectionFromValue();
 	}
 
 	/**

@@ -1,5 +1,10 @@
 @import "../toolbar/document-label.css";
 
+:where(:root) {
+  --tp-markup-multi-pages-sidebar-level: 2;
+  --tp-markup-multi-pages-sidebar-position: 20%;
+}
+
 tp-markup-multi-pages,
 [tp-markup-multi-pages-host],
 .tp-markup-multi-pages-host {
@@ -180,24 +185,21 @@ tp-markup-multi-pages,
 .tp-markup-multi-pages-page-nav {
   clear: both;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin-block-start: 2rem;
   padding-block-start: 1rem;
   border-block-start: 1px solid var(--tp-brand-stroke-soft);
 }
 
-.tp-markup-multi-pages-page-nav-item {
+.tp-markup-multi-pages-page-nav-link {
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
-.tp-markup-multi-pages-page-nav-next {
-  text-align: end;
-}
-
-.tp-markup-multi-pages-page-nav-top {
-  text-align: center;
-}
+.tp-markup-multi-pages-page-nav-link[section="start"] { grid-column: 1; justify-self: start; }
+.tp-markup-multi-pages-page-nav-link[section="center"] { grid-column: 2; justify-self: center; }
+.tp-markup-multi-pages-page-nav-link[section="end"] { grid-column: 3; justify-self: end; }
 
 
 
@@ -283,15 +285,6 @@ tp-markup-multi-pages,
   }
 
 @media (max-width: 24rem) {
-  .tp-markup-multi-pages-page-nav {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tp-markup-multi-pages-page-nav-top,
-  .tp-markup-multi-pages-page-nav-next {
-    text-align: start;
-  }
-
   .tp-markup-multi-pages {
     display: block;
   }
@@ -364,10 +357,6 @@ tp-markup-multi-pages,
   align-items: center;
 }
 .tp-markup-multi-pages-page-nav-link tp-icon { flex-shrink: 0; }
-@media (orientation: portrait) {
-  .tp-markup-multi-pages-page-nav { grid-template-columns: minmax(0, 1fr); }
-  .tp-markup-multi-pages-page-nav-item { text-align: center; }
-}
 
 /* Auto-sized previews must contribute their content height to the iframe. */
 html[data-tp-auto-height]:not(:has(:fullscreen, [data-tp-fullscreen-target])) :is(tp-markup-multi-pages, [tp-markup-multi-pages-host], .tp-markup-multi-pages-host):not(:fullscreen):not([data-tp-fullscreen-target]) {

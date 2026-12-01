@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="graph-editor" library="components" size="1.25em"></tp-icon> Graph editor
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-graph-editor>` element edits and animates domain-specific graphs.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-graph-editor grid="" grid-size="20" message="Graph message area" src="/docs/components/graph-editor/examples/graph-example.json"></tp-graph-editor>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -40,6 +26,9 @@ no content
   <tp-graph-editor></tp-graph-editor>
   ```
 
+value attribute
+: This component does not use a `value` attribute for initial content; assign a graph object to the JavaScript `value` property.
+
 internal script
 : ```html
   <tp-graph-editor>
@@ -47,14 +36,57 @@ internal script
   </tp-graph-editor>
   ```
 
+  The component also accepts `tp/graph-editor` and `tp/tp-graph-editor`.
+
 external file
 : ```html
   <tp-graph-editor src="./graph.json"></tp-graph-editor>
   ```
 
-JavaScript API
-: Assign a graph document to the `value` property.
+Javascript API
+: ```js
+  import "/components/graph-editor/graph-editor.js";
+
+  const component = document.createElement("tp-graph-editor");
+  document.body.append(component);
+  component.value = { version: 1, nodes: [{ id: "start", type: "node", x: 80, y: 80, label: "Start" }], edges: [] };
+  ```
 :::
+
+### Initial configuration
+
+- To display the snapping grid and snap to it, add the boolean `grid` attribute.
+- To change the grid spacing, set `grid-size` to the distance in graph units.
+- To show a graph status message, set `message` to the message text.
+- To keep port attachment points visible, add the boolean `ports-visible` attribute.
+- To prevent graph editing while keeping navigation available, add the boolean `readonly` attribute.
+- To load a graph from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To delete the selected graph elements, press <kbd>Delete</kbd>/<kbd>Backspace</kbd> outside text fields.
+- To copy the selected graph elements, press <kbd>Mod</kbd>+<kbd>C</kbd>.
+- To cut the selected graph elements, press <kbd>Mod</kbd>+<kbd>X</kbd>.
+- To paste graph elements, press <kbd>Mod</kbd>+<kbd>V</kbd>.
+- To undo a graph edit, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo a graph edit, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>/<kbd>Mod</kbd>+<kbd>Y</kbd>.
+- To save the graph title or a single-line label while editing it, press <kbd>Enter</kbd>.
+- To save a multiline graph label, press <kbd>Mod</kbd>+<kbd>Enter</kbd>.
+- To cancel inline editing, press <kbd>Escape</kbd>.
+- To move the selected nodes left by 1 drawing unit, press <kbd>ArrowLeft</kbd>.
+- To move the selected nodes left by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>.
+- To move the selected nodes up by 1 drawing unit, press <kbd>ArrowUp</kbd>.
+- To move the selected nodes up by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowUp</kbd>.
+- To move the selected nodes right by 1 drawing unit, press <kbd>ArrowRight</kbd>.
+- To move the selected nodes right by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd>.
+- To move the selected nodes down by 1 drawing unit, press <kbd>ArrowDown</kbd>.
+- To move the selected nodes down by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
 
 ### Empty editor
 
@@ -98,7 +130,7 @@ import
   import "/path/to/components/graph-editor/graph-editor.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/graph-editor/graph-editor.js";
   ```
@@ -107,30 +139,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect and edit the supplied graph using the editor tools.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/graph-editor/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -161,6 +171,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Brand color preset controller scoped to the containing element.
 -->
 <!--
+@tp-dependency tp-divider
+@summary Visual separator for menus, dropdowns, toolbars, and layouts.
+-->
+<!--
 @tp-dependency tp-dropdown
 @summary Dropdown menu component.
 -->
@@ -180,17 +194,23 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-accordion>`](#/components/accordion/index.md) : Collapsible multi-panels element.
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button-group>`](#/components/button-group/index.md) : Button group component for organizing multiple buttons.
 - [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
 - [`<tp-color>`](#/components/color/index.md) : Brand color preset controller scoped to the containing element.
+- [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-save-image>`](#/components/save-image/index.md) : Downloads an anchored image as SVG, PNG or WebP.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

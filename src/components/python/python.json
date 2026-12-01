@@ -82,6 +82,11 @@
       "description": "Returns the current program, including unsaved editor changes."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "openTrace(): Promise<void>",
       "inherited": false,
       "description": "Opens the trace drawer when tracer is enabled."
@@ -103,7 +108,33 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-python-language-icon-size",
+      "default": "1.5em",
+      "description": "Size of the language icon in the toolbar."
+    },
+    {
+      "name": "--tp-python-query-rows",
+      "default": "1",
+      "description": "Initial number of visible rows in a multiline query."
+    },
+    {
+      "name": "--tp-python-trace-drawer-width",
+      "default": "75%",
+      "description": "Width of the trace drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

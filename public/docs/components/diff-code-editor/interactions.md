@@ -24,7 +24,8 @@
 
 | Key or gesture | Result |
 | --- | --- |
-| <kbd>F1</kbd> | Hide or show the focused editor toolbar (shown initially). |
+| <kbd>F1</kbd> | Show or hide the toolbar while the editor is visible. |
+| <kbd>F2</kbd> | Show or hide the editor while the toolbar is visible. |
 | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+P | Open the focused editor command palette. |
 | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+S | Save the focused document with a chosen filename. |
 | <kbd>Alt</kbd>+<kbd>Down</kbd> / <kbd>Alt</kbd>+<kbd>Up</kbd> | Select the next / previous differing block. |

@@ -73,13 +73,17 @@ describe("<tp-slider>", () => {
 		expect(cssText).toContain("block-size: 100%;");
 		expect(cssText).toContain("var(--tp-slider-native-scrollbar-size, 0px)");
 		expect(cssText).toContain("tp-slider:not([scrollbar])");
-		expect(cssText).toContain("height: var(--tp-scrollbar-size);");
-		expect(cssText).not.toContain("block-size: var(--tp-scrollbar-size);");
+		expect(cssText).toContain("height: var(--tp-slider-scrollbar-size);");
+		expect(cssText).not.toContain(
+			"block-size: var(--tp-slider-scrollbar-size);",
+		);
 		expect(cssText).toContain("@supports selector(::-webkit-scrollbar)");
 		expect(cssText).toContain(
-			"var(--tp-scrollbar-thumb-color, var(--tp-neutral-fill-mid))",
+			"var(--tp-slider-scrollbar-thumb-color, var(--tp-neutral-fill-mid))",
 		);
-		expect(cssText).toContain("var(--tp-scrollbar-track-color, transparent)");
+		expect(cssText).toContain(
+			"var(--tp-slider-scrollbar-track-color, transparent)",
+		);
 		expect(cssText).toContain("background-clip: padding-box;");
 		expect(cssText).toContain("tp-slider[slider-height] > video");
 		expect(cssText).toContain("object-fit: cover;");
@@ -195,9 +199,9 @@ describe("<tp-slider>", () => {
 
 		element.setAttribute("scrollbar-track-color", "#000");
 
-		expect(element.style.getPropertyValue("--tp-scrollbar-track-color")).toBe(
-			"#000",
-		);
+		expect(
+			element.style.getPropertyValue("--tp-slider-scrollbar-track-color"),
+		).toBe("#000");
 	});
 
 	it("applies scrollbar thumb color through a CSS custom property", () => {
@@ -206,9 +210,9 @@ describe("<tp-slider>", () => {
 
 		element.setAttribute("scrollback-thumb-color", "#fff");
 
-		expect(element.style.getPropertyValue("--tp-scrollbar-thumb-color")).toBe(
-			"#fff",
-		);
+		expect(
+			element.style.getPropertyValue("--tp-slider-scrollbar-thumb-color"),
+		).toBe("#fff");
 	});
 
 	it("removes inline and custom properties when attributes are removed", () => {
@@ -230,12 +234,12 @@ describe("<tp-slider>", () => {
 		expect(element.style.blockSize).toBe("");
 		expect(element.style.getPropertyValue("--tp-slider-item-width")).toBe("");
 		expect(element.style.getPropertyValue("--tp-slider-gap")).toBe("");
-		expect(element.style.getPropertyValue("--tp-scrollbar-track-color")).toBe(
-			"",
-		);
-		expect(element.style.getPropertyValue("--tp-scrollbar-thumb-color")).toBe(
-			"",
-		);
+		expect(
+			element.style.getPropertyValue("--tp-slider-scrollbar-track-color"),
+		).toBe("");
+		expect(
+			element.style.getPropertyValue("--tp-slider-scrollbar-thumb-color"),
+		).toBe("");
 	});
 
 	it("adds the overflowing class when content overflows", () => {

@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="graph-geometric-optics" library="components" size="1.25em"></tp-icon> Geometric optics
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-graph-geometric-optics>` element edits and simulates a paraxial geometric-optics bench.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-graph-geometric-optics id="optics-example" grid="" grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,82 @@ The custom `<tp-graph-geometric-optics>` element edits and simulates a paraxial 
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-graph-geometric-optics></tp-graph-geometric-optics>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: ```html
+  <tp-graph-geometric-optics>
+    <script type="tp/graph">
+      {"version":1,"nodes":[],"edges":[]}
+    </script>
+  </tp-graph-geometric-optics>
+  ```
+
+  The component also accepts `tp/graph-geometric-optics` and `tp/tp-graph-geometric-optics`.
+
+external file
+: ```html
+  <tp-graph-geometric-optics src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
+  ```
+
+Javascript API
+: ```js
+  import "/components/graph-geometric-optics/graph-geometric-optics.js";
+
+  const component = document.createElement("tp-graph-geometric-optics");
+  component.setAttribute("id", "optics-example");
+  component.setAttribute("grid", "");
+  component.setAttribute("grid-size", "20");
+  component.setAttribute("message", "Move the lens or screen and inspect the paraxial analysis.");
+  component.setAttribute("src", "/docs/components/graph-geometric-optics/examples/converging-lens.json");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To display the snapping grid and snap to it, add the boolean `grid` attribute.
+- To change the grid spacing, set `grid-size` to the distance in graph units.
+- To show a graph status message, set `message` to the message text.
+- To keep port attachment points visible, add the boolean `ports-visible` attribute.
+- To prevent graph editing while keeping navigation available, add the boolean `readonly` attribute.
+- To load a graph from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To delete the selected graph elements, press <kbd>Delete</kbd>/<kbd>Backspace</kbd> outside text fields.
+- To copy the selected graph elements, press <kbd>Mod</kbd>+<kbd>C</kbd>.
+- To cut the selected graph elements, press <kbd>Mod</kbd>+<kbd>X</kbd>.
+- To paste graph elements, press <kbd>Mod</kbd>+<kbd>V</kbd>.
+- To undo a graph edit, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo a graph edit, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>/<kbd>Mod</kbd>+<kbd>Y</kbd>.
+- To save the graph title or a single-line label while editing it, press <kbd>Enter</kbd>.
+- To save a multiline graph label, press <kbd>Mod</kbd>+<kbd>Enter</kbd>.
+- To cancel inline editing, press <kbd>Escape</kbd>.
+- To move the selected nodes left by 1 drawing unit, press <kbd>ArrowLeft</kbd>.
+- To move the selected nodes left by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>.
+- To move the selected nodes up by 1 drawing unit, press <kbd>ArrowUp</kbd>.
+- To move the selected nodes up by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowUp</kbd>.
+- To move the selected nodes right by 1 drawing unit, press <kbd>ArrowRight</kbd>.
+- To move the selected nodes right by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd>.
+- To move the selected nodes down by 1 drawing unit, press <kbd>ArrowDown</kbd>.
+- To move the selected nodes down by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
 
 ### Authoring
 
@@ -61,7 +123,7 @@ import
   import "/path/to/components/graph-geometric-optics/graph-geometric-optics.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/graph-geometric-optics/graph-geometric-optics.js";
   ```
@@ -70,30 +132,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the supplied optical system and try the simulator’s available controls.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/graph-geometric-optics/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

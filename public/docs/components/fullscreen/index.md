@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="fullscreen" library="components" size="1.25em"></tp-icon> Fullscreen
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-fullscreen>` element switches content between fullscreen and its normal display.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box>
@@ -22,12 +14,6 @@ The custom `<tp-fullscreen>` element switches content between fullscreen and its
     </tp-box>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -35,6 +21,47 @@ The custom `<tp-fullscreen>` element switches content between fullscreen and its
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::: tp-tabs
+no content
+: ```html
+  <tp-fullscreen></tp-fullscreen>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/fullscreen/fullscreen.js";
+
+  const component = document.createElement("tp-fullscreen");
+  document.body.append(component);
+  ```
+:::
+
+### Initial configuration
+
+- To choose the element to display fullscreen, set `anchor` to its CSS selector.
+- To disable the fullscreen trigger, add the boolean `disabled` attribute.
+- To change the control size, set `size` to a size preset such as `s` or `l`.
+- To choose the color treatment, set `variant` to a supported variant such as `brand`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -91,7 +118,7 @@ import
   import "/path/to/components/fullscreen/fullscreen.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/fullscreen/fullscreen.js";
   ```
@@ -100,36 +127,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Enter fullscreen for the target box, then leave fullscreen using the control or Escape.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Toolbar control
-: Enter and exit fullscreen from the toolbar while keeping the containing box as the target.
-
-Change event
-: Change the fullscreen setting and inspect the emitted tp-fullscreen-change event.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/fullscreen/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

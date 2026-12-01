@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./splitter.css?inline";
 
 /**
@@ -52,6 +52,16 @@ function isSide(value: string): value is TpSplitterSide {
  */
 function isPercentage(value: string): boolean {
 	return /^\d+(?:\.\d+)?%$/.test(value);
+}
+
+/** Reads a parent's initial split percentage before the divider becomes interactive. */
+export function initialSplitterPosition(
+	host: HTMLElement,
+	property: string,
+	fallback: string,
+): string {
+	const value = getComputedStyle(host).getPropertyValue(property).trim();
+	return isPercentage(value) ? value : fallback;
 }
 
 /**
@@ -99,12 +109,11 @@ let instanceCount = 0;
  *   </dl>
  * </tp-splitter>
  */
-export class TpSplitter extends TpBase {
-	/**
-	 * @summary Component global style ID.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-splitter-styles";
+export class TpSplitter extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-splitter-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary API documentation summary.
@@ -226,13 +235,12 @@ export class TpSplitter extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureInstanceId();
 		this.ensureStructure();
 		this.normalizeAxisAttribute();
 		this.initialPosition = this.position;
 		this.loadPosition();
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -253,7 +261,7 @@ export class TpSplitter extends TpBase {
 			this.loadPosition();
 		}
 
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -271,23 +279,8 @@ export class TpSplitter extends TpBase {
 	public reset(): void {
 		this.position = this.initialPosition;
 		this.savePosition();
-		this.update();
+		this.render();
 		this.dispatchChangeEvent();
-	}
-
-	/**
-	 * @summary API documentation summary.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpSplitter.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpSplitter.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	/**
@@ -409,7 +402,7 @@ export class TpSplitter extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private update(): void {
+	protected override render(): void {
 		if (this.dlEl === null) {
 			return;
 		}

@@ -90,6 +90,7 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import {
 	type TpExecutionDocument,
 	TpPlayground,
@@ -101,6 +102,10 @@ import { buildSchemeExecutionDocument } from "./scheme-execution-document.js";
  *
  * @summary Edits and runs a Scheme project with LIPS.
  * @tagname tp-scheme-playground
+ * @cssprop [--tp-scheme-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-scheme-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-scheme-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-scheme-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  * @attr {string} src = "" - JSON project or Scheme source file to load.
  * @attr {string} repository = "" - Project directory to load.
  * @keyboard {Shift+Enter} Run the current project.
@@ -139,7 +144,7 @@ export class TpSchemePlayground extends TpPlayground<TpProject> {
 		const project = super.createInitialProject();
 		if (this.viewerMode) {
 			const first = this.querySelector<HTMLScriptElement>(
-				':scope > script:is([type="tp/scheme"],[type="tp/scheme-viewer"])',
+				componentScriptSelector(this, "tp/scheme", "tp/scheme-viewer"),
 			);
 			const filename = first?.getAttribute("filename")?.trim();
 			if (filename) {

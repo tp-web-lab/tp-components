@@ -69,10 +69,10 @@ for (const Component of [
 		it("updates visibility and choices only from distinct declared languages", () => {
 			const element = new Component();
 			const shell = element as unknown as {
-				renderShell(): void;
+				render(): void;
 				attributeChangedCallback(name: string): void;
 			};
-			shell.renderShell();
+			shell.render();
 			const selector = element.querySelector<HTMLElement>("tp-lang");
 			expect(selector).not.toBeNull();
 			expect(selector?.hidden).toBe(true);

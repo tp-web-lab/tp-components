@@ -10,6 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import {
 	TP_GRAPH_COMMENT,
 	type TpGraphDocument,
@@ -242,7 +243,11 @@ function operatorShape(
  * <tp-graph-query-tree grid="" grid-size="20" message="Select an operator to edit its relational expression." src="/docs/components/graph-query-tree/examples/employees-departments.json"></tp-graph-query-tree>
  */
 export class TpGraphQueryTree extends TpGraphEditor {
-	private static readonly queryStyleId = "tp-graph-query-tree-styles";
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-graph-query-tree-styles",
+		cssText: style,
+	};
+
 	private selectedQueryId: string | null = null;
 	public constructor() {
 		super();
@@ -381,16 +386,12 @@ export class TpGraphQueryTree extends TpGraphEditor {
 				},
 			],
 		});
-		this.addEventListener("tp-graph-selection-change", (event) => {
+		this.addEventListener("tp-graph-editor-selection-change", (event) => {
 			this.selectedQueryId = (
 				event as CustomEvent<{ id: string | null }>
 			).detail.id;
 			this.updateQueryControls();
 		});
-	}
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle(TpGraphQueryTree.queryStyleId, style);
 	}
 	/**
 	 * @summary Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph.

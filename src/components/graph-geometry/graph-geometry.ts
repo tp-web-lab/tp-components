@@ -5,6 +5,10 @@
  * @summary Shared base class for tp-* components.
  */
 /**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
  * @tp-dependency tp-button-group
  * @summary Button group component for organizing multiple buttons.
  */
@@ -23,6 +27,10 @@
 /**
  * @tp-dependency tp-dropdown
  * @summary Dropdown menu component.
+ */
+/**
+ * @tp-dependency tp-icon
+ * @summary SVG icon component with inline, URL, and registry sources.
  */
 /**
  * @tp-dependency tp-icon-button
@@ -44,7 +52,17 @@
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
+
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import "../toolbar/toolbar.js";
+import "../button/button.js";
+import "../icon/icon.js";
 import {
 	chooseSaveTarget,
 	saveBlob,
@@ -58,7 +76,7 @@ import { renameGeometry } from "./geometry.js";
 import { GEOMETRY_SHORTCUTS } from "./geometry-actions.js";
 import "../callout/callout.js";
 import "../theme/theme.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button-group/button-group.js";
 import "../textfield/textfield.js";
 import "../code-editor/code-editor.js";
@@ -224,6 +242,8 @@ const HINTS: Record<Tool, string> = {
  *
  * @summary Creates interactive geometric constructions whose dependent objects follow changes to their defining objects.
  * @tagname tp-graph-geometry
+ * @cssprop --tp-graph-geometry-palette-height Maximum height of the tool palette before runtime measurement.
+ * @cssprop --tp-graph-geometry-rename-left Horizontal position of the inline rename control.
  * @cssprop --tp-plot-height Height of the normal drawing including its top and bottom controls; other panels remain outside.
  * @attr {string} src = "" - URL of a text file containing construction commands.
  * @attr {string} label = "" - Title displayed above the drawing.
@@ -231,10 +251,10 @@ const HINTS: Record<Tool, string> = {
  * @attr {boolean} built-in = false - Offers direct midpoint, perpendicular, parallel, perpendicular bisector, angle bisector, tangent, polygon and transformation tools.
  * @attr {boolean} grid = false - Shows a light grid without axes or graduations.
  * @attr {boolean} readonly = false - Prevents changes to the construction.
- * @event tp-geometry-change Fired after a construction change; detail contains source and undefined object names.
- * @eventdetail tp-geometry-change { source: string; undefined: string[] }
- * @event tp-geometry-error Fired when a file cannot be loaded or source cannot be parsed; detail contains message.
- * @eventdetail tp-geometry-error { message: string }
+ * @event tp-graph-geometry-change Fired after a construction change; detail contains source and undefined object names.
+ * @eventdetail tp-graph-geometry-change { source: string; undefined: string[] }
+ * @event tp-graph-geometry-error Fired when a file cannot be loaded or source cannot be parsed; detail contains message.
+ * @eventdetail tp-graph-geometry-error { message: string }
  * @accessibility Uses library buttons, fields and a code editor with native keyboard controls.
  * @accessibility Provides an object list as an alternative to pointer selection and announces undefined constructions.
  * @accessibilityresponsibility Provide a textual explanation of the figure when its visual relationships are needed to understand the lesson.
@@ -247,7 +267,12 @@ const HINTS: Record<Tool, string> = {
  * @example
  * <tp-graph-geometry></tp-graph-geometry>
  */
-export class TpGraphGeometry extends TpBase {
+export class TpGraphGeometry extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-graph-geometry-style",
+		cssText: style,
+	};
+
 	private static nextId = 0;
 	private readonly controlId = `tp-geometry-${++TpGraphGeometry.nextId}`;
 	private objects: GeometryObject[] = [];
@@ -412,10 +437,10 @@ export class TpGraphGeometry extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-graph-geometry-style", style);
 		if (!this.initialized) {
 			const source =
-				this.querySelector('script[type="tp/geometry"]')?.textContent ??
+				this.querySelector(componentScriptSelector(this, "tp/geometry"))
+					?.textContent ??
 				this.textContent ??
 				"";
 			try {
@@ -430,7 +455,7 @@ export class TpGraphGeometry extends TpBase {
 			} catch (error) {
 				this.innerHTML = `<p role="alert">${escapeHtml(String(error))}</p>`;
 				this.dispatchEvent(
-					new CustomEvent("tp-geometry-error", {
+					new CustomEvent("tp-graph-geometry-error", {
 						bubbles: true,
 						detail: { message: String(error) },
 					}),
@@ -515,9 +540,11 @@ export class TpGraphGeometry extends TpBase {
 		this.sourceRequest = request;
 		this.report("Loading construction…");
 		try {
-			const response = await fetch(new URL(src, this.baseURI).href, {
-				signal: request.signal,
-			});
+			const response = await fetchSourceFile(
+				src,
+				{ signal: request.signal },
+				this,
+			);
 			if (!response.ok)
 				throw new Error(`Cannot load construction: HTTP ${response.status}`);
 			const source = await response.text();
@@ -530,7 +557,7 @@ export class TpGraphGeometry extends TpBase {
 			const message = String(error);
 			this.report(message);
 			this.dispatchEvent(
-				new CustomEvent("tp-geometry-error", {
+				new CustomEvent("tp-graph-geometry-error", {
 					bubbles: true,
 					detail: { message },
 				}),
@@ -558,7 +585,7 @@ export class TpGraphGeometry extends TpBase {
 	}
 	private changed(): void {
 		this.dispatchEvent(
-			new CustomEvent("tp-geometry-change", {
+			new CustomEvent("tp-graph-geometry-change", {
 				bubbles: true,
 				detail: {
 					source: this.value,
@@ -695,14 +722,14 @@ export class TpGraphGeometry extends TpBase {
 		);
 		if (!canvas) throw new Error("The construction is not ready.");
 		const clone = canvas.cloneNode(true) as SVGSVGElement;
-		clone
-			.querySelectorAll(".shape-hit, .point-hit, [data-polygon-preview]")
-			.forEach((element) => {
-				element.remove();
-			});
-		clone.querySelectorAll(".is-selected").forEach((element) => {
+		for (const element of clone.querySelectorAll(
+			".shape-hit, .point-hit, [data-polygon-preview]",
+		)) {
+			element.remove();
+		}
+		for (const element of clone.querySelectorAll(".is-selected")) {
 			element.classList.remove("is-selected");
-		});
+		}
 		clone.style.cssText =
 			"position:fixed;left:-10000px;visibility:hidden;pointer-events:none";
 		(canvas.parentElement ?? this).append(clone);
@@ -822,7 +849,10 @@ export class TpGraphGeometry extends TpBase {
 				48,
 				Math.min(512, window.innerHeight * 0.65, available - 8),
 			);
-			palette.style.setProperty("--tp-geometry-palette-height", `${height}px`);
+			palette.style.setProperty(
+				"--tp-graph-geometry-palette-height",
+				`${height}px`,
+			);
 		});
 	};
 	private toolButton(id: string, label: string): string {
@@ -972,7 +1002,7 @@ export class TpGraphGeometry extends TpBase {
 		button?.setAttribute("title", "Zoom drawing (Z)");
 		button?.querySelector("button")?.focus();
 	}
-	private render(): void {
+	protected override render(): void {
 		const themeMode =
 			this.querySelector(".tp-geometry-theme")?.getAttribute("mode") ?? "auto";
 		this.objectListMarkup = "";
@@ -1002,9 +1032,9 @@ export class TpGraphGeometry extends TpBase {
 				)
 				.join(
 					'<tp-divider orientation="horizontal"></tp-divider>',
-				)}</ul></tp-dropdown><div class="tp-geometry-context"></div><div data-animation-controls data-help-group="Animation" role="group" aria-label="Step-by-step construction" hidden></div><div class="tp-geometry-canvas"><svg data-geometry-canvas viewBox="0 0 900 ${this.canvasHeight}" role="group" aria-label="Geometric construction. Drag empty space or scroll to pan. In Pan view, arrow keys move the view." tabindex="0"><g data-grid aria-hidden="true"></g><g data-drawing></g></svg></div><div class="tp-geometry-view" data-help-group="View controls — bottom right"><tp-icon-button library="tp" name="code" label="Show construction source" title="Show construction source" aria-pressed="false" data-geometry-control data-action="source-view"></tp-icon-button>${this.actionButton("undo", "Undo", "Ctrl+Z")}${this.actionButton("redo", "Redo", "Ctrl+Shift+Z")}${this.actionButton("out", "Zoom out", "-")}${this.actionButton("in", "Zoom in", "+")}${this.actionButton("fit", "Fit", "F")}${this.actionButton("grid", "Grid", "G")}<tp-icon-button library="tp" name="splitscreen-right" label="Construction objects" title="Construction objects" data-geometry-control data-action="objects-panel" aria-controls="${this.controlId}-objects" aria-expanded="${this.objectsPanelVisible ?? !this.canvasOnly}"></tp-icon-button></div></div>
+				)}</ul></tp-dropdown><div class="tp-geometry-context"></div><div data-animation-controls data-help-group="Animation" role="group" aria-label="Step-by-step construction" hidden></div><div class="tp-geometry-canvas"><svg data-geometry-canvas viewBox="0 0 900 ${this.canvasHeight}" role="group" aria-label="Geometric construction. Drag empty space or scroll to pan. In Pan view, arrow keys move the view." tabindex="0"><g data-grid aria-hidden="true"></g><g data-drawing></g></svg></div><tp-toolbar class="tp-geometry-view tp-toolbar-embedded" role="toolbar" aria-label="Drawing view controls" data-help-group="View controls — bottom right"><tp-icon-button library="tp" name="code" label="Show construction source" title="Show construction source" aria-pressed="false" data-geometry-control data-action="source-view"></tp-icon-button>${this.actionButton("undo", "Undo", "Ctrl+Z")}${this.actionButton("redo", "Redo", "Ctrl+Shift+Z")}${this.actionButton("out", "Zoom out", "-")}${this.actionButton("in", "Zoom in", "+")}${this.actionButton("fit", "Fit", "F")}${this.actionButton("grid", "Grid", "G")}<tp-icon-button library="tp" name="splitscreen-right" label="Construction objects" title="Construction objects" data-geometry-control data-action="objects-panel" aria-controls="${this.controlId}-objects" aria-expanded="${this.objectsPanelVisible ?? !this.canvasOnly}"></tp-icon-button></tp-toolbar></div>
       <aside id="${this.controlId}-objects" ${(this.objectsPanelVisible ?? !this.canvasOnly) ? "" : "hidden"} data-help-group="Construction objects"><h3>Construction objects</h3><p data-appearance-label>Select an object in Move mode to change its appearance.</p><div class="tp-geometry-appearance"><tp-button id="${this.controlId}-style" outlined data-geometry-control data-action="style-menu" aria-haspopup="menu"><span data-style-label>Style · solid</span></tp-button><tp-dropdown anchor="#${this.controlId}-style" outside-click data-style-menu><ul>${GEOMETRY_STYLES.map((value) => `<li data-stroke="${value}">${value}${value === "solid" ? " (default)" : ""}</li>`).join("")}</ul></tp-dropdown><tp-button id="${this.controlId}-color" outlined data-geometry-control data-action="color-menu" aria-haspopup="menu"><span data-color-label>Color · automatic</span></tp-button><tp-dropdown anchor="#${this.controlId}-color" outside-click data-color-menu><ul><li data-color="">Automatic</li>${GEOMETRY_COLORS.map((value) => `<li data-color="${value}"><span class="tp-geometry-swatch tp-${value}" aria-hidden="true"></span>${value}</li>`).join("")}</ul></tp-dropdown></div><div class="tp-geometry-object-editor"><tp-textfield data-object-name label="Object name"></tp-textfield><tp-button outlined data-geometry-control data-action="rename">Rename</tp-button><tp-button outlined data-geometry-control data-action="move-name" aria-pressed="false">Move name</tp-button><tp-button outlined data-geometry-control data-action="hide-name" aria-pressed="false">Hide name</tp-button><p>Drag a name in the drawing, or enable Move name and use the arrow keys.</p></div><div data-objects data-help-ignore></div><tp-button type="button" outlined data-geometry-control data-action="delete">Delete selected + dependents</tp-button><p>Free points move freely. Attached points slide on their support. Constructed points are calculated.</p></aside></div>
-      <p data-status role="status" aria-live="polite"></p><section class="tp-geometry-source" aria-label="Construction source" data-help-group="Construction source"><div class="tp-geometry-source-toolbar"><div><tp-icon-button id="${this.controlId}-source-files" name="file-outline" label="Construction files (.txt)" title="Construction files (.txt)" aria-haspopup="menu" data-geometry-control data-action="source-files"></tp-icon-button><tp-dropdown anchor="#${this.controlId}-source-files" outside-click data-source-menu><ul><li data-source-file="load">Load (.txt)</li><li data-source-file="save">Save (.txt)</li><li data-source-file="save-as">Save as (.txt)</li></ul></tp-dropdown></div><div class="tp-geometry-source-actions"><tp-icon-button library="tp" name="keyboard-f1" label="F1 — Toggle editor toolbar" title="Toggle editor toolbar (F1)" data-geometry-control data-action="source-toolbar"></tp-icon-button><tp-icon-button name="refresh" label="Reset source" title="Reset source to the displayed construction" data-geometry-control data-action="source-reset"></tp-icon-button><tp-icon-button name="play" label="Play" title="Play — Apply construction source" data-geometry-control data-action="apply"></tp-icon-button></div></div><tp-code-editor language="text" line-numbers ${this.readonly ? "readonly" : ""}></tp-code-editor></section><dialog class="tp-geometry-dialog" aria-label="Zoomed drawing"></dialog>`;
+      <p data-status role="status" aria-live="polite"></p><section class="tp-geometry-source" aria-label="Construction source" data-help-group="Construction source"><tp-toolbar class="tp-geometry-source-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Construction source controls"><div><tp-icon-button id="${this.controlId}-source-files" name="file-outline" label="Construction files (.txt)" title="Construction files (.txt)" aria-haspopup="menu" data-geometry-control data-action="source-files"></tp-icon-button><tp-dropdown anchor="#${this.controlId}-source-files" outside-click data-source-menu><ul><li data-source-file="load">Load (.txt)</li><li data-source-file="save">Save (.txt)</li><li data-source-file="save-as">Save as (.txt)</li></ul></tp-dropdown></div><div class="tp-geometry-source-actions"><tp-icon-button library="tp" name="keyboard-f1" label="F1 — Toggle editor toolbar" title="Toggle editor toolbar (F1)" data-geometry-control data-action="source-toolbar"></tp-icon-button><tp-icon-button name="refresh" label="Reset source" title="Reset source to the displayed construction" data-geometry-control data-action="source-reset"></tp-icon-button><tp-icon-button name="play" label="Play" title="Play — Apply construction source" data-geometry-control data-action="apply"></tp-icon-button></div></tp-toolbar><tp-code-editor language="text" line-numbers ${this.readonly ? "readonly" : ""}></tp-code-editor></section><dialog class="tp-geometry-dialog" aria-label="Zoomed drawing"></dialog>`;
 
 		// Keep legend descriptions concise and independent of tooltip/shortcut wording.
 		const descriptions: Record<string, string> = {
@@ -1597,7 +1627,7 @@ export class TpGraphGeometry extends TpBase {
 		} catch (error) {
 			this.report(String(error));
 			this.dispatchEvent(
-				new CustomEvent("tp-geometry-error", {
+				new CustomEvent("tp-graph-geometry-error", {
 					bubbles: true,
 					detail: { message: String(error) },
 				}),
@@ -1727,7 +1757,7 @@ export class TpGraphGeometry extends TpBase {
 			y: 280 - (name.y - this.center.y) * this.scale,
 		};
 		panel.style.setProperty(
-			"--rename-left",
+			"--tp-graph-geometry-rename-left",
 			`${Math.max(0, Math.min(100, p.x / 9))}%`,
 		);
 		panel.style.top = `${Math.max(15, Math.min(85, (p.y / this.canvasHeight) * 100))}%`;

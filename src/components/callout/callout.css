@@ -9,6 +9,7 @@ tp-callout {
   --tp-callout-padding-inline: 1rem;
   --tp-callout-heading-font-size: 1rem;
   --tp-callout-heading-gap: 0.625rem;
+  --tp-callout-size: 1.75em;
 
   background: var(--tp-callout-background);
   border: 1px solid var(--tp-callout-border-color);
@@ -93,8 +94,6 @@ tp-callout > [data-tp-callout-heading] {
 }
 
 tp-callout > [data-tp-callout-heading] > tp-icon {
-  --tp-icon-size: 1.75em;
-
   flex: 0 0 auto;
 }
 

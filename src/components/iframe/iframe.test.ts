@@ -76,6 +76,8 @@ describe('<tp-iframe>', () => {
     expect(frame?.getAttribute('loading')).toBe('lazy');
     expect(frame?.getAttribute('sandbox')).toBe('allow-scripts');
     expect(frame?.getAttribute('referrerpolicy')).toBe('no-referrer');
+    expect(frame?.hasAttribute('srcdoc')).toBe(false);
+    element.removeAttribute('src');
     expect(frame?.getAttribute('srcdoc')).toBe('<p>Hello</p>');
   });
 

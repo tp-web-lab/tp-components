@@ -26,7 +26,7 @@ import { initializeFieldName } from "../../utilities/field-name.js";
 import style from "./textfield.css?inline";
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpCopyCode } from "../copy-code/copy-code.js";
 
 export type TpTextfieldType =
@@ -60,6 +60,9 @@ type TextControl = HTMLInputElement | HTMLTextAreaElement;
  *
  * @summary Provides a single-line and automatically growing multiline text field.
  * @tagname tp-textfield
+ * @cssprop [--tp-textfield-prefix-icon-size=1.25em] Size of the field prefix icon.
+ * @cssprop [--tp-textfield-type-icon-size=1.25em] Size of the field type marker.
+ * @cssprop --tp-toolbar-section-gap Spacing between controls in the toolbar section.
  * @attr {string} aria-label = "" - Accessible name forwarded to the editing control; use it when the field has no visible label.
  * @attr {string} type = "text" - Input type (`text`, `email`, `password`, `search`, `tel`, or `url`).
  * @attr {boolean} multiline = false - Uses an automatically growing textarea instead of an input.
@@ -80,7 +83,7 @@ type TextControl = HTMLInputElement | HTMLTextAreaElement;
  * @attr {string} icon-library = "tp" - Prefix icon library.
  * @event input Emitted when the value changes while editing.
  * @event change Emitted when the edited value is committed.
- * @event tp-clear Emitted after the embedded button clears the value.
+ * @event tp-textfield-clear Emitted after the embedded button clears the value.
  *  @cssprop [--tp-textfield-background=var(--tp-paper-color)] Background of the input control, excluding its label.
  * @cssprop [--tp-textfield-border-color=var(--tp-neutral-stroke-soft)] Border color of the input control when it is not focused.
  * @cssprop [--tp-textfield-focus-color=var(--tp-brand-text-colorful)] Border color and translucent outline tint while focus is inside the control.
@@ -95,8 +98,12 @@ type TextControl = HTMLInputElement | HTMLTextAreaElement;
  * @example
  * <tp-textfield label="Single line" placeholder="Type some text..." clearable=""></tp-textfield>
  */
-export class TpTextfield extends TpBase {
-	private static readonly textfieldStyleId = "tp-textfield-styles";
+export class TpTextfield extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-textfield-styles",
+		cssText: style,
+	};
+
 	private field: TextControl | null = null;
 	private sizeObserver: ResizeObserver | null = null;
 	private lastWidth = -1;
@@ -278,7 +285,6 @@ export class TpTextfield extends TpBase {
 	protected override connectedCallback(): void {
 		initializeFieldName(this);
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpTextfield.textfieldStyleId, style);
 		this.render();
 		if (typeof ResizeObserver !== "undefined") {
 			this.sizeObserver?.disconnect();
@@ -321,24 +327,27 @@ export class TpTextfield extends TpBase {
 		this.field?.select();
 	}
 
-	/** Clears the field and emits `input`, `change`, and `tp-clear`. */
+	/** Clears the field and emits `input`, `change`, and `tp-textfield-clear`. */
 	public clear(): void {
 		if (this.disabled || this.readOnly || this.value === "") return;
 		this.setValue("", true);
 		this.focus();
 		this.dispatchEvent(
-			new CustomEvent("tp-clear", { bubbles: true, composed: true }),
+			new CustomEvent("tp-textfield-clear", { bubbles: true, composed: true }),
 		);
 	}
 
-	private render(): void {
+	protected override render(): void {
 		const currentValue = this.value;
 		const wrapper = document.createElement("span");
 		wrapper.setAttribute("data-tp-textfield-control", "");
 
 		this.prefixIcon = document.createElement("tp-icon");
 		this.prefixIcon.setAttribute("data-tp-textfield-prefix", "");
-		this.prefixIcon.setAttribute("size", "1.25em");
+		this.prefixIcon.setAttribute(
+			"size",
+			"var(--tp-textfield-prefix-icon-size)",
+		);
 		this.prefixIcon.setAttribute("aria-hidden", "true");
 
 		this.field = this.multiline
@@ -362,7 +371,7 @@ export class TpTextfield extends TpBase {
 			this.closest("tp-mathfield") ? "mathfield-mark" : "textfield-mark",
 		);
 		typeMarker.setAttribute("library", "components");
-		typeMarker.setAttribute("size", "1.25em");
+		typeMarker.setAttribute("size", "var(--tp-textfield-type-icon-size)");
 		typeMarker.setAttribute("aria-hidden", "true");
 		wrapper.append(this.prefixIcon, this.field, this.clearButton, typeMarker);
 		if (this.copyCode && !this.closest("tp-mathfield")) {

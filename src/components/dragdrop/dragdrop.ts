@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./dragdrop.css?inline";
 
 /**
@@ -145,7 +145,12 @@ export interface TpDragDropDropDetail {
  *   <script src="/docs/components/dragdrop/examples/task-board.js"></script>
  * </tp-box>
  */
-export class TpDragdrop extends TpBase {
+export class TpDragdrop extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-dragdrop-styles",
+		cssText: style,
+	};
+
 	/** Optional owning-component integration; standalone selector behavior is unchanged. */
 	private integration: TpDragDropAdapter | null = null;
 
@@ -160,16 +165,9 @@ export class TpDragdrop extends TpBase {
 		this.integration = value;
 		if (this.isConnected) {
 			this.bindRoot();
-			this.updateItems();
+			this.render();
 		}
 	}
-	/**
-	 * Shared stylesheet identifier.
-	 *
-	 * @summary Identifies the component's shared stylesheet.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-dragdrop-styles";
 
 	/**
 	 * Observed root element.
@@ -281,9 +279,8 @@ export class TpDragdrop extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpDragdrop.styleId, style);
 		this.bindRoot();
-		this.updateItems();
+		this.render();
 	}
 
 	/**
@@ -298,7 +295,7 @@ export class TpDragdrop extends TpBase {
 		}
 
 		this.bindRoot();
-		this.updateItems();
+		this.render();
 	}
 
 	/**
@@ -368,7 +365,7 @@ export class TpDragdrop extends TpBase {
 	 * @summary Prepares the configured draggable elements.
 	 * @internal
 	 */
-	private updateItems(): void {
+	protected override render(): void {
 		if (this.integration !== null) return;
 		if (!(this.rootEl instanceof HTMLElement) || this.items === "") {
 			return;

@@ -18,7 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./copy-code.css?inline";
 import "../animation/animation.js";
 import "../icon-button/icon-button.js";
@@ -121,14 +121,11 @@ function hasGetCode(value: unknown): value is { getCode: () => string } {
  *   <tp-copy-code for="intro-copy-code"></tp-copy-code>
  * </tp-box>
  */
-export class TpCopyCode extends TpBase {
-	/**
-	 * Identifiant unique de la feuille de styles injectée globalement.
-	 *
-	 * @summary Identifiant du style global du composant.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-copy-code-styles";
+export class TpCopyCode extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-copy-code-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Référence directe éventuelle vers la cible.
@@ -363,7 +360,6 @@ export class TpCopyCode extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureAnchorId();
 		this.ensureDom();
 
@@ -374,7 +370,7 @@ export class TpCopyCode extends TpBase {
 		this.addEventListener("click", this.handleClick);
 		this.addEventListener("keydown", this.handleKeydown);
 
-		this.syncIcon();
+		this.render();
 		this.syncAnimation();
 	}
 
@@ -389,7 +385,7 @@ export class TpCopyCode extends TpBase {
 			return;
 		}
 
-		this.syncIcon();
+		this.render();
 		this.syncAnimation();
 	}
 
@@ -545,24 +541,6 @@ export class TpCopyCode extends TpBase {
 	}
 
 	/**
-	 * Injecte la feuille de styles du composant dans `document.head`
-	 * si elle n’existe pas encore.
-	 *
-	 * @summary Injecte la feuille de styles globale du composant.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpCopyCode.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpCopyCode.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
-	}
-
-	/**
 	 * Retourne l’élément cible effectif.
 	 *
 	 * Priorité :
@@ -622,7 +600,7 @@ export class TpCopyCode extends TpBase {
 	 * @summary Synchronise l’icône affichée.
 	 * @internal
 	 */
-	private syncIcon(): void {
+	protected override render(): void {
 		this.setAttribute(
 			"aria-label",
 			this.state === "success" ? this.copiedText : "Copy code",
@@ -719,7 +697,7 @@ export class TpCopyCode extends TpBase {
 		this.state = nextState;
 		this.setAttribute("data-state", nextState);
 
-		this.syncIcon();
+		this.render();
 
 		if (this.stateTimer !== null) {
 			window.clearTimeout(this.stateTimer);
@@ -737,7 +715,7 @@ export class TpCopyCode extends TpBase {
 		this.stateTimer = window.setTimeout(() => {
 			this.state = "idle";
 			this.setAttribute("data-state", "idle");
-			this.syncIcon();
+			this.render();
 			this.stateTimer = null;
 		}, SUCCESS_TIMEOUT);
 	}

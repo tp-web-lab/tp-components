@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="scheme-notebook" library="components" size="1.25em"></tp-icon> Scheme Notebook
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-scheme-notebook>` element combines written explanations and executable Scheme code in an interactive notebook.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -32,12 +24,6 @@ This cell uses the definition from the preceding cell.</script>
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -45,6 +31,68 @@ This cell uses the definition from the preceding cell.</script>
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-scheme-notebook></tp-scheme-notebook>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: ```html
+  <tp-scheme-notebook>
+    <script type="tp/scheme">
+      (define (square x) (* x x))
+    </script>
+  </tp-scheme-notebook>
+  ```
+
+  The component also accepts `tp/scheme-notebook` and `tp/tp-scheme-notebook`.
+
+external file
+: ```html
+  <tp-scheme-notebook src="/docs/components/notebook/examples/introduction.json"></tp-scheme-notebook>
+  ```
+
+Javascript API
+: ```js
+  import "/components/scheme-notebook/scheme-notebook.js";
+
+  const component = document.createElement("tp-scheme-notebook");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/scheme");
+  script.setAttribute("query", "(square 7)");
+  script.textContent = "(define (square x) (* x x))";
+  component.append(script);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To title the exported notebook toolbar, set `label` to the title text.
+- To restrict code cells to one programming language, set `language` to the language name.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To prevent edits to notebook cells and structure, add the boolean `readonly` attribute.
+- To load the notebook project, set `repository` to the directory path.
+- To load a notebook from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To execute the current programming cell or render the current markup cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### Output
 
 Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
 
@@ -89,7 +137,7 @@ import
   import "/path/to/components/scheme-notebook/scheme-notebook.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/scheme-notebook/scheme-notebook.js";
   ```
@@ -98,39 +146,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Run the scheme notebook cells and inspect their outputs.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Shared state and HTML export
-: Run all cells to initialize and increment count, then rerun the last cell to obtain 2. Export HTML and repeat the actions; Reset all restores the initial sources and session.
-
-Messages, errors and HTML export
-: Run each cell with <kbd>Shift</kbd>+<kbd>Return</kbd> to see its message or error directly in the output. Export HTML and repeat the same actions; these interpreters have a required prefilled query and no separate console.
-
-Program queries and automatic reload
-: Run the prefilled query to obtain 10. Change 10 to 20 in the program and press Return in the query field or Shift+Return in the editor. A successful reload displays “> Program reloaded.” before the query. Export HTML and repeat the change: the source and query remain editable. Clear the query to verify that no program is executed without one.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/scheme-notebook/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-checkers",
   "classname": "TpCheckers",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays international draughts positions and plays out endgames.",
   "examples": [
     {
@@ -66,6 +66,11 @@
       "name": "flip(): void",
       "inherited": false,
       "description": "Reverses the viewing orientation without changing the position or human side."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "highlightLegalMove(square?: string | number): Square[]",
@@ -151,30 +156,54 @@
   "events": [
     {
       "name": "tp-checkers-change",
+      "emitted": true,
       "description": "Emitted after loading, playing or navigating a position.",
       "detail": "{ fen: string; position: string }"
     },
     {
       "name": "tp-checkers-end",
+      "emitted": true,
       "description": "Emitted when a played move ends the game by a win or draw.",
       "detail": "{ fen: string; result: string }"
     },
     {
       "name": "tp-checkers-error",
+      "emitted": true,
       "description": "Emitted for invalid positions or play parameters; the previous game remains unchanged.",
       "detail": "{ message: string }"
     },
     {
       "name": "tp-checkers-move",
+      "emitted": true,
       "description": "Emitted after a complete legal turn, including all captures and any promotion.",
       "detail": "{ from: string; to: string; path: string[]; captures: { square: string; color: string; type: string }[]; promotion: boolean; fen: string }"
     }
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-checkers-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-checkers-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    },
+    {
       "name": "--tp-checkers-piece-detail",
-      "default": "#bbb",
-      "description": "Controls the piece detail."
+      "default": "#555 (white), #bbb (black)",
+      "description": "Color of the inner ring on each piece and the crown on a king. The SVG falls back to #888 when the property is absent."
     }
   ],
   "dependencies": [
@@ -221,6 +250,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

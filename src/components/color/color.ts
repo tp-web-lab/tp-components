@@ -33,7 +33,7 @@ import "../icon/icon.js";
 import "../dropdown/dropdown.js";
 import "../divider/divider.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -181,6 +181,7 @@ function syncColorTargets(target: HTMLElement, source: TpColor): void {
  *
  * @summary Changes the color scheme of the surrounding content.
  * @tagname tp-color
+ * @cssprop [--tp-color-swatch-size=1.5em] Size of the color swatch.
  * @attr {string} preset = "tp-default" - Preset class name (e.g. `tp-default`, `tp-red`)
  * @attr {string} anchor = "" - CSS selector used as the explicit element that receives the selected preset.
  * @attr {string} ui-anchor = "" - CSS selector used only to anchor the dropdown UI.
@@ -197,8 +198,12 @@ function syncColorTargets(target: HTMLElement, source: TpColor): void {
  *       <code>Inline code uses the selected brand colour.</code>
  *     </section>
  */
-export class TpColor extends TpBase {
-	private static readonly styleId = "tp-color-styles";
+export class TpColor extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-color-styles",
+		cssText: style,
+	};
+
 	private static readonly changeEventName = "tp-color-change";
 
 	/**
@@ -289,9 +294,8 @@ export class TpColor extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpColor.styleId, style);
 		this.ensureControl();
-		this.updateControl();
+		this.render();
 		this.applyPreset();
 	}
 
@@ -326,7 +330,7 @@ export class TpColor extends TpBase {
 			return;
 		}
 
-		this.updateControl();
+		this.render();
 		if (name === "preset" || name === "anchor") {
 			this.applyPreset();
 		}
@@ -395,7 +399,7 @@ export class TpColor extends TpBase {
 				const swatch = document.createElement("tp-icon");
 				swatch.className = "tp-color-swatch";
 				swatch.setAttribute("name", "square-rounded");
-				swatch.setAttribute("size", "1.5em");
+				swatch.setAttribute("size", "var(--tp-color-swatch-size)");
 				swatch.setAttribute("color", TP_COLOR_SWATCH[preset]);
 
 				const text = document.createElement("span");
@@ -474,7 +478,7 @@ export class TpColor extends TpBase {
 		this.isSyncing = true;
 		this.preset = preset;
 		this.isSyncing = false;
-		this.updateControl();
+		this.render();
 		this.applyPreset();
 	}
 
@@ -498,7 +502,7 @@ export class TpColor extends TpBase {
 	 *
 	 * @summary Updates the color control UI.
 	 */
-	private updateControl(): void {
+	protected override render(): void {
 		this.ensureControl();
 		const preset = this.preset;
 
@@ -585,7 +589,7 @@ export class TpColor extends TpBase {
 					this.isSyncing = true;
 					this.setAttribute("preset", initialPreset);
 					this.isSyncing = false;
-					this.updateControl();
+					this.render();
 					return;
 				}
 			}

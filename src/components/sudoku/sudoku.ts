@@ -75,6 +75,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
@@ -85,10 +89,13 @@ import {
 	gameActivity,
 	mountLegacyGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
 import style from "./sudoku.css?inline";
+
+export { readSudokuClues, showSudokuBoard, type SudokuGrid } from "./sudoku-board.js";
+export { sudokuExamples } from "./sudoku-examples.js";
 
 /**
  * The custom `<tp-sudoku>` element displays an interactive Sudoku puzzle.
@@ -97,29 +104,36 @@ import style from "./sudoku.css?inline";
  *
  * @summary Displays an interactive Sudoku puzzle.
  * @tagname tp-sudoku
+ * @cssprop [--tp-sudoku-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-sudoku-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
+ * @cssprop --tp-game-symbol-font-size Font size of the symbols inside game cells.
+ * @cssprop --tp-game-symbol-font-weight Font weight of the symbols inside game cells.
+ * @cssprop --tp-game-columns Number of columns in the game grid.
  *
  * @attr {string} puzzle = "" - Puzzle rows separated by newlines.
  *
  * @example
  * <tp-sudoku>
  *         <ol>
- *           <li>39465!7!1!8!2</li>
- *           <li>2!85913!4!67</li>
- *           <li>6!718!4!2395</li>
- *           <li>7!2!63!8!95!41!</li>
- *           <li>4!38!5612!79!</li>
- *           <li>159!27483!6!</li>
- *           <li>8674!2!5!913!</li>
- *           <li>9127!38654!</li>
- *           <li>54!3!1!9!6728</li>
+ *           <li>36!518927!4!</li>
+ *           <li>18472!36!59</li>
+ *           <li>729!65!43!18</li>
+ *           <li>93281!7546!</li>
+ *           <li>5!4!1936827!</li>
+ *           <li>876245!9!31</li>
+ *           <li>2!1!7368!495!</li>
+ *           <li>4!98!57!2163</li>
+ *           <li>6534!9!1782</li>
  *         </ol>
  *       </tp-sudoku>
  */
-export class TpSudoku extends TpBase {
-	/**
-	 * Global stylesheet identifier injected once per document.
-	 */
-	private static readonly styleId = "tp-sudoku-styles";
+export class TpSudoku extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-sudoku-styles",
+		cssText: style,
+	};
+
 	/**
 	 * Core puzzle engine managing game logic and validation.
 	 * @private
@@ -179,7 +193,6 @@ export class TpSudoku extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpSudoku.styleId, style);
 		this.classList.add("tp-sudoku");
 		const puzzle =
 			this.getAttribute("puzzle") ??
@@ -238,7 +251,7 @@ export class TpSudoku extends TpBase {
 	 *
 	 * @private
 	 */
-	private render(): void {
+	protected override render(): void {
 		this.innerHTML = `
       <div class="tp-sudoku-container">
         <div class="tp-sudoku-header">

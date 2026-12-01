@@ -1,7 +1,7 @@
 {
   "tagname": "tp-avatar-group",
   "classname": "TpAvatarGroup",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Groups avatars into a compact visual collection.",
   "examples": [
     {
@@ -38,7 +38,13 @@
       "default": "\"horizontal\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
     {
@@ -50,6 +56,16 @@
       "name": "--tp-avatar-group-overlap",
       "default": "0.75rem",
       "description": "Overlap distance between adjacent avatars along the current orientation; updated from the offset attribute."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
     }
   ],
   "dependencies": [

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-speech-to-text",
   "classname": "TpSpeechToText",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Transcribes speech from the microphone into editable text.",
   "examples": [
     {
@@ -77,6 +77,11 @@
       "description": "Clears the transcript after cancelling active recognition."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "start(): void",
       "inherited": false,
       "description": "Starts recognition after an explicit user action; never retries automatically."
@@ -90,26 +95,41 @@
   "events": [
     {
       "name": "tp-speech-to-text-end",
+      "emitted": true,
       "description": "Emitted when recognition ends or is aborted.",
       "detail": "{ value: string }"
     },
     {
       "name": "tp-speech-to-text-error",
+      "emitted": true,
       "description": "Emitted when recognition fails or is unavailable.",
       "detail": "{ error: string }"
     },
     {
       "name": "tp-speech-to-text-result",
+      "emitted": true,
       "description": "Emitted when recognition updates its transcript.",
       "detail": "{ value: string; interim: string }"
     },
     {
       "name": "tp-speech-to-text-start",
+      "emitted": true,
       "description": "Emitted when recognition starts listening.",
       "detail": "{ value: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-audio-recorder",

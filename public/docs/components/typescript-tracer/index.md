@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="typescript-tracer" library="components" size="1.25em"></tp-icon> TypeScript tracer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-typescript-tracer>` element records and replays TypeScript execution with variables, call frames and object references.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/nested-arrays.ts"></tp-typescript-tracer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,6 +18,69 @@ The custom `<tp-typescript-tracer>` element records and replays TypeScript execu
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-typescript-tracer></tp-typescript-tracer>
+  ```
+
+value attribute
+: ```html
+  <tp-typescript-tracer value="console.log(42);"></tp-typescript-tracer>
+  ```
+
+  Loading source initializes the editor without executing the program.
+
+internal script
+: ```html
+  <tp-typescript-tracer>
+    <script type="tp/typescript">
+      console.log(42);
+    </script>
+  </tp-typescript-tracer>
+  ```
+
+  Common indentation is removed from the inline source.
+
+  The component also accepts `tp/typescript-tracer` and `tp/tp-typescript-tracer`.
+
+external file
+: ```html
+  <tp-typescript-tracer src="/docs/components/typescript-tracer/examples/caught-exception.ts"></tp-typescript-tracer>
+  ```
+
+  Set `trace` to load a saved JSON recording in place of the source program.
+
+Javascript API
+: ```js
+  import "/components/typescript-tracer/typescript-tracer.js";
+
+  const component = document.createElement("tp-typescript-tracer");
+  component.setAttribute("src", "/docs/components/typescript-tracer/examples/nested-arrays.ts");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To supply the initial query, set `query` to the query text.
+- To load a TypeScript program, set `src` to its URL.
+- To replay a saved recording, set `trace` to the URL of its JSON trace.
+- To supply TypeScript source inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
 ### Expression-level stepping
 
 The Source panel highlights the evaluated subexpression, including expressions sharing a line. Next and Previous skip consecutive snapshots when the highlighted source, variables, call stack, objects and output are unchanged. Calls, mutations, results and errors remain visible; errors and the execution limit are never merged away.
@@ -39,19 +88,6 @@ The Source panel highlights the evaluated subexpression, including expressions s
 Expression values are recorded without evaluating them twice. Short-circuit branches that do not execute are not highlighted. Statement events precede execution; expression events follow evaluation. Calls, returns and exceptions retain their own snapshots. Internal operand stacks are not displayed. Positions refer to the original TypeScript source before type erasure.
 
 Saved traces retain these positions and grouped-step counts. Loading a trace applies the same grouping without running the program again. Older recordings without expression positions keep line highlighting. The recording limit counts internal events, before grouping.
-
-### Initial content
-
-Use `src` for a TypeScript file, `value` for a source string, or an inline `<script type="tp/typescript">`. Inline source is dedented. Loading a program fills the editor without executing it. The `trace` attribute takes precedence and loads a saved JSON recording.
-
-```html
-<tp-typescript-tracer>
-  <script type="tp/typescript">
-    const answer = 6 * 7;
-    console.log(answer);
-  </script>
-</tp-typescript-tracer>
-```
 
 ### Recording and navigation
 
@@ -138,7 +174,7 @@ import
   import "/path/to/components/typescript-tracer/typescript-tracer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/typescript-tracer/typescript-tracer.js";
   ```
@@ -149,63 +185,8 @@ bundler
 
 ### Interactive examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Record the nested arrays, follow the two arrows to shared and observe push(5) updating the shared object.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Subexpressions on one line
-: Record execution, then use Next and Previous to follow the two additions and their multiplication on the same source line. The output is 30; consecutive snapshots with unchanged highlighted source and visible state are grouped, including after Save trace and Load trace.
-
-Recursion
-: Record factorial(5), inspect the five call frames and follow return values up to 120.
-
-Independent closures
-: Follow count in the two captured makeCounter environments. The first counter returns 1 then 2; the second returns 1.
-
-Class and shared instance
-: Follow this.value from 3 to 4 and check that counter and alias point to the same instance. The output is 4, 4, true.
-
-Inheritance and super
-: Follow StepCounter extending Counter, the super(value) constructor call and the overridden increment method calling super.increment(). Inspect the same instance through both classes; the output is 5, 7, true.
-
-Caught exception
-: Follow the exception from divide into catch, then continue through finally. The error event uses the danger color and execution continues.
-
-Uncaught exception
-: Inspect the TypeError and its call stack. Recording ends at the error; previous steps remain available.
-
-Loop and local variables
-: Step through the loop to inspect n and the growing squares array. The final output contains 1, 4, 9 and 16.
-
-Replay a saved trace
-: Navigate the nested-arrays recording without executing the program. Save trace and Load trace let you save and reopen the complete JSON recording.
-
-Nested calls and a separate query
-: Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.
-
-Constant expressions and intermediate values
-: Record execution and use Next to follow the highlighted operations and their Expression value until the result is 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running the program again.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/typescript-tracer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

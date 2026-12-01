@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="icon" library="components" size="1.25em"></tp-icon> Icons
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-icon>` element displays icons and vector images.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-icon name="heart" size="3rem" aria-label="Heart"></tp-icon>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,9 +18,63 @@ The custom `<tp-icon>` element displays icons and vector images.
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-icon></tp-icon>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: Use a child script of type `tp/icon` or `tp/tp-icon` containing SVG.
+
+external file
+: ```html
+  <tp-icon src="/docs/components/icon/examples/attributes-src-file1.svg"></tp-icon>
+  ```
+
+Javascript API
+: ```js
+  import "/components/icon/icon.js";
+
+  const component = document.createElement("tp-icon");
+  component.setAttribute("name", "heart");
+  component.setAttribute("size", "3rem");
+  component.setAttribute("aria-label", "Heart");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To change the icon color, set `color` to a CSS color.
+- To supply text when no icon can be resolved, set `fallback` to the fallback text.
+- To supply a backup icon, set `fallback-icon` to its registered name.
+- To mirror the icon horizontally, add the boolean `flip-h` attribute.
+- To mirror the icon vertically, add the boolean `flip-v` attribute.
+- To choose the icon library, set `library` to its registered name.
+- To choose the icon to display, set `name` to its registered name.
+- To rotate the icon, set `rotate` to an angle such as `45deg`.
+- To scale the icon, set `scale` to a positive multiplier.
+- To resize the icon, set `size` to a CSS length such as `24px`.
+- To rotate the SVG continuously, add the boolean `spin` attribute.
+- To load an SVG icon, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
 ### Authoring
 
-Choose an icon with `name` and `library`, or load an SVG with `src`. Source priority is: inline SVG, `src`, `name`, `fallback-icon`, then `fallback` text.
+Choose an icon with `name` and `library`, or load an SVG with `src`. Source priority is: `src`, inline SVG, `name`, `fallback-icon`, then `fallback` text.
 
 ```html
 <tp-icon name="heart" size="3rem" aria-label="Heart"></tp-icon>
@@ -63,7 +103,7 @@ import
   import "/path/to/components/icon/icon.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/icon/icon.js";
   ```
@@ -72,30 +112,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the icon loaded from the configured icon library.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/icon/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

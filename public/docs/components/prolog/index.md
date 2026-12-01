@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="prolog" library="components" size="1.25em"></tp-icon> Prolog
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-prolog>` element provides an interactive Prolog interpreter.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -26,12 +18,6 @@ The custom `<tp-prolog>` element provides an interactive Prolog interpreter.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -39,6 +25,75 @@ The custom `<tp-prolog>` element provides an interactive Prolog interpreter.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-prolog></tp-prolog>
+  ```
+
+value attribute
+: ```html
+  <tp-prolog value="square(X, Y) :- Y is X * X."></tp-prolog>
+  ```
+
+internal script
+: ```html
+  <tp-prolog>
+    <script type="tp/prolog">
+      square(X, Y) :- Y is X * X.
+    </script>
+  </tp-prolog>
+  ```
+
+  The component also accepts `tp/prolog` and `tp/tp-prolog`.
+
+external file
+: ```html
+  <tp-prolog src="/docs/components/prolog/examples/colors.pl"></tp-prolog>
+  ```
+
+  The external program takes precedence over `value` and the inline script. Reset loads changes.
+
+Javascript API
+: ```js
+  import "/components/prolog/prolog.js";
+
+  const component = document.createElement("tp-prolog");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/prolog");
+  script.textContent = "color(red).\ncolor(green).\ncolor(blue).";
+  component.append(script);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To supply the initial Prolog goal, set `query` to the Prolog goal text.
+- To load a Prolog program, set `src` to its URL.
+- To enable recording the current program and query in a drawer initially 75% wide, add the boolean `tracer` attribute.
+- To supply Prolog program inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To accept the current Prolog answer, press <kbd>Escape</kbd> at the continuation prompt.
+- To open the libraries menu or load the focused library, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To request the next solution, press <kbd>;</kbd> then <kbd>Enter</kbd>.
+- To accept the current answer, press <kbd>.</kbd> then <kbd>Enter</kbd>.
+- To recall the previous command, press <kbd>ArrowUp</kbd> in the query field.
+- To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
+- To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 
 ### Configuration
 
@@ -131,7 +186,7 @@ import
   import "/path/to/components/prolog/prolog.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/prolog/prolog.js";
   ```
@@ -140,90 +195,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Enter color(X). and use Next solution or ; to enumerate red, green and blue. Assert a new fact and query it again to observe the persistent session.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Integer constraints
-: Enter digit(X). to inspect its residual constraint, then digit(X), labeling([], [X]). to enumerate 1, 2 and 3. Accept the current answer before submitting another query.
-
-External Prolog file
-: Open colors.pl with Edit source, then run color(X). or warm(X). Apply an edit to test the modified program; Reset restores the loaded file.
-
-DOM elements and click events
-: Click Run, then click the generated button to update the paragraph from Prolog. The dom library loads automatically on first use; inspect its check in the libraries menu, or load it explicitly there before running the query.
-
-Library aggregate: Aggregate values
-: Click Run directly without loading a library from the menu (expected: `Total = 100`). Totals the two salaries.
-
-Library apply: Map a predicate
-: Click Run directly without loading a library from the menu (expected: `Doubles = [2,4,6]`). Applies double/2 to every list item.
-
-Library assoc: Key-value associations
-: Click Run directly without loading a library from the menu (expected: `Score = 42`). Builds an association tree and retrieves a value by key.
-
-Library clpfd: Finite-domain constraints
-: Select **clpfd** in the SWI-Prolog libraries menu, then click Run (expected: `A = 1, B = 2`). Use Next solution to obtain A = 1, B = 3, then A = 2, B = 3.
-
-Library clpq: Exact rational constraints
-: Select **clpq** in the SWI-Prolog libraries menu, then click Run (expected: `X = 1r2`). Solves an exact rational equation; 1r2 means one half. Use this independent interpreter rather than loading clpr in the same session.
-
-Library clpr: Real-number constraints
-: Select **clpr** in the SWI-Prolog libraries menu, then click Run (expected: `X = 1.5`). Solves a real-number equation. Use this independent interpreter rather than loading clpq in the same session.
-
-Library dcg/basics: Parse an integer
-: Select **dcg/basics** in the SWI-Prolog libraries menu, then click Run (expected: `Number = 42`). Parses text with the integer//1 grammar rule.
-
-Library dif: Disequality constraints
-: Click Run directly without loading a library from the menu (expected: `X = green`). Excludes red before X is known. Next solution produces X = blue.
-
-Library lists: Reverse a list
-: Click Run directly without loading a library from the menu (expected: `Cities = [paris,lyon,nice], Return = [nice,lyon,paris]`). Reverses the route using reverse/2.
-
-Library ordsets: Union of ordered sets
-: Click Run directly without loading a library from the menu (expected: `Colors = [blue,green,red]`). Combines sorted sets without duplicating red.
-
-Library pairs: Group values by key
-: Click Run directly without loading a library from the menu (expected: `Groups = [fruit-[apple,pear],vegetable-[carrot]]`). Groups consecutive pairs with the same key.
-
-Library plunit: Unit tests
-: Click Run to execute the two tests; the source already imports plunit. Both tests pass. Change the expected 4 to 5 in the source, click Run to see a failing test.
-
-Library random: Roll a die
-: Click Run directly without loading a library from the menu (expected: `Die = an integer from 1 to 6`). Run the query several times; results may repeat.
-
-Library wasm: Call JavaScript
-: Click Run directly without loading a library from the menu (expected: `Maximum = 7`). Calls JavaScript Math.max through the := operator. The runtime already loads wasm; its check appears after initialization.
-
-Library when: Delay a goal
-: Click Run directly without loading a library from the menu (expected: `X = 21, Y = 42`). Delays the multiplication until X has a value.
-
-Presentation modes and automatic reload
-: In each mode, run answer(X). to obtain X = 10, select Next solution for X = 20, then All solutions for X = 30. All solutions can also run the query directly. Change answer(10). to answer(100). and Run again to verify automatic reloading. The solution buttons remain visible in simple mode.
-
-Execution trace drawer
-: With tracer enabled, open Trace execution to follow ancestor(ann, Who) in a drawer initially 75% wide. Edit the source or query and reopen it; the independent recording preserves the interpreter session and its pending solutions.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/prolog/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -289,6 +262,12 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-drawer>`](#/components/drawer/index.md) | Drawer overlay component. |
+| [`<tp-prolog-tracer>`](#/components/prolog-tracer/index.md) | Records and replays Prolog execution with the explored resolution tree and backtracking. |
 
 ### External
 

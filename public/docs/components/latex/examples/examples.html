@@ -1,11 +1,11 @@
 <tp-html-viewer label="tp-latex" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read a section with an inline MathJax formula.">
       <tp-latex><script type="tp/latex">\section{A first document}
       The area of a circle is $A=\pi r^2$.</script></tp-latex>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/latex/latex.js";
 

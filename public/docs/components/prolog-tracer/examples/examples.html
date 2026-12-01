@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-prolog-tracer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Record ancestor(ann, Who), then follow the three solutions, failed branches and successive clause attempts.">
       <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/family.pl" query="ancestor(ann, Who)."></tp-prolog-tracer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/prolog/prolog.js";
       import "/components/prolog-tracer/prolog-tracer.js";
@@ -20,23 +20,23 @@
       </script>
     </div>
 
-    <div role="example" label="Recursion">
+    <div role="example" label="Recursion" data-description="Record factorial(4, F) and follow the recursive goals and returned value 24.">
       <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/recursion.pl" query="factorial(4, F)."></tp-prolog-tracer>
     </div>
 
-    <div role="example" label="Failure">
+    <div role="example" label="Failure" data-description="Follow both likes goals and see why no shared drink is found.">
       <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/failure.pl" query="share(Drink)."></tp-prolog-tracer>
     </div>
 
-    <div role="example" label="Cut">
+    <div role="example" label="Cut" data-description="Compare the single red solution with the pruned alternatives after the cut.">
       <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/cut.pl" query="choose(Color)."></tp-prolog-tracer>
     </div>
 
-    <div role="example" label="Exception">
+    <div role="example" label="Exception" data-description="Follow the arithmetic exception and its propagation through the call frames.">
       <tp-prolog-tracer src="/docs/components/prolog-tracer/examples/exception.pl" query="divide(X)."></tp-prolog-tracer>
     </div>
 
-    <div role="example" label="Replay a saved trace">
+    <div role="example" label="Replay a saved trace" data-description="Explore a saved ancestor recording without starting SWI-Prolog. Save trace and Load trace preserve the complete event stream.">
       <tp-prolog-tracer trace="/docs/components/prolog-tracer/examples/family.trace.json"></tp-prolog-tracer>
     </div>
   </template>

@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-theorem" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read a named theorem with an explicit number and a reference target.">
       <tp-theorem type="theorem" heading="Nonnegativity" number="1" id="square">
         <p>The square of every real number is nonnegative.</p>
       </tp-theorem>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/theorem/theorem.js";
 
@@ -29,7 +29,7 @@
       </script>
     </div>
 
-    <div role="example" label="Statement types">
+    <div role="example" label="Statement types" data-description="Compare the eight statement types and the proof-ending symbol.">
       <tp-theorem type="theorem"><p>A theorem with its usual label.</p></tp-theorem>
 
       <tp-theorem type="lemma"><p>A lemma with its usual label.</p></tp-theorem>
@@ -47,7 +47,7 @@
       <tp-theorem type="proof" qed="□"><p>A proof with its usual label.</p></tp-theorem>
     </div>
 
-    <div role="example" label="Shared section counters">
+    <div role="example" label="Shared section counters" data-description="Compare the shared theorem/lemma sequence across two sections.">
       <h2>First section</h2>
       <tp-theorem numbering="section" counter="results"><p>The first statement.</p></tp-theorem>
       <tp-theorem type="lemma" numbering="section" counter="results"><p>A supporting lemma.</p></tp-theorem>
@@ -55,7 +55,7 @@
       <tp-theorem numbering="section" counter="results"><p>The counter restarts.</p></tp-theorem>
     </div>
 
-    <div role="example" label="Background variants">
+    <div role="example" label="Background variants" data-description="Compare the plain default with the six colored panels; switch the viewer between light and dark themes.">
       <tp-theorem type="remark" numbering="none" variant="none" heading="none"><p>The default appearance has no border or background.</p></tp-theorem>
 
       <tp-theorem type="remark" numbering="none" variant="neutral" heading="neutral"><p>The background follows TP theme tokens.</p></tp-theorem>
@@ -71,7 +71,7 @@
       <tp-theorem type="remark" numbering="none" variant="danger" heading="danger"><p>The background follows TP theme tokens.</p></tp-theorem>
     </div>
 
-    <div role="example" label="Ending symbols">
+    <div role="example" label="Ending symbols" data-description="Compare a theorem and a definition with custom ending symbols, a proof with an explicit square and a proof without a symbol.">
       <tp-theorem type="theorem" qed="◆"><p>A theorem with a diamond at its end.</p></tp-theorem>
 
       <tp-theorem type="definition" qed="∎"><p>A definition with a filled square.</p></tp-theorem>
@@ -81,7 +81,7 @@
       <tp-theorem type="proof" qed=""><p>The explicit empty value hides the closing square.</p></tp-theorem>
     </div>
 
-    <div role="example" label="Rich heading and citation">
+    <div role="example" label="Rich heading and citation" data-description="Hover or focus the citation in the proposition title to read its bibliography entry. The numeric label is shared with the generated bibliography.">
       <div data-tp-reference-scope="">
         <tp-theorem type="proposition" number="2.1">
           <span slot="heading">Companion input, <tp-ref href="@guide"></tp-ref></span>

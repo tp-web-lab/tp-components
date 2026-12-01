@@ -15,8 +15,9 @@
 // tp-docgen:dependencies:end
 
 import mathRenderer from "@tp/tp-markdown/markdown/renderers/math";
+import { selectComponentSource } from "../../utilities/component-script.js";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 import style from "./math.css?inline";
 
@@ -42,7 +43,12 @@ export type TpMathMode = "latexmath" | "asciimath";
  * @example
  * <p>The identity <tp-math value="a^2 + b^2 = c^2" label="a squared plus b squared equals c squared"></tp-math> describes a right triangle.</p>
  */
-export class TpMath extends TpBase {
+export class TpMath extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-math-styles",
+		cssText: style,
+	};
+
 	/** Serializes this component's MathJax jobs, including initial runtime loading. */
 	private static queue: Promise<void> = Promise.resolve();
 	/** Preserves author content independently of generated SVGs and messages. */
@@ -73,7 +79,7 @@ export class TpMath extends TpBase {
 	/** Attributes that update the expression without rebuilding the element. */
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"value",
 			"src",
 			"mode",
@@ -87,7 +93,8 @@ export class TpMath extends TpBase {
 	}
 	/** Sets the expression; an empty value falls back to inline content. */
 	public set value(value: string) {
-		this.setAttribute("value", value);
+		if (value === "") this.removeAttribute("value");
+		else this.setAttribute("value", value);
 	}
 	/** URL of an external expression file. */
 	public get src(): string {
@@ -126,7 +133,6 @@ export class TpMath extends TpBase {
 	/** Installs shared styles and observes author content arriving after upgrade. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-math-styles", style);
 		this.source.observe(() => this.schedule());
 		if (typeof ResizeObserver !== "undefined") {
 			this.resizeObserver = new ResizeObserver(() => {
@@ -164,7 +170,7 @@ export class TpMath extends TpBase {
 		}, 0);
 	}
 	/** Reads the common source contract and commits only the latest SVG or error. */
-	private async render(allowDetached = false): Promise<void> {
+	protected override async render(allowDetached = false): Promise<void> {
 		const revision = this.revision;
 		this.source.capture();
 		const existing = this.querySelector(":scope > [data-tp-math-output]");
@@ -177,7 +183,9 @@ export class TpMath extends TpBase {
 		try {
 			const value = (
 				(await this.source.read({ signal: this.request.signal })) ||
-				this.publishedSource ||
+				(selectComponentSource(this).kind === "inline"
+					? this.publishedSource
+					: "") ||
 				""
 			).trim();
 			if (revision !== this.revision || (!allowDetached && !this.isConnected))

@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="html-single-page" library="components" size="1.25em"></tp-icon> HTML single-page
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-html-single-page>` element displays a single HTML document.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -26,12 +18,6 @@ The custom `<tp-html-single-page>` element displays a single HTML document.
 </tp-html-single-page>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -49,6 +35,9 @@ no content
   <tp-html-single-page></tp-html-single-page>
   ```
 
+value attribute
+: This component does not use a `value` attribute for initial content.
+
 internal script
 : ```html
   <tp-html-single-page>
@@ -61,11 +50,46 @@ internal script
   </tp-html-single-page>
   ```
 
+  The component also accepts `tp/html-single-page` and `tp/tp-html-single-page`.
+
 external file
 : ```html
   <tp-html-single-page src="/docs/components/html-single-page/examples/initial-content.html"></tp-html-single-page>
   ```
+
+Javascript API
+: ```js
+  import "/components/html-single-page/html-single-page.js";
+
+  const component = document.createElement("tp-html-single-page");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/html");
+  script.textContent = "<h2>A short guide</h2>\n<p>This document is rendered as a single page.</p>\n<h3>Getting started</h3>\n<ul><li>Read the introduction</li><li>Try a component</li></ul>";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To link the toolbar to the source repository, set `git` to the repository URL.
+- To title the toolbar, set `label` to the title text.
+- To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To choose where the toolbar logo links, set `logo-href` to the destination URL.
+- To load a document using its file extension to select the renderer, set `src` to its URL.
+- To choose the toolbar controls, set `toolbar` to a comma-separated list of control names.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To select the focused annotation target, press <kbd>Enter</kbd> in target selection mode.
+- To cancel annotation target selection, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -121,7 +145,7 @@ import
   import "/path/to/components/html-single-page/html-single-page.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/html-single-page/html-single-page.js";
   ```
@@ -130,30 +154,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the rendered html document. The toolbar is hidden unless explicitly enabled.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/html-single-page/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

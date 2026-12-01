@@ -1,3 +1,8 @@
+import { fetchSourceFile } from "./source-file.js";
+import {
+	componentScriptTypes,
+	selectComponentSource,
+} from "./component-script.js";
 import { dedent } from "./code.js";
 import { resolveComponentSourceUrl } from "./source-url.js";
 
@@ -36,8 +41,7 @@ export class TpDeclarativeTextSource {
 	/** Starts watching for an inline script that the HTML parser may add later. */
 	public observe(onInlineSource: () => void): void {
 		this.onInlineSource = onInlineSource;
-		if ((this.host.getAttribute("src") ?? "").trim() !== "") return;
-		if ((this.host.getAttribute("value") ?? "").trim() !== "") return;
+		if (selectComponentSource(this.host).kind !== "inline") return;
 		if (this.capture()) return;
 		this.observer.observe(this.host, {
 			childList: true,
@@ -49,7 +53,10 @@ export class TpDeclarativeTextSource {
 	/** Captures author content before the host replaces its light DOM. */
 	public capture(): boolean {
 		if (this.snapshot !== null) return true;
-		const acceptedTypes = new Set(this.options.scriptTypes);
+		const acceptedTypes = new Set([
+			...componentScriptTypes(this.host),
+			...this.options.scriptTypes,
+		]);
 		const script = Array.from(this.host.querySelectorAll("script")).find(
 			(candidate) =>
 				acceptedTypes.has(candidate.type) &&
@@ -88,14 +95,13 @@ export class TpDeclarativeTextSource {
 
 	/** Reads the host using the common `src`, `value`, script, text precedence. */
 	public async read(init?: RequestInit): Promise<string> {
-		const rawSrc = (this.host.getAttribute("src") ?? "").trim();
-		if (rawSrc === "") {
-			const value = this.host.getAttribute("value") ?? "";
-			return value.trim() === "" ? (this.inlineSource ?? "") : value;
-		}
+		const selected = selectComponentSource(this.host);
+		if (selected.kind === "inline") return this.inlineSource ?? "";
+		if (selected.kind === "value") return selected.text;
+		const rawSrc = selected.text;
 
 		const sourceUrl = resolveComponentSourceUrl(this.host, rawSrc);
-		const response = await fetch(sourceUrl.href, init);
+		const response = await fetchSourceFile(sourceUrl.href, init);
 		if (!response.ok) {
 			throw new Error(
 				`Failed to fetch "${rawSrc}" (${String(response.status)})`,

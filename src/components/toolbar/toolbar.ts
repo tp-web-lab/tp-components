@@ -17,7 +17,7 @@
 // tp-docgen:dependencies:end
 
 import "../divider/divider.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./toolbar.css?inline";
 
 // ---------------------------------------------------------------------------
@@ -81,6 +81,7 @@ function isTpToolbarPlacement(value: string): value is TpToolbarPlacement {
  * @attr {string} orientation = "horizontal" - `horizontal` (default) or `vertical`.
  * @attr {string} placement = "top (horizontal) / start (vertical)" - `top` (default for horizontal) | `bottom` | `start` | `end`.
  *
+ * @cssprop [--tp-toolbar-divider-size=2em] Height of the vertical dividers between toolbar sections and in the document navigation bar.
  *  @cssprop [--tp-toolbar-gap=0.25rem] Space between the toolbar sections along its main axis.
  * @cssprop [--tp-toolbar-padding=0.25rem 0.5rem] Inner spacing around the toolbar content.
  * @cssprop [--tp-toolbar-section-gap=0.25rem] Space between controls within a section and around section separators.
@@ -99,9 +100,17 @@ function isTpToolbarPlacement(value: string): value is TpToolbarPlacement {
  *   <tp-box border-width="0" style="min-block-size: 5rem; display: grid; place-items: center">Document area</tp-box>
  * </tp-box>
  */
-export class TpToolbar extends TpBase {
-	/** Identifier used for the injected component stylesheet. */
-	private static readonly styleId = "tp-toolbar-styles";
+export class TpToolbar extends TpRenderable {
+	protected override render(): void {
+		this.buildSections();
+		this.distributeExistingChildren();
+		this.updateDataAttributes();
+	}
+
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-toolbar-styles",
+		cssText: style,
+	};
 
 	/** MutationObserver that distributes children added after connect. */
 	private childObserver: MutationObserver | null = null;
@@ -189,10 +198,7 @@ export class TpToolbar extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpToolbar.styleId, style);
-		this.buildSections();
-		this.distributeExistingChildren();
-		this.updateDataAttributes();
+		this.render();
 		this.startObserving();
 	}
 
@@ -260,9 +266,13 @@ export class TpToolbar extends TpBase {
 	 * @summary Ensures the section containers exist.
 	 */
 	private buildSections(): void {
-		let start = this.querySelector<HTMLElement>("[data-toolbar-start]");
-		let center = this.querySelector<HTMLElement>("[data-toolbar-center]");
-		let end = this.querySelector<HTMLElement>("[data-toolbar-end]");
+		let start = this.querySelector<HTMLElement>(
+			":scope > [data-toolbar-start]",
+		);
+		let center = this.querySelector<HTMLElement>(
+			":scope > [data-toolbar-center]",
+		);
+		let end = this.querySelector<HTMLElement>(":scope > [data-toolbar-end]");
 
 		if (start === null) {
 			start = document.createElement("div");
@@ -375,7 +385,7 @@ export class TpToolbar extends TpBase {
 		this.childObserver = new MutationObserver((mutations) => {
 			for (const mutation of mutations) {
 				for (const node of mutation.addedNodes) {
-					if (!(node instanceof HTMLElement)) {
+					if (!(node instanceof HTMLElement) || node.parentElement !== this) {
 						continue;
 					}
 

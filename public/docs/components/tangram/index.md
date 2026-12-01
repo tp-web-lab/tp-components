@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="tangram" library="components" size="1.25em"></tp-icon> Tangram
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-tangram>` element provides a seven-piece puzzle for assembling a target silhouette.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-tangram></tp-tangram>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,77 @@ The custom `<tp-tangram>` element provides a seven-piece puzzle for assembling a
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-tangram></tp-tangram>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: ```html
+  <tp-tangram>
+    <script type="tp/tangram">
+      # Convex 01 — reference image, left to right, top to bottom
+      # Grid spacing is the leg length of a small triangle.
+      grid sqrt2
+
+      triangle (0, 0) (1, 0) (1, 1)
+      square (1, 0) (2, 0) (2, 1) (1, 1)
+      triangle (2, 0) (3, 0) (2, 1)
+      parallelogram (2, 1) (3, 0) (4, 0) (3, 1)
+      triangle (0, 0) (2, 2) (0, 2)
+      triangle (1, 1) (3, 1) (2, 2)
+      triangle (0, 2) (2, 2) (0, 4)
+    </script>
+  </tp-tangram>
+  ```
+
+  The component also accepts `tp/tangram` and `tp/tp-tangram`.
+
+external file
+: ```html
+  <tp-tangram src="/docs/components/tangram/examples/square.txt"></tp-tangram>
+  ```
+
+Javascript API
+: ```js
+  import "/components/tangram/tangram.js";
+
+  const component = document.createElement("tp-tangram");
+  component.setAttribute("src", "/docs/components/tangram/examples/convex-01.txt");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To start every piece in its solution orientation, add the boolean `exact-orientation` attribute.
+- To load seven tangram placements from a text or JSON file, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To reflect it, press <kbd>F</kbd> on the parallelogram.
+- To close the selected piece’s local controls and cancel a drag, press <kbd>Escape</kbd>.
+- To move the focused piece by 0.05 units, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd>.
+- To move the focused piece by 0.5 units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>/<kbd>Shift</kbd>+<kbd>ArrowUp</kbd>/<kbd>Shift</kbd>+<kbd>ArrowRight</kbd>/<kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
+- To undo a piece move, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo a piece move, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.
+- To rotate the piece by 45°, press <kbd>R</kbd> on the piece.
+- To rotate the piece by −45°, press <kbd>Shift</kbd>+<kbd>R</kbd> on the piece.
 
 ### Programming notes
 
@@ -133,7 +190,7 @@ import
   import "/path/to/components/tangram/tangram.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/tangram/tangram.js";
   ```
@@ -148,75 +205,8 @@ The examples **Convex 01** through **Convex 13** reproduce the supplied referenc
 
 <img src="/docs/components/tangram/examples/convex-gallery.svg" alt="The thirteen convex tangrams, numbered in reference-image order" style="max-width: 48rem; width: 100%; height: auto;">
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Drag and rotate the seven pieces to cover the silhouette. Try Undo, Redo and Solution to inspect the dissection.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Named vertices
-: Open the source to see named corners and midpoint constructions. Show the solution to compare the seven pieces with their declared vertices, then play the puzzle.
-
-Exact orientation
-: Start the first convex figure with all seven pieces already oriented as in the solution. Translate them into place, or select one to try its local rotation and flip controls.
-
-Convex 01
-: Reproduce figure 01 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 02
-: Reproduce figure 02 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 03
-: Reproduce figure 03 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 04
-: Reproduce figure 04 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 05
-: Reproduce figure 05 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 06
-: Reproduce figure 06 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 07
-: Reproduce figure 07 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 08
-: Reproduce figure 08 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 09
-: Reproduce figure 09 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 10
-: Reproduce figure 10 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 11
-: Reproduce figure 11 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 12
-: Reproduce figure 12 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-
-Convex 13
-: Reproduce figure 13 from the numbered reference gallery. Use Solution to compare its exact dissection, then move and rotate the seven pieces to cover its convex silhouette.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/tangram/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -270,6 +260,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button-group>`](#/components/button-group/index.md) : Button group component for organizing multiple buttons.
@@ -282,6 +276,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

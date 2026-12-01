@@ -1,3 +1,4 @@
+import "../toolbar/toolbar.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/puzzle
  * @summary Image puzzle with draggable square, interlocking, triangular or hexagonal pieces.
@@ -47,6 +48,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -54,7 +59,7 @@ import {
 	mountGameHeader,
 	updateGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
 import "../button/button.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
@@ -94,6 +99,9 @@ function svg<K extends keyof SVGElementTagNameMap>(
  *
  * @summary Provides an image puzzle with movable and rotatable pieces.
  * @tagname tp-puzzle
+ * @cssprop [--tp-puzzle-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-puzzle-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-puzzle-menu-offset=2px] Distance between the dropdown and its anchor.
  * @attr {string} src = "" - Image URL (SVG, PNG, WebP or JPEG); overrides an initial img child. Changing it starts a new game.
  * @attr {number} pieces = 16 - Exact number of pieces, from 1 to 144. A factor grid is chosen to approximate the image aspect ratio.
  * @attr {"square" | "puzzle" | "triangle" | "hexagon"} shape = "puzzle" - Square, interlocking, equilateral triangle or regular hexagon pieces.
@@ -118,7 +126,12 @@ function svg<K extends keyof SVGElementTagNameMap>(
  * @example
  * <tp-puzzle src="/docs/components/puzzle/examples/landscape.svg" pieces="12" alt="Mountain lake at sunrise"></tp-puzzle>
  */
-export class TpPuzzle extends TpBase {
+export class TpPuzzle extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-puzzle-styles",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["src", "pieces", "shape", "alt", "exact-orientation"];
 	}
@@ -210,7 +223,6 @@ export class TpPuzzle extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-puzzle-styles", style);
 		if (!this.captured) {
 			const img = Array.from(this.children).find(
 				(child) => child instanceof HTMLImageElement,
@@ -359,9 +371,9 @@ export class TpPuzzle extends TpBase {
 		const imageY = layout.targetY + (layout.boardHeight - imageHeight) / 2;
 		const root = document.createElement("div");
 		root.className = "tp-puzzle-ui";
-		const toolbar = document.createElement("div");
-		toolbar.className = "tp-puzzle-toolbar";
-		toolbar.setAttribute("role", "group");
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.className = "tp-puzzle-toolbar tp-toolbar-embedded";
+		toolbar.setAttribute("role", "toolbar");
 		toolbar.setAttribute("aria-label", "Puzzle controls");
 		toolbar.dataset.helpGroup = "Puzzle controls";
 		const controls: [string, string, () => void][] = [
@@ -488,7 +500,7 @@ export class TpPuzzle extends TpBase {
 			const id = this.pieceId(event.target);
 			if (id !== null) {
 				this.selected = id;
-				this.update();
+				this.render();
 			}
 		});
 		const anchor = document.createElement("span");
@@ -499,7 +511,7 @@ export class TpPuzzle extends TpBase {
 		const menu = new TpDropdown();
 		menu.setAttribute("anchor", `#${anchor.id}`);
 		menu.setAttribute("placement", "bottom");
-		menu.setAttribute("offset", "2px");
+		menu.setAttribute("offset", "var(--tp-puzzle-menu-offset)");
 		menu.setAttribute("outside-click", "");
 		menu.setAttribute("aria-label", "Rotate selected piece");
 		const list = document.createElement("ul");
@@ -666,7 +678,7 @@ export class TpPuzzle extends TpBase {
 	/** Displays or hides the reference image in the target frame without changing placements. */
 	public showImage(show = true): void {
 		this.showingImage = show;
-		this.update();
+		this.render();
 	}
 	/** Rotates the selected piece by the given angle in degrees. */
 	rotate(angle: number): void {
@@ -674,7 +686,7 @@ export class TpPuzzle extends TpBase {
 		if (p) this.place(p.id, p.x, p.y, p.angle + angle);
 	}
 	private changed(): void {
-		this.update();
+		this.render();
 		const solved = this.isSolved;
 		const detail = { placements: this.placements, solved };
 		this.dispatchEvent(
@@ -689,7 +701,7 @@ export class TpPuzzle extends TpBase {
 			);
 		this.completed = solved;
 	}
-	private update(): void {
+	protected override render(): void {
 		updateGameHeader(this);
 		gameActivity(this, this.canUndo, this.isSolved);
 		const layout = this.layout;
@@ -757,7 +769,7 @@ export class TpPuzzle extends TpBase {
 			board.append(node);
 			node.focus({ preventScroll: true });
 		}
-		this.update();
+		this.render();
 		this.drag = {
 			pointer: event.pointerId,
 			start,
@@ -803,12 +815,12 @@ export class TpPuzzle extends TpBase {
 		this.drag = undefined;
 		if (drag.board.hasPointerCapture(drag.pointer))
 			drag.board.releasePointerCapture(drag.pointer);
-		this.update();
+		this.render();
 	};
 	private openMenu(id: number, x: number, y: number): void {
 		this.cancel();
 		this.selected = id;
-		this.update();
+		this.render();
 		if (!this.anchor || !this.menu) return;
 		this.anchor.style.left = `${x}px`;
 		this.anchor.style.top = `${y}px`;

@@ -10,7 +10,7 @@ try {
  await page.evaluate(async () => { await import('/src/components/carousel/carousel.ts'); document.body.style.width='600px'; });
  const carousel=page.locator('tp-carousel');
  const viewport=carousel.locator('tp-slider');
- await carousel.locator('[data-carousel-counter]').waitFor();
+ await carousel.locator('[data-carousel-counter]').first().waitFor();
  async function aligned(index,vertical=false) {
   await page.waitForFunction(({index,vertical})=>{
    const c=document.querySelector('tp-carousel'); const v=c.querySelector('tp-slider');
@@ -37,7 +37,7 @@ try {
  assert.deepEqual(errors,[]);
  console.log('Passed: horizontal and vertical navigation, buttons, keyboard, loop, scroll synchronization, resizing and removal.');
  await page.goto(`${base}/#/components/carousel/index.md`);
- await page.locator('.tp-component-doc-example > tp-carousel [data-carousel-counter]').waitFor({timeout:60000});
+ await page.locator('.tp-markdown-output tp-carousel[aria-label="Outdoor activities"] [data-carousel-counter]').first().waitFor({timeout:60000});
  assert.equal(await page.locator('#usage').count(),1);
  assert.equal(await page.locator('#examples').count(),1);
  const viewer=page.locator('tp-component-viewer[tag="tp-carousel"]');
@@ -48,8 +48,8 @@ try {
  assert.doesNotMatch(await viewer.textContent(),/Failed to load|not found/i);
  await viewer.locator('[data-component-mode] input').nth(1).check();
  await viewer.locator('iframe').first().waitFor();
- await viewer.frameLocator('iframe').first().locator('tp-carousel [data-carousel-counter]').waitFor();
- assert.equal(await page.locator('.tp-component-doc-example tp-carousel img').first().evaluate(img=>getComputedStyle(img).objectFit),'contain');
+ await viewer.frameLocator('iframe').first().locator('tp-carousel [data-carousel-counter]').first().waitFor();
+ assert.equal(await page.locator('.tp-markdown-output tp-carousel[aria-label="Outdoor activities"] img').first().evaluate(img=>getComputedStyle(img).objectFit),'contain');
  for (const label of ['HTML','tp-markdown','tp-asciidoc','tp-restructuredtext','tp-latex']) {
   console.log('Checking',label);
   await page.getByRole('tab',{name:new RegExp(`(?:^| )${label}$`)}).last().click();
@@ -57,7 +57,7 @@ try {
   const exampleViewer = page.locator(`${tag}[label="tp-carousel"]`);
   await exampleViewer.scrollIntoViewIfNeeded();
   const frame = exampleViewer.frameLocator('iframe').first();
-  await frame.locator('tp-carousel [data-carousel-counter]').waitFor({timeout:60000});
+  await frame.locator('tp-carousel [data-carousel-counter]').first().waitFor({timeout:60000});
   assert.equal(await frame.locator('tp-carousel').first().evaluate(c=>c.count),3,label);
   assert.equal(await frame.locator('tp-carousel img').first().evaluate(img=>getComputedStyle(img).objectFit),'contain',label);
   const fits = await frame.locator('tp-carousel').first().evaluate(c=>{const v=c.querySelector('tp-slider').getBoundingClientRect();const i=c.querySelector('img').getBoundingClientRect();return i.height<=v.height+1 && i.width<=v.width+1;});

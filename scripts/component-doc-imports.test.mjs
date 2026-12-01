@@ -17,7 +17,7 @@ test('generates the three standard tabs with closed script tags', () => {
   const block = imports('text-to-speech');
   assert.match(block, /script\n: Autoloading:/);
   assert.match(block, /import\n:/);
-  assert.match(block, /bundler\n:/);
+  assert.match(block, /bundle\n:/);
   assert.equal((block.match(/<script /g) ?? []).length, 2);
   assert.equal((block.match(/<\/script>/g) ?? []).length, 2);
   assert.ok(block.includes('/components/text-to-speech/text-to-speech.js'));
@@ -34,6 +34,8 @@ test('replaces a manual Imports section without touching adjacent content', () =
 test('handles a final section and preserves a following heading', () => {
   assert.equal(syncImports('### Imports\nOld', 'example'), `### Imports\n\n${imports('example')}\n`);
   assert.ok(syncImports('### Imports\nOld\n### Next\nKeep', 'example').endsWith('### Next\nKeep'));
+  const preceding = '### Importing a table\n\nKeep this guidance.\n\n';
+  assert.equal(syncImports(preceding + '### Imports\nOld', 'example'), preceding + `### Imports\n\n${imports('example')}\n`);
 });
 
 test('inserts missing Imports after the generated API', () => {

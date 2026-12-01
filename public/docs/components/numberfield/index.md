@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="numberfield" library="components" size="1.25em"></tp-icon> Number field
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-numberfield>` element provides a numeric field with an optional native range slider.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-cluster>
@@ -21,12 +13,6 @@ The custom `<tp-numberfield>` element provides a numeric field with an optional 
 </tp-cluster>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -34,6 +20,70 @@ The custom `<tp-numberfield>` element provides a numeric field with an optional 
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-numberfield></tp-numberfield>
+  ```
+
+value attribute
+: ```html
+  <tp-numberfield value="3"></tp-numberfield>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/numberfield/numberfield.js";
+
+  const component = document.createElement("tp-numberfield");
+  component.setAttribute("label", "Quantity");
+  component.setAttribute("value", "3");
+  component.setAttribute("min", "0");
+  component.setAttribute("max", "10");
+  component.setAttribute("clearable", "");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To provide an accessible name, set `aria-label` to a short descriptive label.
+- To show a button that empties a number or resets a slider to its native midpoint, add the boolean `clearable` attribute.
+- To show a button to copy the current value, add the boolean `copy-code` attribute.
+- To disable editing, clearing and form submission, add the boolean `disabled` attribute.
+- To display a label for the field, set `label` to the label text.
+- To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
+- To offer numeric suggestions or slider ticks, set `list` to the ID of a datalist.
+- To limit the numeric range, set `max` to the maximum permitted value.
+- To limit the numeric range, set `min` to the minimum permitted value.
+- To name the field in form data, set `name` to the field name.
+- To show a hint when the field is empty, set `placeholder` to the hint text.
+- To display the numeric field as a slider, add the boolean `range` attribute.
+- To prevent editing, add the boolean `readonly` attribute.
+- To require a value in number mode, add the boolean `required` attribute.
+- To choose the input increment, set `step` to a positive number or `any`.
+- To set the initial numeric value, set `value` to the desired number.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To select the minimum value, press <kbd>Home</kbd> on the slider.
+- To select the maximum value, press <kbd>End</kbd> on the slider.
+- To clear the field, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the clear button.
 
 ### Configuration
 
@@ -51,7 +101,7 @@ The number field starts empty. Following the [native range rules](https://develo
 
 Set `label` or `aria-label` for an accessible name, and optionally `label-position` to `top`, `bottom`, `start` or `end`. Add `clearable` to show the clear/reset button. Use `name` for form submission. The native editor is retained when changing settings.
 
-Edits update `value` and emit `input`; committing an edit emits `change`. Clearing/resetting emits `input`, `change` and `tp-clear`. Programmatic assignments update the display without emitting user-edit events. The public `focus()` and `clear()` methods are also available.
+Edits update `value` and emit `input`; committing an edit emits `change`. Clearing/resetting emits `input`, `change` and `tp-numberfield-clear`. Programmatic assignments update the display without emitting user-edit events. The public `focus()` and `clear()` methods are also available.
 
 ### Importing
 
@@ -74,7 +124,7 @@ import
   import "/path/to/components/numberfield/numberfield.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/numberfield/numberfield.js";
   ```
@@ -85,33 +135,8 @@ bundler
 
 Set `list` to the ID of an external `<datalist>` to provide numeric suggestions or native slider tick marks. In the Attributes example, enter `numberfield-ticks` in `list` and enable `range` to show marks at 0, 25, 50, 75 and 100. Tick appearance follows the browser. Range mode has no surrounding border; its keyboard focus outline remains visible.
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Enter a quantity with the number field and adjust the level with the slider. Try the clear and reset controls.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Inline named field
-: Edit the inline field. Its role content supplies the form name, while value supplies the initial data; inspect the source to compare the shared convention across markup languages.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/numberfield/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

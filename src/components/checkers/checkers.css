@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-checkers-clock-size: 0.85rem;
+  --tp-checkers-game-icon-size: 2em;
+}
+
 tp-checkers { display:block; max-inline-size:100%; color:var(--tp-color-text,#222); }
 tp-checkers .tp-checkers-ui { max-inline-size:100%; box-sizing:border-box; padding:.75rem; border:1px solid var(--tp-neutral-border-normal,#bbb); border-radius:.6rem; background:var(--tp-color-background,#fff); }
 tp-checkers .tp-checkers-toolbar, tp-checkers .tp-checkers-paths { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin-block-end:.65rem; }

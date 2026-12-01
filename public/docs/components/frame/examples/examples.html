@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-frame" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect how the image fits inside a frame with a fixed aspect ratio.">
       <tp-frame aspect-ratio="16:9" style="max-width: 24rem;">
         <img src="/docs/medias/logos/logo-tp.svg" alt="tp-components logo">
       </tp-frame>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/frame/frame.js";
 

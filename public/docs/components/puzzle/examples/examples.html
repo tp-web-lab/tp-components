@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-puzzle" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Assemble the mountain-lake image from twelve interlocking pieces. Drag a piece, open its rotation menu with a right-click, and use Show image to compare the target.">
       <tp-puzzle src="/docs/components/puzzle/examples/landscape.svg" pieces="12" alt="Mountain lake at sunrise"></tp-puzzle>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/puzzle/puzzle.js";
 
@@ -20,15 +20,15 @@
       </script>
     </div>
 
-    <div role="example" label="Square pieces">
+    <div role="example" label="Square pieces" data-description="Assemble nine square tiles that start upright. Compare this straight-edged layout with the interlocking pieces in Basic usage.">
       <tp-puzzle src="/docs/components/puzzle/examples/landscape.svg" pieces="9" shape="square" exact-orientation="" alt="Mountain lake at sunrise"></tp-puzzle>
     </div>
 
-    <div role="example" label="Triangular pieces">
+    <div role="example" label="Triangular pieces" data-description="Assemble equilateral triangles within their adapted board outline. Try the 60° rotation controls and Show image.">
       <tp-puzzle src="/docs/components/puzzle/examples/landscape.svg" pieces="12" shape="triangle" alt="Mountain lake at sunrise"></tp-puzzle>
     </div>
 
-    <div role="example" label="Hexagonal pieces">
+    <div role="example" label="Hexagonal pieces" data-description="Assemble regular hexagons in a honeycomb layout. The thirteen whole pieces preserve the requested count; rotations use 60° steps.">
       <tp-puzzle src="/docs/components/puzzle/examples/landscape.svg" pieces="13" shape="hexagon" alt="Mountain lake at sunrise"></tp-puzzle>
     </div>
   </template>

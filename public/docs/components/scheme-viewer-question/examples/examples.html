@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-scheme-viewer-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Open Code, edit double, then submit to run the Scheme assertions.">
       <tp-scheme-viewer-question open src="/docs/components/scheme-playground/examples/double.scm">
         <dl>
           <dt>Title</dt><dd>Double a number</dd>
@@ -11,7 +11,7 @@
       </tp-scheme-viewer-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/scheme/scheme.js";
       import "/components/scheme-viewer/scheme-viewer.js";
@@ -70,7 +70,7 @@
       </script>
     </div>
 
-    <div role="example" label="Passing solution">
+    <div role="example" label="Passing solution" data-description="Submit the completed function: all three assertions pass. Modify its body and submit again to observe failures.">
       <tp-scheme-viewer-question open src="/docs/components/scheme-playground/examples/double-solved.scm" test="/docs/components/scheme-playground/examples/double.test.scm">
         <dl>
           <dt>Title</dt><dd>Double a number</dd>
@@ -80,7 +80,7 @@
       </tp-scheme-viewer-question>
     </div>
 
-    <div role="example" label="Explicit Feedback file">
+    <div role="example" label="Explicit Feedback file" data-description="Edit the program supplied in an inline script; the Feedback field explicitly names its test file, without src or a test attribute. Submit the initial program, correct double in the editor and submit again to compare failing and passing results.">
       <tp-scheme-viewer-question open>
         <script type="tp/scheme">
           (define (double x) (+ x 1))

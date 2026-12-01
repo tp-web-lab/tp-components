@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="base" library="components" size="1.25em"></tp-icon> Base
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-base>` element provides shared styling, attributes and contextual help for the component library.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-base>This element provides the common tp-components foundation.</tp-base>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,47 @@ The custom `<tp-base>` element provides shared styling, attributes and contextua
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-base></tp-base>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/base/base.js";
+
+  const component = document.createElement("tp-base");
+  component.textContent = "This element provides the common tp-components foundation.";
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To open help for the component under the pointer or the focused component, press <kbd>Ctrl</kbd>+<kbd>?</kbd>, holding <kbd>Shift</kbd> if your layout requires it to type <kbd>?</kbd>.
+- To choose which component in the hierarchy to inspect, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd>, holding <kbd>Shift</kbd> if your layout requires it to type <kbd>?</kbd>.
 
 ### Configuration
 
@@ -56,7 +83,56 @@ Native `pre`/`code` blocks remain native HTML. They share the syntax colors, fon
 
 `<tp-base>` is primarily an extension point for component authors. Application interfaces should normally use one of its specialized subclasses.
 
+Declare the component’s light DOM stylesheet on the class. For example, a component built with Vite can import its CSS as a string. Scope its selectors to the component tag.
+
+```ts
+import { TpBase, type TpComponentStyle } from "@tp/tp-components";
+import cssText from "./notice.css?inline";
+
+class TpNotice extends TpBase {
+  protected static override readonly componentStyle: TpComponentStyle = {
+    id: "tp-notice-styles",
+    cssText,
+  };
+}
+customElements.define("tp-notice", TpNotice);
+```
+
+On connection, `TpBase` installs the styles in the host’s document, including when the host is in an iframe. Each stylesheet ID identifies one sheet per document. A subclass inherits its ancestors’ sheets and can declare additional ones. To supply multiple sheets, use an array of `{ id, cssText }` entries in the desired cascade order.
+
+When creating a child control, expose its default visual dimensions through CSS properties named after the parent component. For example, `tp-callout` declares `--tp-callout-size: 1.75em` in its stylesheet and passes `var(--tp-callout-size)` to its heading icon’s `size` attribute. For a child attribute that requires a number, such as a text field’s `rows`, read the parent’s computed property at initialization and validate the number before assigning it.
+
+A component only needs a `connectedCallback()` for additional setup. An override must call `super.connectedCallback()`. Code that needs the CSS before connection can call `this.ensureComponentStyles()`. Values that depend on an individual instance, such as a padding attribute mapped to a CSS variable, belong on that instance.
+
 The host page can set `tp-components-docs-root` and `tp-components-api-root` meta elements to locate the author guides and TypeDoc output. Their defaults are `/docs/components/` and `/api/`. Generate the API with `pnpm docs:api` to include `component-pages.json`, which maps component tags to their actual TypeDoc class pages. In `tp-docs`, these locations are configured automatically; run the components documentation server alongside another guide when using Author help or Developer help in development.
+
+### Rendering with `TpRenderable`
+
+To build a component that updates its own light DOM, extend `TpRenderable`. This abstract subclass of `TpBase` adds the following rendering contract:
+
+```ts
+protected abstract render(): void | Promise<void>;
+```
+
+Each concrete subclass implements `render()` or inherits an implementation. The method is protected so the component and its subclasses can call it. It reads the component’s current state and updates the DOM. A synchronous implementation returns `void`. An asynchronous implementation, such as the one in `tp-markdown`, returns a promise that resolves when its work is complete.
+
+The component chooses when to call `this.render()`. For example, `tp-callout` calls it during connection after setting up its heading:
+
+```ts
+protected override connectedCallback(): void {
+  super.connectedCallback();
+  this.migrateNativeTitleAttribute();
+  this.ensureHeadingElement();
+  this.render();
+}
+
+protected override render(): void {
+  this.setAttribute("variant", this.variant);
+  this.syncHeading();
+}
+```
+
+Here `super.connectedCallback()` installs the shared and component styles. The explicit `this.render()` call then applies the current variant and synchronizes the heading. When an observed attribute such as `heading` changes, the callout calls `this.render()` again to update its presentation. Declarative components such as `tp-note` can extend `TpBase` directly because they leave presentation to the components that display their content.
 
 ### Importing
 
@@ -79,7 +155,7 @@ import
   import "/path/to/components/base/base.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/base/base.js";
   ```
@@ -88,30 +164,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect a minimal element using the common component foundation.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/base/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -121,10 +175,17 @@ All tp-components and external tools used by this component are loaded automatic
 
 ### Internal
 
-<!--
-@summary This component has no tp-components dependencies.
--->
-No internal dependency
+No eager internal dependency.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-color>`](#/components/color/index.md) | Brand color preset controller scoped to the containing element. |
+| [`<tp-component-viewer>`](#/components/component-viewer/index.md) | API tables and interactive attribute controls for a component preview. |
+| [`<tp-copy-code>`](#/components/copy-code/index.md) | Copy-to-clipboard button component. |
+| [`<tp-drawer>`](#/components/drawer/index.md) | Drawer overlay component. |
+| [`<tp-dropdown>`](#/components/dropdown/index.md) | Dropdown menu component. |
+| [`<tp-icon>`](#/components/icon/index.md) | SVG icon component with inline, URL, and registry sources. |
+| [`<tp-theme>`](#/components/theme/index.md) | Parent-scoped light/dark/auto theme controller with embedded UI. |
 
 ### External
 

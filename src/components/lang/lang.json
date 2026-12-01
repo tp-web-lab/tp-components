@@ -1,7 +1,7 @@
 {
   "tagname": "tp-lang",
   "classname": "TpLang",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a documentation language selector.",
   "examples": [
     {
@@ -58,6 +58,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "selectLang(choice: TpLangChoice): void",
       "inherited": false,
       "description": "Selects a document language, emits the language change and closes the language menu."
@@ -71,11 +76,23 @@
   "events": [
     {
       "name": "tp-lang-change",
+      "emitted": true,
       "description": "Emitted when the selected documentation language changes.",
       "detail": "{ choice: string; lang: string; repository: string; anchor: null; target: HTMLElement | null }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

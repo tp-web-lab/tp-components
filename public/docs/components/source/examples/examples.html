@@ -1,13 +1,13 @@
 <tp-html-viewer label="tp-source" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Activate the source link to open the configured repository.">
       <tp-box>
         <p>Open the source repository for this library.</p>
         <tp-source url="https://github.com/tp-web-lab/tp-components"></tp-source>
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/source/source.js";
@@ -32,7 +32,7 @@
       </script>
     </div>
 
-    <div role="example" label="Repository providers">
+    <div role="example" label="Repository providers" data-description="Compare source links for GitHub, GitLab and a generic Git address. The generic example address is illustrative.">
       <p>GitHub</p><tp-source url="https://github.com/tp-web-lab/tp-components"></tp-source><p>GitLab</p><tp-source url="https://gitlab.com"></tp-source><p>Generic Git address (illustrative)</p><tp-source url="https://example.com/project.git"></tp-source>
     </div>
   </template>

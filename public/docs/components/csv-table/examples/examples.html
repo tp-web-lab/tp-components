@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-csv-table" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the country and capital data converted from CSV. The first record supplies the column headings.">
       <tp-csv-table heading="">
         <script type="tp/csv-table">
           Country,Capital
@@ -11,7 +11,7 @@
       </tp-csv-table>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/csv-table/csv-table.js";
 
@@ -32,7 +32,7 @@
       </script>
     </div>
 
-    <div role="example" label="Quoted fields">
+    <div role="example" label="Quoted fields" data-description="Read semicolon-separated records containing a separator, escaped quotes and a newline inside quoted cells.">
       <tp-csv-table heading="" separator=";">
       <script type="tp/csv-table">
       Name;Note

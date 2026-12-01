@@ -55,7 +55,10 @@ export class ClosedAnswers {
 	) {
 		this.container.id = `tp-closed-answers-${ClosedAnswers.nextId++}`;
 		this.layout.setAttribute("right-sidebar", "");
-		this.layout.setAttribute("side-width", "10rem");
+		this.layout.setAttribute(
+			"side-width",
+			"var(--tp-fill-blank-question-answer-list-width)",
+		);
 		this.container.setAttribute("data-tp-closed-answers", "");
 		const bank = document.createElement("div");
 		bank.setAttribute("data-tp-closed-bank", "");

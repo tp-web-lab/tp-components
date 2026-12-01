@@ -14,7 +14,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./button-group.css?inline";
 import "../button/button.js";
 
@@ -55,12 +55,11 @@ function isButtonGroupOrientation(
  *   <script src="/docs/components/button-group/examples/page-navigation.js"></script>
  * </tp-box>
  */
-export class TpButtonGroup extends TpBase {
-	/**
-	 * @summary Global style ID.
-	 * @internal
-	 */
-	private static readonly buttonGroupStyleId = "tp-button-group-styles";
+export class TpButtonGroup extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-button-group-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary Declares observed attributes.
@@ -115,8 +114,7 @@ export class TpButtonGroup extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpButtonGroup.buttonGroupStyleId, style);
-		this.updateButtonGroup();
+		this.render();
 	}
 
 	/**
@@ -132,7 +130,7 @@ export class TpButtonGroup extends TpBase {
 		newValue: string | null,
 	): void {
 		if (oldValue !== newValue) {
-			this.updateButtonGroup();
+			this.render();
 		}
 	}
 
@@ -146,7 +144,7 @@ export class TpButtonGroup extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private updateButtonGroup(): void {
+	protected override render(): void {
 		this.setAttribute("orientation", this.orientation);
 	}
 }

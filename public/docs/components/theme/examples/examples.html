@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-theme" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Choose a theme and observe how the content inside its scope changes appearance.">
       <section>
             <tp-theme></tp-theme>
             <p>The selected theme is scoped to this section.</p>
@@ -8,7 +8,7 @@
           </section>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/theme/theme.js";
 
@@ -36,7 +36,7 @@
       </script>
     </div>
 
-    <div role="example" label="Local theme scope">
+    <div role="example" label="Local theme scope" data-description="Change the theme of the local box without targeting the whole page.">
       <tp-box>
             <tp-theme></tp-theme>
             <tp-callout>
@@ -45,7 +45,7 @@
           </tp-box>
     </div>
 
-    <div role="example" label="Change event">
+    <div role="example" label="Change event" data-description="Change the theme setting and inspect the emitted tp-theme-change event.">
       <section id="theme-event-target">
             <tp-theme anchor="#theme-event-target"></tp-theme>
             <p>Choose a different theme mode to emit <code>tp-theme-change</code>.</p>

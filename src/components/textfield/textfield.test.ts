@@ -136,11 +136,11 @@ describe("<tp-textfield>", () => {
 		document.body.append(field);
 		expect(
 			field.querySelector(
-				'tp-icon[name="magnify"][library="tp"][size="1.25em"]',
+				'tp-icon[name="magnify"][library="tp"][size="var(--tp-textfield-prefix-icon-size)"]',
 			),
 		).not.toBeNull();
 		const cleared = vi.fn();
-		field.addEventListener("tp-clear", cleared);
+		field.addEventListener("tp-textfield-clear", cleared);
 		field.querySelector<HTMLElement>("[data-tp-textfield-clear]")?.click();
 		expect(field.value).toBe("");
 		expect(cleared).toHaveBeenCalledTimes(1);

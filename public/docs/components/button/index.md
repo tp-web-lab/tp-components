@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="button" library="components" size="1.25em"></tp-icon> Button
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-button>` element provides an action button or navigation link, with configurable appearance and loading feedback.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-button href="/#/components/button/index.md#usage">Read the usage guide</tp-button>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,62 @@ The custom `<tp-button>` element provides an action button or navigation link, w
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-button></tp-button>
+  ```
+
+  Without child text the button has no visible label.
+
+value attribute
+: The button takes its label from child text.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/button/button.js";
+
+  const component = document.createElement("tp-button");
+  component.setAttribute("href", "/#/components/button/index.md#usage");
+  component.textContent = "Read the usage guide";
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To disable the button and prevent link navigation, add the boolean `disabled` attribute.
+- To suggest a filename for a link download, set `download` to the filename.
+- To make the button navigate to a page, set `href` to the destination URL.
+- To display a spinner while blocking activation, add the boolean `loading` attribute.
+- To keep the label visible beside the loading spinner, set `loading-mode` to `inline`.
+- To display an outline around the control, add the boolean `outlined` attribute.
+- To round the button ends to form a pill, add the boolean `pill` attribute.
+- To declare the link relationship, set `rel` to space-separated tokens such as `noopener noreferrer`.
+- To change the control size, set `size` to a size preset such as `s` or `l`.
+- To open the link in another browsing context, set `target` to `_blank` or a frame name.
+- To choose the button’s form action, set `type` to `button`, `submit` or `reset`.
+- To choose the color treatment, set `variant` to a supported variant such as `brand`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To activate the focused button or follow its link, press <kbd>Enter</kbd>.
+- To activate the focused button, press <kbd>Space</kbd> when it is an action button.
 
 ### Authoring
 
@@ -66,7 +108,7 @@ import
   import "/path/to/components/button/button.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/button/button.js";
   ```
@@ -75,36 +117,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Activate the button to follow its documentation link.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Navigation link
-: Open the destination in a new tab using a button rendered as a link.
-
-Unavailable action
-: Compare the disabled action with the active introductory button.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/button/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

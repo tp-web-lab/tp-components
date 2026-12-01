@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="typewriting" library="components" size="1.25em"></tp-icon> Typewriting
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-typewriting>` element progressively reveals text one letter or one word at a time.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-typewriting speed="20">
   <p>Welcome to <strong>tp-components</strong>. Make your words appear progressively.</p>
 </tp-typewriting>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -33,6 +19,57 @@ The custom `<tp-typewriting>` element progressively reveals text one letter or o
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-typewriting></tp-typewriting>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/typewriting/typewriting.js";
+
+  const component = document.createElement("tp-typewriting");
+  component.setAttribute("speed", "20");
+  const p = document.createElement("p");
+  p.append("Welcome to ");
+  const strong = document.createElement("strong");
+  strong.textContent = "tp-components";
+  p.append(strong);
+  p.append(". Make your words appear progressively.");
+  component.append(p);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To delay the first reveal and subsequent repetitions, set `delay` to the delay in milliseconds.
+- To repeat the reveal after the complete text has been displayed, add the boolean `loop` attribute.
+- To adjust the text reveal speed, set `speed` to the number of letters per second, or words per second in word mode.
+- To reveal the text one word at a time, add the boolean `word` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To reveal all text and stop repetition, press <kbd>Tab</kbd> to focus the animation or a control inside it.
 
 ### Authoring
 
@@ -73,7 +110,7 @@ import
   import "/path/to/components/typewriting/typewriting.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/typewriting/typewriting.js";
   ```
@@ -86,36 +123,8 @@ Link a `tp-text-to-speech` with `for="spoken-text"` to a preceding `tp-typewriti
 
 The complete text stays visible until the first word boundary arrives. With voices that report none, it stays visible throughout; no timing estimate is used. Reduced motion or clicking/focusing the text also keeps it fully visible. Use one speech controller per target. Editing the linked text stops playback; press Speak to read the updated text. Removing `for` restores independent typewriting.
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Watch the sentence appear letter by letter while its bold formatting is preserved. Click or focus the component to show everything immediately.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Synchronized speech
-: Press Speak to reveal the words as the selected voice pronounces them. Try Pause, Resume and Stop; voices without word boundaries leave the full text visible.
-
-Initially hidden tab
-: Open the initially hidden Animated text tab to start the reveal. Switch back to Instructions and reopen it to see the animation restart.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/typewriting/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

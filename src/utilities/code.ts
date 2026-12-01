@@ -1,3 +1,8 @@
+import { fetchSourceFile } from "./source-file.js";
+import {
+	componentScriptLanguage,
+	componentScriptSelector,
+} from "./component-script.js";
 /**
  * @module utilities/code
  * @summary Utilities for loading, normalizing, and detecting source code blocks.
@@ -168,6 +173,7 @@ function normalizeLanguage(language?: string): string {
 export async function getCodeFromFile(
 	filename: string,
 	language?: string,
+	host?: Element,
 ): Promise<TpResolvedCode> {
 	const fetchCandidates = [filename];
 
@@ -198,7 +204,7 @@ export async function getCodeFromFile(
 	let didLoad = false;
 
 	for (const candidate of fetchCandidates) {
-		const next = await globalThis.fetch(candidate);
+		const next = await fetchSourceFile(candidate, undefined, host);
 		if (!next.ok) {
 			response = next;
 			continue;
@@ -324,6 +330,7 @@ function resolveRelativeAgainstDocsRoot(filename: string): string | null {
 export function getCodeFromScript(
 	language?: string,
 	root: ParentNode = document,
+	host: Element | null = root instanceof Element ? root : null,
 ): TpResolvedCode | null {
 	const normalizedLanguage =
 		language === undefined || language.trim() === ""
@@ -333,7 +340,9 @@ export function getCodeFromScript(
 	const selector =
 		normalizedLanguage === ""
 			? 'script[type^="tp/"]'
-			: `script[type="tp/${normalizedLanguage}"]`;
+			: host
+				? componentScriptSelector(host, `tp/${normalizedLanguage}`)
+				: `script[type="tp/${normalizedLanguage}"]`;
 
 	const script = root.querySelector(selector);
 
@@ -348,7 +357,9 @@ export function getCodeFromScript(
 	if (resolvedLanguage === "") {
 		const type = script.getAttribute("type") ?? "";
 		const match = /^tp\/(.+)$/.exec(type.trim().toLowerCase());
-		resolvedLanguage = match?.[1] ?? "";
+		resolvedLanguage = host
+			? componentScriptLanguage(host, script, "")
+			: (match?.[1] ?? "");
 	}
 
 	if (filename !== "") {

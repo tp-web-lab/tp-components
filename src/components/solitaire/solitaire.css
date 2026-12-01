@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-solitaire-clock-size: 0.85rem;
+  --tp-solitaire-game-icon-size: 2em;
+}
+
 .tp-solitaire {
   box-sizing: border-box;
   display: block;

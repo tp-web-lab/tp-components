@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-mastermind" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Propose combinations and use the feedback to find the hidden code.">
       <tp-mastermind solution="red blue green yellow" attempts="8"></tp-mastermind>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/mastermind/mastermind.js";
 
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="mastermind ⭐⭐">
+    <div role="example" label="mastermind ⭐⭐" data-description="Try the mastermind puzzle at the difficulty indicated by the stars and use its feedback to refine your answers.">
       <tp-mastermind solution="orange purple red green" attempts="8"></tp-mastermind>
     </div>
 
-    <div role="example" label="mastermind ⭐⭐⭐">
+    <div role="example" label="mastermind ⭐⭐⭐" data-description="Try the mastermind puzzle at the difficulty indicated by the stars and use its feedback to refine your answers.">
       <tp-mastermind solution="yellow red purple blue orange" attempts="10"></tp-mastermind>
     </div>
   </template>

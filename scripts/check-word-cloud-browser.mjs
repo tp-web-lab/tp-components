@@ -9,8 +9,23 @@ try {
  await page.evaluate(() => import('/src/components/word-cloud/word-cloud.ts'));
  await page.waitForSelector('tp-word-cloud[data-cloud-ready]');
  await page.waitForSelector('svg[data-word-cloud] [data-word-cloud-icon] tp-icon svg');
- const iconBox=await page.locator('svg[data-word-cloud] [data-word-cloud-icon] tp-icon').boundingBox();
- assert.ok(iconBox.width>0 && iconBox.height>0);
+ const assertCentered = async selector => {
+  const cloud = await page.locator('svg[data-word-cloud]').boundingBox();
+  const item = await page.locator(selector).boundingBox();
+  assert.ok(cloud && item && item.width > 0 && item.height > 0);
+  assert.ok(Math.abs(item.x + item.width / 2 - cloud.x - cloud.width / 2) < 1);
+  assert.ok(Math.abs(item.y + item.height / 2 - cloud.y - cloud.height / 2) < 1);
+ };
+ await assertCentered('svg[data-word-cloud] [data-word-cloud-icon] tp-icon svg');
+ await page.locator('tp-word-cloud ol').evaluate(list => {
+  list.innerHTML = '<li><img alt="Wide image"></li><li>Nearby</li>';
+  list.querySelector('img').src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="20"><rect width="80" height="20" fill="blue"/></svg>');
+ });
+ const image = page.locator('svg[data-word-cloud] image');
+ await image.waitFor();
+ await assertCentered('svg[data-word-cloud] image');
+ assert.equal(await image.getAttribute('preserveAspectRatio'), 'xMidYMid meet');
+ assert.match(await image.getAttribute('href'), /^data:image\/svg/);
  // The icon must stay inside its foreignObject even with surrounding typography.
  for (const width of [320, 800]) {
   await page.locator('tp-word-cloud').evaluate((el,w)=>{ el.style.width=`${w}px`; el.style.fontSize='48px'; el.style.lineHeight='3'; },width);
@@ -151,10 +166,10 @@ try {
   const rendered=()=>cloud.querySelector('svg[data-word-cloud]');
   const groups=[...rendered().querySelectorAll('[data-word-cloud-icon]')];
   const text=[...rendered().querySelectorAll(':scope > text')].map(n=>n.textContent);
-  const sizes=groups.map(n=>Number(n.querySelector('foreignObject').getAttribute('width')));
+  const sizes=groups.map(n=>Number(n.getAttribute('width')));
   const sameSize=sizes[0]===Number(rendered().querySelector(':scope > text').getAttribute('font-size'));
   const loaded=groups.every(n=>n.querySelector('tp-icon svg'));
-  const vertical=groups[0].getAttribute('transform').includes('rotate(90)');
+  const vertical=groups[0].getAttribute('transform').startsWith('rotate(90 ');
   const boxes=[...rendered().children].filter(n=>n.matches('text, [data-word-cloud-icon]')).map(n=>n.getBoundingClientRect());
   const noOverlap=!boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top));
   const first=cloud.querySelector('ol tp-icon');

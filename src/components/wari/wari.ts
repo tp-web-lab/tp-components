@@ -1,3 +1,4 @@
+import "../toolbar/toolbar.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/wari
  * @summary Interactive Oware Abapa positions, sowing and endgames.
@@ -47,6 +48,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -55,7 +60,7 @@ import {
 	resetGameClock,
 	updateGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../icon-button/icon-button.js";
 import style from "./wari.css?inline";
@@ -82,6 +87,8 @@ const title = (side: WariSide) => (side === "south" ? "South" : "North");
  *
  * @summary Displays Oware Abapa positions and plays out games and endgames.
  * @tagname tp-wari
+ * @cssprop [--tp-wari-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-wari-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} position = "S:4,4,4,4,4,4,4,4,4,4,4,4:0,0" - Side to move, twelve pit counts in sowing order, and South/North scores.
  * @attr {"south" | "north"} orientation = "south" - Side displayed at the bottom.
  * @attr {boolean} interactive = false - Enables human moves by clicking, tapping or keyboard.
@@ -101,7 +108,12 @@ const title = (side: WariSide) => (side === "south" ? "South" : "North");
  * @example
  * <tp-wari interactive=""></tp-wari>
  */
-export class TpWari extends TpBase {
+export class TpWari extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-wari-style",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["position", "orientation", "interactive"];
 	}
@@ -152,7 +164,6 @@ export class TpWari extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-wari-style", style);
 		if (!this.initialized)
 			this.setPosition(this.getAttribute("position") ?? DEFAULT_POSITION);
 		this.build();
@@ -373,8 +384,10 @@ export class TpWari extends TpBase {
 	private build(): void {
 		const root = document.createElement("div");
 		root.className = "tp-wari-ui";
-		const toolbar = document.createElement("div");
-		toolbar.className = "tp-wari-toolbar";
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.className = "tp-wari-toolbar tp-toolbar-embedded";
+		toolbar.setAttribute("role", "toolbar");
+		toolbar.setAttribute("aria-label", "Wari controls");
 		toolbar.dataset.helpGroup = "Wari controls";
 		const actions: [string, string, () => unknown][] = [
 			["start", "Start", () => this.start()],
@@ -414,10 +427,11 @@ export class TpWari extends TpBase {
 		this.status.setAttribute("role", "status");
 		const footer = document.createElement("div");
 		footer.className = "tp-wari-footer";
-		const playback = document.createElement("div");
-		playback.className = "tp-wari-playback";
+		const playback = document.createElement("tp-toolbar");
+		playback.className = "tp-wari-playback tp-toolbar-embedded";
+		playback.setAttribute("placement", "bottom");
 		playback.dataset.helpGroup = "Playback";
-		playback.setAttribute("role", "group");
+		playback.setAttribute("role", "toolbar");
 		playback.setAttribute("aria-label", "Playback controls");
 		const controls: [string, string, string, () => unknown][] = [
 			[
@@ -476,7 +490,7 @@ export class TpWari extends TpBase {
 		const captured = move.captures.reduce((n, p) => n + p.seeds, 0);
 		return `${move.number}${move.side === "south" ? "." : "…"} ${title(move.side)}: ${move.from} → ${move.to}${captured ? ` (${captured} captured)` : ""}`;
 	}
-	private render(): void {
+	protected override render(): void {
 		if (!this.board || !this.sidebar || !this.scoresPanel) return;
 		const focused = this.board.contains(document.activeElement),
 			snapshot = this.game.snapshot(),

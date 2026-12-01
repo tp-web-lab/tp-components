@@ -1,7 +1,7 @@
 {
   "tagname": "tp-callout",
   "classname": "TpCallout",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Highlights a short message with an optional heading, icon and close button.",
   "examples": [
     {
@@ -81,6 +81,11 @@
       "description": "Dismisses the callout and emits its close notification."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "toast(delay = 3000): void",
       "inherited": false,
       "description": "Shows the callout as a status toast and closes it after delay milliseconds. A zero or negative delay keeps it open; calling again replaces the previous timeout."
@@ -88,6 +93,16 @@
   ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-callout-accent",
       "default": "var(--tp-neutral-text-colorful)",
@@ -137,6 +152,11 @@
       "name": "--tp-callout-radius",
       "default": "0.75rem",
       "description": "Corner radius of the callout panel."
+    },
+    {
+      "name": "--tp-callout-size",
+      "default": "1.75em",
+      "description": "Width and height of the heading icon."
     }
   ],
   "dependencies": [

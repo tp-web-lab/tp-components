@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="latex" library="components" size="1.25em"></tp-icon> LaTeX
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas and TikZ drawings.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -20,12 +12,6 @@ The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas a
 The area of a circle is $A=\pi r^2$.</script></tp-latex>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -38,15 +24,47 @@ The area of a circle is $A=\pi r^2$.</script></tp-latex>
 ### Initial content
 
 ::: tp-tabs
-Inline source
-: Use a `script` with `type="tp/latex"` to preserve backslashes and literal source.
+no content
+: ```html
+  <tp-latex></tp-latex>
+  ```
 
-Attribute
+value attribute
 : Set `value` with a source string. An empty value clears the output.
 
-External file
+internal script
+: Use a `script` with `type="tp/latex"` to preserve backslashes and literal source.
+
+  The component also accepts `tp/latex` and `tp/tp-latex`.
+
+external file
 : Set `src` to a `.tex` file. A nonempty `src` takes precedence over the other inputs.
+
+Javascript API
+: ```js
+  import "/components/latex/latex.js";
+
+  const component = document.createElement("tp-latex");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/latex");
+  script.textContent = "\\section{A first document}\nThe area of a circle is $A=\\pi r^2$.";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To load a LaTeX document, set `src` to its URL.
+- To supply LaTeX source inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Configuration
 
@@ -338,7 +356,7 @@ import
   import "/path/to/components/latex/latex.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/latex/latex.js";
   ```
@@ -347,30 +365,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read a section with an inline MathJax formula.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/latex/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -421,6 +417,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-ref>`](#/components/ref/index.md) : Displays an inline reference with the corresponding HTML content in a tooltip.
 - [`<tp-theorem>`](#/components/theorem/index.md) : Theorems, definitions, examples, remarks and proofs.
 - [`<tp-tikz>`](#/components/tikz/index.md) : Compiles TikZ drawings into SVG with Unicode text, colors and directional fading.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

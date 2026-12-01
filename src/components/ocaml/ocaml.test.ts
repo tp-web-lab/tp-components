@@ -144,7 +144,9 @@ describe("OCaml execution trace drawer", () => {
 		const calls = execute.mock.calls.length;
 		await el.openTrace();
 		const drawer = el.querySelector<TpDrawer>("tp-drawer");
-		expect(drawer?.getAttribute("width")).toBe("75%");
+		expect(drawer?.getAttribute("width")).toBe(
+			`var(--${el.localName}-trace-drawer-width, 75%)`,
+		);
 		expect(drawer?.open).toBe(true);
 		const trace = el.querySelector("tp-ocaml-tracer");
 		expect(trace?.value).toBe("let square x = x * x\n;;");

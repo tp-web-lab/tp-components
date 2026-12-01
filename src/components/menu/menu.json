@@ -1,7 +1,7 @@
 {
   "tagname": "tp-menu",
   "classname": "TpMenu",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Turns a nested list into a keyboard-accessible menu.",
   "examples": [
     {
@@ -27,6 +27,11 @@
       "description": "Closes all expanded submenu items."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "refresh(): void",
       "inherited": false,
       "description": "Refreshes the menu structure after content changes."
@@ -41,6 +46,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-menu-gap",
       "default": "0.25rem",

@@ -4,6 +4,8 @@
 Game components offer interactive puzzles and activities that exercise memory, logic and problem-solving skills.
 :::
 
+Each game has a shared toolbar with Reset, Undo, Redo, Help, a chronometer, and controls for colour, theme and fullscreen. Open **Help → Rules of the game** to read the rules for the current game. Checkers, Chess and Wari also have a separate toolbar for replaying moves.
+
 :::::: tp-grid { min-width="10rem" gap="1.5rem" }
 
 ::: tp-center { intrinsic }
@@ -50,6 +52,12 @@ Game components offer interactive puzzles and activities that exercise memory, l
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="logiku" library="components" size="4em" aria-hidden="true"}
+
+[tp-logiku](logiku/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="loto" library="components" size="4em" aria-hidden="true"}
 
 [tp-loto](loto/index.md)
@@ -83,6 +91,12 @@ Game components offer interactive puzzles and activities that exercise memory, l
 :tp-icon:{name="sudoku" library="components" size="4em" aria-hidden="true"}
 
 [tp-sudoku](sudoku/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="suguru" library="components" size="4em" aria-hidden="true"}
+
+[tp-suguru](suguru/index.md)
 :::
 
 ::: tp-center { intrinsic }

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-timer",
   "classname": "TpTimer",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Counts down a duration and signals when it expires.",
   "examples": [
     {
@@ -58,6 +58,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
       "description": "Stops and resets the timer."
@@ -82,6 +87,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-timer-alert",
       "default": "var(--tp-danger-text-on-soft)",

@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-markdown" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect how the embedded markdown source is rendered as a formatted document.">
       <tp-markdown>
         <script type="tp/markdown">
       ## A short document
@@ -14,7 +14,7 @@
       </tp-markdown>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/markdown/markdown.js";
 
@@ -34,7 +34,7 @@
       </script>
     </div>
 
-    <div role="example" label="Mathematical notation">
+    <div role="example" label="Mathematical notation" data-description="Compare inline and displayed mathematical notation written in AsciiMath and LaTeX.">
       <tp-markdown>
             <script type="tp/markdown">
             AsciiMath

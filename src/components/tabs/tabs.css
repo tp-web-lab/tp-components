@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-tabs-close-icon-size: 0.75em;
+}
+
 tp-tabs {
   --tp-tabs-border-color: var(--tp-neutral-stroke-soft);
   --tp-tabs-border-selected-color: var(--tp-brand-stroke-soft);

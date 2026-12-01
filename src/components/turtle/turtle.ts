@@ -9,11 +9,21 @@
  * @summary Shared base class for tp-* components.
  */
 /**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
 // tp-docgen:dependencies:end
 
+import "../button/button.js";
+import "../toolbar/toolbar.js";
 import {
 	executeProgram,
 	expandProgram,
@@ -22,7 +32,7 @@ import {
 	type TurtleProgramLine,
 } from "@tp/tp-utilities/turtle";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./turtle.css?inline";
 
 const TURTLE_STYLE_ID = "tp-turtle-styles";
@@ -63,7 +73,12 @@ function escapeHtml(value: string): string {
  *     </script>
  *   </tp-turtle>
  */
-export class TpTurtle extends TpBase {
+export class TpTurtle extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: TURTLE_STYLE_ID,
+		cssText: style,
+	};
+
 	private abortController: AbortController | null = null;
 	private lastExpanded = "";
 	private lastWidth = 900;
@@ -91,7 +106,6 @@ export class TpTurtle extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.classList.add("tp-turtle");
-		this.ensureGlobalStyle(TURTLE_STYLE_ID, style);
 		this.source.observe(() => {
 			void this.render();
 		});
@@ -109,7 +123,7 @@ export class TpTurtle extends TpBase {
 		void this.render();
 	}
 
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const token = ++this.renderToken;
 		this.stopReplay();
 
@@ -145,10 +159,10 @@ export class TpTurtle extends TpBase {
 		const hasCaption = label !== "";
 
 		this.innerHTML = `
-      <div class="tp-turtle-toolbar">
-        <button type="button" data-action="replay">${escapeHtml(this.getReplayLabel())}</button>
-        <button type="button" data-action="save-svg">${escapeHtml(this.getSaveLabel())}</button>
-      </div>
+      <tp-toolbar class="tp-turtle-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Turtle drawing controls">
+        <tp-button size="s" type="button" data-action="replay">${escapeHtml(this.getReplayLabel())}</tp-button>
+        <tp-button size="s" type="button" data-action="save-svg">${escapeHtml(this.getSaveLabel())}</tp-button>
+      </tp-toolbar>
       <figure class="tp-turtle-figure">
         <div class="tp-turtle-viewport" data-role="svg-host">${svgMarkup}</div>
         ${hasCaption ? `<figcaption>${escapeHtml(label)}</figcaption>` : ""}
@@ -157,12 +171,12 @@ export class TpTurtle extends TpBase {
 
 		this.ensureResponsiveSvg();
 
-		this.querySelector<HTMLButtonElement>(
-			'button[data-action="replay"]',
+		this.querySelector<HTMLElement>(
+			'tp-button[data-action="replay"]',
 		)?.addEventListener("click", () => this.replayCurrentProgram());
 
-		this.querySelector<HTMLButtonElement>(
-			'button[data-action="save-svg"]',
+		this.querySelector<HTMLElement>(
+			'tp-button[data-action="save-svg"]',
 		)?.addEventListener("click", () => this.downloadCurrentSvg());
 	}
 

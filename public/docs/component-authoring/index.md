@@ -1,6 +1,6 @@
 # Creating a component
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all brand></tp-toc>
 
 This procedure turns a component idea into a documented, testable and accessible public `tp-*` element. It is exercised with two new components: `tp-text-to-speech`, and `tp-abc-music-viewer`.
 

@@ -44,7 +44,7 @@
 // tp-docgen:dependencies:end
 
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import interpreterStyles from "../interpreter/interpreter.css?inline";
 import styles from "../trace/trace.css?inline";
 import { createTraceRuntime } from "./javascript-tracer-runtime.js";
@@ -70,7 +70,12 @@ import "../fullscreen/fullscreen.js";
  * @example
  * <tp-javascript-tracer src="/docs/components/javascript-tracer/examples/nested-arrays.js"></tp-javascript-tracer>
  */
-export class TpJavascriptTracer extends TpBase {
+export class TpJavascriptTracer extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-trace-styles", cssText: styles },
+		{ id: "tp-interpreter-style", cssText: interpreterStyles },
+	];
+
 	private runtime?: ReturnType<typeof createTraceRuntime>;
 	private readonly source = new TpDeclarativeTextSource(this, {
 		scriptTypes: ["tp/javascript"],
@@ -118,8 +123,6 @@ export class TpJavascriptTracer extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-trace-styles", styles);
-		this.ensureGlobalStyle("tp-interpreter-style", interpreterStyles);
 		this.source.capture();
 		if (!this.runtime)
 			this.runtime = createTraceRuntime(this, (init: RequestInit) =>
@@ -141,6 +144,10 @@ export class TpJavascriptTracer extends TpBase {
 	}
 	/** Reloads the trace or source according to attribute precedence. */
 	async refresh(): Promise<void> {
+		return this.render();
+	}
+
+	protected override async render(): Promise<void> {
 		await this.runtime?.loadAttributes();
 	}
 	/** Shows or hides the JavaScript editor without changing the recording. */

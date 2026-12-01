@@ -172,5 +172,6 @@ it("keeps rendered prompt resources relative to the external question", async ()
 	);
 	expect(fetcher).toHaveBeenCalledWith(
 		new URL("/books/docs/exercises/example.md", document.baseURI).href,
+		{ cache: "no-store" },
 	);
 });

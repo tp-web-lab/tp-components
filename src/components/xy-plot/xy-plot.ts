@@ -21,11 +21,16 @@
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
 // tp-docgen:dependencies:end
 
+import "../toolbar/toolbar.js";
 import {
 	type AxisRange,
 	parseXYAnimation,
@@ -40,7 +45,7 @@ import {
 	type XYVector,
 } from "@tp/tp-utilities/xy-graph";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./xy-plot.css?inline";
 import "../icon-button/icon-button.js";
 import "../save-image/save-image.js";
@@ -106,7 +111,12 @@ function escapeHtml(value: string): string {
  * </script>
  *   </tp-xy-plot>
  */
-export class TpXYPlot extends TpBase {
+export class TpXYPlot extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	/** Optional numeric data, retained when the component reconnects. */
 	private data: TpXYPlotData | null = null;
 	/** Prevents an obsolete asynchronous source read from replacing new data. */
@@ -288,13 +298,12 @@ export class TpXYPlot extends TpBase {
 		super.connectedCallback();
 		this.classList.add("tp-xy-plot");
 		this.setAttribute("data-xy-export", this.settingsPanelId);
-		this.ensureGlobalStyle(STYLE_ID, style);
 		registerZoomButtons();
 		if (!this.data)
 			this.source.observe(() => {
-				void this.renderPlot();
+				void this.render();
 			});
-		void this.renderPlot();
+		void this.render();
 	}
 
 	protected disconnectedCallback(): void {
@@ -322,7 +331,7 @@ export class TpXYPlot extends TpBase {
 		this.initialSource = null;
 		this.disposeSettings();
 		if (!this.isConnected) return;
-		void this.renderPlot();
+		void this.render();
 	}
 
 	/** Renders numeric series with automatic axis ranges; separate series preserve gaps. */
@@ -333,7 +342,7 @@ export class TpXYPlot extends TpBase {
 		this.currentSource = null;
 		this.initialSource = null;
 		this.disposeSettings();
-		if (this.isConnected) void this.renderPlot();
+		if (this.isConnected) void this.render();
 	}
 
 	/** Builds the existing SVG renderer's diagram from finite numeric samples. */
@@ -839,21 +848,21 @@ export class TpXYPlot extends TpBase {
  <tp-icon-button data-xy-zoom="out" name="minus" library="tp" label="Zoom out"></tp-icon-button>
  <tp-icon-button data-xy-zoom="in" name="plus" library="tp" label="Zoom in"></tp-icon-button>`;
 			this.innerHTML = `
-<div class="tp-xy-plot-board"><div class="tp-xy-plot-toolbar"><strong data-xy-label hidden></strong>
+<div class="tp-xy-plot-board"><tp-toolbar class="tp-xy-plot-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Graph controls"><strong data-xy-label hidden></strong>
   <tp-save-image anchor='[data-xy-export="${this.settingsPanelId}"]' filename="graph"></tp-save-image><tp-theme anchor='[data-xy-export="${this.settingsPanelId}"]'></tp-theme>
   <tp-icon-button class="tp-xy-plot-zoom-button" name="zoom-out" library="tp" label="Zoom graph"></tp-icon-button>
-</div>
+</tp-toolbar>
 <div class="tp-xy-plot-preview">${svg}</div>
 <div class="tp-xy-plot-source"></div>
-<div class="tp-xy-plot-footer">${footer}</div></div>
+<tp-toolbar class="tp-xy-plot-footer tp-toolbar-embedded" role="toolbar" aria-label="Graph editing and zoom" placement="bottom">${footer}</tp-toolbar></div>
 <dialog class="tp-xy-plot-dialog" aria-label="Zoomed graph">
-  <form class="tp-xy-plot-dialog-header" method="dialog"><strong data-xy-label hidden></strong>
+  <form method="dialog"><tp-toolbar class="tp-xy-plot-dialog-header tp-toolbar-embedded" role="toolbar" aria-label="Zoomed graph controls"><strong data-xy-label hidden></strong>
   <tp-save-image anchor='[data-xy-export="${this.settingsPanelId}"]' filename="graph"></tp-save-image><tp-theme anchor='[data-xy-export="${this.settingsPanelId}"]'></tp-theme>
     <tp-icon-button type="submit" class="tp-xy-plot-close-button" name="zoom-in" library="tp" label="Close zoomed graph"></tp-icon-button>
-  </form>
+  </tp-toolbar></form>
   <div class="tp-xy-plot-dialog-content">${svg}</div>
  <div class="tp-xy-plot-dialog-source"></div>
- <div class="tp-xy-plot-dialog-footer">${footer}</div>
+ <tp-toolbar class="tp-xy-plot-dialog-footer tp-toolbar-embedded" role="toolbar" aria-label="Zoomed graph editing and zoom" placement="bottom">${footer}</tp-toolbar>
 </dialog>
 `;
 			for (const button of this.querySelectorAll("[data-xy-source-toggle]")) {
@@ -942,9 +951,9 @@ export class TpXYPlot extends TpBase {
 		if (preserveAnimation) {
 			if (this.animation.length) this.syncAnimation();
 		} else this.createAnimationControls();
-		Array.from(this.children).forEach((child) => {
+		for (const child of Array.from(this.children)) {
 			child.setAttribute("data-xy-plot-output", "");
-		});
+		}
 		this.syncSettings();
 	}
 
@@ -1013,7 +1022,7 @@ export class TpXYPlot extends TpBase {
 		}
 	}
 
-	private async renderPlot(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const revision = ++this.revision;
 		try {
 			let svg: string;

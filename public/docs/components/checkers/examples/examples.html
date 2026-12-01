@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-checkers" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Explore an international draughts endgame with men and kings. Select a piece to see its legal destinations, then play a complete turn or try random play.">
       <tp-checkers position="W:W32,34,K46:B17,19,K5" draggable-pieces=""></tp-checkers>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/checkers/checkers.js";
 
@@ -19,15 +19,15 @@
       </script>
     </div>
 
-    <div role="example" label="Majority capture">
+    <div role="example" label="Majority capture" data-description="Select the man on 32 and capture 27 then 17 by choosing destination 12. The shorter capture from 34 is unavailable because the maximum capture is compulsory.">
       <tp-checkers position="W:W32,34:B17,27,29" draggable-pieces=""></tp-checkers>
     </div>
 
-    <div role="example" label="Flying kings">
+    <div role="example" label="Flying kings" data-description="Select the king on 32 to compare distant landing squares. Captured pieces block further jumps until the turn ends.">
       <tp-checkers position="W:WK32:B27,38" draggable-pieces=""></tp-checkers>
     </div>
 
-    <div role="example" label="Crowning a man">
+    <div role="example" label="Crowning a man" data-description="Move the white man from 7 to 1 or 2. It becomes a king automatically at the end of the move.">
       <tp-checkers position="W:W7:B40" draggable-pieces=""></tp-checkers>
     </div>
   </template>

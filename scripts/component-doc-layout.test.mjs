@@ -4,6 +4,14 @@ import test from 'node:test';
 import { sections, transformPage, dependencyIntroduction } from './sync-component-doc-layout.mjs';
 import { documentedComponents, readExamples } from './standardize-component-examples.mjs';
 
+test('component introductions contain only the title, TOC, description and marked example', () => {
+  const introduction = /^# [^\n]+\n\n<tp-toc position="end" expand-all><\/tp-toc>\n\nThe custom [^\n]+\n\n<!-- tp-docgen:introduction:start -->\n[\s\S]+?\n<!-- tp-docgen:introduction:end -->\n\n<!-- -->\n## Component viewer$/m;
+  for (const name of documentedComponents()) {
+    const page = readFileSync(`public/docs/components/${name}/index.md`, 'utf8');
+    assert.match(page, introduction, name);
+  }
+});
+
 test('every component follows the requested layout and reuses its introductory example', () => {
   for (const name of documentedComponents()) {
     const page = readFileSync(`public/docs/components/${name}/index.md`, 'utf8');
@@ -19,7 +27,7 @@ test('every component follows the requested layout and reuses its introductory e
     const dependencySections = sections(parts[3].text, 3).map(s => s.title);
     assert.deepEqual(dependencySections, dependencySections.includes('See also') ? ['Internal', 'External', 'See also'] : ['Internal', 'External'], name);
     assert.ok(parts[3].text.includes(dependencyIntroduction), name);
-    for (const lang of ['html','adoc','md','rst']) assert.ok(parts[2].text.includes(`examples/examples.${lang}`), name);
+    assert.ok(parts[2].text.includes(`::: tp-markup-converter { lite src="/docs/components/${name}/examples/examples.html" }`), name);
     const examples = readExamples(name, 'html');
     const path = `public/docs/components/${name}/examples/introduction.html`;
     assert.ok(existsSync(path), name);

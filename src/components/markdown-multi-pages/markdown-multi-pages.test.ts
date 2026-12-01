@@ -61,10 +61,10 @@ function mockViewportWidth(matchesSmallViewport: boolean): void {
 function createMultiMarkdownShell(): TpMarkdownMultiPages {
 	const element = new TpMarkdownMultiPages();
 	const shellElement = element as unknown as {
-		renderShell: () => void;
+		render: () => void;
 	};
 
-	shellElement.renderShell();
+	shellElement.render();
 	return element;
 }
 
@@ -128,18 +128,18 @@ describe("<tp-markdown-multi-pages>", () => {
 		await waitFor(
 			() =>
 				element.querySelector(
-					"tp-markdown > .tp-markdown-output .tp-markdown-multi-pages-page-nav",
+					"tp-markdown > .tp-markdown-output tp-toolbar.tp-markdown-multi-pages-page-nav",
 				) !== null,
 		);
 
 		const previous = element.querySelector<HTMLAnchorElement>(
-			".tp-markdown-multi-pages-page-nav-previous tp-button",
+			"tp-toolbar.tp-markdown-multi-pages-page-nav > [data-toolbar-start] > tp-button[section='start'][data-direction='previous']",
 		);
 		const top = element.querySelector<HTMLButtonElement>(
-			".tp-markdown-multi-pages-page-nav-top tp-button",
+			"tp-toolbar.tp-markdown-multi-pages-page-nav > [data-toolbar-center] > tp-button[section='center'][data-direction='top']",
 		);
 		const next = element.querySelector<HTMLAnchorElement>(
-			".tp-markdown-multi-pages-page-nav-next tp-button",
+			"tp-toolbar.tp-markdown-multi-pages-page-nav > [data-toolbar-end] > tp-button[section='end'][data-direction='next']",
 		);
 
 		expect(previous?.getAttribute("href")).toBe("#/intro.md");
@@ -180,7 +180,7 @@ describe("<tp-markdown-multi-pages>", () => {
 		await waitFor(
 			() =>
 				element.querySelector(
-					"tp-markdown > .tp-markdown-output .tp-markdown-multi-pages-page-nav",
+					"tp-markdown > .tp-markdown-output tp-toolbar.tp-markdown-multi-pages-page-nav",
 				) !== null,
 		);
 
@@ -188,7 +188,7 @@ describe("<tp-markdown-multi-pages>", () => {
 		if (!content) throw new Error("Missing content");
 		content.scrollTo = scrollTo;
 		const top = element.querySelector<HTMLButtonElement>(
-			".tp-markdown-multi-pages-page-nav-top tp-button",
+			"tp-toolbar.tp-markdown-multi-pages-page-nav > [data-toolbar-center] > tp-button[section='center'][data-direction='top']",
 		);
 
 		expect(top?.textContent).toContain("Current page");
@@ -216,15 +216,15 @@ describe("<tp-markdown-multi-pages>", () => {
 		await waitFor(
 			() =>
 				element.querySelector(
-					"tp-markdown > .tp-markdown-output .tp-markdown-multi-pages-page-nav",
+					"tp-markdown > .tp-markdown-output tp-toolbar.tp-markdown-multi-pages-page-nav",
 				) !== null,
 		);
 
 		const previous = element.querySelector<HTMLAnchorElement>(
-			".tp-markdown-multi-pages-page-nav-previous tp-button",
+			"tp-toolbar.tp-markdown-multi-pages-page-nav > [data-toolbar-start] > tp-button[section='start'][data-direction='previous']",
 		);
 		const next = element.querySelector<HTMLAnchorElement>(
-			".tp-markdown-multi-pages-page-nav-next tp-button",
+			"tp-toolbar.tp-markdown-multi-pages-page-nav > [data-toolbar-end] > tp-button[section='end'][data-direction='next']",
 		);
 
 		expect(previous?.getAttribute("href")).toBe("#/cover.md");
@@ -530,6 +530,24 @@ describe("<tp-markdown-multi-pages>", () => {
 		expect(mobileStyle).toContain("display: block;");
 	});
 
+	it("uses the configured sidebar percentage for both layout and keyboard controls", async () => {
+		mockViewportWidth(false);
+		const element = new TpMarkdownMultiPages();
+		element.style.setProperty(
+			"--tp-markdown-multi-pages-sidebar-position",
+			"35%",
+		);
+		document.body.append(element);
+		await flush();
+		const splitter = element.querySelector("tp-splitter");
+		expect(splitter?.position).toBe("35%");
+		expect(
+			splitter
+				?.querySelector('[role="separator"]')
+				?.getAttribute("aria-valuenow"),
+		).toBe("35");
+	});
+
 	it("utilise tp-splitter pour séparer et redimensionner la sidebar du contenu", async () => {
 		mockViewportWidth(false);
 		const element = createMultiMarkdownShell();
@@ -620,10 +638,10 @@ describe("<tp-markdown-multi-pages>", () => {
 		const element = new TpMarkdownMultiPages();
 		element.setAttribute("langs", "en,fr,es,ma,ru,cn");
 		const shellElement = element as unknown as {
-			renderShell: () => void;
+			render: () => void;
 		};
 
-		shellElement.renderShell();
+		shellElement.render();
 
 		const lang = element.querySelector<HTMLElement>(
 			".tp-markdown-multi-pages-toolbar > tp-lang",
@@ -650,10 +668,10 @@ describe("<tp-markdown-multi-pages>", () => {
 		element.setAttribute("repository", "/docs/components/lang/demo/ma");
 		element.setAttribute("langs", "en,fr,es,ma,ru,cn");
 		const shellElement = element as unknown as {
-			renderShell: () => void;
+			render: () => void;
 		};
 
-		shellElement.renderShell();
+		shellElement.render();
 
 		const sidebar = element.querySelector<HTMLElement>('[data-role="sidebar"]');
 		const content = element.querySelector<HTMLElement>('[data-role="content"]');
@@ -669,10 +687,10 @@ describe("<tp-markdown-multi-pages>", () => {
 		const element = new TpMarkdownMultiPages();
 		element.setAttribute("git", "https://github.com/tp-web-lab/tp-components");
 		const shellElement = element as unknown as {
-			renderShell: () => void;
+			render: () => void;
 		};
 
-		shellElement.renderShell();
+		shellElement.render();
 
 		const source = element.querySelector<HTMLElement>(
 			".tp-markdown-multi-pages-toolbar > tp-source",
@@ -720,10 +738,10 @@ describe("<tp-markdown-multi-pages>", () => {
 		const element = new TpMarkdownMultiPages();
 		element.setAttribute("menu", "");
 		const shellElement = element as unknown as {
-			renderShell: () => void;
+			render: () => void;
 		};
 
-		shellElement.renderShell();
+		shellElement.render();
 
 		const layout = element.querySelector(".tp-markdown-multi-pages");
 

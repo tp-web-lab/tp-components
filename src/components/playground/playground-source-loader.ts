@@ -3,6 +3,7 @@
  * @summary Shared loading of JSON projects and single-language source files.
  */
 
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	loadPlaygroundProjectJson,
 	type TpPlaygroundProjectData,
@@ -50,7 +51,7 @@ export async function loadPlaygroundSource(
 		return loadPlaygroundProjectJson(url);
 	}
 	validateSourceFilename(filename, language);
-	const response = await fetch(url, { cache: "no-store" });
+	const response = await fetchSourceFile(url, { cache: "no-store" });
 	if (!response.ok) {
 		throw new Error(`Unable to load file: ${url} (${response.status})`);
 	}

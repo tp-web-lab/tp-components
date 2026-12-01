@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-bibtex" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Load two BibTeX book entries and inspect their readable tp-biblio source code.">
       <tp-bibtex src="/docs/components/bibtex/examples/books.bib"></tp-bibtex>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/bibtex/bibtex.js";
 
@@ -18,7 +18,7 @@
       </script>
     </div>
 
-    <div role="example" label="BibTeX script">
+    <div role="example" label="BibTeX script" data-description="Convert a BibTeX entry supplied by an inline script, without fetching a file.">
       <tp-bibtex>
         <script type="tp/bibtex">
       @book{knuth1984,
@@ -31,11 +31,11 @@
       </tp-bibtex>
     </div>
 
-    <div role="example" label="LaTeX bibliography">
+    <div role="example" label="LaTeX bibliography" data-description="Load two BibTeX books and inspect their standard thebibliography and bibitem output.">
       <tp-bibtex src="/docs/components/bibtex/examples/books.bib" out="latex"></tp-bibtex>
     </div>
 
-    <div role="example" label="CSL-JSON input">
+    <div role="example" label="CSL-JSON input" data-description="Convert an inline CSL-JSON record into tp-biblio source.">
       <tp-bibtex in="clsjson" out="tp-biblio">
         <script type="tp/clsjson">
       [
@@ -64,7 +64,7 @@
       </tp-bibtex>
     </div>
 
-    <div role="example" label="CSL-JSON to LaTeX">
+    <div role="example" label="CSL-JSON to LaTeX" data-description="Load a CSL-JSON file and generate a standard LaTeX bibliography.">
       <tp-bibtex src="/docs/components/bibtex/examples/books.json" in="clsjson" out="latex"></tp-bibtex>
     </div>
   </template>

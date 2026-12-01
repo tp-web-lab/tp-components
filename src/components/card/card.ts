@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./card.css?inline";
 
 type CardSection = "header" | "main" | "footer";
@@ -41,22 +41,24 @@ const CARD_SECTIONS: CardSection[] = ["header", "main", "footer"];
  *         </dl>
  *       </tp-card>
  */
-export class TpCard extends TpBase {
-	private static readonly styleId = "tp-card-styles";
+export class TpCard extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-card-styles",
+		cssText: style,
+	};
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpCard.styleId, style);
 		this.classList.add("tp-card");
 
 		if (this.dataset.tpCardRendered === "true") {
 			return;
 		}
 
-		this.renderFromDefinitionList();
+		this.render();
 	}
 
-	private renderFromDefinitionList(): void {
+	protected override render(): void {
 		const definitionList = Array.from(this.children).find(
 			(child): child is HTMLDListElement => child.tagName === "DL",
 		);

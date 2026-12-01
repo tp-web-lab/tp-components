@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-chess" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Explore a king-and-pawn ending. Select a white piece to see its legal destinations, then play a move or try Play vs random.">
       <tp-chess position="8/8/3k4/8/3PK3/8/8/8" draggable-pieces=""></tp-chess>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/chess/chess.js";
 
@@ -19,15 +19,15 @@
       </script>
     </div>
 
-    <div role="example" label="Black to move">
+    <div role="example" label="Black to move" data-description="Explore the same pawn ending with Black to move and Black at the bottom. Compare the available king moves with Basic usage.">
       <tp-chess fen="8/8/3k4/8/3PK3/8/8/8 b - - 0 1" orientation="black" draggable-pieces=""></tp-chess>
     </div>
 
-    <div role="example" label="Pawn promotion">
+    <div role="example" label="Pawn promotion" data-description="Move the pawn from a7 to a8 and choose a queen, rook, bishop or knight. Reset position lets you compare promotions.">
       <tp-chess fen="7k/P7/8/8/8/8/8/4K3 w - - 0 1" draggable-pieces=""></tp-chess>
     </div>
 
-    <div role="example" label="Rook endgame">
+    <div role="example" label="Rook endgame" data-description="Explore a king-and-rook ending against a lone king. Try Play vs random or Random vs random, then stop or reset the exercise.">
       <tp-chess fen="7k/8/5K2/8/8/8/8/R7 w - - 0 1" draggable-pieces=""></tp-chess>
     </div>
   </template>

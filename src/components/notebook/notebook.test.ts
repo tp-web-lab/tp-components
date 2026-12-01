@@ -283,7 +283,7 @@ describe("<tp-notebook>", () => {
 		expect(title?.textContent.trim()).toBe("");
 		expect(
 			title?.querySelector(
-				'tp-icon[library="components"][name="prolog-notebook"][size="1.75em"]',
+				'tp-icon[library="components"][name="prolog-notebook"][size="var(--tp-notebook-title-icon-size)"]',
 			),
 		).not.toBeNull();
 		const languageButton = notebook.querySelector(
@@ -298,7 +298,9 @@ describe("<tp-notebook>", () => {
 			),
 		).not.toBeNull();
 		expect(
-			languageButton?.querySelector('tp-icon[name="plus"][size="1.25rem"]'),
+			languageButton?.querySelector(
+				'tp-icon[name="plus"][size="var(--tp-notebook-add-icon-size)"]',
+			),
 		).not.toBeNull();
 		expect(
 			notebook.querySelector('[data-tp-notebook-language-menu="code"]'),

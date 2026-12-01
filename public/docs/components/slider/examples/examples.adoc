@@ -85,7 +85,7 @@ Browse the illustrations by scrolling horizontally. Press Tab to focus the galle
 ======
 [tp-box]
 =====
-[tp-stack,style="--stack-gap: 0.5rem"]
+[tp-stack,style="--tp-stack-gap: 0.5rem"]
 ====
 [img,src="/docs/medias/images/canoe.svg",alt="A red canoe on blue water",width="160",height="160"]#…#
 
@@ -95,7 +95,7 @@ Canoe
 
 [tp-box]
 =====
-[tp-stack,style="--stack-gap: 0.5rem"]
+[tp-stack,style="--tp-stack-gap: 0.5rem"]
 ====
 [img,src="/docs/medias/images/basketball.svg",alt="An orange basketball",width="160",height="160"]#…#
 
@@ -105,7 +105,7 @@ Basketball
 
 [tp-box]
 =====
-[tp-stack,style="--stack-gap: 0.5rem"]
+[tp-stack,style="--tp-stack-gap: 0.5rem"]
 ====
 [img,src="/docs/medias/images/walking-shoe.svg",alt="A walking shoe",width="160",height="160"]#…#
 
@@ -115,7 +115,7 @@ Walking shoe
 
 [tp-box]
 =====
-[tp-stack,style="--stack-gap: 0.5rem"]
+[tp-stack,style="--tp-stack-gap: 0.5rem"]
 ====
 [img,src="/docs/medias/images/lightsaber.svg",alt="A lightsaber",width="160",height="160"]#…#
 

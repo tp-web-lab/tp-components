@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="javascript-notebook" library="components" size="1.25em"></tp-icon> JavaScript Notebook
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-javascript-notebook>` element combines written explanations and executable JavaScript code in an interactive notebook.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ Select **Run all cells** to execute the program. Edit the program directly in ea
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,12 +24,6 @@ Select **Run all cells** to execute the program. Edit the program directly in ea
 
 <!-- -->
 ## Usage
-
-### Programs and queries
-
-Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
-
-Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
 
 ### Initial content
 
@@ -53,7 +33,10 @@ no content
   <tp-javascript-notebook></tp-javascript-notebook>
   ```
 
-inline scripts
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : ```html
   <tp-javascript-notebook>
     <script type="tp/markdown"># JavaScript</script>
@@ -61,16 +44,59 @@ inline scripts
   </tp-javascript-notebook>
   ```
 
+  The component also accepts `tp/javascript-notebook` and `tp/tp-javascript-notebook`.
+
 external file
 : ```html
   <tp-javascript-notebook src="./notebook.json"></tp-javascript-notebook>
   ```
 
-repository
-: ```html
+  ```html
   <tp-javascript-notebook repository="./notebook/"></tp-javascript-notebook>
   ```
+
+Javascript API
+: ```js
+  import "/components/javascript-notebook/javascript-notebook.js";
+
+  const component = document.createElement("tp-javascript-notebook");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/markdown");
+  script.textContent = "# Interactive JavaScript\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.";
+  component.append(script);
+  const script2 = document.createElement("script");
+  script2.setAttribute("type", "tp/javascript");
+  script2.setAttribute("query", "message");
+  script2.textContent = "const message = 'Hello from JavaScript';";
+  component.append(script2);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To title the exported notebook toolbar, set `label` to the title text.
+- To restrict code cells to one programming language, set `language` to the language name.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To prevent edits to notebook cells and structure, add the boolean `readonly` attribute.
+- To load the notebook project, set `repository` to the directory path.
+- To load a notebook from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To execute the current programming cell or render the current markup cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### Programs and queries
+
+Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
+
+Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
 
 ### Authoring
 
@@ -107,7 +133,7 @@ import
   import "/path/to/components/javascript-notebook/javascript-notebook.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/javascript-notebook/javascript-notebook.js";
   ```
@@ -116,36 +142,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Run the javascript notebook cells and inspect their outputs.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Messages, errors and HTML export
-: Run each cell with <kbd>Shift</kbd>+<kbd>Return</kbd> to see its message or error directly in the output. Export HTML and repeat the same actions; these interpreters have a required prefilled query and no separate console.
-
-Program queries and automatic reload
-: Run the prefilled query to obtain 10. Change 10 to 20 in the program and press Return in the query field or Shift+Return in the editor. A successful reload displays “> Program reloaded.” before the query. Export HTML and repeat the change: the source and query remain editable. Clear the query to verify that no program is executed without one.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/javascript-notebook/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

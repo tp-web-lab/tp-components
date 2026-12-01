@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-slider" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Scroll horizontally to reveal any of the four content panels that do not fit in the available width.">
       <tp-box style="max-inline-size: 28rem">
         <tp-slider scrollbar="" item-width="10rem" gap="1rem" style="max-block-size: 8rem">
           <tp-box>First</tp-box><tp-box>Second</tp-box><tp-box>Third</tp-box><tp-box>Fourth</tp-box>
@@ -8,7 +8,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/slider/slider.js";
@@ -50,30 +50,30 @@
       </script>
     </div>
 
-    <div role="example" label="Image gallery">
+    <div role="example" label="Image gallery" data-description="Browse four captioned illustrations in a width-constrained gallery. Scroll horizontally or focus the slider and use Left/Right Arrow, Home and End to reach the images outside the visible area.">
       <p>Browse the illustrations by scrolling horizontally. Press Tab to focus the gallery, then use Left/Right Arrow, Home or End.</p>
       <tp-box style="max-inline-size: 32rem">
         <tp-slider scrollbar="" item-width="14rem" gap="1rem" aria-label="Illustration gallery">
           <tp-box>
-            <tp-stack style="--stack-gap: 0.5rem">
+            <tp-stack style="--tp-stack-gap: 0.5rem">
               <p><img src="/docs/medias/images/canoe.svg" alt="A red canoe on blue water" width="160" height="160"></p>
               <p>Canoe</p>
             </tp-stack>
           </tp-box>
           <tp-box>
-            <tp-stack style="--stack-gap: 0.5rem">
+            <tp-stack style="--tp-stack-gap: 0.5rem">
               <p><img src="/docs/medias/images/basketball.svg" alt="An orange basketball" width="160" height="160"></p>
               <p>Basketball</p>
             </tp-stack>
           </tp-box>
           <tp-box>
-            <tp-stack style="--stack-gap: 0.5rem">
+            <tp-stack style="--tp-stack-gap: 0.5rem">
               <p><img src="/docs/medias/images/walking-shoe.svg" alt="A walking shoe" width="160" height="160"></p>
               <p>Walking shoe</p>
             </tp-stack>
           </tp-box>
           <tp-box>
-            <tp-stack style="--stack-gap: 0.5rem">
+            <tp-stack style="--tp-stack-gap: 0.5rem">
               <p><img src="/docs/medias/images/lightsaber.svg" alt="A lightsaber" width="160" height="160"></p>
               <p>Lightsaber</p>
             </tp-stack>

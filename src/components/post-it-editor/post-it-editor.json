@@ -1,7 +1,7 @@
 {
   "tagname": "tp-post-it-editor",
   "classname": "TpPostItEditor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Creates and edits persistent personal annotations attached to document elements.",
   "examples": [
     {
@@ -45,6 +45,11 @@
       "description": "Explicit cleanup for consumers replacing their document shell."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "setPage(page: string): void",
       "inherited": false,
       "description": "Changes storage scope; an empty value suspends annotation creation in source mode."
@@ -56,7 +61,33 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-post-it-editor-note-rows",
+      "default": "2",
+      "description": "Initial number of rows in the annotation editor."
+    },
+    {
+      "name": "--tp-post-it-editor-range-gap",
+      "default": "0.75rem",
+      "description": "Space between annotation range controls."
+    },
+    {
+      "name": "--tp-post-it-editor-settings-gap",
+      "default": "0.5rem",
+      "description": "Space between annotation settings."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

@@ -201,11 +201,11 @@ export class QuestionTiming {
 		panel.inert = true;
 		panel.setAttribute("data-tp-question-solution-locked", "");
 		tabs.setAttribute("selected", "0");
-		for (const button of this.layout?.querySelectorAll<HTMLButtonElement>(
+		for (const button of this.layout?.querySelectorAll<HTMLElement>(
 			"[data-tp-question-open-solution]",
 		) ?? []) {
 			if (button.closest("[data-tp-question]") === this.host)
-				button.disabled = true;
+				button.setAttribute("disabled", "");
 		}
 		// This output has only Feedback and Solution; keep keyboard navigation on Feedback.
 		const guard = (event: KeyboardEvent) => {
@@ -241,11 +241,11 @@ export class QuestionTiming {
 			tab.setAttribute("aria-disabled", String(wasDisabled));
 			panel.inert = wasInert ?? false;
 			panel.removeAttribute("data-tp-question-solution-locked");
-			for (const button of this.layout?.querySelectorAll<HTMLButtonElement>(
+			for (const button of this.layout?.querySelectorAll<HTMLElement>(
 				"[data-tp-question-open-solution]",
 			) ?? []) {
 				if (button.closest("[data-tp-question]") === this.host)
-					button.disabled = wasDisabled;
+					button.toggleAttribute("disabled", wasDisabled);
 			}
 		};
 	}

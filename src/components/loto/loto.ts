@@ -1,3 +1,4 @@
+import "../button/button.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/loto
@@ -8,6 +9,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
+ */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
  */
 /**
  * @tp-dependency tp-chronometer
@@ -49,6 +54,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -56,7 +65,7 @@ import {
 	mountGameHeader,
 	updateGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./loto.css?inline";
 import "../chronometer/chronometer.js";
 import "../icon/icon.js";
@@ -76,6 +85,10 @@ export interface TpLotoDrawDetail {
  *
  * @summary Displays a playable French loto game.
  * @tagname tp-loto
+ * @cssprop [--tp-loto-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-loto-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-loto-history-gap=0.4rem] Space between drawn numbers.
+ * @cssprop [--tp-loto-number-icon-size=100%] Size of the drawn-number icons.
  * @attr {number} cards = 1 - Number of loto tickets displayed, from 1 to 4.
  * @event tp-loto-draw Emitted after a number is drawn.
  * @eventdetail tp-loto-draw { number: number }
@@ -85,8 +98,12 @@ export interface TpLotoDrawDetail {
  * @example
  * <tp-loto></tp-loto>
  */
-export class TpLoto extends TpBase {
-	private static readonly styleId = "tp-loto-styles";
+export class TpLoto extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-loto-styles",
+		cssText: style,
+	};
+
 	private tickets: LotoCell[][][] = [];
 	private drawPile: number[] = [];
 	private drawnNumbers: number[] = [];
@@ -96,7 +113,7 @@ export class TpLoto extends TpBase {
 	private rendered = false;
 
 	public static get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "cards"];
+		return [...TpRenderable.observedAttributes, "cards"];
 	}
 
 	public get cards(): number {
@@ -111,7 +128,6 @@ export class TpLoto extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpLoto.styleId, style);
 		this.classList.add("tp-loto");
 		if (!this.rendered) {
 			this.renderShell();
@@ -151,7 +167,7 @@ export class TpLoto extends TpBase {
 		this.chronometerStarted = false;
 		this.completed = false;
 		this.chronometer?.stop();
-		this.renderGame();
+		this.render();
 		this.dispatchEvent(new CustomEvent("tp-loto-reset", { bubbles: true }));
 	}
 
@@ -170,7 +186,7 @@ export class TpLoto extends TpBase {
 			this.drawnNumbers.includes(ticketNumber),
 		);
 		if (this.completed) this.chronometer?.pause();
-		this.renderGame();
+		this.render();
 		this.dispatchEvent(
 			new CustomEvent<TpLotoDrawDetail>("tp-loto-draw", {
 				bubbles: true,
@@ -189,7 +205,7 @@ export class TpLoto extends TpBase {
 		this.drawPile.push(n);
 		this.undone.push(n);
 		this.completed = false;
-		this.renderGame();
+		this.render();
 	}
 	/** Replays the next undone draw without generating another number. */
 	public redo(): void {
@@ -218,10 +234,10 @@ export class TpLoto extends TpBase {
       </div>
       <div class="tp-loto-tickets"></div>
       <div class="tp-loto-draw">
-        <button class="tp-loto-draw-button" type="button">Draw a number</button>
+        <tp-button class="tp-loto-draw-button" variant="brand" type="button">Draw a number</tp-button>
         <output class="tp-loto-current" aria-live="polite"></output>
       </div>
-      <tp-switcher class="tp-loto-history" role="list" gap="0.4rem" aria-label="Drawn numbers"></tp-switcher>
+      <tp-switcher class="tp-loto-history" role="list" gap="var(--tp-loto-history-gap)" aria-label="Drawn numbers"></tp-switcher>
       <div class="tp-loto-status" role="status"></div>
     `;
 		this.querySelector(".tp-loto-reset")?.addEventListener("click", () =>
@@ -253,18 +269,18 @@ export class TpLoto extends TpBase {
 					{
 						label: "Highlight undrawn ticket numbers",
 						run: () => {
-							this.querySelectorAll<HTMLElement>(
+							for (const cell of this.querySelectorAll<HTMLElement>(
 								".tp-loto-cell:not(.empty):not(.drawn)",
-							).forEach((cell) => {
+							)) {
 								cell.toggleAttribute("data-game-hint");
-							});
+							}
 						},
 					},
 				],
 			});
 	}
 
-	private renderGame(): void {
+	protected override render(): void {
 		updateGameHeader(this);
 		gameActivity(this, this.drawnNumbers.length > 0, this.completed);
 		const drawn = new Set(this.drawnNumbers);
@@ -305,7 +321,7 @@ export class TpLoto extends TpBase {
 			current.innerHTML =
 				currentNumber === undefined
 					? "—"
-					: `<tp-icon name="${currentNumber}" library="numbers" size="100%"></tp-icon>`;
+					: `<tp-icon name="${currentNumber}" library="numbers" size="var(--tp-loto-number-icon-size)"></tp-icon>`;
 		}
 		const history = this.querySelector(".tp-loto-history");
 		if (history) {
@@ -313,16 +329,17 @@ export class TpLoto extends TpBase {
 				.map(
 					(number) => `
           <span class="tp-loto-ball" role="listitem" aria-label="${number}">
-            <tp-icon name="${number}" library="numbers" size="100%"></tp-icon>
+            <tp-icon name="${number}" library="numbers" size="var(--tp-loto-number-icon-size)"></tp-icon>
           </span>
         `,
 				)
 				.join("");
 		}
-		const button = this.querySelector<HTMLButtonElement>(
-			".tp-loto-draw-button",
+		const button = this.querySelector<HTMLElement>(".tp-loto-draw-button");
+		button?.toggleAttribute(
+			"disabled",
+			this.completed || this.drawPile.length === 0,
 		);
-		if (button) button.disabled = this.completed || this.drawPile.length === 0;
 		const status = this.querySelector(".tp-loto-status");
 		if (status) {
 			const marked = this.ticketNumbers.filter((number) =>
@@ -364,9 +381,9 @@ export class TpLoto extends TpBase {
 			)
 				.slice(0, rows.length)
 				.sort((left, right) => left - right);
-			rows.forEach((row, index) => {
+			for (const [index, row] of rows.entries()) {
 				if (ticket[row]) ticket[row][column] = values[index] ?? null;
-			});
+			}
 		}
 		return ticket;
 	}

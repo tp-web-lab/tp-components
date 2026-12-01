@@ -8,12 +8,12 @@ import MarkdownIt from 'markdown-it';
 import deflist from 'markdown-it-deflist';
 import { namedExamples, viewerSource } from './component-basic-examples.mjs';
 import { imports } from './component-doc-imports.mjs';
-import { synchronizeDescriptions } from './sync-component-example-descriptions.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const parser = new MarkdownIt({ html: true }).use(deflist);
 const read = path => readFileSync(path, 'utf8');
 export const dependencyIntroduction = 'All tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.';
+export const shortcutIntroduction = '<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.';
 const clean = text => text.replace(/<!-- tp-docgen:dependencies:(?:start|end) -->/g, '').replace(/^<!-- -->\s*$/gm, '').replace(/\n(?:[ \t]*\n){2,}/g, '\n\n').trim();
 // Markdown HTML blocks end at blank lines; raw-text children must remain intact.
 export function liveIntroduction(source) {
@@ -22,6 +22,10 @@ export function liveIntroduction(source) {
   return `${fence} raw html\n${source}\n${fence}`;
 }
 
+/**
+ * @param {string} source
+ * @param {number} level
+ */
 export function sections(source, level) {
   const lines = source.split('\n');
   const tokens = parser.parse(source, {});
@@ -81,11 +85,17 @@ function normalizeUsage(text) {
   if (leading) result = `### Configuration\n\n${leading}\n\n${result}`;
   const parts = sections(result, 3);
   const initial = parts.filter(part => /^Initial (?:.*?\s)?(?:content|source)$/i.test(part.title));
-  const rest = parts.filter(part => !initial.includes(part));
-  return [...initial.map(part => ({ ...part, title: 'Initial content' })), ...rest]
+  const configuration = parts.filter(part => part.title === 'Initial configuration');
+  const shortcuts = parts.find(part => part.title === 'Keyboard shortcuts') ??
+    { title: 'Keyboard shortcuts', text: 'This component has no dedicated keyboard shortcuts.' };
+  if (shortcuts.text.trimStart().startsWith('- To ')) {
+    shortcuts.text = `${shortcutIntroduction}\n\n${shortcuts.text.trim()}`;
+  }
+  const rest = parts.filter(part => !initial.includes(part) && !configuration.includes(part) && part.title !== shortcuts.title);
+  return [...initial.map(part => ({ ...part, title: 'Initial content' })), ...configuration, shortcuts, ...rest]
     .map(part => `### ${part.title}\n\n${clean(part.text)}`).join('\n\n');
 }
-export function transformPage(name, markdown, basic, labels) {
+export function transformPage(name, markdown, basic) {
   const existingSections = sections(markdown, 2);
   const get = title => existingSections.find(section => section.title === title)?.text ?? '';
   const h1 = markdown.match(/^# ([^\n]+)/m)?.[1]?.replace(/<tp-icon\b[^>]*>[\s\S]*?<\/tp-icon>\s*/, '').trim();
@@ -123,8 +133,10 @@ export function transformPage(name, markdown, basic, labels) {
     .replace(/<!-- tp-docgen:dependencies:(?:start|end) -->/g, '').trim().replace(/^### Internal\s*\n/, '').trim();
   if (!dependencies) throw Error(`Missing dependency section: ${name}`);
   const examples = clean(get('Examples')).replace(/<!-- tp-docgen:dependencies:start -->\s*$/, '');
-  let next = `<!-- tp-docgen:page-layout:v2 -->\n<!-- -->\n# <tp-icon name="${name}" library="components" size="1.25em"></tp-icon> ${h1}\n\n<div class="tp-component-doc-overview">\n\n<div class="tp-component-doc-toc">\n<tp-toc position="end" expand-all></tp-toc>\n</div>\n\n<div class="tp-component-doc-intro">\n\n${summary(name, preamble)}\n\n${name.endsWith("-multi-pages") ? '<tp-box class="tp-component-doc-example" border-radius="0.5rem">' : '<div class="tp-component-doc-example">'}\n\n<!-- tp-docgen:introduction:start -->\n${liveIntroduction(live)}\n<!-- tp-docgen:introduction:end -->\n\n${name.endsWith("-multi-pages") ? "</tp-box>" : "</div>"}\n\n</div>\n\n</div>\n\n<!-- -->\n## Component viewer\n\n<tp-component-viewer tag="tp-${name}" src="/docs/components/${name}/examples/introduction.html"></tp-component-viewer>\n\n<!-- -->\n## Usage\n\n${clean(usage)}\n\n### Importing\n\n${imports(name)}\n\n<!-- -->\n## Examples\n\n${examples}\n\n<!-- -->\n<!-- tp-docgen:dependencies:start -->\n## Dependencies\n\n${dependencyIntroduction}\n\n### Internal\n\n${dependencies}\n<!-- tp-docgen:dependencies:end -->\n`;
-  next = synchronizeDescriptions(next, name, labels);
+  const viewerExample = existsSync(join(root, `public/docs/components/${name}/examples/component-viewer.html`))
+    ? 'component-viewer.html'
+    : 'introduction.html';
+  const next = `<!-- tp-docgen:page-layout:v2 -->\n<!-- -->\n# <tp-icon name="${name}" library="components" size="1.25em"></tp-icon> ${h1}\n\n<tp-toc position="end" expand-all></tp-toc>\n\n${summary(name, preamble)}\n\n<!-- tp-docgen:introduction:start -->\n${liveIntroduction(live)}\n<!-- tp-docgen:introduction:end -->\n\n<!-- -->\n## Component viewer\n\n<tp-component-viewer tag="tp-${name}" src="/docs/components/${name}/examples/${viewerExample}"></tp-component-viewer>\n\n<!-- -->\n## Usage\n\n${clean(usage)}\n\n### Importing\n\n${imports(name)}\n\n<!-- -->\n## Examples\n\n${examples}\n\n<!-- -->\n<!-- tp-docgen:dependencies:start -->\n## Dependencies\n\n${dependencyIntroduction}\n\n### Internal\n\n${dependencies}\n<!-- tp-docgen:dependencies:end -->\n`;
   return next.replace(/\n(?:[ \t]*\n){2,}/g, '\n\n');
 }
 export function syncComponentDocLayout({check = false, component} = {}) {
@@ -143,7 +155,7 @@ export function syncComponentDocLayout({check = false, component} = {}) {
     const instructions = sections(source, 2).find(section => section.title === 'Usage');
     const interactions = instructions && sections(instructions.text, 3).find(section => section.title === 'User interactions');
     if (interactions) pending.push([join(root, `public/docs/components/${name}/interactions.md`), `### User interactions\n\n${clean(interactions.text)}\n`]);
-    pending.push([path, transformPage(name, source, basic, examples.map(example => example.label))]);
+    pending.push([path, transformPage(name, source, basic)]);
     pending.push([join(root, `public/docs/components/${name}/examples/introduction.html`), `${basic.trim()}\n`]);
     count++;
   }

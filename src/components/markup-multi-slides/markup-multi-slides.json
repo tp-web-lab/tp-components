@@ -141,6 +141,11 @@
       "description": "Navigates to the introduction using the document history."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "navigateToFragment(fragment: string): void",
       "inherited": true,
       "description": "Navigates to a fragment in the current document while recording the preceding reading position."
@@ -214,42 +219,81 @@
   "events": [],
   "cssproperties": [
     {
-      "name": "--tp-slide-content-padding",
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-markup-multi-pages-brand",
+      "default": "tp-default",
+      "description": "Legacy brand preset name reflected from the brand attribute."
+    },
+    {
+      "name": "--tp-markup-multi-pages-sidebar-level",
+      "default": "2",
+      "description": "Initial expansion depth of the sidebar tree."
+    },
+    {
+      "name": "--tp-markup-multi-pages-sidebar-position",
+      "default": "20%",
+      "description": "Initial sidebar width as a percentage of the document layout."
+    },
+    {
+      "name": "--tp-markup-multi-pages-sidebar-width",
+      "default": "12rem",
+      "description": "Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter."
+    },
+    {
+      "name": "--tp-markup-multi-slides-content-padding",
       "default": "clamp(1em, 3vw, 3em)",
-      "description": "= clamp(1em, 3vw, 3em) - Inline content padding."
+      "description": "Padding on the two inline edges of the slide content area."
     },
     {
-      "name": "--tp-slide-content-width",
+      "name": "--tp-markup-multi-slides-content-width",
       "default": "65em",
-      "description": "= 65em - Maximum content width."
+      "description": "Maximum inline size of the slide content area."
     },
     {
-      "name": "--tp-slide-font-size",
+      "name": "--tp-markup-multi-slides-font-size",
       "default": "clamp(1rem, calc(0.65rem + 1.15vw), 2.5rem)",
-      "description": "= clamp(1rem, calc(0.65rem + 1.15vw), 2.5rem) - Responsive slide content font size."
+      "description": "Base font size of the slide content, used to scale its text and em-based dimensions."
     },
     {
-      "name": "--tp-slide-image-height",
+      "name": "--tp-markup-multi-slides-image-height",
       "default": "13em",
-      "description": "= 13em - Maximum image height."
+      "description": "Maximum height of slide images at viewport widths above 650px."
     },
     {
-      "name": "--tp-slide-image-height-small",
+      "name": "--tp-markup-multi-slides-image-height-small",
       "default": "10em",
-      "description": "= 10em - Maximum image height below 650px."
+      "description": "Maximum height of slide images at viewport widths of 650px or less."
     },
     {
-      "name": "--tp-slide-svg-height",
+      "name": "--tp-markup-multi-slides-svg-height",
       "default": "22em",
-      "description": "= 22em - Maximum height of included SVG illustrations."
+      "description": "Maximum height of SVG illustrations embedded in slide content by tp-include."
     },
     {
-      "name": "--tp-slide-title-size",
+      "name": "--tp-markup-multi-slides-title-size",
       "default": "2.488em",
-      "description": "= 2.488em - Level-one title size relative to slide text."
+      "description": "Font size of level-one headings in the slide content."
+    },
+    {
+      "name": "--tp-sidebar-expanded-width",
+      "default": "unset",
+      "description": "Width measured for the expanded navigation sidebar."
     }
   ],
   "dependencies": [
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
     {
       "name": "tp-markup-multi-pages",
       "summary": "Multi-page documentation with support for multiple markup languages."

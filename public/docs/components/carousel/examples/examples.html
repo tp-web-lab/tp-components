@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-carousel" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Use Previous image and Next image to browse three illustrations, or focus the image viewport and use the arrow keys.">
       <tp-carousel aria-label="Outdoor activities" height="18rem">
         <img src="/docs/medias/images/canoe.svg" alt="Canoe">
         <img src="/docs/medias/images/basketball.svg" alt="Basketball">
@@ -8,7 +8,7 @@
       </tp-carousel>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/carousel/carousel.js";
 
@@ -42,7 +42,7 @@
       </script>
     </div>
 
-    <div role="example" label="Vertical navigation">
+    <div role="example" label="Vertical navigation" data-description="Browse the images vertically using the buttons, a vertical swipe or the Up and Down arrow keys.">
       <tp-carousel orientation="vertical" aria-label="Outdoor activities" height="18rem">
         <img src="/docs/medias/images/canoe.svg" alt="Canoe">
         <img src="/docs/medias/images/basketball.svg" alt="Basketball">
@@ -50,7 +50,7 @@
       </tp-carousel>
     </div>
 
-    <div role="example" label="Looping navigation">
+    <div role="example" label="Looping navigation" data-description="Use Next image after the last illustration to return to the first; Previous image also wraps in the other direction.">
       <tp-carousel loop="" index="2" aria-label="Outdoor activities" height="18rem">
         <img src="/docs/medias/images/canoe.svg" alt="Canoe">
         <img src="/docs/medias/images/basketball.svg" alt="Basketball">
@@ -58,7 +58,7 @@
       </tp-carousel>
     </div>
 
-    <div role="example" label="Automatic scrolling and hover pause">
+    <div role="example" label="Automatic scrolling and hover pause" data-description="Watch the five TP markup logos travel from left to right every three seconds in a 3em-high carousel, without buttons or a counter. Hover to pause, then move the pointer away to resume from the same position.">
       <p>Hover over the carousel to pause the movement. Move the pointer away to resume from the same position.</p>
       <tp-carousel auto="3000" transition="start-to-end" hide-controls aria-label="TP markup languages" height="3em">
         <figure><tp-icon name="tp-html-logo" library="tp" size="3em" role="img" aria-label="TP HTML"></tp-icon></figure>

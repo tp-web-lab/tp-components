@@ -1,7 +1,7 @@
 {
   "tagname": "tp-carousel",
   "classname": "TpCarousel",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays images one at a time in a horizontal or vertical carousel.",
   "examples": [
     {
@@ -90,6 +90,11 @@
       "description": "Selects an image by its zero-based index."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "next(): void",
       "inherited": false,
       "description": "Selects the next image, wrapping when loop is enabled."
@@ -108,7 +113,23 @@
       "detail": "{ index: number; count: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-carousel-slide-gap",
+      "default": "0px",
+      "description": "Space between carousel slides."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

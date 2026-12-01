@@ -49,6 +49,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -60,7 +64,7 @@ import style from "./solitaire.css?inline";
 import "../chronometer/chronometer.js";
 import "../dragdrop/dragdrop.js";
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpChronometer } from "../chronometer/chronometer.js";
 import type { TpDragDropDropDetail } from "../dragdrop/dragdrop.js";
 
@@ -125,6 +129,8 @@ interface SolitaireSnapshot {
  *
  * @summary Displays a playable Klondike solitaire.
  * @tagname tp-solitaire
+ * @cssprop [--tp-solitaire-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-solitaire-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {number} deck-size = 52 - Number of cards: 32 or 52.
  * @attr {string} back = "blue" - OpenDecks card back: blue or red.
  * @event tp-solitaire-move Emitted after a valid move.
@@ -135,8 +141,12 @@ interface SolitaireSnapshot {
  * @example
  * <tp-solitaire></tp-solitaire>
  */
-export class TpSolitaire extends TpBase {
-	private static readonly styleId = "tp-solitaire-styles";
+export class TpSolitaire extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-solitaire-styles",
+		cssText: style,
+	};
+
 	private static nextId = 0;
 	private readonly boardId = `tp-solitaire-board-${TpSolitaire.nextId++}`;
 	private stock: SolitaireCard[] = [];
@@ -150,7 +160,7 @@ export class TpSolitaire extends TpBase {
 	private historyIndex = 0;
 
 	public static get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "deck-size", "back"];
+		return [...TpRenderable.observedAttributes, "deck-size", "back"];
 	}
 
 	public get deckSize(): 32 | 52 {
@@ -171,7 +181,6 @@ export class TpSolitaire extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpSolitaire.styleId, style);
 		this.classList.add("tp-solitaire");
 		if (!this.rendered) {
 			this.ensureShell();
@@ -187,7 +196,7 @@ export class TpSolitaire extends TpBase {
 	): void {
 		if (this.rendered && oldValue !== newValue) {
 			if (name === "deck-size") this.reset();
-			else if (name === "back") this.renderBoard();
+			else if (name === "back") this.render();
 		}
 	}
 
@@ -212,7 +221,7 @@ export class TpSolitaire extends TpBase {
 		this.chronometer?.stop();
 		this.history = [this.snapshot()];
 		this.historyIndex = 0;
-		this.renderBoard();
+		this.render();
 		this.dispatchEvent(
 			new CustomEvent("tp-solitaire-reset", { bubbles: true }),
 		);
@@ -235,7 +244,7 @@ export class TpSolitaire extends TpBase {
 		this.tableau = state.tableau;
 		this.foundations = state.foundations;
 		this.selection = null;
-		this.renderBoard();
+		this.render();
 	}
 	/** Restores the position before the last draw, recycle or card move. */
 	public undo(): void {
@@ -345,7 +354,7 @@ export class TpSolitaire extends TpBase {
 		return cards;
 	}
 
-	private renderBoard(): void {
+	protected override render(): void {
 		updateGameHeader(this);
 		gameActivity(
 			this,
@@ -453,7 +462,7 @@ export class TpSolitaire extends TpBase {
 				: false;
 		if (!moved) {
 			this.selection = null;
-			this.renderBoard();
+			this.render();
 		}
 	}
 
@@ -540,7 +549,7 @@ export class TpSolitaire extends TpBase {
 				return;
 		}
 		this.selection = { source, pile, index };
-		this.renderBoard();
+		this.render();
 	}
 
 	private moveSelectionToTableau(targetPile: number): boolean {
@@ -639,7 +648,7 @@ export class TpSolitaire extends TpBase {
 			this.history.push(snapshot);
 			this.historyIndex++;
 		}
-		this.renderBoard();
+		this.render();
 		this.dispatchEvent(new CustomEvent("tp-solitaire-move", { bubbles: true }));
 		if (this.foundationCount() === this.deckSize) {
 			this.chronometer?.pause();

@@ -29,7 +29,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import { TpDatefield } from "../datefield/datefield.js";
 import { TpMathfield } from "../mathfield/mathfield.js";
@@ -95,7 +95,12 @@ type OpenField =
  *   </dl>
  * </tp-fill-blank-question>
  */
-export class TpBlank extends TpBase {
+export class TpBlank extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-blank-styles",
+		cssText: style,
+	};
+
 	private editor: OpenField | null = null;
 	private renderedType: BlankType | null = null;
 	private renderedClosed: boolean | null = null;
@@ -144,7 +149,7 @@ export class TpBlank extends TpBase {
 					(field) => field.observedAttributes,
 				),
 			),
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"closed",
 			"type",
 			"name",
@@ -199,7 +204,6 @@ export class TpBlank extends TpBase {
 	/** Installs shared styles and makes the destination itself keyboard-focusable. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-blank-styles", style);
 		this.render();
 		const question = this.closest(
 			"[data-tp-question], tp-question, tp-fill-blank-question",
@@ -245,7 +249,7 @@ export class TpBlank extends TpBase {
 		if (!this.disabled) this.focus();
 	};
 	/** Places answer nodes directly in the host, preserving SVG semantics and host focus. */
-	private render(): void {
+	protected override render(): void {
 		if (!this.isConnected) return;
 		const closed = this.effectiveClosed;
 		if (this.renderedClosed !== null && this.renderedClosed !== closed)

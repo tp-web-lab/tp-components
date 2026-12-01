@@ -73,3 +73,35 @@ describe("<tp-tree> level", () => {
 		expect(child?.getAttribute("data-expanded")).toBe("true");
 	});
 });
+
+it("navigates visible rows, links and branches with the arrow keys", () => {
+	const tree = renderTree("1");
+	const [root, child, grandchild] = getItems();
+	if (!root || !child || !grandchild)
+		throw new Error("Expected three tree items.");
+	const sibling = document.createElement("li");
+	sibling.innerHTML = '<a href="#next">Next</a>';
+	root.after(sibling);
+	tree.setAttribute("guides", "");
+	const row = (li: HTMLLIElement) =>
+		li.querySelector<HTMLElement>("[data-tp-tree-row]");
+	const press = (key: string) =>
+		document.activeElement?.dispatchEvent(
+			new KeyboardEvent("keydown", { key, bubbles: true }),
+		);
+	row(root)?.focus();
+	press("ArrowDown");
+	expect(document.activeElement).toBe(row(child));
+	press("ArrowDown");
+	expect(document.activeElement).toBe(sibling.querySelector("a"));
+	press("ArrowUp");
+	press("ArrowRight");
+	expect(child.getAttribute("data-expanded")).toBe("true");
+	press("ArrowRight");
+	expect(document.activeElement).toBe(row(grandchild));
+	press("ArrowLeft");
+	expect(document.activeElement).toBe(row(child));
+	press("ArrowLeft");
+	expect(child.getAttribute("data-expanded")).toBe("false");
+	tree.remove();
+});

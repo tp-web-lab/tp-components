@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="latex-viewer" library="components" size="1.25em"></tp-icon> LaTeX viewer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-latex-viewer>` element presents editable LaTeX examples with rendered and generated HTML views.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
 <tp-latex-viewer><script type="tp/latex">\section{Hello}A formula $x^2$.</script></tp-latex-viewer>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -37,20 +23,62 @@ The custom `<tp-latex-viewer>` element presents editable LaTeX examples with ren
 ### Initial content
 
 ::::: tp-tabs
-Inline source
+no content
+: ```html
+  <tp-latex-viewer></tp-latex-viewer>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : Put literal LaTeX in a child `script[type="tp/latex"]` to preserve backslashes.
 
-External file
+  To initialize several examples, separate them with a comment line `% !tp-example Example title`.
+
+  The component also accepts `tp/latex-viewer` and `tp/tp-latex-viewer`.
+
+external file
 : Set `src` to a `.tex` or `.latex` document.
+
+  Each project file is a separate document. The viewer does not resolve `\input` or `\include` across documents.
+
+Javascript API
+: ```js
+  import "/components/latex-viewer/latex-viewer.js";
+
+  const component = document.createElement("tp-latex-viewer");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/latex");
+  script.textContent = "\\section{Hello}A formula $x^2$.";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::::
 
-Separate selectable examples with a comment line `% !tp-example Example title`. Each document is converted independently. The source editor, rendered output and generated HTML use the shared markup viewer controls.
+### Initial configuration
 
-LaTeX renders as HTML with MathJax formulas, interactive components and TikZ figures. This uses the packages and commands supported by `@tp/tp-latex`; it does not run a general-purpose PDF compiler. Project files are independent documents: automatic `\input` and `\include` resolution is not implemented.
+- To run JavaScript supplied by `\wcScript` or `\rawhtml` in the preview iframe, add `allow-script`.
+- To open the compact viewer, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To show the source alongside the rendered output on load, add the boolean `show-code` attribute.
+- To load LaTeX examples, set `src` to one URL or a comma-separated list of URLs.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
-Use `allow-script` for authored examples that contain executable JavaScript. The generated HTML is loaded in the preview iframe, preserving scripts from both `\wcScript` and `\rawhtml`.
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
 ### Presentation mode
+
+The source editor, rendered output and generated HTML use the shared markup viewer controls. Each document is converted independently.
+
+LaTeX renders as HTML with MathJax formulas, interactive components and TikZ figures. This uses the packages and commands supported by `@tp/tp-latex`; it does not run a general-purpose PDF compiler.
 
 Set `mode="default"` for the standard viewer, `mode="lite"` for the compact presentation, or `mode="simple"` for only the source editor and rendered output. Simple mode always shows both panes, hides the viewer toolbar and uses <kbd>Shift</kbd>+<kbd>Enter</kbd> to run the edited source. The panes adapt to the available width.
 
@@ -79,7 +107,7 @@ import
   import "/path/to/components/latex-viewer/latex-viewer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/latex-viewer/latex-viewer.js";
   ```
@@ -88,33 +116,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Show the source, edit the section or formula and run it. Switch to Generated HTML to inspect the conversion.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Compare presentation modes
-: Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) from the editor to update only that viewer.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/latex-viewer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -152,6 +155,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-switcher
 @summary Switches between horizontal and vertical layouts based on available space.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
@@ -160,6 +167,13 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-switcher>`](#/components/switcher/index.md) : Switches between horizontal and vertical layouts based on available space.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

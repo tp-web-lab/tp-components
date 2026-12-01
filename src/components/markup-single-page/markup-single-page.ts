@@ -27,8 +27,10 @@
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
+import { componentScriptLanguage } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpDrawer } from "../drawer/drawer.js";
 import type { TpPostItEditor } from "../post-it-editor/post-it-editor.js";
 import { updateDocumentLogo } from "../toolbar/document-logo.js";
@@ -139,7 +141,12 @@ function getRenderedEventName(language: TpMarkupSinglePageLanguage): string {
  *   </script>
  * </tp-markup-single-page>
  */
-export class TpMarkupSinglePage extends TpBase {
+export class TpMarkupSinglePage extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["src", "toolbar", "langs", "label", "git", "logo", "logo-href"];
 	}
@@ -186,10 +193,9 @@ export class TpMarkupSinglePage extends TpBase {
 		this.classList.add("tp-markup-single-page");
 		this.outputElement.className = "tp-markup-single-page-output";
 		this.inlineSourceSnapshot ??= this.readInlineSource();
-		this.ensureGlobalStyle(STYLE_ID, style);
 		this.replaceChildren(this.outputElement);
 		this.renderToolbar();
-		void this.renderSinglePage();
+		void this.render();
 	}
 	/** Removes annotation listeners and floating notes when detached. */
 	public disconnectedCallback(): void {
@@ -206,7 +212,7 @@ export class TpMarkupSinglePage extends TpBase {
 		else if (name === "label") this.updateLabel();
 		else if (name === "langs") void this.updateLanguages();
 		else {
-			void this.renderSinglePage();
+			void this.render();
 			void this.updateLanguages();
 		}
 	}
@@ -467,7 +473,7 @@ export class TpMarkupSinglePage extends TpBase {
 				available.set(lang, source.href);
 			else {
 				try {
-					const response = await fetch(url.href, { method: "HEAD" });
+					const response = await fetchSourceFile(url.href, { method: "HEAD" });
 					if (token !== this.languageToken) return;
 					const htmlFallback =
 						getLanguageFromPath(source.pathname) !== "html" &&
@@ -529,7 +535,7 @@ export class TpMarkupSinglePage extends TpBase {
 			let source = dedent(this.inlineSourceSnapshot?.source ?? "");
 			const originalSrc = this.getOriginalSource(this.src.trim());
 			if (originalSrc) {
-				const response = await fetch(
+				const response = await fetchSourceFile(
 					resolveComponentSourceUrl(this, originalSrc).href,
 				);
 				if (!response.ok)
@@ -555,7 +561,7 @@ export class TpMarkupSinglePage extends TpBase {
 		else this.setAttribute("src", value);
 	}
 
-	private async renderSinglePage(): Promise<void> {
+	protected override async render(): Promise<void> {
 		this.updateNavbar();
 		const token = ++this.renderToken;
 		this.sourceToken++;
@@ -597,7 +603,9 @@ export class TpMarkupSinglePage extends TpBase {
 
 		if (language === "html") {
 			const currentUrl = resolveComponentSourceUrl(this, src);
-			const response = await fetch(currentUrl.href, { cache: "no-store" });
+			const response = await fetchSourceFile(currentUrl.href, {
+				cache: "no-store",
+			});
 			if (!response.ok) {
 				throw new Error(
 					`Unable to load HTML file: ${currentUrl.pathname} (${String(response.status)})`,
@@ -723,7 +731,7 @@ export class TpMarkupSinglePage extends TpBase {
 		for (const script of scripts) {
 			if (!(script instanceof HTMLScriptElement)) continue;
 			const language = LANGUAGE_BY_SCRIPT_TYPE.get(
-				script.type.trim().toLowerCase(),
+				`tp/${componentScriptLanguage(this, script, this.fixedLanguage ?? "markdown")}`,
 			);
 			if (language === undefined || script.textContent === null) continue;
 			if (this.fixedLanguage !== null && language !== this.fixedLanguage)

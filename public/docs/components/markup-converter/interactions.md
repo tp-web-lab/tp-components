@@ -6,6 +6,7 @@
 | --- | --- |
 | Files → Import → format | Choose a source file; its extension determines the language and selects its tab. |
 | Files → Export as → format | Choose a filename and save the document in that format. |
+| Example selector | Choose a named example to load it in all five language tabs. |
 | Language tabs | Compare the five source formats. |
 | :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} :tp-icon:{name="theme-light-dark" size="2em"} :tp-icon:{name="palette-swatch" size="2em"} Color / Theme / Fullscreen | Change the converter appearance or open it fullscreen. |
 | :tp-icon:{name="file" size="2em"} Files | Import a document or save it in another markup format. |

@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="drawer" library="components" size="1.25em"></tp-icon> Drawer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-drawer>` element displays a sliding drawer panel.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-drawer>` element displays a sliding drawer panel.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,70 @@ The custom `<tp-drawer>` element displays a sliding drawer panel.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-drawer></tp-drawer>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/drawer/drawer.js";
+  import "/components/button/button.js";
+
+  const component = document.createElement("tp-drawer");
+  component.setAttribute("label", "Example drawer");
+  component.setAttribute("backdrop", "");
+  component.setAttribute("outside-click", "");
+  const p = document.createElement("p");
+  p.textContent = "This panel contains additional information.";
+  component.append(p);
+  const button = document.createElement("tp-button");
+  button.textContent = "Close";
+  button.addEventListener("click", () => component.hide());
+  component.append(button);
+  document.body.append(component);
+  component.show();
+  ```
+:::::
+
+### Initial configuration
+
+- To display a backdrop behind the drawer, add the boolean `backdrop` attribute.
+- To keep the drawer and backdrop inside the parent element, add the boolean `contained` attribute.
+- To title the drawer, set `label` to the title text.
+- To open the drawer, add the boolean `open` attribute.
+- To close the drawer when the user clicks outside it, add the boolean `outside-click` attribute.
+- To choose the edge from which the drawer opens, set `placement` to the desired edge.
+- To resize a side drawer, set `width` to a CSS width.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To set the minimum drawer width, press <kbd>Home</kbd> on the resize edge.
+- To set the maximum drawer width, press <kbd>End</kbd> on the resize edge.
+- To move the drawer edge left by 10 pixels, press <kbd>ArrowLeft</kbd> on the resize handle.
+- To move the drawer edge left by 50 pixels, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd> on the resize handle.
+- To move the drawer edge right by 10 pixels, press <kbd>ArrowRight</kbd> on the resize handle.
+- To move the drawer edge right by 50 pixels, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd> on the resize handle.
+- To dismiss the open drawer, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -68,7 +118,7 @@ import
   import "/path/to/components/drawer/drawer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/drawer/drawer.js";
   ```
@@ -77,30 +127,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Open the drawer from its trigger, then close the additional-information panel.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/drawer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -1,3 +1,9 @@
+:where(:root) {
+  --tp-post-it-editor-note-rows: 2;
+  --tp-post-it-editor-range-gap: 0.75rem;
+  --tp-post-it-editor-settings-gap: 0.5rem;
+}
+
 [data-personal-annotation="panel"] {
 	position: fixed;
 	inset: 4rem 1rem auto auto;

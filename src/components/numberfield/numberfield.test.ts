@@ -136,7 +136,7 @@ describe("tp-numberfield", () => {
 		const onClear = vi.fn();
 		field.addEventListener("input", onInput);
 		field.addEventListener("change", onChange);
-		field.addEventListener("tp-clear", onClear);
+		field.addEventListener("tp-numberfield-clear", onClear);
 		input.value = "4";
 		input.dispatchEvent(new Event("input", { bubbles: true }));
 		expect(field.value).toBe("4");

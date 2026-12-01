@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-equanum>` element associates an equation with its number and reference previews.
  *
@@ -24,7 +24,7 @@ import { TpBase } from "../base/base.js";
  *   <p>See equation <tp-ref href="=energy"></tp-ref>.</p>
  * </div>
  */
-export class TpEquanum extends TpBase {
+export class TpEquanum extends TpRenderable {
 	private output: HTMLSpanElement | null = null;
 	static get observedAttributes(): string[] {
 		return ["number", "target"];
@@ -54,7 +54,7 @@ export class TpEquanum extends TpBase {
 	protected attributeChangedCallback(): void {
 		if (this.isConnected) this.render();
 	}
-	private render(): void {
+	protected override render(): void {
 		if (!this.output) {
 			this.output = document.createElement("span");
 			this.output.setAttribute("data-tp-equanum-generated", "");

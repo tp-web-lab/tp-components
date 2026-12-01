@@ -1,7 +1,7 @@
 {
   "tagname": "tp-symbol-picker",
   "classname": "TpSymbolPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Lets readers browse and select HTML symbols.",
   "examples": [
     {
@@ -49,6 +49,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "selectItem(item: TpSymbolPickerItem): void",
       "inherited": false,
       "description": "Selects the supplied item, updates its preview, requests copying in the chosen format and emits the selection event."
@@ -68,7 +73,18 @@
       "detail": "{ symbol: string; name: string; group: string; entities: string[]; codepoints: string[]; copy: TpSymbolPickerCopyFormat; value: string | null }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

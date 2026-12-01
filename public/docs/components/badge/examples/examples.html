@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-badge" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Observe the pulsing badge indicating that the build is ready.">
       <p>
         Build status: <tp-badge variant="success" pulse="">Ready</tp-badge>
       </p>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/badge/badge.js";
 
@@ -27,11 +27,11 @@
       </script>
     </div>
 
-    <div role="example" label="With icon">
+    <div role="example" label="With icon" data-description="Inspect the outlined Vite version badge, which combines an icon, text and a vertical divider.">
       <tp-badge outlined=""><tp-icon name="file_type_vite" library="languages"></tp-icon> Vite<tp-divider orientation="vertical"></tp-divider>8.1.5</tp-badge>
     </div>
 
-    <div role="example" label="Status labels">
+    <div role="example" label="Status labels" data-description="Compare two short status labels with different semantic colors.">
       <tp-badge variant="success">Complete</tp-badge> <tp-badge variant="warning">Pending</tp-badge>
     </div>
   </template>

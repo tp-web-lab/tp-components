@@ -15,7 +15,7 @@
  */
 
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import ts from 'typescript';
 
 const root = resolve(import.meta.dirname, '..');
@@ -118,10 +118,12 @@ function walk(directory) {
   });
 }
 
-const sourceFiles = walk(componentsRoot).filter((path) => path.endsWith('.ts') && !path.endsWith('.test.ts'));
-// Shared utilities can import components used by an extracted editor workflow.
-const utilityFiles = walk(join(root, 'src/utilities')).filter((path) => path.endsWith('.ts') && !path.endsWith('.test.ts'));
-const sourceByResolvedPath = new Map([...sourceFiles, ...utilityFiles].map((path) => [resolve(path), path]));
+const sourceByResolvedPath = new Set(walk(join(root, 'src')).filter((path) =>
+  /\.[jt]s$/.test(path) && !/\.(?:test\.[jt]s|d\.ts)$/.test(path)
+));
+const sourceFiles = [...sourceByResolvedPath].filter((path) =>
+  path.startsWith(componentsRoot + sep) && path.endsWith('.ts')
+);
 const tagsByFile = new Map();
 const fileByTag = new Map();
 
@@ -143,7 +145,6 @@ for (const [tag, file] of fileByTag) {
   if (summary !== undefined && summary !== '') summaryByTag.set(tag, summary);
 }
 for (const manifestPath of walk(componentsRoot).filter((path) => path.endsWith('.json'))) {
-  if (process.argv.includes("--docs-only")) continue;
   try {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     if (typeof manifest.tagname === 'string' && !summaryByTag.has(manifest.tagname) && typeof manifest.description === 'string') {
@@ -156,7 +157,9 @@ function dependencySummary(tag) {
   return summaryByTag.get(tag) ?? `Component \`<${tag}>\`.`;
 }
 
+const importsByFile = new Map();
 function importsOf(file) {
+  if (importsByFile.has(file)) return importsByFile.get(file);
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
   const imports = [];
   // Only eager runtime imports belong here, not type references, examples or
@@ -176,13 +179,24 @@ function importsOf(file) {
       if (ts.isStringLiteral(statement.moduleSpecifier)) imports.push(statement.moduleSpecifier.text);
     }
   }
-  return imports;
+  const lazyImports = [];
+  function collectLazy(node) {
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+      const [specifier] = node.arguments;
+      if (specifier && ts.isStringLiteral(specifier)) lazyImports.push(specifier.text);
+    }
+    ts.forEachChild(node, collectLazy);
+  }
+  collectLazy(source);
+  const result = { eager: imports, lazy: lazyImports };
+  importsByFile.set(file, result);
+  return result;
 }
 
 function resolveLocalImport(file, specifier) {
-  if (!specifier.startsWith('.')) return null;
-  const plain = specifier.replace(/[?#].*$/, '');
-  const candidates = [resolve(dirname(file), plain), resolve(dirname(file), plain.replace(/\.js$/, '.ts'))];
+  if (!specifier.startsWith('.') || /[?#]/.test(specifier)) return null;
+  const target = resolve(dirname(file), specifier);
+  const candidates = [target, target.replace(/\.js$/, '.ts'), target + '.ts', target + '.js'];
   return candidates.find((candidate) => sourceByResolvedPath.has(candidate)) ?? null;
 }
 
@@ -211,6 +225,22 @@ function analyze(entryFile, ownerTags) {
   const dependencies = new Set();
   const externalCredits = new Set(ownerTags.flatMap((tag) => optionalRuntimeCredits[tag] ?? []));
   const visited = new Set();
+  const optional = new Set();
+  const visitedLazy = new Set();
+  function trackLazy(file) {
+    if (visitedLazy.has(file)) return;
+    visitedLazy.add(file);
+    const tags = tagsByFile.get(file);
+    if (tags) {
+      for (const tag of tags) if (!ownerTags.includes(tag)) optional.add(tag);
+      return;
+    }
+    const { eager, lazy } = importsOf(file);
+    for (const specifier of [...eager, ...lazy]) {
+      const local = resolveLocalImport(file, specifier);
+      if (local) trackLazy(local);
+    }
+  }
   const visit = (file) => {
     if (visited.has(file)) return;
     visited.add(file);
@@ -218,7 +248,12 @@ function analyze(entryFile, ownerTags) {
     for (const [key, pattern] of Object.entries(runtimeCreditPatterns)) {
       if (pattern.test(fileSource)) externalCredits.add(key);
     }
-    for (const specifier of importsOf(file)) {
+    const { eager, lazy } = importsOf(file);
+    for (const specifier of lazy) {
+      const local = resolveLocalImport(file, specifier);
+      if (local) trackLazy(local);
+    }
+    for (const specifier of eager) {
       const local = resolveLocalImport(file, specifier);
       if (local !== null) {
         const importedTags = tagsByFile.get(local) ?? [];
@@ -232,7 +267,11 @@ function analyze(entryFile, ownerTags) {
     }
   };
   visit(entryFile);
-  return { dependencies: [...dependencies].sort(), credits: [...externalCredits].sort() };
+  return {
+    dependencies: [...dependencies].sort(),
+    optional: [...optional].filter(tag => !dependencies.has(tag)).sort(),
+    credits: [...externalCredits].sort(),
+  };
 }
 
 function sourceBlock(data) {
@@ -282,10 +321,13 @@ function docsEntryForDependency(tag) {
   const directory = tag.slice(3);
   const link = existsSync(join(docsRoot, directory, 'index.md')) ? `#/components/${directory}/index.md` : null;
   const label = `\`<${tag}>\``;
-  const summary = dependencySummary(tag);
+  const summary = dependencySummary(tag).replace(/\s+/g, ' ');
+  const component = link === null ? label : `[${label}](${link})`;
   return {
+    component,
+    summary,
     metadata: `<!--\n@tp-dependency ${tag}\n@summary ${summary}\n-->`,
-    item: `- ${link === null ? label : `[${label}](${link})`} : ${summary.replace(/\s+/g, ' ')}`,
+    item: `- ${component} : ${summary}`,
   };
 }
 
@@ -331,15 +373,21 @@ function docsBlock(data, tag) {
   });
   const noComponents = '<!--\n@summary This component has no tp-components dependencies.\n-->\nNo internal dependency';
   const noCredits = '<!--\n@summary No external dependency.\n-->\nNo external dependency';
-  const internalDependencies = componentEntries.length === 0 ? noComponents : docsList(componentEntries);
-  return `${docsStart}\n## Dependencies\n\nAll tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.\n\n### Internal\n\n${internalDependencies}\n\n### External\n\n${docsList(creditEntries) || noCredits}${seeAlso}\n${docsEnd}`;
+  const optionalRows = (data.optional ?? []).map(docsEntryForDependency).map(({ component, summary }) =>
+    `| ${component} | ${summary.replaceAll('|', '\\|')} |`
+  );
+  const optional = optionalRows.length
+    ? '\n\n| Loaded on demand | Role |\n| --- | --- |\n' + optionalRows.join('\n')
+    : '';
+  const internalDependencies = componentEntries.length === 0 ? (optional ? 'No eager internal dependency.' : noComponents) : docsList(componentEntries);
+  return `${docsStart}\n## Dependencies\n\nAll tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.\n\n### Internal\n\n${internalDependencies}${optional}\n\n### External\n\n${docsList(creditEntries) || noCredits}${seeAlso}\n${docsEnd}`;
 }
 
 for (const doc of walk(docsRoot).filter((path) => path.endsWith('/index.md'))) {
   const markdown = readFileSync(doc, 'utf8');
   const componentDirectory = relative(docsRoot, dirname(doc));
   if (selected && componentDirectory !== selected) continue;
-  if (componentDirectory === '') continue;
+  if (dirname(dirname(doc)) !== docsRoot) continue;
   const manifestDirectory = join(componentsRoot, componentDirectory);
   const manifest = existsSync(manifestDirectory)
     ? readdirSync(manifestDirectory).find((name) => name.endsWith('.json'))
@@ -350,12 +398,14 @@ for (const doc of walk(docsRoot).filter((path) => path.endsWith('/index.md'))) {
   }
   const directoryTag = `tp-${componentDirectory}`;
   const documentedTags = [...markdown.matchAll(/<tp-[a-z0-9-]+/g)].map((match) => match[0].slice(1));
+  const directorySource = join(manifestDirectory, componentDirectory + '.ts');
+  const hasDirectorySource = sourceByResolvedPath.has(directorySource);
   const tag = typeof manifestTag === 'string'
     ? manifestTag
-    : fileByTag.has(directoryTag)
+    : hasDirectorySource || fileByTag.has(directoryTag)
       ? directoryTag
       : documentedTags.find((candidate) => fileByTag.has(candidate)) ?? directoryTag;
-  const sourceFile = fileByTag.get(tag);
+  const sourceFile = fileByTag.get(tag) ?? (hasDirectorySource ? directorySource : undefined);
   const data = sourceFile === undefined ? { dependencies: [], credits: [] } : analyze(sourceFile, tagsByFile.get(sourceFile) ?? [tag]);
   const block = docsBlock(data, tag);
   const expression = new RegExp(`${docsStart}[\\s\\S]*?${docsEnd}\\n?`);

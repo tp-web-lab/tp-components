@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-scheme-playground" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit and run the supplied scheme example, then compare the source with its output.">
       <tp-scheme-playground src="/docs/components/_shared/intro-projects/scheme.json"></tp-scheme-playground>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/scheme/scheme.js";
       import "/components/scheme-playground/scheme-playground.js";
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="Scheme tests">
+    <div role="example" label="Scheme tests" data-description="Run tests to see three passing assertions. Change double to return x and run tests again to see the failed checks.">
       <tp-scheme-playground src="/docs/components/scheme-playground/examples/test-project.json"></tp-scheme-playground>
     </div>
 
-    <div role="example" label="SRFI-64 tests">
+    <div role="example" label="SRFI-64 tests" data-description="Run the native test suite and compare passed and skipped cases in the shared results table. Change double to return x, run tests again and inspect the failure details; expand Engine output for the full log.">
       <tp-scheme-playground src="/docs/components/scheme-playground/examples/framework-tests.json"></tp-scheme-playground>
     </div>
   </template>

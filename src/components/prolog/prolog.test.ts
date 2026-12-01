@@ -187,6 +187,7 @@ describe("tp-prolog", () => {
 		await element.run("color(X).");
 		expect(fetcher).toHaveBeenCalledWith(
 			"https://example.test/guide/files/colors.pl",
+			{ cache: "no-store" },
 		);
 		expect(load).toHaveBeenLastCalledWith("  color(orange).\n", "/colors.pl");
 		await element.reset();
@@ -422,7 +423,9 @@ it("opens an opt-in 75% trace drawer with the edited program and prompt without 
 	expect(trace?.filename).toBe("edited.pl");
 	expect(trace?.record).toHaveBeenCalledOnce();
 	expect(host.querySelector<TpDrawer>("tp-drawer")?.open).toBe(true);
-	expect(host.querySelector("tp-drawer")?.getAttribute("width")).toBe("75%");
+	expect(host.querySelector("tp-drawer")?.getAttribute("width")).toBe(
+		`var(--${host.localName}-trace-drawer-width, 75%)`,
+	);
 	expect(createPrologEngine).not.toHaveBeenCalled();
 	host.mode = "simple";
 	expect(

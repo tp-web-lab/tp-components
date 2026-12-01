@@ -199,11 +199,9 @@ it("includes self-contained viewers in the documentation without nesting them", 
 		"public/docs/components/post-it/index.md",
 		"utf8",
 	);
-	["html", "adoc", "md", "rst"].forEach((extension) => {
-		expect(documentation).toContain(
-			`::include{examples/examples.${extension}}`,
-		);
-	});
+	expect(documentation).toContain(
+		'::: tp-markup-converter { lite src="/docs/components/post-it/examples/examples.html" }',
+	);
 	expect(documentation).not.toMatch(
 		/<tp-[\w-]*viewer\s+src="examples\/examples\./,
 	);

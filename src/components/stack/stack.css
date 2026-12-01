@@ -9,11 +9,11 @@ tp-stack * {
 }
 
 tp-stack:not([recursive]) > * + * {
-  margin-block-start: var(--stack-gap, 1rem);
+  margin-block-start: var(--tp-stack-gap, 1rem);
 }
 
 tp-stack[recursive] * + * {
-  margin-block-start: var(--stack-gap, 1rem);
+  margin-block-start: var(--tp-stack-gap, 1rem);
 }
 
 tp-stack[split-after]:only-child {

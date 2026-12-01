@@ -4,7 +4,7 @@ The test suites cover component behavior, shared utilities, the local question-a
 
 ## Named public actions
 
-See the [named public actions audit](public-actions-audit.md) for the menu-to-method corrections, execution results and remaining test limitations. `pnpm api:check-methods` checks published descriptions, command branches across component classes and the menu contract of all twelve playgrounds. Functional subcomponents retain ownership of their own commands.
+See the [named public actions audit](public-actions-audit.md) for the menu-to-method corrections, execution results and remaining test limitations. `pnpm api:check-methods` checks published descriptions, command branches across component classes and the menu contract of all twelve playgrounds. Functional subcomponents retain ownership of their own commands. See the [component reuse audit](component-reuse-audit.md) for the component-by-component inventory and shared implementation candidates.
 
 ## Optional test feedback for programming questions
 

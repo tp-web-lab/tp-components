@@ -1,7 +1,7 @@
 {
   "tagname": "tp-alarm",
   "classname": "TpAlarm",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Signals when a specified time is reached.",
   "examples": [
     {
@@ -39,6 +39,11 @@
     }
   ],
   "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
     {
       "name": "startAlarm(): void",
       "inherited": false,
@@ -78,6 +83,16 @@
       "name": "--tp-alarm-size",
       "default": "1rem",
       "description": "Icon and text size."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
     }
   ],
   "dependencies": [

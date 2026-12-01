@@ -19,13 +19,17 @@ describe("tp-screen", () => {
 			"<!doctype html><html><body><table><tr><td>Only the table</td></tr></table></body></html>";
 		screen.show();
 		const frame = document.querySelector("iframe");
+		const url = screen.src;
+		expect(frame?.getAttribute("src")).toBe(url);
+		expect(frame?.hasAttribute("srcdoc")).toBe(false);
+		screen.removeAttribute("src");
 		expect(frame?.srcdoc).toBe(screen.srcdoc);
 		screen.device = "phone-portrait";
 		expect(document.querySelector("iframe")).toBe(frame);
 		expect(frame?.srcdoc).toContain("Only the table");
 		screen.srcdoc = "<p>Updated table</p>";
 		expect(frame?.srcdoc).toBe("<p>Updated table</p>");
-		screen.srcdoc = "";
+		screen.src = url;
 		expect(frame?.hasAttribute("srcdoc")).toBe(false);
 		expect(frame?.getAttribute("src")).toBe(screen.src);
 	});

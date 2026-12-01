@@ -177,7 +177,9 @@ describe("markup viewer editor toolbar control", () => {
 		expect(
 			outputActions?.querySelector('tp-divider[orientation="vertical"]'),
 		).not.toBeNull();
-		expect(viewer.querySelector("tp-switcher")?.getAttribute("gap")).toBe("0");
+		expect(viewer.querySelector("tp-switcher")?.getAttribute("gap")).toBe(
+			`var(--${viewer.localName}-panel-gap, 0)`,
+		);
 
 		expect(viewer.dataset.layout).toBe("output");
 		expect((editorActions as HTMLElement).hidden).toBe(true);

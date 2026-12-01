@@ -14,7 +14,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import htmlSymbolsData from "./html-symbols.json?raw";
 import style from "./symbol-picker.css?inline";
 import "../radio-list/radio-list.js";
@@ -87,8 +87,12 @@ export function parseHtmlSymbols(source: string): TpSymbolPickerItem[] {
  * @example
  * <tp-symbol-picker></tp-symbol-picker>
  */
-export class TpSymbolPicker extends TpBase {
-	private static readonly styleId = "tp-symbol-picker-styles";
+export class TpSymbolPicker extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-symbol-picker-styles",
+		cssText: style,
+	};
+
 	private static nextId = 0;
 
 	private readonly items = parseHtmlSymbols(htmlSymbolsData);
@@ -149,7 +153,6 @@ export class TpSymbolPicker extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpSymbolPicker.styleId, style);
 		this.ensureStructure();
 		this.render();
 	}
@@ -298,7 +301,7 @@ export class TpSymbolPicker extends TpBase {
 		});
 	}
 
-	private render(): void {
+	protected override render(): void {
 		if (
 			this.searchInput === null ||
 			this.groupSelect === null ||

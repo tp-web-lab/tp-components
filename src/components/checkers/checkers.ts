@@ -1,3 +1,4 @@
+import "../toolbar/toolbar.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/checkers
  * @summary Interactive checkers positions and endgames with legal moves and random opponents.
@@ -48,6 +49,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -56,7 +61,7 @@ import {
 	resetGameClock,
 	updateGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	CheckersGame,
 	coordinates,
@@ -96,6 +101,9 @@ const names = { m: "man", k: "king" };
  *
  * @summary Displays international draughts positions and plays out endgames.
  * @tagname tp-checkers
+ * @cssprop [--tp-checkers-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-checkers-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-checkers-piece-detail=#555 (white), #bbb (black)] Color of the inner ring on each piece and the crown on a king. The SVG falls back to #888 when the property is absent.
  * @attr {string} position = "W:W31-50:B1-20" - Draughts FEN: side to move and numbered white/black piece lists. Prefix kings with K; ranges are accepted.
  * @attr {string} fen = "W:W31-50:B1-20" - Alias of position, synchronized after moves. Takes precedence on initial connection.
  * @attr {"black" | "white"} orientation = "white" - Side displayed at the bottom of the 10 by 10 board.
@@ -117,7 +125,12 @@ const names = { m: "man", k: "king" };
  * @example
  * <tp-checkers position="W:W32,34,K46:B17,19,K5" draggable-pieces=""></tp-checkers>
  */
-export class TpCheckers extends TpBase {
+export class TpCheckers extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-checkers-style",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return [
 			"position",
@@ -188,7 +201,6 @@ export class TpCheckers extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-checkers-style", style);
 		if (!this.initialized)
 			this.setPosition(
 				this.getAttribute("fen") ??
@@ -501,8 +513,10 @@ export class TpCheckers extends TpBase {
 	private build(): void {
 		const root = document.createElement("div");
 		root.className = "tp-checkers-ui";
-		const toolbar = document.createElement("div");
-		toolbar.className = "tp-checkers-toolbar";
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.className = "tp-checkers-toolbar tp-toolbar-embedded";
+		toolbar.setAttribute("role", "toolbar");
+		toolbar.setAttribute("aria-label", "Checkers controls");
 		toolbar.dataset.helpGroup = "Checkers controls";
 		const actions: [string, string, () => unknown][] = [
 			["start", "Start", () => this.start()],
@@ -576,10 +590,11 @@ export class TpCheckers extends TpBase {
 		const boardColumn = document.createElement("div");
 		boardColumn.className = "tp-checkers-board-column";
 		layout.append(boardColumn, this.sidebar);
-		const playback = document.createElement("div");
-		playback.className = "tp-checkers-playback";
+		const playback = document.createElement("tp-toolbar");
+		playback.className = "tp-checkers-playback tp-toolbar-embedded";
+		playback.setAttribute("placement", "bottom");
 		playback.dataset.helpGroup = "Playback";
-		playback.setAttribute("role", "group");
+		playback.setAttribute("role", "toolbar");
 		playback.setAttribute("aria-label", "Playback controls");
 		const controls: [string, string, string, () => unknown][] = [
 			[
@@ -633,7 +648,7 @@ export class TpCheckers extends TpBase {
 		});
 		this.render();
 	}
-	private render(): void {
+	protected override render(): void {
 		if (!this.board) return;
 		const focused = this.board.contains(document.activeElement);
 		const fragment = document.createDocumentFragment();

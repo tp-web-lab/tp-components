@@ -1,7 +1,7 @@
 {
   "tagname": "tp-theorem",
   "classname": "TpTheorem",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references.",
   "examples": [
     {
@@ -83,23 +83,39 @@
       "default": "none"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-theorem-accent",
-      "default": "var(--tp-danger-text-colorful)",
-      "description": "Controls the accent."
+      "default": "var(--tp-neutral-text-colorful)",
+      "description": "Color of the inline-start border on a theorem with a color variant. The border is hidden when no variant is selected."
     },
     {
       "name": "--tp-theorem-background",
-      "default": "var(--tp-danger-fill-softer)",
-      "description": "Controls the background."
+      "default": "transparent",
+      "description": "Background of the theorem block. Selecting a color variant applies its softer fill."
     },
     {
       "name": "--tp-theorem-foreground",
-      "default": "var(--tp-danger-text-on-soft)",
-      "description": "Controls the foreground."
+      "default": "var(--tp-text-body)",
+      "description": "Text color of the theorem body and its generated heading. Colored variants use their matching text-on-soft color."
     }
   ],
   "dependencies": [

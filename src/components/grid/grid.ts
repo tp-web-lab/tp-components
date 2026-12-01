@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./grid.css?inline";
 
 /**
@@ -53,8 +53,11 @@ function isCssLength(value: string): boolean {
  *   <tp-box>Third column</tp-box>
  * </tp-grid>
  */
-export class TpGrid extends TpBase {
-	private static readonly styleId = "tp-grid-styles";
+export class TpGrid extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-grid-styles",
+		cssText: style,
+	};
 
 	public static get observedAttributes(): string[] {
 		return ["min-width", "gap"];
@@ -101,31 +104,18 @@ export class TpGrid extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.updateStyles();
+		this.render();
 	}
 
 	protected attributeChangedCallback(): void {
-		this.updateStyles();
+		this.render();
 	}
 
 	public disconnectedCallback(): void {
 		super.connectedCallback();
 	}
 
-	private ensureStyles(): void {
-		if (document.getElementById(TpGrid.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpGrid.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
-	}
-
-	private updateStyles(): void {
+	protected override render(): void {
 		if (this.minWidth === "") {
 			this.style.removeProperty("--tp-grid-min-width");
 		} else {

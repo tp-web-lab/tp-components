@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-prose-editor-menu-offset: 4px;
+}
+
 tp-prose-editor {
   display: block;
   overflow: hidden;

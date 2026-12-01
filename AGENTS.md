@@ -2,7 +2,7 @@
 
 All TypeScript files, including `.test.ts` files, must comply with Biome's formatting and lint rules. Tests are not exempt: do not exclude them, weaken rules for them, or add suppressions solely to make checks pass.
 
-Use the installed `@biomejs/biome` through `pnpm exec biome check` on every changed TypeScript file before completing a change. A successful TypeScript compilation or Vitest run does not replace this check. Review automatic formatting changes; fix remaining diagnostics explicitly.
+Use the installed `@biomejs/biome` through `pnpm exec biome check` on every changed TypeScript file before completing a change. A successful TypeScript compilation or Vitest run does not replace this check. Review automatic formatting changes; fix remaining diagnostics explicitly. Prefer `for...of` for iteration. Also run `pnpm exec biome lint --only=complexity/noForEach --error-on-warnings` on the changed TypeScript files to catch this editor diagnostic.
 
 Run focused tests when appropriate. Do not run global accessibility or coverage reports unless the user requests them.
 
@@ -11,6 +11,8 @@ Run focused tests when appropriate. Do not run global accessibility or coverage 
 All TP custom elements must render in light DOM. Do not call `attachShadow`, create declarative shadow roots or introduce Shadow DOM through a component framework. Scope component styles with the custom-element selector and use shared TP tokens. Identify generated presentation nodes explicitly and exclude them from markup conversion so author content is not duplicated.
 
 # Reuse library components
+
+When a component supplies a default CSS dimension to a child, expose it as a parent-owned `--TAGNAME-*` property. Define the default in the parent stylesheet, use the variable when configuring the child, and document its role and default with `@cssprop`.
 
 For `tp-*field` components, the clear button must be hidden unless the boolean `clearable` attribute is present. Preserve the field-type markers independently of the clear button and cover dynamic addition/removal of `clearable` in tests.
 
@@ -58,7 +60,7 @@ Do not add generic "Additional usage" examples. Remove duplicates of Basic usage
 
 In reStructuredText, indentation is structural: keep paragraph continuation lines at the same indentation, keep inline literals within their paragraph, and separate directive options from their indented content with a blank line. Validate syntax with the RST parser when changing generated indentation.
 
-Immediately before the language tabs in Examples, provide a native Markdown definition list (rendered as dl/dt/dd), with one entry per selectable example in the same order. Use its exact title as the term and one or two English sentences explaining the actions to try and the result to observe. Maintain the editorial descriptions in scripts/component-example-descriptions.mjs, run pnpm examples:sync-descriptions, then pnpm examples:check-descriptions and pnpm examples:check-labels. Review descriptions against the actual examples; do not invent behavior or describe a static example as interactive.
+Render each component’s Examples section with one tp-markup-converter in lite mode, using its examples/examples.html catalog as the source. Keep each example’s English description in data-description on its HTML wrapper and describe the action and observable result. Run pnpm examples:sync-descriptions and pnpm examples:check-descriptions to synchronize and verify the catalogs.
 
 # Button legends and keyboard notation
 
@@ -75,11 +77,15 @@ Component help describes only its own commands. Stop command discovery at functi
 
 # Component documentation structure
 
+Prefix each component-owned CSS custom property with the full custom-element tag, as in `--tp-code-editor-caret`. Consumers and subclasses use the name defined by the owning component. Keep shared theme and family properties common to their consumers. Verify names with `pnpm api:check-css`.
+
+Name component-owned events `<full-tag>-<action>`. Document their trigger with `@event` and their payload shape with `@eventdetail` (use `void` for an event without a payload). Maintain listeners and examples when renaming an event. The Events panel lists the component’s own public events, including those dispatched through helpers.
+
 Use scripts/sync-component-doc-layout.mjs to maintain all component pages. Start with the component icon and usual name, a closed `<tp-toc position="end" expand-all>`, a single introductory sentence beginning “The custom `<tp-NAME>` element” that states only the component’s function (what it does, without usage instructions or implementation details), and a meaningful live introductory example. Reserve space for the expanded TOC without covering the example.
 
-The four main sections are Component viewer, Usage, Examples and Dependencies, in that order. The component viewer loads the same introductory example. Usage starts with Initial content tabs when multiple input modes are supported; keep concise authoring guidance; reader interactions appear only in the component viewer. End Usage with Importing tabs (script with Autoloading and Cherry picking, import, bundler).
+The four main sections are Component viewer, Usage, Examples and Dependencies, in that order. The component viewer loads the same introductory example. Start Usage on every component page with Initial content. Its tp-tabs must contain exactly `no content`, `value attribute`, `internal script`, `external file` and `Javascript API`, in that order. For an unsupported mode, give one sentence explaining why it does not apply. The Javascript API panel shows a complete ES module creating, initializing and mounting the component. Put notes about each input mode inside its panel. For components using TpDeclarativeTextSource directly or through inheritance, place the shared source priority immediately below the Initial content tabs: The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**. On every component page, use Initial configuration as the second Usage subsection. Write one how-to bullet for each public attribute, including inherited attributes, and describe each attribute once (for example, “To display the toolbar, add the boolean `toolbar` attribute.”). Use Keyboard shortcuts as the third Usage subsection. Before each shortcut list, explain that Mod means Ctrl on Windows and Linux or Cmd on macOS. Use Mod for cross-platform modifiers and keep literal modifier keys when required by the handler. Write one English how-to bullet per action and focus context. Separate equivalent shortcuts with a slash and wrap each key in its own `<kbd>` element. If the component has no dedicated shortcut, say so in one sentence. Keep the full interaction tables in the component viewer. End Usage with Importing tabs (script with Autoloading and Cherry picking, import, bundle).
 
-Examples use the four native markup viewers, Basic usage first, followed by meaningful complementary scenarios. The component viewer replaces grouped Attributes examples; do not regenerate those panels. Preserve their legacy fixtures when used by viewer controls. Dependencies starts with “All tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.” Then list Internal and External dependencies alphabetically, with links and useful summaries.
+In every examples viewer, place Basic usage first and Javascript API second. Javascript API recreates Basic usage programmatically. Place complementary scenarios after this pair and use the same order for their descriptions. The component viewer replaces grouped Attributes examples; do not regenerate those panels. Preserve their legacy fixtures when used by viewer controls. Dependencies starts with “All tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.” Then list Internal and External dependencies alphabetically, with links and useful summaries.
 
 The first component-viewer documentation tab is User interactions: include the complete mouse, keyboard and button instructions, with both Ctrl+? and Ctrl+Alt+? contextual help. The Demo HTML source is readonly and must reflect edited and component-reflected public attributes while preserving author content.
 

@@ -17,7 +17,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../callout/callout.js";
 import { type TpDragDropDropDetail, TpDragdrop } from "../dragdrop/dragdrop.js";
@@ -123,8 +123,8 @@ interface MatchingItem {
  * @tagname tp-matching
  * @attr {boolean} heading = false - Uses the first list as column headings instead of matchable items.
  * @attr {boolean} disabled = false - Disables association controls without disabling embedded media.
- * @event change Emitted after associations change; ranks refer to the original lists.
- * @eventdetail change { value: TpMatchingValue; complete: boolean }
+ * @event tp-matching-change Emitted after associations change; ranks refer to the original lists.
+ * @eventdetail tp-matching-change { value: TpMatchingValue; complete: boolean }
  * @keyboard {Tab / Shift+Tab} Moves through association controls and interactive content.
  * @keyboard {Enter / Space} Selects an item or joins it to the selected group from another list.
  * @keyboard {Escape} Cancels the pending selection.
@@ -136,7 +136,12 @@ interface MatchingItem {
  *   <ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
  * </tp-matching>
  */
-export class TpMatching extends TpBase {
+export class TpMatching extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-matching-styles",
+		cssText: style,
+	};
+
 	/** Unique heading identifiers across instances. */
 	private static nextHeading = 0;
 	/** Author lists, retained on reconnect. */
@@ -162,7 +167,7 @@ export class TpMatching extends TpBase {
 
 	/** Attributes with live effects. */
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "disabled", "heading"];
+		return [...TpRenderable.observedAttributes, "disabled", "heading"];
 	}
 	/** Whether the first list contains column titles. @attr heading */
 	public get heading(): boolean {
@@ -231,22 +236,21 @@ export class TpMatching extends TpBase {
 		);
 		this.nextGroup = groups.length + 1;
 		this.selected = null;
-		this.update();
+		this.render();
 	}
-	/** Clears all groups and reshuffles every list; emits change when values changed. */
+	/** Clears all groups and reshuffles every list; emits tp-matching-change when values changed. */
 	public reset(): void {
 		const changed = this.groups.size > 0;
 		this.groups.clear();
 		this.nextGroup = 1;
 		this.selected = null;
 		this.order();
-		this.update();
+		this.render();
 		if (changed) this.emitChange();
 	}
 	/** Installs styles, delegates controls and waits for author lists. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-matching-styles", style);
 		this.addEventListener("click", this.onClick);
 		this.addEventListener("keydown", this.onKeyDown);
 		if (!this.items.length) {
@@ -260,14 +264,14 @@ export class TpMatching extends TpBase {
 		this.removeEventListener("click", this.onClick);
 		this.removeEventListener("keydown", this.onKeyDown);
 		this.selected = null;
-		this.update();
+		this.render();
 	}
 	/** Updates order and controls without reconstructing rich content. */
 	protected override attributeChangedCallback(name: string): void {
 		if (name === "heading" && this.originalLists && this.items.length) {
 			this.groups.clear();
 			this.selected = null;
-			this.update();
+			this.render();
 			for (const { source, heading } of this.headingSources)
 				source.append(...heading.childNodes);
 			for (const item of this.items) {
@@ -303,7 +307,7 @@ export class TpMatching extends TpBase {
 		} else if (name === "heading" && this.isConnected && !this.items.length)
 			this.initialize();
 		if (this.disabled) this.selected = null;
-		this.update();
+		this.render();
 	}
 	/** Validates bare lists or dt/dd titled columns, preserving all author item nodes. */
 	private initialize(): void {
@@ -461,7 +465,7 @@ export class TpMatching extends TpBase {
 		this.drag.addEventListener("tp-dragdrop-end", this.onDragEnd);
 		this.append(this.status, this.drag);
 		this.order();
-		this.update();
+		this.render();
 	}
 	/** Fisher–Yates shuffles each column independently, preserving original ranks. */
 	private order(): void {
@@ -496,7 +500,7 @@ export class TpMatching extends TpBase {
 		if (item.clear.contains(event.target)) {
 			this.unpair(item);
 			this.selected = null;
-			this.update();
+			this.render();
 			item.select.querySelector("button")?.focus();
 			this.emitChange();
 		} else if (item.select.contains(event.target)) this.choose(item);
@@ -522,7 +526,7 @@ export class TpMatching extends TpBase {
 			return;
 		event.preventDefault();
 		this.selected = null;
-		this.update();
+		this.render();
 	};
 	/** Adds or replaces one member in the selected group, retaining its other columns. */
 	private choose(item: MatchingItem): void {
@@ -530,7 +534,7 @@ export class TpMatching extends TpBase {
 			const existing = this.groupOf(this.selected);
 			if (existing?.[1][item.side] === item.rank) {
 				this.selected = item;
-				this.update();
+				this.render();
 				return;
 			}
 			this.unpair(item);
@@ -541,11 +545,11 @@ export class TpMatching extends TpBase {
 			members[item.side] = item.rank;
 			this.groups.set(id, members);
 			if (members.every((rank) => rank !== null)) this.selected = null;
-			this.update();
+			this.render();
 			this.emitChange();
 		} else {
 			this.selected = this.selected === item ? null : item;
-			this.update();
+			this.render();
 		}
 	}
 	/** Finds the group containing one stable item identity. */
@@ -567,7 +571,7 @@ export class TpMatching extends TpBase {
 		const source = (event as CustomEvent<{ source: HTMLElement }>).detail
 			.source;
 		this.selected = this.items.find((item) => item.node === source) ?? null;
-		this.update();
+		this.render();
 	};
 	/** Accepts drops only from this controller and into the opposite column. */
 	private readonly onDrop = (event: Event): void => {
@@ -584,10 +588,10 @@ export class TpMatching extends TpBase {
 	/** Clears drag highlighting on drop or cancellation. */
 	private readonly onDragEnd = (): void => {
 		this.selected = null;
-		this.update();
+		this.render();
 	};
 	/** Reflects selected and paired states without touching embedded content. */
-	private update(): void {
+	protected override render(): void {
 		for (const item of this.items) {
 			const pair = this.groupOf(item);
 			item.node.classList.remove(...groupColors);
@@ -622,7 +626,7 @@ export class TpMatching extends TpBase {
 	/** Emits a serializable snapshot, without asserting whether answers are correct. */
 	private emitChange(): void {
 		this.dispatchEvent(
-			new CustomEvent("change", {
+			new CustomEvent("tp-matching-change", {
 				bubbles: true,
 				composed: true,
 				detail: {

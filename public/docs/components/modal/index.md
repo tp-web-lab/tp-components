@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="modal" library="components" size="1.25em"></tp-icon> Modal
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-modal>` element displays modal content above the page.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-modal>` element displays modal content above the page.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,65 @@ The custom `<tp-modal>` element displays modal content above the page.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-modal></tp-modal>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/modal/modal.js";
+  import "/components/button/button.js";
+
+  const component = document.createElement("tp-modal");
+  component.setAttribute("backdrop", "");
+  component.setAttribute("outside-click", "");
+  component.setAttribute("aria-label", "Example modal");
+  const p = document.createElement("p");
+  p.textContent = "This panel contains additional information.";
+  component.append(p);
+  const button = document.createElement("tp-button");
+  button.textContent = "Close";
+  button.addEventListener("click", () => component.hide());
+  component.append(button);
+  document.body.append(component);
+  component.show();
+  ```
+:::::
+
+### Initial configuration
+
+- To display a backdrop behind the modal, add the boolean `backdrop` attribute.
+- To allow the modal to ignore the default containment constraints, add the boolean `breakout` attribute.
+- To position the modal relative to the viewport, add the boolean `fixed` attribute.
+- To adjust the space around the contained modal, set `margin` to a CSS margin.
+- To open the modal, add the boolean `open` attribute.
+- To close the modal when the user clicks outside it, add the boolean `outside-click` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To move to the next focusable control and wrap inside the modal, press <kbd>Tab</kbd>.
+- To move to the previous focusable control and wrap inside the modal, press <kbd>Shift</kbd>+<kbd>Tab</kbd>.
+- To close the modal, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -68,7 +113,7 @@ import
   import "/path/to/components/modal/modal.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/modal/modal.js";
   ```
@@ -77,30 +122,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Open the modal from its trigger and close it after inspecting its content.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/modal/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

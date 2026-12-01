@@ -1,14 +1,10 @@
 <tp-html-viewer label="tp-include" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the content inserted from the external source file.">
       <tp-include src="/docs/components/include/examples/welcome.html" loading="Loading the shared notice…"></tp-include>
     </div>
 
-    <div role="example" label="Raw HTML">
-      <tp-include src="/docs/components/include/examples/welcome.html" mode="raw"></tp-include>
-    </div>
-
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/include/include.js";
 
@@ -23,35 +19,39 @@
       </script>
     </div>
 
-    <div role="example" label="Converted Markdown">
+    <div role="example" label="Raw HTML" data-description="Display the original HTML notice without interpreting its tags and compare it with Basic usage.">
+      <tp-include src="/docs/components/include/examples/welcome.html" mode="raw"></tp-include>
+    </div>
+
+    <div role="example" label="Converted Markdown" data-description="Load a Markdown notice and display its heading, emphasis and list as HTML.">
       <tp-include src="/docs/components/include/examples/notice.md"></tp-include>
     </div>
 
-    <div role="example" label="Raw Markdown">
+    <div role="example" label="Raw Markdown" data-description="Load the same Markdown notice in raw mode to inspect its original syntax without conversion.">
       <tp-include src="/docs/components/include/examples/notice.md" mode="raw"></tp-include>
     </div>
 
-    <div role="example" label="Converted AsciiDoc">
+    <div role="example" label="Converted AsciiDoc" data-description="Load an AsciiDoc notice and display its heading, emphasis and list as HTML.">
       <tp-include src="/docs/components/include/examples/notice.adoc"></tp-include>
     </div>
 
-    <div role="example" label="Raw AsciiDoc">
+    <div role="example" label="Raw AsciiDoc" data-description="Display the original AsciiDoc notice without conversion and compare it with Converted AsciiDoc.">
       <tp-include src="/docs/components/include/examples/notice.adoc" mode="raw"></tp-include>
     </div>
 
-    <div role="example" label="Converted LaTeX">
+    <div role="example" label="Converted LaTeX" data-description="Load a LaTeX notice and display its heading, emphasis and itemize list as HTML.">
       <tp-include src="/docs/components/include/examples/notice.tex"></tp-include>
     </div>
 
-    <div role="example" label="Raw LaTeX">
+    <div role="example" label="Raw LaTeX" data-description="Display the original LaTeX notice without conversion and compare it with Converted LaTeX.">
       <tp-include src="/docs/components/include/examples/notice.tex" mode="raw"></tp-include>
     </div>
 
-    <div role="example" label="Converted reStructuredText">
+    <div role="example" label="Converted reStructuredText" data-description="Load a reStructuredText notice and display its heading, emphasis and bullet list as HTML.">
       <tp-include src="/docs/components/include/examples/notice.rst"></tp-include>
     </div>
 
-    <div role="example" label="Raw reStructuredText">
+    <div role="example" label="Raw reStructuredText" data-description="Display the original reStructuredText notice without conversion and compare it with Converted reStructuredText.">
       <tp-include src="/docs/components/include/examples/notice.rst" mode="raw"></tp-include>
     </div>
   </template>

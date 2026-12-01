@@ -21,9 +21,10 @@ test("all Javascript API examples recreate introductions with DOM calls and targ
 			(example) => example.label === "Javascript API",
 		);
 		assert.equal(programmed.length, 1, component);
+		const [example] = programmed;
+		assert.ok(example, component);
 		const program =
-			programmed[0].source.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1] ??
-			"";
+			example.source.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? "";
 		assert.doesNotMatch(
 			program,
 			/\.innerHTML\s*=|insertAdjacentHTML|import\s+.*tp-loader/,

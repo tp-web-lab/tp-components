@@ -1,13 +1,13 @@
 <tp-html-viewer label="tp-dir" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Switch the reading direction and observe the layout of the example text.">
       <tp-box>
         <tp-dir></tp-dir>
         <p>Use the direction button to switch this paragraph between left-to-right and right-to-left layout.</p>
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/dir/dir.js";
@@ -31,14 +31,14 @@
       </script>
     </div>
 
-    <div role="example" label="Auto mode">
+    <div role="example" label="Auto mode" data-description="Observe the controller following the document’s reading direction in automatic mode.">
       <tp-box>
             <tp-dir mode="auto"></tp-dir>
             <p>Auto mode follows the document direction.</p>
           </tp-box>
     </div>
 
-    <div role="example" label="Change event">
+    <div role="example" label="Change event" data-description="Change the dir setting and inspect the emitted tp-dir-change event.">
       <section id="dir-event-target">
             <tp-dir anchor="#dir-event-target"></tp-dir>
             <p>Choose a direction to emit <code>tp-dir-change</code>.</p>

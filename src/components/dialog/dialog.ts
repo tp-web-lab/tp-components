@@ -1,8 +1,17 @@
 // tp-docgen:dependencies:start
-
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base";
+import "../button/button.js";
+import { TpRenderable } from "../base/base";
+import type { TpComponentStyle } from "../base/base.js";
 import type { TpButton } from "../button/button.js";
 import style from "./dialog.css?inline";
 
@@ -36,7 +45,12 @@ export interface TpDialogCloseDetail {
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export class TpDialog extends TpBase {
+export class TpDialog extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-dialog-styles",
+		cssText: style,
+	};
+
 	private dialogEl: HTMLDialogElement | null = null;
 	private headerEl: HTMLElement | null = null;
 	private bodyEl: HTMLElement | null = null;
@@ -51,7 +65,6 @@ export class TpDialog extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.render();
 	}
 
@@ -123,18 +136,7 @@ export class TpDialog extends TpBase {
 		button.textContent = text;
 	}
 
-	private ensureStyles(): void {
-		if (document.getElementById("tp-dialog-styles")) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = "tp-dialog-styles";
-		styleEl.textContent = style;
-		document.head.append(styleEl);
-	}
-
-	private render(): void {
+	protected override render(): void {
 		if (this.dialogEl !== null) {
 			return;
 		}

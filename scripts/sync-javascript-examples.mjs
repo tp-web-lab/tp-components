@@ -28,10 +28,10 @@ export function syncJavascriptExamples(check=false) {
    const current=namedExamples(extension,viewerSource(extension,readFileSync(path,'utf8')));
    const expected=extension==='html'?source:markupExample(extension,source);
    // Compare source, not the viewer's incidental attribute order or formatting.
-   if(current.find(e=>e.label==='Javascript API')?.source===expected && current.filter(e=>e.label==='Javascript API').length===1) continue;
-   const index=current.findIndex(e=>e.label==='Javascript API');
+   if(current[0]?.label!=='Basic usage')throw Error(`Missing initial Basic usage: ${path}`);
+   if(current[1]?.label==='Javascript API' && current[1].source===expected && current.filter(e=>e.label==='Javascript API').length===1) continue;
    const examples=current.filter(e=>e.label!=='Javascript API');
-   examples.splice(index < 0 ? 1 : index,0,{label:'Javascript API',source:expected});
+   examples.splice(1,0,{...current.find(example=>example.label==='Javascript API'),label:'Javascript API',source:expected});
    save(path,exampleFile(extension,`tp-${name}`,examples));
   }
   // Preserve manually authored LaTeX demonstrations, including their package declarations.
@@ -39,10 +39,10 @@ export function syncJavascriptExamples(check=false) {
   const tex=readFileSync(texPath,'utf8');
   const currentBlocks=tex.split(/(?=^% !tp-example )/m).filter(s=>s.trim());
   const expected=`% !tp-example Javascript API\n\\documentclass{article}\n${name === "carousel" ? "\\usepackage{graphicx}\n" : ""}\\begin{document}\n${latexMarkup(source)}\n\\end{document}`;
-  if(currentBlocks.find(s=>s.startsWith('% !tp-example Javascript API\n'))?.trim()!==expected || currentBlocks.filter(s=>s.startsWith('% !tp-example Javascript API\n')).length!==1) {
-   const index=currentBlocks.findIndex(s=>s.startsWith('% !tp-example Javascript API\n'));
+  if(!currentBlocks[0]?.startsWith('% !tp-example Basic usage\n'))throw Error(`Missing initial Basic usage: ${texPath}`);
+  if(currentBlocks[1]?.trim()!==expected || currentBlocks.filter(s=>s.startsWith('% !tp-example Javascript API\n')).length!==1) {
    const blocks=currentBlocks.filter(s=>!s.startsWith('% !tp-example Javascript API\n'));
-   blocks.splice(index < 0 ? 1 : index,0,expected+'\n\n');
+   blocks.splice(1,0,expected+'\n\n');
    save(texPath,blocks.map(block=>block.trim()).join('\n\n')+'\n');
   }
   count++;

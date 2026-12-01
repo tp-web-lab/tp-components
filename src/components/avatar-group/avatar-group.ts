@@ -13,7 +13,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../avatar/avatar.js";
 import style from "./avatar-group.css?inline";
 
@@ -40,14 +40,24 @@ export type TpAvatarGroupOrientation = "horizontal" | "vertical";
  *   <tp-avatar initials="KT" label="Katherine Johnson"></tp-avatar>
  * </tp-avatar-group>
  */
-export class TpAvatarGroup extends TpBase {
+export class TpAvatarGroup extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-avatar-group-styles",
+		cssText: style,
+	};
+
 	/** Avatars whose private stacking property is managed by this group. */
 	private readonly managed = new Set<HTMLElement>();
 	/** Updates stacking after direct avatars are inserted, moved or removed. */
-	private readonly observer = new MutationObserver(() => this.update());
+	private readonly observer = new MutationObserver(() => this.render());
 	/** Attributes that affect layout. */
 	public static get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "offset", "order", "orientation"];
+		return [
+			...TpRenderable.observedAttributes,
+			"offset",
+			"order",
+			"orientation",
+		];
 	}
 	/** Nonnegative overlap length. Invalid values use the default.
 	 * @attr offset
@@ -92,16 +102,15 @@ export class TpAvatarGroup extends TpBase {
 	/** Installs styles and starts tracking direct avatars. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-avatar-group-styles", style);
-		this.update();
+		this.render();
 		this.observer.observe(this, { childList: true });
 	}
 	/** Stops observation and releases stacking styles when disconnected. */
 	protected disconnectedCallback(): void {
 		this.observer.disconnect();
-		this.managed.forEach((avatar) => {
+		for (const avatar of this.managed) {
 			avatar.style.removeProperty("--tp-avatar-group-index");
-		});
+		}
 		this.managed.clear();
 	}
 	/** Reacts to connected attribute changes. */
@@ -110,29 +119,29 @@ export class TpAvatarGroup extends TpBase {
 		oldValue: string | null,
 		newValue: string | null,
 	): void {
-		if (oldValue !== newValue && this.isConnected) this.update();
+		if (oldValue !== newValue && this.isConnected) this.render();
 	}
 	/** Applies layout without replacing, cloning or reordering author nodes. */
-	private update(): void {
+	protected override render(): void {
 		this.dataset.orientation = this.orientation;
 		this.style.setProperty("--tp-avatar-group-overlap", this.offset);
 		const avatars = Array.from(this.children).filter(
 			(child): child is HTMLElement =>
 				child instanceof HTMLElement && child.localName === "tp-avatar",
 		);
-		this.managed.forEach((avatar) => {
+		for (const avatar of this.managed) {
 			if (!avatars.includes(avatar)) {
 				avatar.style.removeProperty("--tp-avatar-group-index");
 				this.managed.delete(avatar);
 			}
-		});
-		avatars.forEach((avatar, index) => {
+		}
+		for (const [index, avatar] of avatars.entries()) {
 			avatar.style.setProperty(
 				"--tp-avatar-group-index",
 				String(this.order === "ltr" ? index + 1 : avatars.length - index),
 			);
 			this.managed.add(avatar);
-		});
+		}
 	}
 }
 

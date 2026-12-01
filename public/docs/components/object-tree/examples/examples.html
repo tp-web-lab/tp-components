@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-object-tree" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Expand and collapse the object’s branches to inspect its nested values.">
       <tp-object-tree>
         <script type="tp/javascript">
           ({
@@ -15,7 +15,7 @@
       </tp-object-tree>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/object-tree/object-tree.js";
 
@@ -35,7 +35,7 @@
       </script>
     </div>
 
-    <div role="example" label="Internal script">
+    <div role="example" label="Internal script" data-description="Expand the object initialized from an embedded JSON script.">
       <tp-object-tree>
             <script type="tp/javascript">
               ({
@@ -47,7 +47,7 @@
           </tp-object-tree>
     </div>
 
-    <div role="example" label="JavaScript API">
+    <div role="example" label="JavaScript API" data-description="Inspect the object supplied through the component’s JavaScript API.">
       <tp-object-tree></tp-object-tree>
           <script>
             {

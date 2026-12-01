@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-wari" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Play an Oware Abapa game from the standard forty-eight-seed position. Sow a highlighted pit, inspect the scores and try the playback controls.">
       <tp-wari interactive=""></tp-wari>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/wari/wari.js";
 
@@ -18,15 +18,15 @@
       </script>
     </div>
 
-    <div role="example" label="Capturing seeds">
+    <div role="example" label="Capturing seeds" data-description="Play South pit 5 to finish in pit 8 and capture five seeds from pits 8 and 7. Previous move restores both the pits and the scores.">
       <tp-wari position="S:4,0,0,0,3,0,1,2,1,0,0,0:18,19" interactive=""></tp-wari>
     </div>
 
-    <div role="example" label="Feeding the opponent">
+    <div role="example" label="Feeding the opponent" data-description="North has no seeds. Only pit 6 can feed North, so pit 1 cannot be played even though it contains a seed.">
       <tp-wari position="S:1,0,0,0,0,1,0,0,0,0,0,0:23,23" interactive=""></tp-wari>
     </div>
 
-    <div role="example" label="Void grand slam">
+    <div role="example" label="Void grand slam" data-description="Sow pit 6. The two seeds in pit 7 would be the opponent’s entire supply, so the capture is cancelled and North keeps them.">
       <tp-wari position="S:1,0,0,0,0,1,1,0,0,0,0,0:22,23" interactive=""></tp-wari>
     </div>
   </template>

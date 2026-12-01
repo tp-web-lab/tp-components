@@ -15,9 +15,11 @@
 // tp-docgen:dependencies:end
 
 import DOMPurify from "dompurify";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./include.css?inline";
 
 type TpIncludeFetchMode = "cors" | "no-cors" | "same-origin";
@@ -55,12 +57,16 @@ function isFullHtmlDocument(html: string): boolean {
  * @example
  * <tp-include src="/docs/components/include/examples/welcome.html" loading="Loading the shared notice…"></tp-include>
  */
-export class TpInclude extends TpBase {
-	private static readonly styleId = "tp-include-styles";
+export class TpInclude extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-include-styles",
+		cssText: style,
+	};
 
 	private requestId = 0;
+	private inlineHtml: string | null = null;
 	private readonly pendingVisibility = new DeferredVisibility(this, () => {
-		void this.loadContent();
+		void this.render();
 	});
 
 	protected disconnectedCallback(): void {
@@ -208,8 +214,7 @@ export class TpInclude extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		void this.loadContent();
+		void this.render();
 	}
 
 	/**
@@ -221,7 +226,7 @@ export class TpInclude extends TpBase {
 			return;
 		}
 
-		void this.loadContent();
+		void this.render();
 	}
 
 	/**
@@ -230,26 +235,17 @@ export class TpInclude extends TpBase {
 	 * @summary Reloads the included content.
 	 */
 	public async reload(): Promise<void> {
-		await this.loadContent();
+		await this.render();
 	}
 
-	private ensureStyles(): void {
-		if (document.getElementById(TpInclude.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpInclude.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
-	}
-
-	private async loadContent(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const currentRequestId = ++this.requestId;
 		if (!this.isConnected) return;
 		if (this.pendingVisibility.defer()) return;
 
-		if (this.src === "") {
+		this.inlineHtml ??=
+			this.querySelector(componentScriptSelector(this))?.textContent ?? null;
+		if (!this.src.trim() && this.inlineHtml === null) {
 			this.replaceChildren();
 			return;
 		}
@@ -257,27 +253,32 @@ export class TpInclude extends TpBase {
 		this.renderLoading();
 
 		try {
-			const sourceUrl = resolveComponentSourceUrl(this, this.src);
-			this.setAttribute("data-tp-source", sourceUrl.href);
-			const response = await fetch(sourceUrl.href, {
-				mode: this.fetchMode,
-			});
+			const src = this.src.trim();
+			const sourceUrl = resolveComponentSourceUrl(this, src);
+			let html = this.inlineHtml ?? "";
+			if (src) {
+				this.setAttribute("data-tp-source", sourceUrl.href);
+				const response = await fetchSourceFile(sourceUrl.href, {
+					mode: this.fetchMode,
+				});
 
-			if (currentRequestId !== this.requestId) {
-				return;
+				if (currentRequestId !== this.requestId) {
+					return;
+				}
+
+				if (!response.ok) {
+					throw new Error(`HTTP ${String(response.status)}`);
+				}
+
+				html = await response.text();
 			}
-
-			if (!response.ok) {
-				throw new Error(`HTTP ${String(response.status)}`);
-			}
-
-			let html = await response.text();
 
 			if (currentRequestId !== this.requestId) {
 				return;
 			}
 
 			if (
+				src &&
 				this.mode !== "raw" &&
 				/\.(?:md|markdown|adoc|asciidoc|tex|latex|rst)$/i.test(
 					sourceUrl.pathname,

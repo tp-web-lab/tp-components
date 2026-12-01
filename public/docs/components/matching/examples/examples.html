@@ -1,13 +1,13 @@
 <tp-html-viewer label="tp-matching" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Associate each English expression with its French translation using Select buttons or drag and drop. Remove or replace a pair and observe its shared pair number.">
       <tp-matching>
         <ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
         <ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
       </tp-matching>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/matching/matching.js";
 
@@ -53,7 +53,7 @@
       </script>
     </div>
 
-    <div role="example" label="Rich content">
+    <div role="example" label="Rich content" data-description="Associate the flag, sound and video with their descriptions. Use the media controls independently of the Select buttons, then create or remove pairs.">
       <tp-matching>
         <ul>
           <li><tp-icon name="lt" library="flags" size="3em" role="img" aria-label="Flag to identify"></tp-icon></li>
@@ -64,7 +64,7 @@
       </tp-matching>
     </div>
 
-    <div role="example" label="Irregular verbs">
+    <div role="example" label="Irregular verbs" data-description="Associate each base form with its past simple, past participle and French translation across four headed columns. Complete or revise a group one member at a time.">
       <tp-matching>
       <dl>
         <dt>Base form</dt><dd><ul><li>be</li><li>have</li><li>do</li></ul></dd>
@@ -75,7 +75,7 @@
       </tp-matching>
     </div>
 
-    <div role="example" label="Header list">
+    <div role="example" label="Header list" data-description="Use the first list as English and French column headings. Match the three expressions; headings remain fixed and do not count as answers.">
       <tp-matching heading="">
       <ul><li>English</li><li>French</li></ul>
       <ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>

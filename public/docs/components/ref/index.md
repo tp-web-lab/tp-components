@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="ref" library="components" size="1.25em"></tp-icon> Reference
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-ref>` element displays an inline reference with the corresponding HTML content in a tooltip.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <div data-tp-reference-scope="">
@@ -20,12 +12,6 @@ The custom `<tp-ref>` element displays an inline reference with the correspondin
   <tp-note ref="detail" title="Detail"><p>A note with <strong>formatted content</strong>.</p></tp-note>
 </div>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -35,6 +21,72 @@ The custom `<tp-ref>` element displays an inline reference with the correspondin
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-ref></tp-ref>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/ref/ref.js";
+  import "/components/note/note.js";
+
+  const div = document.createElement("div");
+  div.setAttribute("data-tp-reference-scope", "");
+  const p = document.createElement("p");
+  p.append("A useful detail ");
+  const component = document.createElement("tp-ref");
+  component.setAttribute("href", "^detail");
+  p.append(component);
+  p.append(".");
+  div.append(p);
+  const note = document.createElement("tp-note");
+  note.setAttribute("ref", "detail");
+  note.setAttribute("title", "Detail");
+  const p2 = document.createElement("p");
+  p2.append("A note with ");
+  const strong = document.createElement("strong");
+  strong.textContent = "formatted content";
+  p2.append(strong);
+  p2.append(".");
+  note.append(p2);
+  div.append(note);
+  document.body.append(div);
+  ```
+:::::
+
+### Initial configuration
+
+- To link to a reference entry, set `href` to its prefixed identifier.
+- To select the index to use, set `index` to its name.
+- To override the reference label, set `label` to the text to display.
+- To mark an occurrence without visible content or a keyboard stop, add the boolean `silent` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To show the focused reference tooltip, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To close the tooltip, press <kbd>Escape</kbd>.
+- To scroll a long reference preview, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd>/<kbd>PageUp</kbd>/<kbd>PageDown</kbd> inside the preview.
+
+### Reference scope
 
 See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
 
@@ -89,7 +141,7 @@ import
   import "/path/to/components/ref/ref.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/ref/ref.js";
   ```
@@ -98,33 +150,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Hover or focus the reference to reveal a formatted note; press Escape to dismiss it.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Notes, bibliography and glossary
-: Compare repeated note citations sharing one superscript number, bibliography citations and dotted glossary terms. Read the numbered notes and alphabetically sorted description lists at the end.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/ref/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

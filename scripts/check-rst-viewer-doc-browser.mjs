@@ -9,7 +9,7 @@ try {
     if (['warning','error'].includes(message.type())) diagnostics.push(message.text());
   });
   await page.goto(`${process.env.TP_RST_DOC_TEST_URL ?? 'http://127.0.0.1:4173'}/#/components/restructuredtext-viewer/index.md`);
-  const intro = page.locator('.tp-component-doc-example > tp-restructuredtext-viewer');
+  const intro = page.locator('.tp-markdown-output tp-restructuredtext-viewer').first();
   await intro.waitFor();
   const preview = intro.frameLocator('iframe').first();
   await preview.getByRole('heading',{name:'Live reStructuredText'}).waitFor({timeout:60000});

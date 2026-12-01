@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="single-choice-question" library="components" size="1.25em"></tp-icon> Single-choice question
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-single-choice-question>` element presents and grades a question with one selectable answer.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-single-choice-question answer="1" random="">
@@ -26,12 +18,6 @@ The custom `<tp-single-choice-question>` element presents and grades a question 
   </tp-single-choice-question>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -39,6 +25,115 @@ The custom `<tp-single-choice-question>` element presents and grades a question 
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-single-choice-question></tp-single-choice-question>
+  ```
+
+value attribute
+: Set `value` to the 1-based index of an option to preselect an answer.
+
+internal script
+: Use a child script of type `tp/single-choice-question` or `tp/tp-single-choice-question` containing a JSON question definition.
+
+external file
+: ```html
+  <tp-single-choice-question src="/docs/components/single-choice-question/examples/attributes-src-file1.json"></tp-single-choice-question>
+  ```
+
+Javascript API
+: ```js
+  import "/components/single-choice-question/single-choice-question.js";
+
+  const component = document.createElement("tp-single-choice-question");
+  component.setAttribute("answer", "1");
+  component.setAttribute("random", "");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "Geography";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Prompt";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "What is the capital of France?";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Form";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  const ul = document.createElement("ul");
+  const li = document.createElement("li");
+  li.textContent = "Paris";
+  ul.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "London";
+  ul.append(li2);
+  const li3 = document.createElement("li");
+  li3.textContent = "Berlin";
+  ul.append(li3);
+  dd3.append(ul);
+  dl.append(dd3);
+  const dt4 = document.createElement("dt");
+  dt4.textContent = "Feedback";
+  dl.append(dt4);
+  const dd4 = document.createElement("dd");
+  const ul2 = document.createElement("ul");
+  const li4 = document.createElement("li");
+  li4.textContent = "Correct.";
+  ul2.append(li4);
+  const li5 = document.createElement("li");
+  li5.textContent = "London is in the UK.";
+  ul2.append(li5);
+  const li6 = document.createElement("li");
+  li6.textContent = "Berlin is in Germany.";
+  ul2.append(li6);
+  dd4.append(ul2);
+  dl.append(dd4);
+  const dt5 = document.createElement("dt");
+  dt5.textContent = "Solution";
+  dl.append(dt5);
+  const dd5 = document.createElement("dd");
+  dd5.textContent = "Paris";
+  dl.append(dd5);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To allow sending AI prompts to the selected provider, add the boolean `ai-api` attribute.
+- To choose an AI provider and model, set `ai-assistant` to a provider name or a `provider/model` pair.
+- To load a saved Markdown explanation, set `ai-explanation-src` to its URL.
+- To enable AI explanations for solutions, set `ai-help` to a supported assistance mode such as `solution`.
+- To identify the correct answer, set `answer` to its 1-based index in the original list.
+- To choose how blanks accept answers, set `mode` to `opened`, `closed` or `mixed`.
+- To name the field in form data, set `name` to the field name.
+- To open the question’s input or output panel, set `open` to `input`, `output` or `both`.
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To shuffle items on connection and reset, add the boolean `random` attribute.
+- To display the numerical score in submission feedback, add the boolean `score` attribute.
+- To load a question definition, set `src` to its URL.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To preselect an answer, set `value` to its 1-based index.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To submit the selected answers, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the Submit button.
 
 ### Configuration
 
@@ -85,7 +180,7 @@ import
   import "/path/to/components/single-choice-question/single-choice-question.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/single-choice-question/single-choice-question.js";
   ```
@@ -96,36 +191,8 @@ bundler
 
 All three examples use `random`: choices are shuffled when the question initializes and after each reset. The `answer` index always refers to the original authored order, not the displayed order.
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Choose the capital of France and submit the question to inspect its feedback and solution.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Derivative of tan(x)
-: Choose the derivative of the tangent function from four MathJax-rendered LaTeX expressions, then submit the answer to inspect the feedback and solution.
-
-Regular heptagon
-: Identify the regular heptagon among five SVG polygons with five through nine sides, then submit your choice to check the number of sides.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/single-choice-question/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

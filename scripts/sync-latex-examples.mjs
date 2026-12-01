@@ -46,40 +46,6 @@ export function synchronizeLatexExamples(check = false, selected = null) {
 			`${folder}/examples/examples-latex.html`,
 			`<tp-latex-viewer label="tp-${component}" allow-script src="/docs/components/${component}/examples/examples.tex"></tp-latex-viewer>\n`,
 		);
-		const pagePath = `${folder}/index.md`;
-		let page = readFileSync(pagePath, "utf8");
-		let found = false;
-		page = page.replace(
-			/^(:{3,}) tp-tabs[^\n]*\n([\s\S]*?)^\1[ \t]*$/gm,
-			(block, fence, body) => {
-				if (!body.includes("::include{examples/examples.md")) return block;
-				found = true;
-				const items = [
-					["html", "HTML", "html"],
-					["adoc", "tp-asciidoc", "asciidoc"],
-					["latex", "tp-latex", "latex"],
-					["md", "tp-markdown", "markdown"],
-					["rst", "tp-restructuredtext", "restructuredtext"],
-				];
-				const entries = items.map(([extension, label, icon]) => {
-					const file =
-						extension === "latex"
-							? "examples-latex.html"
-							: `examples.${extension}`;
-					const include =
-						body
-							.split("\n")
-							.find((line) =>
-								line.startsWith(`: ::include{examples/${file}`),
-							) ?? `: ::include{examples/${file}}`;
-					const title = `:tp-icon:{name="file_type_${icon}" library="languages" size="1.25em" aria-hidden="true"} ${label}`;
-					return `${title}\n${include}`;
-				});
-				return `${fence} tp-tabs\n${entries.join("\n\n")}\n${fence}`;
-			},
-		);
-		if (!found) throw new Error(`Missing language tabs: ${component}`);
-		save(pagePath, page);
 		count++;
 		examplesCount += examples.length;
 	}

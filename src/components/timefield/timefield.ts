@@ -22,7 +22,7 @@ import { initializeFieldName } from "../../utilities/field-name.js";
 import { TpCopyCode } from "../copy-code/copy-code.js";
 import style from "./timefield.css?inline";
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 export type TpTimefieldLabelPosition = "top" | "bottom" | "start" | "end";
 const LABEL_POSITIONS = new Set<TpTimefieldLabelPosition>([
@@ -53,7 +53,7 @@ const LABEL_POSITIONS = new Set<TpTimefieldLabelPosition>([
  * @attr {boolean} clearable = false - Shows an embedded clear button while the field has a value.
  * @event input Emitted when the selected time changes while editing.
  * @event change Emitted when the selected time is committed.
- * @event tp-clear Emitted after the embedded button clears the value.
+ * @event tp-timefield-clear Emitted after the embedded button clears the value.
  *  @cssprop [--tp-timefield-background=var(--tp-paper-color)] Background of the input control, excluding its label.
  * @cssprop [--tp-timefield-border-color=var(--tp-neutral-stroke-soft)] Border color of the input control when it is not focused.
  * @cssprop [--tp-timefield-focus-color=var(--tp-brand-text-colorful)] Border color and translucent outline tint while focus is inside the control.
@@ -68,8 +68,12 @@ const LABEL_POSITIONS = new Set<TpTimefieldLabelPosition>([
  * @example
  * <tp-timefield label="Time" value="14:30" clearable=""></tp-timefield>
  */
-export class TpTimefield extends TpBase {
-	private static readonly styleId = "tp-timefield-styles";
+export class TpTimefield extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-timefield-styles",
+		cssText: style,
+	};
+
 	private field: HTMLInputElement | null = null;
 	private clearButton: HTMLElement | null = null;
 	private pickerButton: HTMLElement | null = null;
@@ -206,7 +210,6 @@ export class TpTimefield extends TpBase {
 	protected override connectedCallback(): void {
 		initializeFieldName(this);
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpTimefield.styleId, style);
 		this.render();
 	}
 
@@ -233,17 +236,17 @@ export class TpTimefield extends TpBase {
 			this.field?.focus();
 		}
 	}
-	/** Clears the selected time and emits `input`, `change`, and `tp-clear`. */
+	/** Clears the selected time and emits `input`, `change`, and `tp-timefield-clear`. */
 	public clear(): void {
 		if (this.disabled || this.readOnly || this.value === "") return;
 		this.setValue("", true);
 		this.focus();
 		this.dispatchEvent(
-			new CustomEvent("tp-clear", { bubbles: true, composed: true }),
+			new CustomEvent("tp-timefield-clear", { bubbles: true, composed: true }),
 		);
 	}
 
-	private render(): void {
+	protected override render(): void {
 		const wrapper = document.createElement("span");
 		wrapper.setAttribute("data-tp-timefield-control", "");
 		this.field = document.createElement("input");

@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="math" library="components" size="1.25em"></tp-icon> Math
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-math>` element displays mathematical expressions as inline formulas or separate equations.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <p>The identity <tp-math value="a^2 + b^2 = c^2" label="a squared plus b squared equals c squared"></tp-math> describes a right triangle.</p>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,6 +18,64 @@ The custom `<tp-math>` element displays mathematical expressions as inline formu
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-math></tp-math>
+  ```
+
+value attribute
+: ```html
+  <tp-math value="a^2 + b^2 = c^2"></tp-math>
+  ```
+
+internal script
+: ```html
+  <tp-math>
+    <script type="tp/math">
+      a^2 + b^2 = c^2
+    </script>
+  </tp-math>
+  ```
+
+  The component also accepts `tp/math` and `tp/tp-math`.
+
+external file
+: ```html
+  <tp-math src="/docs/components/math/examples/identity.txt"></tp-math>
+  ```
+
+Javascript API
+: ```js
+  import "/components/math/math.js";
+
+  const component = document.createElement("tp-math");
+  component.setAttribute("value", "a^2 + b^2 = c^2");
+  component.setAttribute("label", "a squared plus b squared equals c squared");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To center the formula in its own display block, add the boolean `displaystyle` attribute.
+- To provide a spoken description of the formula, set `label` to a plain-text description.
+- To choose mathematical notation, set `mode` to `latexmath` or `asciimath`.
+- To load an expression from a file, set `src` to its URL.
+- To supply a mathematical expression, set `value` to the expression without surrounding delimiters.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
 ### Configuration
 
 Published documents can include a pre-rendered SVG with the original expression and rendering parameters. Matching output is reused without downloading MathJax, including copies in notes and reference lists. Changing the expression or rendering parameters loads the renderer on demand. The source remains available when an attribute override is removed.
@@ -40,7 +84,7 @@ Published documents can include a pre-rendered SVG with the original expression 
 
 Use `mode="latexmath"` (default) for LaTeX, or `mode="asciimath"` for AsciiMath. Supply the expression without surrounding `$`, `\(`, `\[` or backtick delimiters. Unknown modes fall back to LaTeX. The default SVG stays inline with the surrounding sentence. Add the boolean `displaystyle` attribute for a centered block with display-style fractions, sums and integrals; remove it to return inline. Boolean attributes use presence=true, absence=false.
 
-Source precedence follows [TpDeclarativeTextSource](../../../api/classes/utilities_declarative-text-source.TpDeclarativeTextSource.html): nonempty `src`, nonempty `value`, an internal `tp/math` or `tp/txt` script, then direct text. Use scripts for source that contains HTML-sensitive characters. Their inert `tp/` type prevents JavaScript execution. Inline source is preserved across rendering and reconnection; change `value` or `src` to update the formula rather than editing generated SVG nodes. Empty input produces no formula.
+Source precedence follows [TpDeclarativeTextSource](../../../api/classes/utilities_declarative-text-source.TpDeclarativeTextSource.html): nonempty `src`, explicit `value`, an internal `tp/math` or `tp/txt` script, then direct text. Use scripts for source that contains HTML-sensitive characters. Their inert `tp/` type prevents JavaScript execution. Inline source is preserved across rendering and reconnection; change `value` or `src` to update the formula rather than editing generated SVG nodes. Empty input produces no formula.
 
 ```html
 <tp-math displaystyle>
@@ -78,7 +122,7 @@ import
   import "/path/to/components/math/math.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/math/math.js";
   ```
@@ -87,39 +131,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the Pythagorean identity inline with its surrounding sentence. The formula is rendered as SVG, not as editable source text.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Script and display style
-: Compare the same fraction in inline and display style, supplied by inert tp/math scripts. Display style enlarges the fraction and places it in a centered block.
-
-AsciiMath
-: Compare an AsciiMath square-root expression inline and in display style. Both formulas use the same source notation and SVG renderer.
-
-External expression
-: Read the identity loaded from a reviewed local text file. The file contains only the expression, without math delimiters.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/math/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

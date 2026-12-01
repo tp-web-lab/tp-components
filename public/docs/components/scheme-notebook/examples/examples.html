@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-scheme-notebook" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Run the scheme notebook cells and inspect their outputs.">
       <tp-scheme-notebook>
         <script type="tp/markdown"># Scheme functions
 
@@ -16,7 +16,7 @@
       </tp-scheme-notebook>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/scheme/scheme.js";
       import "/components/scheme-notebook/scheme-notebook.js";
@@ -59,7 +59,7 @@
       </script>
     </div>
 
-    <div role="example" label="Shared state and HTML export">
+    <div role="example" label="Shared state and HTML export" data-description="Run all cells to initialize and increment count, then rerun the last cell to obtain 2. Export HTML and repeat the actions; Reset all restores the initial sources and session.">
       <tp-scheme-notebook>
         <script type="tp/markdown"># A shared counter
 
@@ -72,7 +72,7 @@
       </tp-scheme-notebook>
     </div>
 
-    <div role="example" label="Messages, errors and HTML export">
+    <div role="example" label="Messages, errors and HTML export" data-description="Run each cell with &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Return&lt;/kbd> to see its message or error directly in the output. Export HTML and repeat the same actions; these interpreters have a required prefilled query and no separate console.">
       <tp-scheme-notebook label="Messages and errors">
         <script type="tp/markdown">
           # Messages and errors
@@ -106,7 +106,7 @@
       </tp-scheme-notebook>
     </div>
 
-    <div role="example" label="Program queries and automatic reload">
+    <div role="example" label="Program queries and automatic reload" data-description="Run the prefilled query to obtain 10. Change 10 to 20 in the program and press Return in the query field or Shift+Return in the editor. A successful reload displays “> Program reloaded.” before the query. Export HTML and repeat the change: the source and query remain editable. Clear the query to verify that no program is executed without one.">
       <tp-scheme-notebook>
         <script type="tp/markdown">
           # Program and query

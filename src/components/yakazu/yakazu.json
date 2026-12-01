@@ -1,7 +1,7 @@
 {
   "tagname": "tp-yakazu",
   "classname": "TpYakazu",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Presents a Yakazu number puzzle with pencil marks, validation and undo controls.",
   "examples": [
     {
@@ -15,6 +15,11 @@
       "name": "clearIncorrect(): void",
       "inherited": false,
       "description": "Applies the clear incorrect assistance action and updates the grid status."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "redo(): void",
@@ -63,7 +68,48 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-game-cell-size",
+      "default": "3rem",
+      "description": "Size of each game cell."
+    },
+    {
+      "name": "--tp-game-columns",
+      "default": "9",
+      "description": "Number of columns in the game grid."
+    },
+    {
+      "name": "--tp-game-symbol-font-size",
+      "default": "1.5rem",
+      "description": "Font size of the symbols inside game cells."
+    },
+    {
+      "name": "--tp-game-symbol-font-weight",
+      "default": "800",
+      "description": "Font weight of the symbols inside game cells."
+    },
+    {
+      "name": "--tp-yakazu-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-yakazu-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -108,6 +154,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [

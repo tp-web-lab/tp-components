@@ -18,7 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type {
 	TpDragDropDropDetail,
 	TpDragDropOverDetail,
@@ -531,6 +531,10 @@ function isInsideMenu(
  * @attr {boolean} editable = false - Enables node editing actions.
  * @attr {boolean} draggable = false - Enables node drag and drop.
  * @attr {number} level = 1 - Initial expansion depth.
+ * @keyboard {ArrowUp / ArrowDown} Move focus to the previous or next visible item.
+ * @keyboard {ArrowRight} Expand the focused branch or move to its first visible child.
+ * @keyboard {ArrowLeft} Collapse the focused branch or move to its parent.
+ * @keyboard {Enter / Space} Select a focused row in a selectable tree.
  * @event tp-tree-select Emitted when a node is selected.
  * @eventdetail tp-tree-select { target: TpTreeNodeTarget }
  * @event tp-tree-context-open Emitted when a context menu opens.
@@ -569,12 +573,11 @@ function isInsideMenu(
  *   </ul>
  * </tp-tree>
  */
-export class TpTree extends TpBase {
-	/**
-	 * @summary API documentation summary.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-tree-styles";
+export class TpTree extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-tree-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary Describes the actions available.
@@ -732,12 +735,12 @@ export class TpTree extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
-		this.enhanceTree();
+		this.render();
 		this.ensureDragController();
 		this.observeMutations();
 
 		this.addEventListener("click", this.handleClick);
+		this.addEventListener("keydown", this.handleNavigationKey);
 		this.addEventListener("dblclick", this.handleDoubleClick);
 		this.addEventListener("contextmenu", this.handleContextMenu);
 
@@ -760,6 +763,7 @@ export class TpTree extends TpBase {
 		this.dragController?.remove();
 
 		this.removeEventListener("click", this.handleClick);
+		this.removeEventListener("keydown", this.handleNavigationKey);
 		this.removeEventListener("dblclick", this.handleDoubleClick);
 		this.removeEventListener("contextmenu", this.handleContextMenu);
 
@@ -781,7 +785,7 @@ export class TpTree extends TpBase {
 			this.resetLevelExpansionState();
 		}
 
-		this.enhanceTree();
+		this.render();
 	}
 
 	/**
@@ -1140,6 +1144,77 @@ export class TpTree extends TpBase {
 		this.selectItem(item);
 	};
 
+	private readonly handleNavigationKey = (event: KeyboardEvent): void => {
+		const target = event.target;
+		if (
+			!(target instanceof HTMLElement) ||
+			target.closest("tp-tree") !== this ||
+			event.defaultPrevented ||
+			event.altKey ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey ||
+			target.isContentEditable ||
+			target.closest(
+				'input, textarea, select, [contenteditable]:not([contenteditable="false"])',
+			)
+		)
+			return;
+
+		const item = getClosestItem(target);
+		if (!item) return;
+		const row = getDirectRow(item);
+		if (
+			target === row &&
+			this.selectable &&
+			(event.key === "Enter" || event.key === " ")
+		) {
+			event.preventDefault();
+			this.selectItem(item);
+			return;
+		}
+		if (
+			!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(event.key)
+		)
+			return;
+		if (
+			target.closest('button, [role="slider"], [role="combobox"]') &&
+			!target.closest("[data-tp-tree-toggle]")
+		)
+			return;
+		event.preventDefault();
+		const children = getDirectChildList(item);
+		let next: HTMLLIElement | null | undefined;
+		switch (event.key) {
+			case "ArrowRight":
+				if (children?.hidden) this.expandNode(item);
+				else
+					next = children?.querySelector<HTMLLIElement>(
+						":scope > li:not([hidden])",
+					);
+				break;
+			case "ArrowLeft":
+				if (children && !children.hidden) this.collapseNode(item);
+				else next = item.parentElement?.closest("li");
+				break;
+			default: {
+				const visible = this.getAllItems().filter(
+					(node) =>
+						node.closest("tp-tree") === this &&
+						!node.closest("[hidden], [inert]"),
+				);
+				const index = visible.indexOf(item);
+				if (index >= 0)
+					next = visible[index + (event.key === "ArrowDown" ? 1 : -1)];
+			}
+		}
+		if (next?.closest("tp-tree") === this) {
+			const nextRow = getDirectRow(next);
+			const link = nextRow?.querySelector<HTMLAnchorElement>("a[href]");
+			(link ?? nextRow)?.focus();
+		}
+	};
+
 	/**
 	 * @summary Opens or closes a node if possible.
 	 * @param event Parameter.
@@ -1272,7 +1347,7 @@ export class TpTree extends TpBase {
 				},
 			),
 		);
-		this.enhanceTree();
+		this.render();
 		this.clearDragState();
 	};
 
@@ -1316,21 +1391,6 @@ export class TpTree extends TpBase {
 	private readonly handleDocumentScroll = (): void => {
 		this.closeContextMenu();
 	};
-
-	/**
-	 * @summary API documentation summary.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpTree.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpTree.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
-	}
 
 	/**
 	 * @summary API documentation summary.
@@ -1402,9 +1462,12 @@ export class TpTree extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private enhanceTree(): void {
+	protected override render(): void {
+		const firstItem = this.getRootItem();
 		for (const item of this.getAllItems()) {
 			const row = ensureRow(item);
+			row.tabIndex =
+				item === firstItem && !row.querySelector("a[href]") ? 0 : -1;
 			const childList = getDirectChildList(item);
 			const target = this.getNodeTarget(item);
 			const capabilities = this.getNodeCapabilities(target);
@@ -1724,7 +1787,7 @@ export class TpTree extends TpBase {
 
 		childList.append(item);
 		this.setItemExpanded(parentItem, true);
-		this.enhanceTree();
+		this.render();
 		this.selectItem(item);
 	}
 
@@ -1776,7 +1839,7 @@ export class TpTree extends TpBase {
 
 		item.parentElement?.insertBefore(clone, item.nextSibling);
 
-		this.enhanceTree();
+		this.render();
 		this.selectItem(clone);
 	}
 

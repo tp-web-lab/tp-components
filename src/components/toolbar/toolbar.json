@@ -1,7 +1,7 @@
 {
   "tagname": "tp-toolbar",
   "classname": "TpToolbar",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a sticky, zoned toolbar for tp-* components.",
   "examples": [
     {
@@ -34,14 +34,34 @@
       "name": "addButtonToSection(button: HTMLElement, section: string): void",
       "inherited": false,
       "description": "Moves the supplied element into section start, center or end. Throws if the toolbar is not initialized or the section name is invalid."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     }
   ],
   "events": [],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-toolbar-divider-size",
       "default": "2em",
-      "description": "Controls the divider size."
+      "description": "Height of the vertical dividers between toolbar sections and in the document navigation bar."
+    },
+    {
+      "name": "--tp-toolbar-document-logo-height",
+      "default": "2em",
+      "description": "Height of the toolbar logo button."
     },
     {
       "name": "--tp-toolbar-gap",

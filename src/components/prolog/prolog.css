@@ -1,6 +1,13 @@
 @import "../interpreter/interpreter.css";
 
 
+:where(:root) {
+  --tp-prolog-trace-drawer-width: 75%;
+  --tp-prolog-check-icon-size: 1em;
+  --tp-prolog-language-icon-size: 1.5em;
+  --tp-prolog-query-rows: 1;
+}
+
 tp-prolog .tp-prolog-libraries {
 	margin-inline-start: auto;
 }

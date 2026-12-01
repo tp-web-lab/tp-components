@@ -201,7 +201,7 @@ ${basic.source.match(/<tp-toolbar\b[^>]*>[\s\S]*?<\/tp-toolbar>/)?.[0] ?? basic.
 					: component === "stack"
 						? `<p>Enable recursive to add spacing between the three lines inside box 1. Set split-after to 1 or 2 to push the following boxes toward the bottom; clear it to remove the flexible split. The stack has a fixed height so the extra space is visible.</p>
 <tp-box>
-  <tp-stack style="height: 30rem; --stack-gap: 1rem">
+  <tp-stack style="height: 30rem; --tp-stack-gap: 1rem">
     <tp-box>
       <p>1. Preparation: write a draft.</p>
       <p>Review the content.</p>

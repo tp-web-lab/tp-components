@@ -1,3 +1,76 @@
+:where(:root) {
+  --tp-asciidoc-playground-help-icon-size: 1em;
+  --tp-asciidoc-playground-workspace-gap: 0.75rem;
+  --tp-asciidoc-playground-workspace-threshold: 52rem;
+  --tp-html-playground-help-icon-size: 1em;
+  --tp-html-playground-workspace-gap: 0.75rem;
+  --tp-html-playground-workspace-threshold: 52rem;
+  --tp-javascript-playground-help-icon-size: 1em;
+  --tp-javascript-playground-workspace-gap: 0.75rem;
+  --tp-javascript-playground-workspace-threshold: 52rem;
+  --tp-javascript-viewer-language-icon-size: 1.5em;
+  --tp-javascript-viewer-panel-gap: 0;
+  --tp-javascript-viewer-panel-threshold: 60rem;
+  --tp-latex-playground-help-icon-size: 1em;
+  --tp-latex-playground-workspace-gap: 0.75rem;
+  --tp-latex-playground-workspace-threshold: 52rem;
+  --tp-markdown-playground-help-icon-size: 1em;
+  --tp-markdown-playground-workspace-gap: 0.75rem;
+  --tp-markdown-playground-workspace-threshold: 52rem;
+  --tp-ocaml-playground-help-icon-size: 1em;
+  --tp-ocaml-playground-workspace-gap: 0.75rem;
+  --tp-ocaml-playground-workspace-threshold: 52rem;
+  --tp-ocaml-viewer-language-icon-size: 1.5em;
+  --tp-ocaml-viewer-panel-gap: 0;
+  --tp-ocaml-viewer-panel-threshold: 60rem;
+  --tp-prolog-playground-help-icon-size: 1em;
+  --tp-prolog-playground-workspace-gap: 0.75rem;
+  --tp-prolog-playground-workspace-threshold: 52rem;
+  --tp-prolog-viewer-language-icon-size: 1.5em;
+  --tp-prolog-viewer-panel-gap: 0;
+  --tp-prolog-viewer-panel-threshold: 60rem;
+  --tp-python-playground-help-icon-size: 1em;
+  --tp-python-playground-workspace-gap: 0.75rem;
+  --tp-python-playground-workspace-threshold: 52rem;
+  --tp-python-viewer-language-icon-size: 1.5em;
+  --tp-python-viewer-panel-gap: 0;
+  --tp-python-viewer-panel-threshold: 60rem;
+  --tp-restructuredtext-playground-help-icon-size: 1em;
+  --tp-restructuredtext-playground-workspace-gap: 0.75rem;
+  --tp-restructuredtext-playground-workspace-threshold: 52rem;
+  --tp-scheme-playground-help-icon-size: 1em;
+  --tp-scheme-playground-workspace-gap: 0.75rem;
+  --tp-scheme-playground-workspace-threshold: 52rem;
+  --tp-scheme-viewer-language-icon-size: 1.5em;
+  --tp-scheme-viewer-panel-gap: 0;
+  --tp-scheme-viewer-panel-threshold: 60rem;
+  --tp-sql-playground-help-icon-size: 1em;
+  --tp-sql-playground-workspace-gap: 0.75rem;
+  --tp-sql-playground-workspace-threshold: 52rem;
+  --tp-sql-viewer-language-icon-size: 1.5em;
+  --tp-sql-viewer-panel-gap: 0;
+  --tp-sql-viewer-panel-threshold: 60rem;
+  --tp-typescript-playground-help-icon-size: 1em;
+  --tp-typescript-playground-workspace-gap: 0.75rem;
+  --tp-typescript-playground-workspace-threshold: 52rem;
+  --tp-typescript-viewer-language-icon-size: 1.5em;
+  --tp-typescript-viewer-panel-gap: 0;
+  --tp-typescript-viewer-panel-threshold: 60rem;
+  --tp-asciidoc-playground-sidebar-position: 30%;
+  --tp-html-playground-sidebar-position: 30%;
+  --tp-javascript-playground-sidebar-position: 30%;
+  --tp-latex-playground-sidebar-position: 30%;
+  --tp-markdown-playground-sidebar-position: 30%;
+  --tp-ocaml-playground-sidebar-position: 30%;
+  --tp-prolog-playground-sidebar-position: 30%;
+  --tp-python-playground-sidebar-position: 30%;
+  --tp-restructuredtext-playground-sidebar-position: 30%;
+  --tp-scheme-playground-sidebar-position: 30%;
+  --tp-sql-playground-sidebar-position: 30%;
+  --tp-typescript-playground-sidebar-position: 30%;
+}
+
+/* @cssprop --tp-filesystem-bg Background of the playground file browser. */
 tp-playground,
 tp-html-playground,
 tp-javascript-viewer,

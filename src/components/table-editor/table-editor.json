@@ -1,7 +1,7 @@
 {
   "tagname": "tp-table-editor",
   "classname": "TpTableEditor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Builds and edits tables and exports them as markup, spreadsheet data or images.",
   "examples": [
     {
@@ -150,6 +150,11 @@
       "description": "Returns markup after rendering embedded source blocks for native LaTeX conversion."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importFile(file: File): Promise<void>",
       "inherited": false,
       "description": "Imports a supported table file, retaining the same validation as the file chooser."
@@ -225,7 +230,48 @@
       "detail": "{ src: string, data: TableData }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-table-editor-cell-align",
+      "default": "left",
+      "description": "Horizontal text alignment inside a cell editor."
+    },
+    {
+      "name": "--tp-table-editor-cell-rows",
+      "default": "1",
+      "description": "Initial number of rows in a multiline table cell."
+    },
+    {
+      "name": "--tp-table-editor-cell-vertical",
+      "default": "start",
+      "description": "Vertical alignment of the multiline cell editor."
+    },
+    {
+      "name": "--tp-table-editor-format-icon-size",
+      "default": "1.25em",
+      "description": "Size of the table format icons."
+    },
+    {
+      "name": "--tp-toolbar-divider-size",
+      "default": "2em",
+      "description": "Length of the toolbar divider."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -254,6 +300,10 @@
     {
       "name": "tp-divider",
       "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
     },
     {
       "name": "tp-fullscreen",

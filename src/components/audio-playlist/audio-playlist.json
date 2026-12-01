@@ -1,7 +1,7 @@
 {
   "tagname": "tp-audio-playlist",
   "classname": "TpAudioPlaylist",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an audio playlist with playback controls and an elapsed-time seek bar.",
   "examples": [
     {
@@ -30,6 +30,11 @@
     }
   ],
   "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
     {
       "name": "nextTrack(): void",
       "inherited": false,
@@ -66,7 +71,22 @@
     {
       "name": "--tp-audio-playlist-progress",
       "default": "0%",
-      "description": "Controls the progress."
+      "description": "Filled portion of the playback or volume slider track. Each slider sets its own percentage from the current playback position or volume."
+    },
+    {
+      "name": "--tp-audio-playlist-title-delay",
+      "default": "1500",
+      "description": "Delay in milliseconds before the track title animation starts or repeats."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
     }
   ],
   "dependencies": [

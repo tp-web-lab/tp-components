@@ -81,3 +81,11 @@ it("reports markup rendering failures without executing tests", async () => {
 	);
 	expect(buildBrowserTestDocument).not.toHaveBeenCalled();
 });
+
+it.each(["tp/html-viewer-question", "tp/tp-html-viewer-question", "tp/html"])("passes %s to the question viewer", async type => {
+	const question = new TpHtmlViewerQuestion();
+	question.open = true;
+	question.innerHTML = `<script type="${type}"><p>Inline question source</p></script>`;
+	document.body.append(question);
+	await vi.waitFor(() => expect(question.querySelector<TpHtmlViewer>("tp-html-viewer")?.getValue()).toBe("<p>Inline question source</p>"));
+});

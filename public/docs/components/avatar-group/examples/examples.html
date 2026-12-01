@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-avatar-group" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Compare three overlapping avatars. Later avatars cover earlier ones while names remain in their original reading order.">
       <tp-avatar-group>
         <tp-avatar initials="AL" label="Ada Lovelace"></tp-avatar>
         <tp-avatar initials="GH" label="Grace Hopper"></tp-avatar>
@@ -8,7 +8,7 @@
       </tp-avatar-group>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/avatar/avatar.js";
       import "/components/avatar-group/avatar-group.js";

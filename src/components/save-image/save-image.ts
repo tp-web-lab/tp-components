@@ -22,7 +22,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -66,8 +66,12 @@ function isSaveImageFormat(value: string): value is TpSaveImageFormat {
  *   <tp-save-image anchor="#intro-save-diagram" filename="heart"></tp-save-image>
  * </tp-box>
  */
-export class TpSaveImage extends TpBase {
-	private static readonly styleId = "tp-save-image-styles";
+export class TpSaveImage extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-save-image-styles",
+		cssText: style,
+	};
+
 	private static nextId = 0;
 	private dropdownEl: TpDropdown | null = null;
 	private currentFormat: TpSaveImageFormat = "svg";
@@ -117,12 +121,11 @@ export class TpSaveImage extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpSaveImage.styleId, style);
-		this.ensureControl();
+		this.render();
 	}
 
 	protected attributeChangedCallback(): void {
-		if (this.isConnected) this.ensureControl();
+		if (this.isConnected) this.render();
 	}
 
 	/**
@@ -174,7 +177,7 @@ export class TpSaveImage extends TpBase {
 		}
 	}
 
-	private ensureControl(): void {
+	protected override render(): void {
 		let trigger = this.querySelector<HTMLElement>(":scope > tp-icon-button");
 		if (!trigger) {
 			trigger = document.createElement("tp-icon-button");

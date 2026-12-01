@@ -18,6 +18,20 @@ describe("<tp-cryptarithm>", () => {
       <tp-cryptarithm equation="UN + UN + NEUF = ONZE" solution="81 + 81 + 1987 = 2149"></tp-cryptarithm>`;
 		const element = document.querySelector("tp-cryptarithm") as HTMLElement;
 		expect(element.querySelector(".tp-cryptarithm-board")).not.toBeNull();
+		const actions = element.querySelector(
+			"tp-toolbar.tp-game-header .tp-game-header-actions",
+		);
+		expect(
+			Array.from(
+				actions?.querySelectorAll(":scope > tp-icon-button") ?? [],
+				(button) => button.getAttribute("name"),
+			),
+		).toEqual(["refresh", "undo", "redo", "help"]);
+		expect(
+			element.querySelector(
+				".tp-cryptarithm-controls, select.tp-cryptarithm-assist",
+			),
+		).toBeNull();
 		expect(
 			element
 				.querySelector('[data-game-command="help"]')

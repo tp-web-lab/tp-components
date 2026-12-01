@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="copy-code" library="components" size="1.25em"></tp-icon> Copy code
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-copy-code>` element copies the textual content of a target component to the clipboard.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box>
@@ -21,12 +13,6 @@ The custom `<tp-copy-code>` element copies the textual content of a target compo
 </tp-box>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -34,6 +20,57 @@ The custom `<tp-copy-code>` element copies the textual content of a target compo
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-copy-code></tp-copy-code>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/copy-code/copy-code.js";
+
+  const p = document.createElement("p");
+  p.setAttribute("id", "sample");
+  p.textContent = "const answer = 42;";
+  const component = document.createElement("tp-copy-code");
+  component.setAttribute("for", "sample");
+  document.body.append(p, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To announce a successful copy, set `copied-text` to the feedback text.
+- To choose the copy-error icon, set `error-icon` to its registered name.
+- To copy text from a specific element, set `for` to its ID without a leading `#`.
+- To choose the initial copy icon, set `icon` to its registered name.
+- To change the size, set `size` to an icon button size such as `s` or `m`.
+- To choose the copy-success icon, set `success-icon` to its registered name.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To copy the target source to the clipboard, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+
+### Copy control
 
 The copy control uses a `tp-icon-button` in light DOM, with the shared button appearance and native keyboard activation. Its icon and accessible label reflect copying success or failure.
 
@@ -71,7 +108,7 @@ import
   import "/path/to/components/copy-code/copy-code.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/copy-code/copy-code.js";
   ```
@@ -80,30 +117,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Copy the displayed code and observe the button’s confirmation state.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/copy-code/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

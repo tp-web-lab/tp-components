@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="dialog" library="components" size="1.25em"></tp-icon> Dialog
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-dialog>` element displays a confirm/cancel dialog.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-dialog>` element displays a confirm/cancel dialog.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,49 @@ The custom `<tp-dialog>` element displays a confirm/cancel dialog.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-dialog></tp-dialog>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/dialog/dialog.js";
+
+  const component = document.createElement("tp-dialog");
+  document.body.append(component);
+  const message = document.createElement("p");
+  message.textContent = "Save your changes?";
+  component.setContent({ title: "Confirm", body: [message] });
+  component.show();
+  ```
+:::::
+
+### Initial configuration
+
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To dismiss the panel when its settings allow it, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -68,7 +97,7 @@ import
   import "/path/to/components/dialog/dialog.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/dialog/dialog.js";
   ```
@@ -77,30 +106,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Open the confirmation dialog and try its available actions.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/dialog/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -111,9 +118,16 @@ All tp-components and external tools used by this component are loaded automatic
 ### Internal
 
 <!--
-@summary This component has no tp-components dependencies.
+@tp-dependency tp-base
+@summary Shared base class for tp-* components.
 -->
-No internal dependency
+<!--
+@tp-dependency tp-button
+@summary Button component that supports native button and link rendering.
+-->
+
+- [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 
 ### External
 

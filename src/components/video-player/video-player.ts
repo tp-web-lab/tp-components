@@ -13,7 +13,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../frame/frame.js";
 import "../button/button.js";
 import { getComponentSourceBaseUrl } from "../../utilities/source-url.js";
@@ -41,6 +41,8 @@ export interface TpVideoPlayerErrorDetail extends TpVideoPlayerEventDetail {
  *
  * @summary Plays video files and YouTube videos.
  * @tagname tp-video-player
+ * @cssprop [--tp-video-player-embed-height=100%] Height of the embedded video frame.
+ * @cssprop [--tp-video-player-embed-width=100%] Width of the embedded video frame.
  * @attr {string} src = "" - Native media URL or YouTube watch, share, shorts, live or embed URL. Changing it loads the new video from the beginning.
  * @attr {string} poster = "" - Image shown before native video playback; YouTube supplies its own preview.
  * @attr {string} label = "Video" - Accessible name for the native video or YouTube iframe.
@@ -66,7 +68,12 @@ export interface TpVideoPlayerErrorDetail extends TpVideoPlayerEventDetail {
  * @example
  * <tp-video-player src="/docs/components/video-player/examples/clip-1.mp4" controls="" label="Moving shapes"></tp-video-player>
  */
-export class TpVideoPlayer extends TpBase {
+export class TpVideoPlayer extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-video-player-styles",
+		cssText: style,
+	};
+
 	private source: VideoSource | null = null;
 	private video: HTMLVideoElement | null = null;
 	private youtube: YouTubePlayer | null = null;
@@ -79,7 +86,7 @@ export class TpVideoPlayer extends TpBase {
 
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"src",
 			"poster",
 			"label",
@@ -169,7 +176,6 @@ export class TpVideoPlayer extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-video-player-styles", style);
 		this.render();
 	}
 
@@ -279,7 +285,7 @@ export class TpVideoPlayer extends TpBase {
 		this.pendingSeek = null;
 	}
 
-	private render(): void {
+	protected override render(): void {
 		this.release();
 		this.source = parseVideoSource(this.src, getComponentSourceBaseUrl(this));
 		this.pendingPlay = this.autoplay;
@@ -371,8 +377,6 @@ export class TpVideoPlayer extends TpBase {
 		// Mount the embed independently of the optional JavaScript control API.
 		const target = document.createElement("iframe");
 		target.title = this.label;
-		target.width = "100%";
-		target.height = "100%";
 		target.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
 		target.allowFullscreen = true;
 		target.referrerPolicy = "strict-origin-when-cross-origin";

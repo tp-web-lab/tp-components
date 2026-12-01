@@ -25,6 +25,10 @@
  * @summary Fullscreen controller button.
  */
 /**
+ * @tp-dependency tp-icon
+ * @summary SVG icon component with inline, URL, and registry sources.
+ */
+/**
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
@@ -50,9 +54,13 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
+import "../icon/icon.js";
 import * as FormulaJs from "@formulajs/formulajs";
 import * as XLSX from "xlsx";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../color/color.js";
 import "../dropdown/dropdown.js";
 import "../formula-picker/formula-picker.js";
@@ -369,6 +377,7 @@ class FormulaParser {
  *
  * @summary Provides an editable spreadsheet with Excel-style formulas, file import and export, cell selection and resizable columns.
  * @tagname tp-spreadsheet-editor
+ * @cssprop [--tp-spreadsheet-editor-menu-offset=4px] Distance between the dropdown and its anchor.
  * @attr {number} rows = 20 - Number of rows (`20` by default).
  * @attr {number} columns = 10 - Number of columns (`10` by default).
  * @attr {string} src = "" - CSV, JSON or XLSX file URL loaded on connection and whenever it changes.
@@ -393,8 +402,12 @@ class FormulaParser {
  * @example
  * <tp-spreadsheet-editor src="/docs/components/spreadsheet-editor/examples/budget.csv"></tp-spreadsheet-editor>
  */
-export class TpSpreadsheetEditor extends TpBase {
-	private static readonly styleId = "tp-spreadsheet-editor-styles";
+export class TpSpreadsheetEditor extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-spreadsheet-editor-styles",
+		cssText: style,
+	};
+
 	private static nextId = 0;
 	private static copiedCell: {
 		raw: string;
@@ -679,7 +692,6 @@ export class TpSpreadsheetEditor extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.ensureId();
-		this.ensureGlobalStyle(TpSpreadsheetEditor.styleId, style);
 		this.readValue();
 		this.render();
 		void this.loadSource();
@@ -696,8 +708,10 @@ export class TpSpreadsheetEditor extends TpBase {
 		const request = new AbortController();
 		this.sourceRequest = request;
 		try {
-			const url = new URL(src, this.baseURI);
-			const response = await fetch(url.href, { signal: request.signal });
+			const url = resolveComponentSourceUrl(this, src);
+			const response = await fetchSourceFile(url.href, {
+				signal: request.signal,
+			});
 			if (!response.ok)
 				throw new Error(`Unable to load spreadsheet (${response.status}).`);
 			const file = new File(
@@ -743,10 +757,16 @@ export class TpSpreadsheetEditor extends TpBase {
 		this.id = `tp-spreadsheet-editor-${String(TpSpreadsheetEditor.nextId)}`;
 	}
 
+	private inlineMatrix: string | null = null;
+
 	private readValue(): void {
+		this.inlineMatrix ??=
+			this.querySelector(componentScriptSelector(this))?.textContent ?? null;
 		let source: unknown = [];
 		try {
-			source = JSON.parse(this.getAttribute("value") ?? "[]");
+			source = JSON.parse(
+				this.getAttribute("value") ?? this.inlineMatrix ?? "[]",
+			);
 		} catch {
 			source = [];
 		}
@@ -761,7 +781,7 @@ export class TpSpreadsheetEditor extends TpBase {
 		);
 	}
 
-	private render(): void {
+	protected override render(): void {
 		this.colorPreset =
 			this.querySelector("tp-color")?.getAttribute("preset") ??
 			this.colorPreset;
@@ -1002,7 +1022,7 @@ export class TpSpreadsheetEditor extends TpBase {
 		const tableButtonId = `${this.id}-table`;
 		toolbar.innerHTML = `
       <tp-icon-button section="start" id="${fileButtonId}" name="file" label="Files" aria-haspopup="menu"></tp-icon-button>
-      <tp-dropdown section="start" data-spreadsheet-file-dropdown anchor="#${fileButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-spreadsheet-file-dropdown anchor="#${fileButtonId}" placement="bottom" offset="var(--tp-spreadsheet-editor-menu-offset)" outside-click>
         <tp-menu><ul>
           <li data-file-action="import"><tp-icon name="file-import"></tp-icon><span>Import CSV, JSON or XLSX</span></li>
           <li data-tp-menu-divider aria-disabled="true"></li>
@@ -1016,14 +1036,14 @@ export class TpSpreadsheetEditor extends TpBase {
       </tp-dropdown>
       <input type="file" accept=".csv,.json,.xlsx,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-spreadsheet-file hidden />
       <tp-icon-button section="start" id="${formatButtonId}" name="letter-f" label="Format" aria-haspopup="menu"></tp-icon-button>
-      <tp-dropdown section="start" data-spreadsheet-format-dropdown anchor="#${formatButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-spreadsheet-format-dropdown anchor="#${formatButtonId}" placement="bottom" offset="var(--tp-spreadsheet-editor-menu-offset)" outside-click>
         <tp-menu><ul>
           <li data-format="general">General</li><li data-format="number">Number</li>
           <li data-format="currency">Currency</li><li data-format="percent">Percent</li><li data-format="date">Date</li>
         </ul></tp-menu>
       </tp-dropdown>
       <tp-icon-button section="start" id="${styleButtonId}" name="format-text" label="Cell style" aria-haspopup="menu"></tp-icon-button>
-      <tp-dropdown section="start" data-spreadsheet-style-dropdown anchor="#${styleButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-spreadsheet-style-dropdown anchor="#${styleButtonId}" placement="bottom" offset="var(--tp-spreadsheet-editor-menu-offset)" outside-click>
         <tp-menu><ul>
           <li data-cell-style="bold"><tp-icon name="format-bold"></tp-icon><span>Bold</span></li>
           <li data-cell-style="italic"><tp-icon name="format-italic"></tp-icon><span>Italic</span></li>
@@ -1032,7 +1052,7 @@ export class TpSpreadsheetEditor extends TpBase {
         </ul></tp-menu>
       </tp-dropdown>
       <tp-icon-button section="start" id="${tableButtonId}" name="table" label="Table" aria-haspopup="menu"></tp-icon-button>
-      <tp-dropdown section="start" data-spreadsheet-table-dropdown anchor="#${tableButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-spreadsheet-table-dropdown anchor="#${tableButtonId}" placement="bottom" offset="var(--tp-spreadsheet-editor-menu-offset)" outside-click>
         <tp-menu><ul>
           <li data-table-action="insert-row-before"><tp-icon name="table-row-plus-before"></tp-icon><span>Insert row before</span></li>
           <li data-table-action="insert-row-after"><tp-icon name="table-row-plus-after"></tp-icon><span>Insert row after</span></li>

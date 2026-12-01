@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-numberfield-type-icon-size: 1.25em;
+}
+
 /* Reuse textfield appearance while reserving room for native number steppers. */
 tp-numberfield:not([icon]) [data-tp-numberfield-control] {
 	grid-template-columns: minmax(0, 1fr) max-content max-content;

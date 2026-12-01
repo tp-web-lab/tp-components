@@ -14,7 +14,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./emoji-picker.css?inline";
 import emojiTestData from "./emoji-test-17.0.txt?raw";
 import "../radio-list/radio-list.js";
@@ -143,9 +143,13 @@ export function parseEmojiTestData(source: string): TpEmojiPickerItem[] {
  * @example
  * <tp-emoji-picker></tp-emoji-picker>
  */
-export class TpEmojiPicker extends TpBase {
+export class TpEmojiPicker extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-emoji-picker-styles",
+		cssText: style,
+	};
+
 	public static readonly unicodeVersion = "17.0";
-	private static readonly styleId = "tp-emoji-picker-styles";
 	private static nextId = 0;
 
 	private readonly items = parseEmojiTestData(emojiTestData);
@@ -206,7 +210,6 @@ export class TpEmojiPicker extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpEmojiPicker.styleId, style);
 		this.ensureStructure();
 		this.render();
 	}
@@ -354,7 +357,7 @@ export class TpEmojiPicker extends TpBase {
 		});
 	}
 
-	private render(): void {
+	protected override render(): void {
 		if (
 			this.searchInput === null ||
 			this.groupSelect === null ||

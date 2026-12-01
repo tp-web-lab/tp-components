@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="python-interpreter-question" library="components" size="1.25em"></tp-icon> Python interpreter question
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-python-interpreter-question>` element presents and grades Python exercises in an interactive interpreter.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-python-interpreter-question query="double(3)" open="" src="/docs/components/python-interpreter-question/examples/double.py">
@@ -25,12 +17,6 @@ The custom `<tp-python-interpreter-question>` element presents and grades Python
 </tp-python-interpreter-question>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,101 @@ The custom `<tp-python-interpreter-question>` element presents and grades Python
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-python-interpreter-question></tp-python-interpreter-question>
+  ```
+
+value attribute
+: ```html
+  <tp-python-interpreter-question value="def square(x):
+      return x * x"></tp-python-interpreter-question>
+  ```
+
+internal script
+: ```html
+  <tp-python-interpreter-question>
+    <script type="tp/python">
+      def square(x):
+          return x * x
+    </script>
+  </tp-python-interpreter-question>
+  ```
+
+  The component also accepts `tp/python-interpreter-question` and `tp/tp-python-interpreter-question`.
+
+external file
+: ```html
+  <tp-python-interpreter-question src="/docs/components/python-interpreter-question/examples/double.py"></tp-python-interpreter-question>
+  ```
+
+Javascript API
+: ```js
+  import "/components/python-interpreter-question/python-interpreter-question.js";
+
+  const component = document.createElement("tp-python-interpreter-question");
+  component.setAttribute("query", "double(3)");
+  component.setAttribute("open", "");
+  component.setAttribute("src", "/docs/components/python-interpreter-question/examples/double.py");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "Double a number";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Prompt";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Feedback";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  dd3.textContent = "/docs/components/python-interpreter-question/examples/double.test.py";
+  dl.append(dd3);
+  const dt4 = document.createElement("dt");
+  dt4.textContent = "Solution";
+  dl.append(dt4);
+  const dd4 = document.createElement("dd");
+  dd4.textContent = "Return value * 2.";
+  dl.append(dd4);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To allow sending AI prompts to the selected provider, add the boolean `ai-api` attribute.
+- To choose an AI provider and model, set `ai-assistant` to a provider name or a `provider/model` pair.
+- To load a saved Markdown explanation, set `ai-explanation-src` to its URL.
+- To enable AI explanations for solutions, set `ai-help` to a supported assistance mode such as `solution`.
+- To choose how blanks accept answers, set `mode` to `opened`, `closed` or `mixed`.
+- To open the question’s input or output panel, set `open` to `input`, `output` or `both`.
+- To supply the initial query, set `query` to the query text.
+- To display the numerical score in submission feedback, add the boolean `score` attribute.
+- To load a program file or Markdown exercise, set `src` to its URL.
+- To supply a legacy test file, set `test` to its URL.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To supply program inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To reload modified source, then execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query.
+- To expand or collapse the question, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
 
 ### External source (`src`)
 
@@ -77,7 +158,6 @@ Links are also accepted for compatibility. Relative filenames and links resolve 
 
 Feedback displays the test results and final summary in the console, without an additional table. Each test occupies one console line: its name, status and a concise failure reason when applicable. A single final line summarizes the suite. Loading or execution errors are reported in Feedback. Without a test file, Submit displays “No tests provided.” and does not mark the answer as correct. The interpreter query remains a way to explore the program; it is not the test file.
 
-
 ### Importing
 
 ::: tp-tabs
@@ -99,7 +179,7 @@ import
   import "/path/to/components/python-interpreter-question/python-interpreter-question.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/python-interpreter-question/python-interpreter-question.js";
   ```
@@ -108,36 +188,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit the program and run the query, then submit the current source to the external tests.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Passing solution
-: Run the query with the completed function, then submit to observe passing tests. Modify the source and submit again to compare results.
-
-Explicit Feedback file
-: Edit the program supplied in an inline script; the Feedback field explicitly names its test file, without src or a test attribute. Submit the initial program, correct double in the editor and submit again to compare failing and passing results.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/python-interpreter-question/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -173,6 +225,10 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-python>`](#/components/python/index.md) : Provides an interactive Python interpreter.
 - [`<tp-python-playground>`](#/components/python-playground/index.md) : Python playground component.
 - [`<tp-question>`](#/components/question/index.md) : Base description-list container for question components.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 

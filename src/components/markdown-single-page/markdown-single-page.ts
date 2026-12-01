@@ -17,7 +17,7 @@ import {
  * @summary Displays a single Markdown document.
  * @tagname tp-markdown-single-page
  * @event tp-markdown-single-page-rendered Emitted after this page finishes rendering, immediately after tp-markup-single-page-rendered. language identifies the renderer and src is the resolved source used for this render.
- * @eventdetail tp-markdown-single-page-rendered { language: "html" | "markdown" | "asciidoc" | "restructuredtext"; src: string }
+ * @eventdetail tp-markdown-single-page-rendered { language: "markdown"; src: string }
  * @example
  * <tp-markdown-single-page>
  *   <script type="tp/markdown">

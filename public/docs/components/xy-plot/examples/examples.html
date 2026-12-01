@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-xy-plot" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the Functions label at the left of the toolbar. Use the bottom-left Code button to edit, load or save the source and try F1, Reset definition and Play.">
       <tp-xy-plot label="Functions">
           <script type="tp/xy-plot">
       label = "Functions"
@@ -12,7 +12,7 @@
         </tp-xy-plot>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/xy-plot/xy-plot.js";
 
@@ -33,7 +33,7 @@
       </script>
     </div>
 
-    <div role="example" label="Author directives">
+    <div role="example" label="Author directives" data-description="Use the settings below the graph to change the graph kind, axes, grid, curves and points. Use Code at the bottom left to edit the source, load or save a .txt file, toggle the editor toolbar with F1 and apply with Play.">
       <p>Use the settings below the graph. Use the bottom-left Code button (also available without settings) to find the editable source, the .txt file menu, F1, Reset definition and Play.</p>
       <tp-xy-plot label="Editable graph" settings="">
       <script type="tp/xy-plot">
@@ -55,7 +55,7 @@
       </tp-xy-plot>
     </div>
 
-    <div role="example" label="Numeric data (setData)">
+    <div role="example" label="Numeric data (setData)" data-description="Plot numerical elevation measurements with setData(), a dashed reference line and a labelled marker. Add measurements to update the same graph and its automatic axis ranges, then use Reset to restore the initial data.">
       <p>Plot measured elevations with setData(). Add measurements to extend the profile and automatically adjust the axes; Reset restores the initial data. The dashed line connects the first and last measurements.</p>
       <tp-button-group>
         <tp-button id="measurements-add" type="button">Add measurements</tp-button>
@@ -99,7 +99,7 @@
       </script>
     </div>
 
-    <div role="example" label="Line styles and vectors">
+    <div role="example" label="Line styles and vectors" data-description="Compare solid, dashed, dotted and dash-dot curves with their legend samples and a displacement vector. Use the settings below the graph to edit curve styles, vector endpoints or curve intervals.">
       <p>Compare the four curve styles and their legend samples. Use the settings below the graph to change styles or the vector endpoints.</p>
       <tp-xy-plot settings="">
       <script type="tp/xy-plot">
@@ -117,7 +117,7 @@
       </tp-xy-plot>
     </div>
 
-    <div role="example" label="Vectors only">
+    <div role="example" label="Vectors only" data-description="Inspect two successive displacement vectors and their resultant without any function curves. Edit their endpoint coordinates in the settings below the graph.">
       <p>The vectors u and v are successive displacements; w is their resultant. Use the settings below the graph to move an endpoint.</p>
       <tp-xy-plot settings="">
       <script type="tp/xy-plot">
@@ -134,7 +134,7 @@
       </tp-xy-plot>
     </div>
 
-    <div role="example" label="Step-by-step reveal">
+    <div role="example" label="Step-by-step reveal" data-description="Use Next to reveal A, both curves f1 and f2 together, B, then vector u. Previous hides an entire step; the counter counts four steps and the reference curve stays visible.">
       <tp-xy-plot settings="">
       <script type="tp/xy-plot">
       label = "Step-by-step reveal"
@@ -151,7 +151,7 @@
       </tp-xy-plot>
     </div>
 
-    <div role="example" label="Shared points and vectors">
+    <div role="example" label="Shared points and vectors" data-description="Change a point and press Play to update its vector. Try the axis, grid and sampling assignments; the title, point and vector declarations are also accepted by Geometry.">
       <p>Open the source and change A to (6, 2), then press Play. Vector u follows the two endpoints. The point, vector and title declarations also work in Geometry. Axis and sampling assignments are specific to XY plot.</p>
       <tp-xy-plot settings="" style="--tp-plot-height:440px">
       <script type="tp/xy-plot">
@@ -173,7 +173,7 @@
       </tp-xy-plot>
     </div>
 
-    <div role="example" label="Named curves">
+    <div role="example" label="Named curves" data-description="Compare Cartesian, polar and parametric named curves. Open Code, edit an expression, range or style, then press Play; the interactive settings preserve the named syntax.">
       <p>Open Code to edit a named curve and press Play. Change its expression, range or style; the settings retain the declaration. Each graph uses its own coordinate kind.</p>
       <tp-xy-plot settings="" style="--tp-plot-height:440px"><script type="tp/xy-plot">
       label = "Cartesian curve"

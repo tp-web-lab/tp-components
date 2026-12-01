@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-map" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Explore Brest by dragging the map or using its keyboard controls. Select the marker to read its location name; the location button requests permission before using your position.">
       <tp-map lat="48.3904" lon="-4.4861" zoom="13" title="Brest, Brittany, France" marker=""></tp-map>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/map/map.js";
 
@@ -22,15 +22,15 @@
       </script>
     </div>
 
-    <div role="example" label="Multiple markers">
+    <div role="example" label="Multiple markers" data-description="Explore Brest and Rennes on a map fitted to both places. Select each marker to read its own title; zooming and panning remain available after the initial framing.">
       <tp-map title="Cities in Brittany" fit-markers=""><dl><dt>Brest</dt><dd>48.3904, -4.4861</dd><dt>Rennes</dt><dd>48.1173, -1.6778</dd></dl></tp-map>
     </div>
 
-    <div role="example" label="GPX track">
+    <div role="example" label="GPX track" data-description="Load an illustrative Brest track with two disconnected recording segments and named waypoints, plus a marker declared in the page. The visible gap is preserved; this synthetic example is not a navigation guide.">
       <p>This illustrative Brest track has two separate recording segments. The gap is intentional; this synthetic route is not a navigation guide.</p><tp-map title="Illustrative Brest track" src="/docs/components/map/examples/brest-track.gpx" fit-content=""><dl><dt>Additional meeting point</dt><dd>48.3920, -4.4840</dd></dl></tp-map>
     </div>
 
-    <div role="example" label="GPX route">
+    <div role="example" label="GPX route" data-description="Explore a recorded track in northeastern Ouessant and its altitude profile below the map. Compare elevation in metres against cumulative distance in kilometres; the three recording segments remain separate. Use the profile’s Zoom button for a larger chart.">
       <p>This GPX file contains a recorded track in northeastern Ouessant with three recording segments. The profile plots elevation in metres against cumulative distance in kilometres, without joining recording gaps. The map does not provide navigation guidance.</p><tp-map title="Northeastern Ouessant track" src="/docs/components/map/examples/ouessant-route.gpx" fit-content="" elevation-profile=""></tp-map>
     </div>
   </template>

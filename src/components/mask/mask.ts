@@ -9,7 +9,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./mask.css?inline";
 
 type TargetState = {
@@ -35,7 +35,12 @@ const targets = new WeakMap<HTMLElement, TargetState>();
  * <tp-textfield id="mask-answer" label="Answer" value="Thursday" clearable=""></tp-textfield>
  * <tp-mask anchor="#mask-answer" active="">The answer is hidden until the review.</tp-mask>
  */
-export class TpMask extends TpBase {
+export class TpMask extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-mask-styles",
+		cssText: style,
+	};
+
 	private target: HTMLElement | null = null;
 	private boundAnchor = "";
 	private origin: Comment | null = null;
@@ -44,7 +49,7 @@ export class TpMask extends TpBase {
 	private queued = false;
 
 	public static get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "anchor", "active"];
+		return [...TpRenderable.observedAttributes, "anchor", "active"];
 	}
 	public get anchor(): string {
 		return this.getAttribute("anchor") ?? "";
@@ -62,7 +67,6 @@ export class TpMask extends TpBase {
 	protected override connectedCallback(): void {
 		if (this.moving) return;
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-mask-styles", style);
 		const Observer =
 			this.ownerDocument.defaultView?.MutationObserver ?? MutationObserver;
 		this.observer = new Observer(() => this.schedule());
@@ -71,7 +75,7 @@ export class TpMask extends TpBase {
 			subtree: true,
 			attributes: true,
 		});
-		this.sync();
+		this.render();
 	}
 	public disconnectedCallback(): void {
 		if (this.moving) return;
@@ -83,14 +87,14 @@ export class TpMask extends TpBase {
 		this.removeAttribute("data-tp-mask-visible");
 	}
 	protected attributeChangedCallback(): void {
-		if (this.isConnected && !this.moving) this.sync();
+		if (this.isConnected && !this.moving) this.render();
 	}
 	private schedule(): void {
 		if (this.queued) return;
 		this.queued = true;
 		queueMicrotask(() => {
 			this.queued = false;
-			if (this.isConnected) this.sync();
+			if (this.isConnected) this.render();
 		});
 	}
 	private resolve(): HTMLElement | null {
@@ -113,7 +117,7 @@ export class TpMask extends TpBase {
 			return null;
 		}
 	}
-	private sync(): void {
+	protected override render(): void {
 		const next = this.resolve();
 		if (next === this.target) return;
 		this.release();

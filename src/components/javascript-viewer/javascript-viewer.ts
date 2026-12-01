@@ -16,6 +16,9 @@ import { TpJavascriptPlayground } from "../javascript-playground/javascript-play
  * The custom `<tp-javascript-viewer>` element displays and runs one JavaScript example in a compact interface.
  *
  * @tagname tp-javascript-viewer
+ * @cssprop [--tp-javascript-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-javascript-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-javascript-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one JavaScript example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or javascript source file to load.

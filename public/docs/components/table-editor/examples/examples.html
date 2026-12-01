@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-table-editor" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit the workshop schedule, insert a row or column, then export markup, spreadsheet data or an image.">
       <tp-table-editor caption="Workshop schedule">
         <table>
           <thead><tr><th>Session</th><th>Duration (min)</th><th>Date</th><th>Formula</th></tr></thead>
@@ -12,7 +12,7 @@
       </tp-table-editor>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/table-editor/table-editor.js";
 
@@ -121,7 +121,7 @@
       </script>
     </div>
 
-    <div role="example" label="Typed cells">
+    <div role="example" label="Typed cells" data-description="Edit numbers, dates, times and mathematical source with their TP fields. Right-click a cell to change its type or insert a row or column before or after it.">
       <tp-table-editor caption="Workshop details">
         <table>
           <thead><tr><th>Topic</th><th>Seats</th><th>Date</th><th>Time</th><th>Expression</th></tr></thead>
@@ -130,7 +130,7 @@
       </tp-table-editor>
     </div>
 
-    <div role="example" label="Rich content">
+    <div role="example" label="Rich content" data-description="Edit bold text, an image, a video and an audio clip in four separate rich cells. Compare Code and Render for each markup export, then inspect the text representations in CSV, JSON and XLSX.">
       <tp-table-editor caption="Rich content export comparison">
         <table>
           <thead><tr><th>Example</th><th>Content</th></tr></thead>
@@ -144,17 +144,17 @@
       </tp-table-editor>
     </div>
 
-    <div role="example" label="Empty table">
+    <div role="example" label="Empty table" data-description="Fill the empty four-row, three-column grid, then inspect the generated markup.">
       <tp-table-editor rows="4" columns="3" caption="My comparison"></tp-table-editor>
     </div>
 
-    <div role="example" label="Headerless table">
+    <div role="example" label="Headerless table" data-description="Export ordinary data without column headings. Switch to Markdown to observe the empty heading row required by pipe tables.">
       <tp-table-editor no-header="" format="asciidoc">
         <table><tbody><tr><td>Monday</td><td>09:00</td></tr><tr><td>Tuesday</td><td>14:00</td></tr></tbody></table>
       </tp-table-editor>
     </div>
 
-    <div role="example" label="Read-only exports">
+    <div role="example" label="Read-only exports" data-description="Export markup, spreadsheet data or images from a table whose contents cannot be edited interactively.">
       <tp-table-editor readonly="" format="latex" caption="Workshop schedule">
         <table>
           <thead><tr><th>Session</th><th>Duration</th><th>Room</th></tr></thead>

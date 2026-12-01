@@ -13,7 +13,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
 import "../icon-button/icon-button.js";
 import type { TpSlider } from "../slider/slider.js";
@@ -25,6 +25,7 @@ import style from "./carousel.css?inline";
  *
  * @summary Displays images one at a time in a horizontal or vertical carousel.
  * @tagname tp-carousel
+ * @cssprop [--tp-carousel-slide-gap=0px] Space between carousel slides.
  * @attr {"horizontal" | "vertical"} orientation = "horizontal" - Direction of image navigation.
  * @attr {string} height = "20rem" - Height of the image viewport, in CSS units.
  * @attr {number} index = 0 - Zero-based index of the selected image, clamped to the available images.
@@ -49,7 +50,12 @@ import style from "./carousel.css?inline";
  *   <img src="/docs/medias/images/walking-shoe.svg" alt="Walking shoe">
  * </tp-carousel>
  */
-export class TpCarousel extends TpBase {
+export class TpCarousel extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-carousel-styles",
+		cssText: style,
+	};
+
 	private viewport: TpSlider | null = null;
 	private controls: HTMLElement | null = null;
 	private previousButton: TpIconButton | null = null;
@@ -69,7 +75,7 @@ export class TpCarousel extends TpBase {
 
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"orientation",
 			"height",
 			"index",
@@ -261,7 +267,6 @@ export class TpCarousel extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-carousel-styles", style);
 		if (!this.hasAttribute("role")) this.setAttribute("role", "region");
 		this.setAttribute("aria-roledescription", "carousel");
 		if (
@@ -273,7 +278,7 @@ export class TpCarousel extends TpBase {
 		this.addEventListener("mouseleave", this.handleMouseLeave);
 		this.ensureControls();
 		this.collectImages();
-		this.sync();
+		this.render();
 		this.viewport?.addEventListener("keydown", this.handleKeydown, true);
 		this.viewport?.addEventListener("scroll", this.handleScroll, {
 			passive: true,
@@ -281,7 +286,7 @@ export class TpCarousel extends TpBase {
 		this.viewport?.addEventListener("load", this.scheduleLayout, true);
 		this.mutationObserver = new MutationObserver(() => {
 			this.collectImages();
-			this.sync();
+			this.render();
 		});
 		this.mutationObserver.observe(this, { childList: true });
 		if (this.viewport)
@@ -307,7 +312,7 @@ export class TpCarousel extends TpBase {
 		this.layoutFrame = this.scrollFrame = null;
 	}
 	protected override attributeChangedCallback(): void {
-		if (this.isConnected && !this.reflecting) this.sync();
+		if (this.isConnected && !this.reflecting) this.render();
 	}
 	/** Selects the previous image, wrapping when loop is enabled. */
 	public previous(): void {
@@ -340,7 +345,7 @@ export class TpCarousel extends TpBase {
 		this.viewport = document.createElement("tp-slider") as TpSlider;
 		this.viewport.dataset.carouselViewport = "";
 		this.viewport.setAttribute("aria-label", "Images");
-		this.viewport.gap = "0px";
+		this.viewport.gap = "var(--tp-carousel-slide-gap)";
 		this.controls = document.createElement("div");
 		this.controls.dataset.carouselControls = "";
 		this.controls.dataset.helpGroup = "Carousel";
@@ -395,7 +400,7 @@ export class TpCarousel extends TpBase {
 			}
 		}
 	}
-	private sync(): void {
+	protected override render(): void {
 		if (!this.viewport) return;
 		this.cancelTransition();
 		const background =

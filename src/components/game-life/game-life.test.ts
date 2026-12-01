@@ -51,6 +51,26 @@ describe('<tp-game-life>', () => {
     expect(element.querySelector('tp-button[data-action="download"]')?.getAttribute('href')).toMatch(/^data:/);
   });
 
+  it('loads a program from src and restores the preserved tag-named script', async () => {
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('grid width=5 height=5'));
+    try {
+      const game = document.createElement('tp-game-life');
+      game.setAttribute('data-tp-markdown-source', '/examples/index.md');
+      game.innerHTML = '<script type="tp/tp-game-life">grid width=3 height=3</script>';
+      game.src = 'large.life';
+      document.body.append(game);
+      await vi.waitFor(() => expect(game.querySelector('[data-role="svg"] svg')).not.toBeNull());
+      expect(fetcher.mock.calls[0]?.[0]).toBe(new URL('/examples/large.life', document.baseURI).href);
+      const external = game.querySelector('[data-role="svg"] svg')?.getAttribute('viewBox');
+      game.removeAttribute('src');
+      await vi.waitFor(() => expect(game.querySelector('[data-role="svg"] svg')?.getAttribute('viewBox')).not.toBe(external));
+      await game.reset();
+      expect(game.querySelector('[data-role="svg"] svg')).not.toBeNull();
+    } finally {
+      fetcher.mockRestore();
+    }
+  });
+
   it('steps, plays, pauses, resets, and stops its timer on disconnect', async () => {
     vi.useFakeTimers();
     const element = document.createElement('tp-game-life');

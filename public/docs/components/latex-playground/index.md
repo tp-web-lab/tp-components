@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="latex-playground" library="components" size="1.25em"></tp-icon> LaTeX playground
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-latex-playground>` element edits and previews LaTeX projects.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
 <tp-latex-playground><script type="tp/latex">\section{Hello}A formula $x^2$.</script></tp-latex-playground>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -37,14 +23,57 @@ The custom `<tp-latex-playground>` element edits and previews LaTeX projects.
 ### Initial content
 
 ::::: tp-tabs
-Inline source
+no content
+: ```html
+  <tp-latex-playground></tp-latex-playground>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : Put literal LaTeX in a child `script[type="tp/latex"]` to preserve backslashes.
 
-External file
+  To supply several documents, set `filename` on each script. The first file is the initial entry.
+
+  The component also accepts `tp/latex-playground` and `tp/tp-latex-playground`.
+
+external file
 : Set `src` to a `.tex` or `.latex` document. A JSON project or a repository directory can also provide files and an entry point.
+
+Javascript API
+: ```js
+  import "/components/latex-playground/latex-playground.js";
+
+  const component = document.createElement("tp-latex-playground");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/latex");
+  script.textContent = "\\section{Hello}A formula $x^2$.";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::::
 
-Each `.tex` file can be selected as the entry document. Inline scripts may use `filename` to provide several documents; the first is the initial entry. File imports, project loading, reset, editor controls and console use the shared playground infrastructure.
+### Initial configuration
+
+- To open the compact interface when no mode is specified, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To load a project, set `repository` to the directory path.
+- To load a LaTeX document or project, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### Working with project files
+
+Each `.tex` file can be selected as the entry document. File imports, project loading, reset, editor controls and console use the shared playground infrastructure.
 
 LaTeX renders as HTML with MathJax formulas, interactive components and TikZ figures. This uses the packages and commands supported by `@tp/tp-latex`; it does not run a general-purpose PDF compiler. Use `\input{sections/introduction}` to assemble project files into one document. Paths are relative to the entry document directory, and the `.tex` extension may be omitted. Nested inputs are supported; missing files and circular inputs are reported in the console. Inputs use only files already loaded in the project. Filenames must be literal; macro-generated paths and `\include` are not supported. Commands inside comments, verbatim regions, `\wcScript` and `\rawhtml` remain literal.
 
@@ -87,7 +116,7 @@ import
   import "/path/to/components/latex-playground/latex-playground.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/latex-playground/latex-playground.js";
   ```
@@ -96,36 +125,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit main.tex, then run the project to update the heading and MathJax formula. Reset restores the original source.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-A document in sections
-: Edit the introduction, calculation or conclusion file, then run main.tex to assemble the document with input commands.
-
-A document with a TikZ figure
-: Edit the explanation and the separate TikZ figure, then run main.tex to render both in one document.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/latex-playground/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

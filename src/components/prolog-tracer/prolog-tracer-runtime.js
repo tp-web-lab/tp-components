@@ -1,6 +1,7 @@
 import TraceWorker from "./prolog-tracer-worker.js?worker";
 import { resolutionTree, parseResolutionTrace } from "./resolution-tree.js";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 let nextId = 0;
 export function createTraceRuntime(host, readSource) {
@@ -254,7 +255,7 @@ export function createTraceRuntime(host, readSource) {
 		updateFilename();
 		try {
 			if (host.trace) {
-				const response = await fetch(
+				const response = await fetchSourceFile(
 					resolveComponentSourceUrl(host, host.trace),
 					{ signal: abort.signal },
 				);

@@ -35,7 +35,7 @@ type TestSolitaire = HTMLElement & {
 		pile: number;
 		index: number;
 	} | null;
-	renderBoard(): void;
+	render(): void;
 	draw(): void;
 	moveSelectionToFoundation(pile: number): boolean;
 	moveSelectionToTableau(pile: number): boolean;
@@ -119,7 +119,7 @@ describe("<tp-solitaire>", () => {
 					faceUp: boolean;
 				}>
 			>;
-			renderBoard: () => void;
+			render: () => void;
 		};
 		element.foundations[0] = [
 			{
@@ -132,7 +132,7 @@ describe("<tp-solitaire>", () => {
 			},
 		];
 
-		element.renderBoard();
+		element.render();
 
 		const foundation = element.querySelector(".tp-solitaire-foundation");
 		expect(foundation?.children).toHaveLength(1);
@@ -152,7 +152,7 @@ describe("<tp-solitaire>", () => {
 					faceUp: boolean;
 				}>
 			>;
-			renderBoard: () => void;
+			render: () => void;
 		};
 		element.tableau = [
 			[
@@ -181,7 +181,7 @@ describe("<tp-solitaire>", () => {
 			[],
 			[],
 		];
-		element.renderBoard();
+		element.render();
 		const source = element.querySelector<HTMLElement>(
 			'[data-tableau="0"] .tp-solitaire-card',
 		);
@@ -294,7 +294,7 @@ describe("<tp-solitaire>", () => {
 			},
 		];
 		element.foundations = [[], [], [], []];
-		element.renderBoard();
+		element.render();
 		const ace = element.querySelector<HTMLElement>('[data-source="waste"]');
 		if (ace) element.autoMoveToFoundation(ace);
 		expect(element.foundations[0]).toHaveLength(1);
@@ -311,7 +311,7 @@ describe("<tp-solitaire>", () => {
 				},
 			],
 		];
-		element.renderBoard();
+		element.render();
 		const hidden = element.querySelector<HTMLElement>(
 			'[data-source="tableau"]',
 		);
@@ -339,7 +339,7 @@ describe("<tp-solitaire>", () => {
 			[],
 			[],
 		];
-		element.renderBoard();
+		element.render();
 		const hidden = element.querySelector<HTMLElement>(
 			'[data-source="tableau"]',
 		);
@@ -472,7 +472,7 @@ describe("<tp-solitaire>", () => {
 	it("exercises empty-pile and foundation click targets", () => {
 		const element = createSolitaire() as TestSolitaire;
 		element.tableau = [[], [], [], [], [], [], []];
-		element.renderBoard();
+		element.render();
 		element.querySelector<HTMLElement>(".tp-solitaire-empty-tableau")?.click();
 		element.querySelector<HTMLElement>(".tp-solitaire-foundation")?.click();
 		expect(

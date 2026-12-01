@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-blank" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Assign text and image answers to the blanks in a closed question, then clear or replace them.">
       <tp-fill-blank-question mode="closed">
         <dl>
           <dt>Title</dt><dd>Match the answers</dd>
@@ -23,7 +23,7 @@
       </tp-fill-blank-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/blank/blank.js";
       import "/components/fill-blank/fill-blank.js";

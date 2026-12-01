@@ -33,6 +33,10 @@
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit CodeMirror https://codemirror.net/
  * @summary Code editing and language support.
  */
@@ -42,6 +46,8 @@
  */
 // tp-docgen:dependencies:end
 
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import "../toolbar/toolbar.js";
 import { MergeView } from "@codemirror/merge";
 import type { Extension } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
@@ -50,7 +56,7 @@ import {
 	getLanguageFromFilename,
 } from "../../utilities/code.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpCodeEditor } from "../code-editor/code-editor.js";
 import { loadLanguageSupport } from "../code-editor/language-support.js";
 import "../icon-button/icon-button.js";
@@ -70,6 +76,9 @@ let sequence = 0;
  *
  * @summary Compares and edits two source documents side by side.
  * @tagname tp-diff-code-editor
+ * @cssprop [--tp-diff-code-editor-title-icon-size=1.5em] Size of the diff editor title icon.
+ * @cssprop --tp-diff-code-editor-panel-height Minimum height of the comparison panel before it is measured.
+ * @cssprop --tp-diff-code-editor-max-height Maximum height of the scrollable comparison view.
  * @attr {string} src-left = "" - URL of the left source file.
  * @attr {string} src-right = "" - URL of the right source file.
  * @attr {string} value-left = "" - Left source text, used when src-left is absent.
@@ -108,7 +117,12 @@ let sequence = 0;
  *   </dl>
  * </tp-diff-code-editor>
  */
-export class TpDiffCodeEditor extends TpBase {
+export class TpDiffCodeEditor extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-diff-code-editor-styles",
+		cssText: style,
+	};
+
 	private merge: MergeView | null = null;
 	private root: HTMLElement | null = null;
 	private status: HTMLElement | null = null;
@@ -163,7 +177,6 @@ export class TpDiffCodeEditor extends TpBase {
 	}
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-diff-code-editor-styles", style);
 		this.ensureUI();
 		this.observer = new MutationObserver((records) => {
 			const list = this.querySelector(":scope > dl");
@@ -232,7 +245,7 @@ export class TpDiffCodeEditor extends TpBase {
 			term?.nextElementSibling?.localName === "dd"
 				? term.nextElementSibling
 				: null;
-		const script = dd ? getCodeFromScript(undefined, dd) : null;
+		const script = dd ? getCodeFromScript(undefined, dd, this) : null;
 		let value = script?.value ?? dd?.textContent ?? "";
 		let filename =
 			this.getAttribute(`filename-${side}`) ||
@@ -244,7 +257,7 @@ export class TpDiffCodeEditor extends TpBase {
 		const src = this.getAttribute(`src-${side}`)?.trim();
 		if (src) {
 			const url = resolveComponentSourceUrl(this, src);
-			const response = await fetch(url, { signal });
+			const response = await fetchSourceFile(url, { signal });
 			if (!response.ok)
 				throw Error(`Could not load ${side} source (${response.status}).`);
 			value = await response.text();
@@ -261,6 +274,10 @@ export class TpDiffCodeEditor extends TpBase {
 	}
 	/** Reload both declared sources and establish new reset originals. Errors are reported visibly and by event. */
 	async refresh(): Promise<void> {
+		return this.render();
+	}
+
+	protected override async render(): Promise<void> {
 		const revision = ++this.revision;
 		this.abort?.abort();
 		const abort = new AbortController();
@@ -499,9 +516,10 @@ export class TpDiffCodeEditor extends TpBase {
 		const value = `${height}px`;
 		if (
 			this.root &&
-			this.root.style.getPropertyValue("--tp-diff-panel-height") !== value
+			this.root.style.getPropertyValue("--tp-diff-code-editor-panel-height") !==
+				value
 		) {
-			this.root.style.setProperty("--tp-diff-panel-height", value);
+			this.root.style.setProperty("--tp-diff-code-editor-panel-height", value);
 			this.merge?.a.requestMeasure();
 			this.merge?.b.requestMeasure();
 		}
@@ -532,7 +550,7 @@ export class TpDiffCodeEditor extends TpBase {
 		root.className = "tp-diff-root";
 		this.root = root;
 		root.innerHTML =
-			'<div class="tp-diff-toolbar"><strong><tp-icon name="diff-code-editor" library="components" size="1.5em"></tp-icon> Diff code editor</strong><span class="tp-diff-status" role="status" aria-live="polite"></span><span class="tp-diff-actions"></span><tp-divider orientation="vertical" inline></tp-divider><tp-color></tp-color><tp-theme></tp-theme><tp-fullscreen></tp-fullscreen></div><div class="tp-diff-message" role="alert"></div><div data-diff-editors></div>';
+			'<tp-toolbar class="tp-diff-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Diff editor controls"><strong><tp-icon name="diff-code-editor" library="components" size="var(--tp-diff-code-editor-title-icon-size)"></tp-icon> Diff code editor</strong><span class="tp-diff-status" role="status" aria-live="polite"></span><span class="tp-diff-actions"></span><tp-divider orientation="vertical" inline></tp-divider><tp-color></tp-color><tp-theme></tp-theme><tp-fullscreen></tp-fullscreen></tp-toolbar><div class="tp-diff-message" role="alert"></div><div data-diff-editors></div>';
 		const actions = root.querySelector(".tp-diff-actions");
 		if (!actions) return;
 		if (!this.id) this.id = `tp-diff-code-editor-${++sequence}`;

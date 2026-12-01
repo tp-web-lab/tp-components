@@ -25,6 +25,10 @@
  * @summary Brand color preset controller scoped to the containing element.
  */
 /**
+ * @tp-dependency tp-divider
+ * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
+/**
  * @tp-dependency tp-dropdown
  * @summary Dropdown menu component.
  */
@@ -45,13 +49,20 @@
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit Zod https://zod.dev/
  * @summary Runtime schema validation.
  */
 // tp-docgen:dependencies:end
 
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import "../divider/divider.js";
+import "../toolbar/toolbar.js";
 import { getCodeFromScript } from "../../utilities/code.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./graph-editor.css?inline";
 import "../icon-button/icon-button.js";
 import "../fullscreen/fullscreen.js";
@@ -409,6 +420,10 @@ const ANNOTATION_PALETTE: TpGraphPalette = {
  *
  * @summary Edits and animates domain-specific graphs.
  * @tagname tp-graph-editor
+ * @cssprop [--tp-graph-editor-menu-offset=4px] Distance between the dropdown and its anchor.
+ * @cssprop --tp-graph-editor-node-stroke Outline color of graph nodes.
+ * @cssprop --tp-graph-editor-node-fill Fill color of graph nodes.
+ * @cssprop --tp-graph-editor-edge-color Stroke color of graph edges.
  * @attr {string} src = "" - URL of a tp/graph JSON document loaded at initialization.
  * @attr {boolean} readonly = false - Prevents graph editing while keeping navigation available.
  * @attr {boolean} grid = false - Displays and uses the snapping grid.
@@ -418,22 +433,27 @@ const ANNOTATION_PALETTE: TpGraphPalette = {
  *
  *
  *
- *  @event tp-graph-change Emitted after a recorded graph mutation, JSON edit, undo or redo. reason identifies the operation and graph contains the resulting snapshot.
- * @eventdetail tp-graph-change { reason: string; graph: TpGraphDocument }
- * @event tp-graph-error Emitted when loading src or creating/reconnecting an edge fails. operation identifies the failed action; src is included only for load-src.
- * @eventdetail tp-graph-error { error: unknown; operation: "load-src" | "reconnect-edge" | "add-edge"; src?: string }
- * @event tp-graph-export Emitted after the graph export has been saved; graph contains the exported graph snapshot.
- * @eventdetail tp-graph-export { graph: TpGraphDocument }
- * @event tp-graph-import Emitted after importJSON validates and installs a graph; graph contains the imported snapshot.
- * @eventdetail tp-graph-import { graph: TpGraphDocument }
- * @event tp-graph-selection-change Emitted when the selection is synchronized. id is the primary selection or null, and ids lists all selected element identifiers.
- * @eventdetail tp-graph-selection-change { id: string | null; ids: string[] }
- * @event tp-graph-simulation-step Emitted after a registered simulator step and its transition animation complete; simulator is its registered name and graph is the resulting snapshot.
- * @eventdetail tp-graph-simulation-step { simulator: string; graph: TpGraphDocument }
+ *  @event tp-graph-editor-change Emitted after a recorded graph mutation, JSON edit, undo or redo. reason identifies the operation and graph contains the resulting snapshot.
+ * @eventdetail tp-graph-editor-change { reason: string; graph: TpGraphDocument }
+ * @event tp-graph-editor-error Emitted when loading src or creating/reconnecting an edge fails. operation identifies the failed action; src is included only for load-src.
+ * @eventdetail tp-graph-editor-error { error: unknown; operation: "load-src" | "reconnect-edge" | "add-edge"; src?: string }
+ * @event tp-graph-editor-export Emitted after the graph export has been saved; graph contains the exported graph snapshot.
+ * @eventdetail tp-graph-editor-export { graph: TpGraphDocument }
+ * @event tp-graph-editor-import Emitted after importJSON validates and installs a graph; graph contains the imported snapshot.
+ * @eventdetail tp-graph-editor-import { graph: TpGraphDocument }
+ * @event tp-graph-editor-selection-change Emitted when the selection is synchronized. id is the primary selection or null, and ids lists all selected element identifiers.
+ * @eventdetail tp-graph-editor-selection-change { id: string | null; ids: string[] }
+ * @event tp-graph-editor-simulation-step Emitted after a registered simulator step and its transition animation complete; simulator is its registered name and graph is the resulting snapshot.
+ * @eventdetail tp-graph-editor-simulation-step { simulator: string; graph: TpGraphDocument }
  * @example
  * <tp-graph-editor grid="" grid-size="20" message="Graph message area" src="/docs/components/graph-editor/examples/graph-example.json"></tp-graph-editor>
  */
-export class TpGraphEditor extends TpBase {
+export class TpGraphEditor extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-graph-editor-styles",
+		cssText: style,
+	};
+
 	private toggleAreaSelectionAction: () => void | Promise<void> = () => {};
 
 	private expandPaletteAction: () => void | Promise<void> = () => {};
@@ -448,7 +468,6 @@ export class TpGraphEditor extends TpBase {
 
 	private openFileAction: () => void | Promise<void> = () => {};
 
-	private static readonly styleId = "tp-graph-editor-styles";
 	private static editorCounter = 0;
 	private graphValue = cloneGraph(DEFAULT_GRAPH);
 	private readonly palettes = new Map<string, TpGraphPalette>();
@@ -584,7 +603,6 @@ export class TpGraphEditor extends TpBase {
 			TpGraphEditor.editorCounter += 1;
 			this.id = `tp-graph-editor-${TpGraphEditor.editorCounter}`;
 		}
-		this.ensureGlobalStyle(TpGraphEditor.styleId, style);
 		this.scheduleInitialization();
 	}
 
@@ -623,7 +641,7 @@ export class TpGraphEditor extends TpBase {
 			await this.readInitialGraph();
 		} catch (error) {
 			this.dispatchEvent(
-				new CustomEvent("tp-graph-error", {
+				new CustomEvent("tp-graph-editor-error", {
 					bubbles: true,
 					detail: { error, operation: "load-src", src: this.src },
 				}),
@@ -1010,14 +1028,14 @@ export class TpGraphEditor extends TpBase {
 	}
 
 	/**
-	 * @summary Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement.
+	 * @summary Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement.
 	 */
 	public importJson(source: string): void {
 		const parsed: unknown = JSON.parse(source);
 		this.validateGraph(parsed);
 		this.setGraph(parsed);
 		this.dispatchEvent(
-			new CustomEvent("tp-graph-import", {
+			new CustomEvent("tp-graph-editor-import", {
 				bubbles: true,
 				detail: { graph: this.value },
 			}),
@@ -1296,7 +1314,7 @@ export class TpGraphEditor extends TpBase {
 	}
 
 	/**
-	 * @summary Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator.
+	 * @summary Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator.
 	 */
 	public async step(simulatorName: string): Promise<void> {
 		const simulator = this.simulators.get(simulatorName);
@@ -1305,7 +1323,7 @@ export class TpGraphEditor extends TpBase {
 		const transition = await simulator(this.value);
 		await this.animateTransition(transition);
 		this.dispatchEvent(
-			new CustomEvent("tp-graph-simulation-step", {
+			new CustomEvent("tp-graph-editor-simulation-step", {
 				bubbles: true,
 				detail: { simulator: simulatorName, graph: this.value },
 			}),
@@ -1343,7 +1361,7 @@ export class TpGraphEditor extends TpBase {
 
 	private async readInitialGraph(): Promise<void> {
 		if (this.src !== "") {
-			const response = await fetch(this.src);
+			const response = await fetchSourceFile(this.src, undefined, this);
 			if (!response.ok)
 				throw new Error(
 					`Unable to load graph JSON (${response.status} ${response.statusText}).`,
@@ -1488,7 +1506,7 @@ export class TpGraphEditor extends TpBase {
 		else edge.targetPort = nextPort[edge.sourcePort];
 	}
 
-	private render(): void {
+	protected override render(): void {
 		const currentAccordion = this.querySelector(".tp-graph-palette-accordion");
 		if (currentAccordion)
 			this.paletteOpenIndexes =
@@ -1532,15 +1550,15 @@ export class TpGraphEditor extends TpBase {
 		if (!interfaceElement) return;
 		interfaceElement.innerHTML = `<div class="tp-graph-editor-shell">
       <aside class="tp-graph-palette" aria-label="Shape palette">
-        <div class="tp-graph-palette-controls" role="toolbar" aria-label="Palette sections">
+        <tp-toolbar class="tp-graph-palette-controls tp-toolbar-embedded" role="toolbar" aria-label="Palette sections">
           <tp-icon-button size="xs" name="arrow-expand-vertical" label="Expand all" data-action="palette-expand"></tp-icon-button>
           <tp-icon-button size="xs" name="arrow-collapse-vertical" label="Collapse all" data-action="palette-collapse"></tp-icon-button>
-        </div>
+        </tp-toolbar>
         ${this.renderPalettes(palettes)}
         ${this.renderMinimap()}
       </aside>
       <div class="tp-graph-workspace">
-        <div class="tp-graph-toolbar" role="toolbar" aria-label="Graph tools">
+        <tp-toolbar class="tp-graph-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Graph tools">
           <tp-icon-button size="xs" name="undo" label="Undo" data-action="undo" ${this.undoStack.length === 0 || this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="redo" label="Redo" data-action="redo" ${this.redoStack.length === 0 || this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="select" label="Select area" data-action="select-area" class="${this.selectionMode ? "is-active" : ""}" aria-pressed="${String(this.selectionMode)}"></tp-icon-button>
@@ -1548,12 +1566,12 @@ export class TpGraphEditor extends TpBase {
           <tp-icon-button size="xs" name="content-cut" label="Cut" data-action="cut" ${this.selectedIds.size === 0 || this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="content-paste" label="Paste" data-action="paste" ${this.clipboard === null || this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="text-short" label="Label" data-action="label" ${this.selectedId === null || this.readonly ? "disabled" : ""}></tp-icon-button>
-          <span class="tp-graph-toolbar-separator" aria-hidden="true"></span>
+          <tp-divider orientation="vertical" inline></tp-divider>
           <tp-icon-button size="xs" name="format-title" label="Graph title" data-action="title" ${this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="magnify-minus-outline" label="Zoom out" data-action="zoom-out"></tp-icon-button>
           <tp-icon-button size="xs" name="magnify-plus-outline" label="Zoom in" data-action="zoom-in"></tp-icon-button>
           <tp-icon-button size="xs" name="grid" label="Show or hide grid" data-action="toggle-grid" aria-pressed="${String(this.hasAttribute("grid"))}"></tp-icon-button>
-          <span class="tp-graph-toolbar-separator" aria-hidden="true"></span>
+          <tp-divider orientation="vertical" inline></tp-divider>
           <tp-icon-button size="xs" name="file-upload" label="Import JSON" data-action="import" ${this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="file-download" label="Export JSON" data-action="export"></tp-icon-button>
           <tp-save-image${controllerAnchor} name="image-download" filename="graph" size="xs"></tp-save-image>
@@ -1564,7 +1582,7 @@ export class TpGraphEditor extends TpBase {
           <tp-color${controllerAnchor} preset="${escapeXml(currentColorPreset)}" size="xs"></tp-color>
           <tp-theme${controllerAnchor} mode="${themeMode}" size="xs"></tp-theme>
           <tp-fullscreen${controllerAnchor} size="xs"></tp-fullscreen>
-        </div>
+        </tp-toolbar>
         <div class="tp-graph-canvas-frame">
           ${this.graphValue.title ? `<h2 class="tp-graph-title">${escapeXml(this.graphValue.title)}</h2>` : ""}
           <svg class="tp-graph-canvas" tabindex="0" role="application" aria-label="Graph editor">
@@ -1577,11 +1595,11 @@ export class TpGraphEditor extends TpBase {
             </g>
           </svg>
         </div>
-        <div class="tp-graph-specific-toolbar" role="toolbar" aria-label="Domain tools">
+        <tp-toolbar class="tp-graph-specific-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Domain tools">
           ${specificToolbar}
           <span class="tp-graph-toolbar-spacer"></span>
           <span class="tp-graph-toolbar-message" role="status" aria-live="polite">${escapeXml(this.message)}</span>
-        </div>
+        </tp-toolbar>
       </div>
     </div>`;
 		const results = this.renderResults();
@@ -1702,7 +1720,7 @@ export class TpGraphEditor extends TpBase {
 			this.graphCodeEditor?.removeAttribute("data-dirty");
 			if (status) status.textContent = "";
 			this.dispatchEvent(
-				new CustomEvent("tp-graph-change", {
+				new CustomEvent("tp-graph-editor-change", {
 					bubbles: true,
 					detail: { reason: "edit-json", graph: this.value },
 				}),
@@ -1754,7 +1772,7 @@ export class TpGraphEditor extends TpBase {
 				: "";
 		const button = `<button type="button" ${buttonId === "" ? "" : `id="${escapeXml(buttonId)}"`} draggable="true" data-shape="${escapeXml(shape.type)}" class="${shape.type === this.activeShapeType ? "is-active" : ""}" title="Drag to canvas — ${escapeXml(shape.description ?? shape.label)}">${this.renderPaletteShape(shape)}<span>${escapeXml(shape.label)}</span></button>`;
 		if (shape.type !== TP_GRAPH_COMMENT) return button;
-		const dropdown = `<tp-dropdown class="tp-graph-comment-color-dropdown" anchor="#${escapeXml(CSS.escape(buttonId))}" placement="end" offset="4px" outside-click><ul class="tp-graph-comment-color-grid" role="menu" aria-label="Comment color">${GRAPH_COMMENT_COLORS.map((color) => `<li role="menuitem" tabindex="0" data-comment-palette-color="${color}" aria-label="${color}" title="${color}"><span class="tp-graph-comment-palette-swatch tp-graph-comment-swatch-${color}" aria-hidden="true"></span></li>`).join("")}</ul></tp-dropdown>`;
+		const dropdown = `<tp-dropdown class="tp-graph-comment-color-dropdown" anchor="#${escapeXml(CSS.escape(buttonId))}" placement="end" offset="var(--tp-graph-editor-menu-offset)" outside-click><ul class="tp-graph-comment-color-grid" role="menu" aria-label="Comment color">${GRAPH_COMMENT_COLORS.map((color) => `<li role="menuitem" tabindex="0" data-comment-palette-color="${color}" aria-label="${color}" title="${color}"><span class="tp-graph-comment-palette-swatch tp-graph-comment-swatch-${color}" aria-hidden="true"></span></li>`).join("")}</ul></tp-dropdown>`;
 		return `<div class="tp-graph-palette-comment-control">${button}${dropdown}</div>`;
 	}
 
@@ -3290,7 +3308,7 @@ export class TpGraphEditor extends TpBase {
 		} catch (error) {
 			this.render();
 			this.dispatchEvent(
-				new CustomEvent("tp-graph-error", {
+				new CustomEvent("tp-graph-editor-error", {
 					bubbles: true,
 					detail: { error, operation: "reconnect-edge" },
 				}),
@@ -3327,7 +3345,7 @@ export class TpGraphEditor extends TpBase {
 			);
 		} catch (error) {
 			this.dispatchEvent(
-				new CustomEvent("tp-graph-error", {
+				new CustomEvent("tp-graph-editor-error", {
 					bubbles: true,
 					detail: { error, operation: "add-edge" },
 				}),
@@ -3449,7 +3467,7 @@ export class TpGraphEditor extends TpBase {
 		const blob = new Blob([this.exportJson()], { type: "application/json" });
 		await saveBlob(blob, target);
 		this.dispatchEvent(
-			new CustomEvent("tp-graph-export", {
+			new CustomEvent("tp-graph-editor-export", {
 				bubbles: true,
 				detail: { graph: this.value },
 			}),
@@ -3531,7 +3549,7 @@ export class TpGraphEditor extends TpBase {
 		if (colorLabel) colorLabel.hidden = color === null;
 		if (colorSelect && color !== null) colorSelect.value = color;
 		this.dispatchEvent(
-			new CustomEvent("tp-graph-selection-change", {
+			new CustomEvent("tp-graph-editor-selection-change", {
 				bubbles: true,
 				detail: { id: this.selectedId, ids: [...this.selectedIds] },
 			}),
@@ -3607,7 +3625,7 @@ export class TpGraphEditor extends TpBase {
 		}
 		this.render();
 		this.dispatchEvent(
-			new CustomEvent("tp-graph-change", {
+			new CustomEvent("tp-graph-editor-change", {
 				bubbles: true,
 				detail: { reason, graph: this.value },
 			}),
@@ -3624,7 +3642,7 @@ export class TpGraphEditor extends TpBase {
 		this.selectedIds.clear();
 		this.render();
 		this.dispatchEvent(
-			new CustomEvent("tp-graph-change", {
+			new CustomEvent("tp-graph-editor-change", {
 				bubbles: true,
 				detail: { reason, graph: this.value },
 			}),

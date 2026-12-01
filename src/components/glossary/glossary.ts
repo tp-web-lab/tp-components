@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { TpBase, type TpComponentStyle } from "../base/base.js";
 import style from "./glossary.css?inline";
 /**
  * The custom `<tp-glossary>` element defines a hidden glossary entry for reference tooltips and generated lists.
@@ -23,15 +23,16 @@ import style from "./glossary.css?inline";
  * </div>
  */
 export class TpGlossary extends TpBase {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-glossary-styles",
+		cssText: style,
+	};
+
 	public get ref(): string {
 		return this.getAttribute("ref") ?? "";
 	}
 	public set ref(value: string) {
 		this.setAttribute("ref", value);
-	}
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle("tp-glossary-styles", style);
 	}
 }
 if (!customElements.get("tp-glossary"))

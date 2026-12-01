@@ -1,3 +1,10 @@
+:where(:root) {
+  --tp-notebook-add-icon-size: 1.25rem;
+  --tp-notebook-language-icon-size: 1.25em;
+  --tp-notebook-menu-offset: 4px;
+  --tp-notebook-title-icon-size: 1.75em;
+}
+
 tp-notebook,
 tp-javascript-notebook,
 tp-typescript-notebook,

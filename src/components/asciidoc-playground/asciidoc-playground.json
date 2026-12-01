@@ -66,6 +66,11 @@
       "description": "Returns an independent copy of the current project and its files."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importProject(): Promise<void>",
       "inherited": true,
       "description": "Opens a JSON project chooser and replaces the current project with the selected project."
@@ -172,7 +177,43 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-asciidoc-playground-help-icon-size",
+      "default": "1em",
+      "description": "Size of the language help icon."
+    },
+    {
+      "name": "--tp-asciidoc-playground-sidebar-position",
+      "default": "30%",
+      "description": "Initial file panel width as a percentage of the layout."
+    },
+    {
+      "name": "--tp-asciidoc-playground-workspace-gap",
+      "default": "0.75rem",
+      "description": "Space between workspace panels."
+    },
+    {
+      "name": "--tp-asciidoc-playground-workspace-threshold",
+      "default": "52rem",
+      "description": "Width below which the workspace stacks."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-filesystem-bg",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Background of the playground file browser."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

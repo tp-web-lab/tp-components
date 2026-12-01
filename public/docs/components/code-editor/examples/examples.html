@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-code-editor" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit the sample code and try the editor controls.">
       <tp-code-editor language="javascript" line-numbers="">
         <script type="tp/javascript">
       const greeting = "Hello, tp-components!";
@@ -9,7 +9,7 @@
       </tp-code-editor>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/code-editor/code-editor.js";
 
@@ -31,7 +31,7 @@
       </script>
     </div>
 
-    <div role="example" label="Using an internal script">
+    <div role="example" label="Using an internal script" data-description="Edit code initialized from an embedded script.">
       <tp-code-editor line-numbers="">
             <script type="tp/typescript">
               function f(x: number): string {
@@ -46,7 +46,7 @@
           </script>
     </div>
 
-    <div role="example" label="Read-only code">
+    <div role="example" label="Read-only code" data-description="Select and copy the code while editing is disabled.">
       <tp-code-editor language="javascript" readonly="" line-numbers=""><script type="tp/javascript">const answer = 42;</script></tp-code-editor>
     </div>
   </template>

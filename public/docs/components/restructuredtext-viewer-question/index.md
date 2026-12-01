@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="restructuredtext-viewer-question" library="components" size="1.25em"></tp-icon> reStructuredText viewer question
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-restructuredtext-viewer-question>` element presents and grades exercises based on rendered reStructuredText documents.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-restructuredtext-viewer-question open="" src="/docs/components/markup-viewer-question/examples/emphasis.rst" test="/docs/components/markup-viewer-question/examples/emphasis.test.js">
@@ -24,12 +16,6 @@ The custom `<tp-restructuredtext-viewer-question>` element presents and grades e
 </tp-restructuredtext-viewer-question>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -37,6 +23,80 @@ The custom `<tp-restructuredtext-viewer-question>` element presents and grades e
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-restructuredtext-viewer-question></tp-restructuredtext-viewer-question>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: Use a child script of type `tp/restructuredtext-viewer-question` or `tp/tp-restructuredtext-viewer-question` containing restructuredtext.
+
+external file
+: ```html
+  <tp-restructuredtext-viewer-question src="/docs/components/markup-viewer-question/examples/emphasis.rst"></tp-restructuredtext-viewer-question>
+  ```
+
+Javascript API
+: ```js
+  import "/components/restructuredtext-viewer-question/restructuredtext-viewer-question.js";
+
+  const component = document.createElement("tp-restructuredtext-viewer-question");
+  component.setAttribute("open", "");
+  component.setAttribute("src", "/docs/components/markup-viewer-question/examples/emphasis.rst");
+  component.setAttribute("test", "/docs/components/markup-viewer-question/examples/emphasis.test.js");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "Semantic emphasis";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Prompt";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "Mark Hello with strong emphasis. Open Code to edit, then submit.";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Solution";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  dd3.textContent = "Use the language's strong-emphasis syntax.";
+  dl.append(dd3);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To allow sending AI prompts to the selected provider, add the boolean `ai-api` attribute.
+- To choose an AI provider and model, set `ai-assistant` to a provider name or a `provider/model` pair.
+- To load a saved Markdown explanation, set `ai-explanation-src` to its URL.
+- To enable AI explanations for solutions, set `ai-help` to a supported assistance mode such as `solution`.
+- To choose how blanks accept answers, set `mode` to `opened`, `closed` or `mixed`.
+- To open the question’s input or output panel, set `open` to `input`, `output` or `both`.
+- To display the numerical score in submission feedback, add the boolean `score` attribute.
+- To load the exercise source, set `src` to its URL.
+- To supply a legacy test file, set `test` to its URL.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To expand or collapse the question, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
 
 ### External source (`src`)
 
@@ -79,7 +139,7 @@ import
   import "/path/to/components/restructuredtext-viewer-question/restructuredtext-viewer-question.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/restructuredtext-viewer-question/restructuredtext-viewer-question.js";
   ```
@@ -88,30 +148,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Submit the initial paragraph to see two failures. Use the source editor to mark Hello with strong emphasis, then submit again to pass both DOM tests.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/restructuredtext-viewer-question/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -142,6 +180,10 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-iframe>`](#/components/iframe/index.md) : Controlled iframe component.
 - [`<tp-question>`](#/components/question/index.md) : Base description-list container for question components.
 - [`<tp-restructuredtext-viewer>`](#/components/restructuredtext-viewer/index.md) : Interactive reStructuredText viewer with editable source and parser outputs.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 

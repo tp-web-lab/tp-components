@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-divider" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the horizontal separation between two content groups.">
       <tp-box>
             <p>Primary content group.</p>
             <tp-divider></tp-divider>
@@ -8,7 +8,7 @@
           </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/divider/divider.js";
@@ -37,7 +37,7 @@
       </script>
     </div>
 
-    <div role="example" label="Custom style">
+    <div role="example" label="Custom style" data-description="Inspect a divider with customized visual styling.">
       <style>
             .divider-custom-style tp-divider {
               --tp-divider-color: var(--tp-brand-fill-mid);
@@ -54,7 +54,7 @@
           </tp-box>
     </div>
 
-    <div role="example" label="Dropdown menu">
+    <div role="example" label="Dropdown menu" data-description="Open the dropdown to inspect the divider separating menu actions.">
       <tp-dropdown open="">
             <ul>
               <li>Load</li>

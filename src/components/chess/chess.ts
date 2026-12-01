@@ -1,3 +1,4 @@
+import "../toolbar/toolbar.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/chess
  * @summary Interactive chess positions and endgames with legal moves and random opponents.
@@ -48,6 +49,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit chess.js https://github.com/jhlywa/chess.js
  * @summary Legal chess moves, FEN validation and game-end detection (BSD-2-Clause).
  */
@@ -60,7 +65,7 @@ import {
 	resetGameClock,
 	updateGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
@@ -105,6 +110,8 @@ const names = {
  *
  * @summary Displays chess positions and plays out endgames.
  * @tagname tp-chess
+ * @cssprop [--tp-chess-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-chess-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} position = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" - Piece placement or full FEN. Placement-only input defaults to White to move with no castling or en-passant rights.
  * @attr {string} fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" - Full six-field FEN, synchronized after every move. Takes precedence over position on initial connection.
  * @attr {"black" | "white"} orientation = "white" - Side displayed at the bottom of the board.
@@ -125,7 +132,12 @@ const names = {
  * @example
  * <tp-chess position="8/8/3k4/8/3PK3/8/8/8" draggable-pieces=""></tp-chess>
  */
-export class TpChess extends TpBase {
+export class TpChess extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-chess-style",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return [
 			"position",
@@ -196,7 +208,6 @@ export class TpChess extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-chess-style", style);
 		if (!this.initialized)
 			this.setPosition(
 				this.getAttribute("fen") ??
@@ -515,8 +526,10 @@ export class TpChess extends TpBase {
 	private build(): void {
 		const root = document.createElement("div");
 		root.className = "tp-chess-ui";
-		const toolbar = document.createElement("div");
-		toolbar.className = "tp-chess-toolbar";
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.className = "tp-chess-toolbar tp-toolbar-embedded";
+		toolbar.setAttribute("role", "toolbar");
+		toolbar.setAttribute("aria-label", "Chess controls");
 		toolbar.dataset.helpGroup = "Chess controls";
 		const actions: [string, string, () => unknown][] = [
 			["start", "Start", () => this.start()],
@@ -590,10 +603,11 @@ export class TpChess extends TpBase {
 		const boardColumn = document.createElement("div");
 		boardColumn.className = "tp-chess-board-column";
 		layout.append(boardColumn, this.sidebar);
-		const playback = document.createElement("div");
-		playback.className = "tp-chess-playback";
+		const playback = document.createElement("tp-toolbar");
+		playback.className = "tp-chess-playback tp-toolbar-embedded";
+		playback.setAttribute("placement", "bottom");
 		playback.dataset.helpGroup = "Playback";
-		playback.setAttribute("role", "group");
+		playback.setAttribute("role", "toolbar");
 		playback.setAttribute("aria-label", "Playback controls");
 		const controls: [string, string, string, () => unknown][] = [
 			[
@@ -647,7 +661,7 @@ export class TpChess extends TpBase {
 		});
 		this.render();
 	}
-	private render(): void {
+	protected override render(): void {
 		if (!this.board) return;
 		const focused = this.board.contains(document.activeElement);
 		const files = this.orientation === "white" ? "abcdefgh" : "hgfedcba";

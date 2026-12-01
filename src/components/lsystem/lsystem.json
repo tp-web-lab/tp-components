@@ -1,7 +1,7 @@
 {
   "tagname": "tp-lsystem",
   "classname": "TpLsystem",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders L-system fractals and explores their successive rewriting iterations.",
   "examples": [
     {
@@ -81,6 +81,11 @@
       "description": "Returns the current standalone SVG for export integrations."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "pause(): void",
       "inherited": false,
       "description": "Pauses playback without changing the displayed iteration."
@@ -109,7 +114,18 @@
       "detail": "{ iteration: number; iterations: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

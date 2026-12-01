@@ -10,6 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 import style from "./tooltip.css?inline";
 
@@ -83,6 +84,11 @@ function isCssLength(value: string): boolean {
  * </tp-box>
  */
 export class TpTooltip extends TpOverlayElement {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-tooltip-styles",
+		cssText: style,
+	};
+
 	protected readonly overlayName = "tp-tooltip";
 	protected readonly backdropTagName = "tp-tooltip-backdrop";
 	protected readonly toggleEventName = "tp-tooltip-toggle";
@@ -90,8 +96,6 @@ export class TpTooltip extends TpOverlayElement {
 	protected override get usesTopLayer(): boolean {
 		return true;
 	}
-
-	private static readonly styleId = "tp-tooltip-styles";
 
 	private resizeObserver: ResizeObserver | null = null;
 	private anchorEl: HTMLElement | null = null;
@@ -221,7 +225,6 @@ export class TpTooltip extends TpOverlayElement {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.addEventListener("mouseenter", this.handleTooltipMouseEnter);
 		this.addEventListener("mouseleave", this.handleTooltipMouseLeave);
 		this.addEventListener("focusin", this.handleAnchorFocus);
@@ -299,17 +302,6 @@ export class TpTooltip extends TpOverlayElement {
 	protected override afterOverlayUpdate(): void {
 		this.positionTooltip();
 		this.updateAria();
-	}
-
-	private ensureStyles(): void {
-		if (document.getElementById(TpTooltip.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpTooltip.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	private syncAnchor(): void {

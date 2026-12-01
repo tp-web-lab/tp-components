@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="prose-editor" library="components" size="1.25em"></tp-icon> Prose-editor
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-prose-editor>` element edits rich text with formatting, lists, tables and embedded media.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-prose-editor>
@@ -21,12 +13,6 @@ The custom `<tp-prose-editor>` element edits rich text with formatting, lists, t
   <ul><li>Write a draft</li><li>Review the content</li></ul>
 </tp-prose-editor>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -44,21 +30,78 @@ no content
   <tp-prose-editor></tp-prose-editor>
   ```
 
-`value` attribute
+value attribute
 : ```html
   <tp-prose-editor value="<p>Editable prose</p>"></tp-prose-editor>
   ```
 
-element content
-: ```html
+  When `value` is omitted, child markup supplies the initial document.
+
+  ```html
   <tp-prose-editor><p>Editable prose</p></tp-prose-editor>
   ```
+
+internal script
+: Use a child script of type `tp/prose-editor` or `tp/tp-prose-editor` containing HTML.
 
 external file
 : ```html
   <tp-prose-editor src="./prose.html"></tp-prose-editor>
   ```
+
+Javascript API
+: ```js
+  import "/components/prose-editor/prose-editor.js";
+
+  const component = document.createElement("tp-prose-editor");
+  const h2 = document.createElement("h2");
+  h2.textContent = "A short editable document";
+  component.append(h2);
+  const p = document.createElement("p");
+  p.append("Select a word and use the toolbar to change its ");
+  const strong = document.createElement("strong");
+  strong.textContent = "formatting";
+  p.append(strong);
+  p.append(".");
+  component.append(p);
+  const ul = document.createElement("ul");
+  const li = document.createElement("li");
+  li.textContent = "Write a draft";
+  ul.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "Review the content";
+  ul.append(li2);
+  component.append(ul);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To show a hint when the field is empty, set `placeholder` to the hint text.
+- To prevent the user from editing the prose, add the boolean `readonly` attribute.
+- To load a document into the editor, set `src` to its URL.
+- To supply HTML inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To toggle bold formatting, press <kbd>Mod</kbd>+<kbd>B</kbd>.
+- To toggle italic formatting, press <kbd>Mod</kbd>+<kbd>I</kbd>.
+- To toggle inline code formatting, press <kbd>Mod</kbd>+<kbd>Backtick</kbd>.
+- To undo the last edit, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo the last edit, press <kbd>Mod</kbd>+<kbd>Y</kbd>/<kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.
+- To move to the next table cell, press <kbd>Tab</kbd>.
+- To move to the previous table cell, press <kbd>Shift</kbd>+<kbd>Tab</kbd>.
+- To find the next match in the search field, press <kbd>Enter</kbd>.
+- To find the previous match in the search field, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+- To dismiss search or the open toolbar menu and return to editing, press <kbd>Escape</kbd>.
+- To start another definition pair after its description or split the current list item, press <kbd>Enter</kbd> in the editor.
 
 ### Configuration
 
@@ -91,7 +134,7 @@ import
   import "/path/to/components/prose-editor/prose-editor.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/prose-editor/prose-editor.js";
   ```
@@ -100,30 +143,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit the document and use the toolbar to format the selected text.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/prose-editor/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -219,6 +240,10 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-symbol-picker>`](#/components/symbol-picker/index.md) : HTML named-character symbol picker.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures. |
 
 ### External
 

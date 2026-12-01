@@ -1,7 +1,7 @@
 {
   "tagname": "tp-datefield",
   "classname": "TpDatefield",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Collects a date within optional limits.",
   "examples": [
     {
@@ -141,7 +141,7 @@
     {
       "name": "clear(): void",
       "inherited": false,
-      "description": "Clears the selected date and emits `input`, `change`, and `tp-clear`."
+      "description": "Clears the selected date and emits `input`, `change`, and `tp-datefield-clear`."
     },
     {
       "name": "focus(options?: FocusOptions): void",
@@ -152,6 +152,11 @@
       "name": "getValue(): string",
       "inherited": false,
       "description": "Return the current value for clipboard actions."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "showPicker(): void",
@@ -173,13 +178,23 @@
       "detail": "void"
     },
     {
-      "name": "tp-clear",
+      "name": "tp-datefield-clear",
       "emitted": true,
       "description": "Emitted after the embedded button clears the value.",
       "detail": "void"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-datefield-background",
       "default": "var(--tp-paper-color)",

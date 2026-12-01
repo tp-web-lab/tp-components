@@ -12,7 +12,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./accordion.css?inline";
 
 export type TpAccordionAppearance = "default" | "outlined" | "filled";
@@ -93,11 +93,11 @@ let instanceCount = 0;
  *     </dl>
  *     </tp-accordion>
  */
-export class TpAccordion extends TpBase {
-	/**
-	 * Global style element ID injected once in `document.head`.
-	 */
-	private static readonly accordionStyleId = "tp-accordion-styles";
+export class TpAccordion extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-accordion-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Unique ID assigned to this accordion instance.
@@ -182,10 +182,9 @@ export class TpAccordion extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpAccordion.accordionStyleId, style);
 		this.ensureInstanceId();
 		this.ensureDl();
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -197,7 +196,7 @@ export class TpAccordion extends TpBase {
 		}
 
 		this.ensureDl();
-		this.update();
+		this.render();
 	}
 
 	/**
@@ -306,7 +305,7 @@ export class TpAccordion extends TpBase {
 	/**
 	 * Recomputes ARIA roles, states, IDs, handlers, and panel visibility.
 	 */
-	private update(): void {
+	protected override render(): void {
 		if (this.dlEl === null) {
 			return;
 		}

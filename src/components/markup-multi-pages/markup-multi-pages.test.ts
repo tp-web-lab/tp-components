@@ -814,6 +814,28 @@ describe("<tp-markup-multi-pages>", () => {
 			"createPageNavigation",
 			"/docs/two.md",
 		);
+		for (const [href, directions] of [
+			["/docs/one.md", [null, "top", "next"]],
+			["/docs/two.md", ["previous", "top", "next"]],
+			["/docs/three.md", ["previous", "top", null]],
+		] as const) {
+			const footer = invoke<HTMLElement>(element, "createPageNavigation", href);
+			expect(Array.from(footer.children, (child) => child.localName)).toEqual(
+				directions.filter(Boolean).map(() => "tp-button"),
+			);
+			document.body.append(footer);
+			expect(
+				["start", "center", "end"].map(
+					(section) =>
+						footer
+							.querySelector(
+								`:scope > [data-toolbar-${section}] > tp-button[section="${section}"]`,
+							)
+							?.getAttribute("data-direction") ?? null,
+				),
+			).toEqual(directions);
+			footer.remove();
+		}
 		expect(
 			navigation.querySelector('tp-button[data-direction="previous"]')
 				?.textContent,
@@ -824,14 +846,6 @@ describe("<tp-markup-multi-pages>", () => {
 		expect(
 			navigation.querySelector('tp-button[data-direction="next"]')?.textContent,
 		).toContain("Three");
-		expect(
-			invoke<HTMLElement>(
-				element,
-				"createPageNavigationLink",
-				null,
-				"next",
-			).getAttribute("aria-hidden"),
-		).toBe("true");
 	});
 
 	it("renders all source formats and default not-found variants", async () => {
@@ -908,7 +922,7 @@ describe("<tp-markup-multi-pages>", () => {
 		const toggleSourceMode = vi.fn(async () => {});
 		setInternal(element, "goToCover", goToCover);
 		setInternal(element, "toggleSourceMode", toggleSourceMode);
-		invoke<void>(element, "renderShell");
+		invoke<void>(element, "render");
 
 		element.querySelector<HTMLElement>('[data-action="home"]')?.click();
 		element.querySelector<HTMLElement>('[data-action="menu"]')?.click();
@@ -1029,7 +1043,9 @@ describe("<tp-markup-multi-pages>", () => {
 		]);
 
 		invoke<void>(element, "renderPageNavigation", "/docs/two.md");
-		expect(content.querySelector("nav")).not.toBeNull();
+		expect(
+			content.querySelector('tp-toolbar[role="navigation"]'),
+		).not.toBeNull();
 
 		const viewer = document.createElement("tp-markdown");
 		const output = document.createElement("div");
@@ -1037,21 +1053,25 @@ describe("<tp-markup-multi-pages>", () => {
 		viewer.append(output);
 		content.replaceChildren(viewer);
 		invoke<void>(element, "renderPageNavigation", "/docs/two.md");
-		expect(output.querySelector("nav")).toBeNull();
+		expect(output.querySelector('tp-toolbar[role="navigation"]')).toBeNull();
 		viewer.dispatchEvent(new CustomEvent("tp-markdown-rendered"));
-		expect(output.querySelector("nav")).not.toBeNull();
+		expect(
+			output.querySelector('tp-toolbar[role="navigation"]'),
+		).not.toBeNull();
 
 		viewer.setAttribute("data-tp-markdown-rendered", "");
 		invoke<void>(element, "renderPageNavigation", "/docs/two.md");
-		expect(output.querySelector("nav")).not.toBeNull();
+		expect(
+			output.querySelector('tp-toolbar[role="navigation"]'),
+		).not.toBeNull();
 		invoke<void>(
 			element,
 			"appendPageNavigationToMultiPages",
 			viewer,
-			document.createElement("nav"),
+			document.createElement("tp-toolbar"),
 			"html",
 		);
-		expect(viewer.lastElementChild?.tagName).toBe("NAV");
+		expect(viewer.lastElementChild?.tagName).toBe("TP-TOOLBAR");
 	});
 
 	it("scrolls to encoded fragments before and after renderer completion", () => {

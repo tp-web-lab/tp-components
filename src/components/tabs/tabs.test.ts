@@ -576,6 +576,7 @@ it("uses CSS lengths for close icons in authored and added tabs", () => {
 	tabs.addTab("second", "Second");
 	const icons = tabs.querySelectorAll("[data-tp-tab-close]");
 	expect(icons).toHaveLength(2);
-	for (const icon of icons) expect(icon.getAttribute("size")).toBe("0.75em");
+	for (const icon of icons)
+		expect(icon.getAttribute("size")).toBe("var(--tp-tabs-close-icon-size)");
 	tabs.remove();
 });

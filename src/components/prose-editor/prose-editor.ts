@@ -1,6 +1,8 @@
 import { reportToolLoaded } from "@tp/tp-utilities";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { htmlToMarkup } from "../../utilities/markup-conversion.js";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/prose-editor
  * @summary ProseMirror-based rich text editor component.
@@ -147,7 +149,7 @@ import {
 	updateColumnsOnResize,
 } from "prosemirror-tables";
 import { EditorView, type NodeView } from "prosemirror-view";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../checkbox-list/checkbox-list.js";
 import { renderAsciidocInto } from "../asciidoc/asciidoc.js";
 import "../code-editor/code-editor.js";
@@ -1374,6 +1376,8 @@ function normalizeMarkdownBlockViewMode(value: unknown): MarkdownBlockViewMode {
  *
  * @summary Edits rich text with formatting, lists, tables and embedded media.
  * @tagname tp-prose-editor
+ * @cssprop [--tp-prose-editor-menu-offset=4px] Distance between the dropdown and its anchor.
+ * @cssprop --tp-icon-size Size of the icon inside the control.
  * @attr {string} placeholder = "Type your prose..." - Text displayed while the editor is empty.
  * @attr {boolean} readonly = false - Prevents the user from editing the prose.
  * @attr {string} src = "" - URL of an external document loaded into the editor.
@@ -1390,10 +1394,14 @@ function normalizeMarkdownBlockViewMode(value: unknown): MarkdownBlockViewMode {
  *   <ul><li>Write a draft</li><li>Review the content</li></ul>
  * </tp-prose-editor>
  */
-export class TpProseEditor extends TpBase {
+export class TpProseEditor extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-prose-editor-styles",
+		cssText: style,
+	};
+
 	private toggleToolbarAction: () => void | Promise<void> = () => {};
 
-	private static readonly styleId = "tp-prose-editor-styles";
 	private static nextId = 0;
 
 	private editorView: EditorView | null = null;
@@ -1437,7 +1445,7 @@ export class TpProseEditor extends TpBase {
 
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"placeholder",
 			"readonly",
 			"src",
@@ -1484,13 +1492,15 @@ export class TpProseEditor extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpProseEditor.styleId, style);
 
 		if (this.editorView !== null) {
 			return;
 		}
 
-		this.initialHTML = this.getAttribute("value") ?? this.innerHTML.trim();
+		this.initialHTML =
+			this.getAttribute("value") ??
+			this.querySelector(componentScriptSelector(this))?.textContent ??
+			this.innerHTML.trim();
 		this.render();
 		this.createEditor(this.initialHTML);
 		if (this.src.trim() !== "") {
@@ -1739,7 +1749,7 @@ export class TpProseEditor extends TpBase {
 		return this.findSearchMatch(value, "previous");
 	}
 
-	private render(): void {
+	protected override render(): void {
 		this.replaceChildren();
 
 		if (this.id.trim() === "") {
@@ -1820,7 +1830,7 @@ export class TpProseEditor extends TpBase {
 		toolbar.innerHTML = `
       <tp-icon-button section="start" name="menu" label="${this.hasAttribute("data-toolbar-collapsed") ? "Restore toolbar" : "Minimize toolbar"}" data-toolbar-toggle aria-expanded="${!this.hasAttribute("data-toolbar-collapsed")}" data-help-description="Minimize or restore all editing tools."></tp-icon-button>
       <tp-icon-button section="start" id="${this.fileButtonId}" name="file" label="Files" data-command="files" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-file-dropdown anchor="#${this.fileButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-file-dropdown anchor="#${this.fileButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-file-menu>
           <ul>
             <li>${menuLabel("file-import", "Import")}<ul>
@@ -1839,7 +1849,7 @@ export class TpProseEditor extends TpBase {
       <input section="start" type="file" accept="audio/*" data-tp-prose-editor-audio-file hidden />
       <span section="start" data-tp-prose-editor-separator aria-hidden="true"></span>
       <tp-icon-button section="start" id="${this.typeButtonId}" name="format-title" label="Types" data-command="types" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-type-dropdown anchor="#${this.typeButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-type-dropdown anchor="#${this.typeButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="type">
           <ul>
             ${menuItem("paragraph", "Paragraph", 'data-menu-command="format-text"')}
@@ -1862,7 +1872,7 @@ export class TpProseEditor extends TpBase {
       </tp-dropdown>
       <span section="start" data-tp-prose-editor-separator aria-hidden="true"></span>
       <tp-icon-button section="start" id="${this.formatButtonId}" name="letter-f" label="Format" data-command="format" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-format-dropdown anchor="#${this.formatButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-format-dropdown anchor="#${this.formatButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="format">
           <ul>
             ${menuItem("format-bold", "Bold", 'data-menu-command="format-bold"')}
@@ -1878,7 +1888,7 @@ export class TpProseEditor extends TpBase {
         </tp-menu>
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.listButtonId}" name="list-down" label="List" data-command="list" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-list-dropdown anchor="#${this.listButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-list-dropdown anchor="#${this.listButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="list">
           <ul>
             ${menuItem("format-list-bulleted", "Unordered list", 'data-menu-command="format-list-bulleted"')}
@@ -1888,7 +1898,7 @@ export class TpProseEditor extends TpBase {
         </tp-menu>
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.tableButtonId}" name="table" label="Table" data-command="insert-table" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-table-dropdown anchor="#${this.tableButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-table-dropdown anchor="#${this.tableButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-table-menu>
           <ul>
             <li data-table-picker>
@@ -1915,7 +1925,7 @@ export class TpProseEditor extends TpBase {
         </tp-menu>
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.mediaButtonId}" name="multimedia" label="Medias" data-command="media" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-media-dropdown anchor="#${this.mediaButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-media-dropdown anchor="#${this.mediaButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="media">
           <ul>
             ${menuItem("image-plus", "Image", 'data-menu-command="insert-image"')}
@@ -1925,15 +1935,15 @@ export class TpProseEditor extends TpBase {
         </tp-menu>
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.id}-emoji-picker-button" name="emoticon-happy-outline" label="Emoji" data-command="emoji-picker" aria-haspopup="dialog" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-emoji-picker-dropdown anchor="#${this.id}-emoji-picker-button" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-emoji-picker-dropdown anchor="#${this.id}-emoji-picker-button" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-emoji-picker compact filter="face"></tp-emoji-picker>
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.id}-icon-picker-button" name="shapes" label="Icon" data-command="icon-picker" aria-haspopup="dialog" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-icon-picker-dropdown anchor="#${this.id}-icon-picker-button" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-icon-picker-dropdown anchor="#${this.id}-icon-picker-button" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-icon-picker compact copy="tp-icon"></tp-icon-picker>
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.id}-symbol-picker-button" name="symbol" label="Symbol" data-command="symbol-picker" aria-haspopup="dialog" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="start" data-tp-prose-editor-symbol-picker-dropdown anchor="#${this.id}-symbol-picker-button" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="start" data-tp-prose-editor-symbol-picker-dropdown anchor="#${this.id}-symbol-picker-button" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-symbol-picker compact></tp-symbol-picker>
       </tp-dropdown>
       <span section="center" data-tp-prose-editor-separator data-tp-prose-editor-center-boundary="start" aria-hidden="true"></span>
@@ -1947,7 +1957,7 @@ export class TpProseEditor extends TpBase {
       <span section="center" data-tp-prose-editor-separator aria-hidden="true"></span>
       <tp-icon-button section="center" name="format-clear" label="Clear formatting" data-command="format-clear"></tp-icon-button>
       <tp-icon-button section="center" id="${this.htmlButtonId}" name="language-html" label="HTML" data-command="html" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown section="center" data-tp-prose-editor-html-dropdown anchor="#${this.htmlButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown section="center" data-tp-prose-editor-html-dropdown anchor="#${this.htmlButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="html">
           <ul>
             ${menuItem("application-edit-outline", "Editor", 'data-html-action="editor"')}
@@ -2361,7 +2371,9 @@ export class TpProseEditor extends TpBase {
 
 		try {
 			const sourceUrl = this.resolveSourceUrl(rawSrc);
-			const response = await fetch(sourceUrl.href, { cache: "no-store" });
+			const response = await fetchSourceFile(sourceUrl.href, {
+				cache: "no-store",
+			});
 
 			if (!response.ok) {
 				throw new Error(
@@ -2948,7 +2960,10 @@ export class TpProseEditor extends TpBase {
 	): NodeView {
 		let currentNode = node;
 		const dom = document.createElement("div");
-		const toolbar = document.createElement("div");
+		const toolbar = document.createElement("tp-toolbar");
+		toolbar.classList.add("tp-toolbar-embedded");
+		toolbar.setAttribute("role", "toolbar");
+		toolbar.setAttribute("aria-label", "Code block controls");
 		const fileButtonId = this.createToolbarId("code-file");
 		const languageButtonId = this.createToolbarId("code-language");
 		const editor = document.createElement(
@@ -2963,7 +2978,7 @@ export class TpProseEditor extends TpBase {
 		toolbar.dataset.tpProseEditorCodeBlockToolbar = "";
 		toolbar.innerHTML = `
       <tp-icon-button id="${fileButtonId}" name="file" label="Code file" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown data-tp-prose-editor-code-file-dropdown anchor="#${fileButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown data-tp-prose-editor-code-file-dropdown anchor="#${fileButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-code-menu>
           <ul>
             <li data-code-file-action="load"><span data-tp-prose-editor-menu-label><tp-icon name="file-download" aria-hidden="true"></tp-icon><span>Load</span></span></li>
@@ -2973,7 +2988,7 @@ export class TpProseEditor extends TpBase {
         </tp-menu>
       </tp-dropdown>
       <tp-icon-button id="${languageButtonId}" name="code" label="Code language" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-      <tp-dropdown data-tp-prose-editor-code-language-dropdown anchor="#${languageButtonId}" placement="bottom" offset="4px" outside-click>
+      <tp-dropdown data-tp-prose-editor-code-language-dropdown anchor="#${languageButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-code-menu>
           <ul>${languageItems}</ul>
         </tp-menu>

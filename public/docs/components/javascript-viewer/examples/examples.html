@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-javascript-viewer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the rendered output of the supplied javascript example and open the source panel to compare it with the code.">
       <tp-javascript-viewer src="/docs/components/_shared/intro-projects/javascript.json"></tp-javascript-viewer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/javascript/javascript.js";
       import "/components/javascript-viewer/javascript-viewer.js";
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="src">
+    <div role="example" label="src" data-description="Inspect the output produced by loading the external source file.">
       <tp-javascript-viewer src="/docs/components/javascript-viewer/examples/example.json"></tp-javascript-viewer>
     </div>
 
-    <div role="example" label="script">
+    <div role="example" label="script" data-description="Inspect the output produced from the embedded source script.">
       <tp-javascript-viewer>
             <script type="tp/javascript">
               const app = document.querySelector('#app');
@@ -37,7 +37,7 @@
           </tp-javascript-viewer>
     </div>
 
-    <div role="example" label="error">
+    <div role="example" label="error" data-description="Run the intentionally failing example and inspect the reported error.">
       <tp-javascript-viewer>
             <script type="tp/javascript">
               console.error(new Error('Intentional JavaScript error'));
@@ -45,11 +45,11 @@
           </tp-javascript-viewer>
     </div>
 
-    <div role="example" label="Single source file">
+    <div role="example" label="Single source file" data-description="Load the standalone javascript file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.">
       <tp-javascript-viewer src="/docs/components/_shared/single-source/example.js"></tp-javascript-viewer>
     </div>
 
-    <div role="example" label="Compare presentation modes">
+    <div role="example" label="Compare presentation modes" data-description="Run the message and intentional error to open the console automatically. Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Enter&lt;/kbd> (Return) from the editor to update only that viewer.">
       <section>
       <h3>mode="default" — Standard controls</h3>
       <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>

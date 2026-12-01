@@ -14,7 +14,7 @@
 import { imports } from './component-doc-imports.mjs';
 import { componentUsage } from './component-doc-usage.mjs';
 import { exampleFile, markupExample } from './component-basic-examples.mjs';
-import { EXAMPLE_TABS_FENCE } from './component-example-tabs.mjs';
+import { exampleConverter } from './component-example-tabs.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -203,7 +203,7 @@ for (const [directory, [title, intro, example, guidance]] of Object.entries(comp
   const className = manifest.classname;
   const markdown = `# ${title}
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all></tp-toc>
 
 ${intro}
 
@@ -215,19 +215,7 @@ ${componentUsage(directory, `${guidance}\n\n\`\`\`html\n${example}\n\`\`\``)}
 
 ## Examples
 
-${EXAMPLE_TABS_FENCE} tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-${EXAMPLE_TABS_FENCE}
+${exampleConverter(directory)}
 
 ## Programming
 

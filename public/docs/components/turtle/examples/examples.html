@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-turtle" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the drawing produced by the supplied turtle instructions.">
       <tp-turtle width="420" height="220" label="A square">
           <script type="tp/turtle">
             turtle x=0 y=0 heading=0 speed=6
@@ -15,7 +15,7 @@
         </tp-turtle>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/turtle/turtle.js";
 
@@ -36,6 +36,110 @@
 
       document.body.append(example);
       </script>
+    </div>
+
+    <div role="example" label="Dashed line" data-description="Follow six strokes separated by gaps. Each iteration draws with forward and skips the gap with move.">
+      <tp-turtle width="420" height="220" label="Dashed line">
+        <script type="tp/turtle">
+          turtle color=navy shape=none
+          repeat(6) {
+            forward 12
+            move 6
+          }
+        </script>
+      </tp-turtle>
+    </div>
+
+    <div role="example" label="Olympic flag" data-description="Press Replay to see each of the six turtles take one step per round. The white turtle paints the fabric over the gray grid while the five colored turtles draw their rings on a higher layer.">
+      <tp-turtle width="480" height="280" label="Olympic flag">
+        <script type="tp/turtle">
+          grid background=var(--tp-neutral-100) color=var(--tp-neutral-200)
+          # One white pen for the fabric and five pens in Olympic ring order.
+          turtle name=flag x=-200 y=-100 heading=0.47745 z-index=0 color=white strokeWidth=10 shape=none speed=10
+          turtle name=blue z-index=1 x=-82 y=-58 color=rgb(0,129,200) strokeWidth=5 shape=none
+          turtle name=black z-index=1 x=0 y=-58 color=black strokeWidth=5 shape=none
+          turtle name=red z-index=1 x=82 y=-58 color=rgb(238,51,78) strokeWidth=5 shape=none
+          turtle name=yellow z-index=1 x=-41 y=-21 color=rgb(252,177,49) strokeWidth=5 shape=none
+          turtle name=green z-index=1 x=41 y=-21 color=rgb(0,166,81) strokeWidth=5 shape=none
+
+          define ringStep(pen) {
+            use pen
+            forward 3.77
+            left 6
+          }
+
+          # Each round paints a white stripe and one segment of every ring.
+          define round(turn) {
+            use flag
+            forward 400.014
+            left turn
+            call ringStep(blue)
+            call ringStep(black)
+            call ringStep(red)
+            call ringStep(yellow)
+            call ringStep(green)
+          }
+          repeat(30) {
+            call round(179.0451)
+            call round(-179.0451)
+          }
+        </script>
+      </tp-turtle>
+    </div>
+
+    <div role="example" label="Polygon rosette" data-description="Trace a ring of eight triangles. A macro takes the side count and length, and an outer loop turns the turtle between polygons.">
+      <tp-turtle width="420" height="220" label="Polygon rosette">
+        <script type="tp/turtle">
+          define polygon(sides, length) {
+            repeat(sides) {
+              forward length
+              right 360/sides
+            }
+          }
+          turtle color=purple shape=none
+          repeat(8) {
+            call polygon(3, 40)
+            right 45
+          }
+        </script>
+      </tp-turtle>
+    </div>
+
+    <div role="example" label="Recursive square spiral" data-description="Follow the spiral from the outside in as each call draws a shorter side and turns 90 degrees. With one side left, the macro finishes the drawing and stops calling itself.">
+      <tp-turtle width="420" height="220" label="Recursive square spiral">
+        <script type="tp/turtle">
+          define spiral(count, length) {
+            forward length
+            right 90
+            if(count-1, call spiral(count-1, (length)*0.8), move 0)
+          }
+          turtle color=teal shape=none
+          call spiral(8, 80)
+        </script>
+      </tp-turtle>
+    </div>
+
+    <div role="example" label="Recursive tree" data-description="Follow a trunk splitting into pairs of shorter branches. Each fork restores the turtle’s position and heading before drawing its sibling.">
+      <tp-turtle width="420" height="220" label="Recursive tree">
+        <script type="tp/turtle">
+          define tree(depth, length) {
+            forward length
+            if(depth, call fork(depth, length), move 0)
+          }
+          define fork(depth, length) {
+            push
+            left 30
+            call tree(depth-1, (length)*0.7)
+            pop
+            push
+            right 30
+            call tree(depth-1, (length)*0.7)
+            pop
+          }
+          turtle heading=-90 color=seagreen shape=none
+          call tree(4, 60)
+        </script>
+      </tp-turtle>
     </div>
   </template>
 </tp-html-viewer>

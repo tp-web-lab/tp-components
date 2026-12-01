@@ -10,6 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 import style from "./modal.css?inline";
 
@@ -50,11 +51,15 @@ import style from "./modal.css?inline";
  * </tp-box>
  */
 export class TpModal extends TpOverlayElement {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-modal-styles",
+		cssText: style,
+	};
+
 	protected readonly overlayName = "tp-modal";
 	protected readonly backdropTagName = "tp-modal-backdrop";
 	protected readonly toggleEventName = "tp-modal-toggle";
 
-	private static readonly styleId = "tp-modal-styles";
 	private previouslyFocusedElement: HTMLElement | null = null;
 	private readonly inertedElements = new Map<HTMLElement, boolean>();
 	private modalStateInitialized = false;
@@ -178,7 +183,6 @@ export class TpModal extends TpOverlayElement {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		if (!this.hasAttribute("role")) {
 			this.setAttribute("role", "dialog");
 		}
@@ -345,17 +349,6 @@ export class TpModal extends TpOverlayElement {
 			this.removeAttribute("tabindex");
 			this.temporaryTabIndex = false;
 		}
-	}
-
-	private ensureStyles(): void {
-		if (document.getElementById(TpModal.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpModal.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 }
 

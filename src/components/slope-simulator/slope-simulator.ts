@@ -17,6 +17,10 @@
  * @summary CodeMirror-based code editor component.
  */
 /**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
+ */
+/**
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
@@ -28,8 +32,14 @@
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
+import "../toolbar/toolbar.js";
+import "../dropdown/dropdown.js";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
 import {
 	type NormalizedProfile,
@@ -39,7 +49,7 @@ import {
 
 export type { TpSlopeProfile, TpSlopeProfiles } from "./profiles.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../numberfield/numberfield.js";
 import "../radio-list/radio-list.js";
 import "../button/button.js";
@@ -74,7 +84,17 @@ import style from "./slope-simulator.css?inline";
  * @example
  * <tp-slope-simulator></tp-slope-simulator>
  */
-export class TpSlopeSimulator extends TpBase {
+export class TpSlopeSimulator extends TpRenderable {
+	protected override render(): void {
+		this.update(0);
+		this.update(1);
+	}
+
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-slope-simulator-style",
+		cssText: style,
+	};
+
 	private ui?: HTMLDivElement;
 	private source = new TpDeclarativeTextSource(this, {
 		scriptTypes: ["tp/slope-simulator"],
@@ -92,7 +112,7 @@ export class TpSlopeSimulator extends TpBase {
 	private abort?: AbortController;
 	private programmatic = false;
 	public static get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "src", "speed-base"];
+		return [...TpRenderable.observedAttributes, "src", "speed-base"];
 	}
 	/** External JSON source. Empty src restores inline profiles or defaults. */
 	public get src(): string {
@@ -117,8 +137,7 @@ export class TpSlopeSimulator extends TpBase {
 		value: string | null,
 	): void {
 		if (name === "speed-base" && old !== value) {
-			this.update(0);
-			this.update(1);
+			this.render();
 		}
 		if (name === "src" && old !== value && this.isConnected && this.ui) {
 			this.programmatic = false;
@@ -193,8 +212,7 @@ export class TpSlopeSimulator extends TpBase {
 			alert.textContent = "";
 			alert.hidden = true;
 		}
-		this.update(0);
-		this.update(1);
+		this.render();
 	}
 	private refreshChoices(): void {
 		const old = this.ui?.querySelector("[data-profile-choices]");
@@ -267,8 +285,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 			this.directions[1] = 1;
 			this.refreshChoices();
 			this.syncEditor();
-			this.update(0);
-			this.update(1);
+			this.render();
 			const alert = this.ui?.querySelector<HTMLElement>("[data-source-error]");
 			if (alert) {
 				alert.textContent = "";
@@ -374,7 +391,6 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 	private drag?: { id: number; x: number; track: number; target: HTMLElement };
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-slope-simulator-style", style);
 		this.source.capture();
 		if (this.ui) {
 			if (!this.programmatic) this.watchSource();
@@ -394,7 +410,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
    <details class="tp-slope-editor-details">
    <summary>Profile code</summary>
    <p>Point: [distance in km, height in m], −20% ≤ slope ≤ +20%.</p>
-   <div class="tp-slope-editor-actions"><div class="tp-slope-file-menu"><tp-icon-button id="${this.fileId}" name="file-outline" label="Profile files (.json)" aria-haspopup="menu" data-profile-files></tp-icon-button><tp-dropdown anchor="#${this.fileId}" outside-click data-profile-menu><ul><li data-profile-file="load">Load (.json)</li><li data-profile-file="save">Save (.json)</li><li data-profile-file="save-as">Save as (.json)</li></ul></tp-dropdown></div><tp-icon-button library="tp" name="keyboard-f1" label="F1 — Toggle editor toolbar" title="Toggle editor toolbar (F1)" data-profile-toolbar></tp-icon-button><tp-icon-button name="refresh" label="Restore original profile" data-profile-reset></tp-icon-button><tp-icon-button name="play" label="Apply profile" data-profile-play></tp-icon-button></div>
+   <tp-toolbar class="tp-slope-editor-actions tp-toolbar-embedded" role="toolbar" aria-label="Profile editor controls"><div class="tp-slope-file-menu"><tp-icon-button id="${this.fileId}" name="file-outline" label="Profile files (.json)" aria-haspopup="menu" data-profile-files></tp-icon-button><tp-dropdown anchor="#${this.fileId}" outside-click data-profile-menu><ul><li data-profile-file="load">Load (.json)</li><li data-profile-file="save">Save (.json)</li><li data-profile-file="save-as">Save as (.json)</li></ul></tp-dropdown></div><tp-icon-button library="tp" name="keyboard-f1" label="F1 — Toggle editor toolbar" title="Toggle editor toolbar (F1)" data-profile-toolbar></tp-icon-button><tp-icon-button name="refresh" label="Restore original profile" data-profile-reset></tp-icon-button><tp-icon-button name="play" label="Apply profile" data-profile-play></tp-icon-button></tp-toolbar>
    <tp-code-editor language="json" line-numbers word-wrap aria-label="Cycling stage profile JSON"></tp-code-editor>
    </details>
    </section>`;
@@ -414,16 +430,14 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 				Number(this.ui?.querySelector("tp-radio-list")?.value ?? 1) - 1;
 			this.positions[1] = 0.1;
 			this.directions[1] = 1;
-			this.update(0);
-			this.update(1);
+			this.render();
 			this.syncEditor();
 		});
 		this.ui.addEventListener("click", (event) => {
 			const target = event.target as Element;
 			if (target.closest("[data-profile-grid]")) {
 				this.gridVisible = !this.gridVisible;
-				this.update(0);
-				this.update(1);
+				this.render();
 				return;
 			}
 			if (target.closest("[data-profile-files]")) {
@@ -703,8 +717,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 	/** Shows or hides distance and elevation grid lines. */
 	toggleGrid(): void {
 		this.gridVisible = !this.gridVisible;
-		this.update(0);
-		this.update(1);
+		this.render();
 	}
 
 	/** Restores the original profile in the editor. */

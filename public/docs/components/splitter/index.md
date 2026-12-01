@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="splitter" library="components" size="1.25em"></tp-icon> Splitter
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-splitter>` element divides content into two resizable panels.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-splitter position="40%">
@@ -23,12 +15,6 @@ The custom `<tp-splitter>` element divides content into two resizable panels.
 </tp-splitter>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -36,6 +22,77 @@ The custom `<tp-splitter>` element divides content into two resizable panels.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-splitter></tp-splitter>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/splitter/splitter.js";
+  import "/components/box/box.js";
+
+  const component = document.createElement("tp-splitter");
+  component.setAttribute("position", "40%");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "start";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  const box = document.createElement("tp-box");
+  box.textContent = "Drag the divider to resize this panel.";
+  dd.append(box);
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "end";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  const box2 = document.createElement("tp-box");
+  box2.textContent = "This panel uses the remaining space.";
+  dd2.append(box2);
+  dl.append(dd2);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the split direction, set `axis` to `horizontal` or `vertical`.
+- To choose the initial divider position, set `position` to a percentage such as `40%`.
+- To persist the position between visits, set `storage-key` to a local storage key.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To set the minimum split position, press <kbd>Home</kbd> on the separator.
+- To set the maximum split position, press <kbd>End</kbd> on the separator.
+- To move the divider left by 1 percentage point, press <kbd>ArrowLeft</kbd>.
+- To move the divider left by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>.
+- To move the divider up by 1 percentage point, press <kbd>ArrowUp</kbd>.
+- To move the divider up by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowUp</kbd>.
+- To move the divider right by 1 percentage point, press <kbd>ArrowRight</kbd>.
+- To move the divider right by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd>.
+- To move the divider down by 1 percentage point, press <kbd>ArrowDown</kbd>.
+- To move the divider down by 10 percentage points, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
 
 ### Authoring
 
@@ -73,7 +130,7 @@ import
   import "/path/to/components/splitter/splitter.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/splitter/splitter.js";
   ```
@@ -82,33 +139,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Drag the divider to resize the two adjacent panels.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Nested splitters
-: Resize the side-by-side panels, then resize the vertically stacked panels inside the right-hand panel. Each divider works independently, with both pointer and keyboard controls.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/splitter/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

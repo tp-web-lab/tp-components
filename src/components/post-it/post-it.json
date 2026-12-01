@@ -1,7 +1,7 @@
 {
   "tagname": "tp-post-it",
   "classname": "TpPostIt",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays a movable floating paper note that folds into a pushpin.",
   "examples": [
     {
@@ -63,6 +63,11 @@
       "description": "Attaches the pin using pixel offsets from the target's top-left corner."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "moveTo(x: number, y: number): void",
       "inherited": false,
       "description": "Places the note in viewport pixels and attaches its pin to the underlying element."
@@ -93,6 +98,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-post-it-padding",
       "default": "0.75rem",

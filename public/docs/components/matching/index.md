@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="matching" library="components" size="1.25em"></tp-icon> Matching
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-matching>` element groups related items from two or more lists.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-matching>
@@ -21,12 +13,6 @@ The custom `<tp-matching>` element groups related items from two or more lists.
 </tp-matching>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -34,6 +20,71 @@ The custom `<tp-matching>` element groups related items from two or more lists.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-matching></tp-matching>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/matching/matching.js";
+
+  const component = document.createElement("tp-matching");
+  const ul = document.createElement("ul");
+  const li = document.createElement("li");
+  li.textContent = "Hello";
+  ul.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "Thank you";
+  ul.append(li2);
+  const li3 = document.createElement("li");
+  li3.textContent = "Goodbye";
+  ul.append(li3);
+  component.append(ul);
+  const ol = document.createElement("ol");
+  const li4 = document.createElement("li");
+  li4.textContent = "Bonjour";
+  ol.append(li4);
+  const li5 = document.createElement("li");
+  li5.textContent = "Merci";
+  ol.append(li5);
+  const li6 = document.createElement("li");
+  li6.textContent = "Au revoir";
+  ol.append(li6);
+  component.append(ol);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To disable association controls without disabling embedded media, add the boolean `disabled` attribute.
+- To use the first list as column headings, add the boolean `heading` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To remove the member and return focus to its Select button, press <kbd>Enter</kbd>/<kbd>Space</kbd> on Remove pair / Remove from group.
+- To cancel a pending selection while focus is inside an item, press <kbd>Escape</kbd>.
+- To select the item for an association, press <kbd>Enter</kbd>/<kbd>Space</kbd> on its Select button.
 
 ### Configuration
 
@@ -63,12 +114,12 @@ The component collects associations, not scores. Pair numbers are identifiers, n
 
 ### Programming notes
 
-Read or restore the `value` property as an array of `{ left, right }` pairs. Both ranks are one-based positions in the original author lists, not the shuffled display. Duplicate ranks, out-of-range ranks and noninteger ranks throw `RangeError` without changing the previous value. Assign values after initialization; programmatic assignment does not emit `change`.
+Read or restore the `value` property as an array of `{ left, right }` pairs. Both ranks are one-based positions in the original author lists, not the shuffled display. Duplicate ranks, out-of-range ranks and noninteger ranks throw `RangeError` without changing the previous value. Assign values after initialization; programmatic assignment does not emit `tp-matching-change`.
 
 The pair format is retained for two columns. With three or more columns, each group is `{ items: [1, 1, null, 2] }`: positions identify columns in author order, ranks identify original items, and `null` identifies a missing member. A group requires at least two members; each rank can occur only once per column across all groups. `columnCount` and `itemCount` expose the exercise dimensions. `complete` becomes true only when every item belongs to a complete group.
 
 ```js
-matching.addEventListener("change", (event) => {
+matching.addEventListener("tp-matching-change", (event) => {
   if (event.target !== matching) return; // Ignore events from embedded controls.
   console.log(event.detail.value, event.detail.complete);
 });
@@ -76,7 +127,7 @@ matching.value = [{ left: 1, right: 2 }];
 matching.reset();
 ```
 
-`complete` means that every item is associated, not that the associations are correct. `reset()` clears all groups, independently reshuffles every list and emits `change` if any group was removed. A random shuffle can occasionally produce the same order. The component does not automatically participate in native form submission; serialize its `value` in the containing form.
+`complete` means that every item is associated, not that the associations are correct. `reset()` clears all groups, independently reshuffles every list and emits `tp-matching-change` if any group was removed. A random shuffle can occasionally produce the same order. The component does not automatically participate in native form submission; serialize its `value` in the containing form.
 
 ### Importing
 
@@ -99,7 +150,7 @@ import
   import "/path/to/components/matching/matching.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/matching/matching.js";
   ```
@@ -108,39 +159,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Associate each English expression with its French translation using Select buttons or drag and drop. Remove or replace a pair and observe its shared pair number.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Rich content
-: Associate the flag, sound and video with their descriptions. Use the media controls independently of the Select buttons, then create or remove pairs.
-
-Irregular verbs
-: Associate each base form with its past simple, past participle and French translation across four headed columns. Complete or revise a group one member at a time.
-
-Header list
-: Use the first list as English and French column headings. Match the three expressions; headings remain fixed and do not count as answers.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/matching/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

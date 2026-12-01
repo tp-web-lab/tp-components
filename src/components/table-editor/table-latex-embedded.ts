@@ -1,3 +1,4 @@
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import type { TableData } from "./table-markup.js";
 
 const prepared = new Map<string, string>();
@@ -34,7 +35,7 @@ async function renderBlocks(
 			"";
 		const url = new URL(element.getAttribute("src") || base, base);
 		if (element.hasAttribute("src")) {
-			const response = await fetch(url);
+			const response = await fetchSourceFile(url);
 			if (!response.ok)
 				throw new Error(`Unable to load embedded markup (${response.status})`);
 			source = await response.text();

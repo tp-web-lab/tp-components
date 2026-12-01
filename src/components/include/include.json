@@ -1,7 +1,7 @@
 {
   "tagname": "tp-include",
   "classname": "TpInclude",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Loads remote markup content and displays it as HTML.",
   "examples": [
     {
@@ -85,6 +85,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "reload(): Promise<void>",
       "inherited": false,
       "description": "Reloads the included content."
@@ -104,7 +109,18 @@
       "detail": "{ src: string; fetchMode: \"cors\" | \"no-cors\" | \"same-origin\"; allowScripts: boolean; allowStyles: boolean; sanitize: boolean; scriptsExecuted: boolean }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

@@ -53,7 +53,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpCheckboxList } from "../checkbox-list/checkbox-list.js";
 import "../checkbox-list/checkbox-list.js";
 import type { TpDropdown } from "../dropdown/dropdown.js";
@@ -101,7 +101,12 @@ const controllers = [
  *   <p>Change the color or theme of this box. The inline code <code>hello(world)</code> uses the selected brand color.</p>
  * </tp-box>
  */
-export class TpControl extends TpBase {
+export class TpControl extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-control-styles",
+		cssText: style,
+	};
+
 	private toggleMenuAction: () => void | Promise<void> = () => {};
 
 	private static nextId = 0;
@@ -112,7 +117,7 @@ export class TpControl extends TpBase {
 	private choices: TpCheckboxList | null = null;
 	private readonly instances = new Map<string, HTMLElement>();
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "value", "langs", "repository"];
+		return [...TpRenderable.observedAttributes, "value", "langs", "repository"];
 	}
 	public get value(): string {
 		const selected = new Set(
@@ -140,15 +145,14 @@ export class TpControl extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-control-styles", style);
 		if (!this.toolbar) this.createControls();
-		this.sync();
+		this.render();
 		queueMicrotask(() => {
-			if (this.isConnected) this.sync();
+			if (this.isConnected) this.render();
 		});
 	}
 	protected override attributeChangedCallback(): void {
-		if (this.isConnected) this.sync();
+		if (this.isConnected) this.render();
 	}
 	public disconnectedCallback(): void {
 		this.dropdown?.hide();
@@ -254,7 +258,7 @@ export class TpControl extends TpBase {
 				target?.setAttribute("aria-controls", this.dropdown.id);
 		}
 	}
-	private sync(): void {
+	protected override render(): void {
 		this.syncTrigger();
 		if (!this.toolbar || !this.all || !this.choices) return;
 		const selected = new Set(this.value.split(",").filter(Boolean));

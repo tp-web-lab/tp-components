@@ -104,7 +104,7 @@ tp-icon-button > :is(button, a) > tp-icon > [data-tp-icon-container] {
 }
 
 tp-icon-button[variant='brand'] {
-  color: var(--tp-button-brand, var(--tp-brand-text-colorful));
+  color: var(--tp-icon-button-brand, var(--tp-brand-text-colorful));
 }
 
 tp-icon-button[variant='success'] {
@@ -112,7 +112,7 @@ tp-icon-button[variant='success'] {
   --tp-icon-button-hover-background: var(--tp-success-fill-soft);
   --tp-icon-button-hover-color: var(--tp-success-text-on-soft);
   --tp-icon-button-focus-ring: var(--tp-success-stroke-mid);
-  color: var(--tp-button-success, var(--tp-success-text-colorful));
+  color: var(--tp-icon-button-success, var(--tp-success-text-colorful));
 }
 
 tp-icon-button[variant='danger'] {
@@ -120,7 +120,7 @@ tp-icon-button[variant='danger'] {
   --tp-icon-button-hover-background: var(--tp-danger-fill-soft);
   --tp-icon-button-hover-color: var(--tp-danger-text-on-soft);
   --tp-icon-button-focus-ring: var(--tp-danger-stroke-mid);
-  color: var(--tp-button-danger, var(--tp-danger-text-colorful));
+  color: var(--tp-icon-button-danger, var(--tp-danger-text-colorful));
 }
 
 tp-icon-button[variant='warning'] {
@@ -128,7 +128,7 @@ tp-icon-button[variant='warning'] {
   --tp-icon-button-hover-background: var(--tp-warning-fill-soft);
   --tp-icon-button-hover-color: var(--tp-warning-text-on-soft);
   --tp-icon-button-focus-ring: var(--tp-warning-stroke-mid);
-  color: var(--tp-button-warning, var(--tp-warning-text-colorful));
+  color: var(--tp-icon-button-warning, var(--tp-warning-text-colorful));
 }
 
 tp-icon-button[variant='info'] {
@@ -136,11 +136,11 @@ tp-icon-button[variant='info'] {
   --tp-icon-button-hover-background: var(--tp-info-fill-soft);
   --tp-icon-button-hover-color: var(--tp-info-text-on-soft);
   --tp-icon-button-focus-ring: var(--tp-info-stroke-mid);
-  color: var(--tp-button-info, var(--tp-info-text-colorful));
+  color: var(--tp-icon-button-info, var(--tp-info-text-colorful));
 }
 
 tp-icon-button[variant='neutral'] {
-  color: var(--tp-button-neutral, currentColor);
+  color: var(--tp-icon-button-neutral, currentColor);
 }
 
 /* Link mode retains the icon-only control geometry. */

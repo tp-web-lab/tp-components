@@ -1,7 +1,7 @@
 {
   "tagname": "tp-compare",
   "classname": "TpCompare",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Compares two views of content with an adjustable dividing line.",
   "examples": [
     {
@@ -58,6 +58,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
       "description": "Resets the position to its initial value."
@@ -65,6 +70,16 @@
   ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-compare-divider-size",
       "default": "2px",

@@ -1,6 +1,8 @@
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
 import { resolveMarkdownIncludes } from "../../utilities/markdown-includes.js";
 import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/markdown
  * @summary Markdown rendering component.
@@ -37,7 +39,7 @@ import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./markdown.css?inline";
 
 const STYLE_ID = "tp-markdown-styles";
@@ -125,7 +127,12 @@ export async function renderMarkdownRuntimeIn(
  *   </script>
  * </tp-markdown>
  */
-export class TpMarkdown extends TpBase {
+export class TpMarkdown extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["src"];
 	}
@@ -138,7 +145,7 @@ export class TpMarkdown extends TpBase {
 	/** Renders generated Markdown with restricted formatting and source-backed formulas only. */
 	public async setSafeMarkdown(source: string): Promise<void> {
 		this.safeSource = source;
-		if (this.isConnected) await this.renderMarkdown();
+		if (this.isConnected) await this.render();
 	}
 
 	protected override connectedCallback(): void {
@@ -146,14 +153,13 @@ export class TpMarkdown extends TpBase {
 		this.classList.add("tp-markdown");
 		this.outputElement.className = "tp-markdown-output";
 		this.inlineSourceSnapshot = this.readInlineSource();
-		this.ensureGlobalStyle(STYLE_ID, style);
 		this.replaceChildren(this.outputElement);
-		void this.renderMarkdown();
+		void this.render();
 	}
 
 	protected attributeChangedCallback(): void {
 		if (!this.isConnected) return;
-		void this.renderMarkdown();
+		void this.render();
 	}
 
 	public get src(): string {
@@ -169,7 +175,7 @@ export class TpMarkdown extends TpBase {
 	}
 
 	private readonly pendingVisibility = new DeferredVisibility(this, () => {
-		void this.renderMarkdown();
+		void this.render();
 	});
 
 	protected disconnectedCallback(): void {
@@ -177,7 +183,7 @@ export class TpMarkdown extends TpBase {
 		this.pendingVisibility.disconnect();
 	}
 
-	private async renderMarkdown(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const token = ++this.renderToken;
 		await Promise.resolve();
 		if (token !== this.renderToken || !this.isConnected) return;
@@ -258,7 +264,9 @@ export class TpMarkdown extends TpBase {
 
 		if (rawSrc !== "") {
 			const currentUrl = this.resolveSourceUrl(rawSrc);
-			const response = await fetch(currentUrl.href, { cache: "no-store" });
+			const response = await fetchSourceFile(currentUrl.href, {
+				cache: "no-store",
+			});
 			if (!response.ok) {
 				throw new Error(
 					`Unable to load Markdown file: ${currentUrl.pathname} (${String(response.status)})`,
@@ -281,7 +289,9 @@ export class TpMarkdown extends TpBase {
 	}
 
 	private readInlineSource(): string {
-		const script = this.querySelector(':scope > script[type="tp/markdown"]');
+		const script = this.querySelector(
+			componentScriptSelector(this, "tp/markdown"),
+		);
 		if (script instanceof HTMLScriptElement && script.textContent !== null) {
 			return dedent(script.textContent);
 		}

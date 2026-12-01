@@ -59,6 +59,26 @@ describe("<tp-sudoku>", () => {
 			expect(button?.getAttribute("aria-pressed")).toBe(pressed);
 			button?.click();
 		}
+		// The last click above puts the board in Note mode.
+		const firstCell = () =>
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input");
+		const enter = (digit: string) => {
+			const input = firstCell();
+			if (!input) throw Error("Missing Sudoku input");
+			input.value = digit;
+			input.dispatchEvent(new Event("input", { bubbles: true }));
+		};
+		enter("2");
+		expect(
+			element.querySelector(".tp-sudoku-notes span:nth-child(2)")?.textContent,
+		).toBe("2");
+		element.querySelector<HTMLElement>('[data-game-command="reset"]')?.click();
+		expect(element.querySelector(".tp-sudoku-notes")).toBeNull();
+		expect(mode?.textContent).toBe("Game");
+		expect(button?.getAttribute("aria-pressed")).toBe("false");
+		enter("2");
+		expect(firstCell()?.value).toBe("2");
+		expect(element.querySelector(".tp-sudoku-notes")).toBeNull();
 	});
 
 	it("accepts list-authored rows", () => {

@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-html-single-page" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the rendered html document. The toolbar is hidden unless explicitly enabled.">
       <tp-html-single-page>
         <script type="tp/html">
       <h2>A short guide</h2>
@@ -11,7 +11,7 @@
       </tp-html-single-page>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/html-single-page/html-single-page.js";
 

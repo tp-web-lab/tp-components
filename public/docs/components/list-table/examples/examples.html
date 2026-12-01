@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-list-table" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the country and capital data converted from nested lists. Each outer item is a row and each inner item is a cell.">
       <tp-list-table heading="">
         <ul>
           <li><ul><li>Country</li><li>Capital</li></ul></li>
@@ -11,7 +11,7 @@
       </tp-list-table>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/list-table/list-table.js";
 
@@ -91,7 +91,7 @@
       </script>
     </div>
 
-    <div role="example" label="Single column">
+    <div role="example" label="Single column" data-description="Compare a simple ordered list with its one-column table. The first item becomes the heading.">
       <tp-list-table heading="">
       <ol>
       <li>Workshop steps</li>

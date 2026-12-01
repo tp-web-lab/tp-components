@@ -3,6 +3,8 @@
  * @summary Shared foundation for interactive markup viewers.
  */
 
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import "../toolbar/toolbar.js";
 import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
 import { syncIframeColor } from "../../utilities/iframe-color.js";
 import { connectIframeLinks } from "../../utilities/iframe-links.js";
@@ -17,7 +19,7 @@ import {
 	type ViewerMode,
 } from "../../utilities/viewer-mode.js";
 import { createViewerRunShortcut } from "../../utilities/viewer-run-shortcut.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import "../divider/divider.js";
 import "../icon/icon.js";
@@ -204,7 +206,12 @@ function syncIframeHeight(iframe: HTMLIFrameElement): void {
 export abstract class TpMarkupViewer<
 	TMode extends string,
 	TContext = undefined,
-> extends TpBase {
+> extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	private toggleCodeAction: () => void | Promise<void> = () => {};
 
 	private toggleOutputAction: () => void | Promise<void> = () => {};
@@ -296,7 +303,13 @@ export abstract class TpMarkupViewer<
 	}
 
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "lite", "mode", "src", "show-code"];
+		return [
+			...TpRenderable.observedAttributes,
+			"lite",
+			"mode",
+			"src",
+			"show-code",
+		];
 	}
 
 	/** Uses the compact, single-example viewer interface. */
@@ -330,13 +343,18 @@ export abstract class TpMarkupViewer<
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
+		if (
+			!this.renderedFirstElement ||
+			this.renderedFirstElement !== this.firstElementChild
+		) {
+			this.initialInlineExampleSource = undefined;
+		}
 		this.addEventListener("keydown", this.handleViewerRunShortcut, true);
 		this.classList.add("tp-markup-viewer", this.viewerClassName);
-		this.ensureGlobalStyle(STYLE_ID, style);
 		if (this.deferInitialRender) {
 			setTimeout(() => this.requestViewerRender(), 0);
 		} else {
-			void this.renderViewer();
+			void this.render();
 		}
 	}
 
@@ -344,7 +362,7 @@ export abstract class TpMarkupViewer<
 		if (name === "src") this.pendingSource = undefined;
 		if ((name === "mode" || name === "lite") && this.readResponseSource)
 			this.pendingSource = this.getValue();
-		if (this.isConnected) void this.renderViewer();
+		if (this.isConnected) void this.render();
 	}
 
 	/** Reads and normalizes source declared inside the component. */
@@ -413,7 +431,7 @@ export abstract class TpMarkupViewer<
 
 	/** Requests a complete reload after programmatic source changes. */
 	protected requestViewerRender(): void {
-		if (this.isConnected) void this.renderViewer();
+		if (this.isConnected) void this.render();
 	}
 
 	private readonly pendingVisibility = new DeferredVisibility(this, () =>
@@ -428,7 +446,7 @@ export abstract class TpMarkupViewer<
 		this.disposeViewer();
 	}
 
-	private async renderViewer(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const token = ++this.renderToken;
 		// Parent tabs may still be moving panels and applying hidden in this turn.
 		await Promise.resolve();
@@ -474,6 +492,7 @@ export abstract class TpMarkupViewer<
 			this.dataset.viewerMode = this.mode;
 			this.dataset.layout = "output";
 			this.innerHTML = this.createViewerMarkup(initialMode.value);
+			this.renderedFirstElement = this.firstElementChild;
 
 			const startControls = this.querySelector<HTMLElement>(
 				'[data-role="start-controls"]',
@@ -918,9 +937,9 @@ export abstract class TpMarkupViewer<
 		const iconName = escapeHtml(this.viewerClassName.replace(/^tp-/, ""));
 		if (this.mode !== "default") {
 			return `
-        <div class="tp-markup-viewer-lite-toolbar ${prefix}-toolbar" role="toolbar" aria-label="Viewer controls">
+        <tp-toolbar class="tp-markup-viewer-lite-toolbar ${prefix}-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Viewer controls">
           <span class="tp-markup-viewer-toolbar-start">
-            <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="1.5em" role="img" aria-label="${escapeHtml(languageLabel(this.sourceLanguage))}" title="${escapeHtml(languageLabel(this.sourceLanguage))}"></tp-icon>
+            <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="var(--${this.localName}-language-icon-size, 1.5em)" role="img" aria-label="${escapeHtml(languageLabel(this.sourceLanguage))}" title="${escapeHtml(languageLabel(this.sourceLanguage))}"></tp-icon>
             <tp-icon-button data-role="toggle-source" name="code" label="Show code" title="Show code" size="s" aria-pressed="${this.hasAttribute("show-code")}"></tp-icon-button>
             <tp-icon-button data-role="toggle-output" name="eye-outline" label="Show output" title="Show output" size="s" aria-pressed="true"></tp-icon-button>
           </span>
@@ -933,8 +952,8 @@ export abstract class TpMarkupViewer<
             </span>
             ${fullscreen}
           </span>
-        </div>
-        <tp-switcher class="tp-markup-viewer-layout ${prefix}-layout" gap="0" threshold="60rem">
+        </tp-toolbar>
+        <tp-switcher class="tp-markup-viewer-layout ${prefix}-layout" gap="var(--${this.localName}-panel-gap, 0)" threshold="var(--${this.localName}-panel-threshold, 60rem)">
           <div class="tp-markup-viewer-start ${prefix}-start ${prefix}-panel ${prefix}-panel-code">
             <div class="tp-markup-viewer-source ${prefix}-source ${prefix}-source-output" data-role="source"></div>
           </div>
@@ -950,9 +969,9 @@ export abstract class TpMarkupViewer<
 		const htmlCodeMode = this.outputModes.find((mode) => mode.value === "html");
 
 		return `
-      <div class="tp-markup-viewer-toolbar ${prefix}-toolbar" role="toolbar" aria-label="Viewer controls">
+      <tp-toolbar class="tp-markup-viewer-toolbar ${prefix}-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Viewer controls">
         <span class="tp-markup-viewer-toolbar-start">
-          <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="1.5em" role="img" aria-label="${escapeHtml(languageLabel(this.sourceLanguage))}" title="${escapeHtml(languageLabel(this.sourceLanguage))}"></tp-icon>
+          <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="var(--${this.localName}-language-icon-size, 1.5em)" role="img" aria-label="${escapeHtml(languageLabel(this.sourceLanguage))}" title="${escapeHtml(languageLabel(this.sourceLanguage))}"></tp-icon>
           <tp-icon-button data-role="toggle-source" name="code" label="Show code" title="Show code" size="s" aria-pressed="${this.hasAttribute("show-code")}"></tp-icon-button>
           <tp-icon-button data-role="toggle-output" name="eye-outline" label="Show output" title="Show output" size="s" aria-pressed="true"></tp-icon-button>
         </span>
@@ -971,8 +990,8 @@ export abstract class TpMarkupViewer<
           </span>
           ${fullscreen}
         </span>
-      </div>
-      <tp-switcher class="tp-markup-viewer-layout ${prefix}-layout" gap="0" threshold="60rem">
+      </tp-toolbar>
+      <tp-switcher class="tp-markup-viewer-layout ${prefix}-layout" gap="var(--${this.localName}-panel-gap, 0)" threshold="var(--${this.localName}-panel-threshold, 60rem)">
         <div class="tp-markup-viewer-start ${prefix}-start ${prefix}-panel ${prefix}-panel-code">
           <div class="tp-markup-viewer-source ${prefix}-source ${prefix}-source-output" data-role="source"></div>
         </div>
@@ -989,19 +1008,23 @@ export abstract class TpMarkupViewer<
 		);
 	}
 
+	private renderedFirstElement: Element | null = null;
+	private initialInlineExampleSource?: MarkupViewerExample<TContext>;
+
 	protected async loadExamples(): Promise<MarkupViewerExample<TContext>[]> {
+		this.initialInlineExampleSource ??= await this.readInlineSource();
 		const paths = this.src
 			.split(",")
 			.map((value) => value.trim())
 			.filter(Boolean);
 		if (paths.length === 0) {
-			return this.extractExamples(await this.readInlineSource());
+			return this.extractExamples({ ...this.initialInlineExampleSource });
 		}
 
 		const examples: MarkupViewerExample<TContext>[] = [];
 		for (const path of paths) {
 			const url = resolveComponentSourceUrl(this, path);
-			const response = await fetch(url.href, { cache: "no-store" });
+			const response = await fetchSourceFile(url.href, { cache: "no-store" });
 			if (!response.ok) {
 				throw new Error(
 					`Unable to load example: ${url.pathname} (${String(response.status)})`,

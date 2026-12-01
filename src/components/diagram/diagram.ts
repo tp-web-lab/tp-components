@@ -16,7 +16,7 @@ import { reportToolLoaded } from "@tp/tp-utilities";
 // tp-docgen:dependencies:end
 
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./diagram.css?inline";
 
 const STYLE_ID = "tp-diagram-styles";
@@ -55,7 +55,12 @@ function escapeHtml(value: string): string {
  *   </script>
  * </tp-diagram>
  */
-export class TpDiagram extends TpBase {
+export class TpDiagram extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["src", "label", "engine"];
 	}
@@ -96,10 +101,9 @@ export class TpDiagram extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.classList.add("tp-diagram");
-		this.ensureGlobalStyle(STYLE_ID, style);
 		this.source.observe(() => {
 			this.storeInlineAuthorSource();
-			if (this.initialRenderStarted) void this.renderDiagram();
+			if (this.initialRenderStarted) void this.render();
 		});
 		// A defined custom element may be connected as soon as the HTML parser sees
 		// its opening tag. Defer the first read until its child script has been parsed.
@@ -110,7 +114,7 @@ export class TpDiagram extends TpBase {
 				this.storeInlineAuthorSource();
 			}
 			this.lifecycleReady = true;
-			void this.renderDiagram();
+			void this.render();
 		}, 0);
 	}
 
@@ -122,10 +126,10 @@ export class TpDiagram extends TpBase {
 	}
 
 	protected attributeChangedCallback(): void {
-		if (this.isConnected && this.lifecycleReady) void this.renderDiagram();
+		if (this.isConnected && this.lifecycleReady) void this.render();
 	}
 
-	private async renderDiagram(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const token = ++this.renderToken;
 		const rawSrc = this.src.trim();
 		this.removeAttribute("data-tp-diagram-rendered");

@@ -1,8 +1,7 @@
 /** @module scripts/sync-component-example-descriptions */
 
 /**
- * Synchronizes the example-description definition list before each component page's language
- * tabs.
+ * Synchronizes descriptions on canonical HTML example wrappers and checks the page converter.
  *
  * Run from the tp-components package root with workspace dependencies installed. Uses exact
  * example titles and curated descriptions; missing or duplicate titles are errors. Use --check
@@ -20,15 +19,14 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseFragment } from "parse5";
 import { describeExample } from "./component-example-descriptions.mjs";
+import { exampleConverter } from "./component-example-tabs.mjs";
 
-const start = "<!-- tp-docgen:example-descriptions:start -->";
-const end = "<!-- tp-docgen:example-descriptions:end -->";
 const children = (node) => node?.content?.childNodes ?? node?.childNodes ?? [];
 const attribute = (node, name) =>
 	node.attrs?.find((item) => item.name === name)?.value;
 
 /** Read only top-level selectable examples, never examples nested inside their source. */
-export function exampleLabels(source) {
+function exampleMetadata(source) {
 	function findViewer(node) {
 		if (node.tagName === "tp-html-viewer") return node;
 		for (const child of children(node)) {
@@ -36,46 +34,43 @@ export function exampleLabels(source) {
 			if (found) return found;
 		}
 	}
-	const viewer = findViewer(parseFragment(source));
+	const viewer = findViewer(
+		parseFragment(source, { sourceCodeLocationInfo: true }),
+	);
 	const template = children(viewer).find((node) => node.tagName === "template");
-	const labels = children(template ?? viewer)
-		.filter(
-			(node) => node.tagName === "div" && attribute(node, "role") === "example",
-		)
-		.map((node) => attribute(node, "label")?.trim());
+	const wrappers = children(template ?? viewer).filter(
+		(node) => node.tagName === "div" && attribute(node, "role") === "example",
+	);
+	const labels = wrappers.map((node) => attribute(node, "label")?.trim());
 	if (!labels.length || labels.some((label) => !label))
 		throw new Error("Expected named HTML examples.");
 	if (new Set(labels).size !== labels.length)
 		throw new Error("Duplicate example titles.");
-	return labels;
+	return wrappers;
 }
 
-/** Preserve the rest of the Examples section, including authored explanatory subsections. */
-export function synchronizeDescriptions(markdown, component, labels) {
-	const section = markdown.match(
-		/^## Examples?[^\S\n]*\n[\s\S]*?(?=^## |$(?![\s\S]))/m,
-	);
-	if (!section) throw new Error(`${component}: missing Examples section.`);
-	const entries = labels
-		.map((label) => `${label}\n: ${describeExample(component, label)}`)
-		.join("\n\n");
-	const block = `${start}\n${entries}\n${end}\n\n`;
-	let body = section[0];
-	const first = body.indexOf(start);
-	if (first >= 0) {
-		const last = body.indexOf(end, first);
-		if (last < 0) throw new Error(`${component}: unclosed description block.`);
-		body =
-			body.slice(0, first) + body.slice(last + end.length).replace(/^\n*/, "");
+export function exampleLabels(source) {
+	return exampleMetadata(source).map((node) => attribute(node, "label").trim());
+}
+
+/** Fill missing descriptions without serializing or reindenting authored HTML. */
+export function synchronizeCatalog(html, component) {
+	const wrappers = exampleMetadata(html);
+	for (const node of wrappers.reverse()) {
+		if (attribute(node, "data-description")?.trim()) continue;
+		const label = attribute(node, "label").trim();
+		const text = describeExample(component, label)
+			.replaceAll("&", "&amp;")
+			.replaceAll('"', "&quot;")
+			.replaceAll("<", "&lt;");
+		const location = node.sourceCodeLocation;
+		const previous = location.attrs["data-description"];
+		const offset = previous?.startOffset ?? location.startTag.endOffset - 1;
+		const attr = `${previous ? "" : " "}data-description="${text}"`;
+		html =
+			html.slice(0, offset) + attr + html.slice(previous?.endOffset ?? offset);
 	}
-	const tabs = body.search(/^:{3,}\s+tp-tabs\b/m);
-	if (tabs < 0) throw new Error(`${component}: missing language tabs.`);
-	body = body.slice(0, tabs) + block + body.slice(tabs);
-	return (
-		markdown.slice(0, section.index) +
-		body +
-		markdown.slice(section.index + section[0].length)
-	);
+	return html;
 }
 
 function main() {
@@ -97,11 +92,22 @@ function main() {
 			throw error;
 		}
 		const source = readFileSync(path, "utf8");
-		const labels = exampleLabels(html);
-		const next = synchronizeDescriptions(source, entry.name, labels);
-		if (next !== source) pending.push({ path, next });
+		const section =
+			source.match(
+				/^## Examples?[^\S\n]*\n[\s\S]*?(?=^## |$(?![\s\S]))/m,
+			)?.[0] ?? "";
+		if (
+			!section.includes(exampleConverter(entry.name)) ||
+			section.match(/^:{3,} tp-markup-converter\b/gm)?.length !== 1 ||
+			/::include\{examples\/examples\./.test(section)
+		)
+			throw new Error(
+				`${path}: expected one lite converter with the component HTML catalog.`,
+			);
+		const next = synchronizeCatalog(html, entry.name);
+		if (next !== html) pending.push({ path: htmlPath, next });
 		count += 1;
-		examples += labels.length;
+		examples += exampleLabels(html).length;
 	}
 	if (check && pending.length)
 		throw new Error(

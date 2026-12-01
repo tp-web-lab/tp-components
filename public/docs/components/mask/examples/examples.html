@@ -1,11 +1,11 @@
 <tp-html-viewer label="tp-mask" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the replacement message hiding the answer field. The target remains in the document with its value preserved.">
       <tp-textfield id="mask-answer" label="Answer" value="Thursday" clearable=""></tp-textfield>
       <tp-mask anchor="#mask-answer" active="">The answer is hidden until the review.</tp-mask>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/mask/mask.js";
       import "/components/textfield/textfield.js";

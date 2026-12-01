@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-modal" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Open the modal from its trigger and close it after inspecting its content.">
       <tp-box data-intro-action="modal" data-allow-script="">
         <tp-button id="intro-modal-trigger" data-demo-trigger="">Open the modal</tp-button>
         <tp-modal backdrop="" outside-click="" aria-label="Example modal"><p>This panel contains additional information.</p><tp-button data-demo-close="">Close</tp-button></tp-modal>
@@ -9,7 +9,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/button/button.js";

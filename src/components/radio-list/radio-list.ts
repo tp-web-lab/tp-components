@@ -17,7 +17,7 @@ import {
 	type TpChoiceLabelPosition,
 } from "../../utilities/choice-label.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./radio-list.css?inline";
 
 /**
@@ -93,14 +93,11 @@ function toCounterStyle(value: string): TpRadioListCounterStyle | null {
  *     <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
  *   </tp-radio-list>
  */
-export class TpRadioList extends TpBase {
-	/**
-	 * Global stylesheet identifier for the component.
-	 *
-	 * @summary Identifier of the radio-list stylesheet.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-radio-list-styles";
+export class TpRadioList extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-choice-label-styles", cssText: choiceLabelStyle },
+		{ id: "tp-radio-list-styles", cssText: style },
+	];
 
 	/**
 	 * Incremental counter used to generate fallback radio group names.
@@ -117,7 +114,7 @@ export class TpRadioList extends TpBase {
 	 */
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"name",
 			"orientation",
 			"value",
@@ -243,22 +240,24 @@ export class TpRadioList extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-choice-label-styles", choiceLabelStyle);
-		this.ensureGlobalStyle(TpRadioList.styleId, style);
 		this.normalizeOrientationAttribute();
 		this.addEventListener("change", this.handleInputChange);
 		queueMicrotask(() => {
 			if (!this.isConnected) {
 				return;
 			}
-			this.transformList();
-			this.choiceLabel.sync();
-			this.initializeValueAttribute();
-			this.syncSelectionFromValue();
+			this.render();
 			if (this.initialValue === null) {
 				this.initialValue = this.value;
 			}
 		});
+	}
+
+	protected override render(): void {
+		this.transformList();
+		this.choiceLabel.sync();
+		this.initializeValueAttribute();
+		this.syncSelectionFromValue();
 	}
 
 	/**

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-game-life",
   "classname": "TpGameLife",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Simulates Conway’s Game of Life on an editable grid.",
   "examples": [
     {
@@ -155,6 +155,15 @@
       "default": "\"\""
     },
     {
+      "name": "src",
+      "description": "URL of a Game of Life program. Takes precedence over an inline program and a preset.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "steps",
       "description": "Number of generations to compute before the first display and after reset. Zero or a negative value keeps the starting grid.",
       "reflected": true,
@@ -174,6 +183,11 @@
     }
   ],
   "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
     {
       "name": "pause(): void",
       "inherited": false,
@@ -196,7 +210,18 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -209,6 +234,10 @@
     {
       "name": "tp-button-group",
       "summary": "Button group component for organizing multiple buttons."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [

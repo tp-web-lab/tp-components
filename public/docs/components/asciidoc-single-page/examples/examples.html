@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-asciidoc-single-page" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the rendered asciidoc document. The toolbar is hidden unless explicitly enabled.">
       <tp-asciidoc-single-page>
         <script type="tp/asciidoc">
       == A short guide
@@ -15,7 +15,7 @@
       </tp-asciidoc-single-page>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/asciidoc/asciidoc.js";
       import "/components/asciidoc-single-page/asciidoc-single-page.js";

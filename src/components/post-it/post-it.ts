@@ -18,7 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpColor } from "../color/color.js";
 import "../box/box.js";
 import "../icon-button/icon-button.js";
@@ -69,7 +69,12 @@ const colors: readonly TpPostItColor[] = TpColor.presets.map(
  *   </tp-post-it>
  * </tp-box>
  */
-export class TpPostIt extends TpBase {
+export class TpPostIt extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-post-it-styles",
+		cssText: style,
+	};
+
 	/** Available paper colors, derived from the shared color controller palette. */
 	public static readonly colors = colors;
 	/** Returns a copy of the current pin attachment for annotation persistence. */
@@ -138,7 +143,7 @@ export class TpPostIt extends TpBase {
 	/** Presentation attributes, including the shared base attributes. */
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"color",
 			"heading",
 			"lite",
@@ -193,7 +198,6 @@ export class TpPostIt extends TpBase {
 	/** Initializes the note and installs each stylesheet only once through the base class. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-post-it-styles", style);
 		if (!this.hasAttribute("role")) this.setAttribute("role", "note");
 		this.arrange();
 		this.observer.observe(this, { childList: true });
@@ -237,7 +241,7 @@ export class TpPostIt extends TpBase {
 			this.isConnected &&
 			["color", "heading", "lite", "opacity", "rotation"].includes(name)
 		)
-			this.update();
+			this.render();
 	}
 	/** Creates library-based chrome once and moves, rather than clones, all author nodes. */
 	private arrange(): void {
@@ -270,13 +274,13 @@ export class TpPostIt extends TpBase {
 			});
 			this.append(this.paper);
 		}
-		Array.from(this.childNodes).forEach((node) => {
+		for (const node of Array.from(this.childNodes)) {
 			if (node !== this.paper) this.content?.append(node);
-		});
-		this.update();
+		}
+		this.render();
 	}
 	/** Applies theme tokens and disclosure state without replacing the focused pin or content. */
-	private update(): void {
+	protected override render(): void {
 		if (!this.paper) return;
 		this.paper.style.opacity = String(this.opacity);
 		this.paper.classList.remove(...colors.map((color) => `tp-${color}`));
@@ -298,13 +302,13 @@ export class TpPostIt extends TpBase {
 			`${this.lite ? "Open" : "Fold"} note${this.heading.trim() ? `: ${this.heading}` : ""}`,
 		);
 		const button = pin?.querySelector("button");
-		this.paper
-			.querySelectorAll<HTMLElement>("[data-post-it-reset]")
-			.forEach((control) => {
-				if (this.lite && control.contains(this.ownerDocument.activeElement))
-					button?.focus();
-				control.hidden = this.lite;
-			});
+		for (const control of this.paper.querySelectorAll<HTMLElement>(
+			"[data-post-it-reset]",
+		)) {
+			if (this.lite && control.contains(this.ownerDocument.activeElement))
+				button?.focus();
+			control.hidden = this.lite;
+		}
 		const header = this.paper.querySelector<HTMLElement>(
 			"[data-post-it-header]",
 		);
@@ -336,7 +340,7 @@ export class TpPostIt extends TpBase {
 			return;
 		}
 		// Snapshot sibling notes before any leaves normal flow, preserving their distinct starting positions.
-		this.ownerDocument.querySelectorAll("tp-post-it").forEach((note) => {
+		for (const note of this.ownerDocument.querySelectorAll("tp-post-it")) {
 			const rect = note.getBoundingClientRect();
 			if (!note.initialPosition) {
 				const offset = note.getScrollOffset();
@@ -346,7 +350,7 @@ export class TpPostIt extends TpBase {
 				};
 			}
 			if (!note.position) note.position = { x: rect.left, y: rect.top };
-		});
+		}
 		const bounds = this.getBoundingClientRect();
 		const initial = this.position ?? { x: bounds.left, y: bounds.top };
 		this.setAttribute("data-post-it-floating", "");

@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./color-picker.css?inline";
 
 /**
@@ -370,14 +370,11 @@ const TP_COLOR_CLASS_ITEMS: readonly TpColorClassItem[] = [
  * @example
  * <tp-color-picker></tp-color-picker>
  */
-export class TpColorPicker extends TpBase {
-	/**
-	 * Global stylesheet identifier for the component.
-	 *
-	 * @summary Identifier of the color-picker stylesheet.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-color-picker-styles";
+export class TpColorPicker extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-color-picker-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Connects and renders the component.
@@ -386,7 +383,6 @@ export class TpColorPicker extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpColorPicker.styleId, style);
 		this.render();
 	}
 
@@ -396,7 +392,7 @@ export class TpColorPicker extends TpBase {
 	 * @summary Builds the viewer UI from token definitions.
 	 * @internal
 	 */
-	private render(): void {
+	protected override render(): void {
 		const fragment = document.createDocumentFragment();
 		fragment.append(this.createJumpControls());
 		fragment.append(this.createSection(TP_SEED_TOKEN_SECTION));

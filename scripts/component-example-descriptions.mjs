@@ -125,7 +125,6 @@ const basic = {
 	box: "Inspect how the box encloses its content with spacing and a border.",
 	button: "Activate the button to follow its documentation link.",
 	"button-group": "Use Previous and Next to change the displayed page number.",
-	callout: "Inspect the highlighted workshop notice and its heading.",
 	card: "Inspect the placement of the card header, main content and footer.",
 	center:
 		"Resize the available area and observe how the content remains centered.",
@@ -571,6 +570,11 @@ export function describeExample(component, label) {
  if (component === "latex-playground" && label === "A document in sections") return "Edit the introduction, calculation or conclusion file, then run main.tex to assemble the document with input commands.";
  if (component === "latex-playground" && label === "A document with a TikZ figure") return "Edit the explanation and the separate TikZ figure, then run main.tex to render both in one document.";
  if (label === "Basic usage" && (component === "latex-viewer" || component === "latex-playground")) return basic[component];
+  if (component === "turtle" && label === "Dashed line") return "Follow six strokes separated by gaps. Each iteration draws with forward and skips the gap with move.";
+  if (component === "turtle" && label === "Olympic flag") return "Press Replay to see each of the six turtles take one step per round. The white turtle paints the fabric over the gray grid while the five colored turtles draw their rings on a higher layer.";
+  if (component === "turtle" && label === "Polygon rosette") return "Trace a ring of eight triangles. A macro takes the side count and length, and an outer loop turns the turtle between polygons.";
+  if (component === "turtle" && label === "Recursive square spiral") return "Follow the spiral from the outside in as each call draws a shorter side and turns 90 degrees. With one side left, the macro finishes the drawing and stops calling itself.";
+  if (component === "turtle" && label === "Recursive tree") return "Follow a trunk splitting into pairs of shorter branches. Each fork restores the turtle’s position and heading before drawing its sibling.";
   if (component === "tikz" && label === "Metallic discs") return "Inspect three stacked metallic discs built from reusable TikZ pics. Gradients and layered translucent shapes create the reflections and soft ground shadow.";
   if (component === "tikz" && label === "Turtle star") return "Follow five turtle steps and 144-degree turns to draw a blue filled star.";
   if (component === "tikz" && label === "Spy magnification") return "Compare the two magnified circular views of the Koch curve. The green segment connects the named spy nodes.";

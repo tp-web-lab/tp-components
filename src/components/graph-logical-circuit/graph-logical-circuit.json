@@ -59,7 +59,7 @@
     {
       "name": "evaluate(): void",
       "inherited": false,
-      "description": "Recomputes combinational logic, replaces the displayed graph and emits tp-logic-evaluate."
+      "description": "Recomputes combinational logic, replaces the displayed graph and emits tp-graph-logical-circuit-evaluate."
     },
     {
       "name": "expandPalette(): Promise<void>",
@@ -77,9 +77,14 @@
       "description": "Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importJson(source: string): void",
       "inherited": true,
-      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement."
+      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement."
     },
     {
       "name": "moveMeasurement(id: string, position: number): void",
@@ -189,7 +194,7 @@
     {
       "name": "step(simulatorName: string): Promise<void>",
       "inherited": true,
-      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator."
+      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator."
     },
     {
       "name": "syncGraphCode(): void",
@@ -254,23 +259,58 @@
   ],
   "events": [
     {
-      "name": "tp-logic-evaluate",
+      "name": "tp-graph-logical-circuit-evaluate",
       "emitted": true,
       "description": "Emitted after combinational outputs are recomputed; graph contains the resulting snapshot.",
       "detail": "{ graph: TpGraphDocument }"
     },
     {
-      "name": "tp-logic-toggle",
+      "name": "tp-graph-logical-circuit-toggle",
       "emitted": true,
       "description": "Emitted after an input node is toggled; id identifies the input, value is its new Boolean level, and graph contains the resulting snapshot.",
       "detail": "{ id: string; value: boolean; graph: TpGraphDocument }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-editor-edge-color",
+      "default": "var(--tp-neutral-text-colorful, #657084)",
+      "description": "Stroke color of graph edges."
+    },
+    {
+      "name": "--tp-graph-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-graph-editor-node-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-editor-node-stroke",
+      "default": "var(--tp-brand-stroke-mid, #5268d8)",
+      "description": "Outline color of graph nodes."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-graph-editor",
       "summary": "Extensible interactive graph editor."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
     },
     {
       "name": "tp-markdown",

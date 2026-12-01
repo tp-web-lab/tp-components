@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="theorem" library="components" size="1.25em"></tp-icon> Theorem
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-theorem>` element presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-theorem type="theorem" heading="Nonnegativity" number="1" id="square">
   <p>The square of every real number is nonnegative.</p>
 </tp-theorem>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -33,6 +19,58 @@ The custom `<tp-theorem>` element presents theorems, lemmas, propositions, corol
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-theorem></tp-theorem>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/theorem/theorem.js";
+
+  const component = document.createElement("tp-theorem");
+  component.setAttribute("type", "theorem");
+  component.setAttribute("heading", "Nonnegativity");
+  component.setAttribute("number", "1");
+  component.setAttribute("id", "square");
+  const p = document.createElement("p");
+  p.textContent = "The square of every real number is nonnegative.";
+  component.append(p);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To share numbering between statements, set `counter` to the same counter name.
+- To add a heading above the content, set `heading` to the heading text.
+- To replace the default type label, set `label` to the replacement text.
+- To override the displayed number, set `number` to the desired number.
+- To choose how statements are numbered, set `numbering` to `none`, `document`, `section` or `subsection`.
+- To change the symbol at the end of a statement, set `qed` to the symbol to display.
+- To choose the statement type, set `type` to a type such as `theorem` or `proof`.
+- To choose the color treatment, set `variant` to a supported variant such as `brand`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Statement types
 
@@ -83,7 +121,7 @@ import
   import "/path/to/components/theorem/theorem.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/theorem/theorem.js";
   ```
@@ -92,45 +130,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read a named theorem with an explicit number and a reference target.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Statement types
-: Compare the eight statement types and the proof-ending symbol.
-
-Shared section counters
-: Compare the shared theorem/lemma sequence across two sections.
-
-Background variants
-: Compare the plain default with the six colored panels; switch the viewer between light and dark themes.
-
-Ending symbols
-: Compare a theorem and a definition with custom ending symbols, a proof with an explicit square and a proof without a symbol.
-
-Rich heading and citation
-: Hover or focus the citation in the proposition title to read its bibliography entry. The numeric label is shared with the generated bibliography.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/theorem/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

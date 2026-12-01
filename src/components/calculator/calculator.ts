@@ -18,7 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../icon-button/icon-button.js";
 import "../textfield/textfield.js";
@@ -42,7 +42,12 @@ import { calculate } from "./calculator-engine.js";
  * @example
  * <tp-calculator></tp-calculator>
  */
-export class TpCalculator extends TpBase {
+export class TpCalculator extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-calculator-style",
+		cssText: style,
+	};
+
 	private toggleOrientationAction: () => void | Promise<void> = () => {};
 
 	private field: TpTextfield | null = null;
@@ -80,7 +85,10 @@ export class TpCalculator extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-calculator-style", style);
+		this.render();
+	}
+
+	protected override render(): void {
 		this.dataset.orientation = this.orientation;
 		if (this.field) return;
 		const title = document.createElement("h3");

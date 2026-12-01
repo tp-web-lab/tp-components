@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="prolog-notebook" library="components" size="1.25em"></tp-icon> Prolog Notebook
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-prolog-notebook>` element combines written explanations and executable Prolog code in an interactive notebook.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -35,12 +27,6 @@ The custom `<tp-prolog-notebook>` element combines written explanations and exec
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -48,16 +34,6 @@ The custom `<tp-prolog-notebook>` element combines written explanations and exec
 
 <!-- -->
 ## Usage
-
-Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
-
-Engine versions and documentation links are displayed only in the Prolog interpreter, once per page. This information also appears in the exported standalone HTML notebook.
-
-### Programs and queries
-
-Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
-
-Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
 
 ### Initial content
 
@@ -67,7 +43,10 @@ no content
   <tp-prolog-notebook></tp-prolog-notebook>
   ```
 
-inline scripts
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
 : ```html
   <tp-prolog-notebook>
     <script type="tp/markdown"># Family relations</script>
@@ -79,6 +58,8 @@ inline scripts
     </script>
   </tp-prolog-notebook>
   ```
+
+  The component also accepts `tp/prolog-notebook` and `tp/tp-prolog-notebook`.
 
 external file
 : ```html
@@ -102,17 +83,69 @@ external file
   }
   ```
 
-repository
-: ```html
+  ```html
   <tp-prolog-notebook repository="./notebook/"></tp-prolog-notebook>
   ```
 
   The directory contains `project.json`, `.files.json`, and the files referenced by the cells. In `project.json`, a cell `content` or file `content` may contain a repository path instead of inline content.
+
+Javascript API
+: ```js
+  import "/components/prolog-notebook/prolog-notebook.js";
+
+  const component = document.createElement("tp-prolog-notebook");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/markdown");
+  script.textContent = "# Family relations\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.";
+  component.append(script);
+  const script2 = document.createElement("script");
+  script2.setAttribute("type", "tp/prolog");
+  script2.setAttribute("filename", "program.pl");
+  script2.textContent = "parent(ada, byron).\nparent(byron, charles).\n\ngrandparent(X, Z) :- parent(X, Y), parent(Y, Z).";
+  component.append(script2);
+  const script3 = document.createElement("script");
+  script3.setAttribute("type", "tp/prolog");
+  script3.setAttribute("filename", "query.pl");
+  script3.textContent = "grandparent(ada, Grandchild).";
+  component.append(script3);
+  document.body.append(component);
+  ```
 :::
 
-The same interface is available as `<tp-javascript-notebook>`, `<tp-typescript-notebook>`, `<tp-python-notebook>`, and `<tp-sql-notebook>`.
+### Initial configuration
+
+- To title the exported notebook toolbar, set `label` to the title text.
+- To restrict code cells to one programming language, set `language` to the language name.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To prevent edits to notebook cells and structure, add the boolean `readonly` attribute.
+- To load the notebook project, set `repository` to the directory path.
+- To load a notebook from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To execute the current programming cell or render the current markup cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+
+### Configuration
+
+Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
+
+Engine versions and documentation links are displayed only in the Prolog interpreter, once per page. This information also appears in the exported standalone HTML notebook.
+
+### Programs and queries
+
+Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
+
+Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
 
 ### Authoring
+
+The same interface is available as `<tp-javascript-notebook>`, `<tp-typescript-notebook>`, `<tp-python-notebook>`, and `<tp-sql-notebook>`.
 
 The notebook remains a complete block editor. Preview and Export HTML turn markup cells into rendered HTML while preserving the interactive Prolog viewers.
 
@@ -157,7 +190,7 @@ import
   import "/path/to/components/prolog-notebook/prolog-notebook.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/prolog-notebook/prolog-notebook.js";
   ```
@@ -166,42 +199,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Run the prolog notebook cells and inspect their outputs.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Constraints and PlUnit
-: Run all cells to enumerate the two CLP(FD) solutions and execute three PlUnit tests. Export the notebook as HTML and run it again to verify the same results; change a test expectation to observe a failure.
-
-Messages, errors and HTML export
-: Run each cell with <kbd>Shift</kbd>+<kbd>Return</kbd> to see its message or error directly in the output. Export HTML and repeat the same actions; these interpreters have a required prefilled query and no separate console.
-
-Program queries and automatic reload
-: Run the prefilled query to obtain 10. Change 10 to 20 in the program and press Return in the query field or Shift+Return in the editor. A successful reload displays “> Program reloaded.” before the query. Export HTML and repeat the change: the source and query remain editable. Clear the query to verify that no program is executed without one.
-
-Multiple solutions and HTML export
-: Run answer(X). for X = 10, select Next solution for X = 20, then All solutions for the remaining answer X = 30. After the query finishes, Clear and All solutions display all three answers directly. Export HTML and repeat the same steps in the standalone notebook; Prolog keeps these controls in simple mode.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/prolog-notebook/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

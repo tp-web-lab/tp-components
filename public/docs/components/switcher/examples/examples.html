@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-switcher" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Resize the example to switch the panels between a shared row and a vertical stack.">
       <tp-switcher threshold="35rem" gap="1rem">
         <tp-box>1. Plan the content.</tp-box>
         <tp-box>2. Write a draft.</tp-box>
@@ -10,7 +10,7 @@
       </tp-switcher>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/switcher/switcher.js";

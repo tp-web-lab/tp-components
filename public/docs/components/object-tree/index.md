@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="object-tree" library="components" size="1.25em"></tp-icon> Object tree
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-object-tree>` element displays JavaScript values as an expandable tree.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -30,12 +22,6 @@ The custom `<tp-object-tree>` element displays JavaScript values as an expandabl
 </tp-object-tree>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -55,6 +41,9 @@ no content
 
   The empty tree can be populated later from JavaScript with `setValue(value)`.
 
+value attribute
+: This component does not use a `value` attribute for initial content.
+
 internal script
 : The direct child script must contain a JavaScript expression whose result is the value to inspect.
 
@@ -69,6 +58,8 @@ internal script
     </script>
   </tp-object-tree>
   ```
+
+  The component also accepts `tp/object-tree` and `tp/tp-object-tree`.
 
 external file
 : The `src` attribute loads and inspects a JSON file.
@@ -87,27 +78,33 @@ external file
   }
   ```
 
-JavaScript
-: Call `setValue(value)` to inspect a value created by application code.
+  When both are present, `src` takes precedence over the internal script.
 
-  ```html
-  <tp-object-tree id="object-tree-example"></tp-object-tree>
-  ```
+Javascript API
+: ```js
+  import "/components/object-tree/object-tree.js";
 
-  `object-tree-example.js`:
-
-  ```js
-  await customElements.whenDefined('tp-object-tree');
-  const tree = document.querySelector('#object-tree-example');
-  tree?.setValue({
-    component: 'tp-object-tree',
-    stable: true,
-    versions: [1, 2, 3]
-  });
+  const component = document.createElement("tp-object-tree");
+  document.body.append(component);
+  component.setValue({ title: "Web components", lessons: 12 });
   ```
 :::
 
-When both are present, `src` takes precedence over the internal script. `expandAll()`, `collapseAll()`, and `sortAll()` control the resulting tree.
+### Initial configuration
+
+- To load a JSON object, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
+### Tree operations
+
+Use `expandAll()`, `collapseAll()` and `sortAll()` to expand, collapse or sort the tree.
 
 ### Importing
 
@@ -130,7 +127,7 @@ import
   import "/path/to/components/object-tree/object-tree.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/object-tree/object-tree.js";
   ```
@@ -139,36 +136,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Expand and collapse the object’s branches to inspect its nested values.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Internal script
-: Expand the object initialized from an embedded JSON script.
-
-JavaScript API
-: Inspect the object supplied through the component’s JavaScript API.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/object-tree/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

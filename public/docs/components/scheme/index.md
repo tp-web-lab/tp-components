@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="scheme" library="components" size="1.25em"></tp-icon> Scheme
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-scheme>` element provides an interactive Scheme interpreter.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-scheme>` element provides an interactive Scheme interpreter.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -39,16 +25,20 @@ The custom `<tp-scheme>` element provides an interactive Scheme interpreter.
 <!-- -->
 ## Usage
 
-`mode="default"` (the default) and `mode="lite"` show the normal interface. `mode="simple"` opens the source editor and hides the interpreter header, welcome and engine information, and buttons below the query. The query and output remain available: use Return or Shift+Return to reload changed source before executing. Changing mode preserves the source, query and session.
-
-The Run button, <kbd>Return</kbd> and <kbd>Shift</kbd>+<kbd>Return</kbd> in the query field reload the program if its source has changed, then execute the current query. An unchanged program keeps its existing session. A changed program starts a fresh session, so previous runtime state is discarded; the query text is retained. A source-loading error is shown without executing the query. A successful reload displays “> Program reloaded.” before the query; unchanged source produces no reload message.
-
-The engine banner appears only on the first interpreter of this language opened in the page. Reset, a source reload and other instances do not repeat it. Reloading the page allows it to appear again.
-
 ### Initial content
 
 ::: tp-tabs
-script
+no content
+: ```html
+  <tp-scheme></tp-scheme>
+  ```
+
+value attribute
+: ```html
+  <tp-scheme value="(define count 0)" query="(set! count (+ count 1)) count"></tp-scheme>
+  ```
+
+internal script
 : ```html
   <tp-scheme query="(square 7)">
     <script type="tp/scheme">
@@ -57,16 +47,55 @@ script
   </tp-scheme>
   ```
 
-value
-: ```html
-  <tp-scheme value="(define count 0)" query="(set! count (+ count 1)) count"></tp-scheme>
-  ```
+  The component also accepts `tp/scheme` and `tp/tp-scheme`.
 
-src
+external file
 : ```html
   <tp-scheme src="/docs/components/scheme/examples/functions.scm" query="(square 7)"></tp-scheme>
   ```
+
+Javascript API
+: ```js
+  import "/components/scheme/scheme.js";
+
+  const component = document.createElement("tp-scheme");
+  component.setAttribute("query", "(square 7)");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/scheme");
+  script.textContent = "(define (square x)\n  (* x x))";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To supply the initial query, set `query` to the query text.
+- To load a Scheme program, set `src` to its URL.
+- To enable tracing the current source and query in a drawer initially 75% wide, add the boolean `tracer` attribute.
+- To supply program inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To recall the previous command, press <kbd>ArrowUp</kbd> in the query field.
+- To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
+- To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
+
+### Configuration
+
+`mode="default"` (the default) and `mode="lite"` show the normal interface. `mode="simple"` opens the source editor and hides the interpreter header, welcome and engine information, and buttons below the query. The query and output remain available: use Return or Shift+Return to reload changed source before executing. Changing mode preserves the source, query and session.
+
+The Run button, <kbd>Return</kbd> and <kbd>Shift</kbd>+<kbd>Return</kbd> in the query field reload the program if its source has changed, then execute the current query. An unchanged program keeps its existing session. A changed program starts a fresh session, so previous runtime state is discarded; the query text is retained. A source-loading error is shown without executing the query. A successful reload displays “> Program reloaded.” before the query; unchanged source produces no reload message.
+
+The engine banner appears only on the first interpreter of this language opened in the page. Reset, a source reload and other instances do not repeat it. Reloading the page allows it to appear again.
 
 ### Session and source editor
 
@@ -111,7 +140,7 @@ import
   import "/path/to/components/scheme/scheme.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/scheme/scheme.js";
   ```
@@ -120,45 +149,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Wait for LIPS to load, then run (square 7) and explore the persistent session.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-DOM elements and click events
-: Run setup-dom, then click the generated tp-button to update the paragraph and print a message from Scheme.
-
-Errors and recovery
-: Run to display an error, then enter (square 7) and Run again. The result is 49 without resetting the session.
-
-Exact numbers and lists
-: Run to compute a list of exact rational squares: (1/4 4/9 9/16).
-
-Presentation modes and automatic reload
-: Compare default, lite and simple using the same program. Run the query to obtain 10, edit the source to return 20, then use Run or Return in the query field. Only a changed program displays “> Program reloaded.”; run again without editing to keep the session.
-
-Execution trace drawer
-: With tracer enabled, open Trace execution to record factorial(5) in a drawer initially 75% wide. Edit the source or query and reopen the trace without changing the interpreter session.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/scheme/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -214,6 +206,12 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-drawer>`](#/components/drawer/index.md) | Drawer overlay component. |
+| [`<tp-scheme-tracer>`](#/components/scheme-tracer/index.md) | Records and replays Scheme execution with variables, call frames and object references. |
 
 ### External
 

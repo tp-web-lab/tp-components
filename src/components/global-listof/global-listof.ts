@@ -28,7 +28,7 @@ import {
 	referenceLabel,
 	referenceScope,
 } from "../../utilities/references.js";
-import { TpBase } from "../base/base.js";
+import { TpRenderable } from "../base/base.js";
 import "../accordion/accordion.js";
 import "../theorem/theorem.js";
 import { theoremNumbers } from "../theorem/theorem-numbering.js";
@@ -55,7 +55,7 @@ import { theoremNumbers } from "../theorem/theorem-numbering.js";
  *   <tp-html-multi-pages repository="/docs/components/global-listof/examples/guide" label="Global lists" menu=""></tp-html-multi-pages>
  * </tp-box>
  */
-export class TpGlobalListof extends TpBase {
+export class TpGlobalListof extends TpRenderable {
 	private generation = 0;
 	private host: GlobalListHost | null = null;
 	public static get observedAttributes(): string[] {
@@ -82,26 +82,40 @@ export class TpGlobalListof extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.host = this.closest<GlobalListHost>(globalListHostSelector);
-		this.host?.addEventListener("tp-global-pages-change", this.pagesChanged);
-		void this.update();
+		this.host?.addEventListener(
+			"tp-markup-multi-pages-page-list-change",
+			this.pagesChanged,
+		);
+		this.host?.addEventListener(
+			"tp-markdown-multi-pages-page-list-change",
+			this.pagesChanged,
+		);
+		void this.render();
 	}
 	public disconnectedCallback(): void {
 		this.generation++;
-		this.host?.removeEventListener("tp-global-pages-change", this.pagesChanged);
+		this.host?.removeEventListener(
+			"tp-markup-multi-pages-page-list-change",
+			this.pagesChanged,
+		);
+		this.host?.removeEventListener(
+			"tp-markdown-multi-pages-page-list-change",
+			this.pagesChanged,
+		);
 		this.host = null;
 	}
 	protected override attributeChangedCallback(): void {
-		if (this.isConnected) void this.update();
+		if (this.isConnected) void this.render();
 	}
 	private pagesChanged = (): void => {
-		void this.update();
+		void this.render();
 	};
 	/** Reloads the document index after files have changed. */
 	public async refresh(): Promise<void> {
 		if (this.host) clearGlobalListCache(this.host);
-		await this.update();
+		await this.render();
 	}
-	private async update(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const generation = ++this.generation;
 		const output = document.createElement("div");
 		output.dataset.tpReferenceOutput = "";

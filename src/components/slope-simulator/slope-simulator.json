@@ -1,7 +1,7 @@
 {
   "tagname": "tp-slope-simulator",
   "classname": "TpSlopeSimulator",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Shows how uphill and downhill gradients affect the effort needed to move a point.",
   "examples": [
     {
@@ -34,6 +34,11 @@
       "name": "applySource(): void",
       "inherited": false,
       "description": "Applies the profile currently edited."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "loadFile(): Promise<void>",
@@ -89,7 +94,18 @@
       "detail": "{ message: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-badge",
@@ -108,6 +124,10 @@
       "summary": "CodeMirror-based code editor component."
     },
     {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
       "name": "tp-icon-button",
       "summary": "Accessible icon button component."
     },
@@ -118,6 +138,10 @@
     {
       "name": "tp-radio-list",
       "summary": "Transforms a list into a group of radio buttons."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

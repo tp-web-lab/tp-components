@@ -14,7 +14,7 @@
 import { imports } from './component-doc-imports.mjs';
 import { componentUsage } from './component-doc-usage.mjs';
 import { exampleFile, markupExample } from './component-basic-examples.mjs';
-import { EXAMPLE_TABS_FENCE } from './component-example-tabs.mjs';
+import { exampleConverter } from './component-example-tabs.mjs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 
@@ -112,22 +112,6 @@ CSS properties
 :::`;
 }
 
-
-function examplesTabs() {
-  return `${EXAMPLE_TABS_FENCE} tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> html
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-${EXAMPLE_TABS_FENCE}`;
-}
 
 function attributesFromExample(example, tag) {
   const opening = new RegExp(`<${tag}\\b([^>]*)>`).exec(example)?.[1] ?? '';
@@ -303,7 +287,7 @@ for (const component of components) {
   const intro = `The custom \`<${component.tag}>\` element implements the ${title.toLowerCase()} functionality. ${summary}`;
   const next = `# ${title}
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all></tp-toc>
 
 ${intro}
 
@@ -315,7 +299,7 @@ ${componentUsage(component.directory, usage)}
 
 ## Examples
 
-${examplesTabs()}
+${exampleConverter(component.directory)}
 
 ## Programming
 

@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-sudoku-clock-size: 0.85rem;
+  --tp-sudoku-game-icon-size: 2em;
+}
+
 .tp-sudoku {
   --tp-game-cell-size: clamp(2.5rem, 3em, 3.5rem);
   --tp-game-symbol-font-size: clamp(1.25rem, 1.5em, 2rem);
@@ -238,5 +243,40 @@ tp-sudoku .tp-sudoku-input {
   font-size: min(var(--tp-game-symbol-font-size), 55cqi);
 }
 tp-sudoku .tp-sudoku-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  pointer-events: none;
+  color: #1f2937;
   font-size: 23cqi;
+  line-height: 1;
+}
+
+/* Reserve the actual height of the controls and status before sizing the square board. */
+tp-sudoku:fullscreen .tp-sudoku-container {
+  block-size: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+tp-sudoku:fullscreen .tp-game-entry-board {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  inline-size: 100%;
+  container-type: inline-size;
+}
+
+tp-sudoku:fullscreen .tp-sudoku-grid {
+  block-size: min(100%, 100cqi);
+  inline-size: auto;
+  aspect-ratio: 1;
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+}
+
+tp-sudoku:fullscreen .tp-sudoku-input {
+  font-size: 55cqi;
 }

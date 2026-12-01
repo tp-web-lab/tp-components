@@ -33,7 +33,7 @@ import "../icon/icon.js";
 import "../dropdown/dropdown.js";
 import "../divider/divider.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -272,8 +272,12 @@ function syncThemeTargets(target: HTMLElement, source: TpTheme): void {
  *       <code>Inline code follows the selected theme.</code>
  *     </section>
  */
-export class TpTheme extends TpBase {
-	private static readonly styleId = "tp-theme-styles";
+export class TpTheme extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-theme-styles",
+		cssText: style,
+	};
+
 	private static readonly refreshEventName = "tp-theme-refresh";
 	private static readonly changeEventName = "tp-theme-change";
 	private static nextControlId = 0;
@@ -393,9 +397,8 @@ export class TpTheme extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpTheme.styleId, style);
 		this.ensureControl();
-		this.updateControl();
+		this.render();
 		document.addEventListener(
 			TpTheme.refreshEventName,
 			this.onThemeRefresh as EventListener,
@@ -429,7 +432,7 @@ export class TpTheme extends TpBase {
 			return;
 		}
 
-		this.updateControl();
+		this.render();
 		if (name === "mode" || name === "anchor") {
 			this.applyTheme({ emitRefresh: true });
 		}
@@ -574,7 +577,7 @@ export class TpTheme extends TpBase {
 		this.isSyncing = true;
 		this.mode = mode;
 		this.isSyncing = false;
-		this.updateControl();
+		this.render();
 		this.applyTheme({ emitRefresh: false });
 	}
 
@@ -614,7 +617,7 @@ export class TpTheme extends TpBase {
 	 *
 	 * @summary Updates the theme control UI.
 	 */
-	private updateControl(): void {
+	protected override render(): void {
 		this.ensureControl();
 
 		if (!(this.controlEl instanceof HTMLElement)) {
@@ -676,7 +679,7 @@ export class TpTheme extends TpBase {
 	 */
 	private applyTheme(options: { emitRefresh: boolean }): void {
 		this.setAttribute("mode", this.mode);
-		this.updateControl();
+		this.render();
 
 		const target = this.resolveThemeTarget();
 

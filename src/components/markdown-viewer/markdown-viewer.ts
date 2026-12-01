@@ -40,9 +40,14 @@
  * @tp-dependency tp-switcher
  * @summary Switches between horizontal and vertical layouts based on available space.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
 import { getComponentSourceBaseUrl } from "../../utilities/source-url.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
@@ -69,7 +74,7 @@ const OUTPUT_MODES: readonly MarkupViewerMode<MdViewerMode>[] = [
 ];
 
 /** Extracts fenced `example` blocks from Markdown source. */
-function extractFencedExamples(source: string): MarkupViewerExample[] {
+export function extractFencedExamples(source: string): MarkupViewerExample[] {
 	const lines = source.split("\n");
 	const examples: MarkupViewerExample[] = [];
 	let index = 0;
@@ -112,6 +117,9 @@ function extractFencedExamples(source: string): MarkupViewerExample[] {
  *
  * @summary Provides an interactive Markdown viewer with editable source and parser outputs.
  * @tagname tp-markdown-viewer
+ * @cssprop [--tp-markdown-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-markdown-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-markdown-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {string} src = "" - Comma-separated URLs of external Markdown example files.
  * @keyboard {Shift+Enter} Run the current source.
@@ -132,7 +140,7 @@ export class TpMarkdownViewer extends TpMarkupViewer<MdViewerMode> {
 
 	protected readInlineSource(): MarkupViewerExample {
 		const script = this.querySelector(
-			':scope > script:is([type="tp/markdown"], [type="tp/markdown-viewer"])',
+			componentScriptSelector(this, "tp/markdown", "tp/markdown-viewer"),
 		);
 		if (script instanceof HTMLScriptElement && script.textContent !== null) {
 			return {

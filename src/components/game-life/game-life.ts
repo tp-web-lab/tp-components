@@ -17,11 +17,17 @@
  * @summary Button group component for organizing multiple buttons.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
 // tp-docgen:dependencies:end
 
+import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
+import "../toolbar/toolbar.js";
 import {
 	executeProgram,
 	expandProgram,
@@ -32,10 +38,9 @@ import {
 	stepGrid,
 	toGameLifeSvgDataUrl,
 } from "@tp/tp-utilities/game-life";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../button-group/button-group.js";
-import { dedent } from "../../utilities/code.js";
 import style from "./game-life.css?inline";
 
 type PresetName = "glider" | "blinker" | "toad" | "beacon" | "gosper-gun";
@@ -92,6 +97,7 @@ function escapeHtml(value: string): string {
  *
  * @summary Simulates Conway’s Game of Life on an editable grid.
  * @tagname tp-game-life
+ * @attr {string} src = "" - URL of a Game of Life program. Takes precedence over an inline program and a preset.
  * @attr {string} wrap = "" - Connects opposite grid edges so cells at a boundary interact with cells on the opposite side.
  * @attr {string} steps = "" - Number of generations to compute before the first display and after reset. Zero or a negative value keeps the starting grid.
  * @attr {string} preset-y = "" - Integer vertical offset of the preset pattern in grid cells; defaults to the preset position.
@@ -113,14 +119,23 @@ function escapeHtml(value: string): string {
  * @example
  * <tp-game-life preset="glider" label="Glider" cell-size="14"></tp-game-life>
  */
-export class TpGameLife extends TpBase {
-	private static readonly gameLifeStyleId = "tp-game-life-styles";
+export class TpGameLife extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-game-life-styles",
+		cssText: style,
+	};
+
+	private readonly source = new TpDeclarativeTextSource(this, {
+		scriptTypes: [],
+	});
+
 	private currentGrid: GameLifeGrid | null = null;
 	private renderToken = 0;
 	private autoplayTimer: number | null = null;
 
 	public static get observedAttributes(): string[] {
 		return [
+			"src",
 			"cell-size",
 			"padding",
 			"background",
@@ -142,13 +157,24 @@ export class TpGameLife extends TpBase {
 		];
 	}
 
+	/** External file containing the initial program. */
+	public get src(): string {
+		return this.getAttribute("src") ?? "";
+	}
+	public set src(value: string) {
+		this.setStringAttribute("src", value);
+	}
+
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpGameLife.gameLifeStyleId, style);
+		this.source.capture();
+		this.source.observe(() => void this.render());
 		void this.render();
 	}
 
 	public disconnectedCallback(): void {
+		this.renderToken++;
+		this.source.disconnect();
 		this.stopAutoplay();
 	}
 
@@ -226,10 +252,9 @@ export class TpGameLife extends TpBase {
 	}
 
 	private async readProgramSource(): Promise<string> {
-		const script = this.querySelector('script[type="tp/game-life"]');
-		if (script?.textContent && script.textContent.trim() !== "") {
-			return dedent(script.textContent);
-		}
+		if (this.src.trim()) return this.source.read();
+		const program = this.source.inlineSource;
+		if (program !== null) return program;
 
 		const presetName = this.getPresetName();
 		if (presetName) return this.buildPresetProgram();
@@ -272,7 +297,7 @@ export class TpGameLife extends TpBase {
 		this.innerHTML = `
       <div class="tp-game-life-container">
         ${label ? `<div class="tp-game-life-label">${escapeHtml(label)}</div>` : ""}
-        <div class="tp-game-life-toolbar">
+        <tp-toolbar class="tp-game-life-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Game of Life controls">
           <span class="tp-game-life-title">Game of life</span>
           <tp-button-group attached>
             <tp-button data-action="step" variant="neutral" size="s">Step</tp-button>
@@ -289,7 +314,7 @@ export class TpGameLife extends TpBase {
               Download SVG
             </tp-button>
           </tp-button-group>
-        </div>
+        </tp-toolbar>
         <div data-role="svg" class="tp-game-life-svg">${svg}</div>
       </div>
     `;
@@ -337,7 +362,7 @@ export class TpGameLife extends TpBase {
 		}
 	}
 
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const token = ++this.renderToken;
 
 		try {
@@ -364,6 +389,7 @@ export class TpGameLife extends TpBase {
 			else this.stopAutoplay();
 			this.renderWithToolbar();
 		} catch (error) {
+			if (token !== this.renderToken) return;
 			this.stopAutoplay();
 			const message = error instanceof Error ? error.message : String(error);
 			this.currentGrid = null;

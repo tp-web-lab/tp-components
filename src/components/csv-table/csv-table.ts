@@ -14,7 +14,7 @@
 import tableStyle from "../../utilities/content-table.css?inline";
 import { createContentTable } from "../../utilities/content-table.js";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 import { parseCsv } from "./csv.js";
 
@@ -38,7 +38,12 @@ import { parseCsv } from "./csv.js";
  *   </script>
  * </tp-csv-table>
  */
-export class TpCsvTable extends TpBase {
+export class TpCsvTable extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-content-table-styles",
+		cssText: tableStyle,
+	};
+
 	/** Preserves CSV source across rerenders and reconnection. */
 	private readonly source = new TpDeclarativeTextSource(this, {
 		scriptTypes: ["tp/csv-table", "tp/csv", "tp/txt"],
@@ -53,7 +58,7 @@ export class TpCsvTable extends TpBase {
 	private request: AbortController | null = null;
 	/** Attributes that update the generated table. */
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "src", "separator", "heading"];
+		return [...TpRenderable.observedAttributes, "src", "separator", "heading"];
 	}
 	/** External CSV URL, empty for inline input. */
 	public get src(): string {
@@ -82,7 +87,6 @@ export class TpCsvTable extends TpBase {
 	/** Installs shared table layout and observes late author content. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-content-table-styles", tableStyle);
 		this.source.observe(() => this.schedule());
 		this.schedule();
 	}
@@ -110,7 +114,7 @@ export class TpCsvTable extends TpBase {
 		}, 0);
 	}
 	/** Loads and parses CSV, then replaces only the current output. */
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const revision = this.revision;
 		this.source.capture();
 		this.request = new AbortController();

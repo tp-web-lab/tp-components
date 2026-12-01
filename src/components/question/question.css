@@ -1,3 +1,9 @@
+:where(:root) {
+  --tp-question-panel-gap: 1rem;
+  --tp-question-panel-threshold: 48rem;
+  --tp-question-title-icon-size: 1.25em;
+}
+
 [data-tp-question] {
 	/* Fit beside floated content such as tp-toc without clipping focus indicators. */
 	display: flow-root;

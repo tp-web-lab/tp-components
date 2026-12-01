@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="speech-to-text" library="components" size="1.25em"></tp-icon> Speech to text
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-speech-to-text>` element transcribes speech from the microphone into editable text.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-speech-to-text lang="en-US" interim-results=""></tp-speech-to-text>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,52 @@ The custom `<tp-speech-to-text>` element transcribes speech from the microphone 
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-speech-to-text></tp-speech-to-text>
+  ```
+
+value attribute
+: ```html
+  <tp-speech-to-text value="Meeting notes"></tp-speech-to-text>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/speech-to-text/speech-to-text.js";
+
+  const component = document.createElement("tp-speech-to-text");
+  component.setAttribute("value", "Meeting notes");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To request multiple recognition results in one session, add the boolean `continuous` attribute.
+- To disable editing and stop speech recognition, add the boolean `disabled` attribute.
+- To display provisional recognition separately from the final transcript, add the boolean `interim-results` attribute.
+- To caption the group of controls, set `legend` to the legend text.
+- To record audio for replay alongside Safari speech recognition, add the boolean `record` attribute.
+- To supply transcript inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -82,7 +114,7 @@ import
   import "/path/to/components/speech-to-text/speech-to-text.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/speech-to-text/speech-to-text.js";
   ```
@@ -91,36 +123,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Start recognition, allow microphone access when requested and speak to inspect the transcript in a supported browser.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-French
-: Speak French and inspect the transcript with French recognition configured.
-
-Recording
-: In Safari, select Start, wait for audio capture, then speak and select Stop. Review the transcript and replay the recording. Other browsers show a warning and offer transcription alone.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/speech-to-text/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -1,4 +1,17 @@
-tp-markup-converter { display: block; min-inline-size: 0; inline-size: 100%; box-sizing: border-box; border: 1px solid var(--tp-neutral-stroke-soft); border-radius: .5rem; padding: .5rem; background: var(--tp-paper-color); }
+:where(:root) {
+  --tp-markup-converter-menu-icon-size: 1.25em;
+  --tp-markup-converter-title-icon-size: 1.5em;
+}
+
+/* Allow the converter to take the available width beside a floated table of contents. */
+tp-markup-converter { display: flow-root; min-inline-size: 0; box-sizing: border-box; border: 1px solid var(--tp-neutral-stroke-soft); border-radius: .5rem; padding: .5rem; background: var(--tp-paper-color); }
+tp-markup-converter[lite] {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+tp-markup-converter[lite] > .tp-markup-converter-toolbar { display: none; }
 tp-markup-converter > .tp-markup-converter-toolbar { margin-block-end: .5rem; }
 tp-markup-converter [data-converter-files], tp-markup-converter [data-converter-files] tp-menu { overflow: visible !important; max-block-size: none; }
 tp-markup-converter [data-converter-files] li { gap: .5rem; }
@@ -28,3 +41,19 @@ tp-markup-converter .tp-markup-converter-title-divider {
 
 /* Pair the current source language with its native icon. */
 tp-markup-converter [data-converter-source] { display: inline-flex; align-items: center; gap: .35rem; }
+
+tp-markup-converter .tp-markup-converter-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block-end: .5rem;
+}
+tp-markup-converter .tp-markup-converter-example > span { flex: 1 1 16em; }
+tp-markup-converter .tp-markup-converter-example-label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 0;
+}
+tp-markup-converter [data-converter-example] { min-inline-size: 0; max-inline-size: 100%; }

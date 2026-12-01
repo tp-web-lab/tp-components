@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import calloutCatalog from "../../../public/docs/components/callout/examples/examples.html?raw";
+import calloutPage from "../../../public/docs/components/callout/index.md?raw";
 import {
 	htmlToMarkup,
 	markupLanguageFromPath,
@@ -52,6 +54,181 @@ describe("tp-markup-converter", () => {
 				?.getAttribute("selected"),
 		).toBe("0");
 		expect(element.querySelectorAll("[data-converter-format]")).toHaveLength(5);
+		const tabs = element.querySelector("tp-tabs[data-converter-formats]");
+		const toolbar = element.querySelector(":scope > tp-toolbar");
+		if (!toolbar || !tabs) throw new Error("Missing converter controls");
+		element.setAttribute("lite", "");
+		expect(getComputedStyle(toolbar).display).toBe("none");
+		expect(getComputedStyle(element).paddingTop).toBe("0px");
+		expect(element.querySelector("tp-tabs[data-converter-formats]")).toBe(tabs);
+		element.removeAttribute("lite");
+		expect(getComputedStyle(toolbar).display).not.toBe("none");
+		expect(element.querySelector("tp-tabs[data-converter-formats]")).toBe(tabs);
+	});
+	it("switches a template collection in lite mode and resets the selected example", async () => {
+		const element = document.createElement("tp-markup-converter");
+		element.setAttribute("lite", "");
+		element.innerHTML =
+			'<template><div role="example" label="First"><h1>Hello</h1></div><div role="example" label="Second"><p><strong>World</strong></p></div></template>';
+		document.body.append(element);
+		expect(await element.getMarkup("md")).toContain("# Hello");
+		const selector = () =>
+			element.querySelector<HTMLSelectElement>(
+				"select[data-converter-example]",
+			);
+		const select = selector();
+		if (!select) throw new Error("Example selector missing");
+		expect(select.labels?.[0]?.firstChild?.textContent).toBe("Example");
+		expect(Array.from(select.options, (option) => option.text)).toEqual([
+			"First",
+			"Second",
+		]);
+		const tabs = element.querySelector("tp-tabs[data-converter-formats]");
+		tabs?.setAttribute("selected", "3");
+		select.focus();
+		select.selectedIndex = 1;
+		select.dispatchEvent(new Event("change"));
+		expect(await element.getMarkup("md")).toContain("**World**");
+		expect(
+			element
+				.querySelector("tp-tabs[data-converter-formats]")
+				?.getAttribute("selected"),
+		).toBe("3");
+		expect(document.activeElement).toBe(selector());
+		expect(await element.getMarkup("adoc")).toContain("*World*");
+		expect(await element.getMarkup("tex")).toContain("World");
+		expect(await element.getMarkup("rst")).toContain("**World**");
+		element
+			.querySelector("tp-tabs[data-converter-formats]")
+			?.setAttribute("selected", "0");
+		const viewer = await viewerOf(element);
+		await viewer.setValue("<p>Edited</p>");
+		await element.convert("html");
+		expect(await element.getMarkup("md")).toContain("Edited");
+		element.resetDocument();
+		expect(await element.getMarkup("html")).toContain("<strong>World</strong>");
+		expect(selector()?.selectedIndex).toBe(1);
+		element.setSource("<p>Only</p>", "html");
+		expect(await element.getMarkup("md")).toContain("Only");
+		expect(selector()).toBeNull();
+	});
+	it("combines named blocks and individual files, preserving their order and base URLs", async () => {
+		const fixtures: Record<string, string> = {
+			"start.md":
+				'``` example {label="Intro"}\n# Intro\n```\n``` example {label="Notes"}\nSome notes\n```',
+			"photo.html": '<img src="photo.svg" alt="Photo">',
+			"more.adoc": ".Chapter\n====\nBody\n====",
+			"figures.tex": "% !tp-example Figure\nFigure body",
+			"notes.rst": ".. example:: Appendix\n\n   Appendix body",
+		};
+		const fetcher = vi.fn(
+			async (input: RequestInfo | URL) =>
+				new Response(fixtures[String(input).split("/").pop() ?? ""]),
+		);
+		vi.stubGlobal("fetch", fetcher);
+		const element = document.createElement("tp-markup-converter");
+		element.src =
+			"/notes/start.md, /art/photo.html, /more.adoc, /figures.tex, /notes.rst";
+		document.body.append(element);
+		expect(await element.getMarkup("html")).toContain("Intro");
+		const select = element.querySelector<HTMLSelectElement>(
+			"select[data-converter-example]",
+		);
+		if (!select) throw new Error("Example selector missing");
+		expect(Array.from(select.options, (option) => option.text)).toEqual([
+			"Intro",
+			"Notes",
+			"photo.html",
+			"Chapter",
+			"Figure",
+			"Appendix",
+		]);
+		select.selectedIndex = 2;
+		select.dispatchEvent(new Event("change"));
+		expect(await element.getMarkup("html")).toContain('src="photo.svg"');
+		element
+			.querySelector("tp-tabs[data-converter-formats]")
+			?.setAttribute("selected", "0");
+		expect(await (await viewerOf(element)).createRenderedDocument()).toContain(
+			"/art/",
+		);
+		expect(
+			fetcher.mock.calls.filter(([url]) => String(url).endsWith("start.md")),
+		).toHaveLength(1);
+	});
+	it("renders the callout documentation catalog from one HTML source", async () => {
+		const section =
+			calloutPage.split("## Examples\n")[1]?.split("## Dependencies")[0] ?? "";
+		expect(section).not.toContain("::include{examples/examples.");
+		const html = await markupToHtml(section, "markdown", document.baseURI);
+		const host = document.createElement("div");
+		host.innerHTML = html;
+		const converter = host.querySelector("tp-markup-converter");
+		if (!converter) throw new Error("Missing callout examples converter");
+		expect(converter.hasAttribute("lite")).toBe(true);
+		const url = "/docs/components/callout/examples/examples.html";
+		expect(new URL(converter.src, document.baseURI).pathname).toBe(url);
+		const fetcher = vi.fn(
+			async (_url: RequestInfo | URL) => new Response(calloutCatalog),
+		);
+		vi.stubGlobal("fetch", fetcher);
+		document.body.append(host);
+		await converter.getMarkup();
+		const labels = [
+			"Basic usage",
+			"Javascript API",
+			"Dismissible notice",
+			"Outlined warning",
+		];
+		const markers = ["Information", "createElement", "closable", "outlined"];
+		for (const [index, marker] of markers.entries()) {
+			const select = converter.querySelector<HTMLSelectElement>(
+				"select[data-converter-example]",
+			);
+			if (!select) throw new Error("Missing example selector");
+			expect(Array.from(select.options, (option) => option.text)).toEqual(
+				labels,
+			);
+			if (index) {
+				select.selectedIndex = index;
+				select.dispatchEvent(new Event("change"));
+			}
+			for (const language of [
+				"html",
+				"markdown",
+				"asciidoc",
+				"latex",
+				"restructuredtext",
+			]) {
+				expect(await converter.getMarkup(language)).toContain(marker);
+			}
+			const htmlSource = await converter.getMarkup("html");
+			expect(htmlSource).toMatch(/^</);
+			if (index === 0)
+				expect(htmlSource.split("\n")).toEqual([
+					'<tp-callout variant="info" heading="Information">',
+					"  The workshop starts at 9:00.",
+					"</tp-callout>",
+				]);
+			const selector = converter.querySelector(
+				"select[data-converter-example]",
+			);
+			const description = document.getElementById(
+				selector?.getAttribute("aria-describedby") ?? "",
+			);
+			expect(description?.textContent).toContain(
+				[
+					"Inspect the highlighted workshop notice",
+					"Create the Basic usage example",
+					"Dismiss the saved confirmation",
+					"Compare the outlined warning",
+				][index],
+			);
+			expect(converter.querySelector(":scope > dl")).toBeNull();
+		}
+		expect(
+			fetcher.mock.calls.filter((args) => String(args[0]).endsWith(url)),
+		).toHaveLength(1);
 	});
 	it("shows the comparison source in the center and updates it on conversion and reset", async () => {
 		const element = create("<p>Workshop</p>");

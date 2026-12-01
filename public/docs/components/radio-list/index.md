@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="radio-list" library="components" size="1.25em"></tp-icon> Radio list
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-radio-list>` element presents a list of mutually exclusive choices.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-radio-list name="theme" value="2" orientation="horizontal">
     <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
   </tp-radio-list>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -33,6 +19,71 @@ The custom `<tp-radio-list>` element presents a list of mutually exclusive choic
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-radio-list></tp-radio-list>
+  ```
+
+value attribute
+: ```html
+  <tp-radio-list name="theme" value="2" orientation="horizontal">
+      <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
+    </tp-radio-list>
+  ```
+
+  Set `value` to the 1-based index of an option to preselect an option.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/radio-list/radio-list.js";
+
+  const component = document.createElement("tp-radio-list");
+  component.setAttribute("name", "theme");
+  component.setAttribute("value", "2");
+  component.setAttribute("orientation", "horizontal");
+  const ul = document.createElement("ul");
+  const li = document.createElement("li");
+  li.textContent = "Light";
+  ul.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "Automatic";
+  ul.append(li2);
+  const li3 = document.createElement("li");
+  li3.textContent = "Dark";
+  ul.append(li3);
+  component.append(ul);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To display a label for the group, set `label` to the label text.
+- To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
+- To name the field in form data, set `name` to the field name.
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To preselect a radio option, set `value` to its 1-based index.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To select the focused option, press <kbd>Space</kbd>.
+- To select another enabled radio option, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> in the group.
 
 ### Authoring
 
@@ -67,7 +118,7 @@ import
   import "/path/to/components/radio-list/radio-list.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/radio-list/radio-list.js";
   ```
@@ -76,30 +127,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Choose a theme option and observe that only one choice can be selected.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/radio-list/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

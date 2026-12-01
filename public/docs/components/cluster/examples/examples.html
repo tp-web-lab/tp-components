@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-cluster" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Resize the example to see how the items share a row and wrap when space runs out.">
       <tp-box>
             <tp-cluster justify="center" gap="0.5rem">
               <tp-button>Alpha</tp-button>
@@ -10,7 +10,7 @@
           </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/button/button.js";
@@ -48,7 +48,7 @@
       </script>
     </div>
 
-    <div role="example" label="Space between">
+    <div role="example" label="Space between" data-description="Inspect the items placed at opposite ends of the available row.">
       <tp-box>
             <tp-cluster justify="space-between">
               <tp-badge>Start</tp-badge>
@@ -57,7 +57,7 @@
           </tp-box>
     </div>
 
-    <div role="example" label="Wrapping items">
+    <div role="example" label="Wrapping items" data-description="Reduce the available width to see the items wrap onto additional rows.">
       <tp-box style="max-inline-size: 16rem">
             <tp-cluster gap="0.5rem">
               <tp-button>One</tp-button>

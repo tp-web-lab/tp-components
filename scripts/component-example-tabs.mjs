@@ -22,3 +22,8 @@ export function normalizeExampleTabs(markdown) {
     return `${EXAMPLE_TABS_FENCE}${attributes}\n${body}${EXAMPLE_TABS_FENCE}`;
   });
 }
+
+/** Render the component catalog in all five languages from its canonical HTML. */
+export function exampleConverter(component) {
+  return `::: tp-markup-converter { lite src="/docs/components/${component}/examples/examples.html" }\n:::`;
+}

@@ -59,3 +59,116 @@
   max-inline-size: 100%;
   min-inline-size: 0;
 }
+
+/* Only the playing surface scales; the header, clues and results retain their text size. */
+[data-tp-game-scope]:fullscreen :is(.tp-game-entry-board, .tp-crossword-grid,
+  .tp-kakuro-entry-board, .tp-logigram-matrix,
+  .tp-loto-tickets, .tp-mastermind-board, .tp-memory-board,
+  .tp-solitaire-board) {
+  zoom: var(--tp-game-board-zoom, 1);
+  margin-inline: auto;
+}
+tp-mastermind:fullscreen .tp-mastermind-board,
+tp-solitaire:fullscreen .tp-solitaire-board {
+  inline-size: fit-content;
+}
+tp-loto:fullscreen .tp-loto-tickets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+tp-loto:fullscreen .tp-loto-ticket { margin-inline: 0; flex: none; }
+tp-memory:fullscreen .tp-memory-board { justify-content: center; }
+
+/* Place the matrix immediately below the commands; clues and results can scroll below it. */
+tp-logigram[data-tp-game-scope]:fullscreen { display: flex; flex-direction: column; }
+tp-logigram:fullscreen > * { flex: none; }
+tp-logigram:fullscreen > .tp-game-header { order: -2; }
+tp-logigram:fullscreen > .tp-logigram-grids { order: -1; }
+
+/* The SVG viewBox fits the exact space left by the controls and messages. */
+[data-tp-game-scope]:fullscreen :is(.tp-puzzle-ui, .tp-tangram-ui, .tp-chess-ui,
+  .tp-checkers-ui, .tp-wari-ui) {
+  box-sizing: border-box;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+}
+[data-tp-game-scope]:fullscreen :is(.tp-puzzle-board, .tp-tangram-stage) {
+  flex: 1;
+  min-block-size: 0;
+  max-height: none;
+}
+tp-tangram[data-tp-game-scope]:fullscreen .tp-tangram-board {
+  block-size: 100%;
+  max-height: none;
+}
+
+/* Let the board use all space beside the move history. */
+[data-tp-game-scope]:fullscreen :is(.tp-chess-layout, .tp-checkers-layout, .tp-wari-layout) {
+  flex: 1;
+  min-block-size: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) min(12rem, 24%);
+}
+[data-tp-game-scope]:fullscreen :is(.tp-chess-board-column, .tp-checkers-board-column, .tp-wari-board-column) {
+  align-self: stretch;
+  min-block-size: 0;
+  max-inline-size: none;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  display: grid;
+  container-type: inline-size;
+}
+[data-tp-game-scope]:fullscreen :is(.tp-chess-footer, .tp-checkers-footer) { grid-row: 3; }
+tp-wari[data-tp-game-scope]:fullscreen .tp-wari-board-column {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+[data-tp-game-scope]:fullscreen :is(.tp-chess-sidebar, .tp-checkers-sidebar, .tp-wari-sidebar) {
+  max-block-size: 100%;
+  overflow: auto;
+}
+[data-tp-game-scope]:fullscreen :is(.tp-chess-board, .tp-checkers-board, .tp-wari-board) {
+  place-self: start center;
+  aspect-ratio: 1;
+  block-size: min(100%, 100cqi);
+  max-inline-size: 100%;
+  min-block-size: 0;
+  box-sizing: border-box;
+}
+tp-chess:fullscreen .tp-chess-board { grid-template-rows: repeat(8, minmax(0, 1fr)); }
+tp-checkers:fullscreen .tp-checkers-board { grid-template-rows: repeat(10, minmax(0, 1fr)); }
+tp-wari[data-tp-game-scope]:fullscreen .tp-wari-board {
+  aspect-ratio: 2.16;
+  block-size: min(100%, calc(100cqi / 2.16));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+:is(tp-wari, tp-checkers, tp-chess):fullscreen { container-type: inline-size; }
+@container (max-width: 38rem) {
+  [data-tp-game-scope]:fullscreen :is(.tp-chess-layout, .tp-checkers-layout, .tp-wari-layout) {
+    grid-template: minmax(0, 1fr) fit-content(25%) / minmax(0, 1fr);
+  }
+}
+[data-tp-game-scope]:fullscreen :is(.tp-chess-square, .tp-checkers-square, .tp-wari-pit) {
+  aspect-ratio: auto;
+  min-block-size: 0;
+}
+
+/* Preserve a measurable natural width for zoomed cells, including on narrow screens. */
+:is(tp-binary, tp-yakazu):fullscreen .tp-game-entry-board {
+  max-inline-size: none;
+}
+tp-suguru:fullscreen .tp-game-entry-board {
+  max-inline-size: none;
+  inline-size: calc(var(--tp-game-columns) * var(--tp-suguru-cell-size, 2.75em));
+}
+tp-kakuro:fullscreen .tp-kakuro-entry-board {
+  inline-size: calc(var(--tp-kakuro-columns) * var(--tp-kakuro-cell-size, 4rem));
+}
+tp-loto:fullscreen .tp-loto-ticket {
+  max-inline-size: none;
+  inline-size: calc(9 * var(--tp-game-cell-size));
+}
+tp-loto:fullscreen .tp-loto-history {
+  max-block-size: 15vh;
+  overflow: auto;
+}

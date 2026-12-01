@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="carousel" library="components" size="1.25em"></tp-icon> Carousel
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-carousel>` element displays images one at a time in a horizontal or vertical carousel.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-carousel aria-label="Outdoor activities" height="18rem">
@@ -22,12 +14,6 @@ The custom `<tp-carousel>` element displays images one at a time in a horizontal
 </tp-carousel>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -35,6 +21,70 @@ The custom `<tp-carousel>` element displays images one at a time in a horizontal
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-carousel></tp-carousel>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/carousel/carousel.js";
+
+  const component = document.createElement("tp-carousel");
+  component.setAttribute("aria-label", "Outdoor activities");
+  component.setAttribute("height", "18rem");
+  const img = document.createElement("img");
+  img.setAttribute("src", "/docs/medias/images/canoe.svg");
+  img.setAttribute("alt", "Canoe");
+  component.append(img);
+  const img2 = document.createElement("img");
+  img2.setAttribute("src", "/docs/medias/images/basketball.svg");
+  img2.setAttribute("alt", "Basketball");
+  component.append(img2);
+  const img3 = document.createElement("img");
+  img3.setAttribute("src", "/docs/medias/images/walking-shoe.svg");
+  img3.setAttribute("alt", "Walking shoe");
+  component.append(img3);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To advance automatically, set `auto` to the interval in milliseconds.
+- To change the viewport background, set `bg-color` to a CSS color, palette token or CSS variable.
+- To set the viewport height, set `height` to a CSS length.
+- To hide both navigation buttons and the image counter, add the boolean `hide-controls` attribute.
+- To show a particular image first, set `index` to its zero-based index.
+- To wrap from the last image to the first and back, add the boolean `loop` attribute.
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To choose the slide travel direction, set `transition` to the transition direction.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To select the adjacent image in the indicated direction, press <kbd>ArrowLeft</kbd>/<kbd>ArrowRight</kbd> in the horizontal viewport.
+- To select the adjacent image in the indicated direction, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd> in the vertical viewport.
+- To select the first image, press <kbd>Home</kbd> in the viewport.
+- To select the last image, press <kbd>End</kbd> in the viewport.
 
 ### Authoring
 
@@ -90,7 +140,7 @@ import
   import "/path/to/components/carousel/carousel.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/carousel/carousel.js";
   ```
@@ -99,39 +149,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Use Previous image and Next image to browse three illustrations, or focus the image viewport and use the arrow keys.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Vertical navigation
-: Browse the images vertically using the buttons, a vertical swipe or the Up and Down arrow keys.
-
-Looping navigation
-: Use Next image after the last illustration to return to the first; Previous image also wraps in the other direction.
-
-Automatic scrolling and hover pause
-: Watch the five TP markup logos travel from left to right every three seconds in a 3em-high carousel, without buttons or a counter. Hover to pause, then move the pointer away to resume from the same position.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/carousel/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

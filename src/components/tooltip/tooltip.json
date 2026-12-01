@@ -58,6 +58,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "hide(): void",
       "inherited": true,
       "description": "Closes the overlay and removes its backdrop."
@@ -76,11 +81,23 @@
   "events": [
     {
       "name": "tp-tooltip-toggle",
+      "emitted": true,
       "description": "Emitted when the tooltip open state changes.",
       "detail": "{ backdrop: boolean; open: boolean; outsideClick: boolean; anchor: string; placement: \"top\" | \"end\" | \"bottom\" | \"start\" }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

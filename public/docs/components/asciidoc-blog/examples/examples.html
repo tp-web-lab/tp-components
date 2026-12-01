@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-asciidoc-blog" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Browse pages, combine the category and tag filters, and open an article before returning to the list.">
       <tp-asciidoc-blog page-size="2">
         <script type="tp/asciidoc">
           == A small garden
@@ -36,7 +36,7 @@
       </tp-asciidoc-blog>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/asciidoc/asciidoc.js";
       import "/components/asciidoc-blog/asciidoc-blog.js";
@@ -58,7 +58,7 @@
       </script>
     </div>
 
-    <div role="example" label="External articles">
+    <div role="example" label="External articles" data-description="Open A small garden to load its complete article from a separate file relative to the index.">
       <tp-asciidoc-blog page-size="2" src="/docs/components/asciidoc-blog/examples/articles.adoc"></tp-asciidoc-blog>
     </div>
   </template>

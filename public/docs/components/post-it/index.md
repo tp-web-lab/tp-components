@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="post-it" library="components" size="1.25em"></tp-icon> Post-it
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-post-it>` element displays a movable floating paper note that folds into a pushpin.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box style="min-block-size: 20rem">
@@ -27,12 +19,6 @@ The custom `<tp-post-it>` element displays a movable floating paper note that fo
 </tp-box>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -40,6 +26,75 @@ The custom `<tp-post-it>` element displays a movable floating paper note that fo
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-post-it></tp-post-it>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/post-it/post-it.js";
+
+  const component = document.createElement("tp-post-it");
+  component.setAttribute("heading", "Remember");
+  const p = document.createElement("p");
+  p.append("Keep examples ");
+  const strong = document.createElement("strong");
+  strong.textContent = "simple and meaningful";
+  p.append(strong);
+  p.append(".");
+  component.append(p);
+  const ul = document.createElement("ul");
+  const li = document.createElement("li");
+  li.textContent = "Show a useful result.";
+  ul.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "Try the keyboard controls.";
+  ul.append(li2);
+  component.append(ul);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To change the note color, set `color` to a palette name such as `yellow`.
+- To add a heading above the content, set `heading` to the heading text.
+- To fold the note into its pushpin, add the boolean `lite` attribute.
+- To adjust the opacity of the note and its pin, set `opacity` to a number from 0 to 1.
+- To tilt the note, set `rotation` to an angle from −12 to 12 degrees.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To cancel the movement and restore the starting position, press <kbd>Escape</kbd> during a drag.
+- To open the folded note from its focused pin, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To move the note left by 10 pixels, press <kbd>ArrowLeft</kbd> on its header or its pin in lite mode.
+- To move the note left by 1 pixel, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd> on its header or its pin in lite mode.
+- To move the note up by 10 pixels, press <kbd>ArrowUp</kbd> on its header or its pin in lite mode.
+- To move the note up by 1 pixel, press <kbd>Shift</kbd>+<kbd>ArrowUp</kbd> on its header or its pin in lite mode.
+- To move the note right by 10 pixels, press <kbd>ArrowRight</kbd> on its header or its pin in lite mode.
+- To move the note right by 1 pixel, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd> on its header or its pin in lite mode.
+- To move the note down by 10 pixels, press <kbd>ArrowDown</kbd> on its header or its pin in lite mode.
+- To move the note down by 1 pixel, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd> on its header or its pin in lite mode.
 
 ### Authoring
 
@@ -80,7 +135,7 @@ import
   import "/path/to/components/post-it/post-it.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/post-it/post-it.js";
   ```
@@ -89,36 +144,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Drag the yellow reminder over the surrounding page using its header, or focus the header and use arrow keys. Click the pin to fold and reopen the note without losing its content.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Lite note
-: Drag the double-size pushpin or move it with arrow keys without opening the note. Click it or press Enter or Space to open the reminder and reveal its header and reset controls, then fold it again without deleting its content.
-
-Notes board
-: Move three independently floating notes using their headers and compare their colors and rotations. The third contains a text field whose value remains intact while moving or folding the note.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/post-it/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -86,7 +86,7 @@ tp-graph-geometry[canvas-only] > [data-status] { position:absolute; width:1px; h
 .tp-geometry-view { justify-content:flex-end; }
 .tp-geometry-tools tp-icon-button, .tp-geometry-view tp-icon-button { --tp-icon-button-icon-size:24px; --tp-icon-button-size:34px; }
 /* Dropdown positioning sets inline overflow/height; retain scrolling at our tighter cap. */
-[data-tool-palette] { max-height:var(--tp-geometry-palette-height, min(65vh,32rem)) !important; max-block-size:var(--tp-geometry-palette-height, min(65vh,32rem)) !important; overflow-y:auto !important; overflow-x:hidden; overscroll-behavior:contain; min-width:18rem; }
+[data-tool-palette] { max-height:var(--tp-graph-geometry-palette-height, min(65vh,32rem)) !important; max-block-size:var(--tp-graph-geometry-palette-height, min(65vh,32rem)) !important; overflow-y:auto !important; overflow-x:hidden; overscroll-behavior:contain; min-width:18rem; }
 [data-tool-palette] > ul { overflow:visible; }
 .tp-geometry-tools > tp-divider { min-height:24px; align-self:center; }
 .tp-geometry-board-heading > [data-figure-title] { margin-inline-end:auto; min-width:0; }
@@ -108,8 +108,8 @@ tp-graph-geometry[canvas-only][data-active-tool="pan"] .tp-geometry-context { di
 .tp-geometry-source-toolbar { display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.5rem; }
 .tp-geometry-source-actions { display:flex; align-items:center; gap:.25rem; }
 
-.tp-geometry-view > [data-action="source-view"] { display:inline-flex; margin-inline-end:auto; }
-tp-graph-geometry[canvas-only] .tp-geometry-view > [data-action="source-view"] { display:inline-flex; }
+.tp-geometry-view [data-action="source-view"] { display:inline-flex; margin-inline-end:auto; }
+tp-graph-geometry[canvas-only] .tp-geometry-view [data-action="source-view"] { display:inline-flex; }
 .tp-geometry-board > .tp-geometry-source { display:none; min-width:0; }
 .tp-geometry-board[data-source-open] > .tp-geometry-source { display:block; }
 tp-graph-geometry[canvas-only] .tp-geometry-board:is([data-source-open], [data-objects-open]) > :is(.tp-geometry-canvas, .tp-geometry-context) { display:none; }
@@ -142,7 +142,7 @@ tp-graph-geometry > .tp-geometry-workspace > .tp-geometry-board {
 .tp-geometry-object-editor tp-textfield, .tp-geometry-object-editor p { width:100%; margin:0; }
 .tp-geometry-shape [data-name-label] { cursor:move; }
 
-.tp-geometry-canvas [data-inline-rename] { position:absolute; z-index:2; display:grid; gap:.25rem; width:min(15rem, 100%); max-width:100%; padding:.5rem; box-sizing:border-box; background:var(--tp-background-color, Canvas); color:var(--tp-text-body, CanvasText); border:1px solid var(--tp-neutral-stroke-soft); border-radius:.4rem; transform:translate(-50%, -50%); left:clamp(min(7.5rem, 50%), var(--rename-left, 50%), max(calc(100% - 7.5rem), 50%)); }
+.tp-geometry-canvas [data-inline-rename] { position:absolute; z-index:2; display:grid; gap:.25rem; width:min(15rem, 100%); max-width:100%; padding:.5rem; box-sizing:border-box; background:var(--tp-background-color, Canvas); color:var(--tp-text-body, CanvasText); border:1px solid var(--tp-neutral-stroke-soft); border-radius:.4rem; transform:translate(-50%, -50%); left:clamp(min(7.5rem, 50%), var(--tp-graph-geometry-rename-left, 50%), max(calc(100% - 7.5rem), 50%)); }
 .tp-geometry-canvas [data-inline-rename] [role="alert"] { overflow-wrap:anywhere; }
 
 .tp-geometry-board [data-animation-controls]:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:.5rem; }

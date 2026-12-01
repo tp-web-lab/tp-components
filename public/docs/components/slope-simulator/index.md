@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="slope-simulator" library="components" size="1.25em"></tp-icon> Slope simulator
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-slope-simulator>` element shows how uphill and downhill gradients affect the effort needed to move a point.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-slope-simulator></tp-slope-simulator>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,64 @@ The custom `<tp-slope-simulator>` element shows how uphill and downhill gradient
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-slope-simulator></tp-slope-simulator>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: ```html
+  <tp-slope-simulator>
+    <script type="tp/slope-simulator">
+      {"profiles":[{"id":"hill","name":"Hill","points":[[0,200],[10,450],[20,200]]}]}
+    </script>
+  </tp-slope-simulator>
+  ```
+
+  The component also accepts `tp/slope-simulator` and `tp/tp-slope-simulator`.
+
+external file
+: ```html
+  <tp-slope-simulator src="/docs/components/slope-simulator/examples/two-passes.json"></tp-slope-simulator>
+  ```
+
+Javascript API
+: ```js
+  import "/components/slope-simulator/slope-simulator.js";
+
+  const component = document.createElement("tp-slope-simulator");
+  component.setAttribute("src", "/docs/components/slope-simulator/examples/two-passes.json");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To override the flat-ground cycling speed, set `speed-base` to a positive speed in km/h.
+- To load cycling profiles from JSON, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To adjust the slope, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> on the slope slider.
+- To end a drag at its current position, press <kbd>Escape</kbd>.
+- To move the point left, press <kbd>ArrowLeft</kbd> on the point.
+- To move the point right, press <kbd>ArrowRight</kbd> on the point.
+- To toggle the code editor toolbar, press <kbd>F1</kbd> in Profile code.
 
 ### Effort and profiles
 
@@ -131,7 +175,7 @@ import
   import "/path/to/components/slope-simulator/slope-simulator.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/slope-simulator/slope-simulator.js";
   ```
@@ -140,36 +184,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Adjust the slope, drag either point or use arrow keys, then compare the three cycling profiles.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Tour of Lombardy 2026
-: Explore an approximate 239.6 km reconstruction from the supplied route-profile image. Compare the climbs and descents, reverse direction to change the signed slope, and edit the JSON in Profile code.
-
-Alpe d’Huez 2026
-: Explore an approximate 170.9 km reconstruction through the Croix de Fer, Télégraphe, Galibier and Sarenne passes to Alpe d’Huez. Toggle the grid, compare uphill and downhill effort, and edit the profile JSON.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/slope-simulator/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -196,6 +212,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary CodeMirror-based code editor component.
 -->
 <!--
+@tp-dependency tp-dropdown
+@summary Dropdown menu component.
+-->
+<!--
 @tp-dependency tp-icon-button
 @summary Accessible icon button component.
 -->
@@ -207,14 +227,20 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-radio-list
 @summary Transforms a list into a group of radio buttons.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-badge>`](#/components/badge/index.md) : Badge component for compact status labels.
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
+- [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
 - [`<tp-radio-list>`](#/components/radio-list/index.md) : Transforms a list into a group of radio buttons.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

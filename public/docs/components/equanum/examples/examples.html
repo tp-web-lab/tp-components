@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-equanum" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Hover or focus the equation reference to preview its mathematical expression and compare it with the numbered equation.">
       <div data-tp-reference-scope="">
         <tp-equanum ref="energy" number="2.1">
           <tp-math displaystyle value="E = mc^2"></tp-math>
@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/equanum/equanum.js";
       import "/components/math/math.js";
@@ -49,7 +49,7 @@
       </script>
     </div>
 
-    <div role="example" label="align row previews">
+    <div role="example" label="align row previews" data-description="Compare references to the two rows of a native LaTeX align environment; each tooltip contains only its own equation and number.">
       <tp-latex>
               <script type="tp/latex">
       \usepackage{amsmath}
@@ -62,7 +62,7 @@
             </tp-latex>
     </div>
 
-    <div role="example" label="alignat row previews">
+    <div role="example" label="alignat row previews" data-description="Compare two rows with two equation pairs; each preview retains the alignat column-pair count and the referenced row's number.">
       <tp-latex>
               <script type="tp/latex">
       \usepackage{amsmath}
@@ -75,7 +75,7 @@
             </tp-latex>
     </div>
 
-    <div role="example" label="flalign row previews">
+    <div role="example" label="flalign row previews" data-description="Compare full-width rows in the document with their compact previews; the source retains flalign while each tooltip uses align.">
       <tp-latex>
               <script type="tp/latex">
       \usepackage{amsmath}
@@ -88,7 +88,7 @@
             </tp-latex>
     </div>
 
-    <div role="example" label="gather row previews">
+    <div role="example" label="gather row previews" data-description="Compare independently centered equations; each reference previews its own row and number.">
       <tp-latex>
               <script type="tp/latex">
       \usepackage{amsmath}
@@ -101,7 +101,7 @@
             </tp-latex>
     </div>
 
-    <div role="example" label="eqnarray row previews">
+    <div role="example" label="eqnarray row previews" data-description="Compare references to the two rows of a native LaTeX eqnarray environment, preserving its three-column alignment in each preview.">
       <tp-latex>
               <script type="tp/latex">
       \usepackage{amsmath}

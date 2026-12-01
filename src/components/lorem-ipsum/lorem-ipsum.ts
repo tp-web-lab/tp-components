@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 import {
 	DEFAULT_OPTIONS,
@@ -36,13 +36,18 @@ import style from "./lorem-ipsum.css?inline";
  * @example
  * <tp-lorem-ipsum length="1" words-per-sentence="8" sentences-per-paragraph="2" seed="42"></tp-lorem-ipsum>
  */
-export class TpLoremIpsum extends TpBase {
+export class TpLoremIpsum extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-lorem-ipsum-styles",
+		cssText: style,
+	};
+
 	/** Pending render, coalescing consecutive attribute changes. */
 	private timer: ReturnType<typeof setTimeout> | null = null;
 	/** Attributes affecting generated content. */
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"type",
 			"length",
 			"words-per-sentence",
@@ -99,7 +104,6 @@ export class TpLoremIpsum extends TpBase {
 	/** Installs layout only; typography comes from the library's native element styles. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-lorem-ipsum-styles", style);
 		this.schedule();
 	}
 	/** Releases deferred work when detached. */
@@ -138,6 +142,10 @@ export class TpLoremIpsum extends TpBase {
 	}
 	/** Generates new content; the same seed and parameters always reproduce the same output. */
 	public regenerate(): void {
+		this.render();
+	}
+
+	protected override render(): void {
 		if (this.timer !== null) clearTimeout(this.timer);
 		this.timer = null;
 		const count = ["sentence", "title"].includes(this.type)

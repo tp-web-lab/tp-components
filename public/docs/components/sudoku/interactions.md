@@ -6,7 +6,7 @@ The header shows the game icon and name on the left. Rounded controls appear on 
 
 | Control or gesture | Result |
 | --- | --- |
-| :tp-icon:{name="refresh"} Reset | Restores the loaded position or puzzle and resets the timer. |
+| :tp-icon:{name="refresh"} Reset | Restores the puzzle, clears all notes, returns to Game mode and resets the timer. |
 | :tp-icon:{name="undo"} Undo | Takes back the last move. |
 | :tp-icon:{name="redo"} Redo | Replays the next undone move. Disabled when there is no recorded continuation. |
 | :tp-icon:{name="help"} Help | Opens the dropdown of assistance actions specific to this game. |

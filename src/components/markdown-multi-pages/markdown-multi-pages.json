@@ -1,7 +1,7 @@
 {
   "tagname": "tp-markdown-multi-pages",
   "classname": "TpMarkdownMultiPages",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Presents Markdown documents with navigation between pages.",
   "examples": [
     {
@@ -118,6 +118,11 @@
       "description": "Navigates to the introduction using the document history."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "navigateToFragment(fragment: string): void",
       "inherited": false,
       "description": "Navigates to a fragment in the current document while recording the preceding reading position."
@@ -165,7 +170,7 @@
   ],
   "events": [
     {
-      "name": "tp-global-pages-change",
+      "name": "tp-markdown-multi-pages-page-list-change",
       "emitted": true,
       "description": "Emitted after the sidebar links are refreshed and the global list cache is cleared. Read getGlobalListPages() for the current page list.",
       "detail": "void"
@@ -173,9 +178,39 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-markdown-multi-pages-brand",
+      "default": "tp-default",
+      "description": "Legacy brand preset name reflected from the brand attribute."
+    },
+    {
+      "name": "--tp-markdown-multi-pages-sidebar-level",
+      "default": "2",
+      "description": "Initial expansion depth of the sidebar tree."
+    },
+    {
+      "name": "--tp-markdown-multi-pages-sidebar-position",
+      "default": "20%",
+      "description": "Initial sidebar width as a percentage of the document layout."
+    },
+    {
       "name": "--tp-markdown-multi-pages-sidebar-width",
       "default": "12rem",
       "description": "Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter."
+    },
+    {
+      "name": "--tp-sidebar-expanded-width",
+      "default": "unset",
+      "description": "Width measured for the expanded navigation sidebar."
     }
   ],
   "dependencies": [

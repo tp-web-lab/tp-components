@@ -18,7 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./file-tree.css?inline";
 
 import "../tree/tree.js";
@@ -424,14 +424,11 @@ const FILE_TREE_CONTEXT_MENU_CONFIG: TpTreeContextMenuConfig = {
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export class TpFileTree extends TpBase {
-	/**
-	 * Identifiant unique de la feuille de styles globale.
-	 *
-	 * @summary Identifiant du style injecté.
-	 * @internal
-	 */
-	private static readonly styleId = "tp-file-tree-styles";
+export class TpFileTree extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-file-tree-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Nœuds racine actuellement rendus sous `/`.
@@ -483,7 +480,6 @@ export class TpFileTree extends TpBase {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.render();
 		this.bindEvents();
 	}
@@ -629,26 +625,6 @@ export class TpFileTree extends TpBase {
 		}
 
 		this.treeEl?.beginRename(item);
-	}
-
-	/**
-	 * Injecte la feuille de styles spécifique à `<tp-file-tree>` si nécessaire.
-	 *
-	 * Le style est ajouté une seule fois dans le document afin de conserver
-	 * un rendu light DOM sans dupliquer les règles CSS à chaque instance.
-	 *
-	 * @summary Injecte le CSS du composant.
-	 * @internal
-	 */
-	private ensureStyles(): void {
-		if (document.getElementById(TpFileTree.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpFileTree.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	/**
@@ -1007,7 +983,7 @@ export class TpFileTree extends TpBase {
 	 * @summary Reconstruit le `tp-tree` interne.
 	 * @internal
 	 */
-	private render(): void {
+	protected override render(): void {
 		this.unbindEvents();
 		this.innerHTML = "";
 

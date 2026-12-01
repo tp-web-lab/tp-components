@@ -13,6 +13,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { exampleFile } from "./component-basic-examples.mjs";
 import {
+	exampleConverter,
 	EXAMPLE_TABS_FENCE,
 	normalizeExampleTabs,
 } from "./component-example-tabs.mjs";
@@ -31,56 +32,19 @@ test("updates both language-tab delimiters without changing ordinary tabs", () =
 	assert.equal(normalizeExampleTabs(result), result);
 });
 
-test("all public component language tabs use 15 colons outside shorter Markdown fences", () => {
+test("component pages show one lite converter reading their HTML catalog", () => {
 	let count = 0;
 	for (const name of readdirSync("public/docs/components")) {
-		if (!existsSync(`src/components/${name}/${name}.ts`)) continue;
-		if (
-			!/customElements\.define\(/.test(
-				readFileSync(`src/components/${name}/${name}.ts`, "utf8"),
-			)
-		)
-			continue;
-		const markdown = readFileSync(
-			`public/docs/components/${name}/index.md`,
-			"utf8",
-		);
-		const blocks = [
-			...markdown.matchAll(
-				/^(:{3,})[ \t]+tp-tabs[^\n]*\n([\s\S]*?)^\1[ \t]*$/gm,
-			),
-		].filter((match) =>
-			/::include\{examples\/examples\.md(?:\s+[^}]*)?\}/.test(match[2]),
-		);
-		assert.equal(blocks.length, 1, name);
-		assert.equal(blocks[0][1], EXAMPLE_TABS_FENCE, name);
-		for (const icon of [
-			"html",
-			"asciidoc",
-			"latex",
-			"markdown",
-			"restructuredtext",
-		]) {
-			assert.ok(
-				blocks[0][2].includes(
-					`:tp-icon:{name="file_type_${icon}" library="languages" size="1.25em" aria-hidden="true"}`,
-				),
-				`${name}: missing ${icon} tab icon`,
-			);
-		}
-		const included = readFileSync(
-			`public/docs/components/${name}/examples/examples.md`,
-			"utf8",
-		);
-		for (const match of included.matchAll(/^(:{3,})(?=\s|$)/gm)) {
-			assert.ok(
-				match[1].length < 15,
-				`${name}: nested fence has ${match[1].length} colons`,
-			);
-		}
+		const folder = `public/docs/components/${name}`;
+		if (!existsSync(`${folder}/examples/examples.html`)) continue;
+		const page = readFileSync(`${folder}/index.md`, "utf8");
+		const section = page.split("## Examples\n")[1]?.split("\n## ")[0] ?? "";
+		assert.equal(section.match(/^:{3,} tp-markup-converter\b/gm)?.length, 1, name);
+		assert.ok(section.includes(exampleConverter(name)), name);
+		assert.doesNotMatch(section, /::include\{examples\/examples\./, name);
 		count++;
 	}
-	assert.ok(count >= 143);
+	assert.ok(count >= 246);
 });
 
 test("generation rejects example nesting that would close the surrounding language tabs", () => {

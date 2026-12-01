@@ -34,7 +34,7 @@ import "../dropdown/dropdown.js";
 import "../divider/divider.js";
 
 import { isRtlLocale } from "../../utilities/text-direction.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpDirType,
 	isTpSizeType,
@@ -201,8 +201,12 @@ function syncDirTargets(target: HTMLElement, source: TpDir): void {
  *   <p>Use the direction button to switch this paragraph between left-to-right and right-to-left layout.</p>
  * </tp-box>
  */
-export class TpDir extends TpBase {
-	private static readonly styleId = "tp-dir-styles";
+export class TpDir extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-dir-styles",
+		cssText: style,
+	};
+
 	private static readonly changeEventName = "tp-dir-change";
 	private static nextControlId = 0;
 
@@ -294,9 +298,8 @@ export class TpDir extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpDir.styleId, style);
 		this.ensureControl();
-		this.updateControl();
+		this.render();
 		this.applyDir();
 	}
 
@@ -324,7 +327,7 @@ export class TpDir extends TpBase {
 			return;
 		}
 
-		this.updateControl();
+		this.render();
 		if (name === "mode" || name === "anchor") {
 			this.applyDir();
 		}
@@ -359,7 +362,7 @@ export class TpDir extends TpBase {
 		this.isSyncing = true;
 		this.mode = mode;
 		this.isSyncing = false;
-		this.updateControl();
+		this.render();
 		this.applyDir();
 	}
 
@@ -490,7 +493,7 @@ export class TpDir extends TpBase {
 	 *
 	 * @summary Updates the direction control UI.
 	 */
-	private updateControl(): void {
+	protected override render(): void {
 		this.ensureControl();
 
 		if (!(this.controlEl instanceof HTMLElement)) {
@@ -545,7 +548,7 @@ export class TpDir extends TpBase {
 	 */
 	private applyDir(): void {
 		this.setAttribute("mode", this.mode);
-		this.updateControl();
+		this.render();
 
 		const target = this.resolveTarget();
 

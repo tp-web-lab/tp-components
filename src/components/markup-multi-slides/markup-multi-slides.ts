@@ -5,6 +5,10 @@
 
 // tp-docgen:dependencies:start
 /**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+/**
  * @tp-dependency tp-markup-multi-pages
  * @summary Multi-page documentation with support for multiple markup languages.
  */
@@ -26,6 +30,8 @@
  */
 // tp-docgen:dependencies:end
 
+import "../icon-button/icon-button.js";
+import type { TpComponentStyle } from "../base/base.js";
 import { TpMarkupMultiPages } from "../markup-multi-pages/markup-multi-pages.js";
 import "../numberfield/numberfield.js";
 import "../menu/menu.js";
@@ -38,13 +44,13 @@ import { type SlideAutoMode, SlidePlayback } from "./slide-playback.js";
  * The custom `<tp-markup-multi-slides>` element presents multi-format pages as a responsive slide deck.
  *
  * @summary Presents multi-format pages as a responsive slide deck.
- * @cssprop --tp-slide-content-width = 65em - Maximum content width.
- * @cssprop --tp-slide-content-padding = clamp(1em, 3vw, 3em) - Inline content padding.
- * @cssprop --tp-slide-font-size = clamp(1rem, calc(0.65rem + 1.15vw), 2.5rem) - Responsive slide content font size.
- * @cssprop --tp-slide-title-size = 2.488em - Level-one title size relative to slide text.
- * @cssprop --tp-slide-image-height = 13em - Maximum image height.
- * @cssprop --tp-slide-image-height-small = 10em - Maximum image height below 650px.
- * @cssprop --tp-slide-svg-height = 22em - Maximum height of included SVG illustrations.
+ * @cssprop [--tp-markup-multi-slides-content-width=65em] Maximum inline size of the slide content area.
+ * @cssprop [--tp-markup-multi-slides-content-padding=clamp(1em, 3vw, 3em)] Padding on the two inline edges of the slide content area.
+ * @cssprop [--tp-markup-multi-slides-font-size=clamp(1rem, calc(0.65rem + 1.15vw), 2.5rem)] Base font size of the slide content, used to scale its text and em-based dimensions.
+ * @cssprop [--tp-markup-multi-slides-title-size=2.488em] Font size of level-one headings in the slide content.
+ * @cssprop [--tp-markup-multi-slides-image-height=13em] Maximum height of slide images at viewport widths above 650px.
+ * @cssprop [--tp-markup-multi-slides-image-height-small=10em] Maximum height of slide images at viewport widths of 650px or less.
+ * @cssprop [--tp-markup-multi-slides-svg-height=22em] Maximum height of SVG illustrations embedded in slide content by tp-include.
  * @attr {"" | "notes" | "timing"} auto = "" - Enables automatic playback controls. notes follows the current tp-text-to-speech[data-slide-notes] and its [trigger=clic] commands; timing advances each progressive step on a clock. Absent or invalid values keep manual navigation.
  * @attr {number} timing = 5000 - Positive integer milliseconds per progressive step in timing mode, also used when notes are absent or finished.
  * @tagname tp-markup-multi-slides
@@ -52,6 +58,11 @@ import { type SlideAutoMode, SlidePlayback } from "./slide-playback.js";
  * <tp-markup-multi-slides repository="/docs/components/markup-multi-slides/docs" label="Mixed markup slides"></tp-markup-multi-slides>
  */
 export class TpMarkupMultiSlides extends TpMarkupMultiPages {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-markup-multi-slides-styles",
+		cssText: style,
+	};
+
 	public static override get observedAttributes(): string[] {
 		return [...TpMarkupMultiPages.observedAttributes, "auto", "timing"];
 	}
@@ -158,7 +169,6 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 	/** Stable identifier retained across slide changes. */
 	private readonly ticksId =
 		`tp-slide-ticks-${++TpMarkupMultiSlides.nextTicksId}`;
-	private static readonly styleId = "tp-markup-multi-slides-styles";
 	private navigationObserver: MutationObserver | null = null;
 	private navigationSyncPending = false;
 	private progressElements: HTMLElement[] = [];
@@ -173,7 +183,6 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		else if (mode === "notes" || mode === "timing") this.auto = mode;
 		super.connectedCallback();
 		this.classList.add("tp-markup-multi-slides-host");
-		this.ensureGlobalStyle(TpMarkupMultiSlides.styleId, style);
 		this.ownerDocument.addEventListener("keydown", this.handleKeydown);
 		this.addEventListener("click", this.handleProgressClick);
 		this.addEventListener("contextmenu", this.handleProgressContextMenu);

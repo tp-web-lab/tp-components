@@ -41,7 +41,7 @@ import markerRetinaUrl from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadowUrl from "leaflet/dist/images/marker-shadow.png";
 import leafletStyle from "leaflet/dist/leaflet.css?inline";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	elevationStatistics,
 	type GpxData,
@@ -79,7 +79,12 @@ import style from "./map.css?inline";
  * @example
  * <tp-map lat="48.3904" lon="-4.4861" zoom="13" title="Brest, Brittany, France" marker=""></tp-map>
  */
-export class TpMap extends TpBase {
+export class TpMap extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-leaflet-styles", cssText: leafletStyle },
+		{ id: "tp-map-styles", cssText: style },
+	];
+
 	/** Current Leaflet map instance, removed on disconnection. */
 	private map: LeafletMap | null = null;
 	/** Current geographic markers. */
@@ -88,7 +93,7 @@ export class TpMap extends TpBase {
 	private paths: Polyline[] = [];
 	/** Data currently represented by the elevation chart; prevents rebuilding it while panning. */
 	private profileData: GpxData | null = null;
-	/** Common library URL resolution and text-file loading. No inline script is exposed. */
+	/** Common library URL resolution and text-file loading. Also reads an inline GPX document. */
 	private readonly source = new TpDeclarativeTextSource(this, {
 		scriptTypes: [],
 	});
@@ -125,7 +130,7 @@ export class TpMap extends TpBase {
 	/** Attributes that update the map or marker. */
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"lat",
 			"lon",
 			"zoom",
@@ -217,8 +222,6 @@ export class TpMap extends TpBase {
 	/** Installs shared library and Leaflet styles, then initializes lazily. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-leaflet-styles", leafletStyle);
-		this.ensureGlobalStyle("tp-map-styles", style);
 		this.contentObserver = new MutationObserver((records) => {
 			if (
 				records.some((record) => {
@@ -236,6 +239,10 @@ export class TpMap extends TpBase {
 				})
 			)
 				this.schedule();
+		});
+		this.source.observe(() => {
+			this.resetGpx();
+			this.schedule();
 		});
 		this.contentObserver.observe(this, {
 			childList: true,
@@ -263,9 +270,9 @@ export class TpMap extends TpBase {
 		this.pins = [];
 		this.paths = [];
 		this.profileData = null;
-		this.querySelectorAll(":scope > [data-map-output]").forEach((node) => {
+		for (const node of this.querySelectorAll(":scope > [data-map-output]")) {
 			node.remove();
-		});
+		}
 		this.viewport = null;
 		this.centerKey = "";
 		this.fittedKey = "";
@@ -382,7 +389,7 @@ export class TpMap extends TpBase {
 		const src = this.src.trim();
 		if (this.gpxSrc === src) return;
 		this.gpxSrc = src;
-		if (!src) return;
+		if (!src && !this.source.inlineSource) return;
 		const revision = this.sourceRevision;
 		this.request = new AbortController();
 		this.setAttribute("aria-busy", "true");
@@ -445,14 +452,14 @@ export class TpMap extends TpBase {
 				: [];
 		const locations: MapLocation[] = [];
 		let invalid = false;
-		Array.from(list.children).forEach((child) => {
+		for (const child of Array.from(list.children)) {
 			if (child.localName !== "dt") {
 				if (
 					child.localName !== "dd" ||
 					child.previousElementSibling?.localName !== "dt"
 				)
 					invalid = true;
-				return;
+				continue;
 			}
 			const definition = child.nextElementSibling;
 			const parts =
@@ -472,10 +479,10 @@ export class TpMap extends TpBase {
 				Math.abs(lon) > 180
 			) {
 				invalid = true;
-				return;
+				continue;
 			}
 			locations.push({ lat, lon, title: child.textContent.trim() });
-		});
+		}
 		this.message(
 			invalid
 				? "Some locations were ignored. Each title needs a latitude, longitude pair in the supported ranges."
@@ -484,15 +491,15 @@ export class TpMap extends TpBase {
 		return locations;
 	}
 	/** Initializes Leaflet and applies author settings without rebuilding unchanged maps. */
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const revision = this.revision;
 		if (!this.viewport) {
 			const template = this.ownerDocument.createElement("template");
 			template.innerHTML =
 				'<tp-button-group aria-label="Map controls"><tp-icon-button name="plus" label="Zoom in" data-action="in"></tp-icon-button><tp-icon-button name="minus" label="Zoom out" data-action="out"></tp-icon-button><tp-icon-button name="crosshairs-unknown" label="Use my location" data-action="locate"></tp-icon-button></tp-button-group><div class="tp-map-viewport" role="region" tabindex="0"></div><tp-callout variant="warning" role="status" hidden></tp-callout>';
-			Array.from(template.content.children).forEach((node) => {
+			for (const node of Array.from(template.content.children)) {
 				node.setAttribute("data-map-output", "");
-			});
+			}
 			this.append(template.content);
 			this.viewport = this.querySelector<HTMLDivElement>(".tp-map-viewport");
 			// Leaflet's default mouse focus scrolls ancestor frames before restoring
@@ -565,12 +572,12 @@ export class TpMap extends TpBase {
 				this.map.setZoom(this.zoom, { animate: false });
 			this.centerKey = centerKey;
 			void this.loadGpx();
-			this.paths.forEach((path) => {
+			for (const path of this.paths) {
 				path.remove();
-			});
+			}
 			this.paths = [];
 			const segments = this.gpx?.segments ?? [];
-			segments.forEach((segment) => {
+			for (const segment of segments) {
 				const path = L.polyline(segment, {
 					color: "var(--tp-brand-text-colorful)",
 					weight: 3,
@@ -578,17 +585,17 @@ export class TpMap extends TpBase {
 				});
 				if (this.map) path.addTo(this.map);
 				this.paths.push(path);
-			});
-			this.pins.forEach((pin) => {
+			}
+			for (const pin of this.pins) {
 				pin.remove();
-			});
+			}
 			this.pins = [];
 			const locations = [
 				...this.readLocations(),
 				...(this.gpx?.locations ?? []),
 			];
 			if (this.gpxError) this.message(this.gpxError);
-			locations.forEach((location) => {
+			for (const location of locations) {
 				const pin = L.marker([location.lat, location.lon], {
 					title: location.title || "Location",
 					alt: location.title || "Location",
@@ -609,7 +616,7 @@ export class TpMap extends TpBase {
 					label.textContent = location.title;
 					pin.bindPopup(label);
 				}
-			});
+			}
 			const points: [number, number][] = locations.map(({ lat, lon }) => [
 				lat,
 				lon,

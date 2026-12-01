@@ -116,6 +116,10 @@ export {
  *
  * @summary Edits and runs a SQL project.
  * @tagname tp-sql-playground
+ * @cssprop [--tp-sql-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-sql-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-sql-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-sql-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a SQL playground project to load at initialization.
  * @attr {string} src = "" - JSON project or sql source file to load.

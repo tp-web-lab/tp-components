@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-typescript-interpreter-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit the program and run the query, then submit the current source to the external tests.">
       <tp-typescript-interpreter-question query="double(3)" open="" src="/docs/components/typescript-interpreter-question/examples/double.ts">
         <dl>
           <dt>Title</dt><dd>Double a number</dd>
@@ -11,7 +11,7 @@
       </tp-typescript-interpreter-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/typescript/typescript.js";
       import "/components/typescript-interpreter-question/typescript-interpreter-question.js";
@@ -70,7 +70,7 @@
       </script>
     </div>
 
-    <div role="example" label="Passing solution">
+    <div role="example" label="Passing solution" data-description="Run the query with the completed function, then submit to observe passing tests. Modify the source and submit again to compare results.">
       <tp-typescript-interpreter-question query="double(3)" open="" src="/docs/components/typescript-interpreter-question/examples/double-solved.ts" test="/docs/components/typescript-interpreter-question/examples/double.test.ts">
         <dl>
           <dt>Title</dt><dd>Double a number</dd>
@@ -80,7 +80,7 @@
       </tp-typescript-interpreter-question>
     </div>
 
-    <div role="example" label="Explicit Feedback file">
+    <div role="example" label="Explicit Feedback file" data-description="Edit the program supplied in an inline script; the Feedback field explicitly names its test file, without src or a test attribute. Submit the initial program, correct double in the editor and submit again to compare failing and passing results.">
       <tp-typescript-interpreter-question query="double(3)" open="">
         <script type="tp/typescript">
           function double(value: number): number {

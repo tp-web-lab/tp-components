@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-color-swatch-size: 1.5em;
+}
+
 tp-color {
   position: relative;
   display: inline-flex;

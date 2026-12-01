@@ -1,7 +1,7 @@
 {
   "tagname": "tp-icon-button",
   "classname": "TpIconButton",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an icon action button with an accessible text label.",
   "examples": [
     {
@@ -228,20 +228,46 @@
       "name": "focus(): void",
       "inherited": false,
       "description": "Moves keyboard focus to the internal native button, when it exists."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     }
   ],
   "events": [
     {
       "name": "click",
+      "emitted": false,
       "description": "Native click event bubbling from the inner button when activated by pointer or keyboard; disabled controls suppress activation. This is not a CustomEvent, so there is no custom detail payload.",
       "detail": "void"
     }
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-icon-button-border-color",
       "default": "var(--tp-brand-stroke-mid)",
       "description": "Color of the circular border."
+    },
+    {
+      "name": "--tp-icon-button-brand",
+      "default": "var(--tp-brand-text-colorful)",
+      "description": "Foreground color of the brand button variant."
+    },
+    {
+      "name": "--tp-icon-button-danger",
+      "default": "var(--tp-danger-text-colorful)",
+      "description": "Foreground color of the danger button variant."
     },
     {
       "name": "--tp-icon-button-focus-ring",
@@ -264,6 +290,16 @@
       "description": "Width and height of the icon inside the button; distinct from the clickable area."
     },
     {
+      "name": "--tp-icon-button-info",
+      "default": "var(--tp-info-text-colorful)",
+      "description": "Foreground color of the info button variant."
+    },
+    {
+      "name": "--tp-icon-button-neutral",
+      "default": "currentColor",
+      "description": "Foreground color of the neutral button variant."
+    },
+    {
       "name": "--tp-icon-button-radius",
       "default": "999rem",
       "description": "Corner radius of the clickable button."
@@ -272,6 +308,16 @@
       "name": "--tp-icon-button-size",
       "default": "1.75em",
       "description": "Minimum width and height of the clickable button; size presets also update this value."
+    },
+    {
+      "name": "--tp-icon-button-success",
+      "default": "var(--tp-success-text-colorful)",
+      "description": "Foreground color of the success button variant."
+    },
+    {
+      "name": "--tp-icon-button-warning",
+      "default": "var(--tp-warning-text-colorful)",
+      "description": "Foreground color of the warning button variant."
     }
   ],
   "dependencies": [

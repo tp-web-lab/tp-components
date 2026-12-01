@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./compare.css?inline";
 
 type TpCompareOrientation = "horizontal" | "vertical";
@@ -66,8 +66,11 @@ function parsePercentage(value: string): number {
  *   <tp-box slot="after" style="height: 100%; background: var(--tp-brand-fill-softer); color: var(--tp-brand-text-on-soft);">After: the updated design</tp-box>
  * </tp-compare>
  */
-export class TpCompare extends TpBase {
-	private static readonly styleId = "tp-compare-styles";
+export class TpCompare extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-compare-styles",
+		cssText: style,
+	};
 
 	private beforeLayerEl: HTMLDivElement | null = null;
 	private afterLayerEl: HTMLDivElement | null = null;
@@ -180,12 +183,11 @@ export class TpCompare extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureStructure();
 		this.normalizeOrientationAttribute();
 		this.initialPosition = this.position;
 		this.loadPosition();
-		this.updateCompare();
+		this.render();
 	}
 
 	protected attributeChangedCallback(name: string): void {
@@ -201,7 +203,7 @@ export class TpCompare extends TpBase {
 			this.loadPosition();
 		}
 
-		this.updateCompare();
+		this.render();
 	}
 
 	public disconnectedCallback(): void {
@@ -215,18 +217,7 @@ export class TpCompare extends TpBase {
 	public reset(): void {
 		this.position = this.initialPosition;
 		this.savePosition();
-		this.updateCompare();
-	}
-
-	private ensureStyles(): void {
-		if (document.getElementById(TpCompare.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpCompare.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
+		this.render();
 	}
 
 	private ensureStructure(): void {
@@ -301,7 +292,7 @@ export class TpCompare extends TpBase {
 		}
 	}
 
-	private updateCompare(): void {
+	protected override render(): void {
 		this.style.setProperty("--tp-compare-position", this.position);
 
 		if (this.handleEl !== null) {

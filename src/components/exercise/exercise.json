@@ -1,7 +1,7 @@
 {
   "tagname": "tp-exercise",
   "classname": "TpExercise",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Groups a shared context and an ordered list of questions, with an optional countdown for the whole activity.",
   "examples": [
     {
@@ -36,13 +36,34 @@
       "description": "Reopens the exercise after its timer expires."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "start(): void",
       "inherited": false,
       "description": "Starts the timed exercise when its Start action is available."
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-details-radius",
+      "default": ".5rem",
+      "description": "Corner radius of the details panel."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

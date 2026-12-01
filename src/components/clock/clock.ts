@@ -18,7 +18,7 @@ import style from "./clock.css?inline";
 
 import "../tooltip/tooltip.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 /**
  * Checks whether a value is an SVG line element.
@@ -40,14 +40,23 @@ function isSvgLineElement(value: unknown): value is SVGElement {
  *
  * @summary Displays the current time as a digital or analog clock.
  * @tagname tp-clock
+ * @cssprop [--tp-clock-center-radius=3px] Radius of the central dot.
+ * @cssprop [--tp-clock-dial-font-size=8px] Font size of the dial numerals.
+ * @cssprop [--tp-clock-face-stroke-width=4] Stroke width of the clock face.
+ * @cssprop [--tp-clock-hour-stroke-width=4] Stroke width of the hour hand.
+ * @cssprop [--tp-clock-minute-stroke-width=3] Stroke width of the minute hand.
+ * @cssprop [--tp-clock-second-stroke-width=2] Stroke width of the second hand.
  * @attr {string} type = "digital" - Display type (`digital` or `analogic`).
  * @attr {string} size = "1rem" - Base CSS font size used by the display and its icons, for example 16px, 1rem or 1.5em.
  *  @cssprop [--tp-clock-size=1rem] Font size of the clock display, updated from the size attribute.
  * @example
  * <tp-clock></tp-clock>
  */
-export class TpClock extends TpBase {
-	private static readonly styleId = "tp-clock-styles";
+export class TpClock extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-clock-styles",
+		cssText: style,
+	};
 
 	private tickTimer: number | null = null;
 	private timeEl: HTMLTimeElement | null = null;
@@ -119,10 +128,9 @@ export class TpClock extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpClock.styleId, style);
 		this.ensureDom();
 		this.startTicker();
-		this.updateClock();
+		this.render();
 	}
 
 	/**
@@ -136,7 +144,7 @@ export class TpClock extends TpBase {
 			return;
 		}
 
-		this.updateClock();
+		this.render();
 	}
 
 	/**
@@ -186,7 +194,7 @@ export class TpClock extends TpBase {
 		face.setAttribute("r", "48");
 		face.setAttribute("fill", "none");
 		face.setAttribute("stroke", "currentColor");
-		face.setAttribute("stroke-width", "4");
+		face.setAttribute("stroke-width", "var(--tp-clock-face-stroke-width)");
 
 		const tickLabels = Array.from({ length: 12 }, (_, value) => {
 			const angleInRadians = (value * 30 - 90) * (Math.PI / 180);
@@ -199,7 +207,7 @@ export class TpClock extends TpBase {
 			label.setAttribute("y", String(labelY));
 			label.setAttribute("text-anchor", "middle");
 			label.setAttribute("dominant-baseline", "middle");
-			label.setAttribute("font-size", "8");
+			label.setAttribute("font-size", "var(--tp-clock-dial-font-size)");
 			label.textContent = String(value);
 			return label;
 		});
@@ -210,7 +218,7 @@ export class TpClock extends TpBase {
 		hourHand.setAttribute("x2", "50");
 		hourHand.setAttribute("y2", "28");
 		hourHand.setAttribute("stroke", "currentColor");
-		hourHand.setAttribute("stroke-width", "4");
+		hourHand.setAttribute("stroke-width", "var(--tp-clock-hour-stroke-width)");
 		hourHand.setAttribute("stroke-linecap", "round");
 
 		const minuteHand = document.createElementNS(svgNs, "line");
@@ -219,7 +227,10 @@ export class TpClock extends TpBase {
 		minuteHand.setAttribute("x2", "50");
 		minuteHand.setAttribute("y2", "20");
 		minuteHand.setAttribute("stroke", "currentColor");
-		minuteHand.setAttribute("stroke-width", "3");
+		minuteHand.setAttribute(
+			"stroke-width",
+			"var(--tp-clock-minute-stroke-width)",
+		);
 		minuteHand.setAttribute("stroke-linecap", "round");
 
 		const secondHand = document.createElementNS(svgNs, "line");
@@ -228,13 +239,16 @@ export class TpClock extends TpBase {
 		secondHand.setAttribute("x2", "50");
 		secondHand.setAttribute("y2", "15");
 		secondHand.setAttribute("stroke", "currentColor");
-		secondHand.setAttribute("stroke-width", "2");
+		secondHand.setAttribute(
+			"stroke-width",
+			"var(--tp-clock-second-stroke-width)",
+		);
 		secondHand.setAttribute("stroke-linecap", "round");
 
 		const centerDot = document.createElementNS(svgNs, "circle");
 		centerDot.setAttribute("cx", "50");
 		centerDot.setAttribute("cy", "50");
-		centerDot.setAttribute("r", "3");
+		centerDot.setAttribute("r", "var(--tp-clock-center-radius)");
 		centerDot.setAttribute("fill", "currentColor");
 
 		svg.append(
@@ -270,7 +284,7 @@ export class TpClock extends TpBase {
 		}
 
 		this.tickTimer = window.setInterval(() => {
-			this.updateClock();
+			this.render();
 		}, 1000);
 	}
 
@@ -293,7 +307,7 @@ export class TpClock extends TpBase {
 	 *
 	 * @summary Updates the clock UI state.
 	 */
-	private updateClock(): void {
+	protected override render(): void {
 		this.ensureDom();
 
 		if (

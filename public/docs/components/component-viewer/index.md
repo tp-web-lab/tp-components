@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="component-viewer" library="components" size="1.25em"></tp-icon> Component viewer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-component-viewer tag="tp-button"></tp-component-viewer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,17 +18,22 @@ The custom `<tp-component-viewer>` element documents a component and lets reader
 <!-- -->
 ## Usage
 
-### External source (`src`)
-
-`src` is the URL of the HTML example used by the Demo panel. It is resolved relative to the author document. Use `tag` to identify the component; `api-src` separately selects an API manifest when needed. The default is an empty string.
-
 ### Initial content
 
 ::: tp-tabs
-`tag` attribute
+no content
 : ```html
+  <tp-component-viewer></tp-component-viewer>
+  ```
+
+  Set `tag` to select a component to inspect.
+
+  ```html
   <tp-component-viewer tag="tp-button"></tp-component-viewer>
   ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
 
 internal script
 : ```html
@@ -53,11 +44,40 @@ internal script
   </tp-component-viewer>
   ```
 
+  The component also accepts `tp/component-viewer` and `tp/tp-component-viewer`.
+
 external file
 : ```html
   <tp-component-viewer src="/docs/components/component-viewer/examples/button.html"></tp-component-viewer>
   ```
+
+Javascript API
+: ```js
+  import "/components/component-viewer/component-viewer.js";
+
+  const component = document.createElement("tp-component-viewer");
+  component.setAttribute("tag", "tp-button");
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To load a different component API manifest, set `api-src` to its URL.
+- To load an HTML example, set `src` to its URL.
+- To choose the component to inspect, set `tag` to its custom element name.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
+### External source (`src`)
+
+`src` is the URL of the HTML example used by the Demo panel. It is resolved relative to the author document. Use `tag` to identify the component; `api-src` separately selects an API manifest when needed. The default is an empty string.
 
 ### Documentation and preview
 
@@ -106,7 +126,7 @@ import
   import "/path/to/components/component-viewer/component-viewer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/component-viewer/component-viewer.js";
   ```
@@ -115,33 +135,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the button documentation, then select Demo to change its configuration.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Custom content
-: Load an outlined button from an HTML file, then change its variant or size while preserving its label.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/component-viewer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -236,7 +231,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

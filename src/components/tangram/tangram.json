@@ -1,7 +1,7 @@
 {
   "tagname": "tp-tangram",
   "classname": "TpTangram",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a seven-piece puzzle for assembling a target silhouette.",
   "examples": [
     {
@@ -44,6 +44,11 @@
       "name": "fullscreen(): Promise<void>",
       "inherited": false,
       "description": "Toggles the browser fullscreen view."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "place(id: string, x: number, y: number, angle?: number, flipped?: boolean): boolean",
@@ -120,7 +125,28 @@
       "detail": "{ message: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-tangram-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-tangram-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -165,6 +191,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

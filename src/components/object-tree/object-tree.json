@@ -1,7 +1,7 @@
 {
   "tagname": "tp-object-tree",
   "classname": "TpObjectTree",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays JavaScript values as an expandable tree.",
   "examples": [
     {
@@ -32,6 +32,11 @@
       "description": "Expands all nodes."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "setValue(value: unknown): void",
       "inherited": false,
       "description": "Loads a new value into the tree."
@@ -57,29 +62,40 @@
     },
     {
       "name": "tp-tree-context-action",
+      "emitted": false,
       "description": "Bubbles from the inner tree when a context-menu action is chosen. scope distinguishes global and node actions; target identifies the node or is null.",
       "detail": "{ actionId: string; scope: \"global\" | \"node\"; target: TpTreeNodeTarget | null }"
     }
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-object-tree-boolean-color",
-      "default": "#8250df",
+      "default": "var(--tp-brand-text-colorful)",
       "description": "Text color of Boolean values in the object tree."
     },
     {
       "name": "--tp-object-tree-circular-color",
-      "default": "#cf222e",
+      "default": "var(--tp-danger-text-colorful)",
       "description": "Text color of circular-reference markers in the object tree."
     },
     {
       "name": "--tp-object-tree-date-color",
-      "default": "#116329",
+      "default": "var(--tp-success-text-colorful)",
       "description": "Text color of Date values in the object tree."
     },
     {
       "name": "--tp-object-tree-error-color",
-      "default": "#cf222e",
+      "default": "var(--tp-danger-text-colorful)",
       "description": "Text color of Error values in the object tree."
     },
     {
@@ -89,37 +105,37 @@
     },
     {
       "name": "--tp-object-tree-function-color",
-      "default": "#953800",
+      "default": "var(--tp-warning-text-colorful)",
       "description": "Text color of function summaries in the object tree."
     },
     {
       "name": "--tp-object-tree-key-color",
-      "default": "#6a737d",
+      "default": "var(--tp-text-muted)",
       "description": "Text color of object property names in the object tree."
     },
     {
       "name": "--tp-object-tree-nullish-color",
-      "default": "#8c959f",
+      "default": "var(--tp-text-muted)",
       "description": "Text color of null and undefined values in the object tree."
     },
     {
       "name": "--tp-object-tree-number-color",
-      "default": "#0550ae",
+      "default": "var(--tp-info-text-colorful)",
       "description": "Text color of numeric values in the object tree."
     },
     {
       "name": "--tp-object-tree-separator-color",
-      "default": "#8c959f",
+      "default": "var(--tp-text-muted)",
       "description": "Text color of the separator between a property name and its value in the object tree."
     },
     {
       "name": "--tp-object-tree-string-color",
-      "default": "#0a7f3f",
+      "default": "var(--tp-success-text-colorful)",
       "description": "Text color of string values in the object tree."
     },
     {
       "name": "--tp-object-tree-structure-color",
-      "default": "#57606a",
+      "default": "var(--tp-text-body)",
       "description": "Text color of array and object summaries in the object tree."
     }
   ],

@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-prolog-playground" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit and run the supplied prolog example, then compare the source with its output.">
       <tp-prolog-playground src="/docs/components/_shared/intro-projects/prolog.json"></tp-prolog-playground>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/prolog/prolog.js";
       import "/components/prolog-playground/prolog-playground.js";
@@ -19,15 +19,15 @@
       </script>
     </div>
 
-    <div role="example" label="Single source file">
+    <div role="example" label="Single source file" data-description="Load the standalone prolog file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.">
       <tp-prolog-playground src="/docs/components/_shared/single-source/example.pl"></tp-prolog-playground>
     </div>
 
-    <div role="example" label="SWI-Prolog DOM, constraints and PlUnit">
+    <div role="example" label="SWI-Prolog DOM, constraints and PlUnit" data-description="Run the CLP(FD) queries, click Show solutions to update the DOM directly from Prolog, then run the PlUnit tests. Change a test expectation to compare success and failure.">
       <tp-prolog-playground repository="/examples/playgrounds/prolog-playground/06-swipl-dom-constraints"></tp-prolog-playground>
     </div>
 
-    <div role="example" label="PlUnit tests">
+    <div role="example" label="PlUnit tests" data-description="Run the native test suite and compare passed and skipped cases in the shared results table. Change double to return x, run tests again and inspect the failure details; expand Engine output for the full log.">
       <tp-prolog-playground src="/docs/components/prolog-playground/examples/framework-tests.json"></tp-prolog-playground>
     </div>
   </template>

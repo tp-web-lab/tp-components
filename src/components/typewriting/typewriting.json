@@ -1,7 +1,7 @@
 {
   "tagname": "tp-typewriting",
   "classname": "TpTypewriting",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Progressively reveals text one letter or one word at a time.",
   "examples": [
     {
@@ -74,13 +74,29 @@
       "description": "Returns the exact readable text, including separators between block elements."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "revealSpeech(controller: HTMLElement, charIndex: number): void",
       "inherited": false,
       "description": "Reveals through the word at a Web Speech UTF-16 character offset."
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

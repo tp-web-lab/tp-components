@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-fill-blank" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Type a city name into the textfield to complete the sentence, then use its clear button to empty it.">
       <tp-fill-blank>
         <p>The capital of France is <tp-textfield name="capital" placeholder="City name" aria-label="Capital of France" clearable=""></tp-textfield>.</p>
       </tp-fill-blank>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/fill-blank/fill-blank.js";
       import "/components/textfield/textfield.js";
@@ -34,7 +34,7 @@
       </script>
     </div>
 
-    <div role="example" label="Selected answer with tp-blank">
+    <div role="example" label="Selected answer with tp-blank" data-description="Select the triangle or square, or drag its image onto the blank, then clear it. Observe each tp-fill-blank-change event, including the stored value and the FormData entries.">
       <tp-box id="selected-answer-demo">
         <p>Select a shape or drag it onto the blank. Use its clear button to remove the answer.</p>
         <tp-fill-blank>

@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Write an answer, submit it and inspect the feedback and solution panels.">
       <tp-question>
           <dl>
             <dt>Title</dt><dd>Reflection</dd>
@@ -12,7 +12,7 @@
         </tp-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/question/question.js";
       import "/components/textfield/textfield.js";
@@ -82,7 +82,7 @@
       </script>
     </div>
 
-    <div role="example" label="Timed question">
+    <div role="example" label="Timed question" data-description="Open the question and select Start to reveal its content for ten seconds. The Solution tab stays disabled during the countdown unless automatic grading confirms a correct answer. After expiry, select Continue to recover your answer and access the solution.">
       <tp-question timing="00:00:10" open="">
         <dl>
           <dt>Title</dt><dd>A timed reflection</dd>
@@ -93,7 +93,7 @@
       </tp-question>
     </div>
 
-    <div role="example" label="Optional score">
+    <div role="example" label="Optional score" data-description="Type blue and submit to see the numerical grade enabled by score. Remove score in the source and submit again: correction remains available, but the grade is hidden.">
       <tp-fill-blank-question score="" open="">
         <dl>
           <dt>Title</dt><dd>An optional numerical score</dd>

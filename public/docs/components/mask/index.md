@@ -2,28 +2,14 @@
 <!-- -->
 # <tp-icon name="mask" library="components" size="1.25em"></tp-icon> Mask
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-mask>` element hides an anchored element and displays its own message in its place while active.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-textfield id="mask-answer" label="Answer" value="Thursday" clearable=""></tp-textfield>
 <tp-mask anchor="#mask-answer" active="">The answer is hidden until the review.</tp-mask>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,6 +18,54 @@ The custom `<tp-mask>` element hides an anchored element and displays its own me
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-mask></tp-mask>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/textfield/textfield.js";
+  import "/components/mask/mask.js";
+
+  const textfield = document.createElement("tp-textfield");
+  textfield.setAttribute("id", "mask-answer");
+  textfield.setAttribute("label", "Answer");
+  textfield.setAttribute("value", "Thursday");
+  textfield.setAttribute("clearable", "");
+  const component = document.createElement("tp-mask");
+  component.setAttribute("anchor", "#mask-answer");
+  component.setAttribute("active", "");
+  component.textContent = "The answer is hidden until the review.";
+  document.body.append(textfield, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To cover the target with the mask content, add the boolean `active` attribute.
+- To mask a specific element, set `anchor` to its CSS selector.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -66,7 +100,7 @@ import
   import "/path/to/components/mask/mask.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/mask/mask.js";
   ```
@@ -75,30 +109,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the replacement message hiding the answer field. The target remains in the document with its value preserved.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/mask/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

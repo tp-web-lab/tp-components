@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import codeEditorApi from "../code-editor/code-editor.json";
+import globalListApi from "../global-listof/global-listof.json";
 import { TpComponentViewer } from "./component-viewer.js";
 
 const api = {
@@ -71,9 +72,15 @@ it("loads API tables, typed controls and the introductory preview from tag alone
 	expect(
 		viewer.querySelector(".tp-component-viewer-docs")?.textContent,
 	).toContain("Events");
+	const cssRow = viewer.querySelector(
+		'[data-api-table="css properties"] tbody tr',
+	);
+	expect(cssRow?.querySelector('[data-api-column="name"]')?.textContent).toBe(
+		"--tp-button-accent",
+	);
 	expect(
-		viewer.querySelector(".tp-component-viewer-docs")?.textContent,
-	).toContain("--tp-button-accent");
+		cssRow?.querySelector('[data-api-column="default"]')?.textContent,
+	).toBe("blue");
 	expect(
 		viewer.querySelector('[data-component-setting="variant"]')?.localName,
 	).toBe("tp-radio-list");
@@ -139,7 +146,7 @@ it("clears text attributes without refilling controls and resets documented defa
 		),
 	);
 });
-it("reports missing manifests and recovers after changing the tag", async () => {
+it("recovers from a missing manifest and shows Methods for a contextual example", async () => {
 	const fetch = mockFetch();
 	fetch.mockResolvedValue(new Response("", { status: 404 }));
 	document.body.innerHTML =
@@ -152,11 +159,15 @@ it("reports missing manifests and recovers after changing the tag", async () => 
 			"API manifest unavailable",
 		),
 	);
-	fetch.mockImplementation(async () => new Response(JSON.stringify(api)));
-	viewer.tag = "tp-button";
+	fetch.mockImplementation(async () => Response.json(globalListApi));
+	viewer.tag = "tp-global-listof";
 	await vi.waitFor(() =>
 		expect(viewer.querySelector("[data-component-mode]")).not.toBeNull(),
 	);
+	expect(
+		viewer.querySelector('[data-api-table="methods"]')?.textContent,
+	).toContain("refresh()");
+	expect(viewer.querySelector("[data-component-controls]")).toBeNull();
 	viewer
 		.querySelectorAll<HTMLInputElement>("[data-component-mode] input")[1]
 		?.click();
@@ -271,6 +282,7 @@ it("groups API tables in API and command tabs and only shows custom events creat
 						},
 						{
 							name: "tp-button-ready",
+							detail: "{ count: number }",
 							emitted: true,
 							description: "The button has finished preparing its content.",
 						},
@@ -303,6 +315,9 @@ it("groups API tables in API and command tabs and only shows custom events creat
 			panel.textContent?.includes("tp-button-ready"),
 	);
 	expect(events?.textContent).toContain("tp-button-ready");
+	expect(events?.querySelector('[data-api-column="detail"]')?.textContent).toBe(
+		"{ count: number }",
+	);
 	expect(events?.textContent).not.toContain("click");
 	expect(events?.textContent).not.toContain("tp-button-ghost");
 	expect(events?.textContent).not.toContain("tp-base-ready");
@@ -882,8 +897,12 @@ it("shows declared button icons with their own libraries, excluding gestures", a
 			icon.getAttribute("size"),
 		]),
 	).toEqual([
-		["file", null, "2em"],
-		["file_type_html", "languages", "2em"],
+		["file", null, "var(--tp-component-viewer-help-icon-size)"],
+		[
+			"file_type_html",
+			"languages",
+			"var(--tp-component-viewer-help-icon-size)",
+		],
 	]);
 	expect(legend?.querySelector("button,tp-icon-button")).toBeNull();
 });

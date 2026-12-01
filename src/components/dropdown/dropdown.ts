@@ -10,6 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 import style from "./dropdown.css?inline";
 
@@ -31,7 +32,7 @@ function isCssLength(value: string): boolean {
 		return false;
 	}
 
-	if (/^(calc|min|max|clamp)\(/.test(trimmed)) {
+	if (/^(calc|min|max|clamp|var)\(/.test(trimmed)) {
 		return true;
 	}
 
@@ -72,6 +73,7 @@ function isCssLength(value: string): boolean {
  *
  * @summary Displays an anchored dropdown menu.
  * @tagname tp-dropdown
+ * @cssprop [--tp-dropdown-available-height=unset] Available height in pixels, measured when the menu opens.
  *
  * @attr {string} anchor = "" - CSS selector of the anchor element.
  * @attr {"top" | "end" | "bottom" | "start"} placement = "bottom" - Dropdown placement relative to the anchor.
@@ -102,6 +104,11 @@ function isCssLength(value: string): boolean {
  * </tp-box>
  */
 export class TpDropdown extends TpOverlayElement {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-dropdown-styles",
+		cssText: style,
+	};
+
 	protected readonly overlayName = "tp-dropdown";
 	protected readonly backdropTagName = "tp-dropdown-backdrop";
 	protected readonly toggleEventName = "tp-dropdown-toggle";
@@ -109,8 +116,6 @@ export class TpDropdown extends TpOverlayElement {
 	protected override get usesTopLayer(): boolean {
 		return true;
 	}
-
-	private static readonly styleId = "tp-dropdown-styles";
 
 	private resizeObserver: ResizeObserver | null = null;
 	private anchorEl: HTMLElement | null = null;
@@ -215,7 +220,6 @@ export class TpDropdown extends TpOverlayElement {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.syncAnchor();
 		this.observeLayout();
 		this.updateMenu();
@@ -331,17 +335,6 @@ export class TpDropdown extends TpOverlayElement {
 		this.positionDropdown();
 	}
 
-	private ensureStyles(): void {
-		if (document.getElementById(TpDropdown.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpDropdown.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
-	}
-
 	private syncAnchor(): void {
 		const anchor = this.getAnchorElement();
 		this.anchorEl = anchor;
@@ -383,7 +376,9 @@ export class TpDropdown extends TpOverlayElement {
 		temp.style.position = "absolute";
 		temp.style.visibility = "hidden";
 		temp.style.inlineSize = raw;
-		document.body.append(temp);
+		// Resolve custom properties in the dropdown’s cascade.
+		const container = raw.includes("var(") ? this : this.ownerDocument.body;
+		container.append(temp);
 
 		const value = temp.getBoundingClientRect().width;
 		temp.remove();

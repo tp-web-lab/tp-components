@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-audio-playlist-title-delay: 1500;
+}
+
 tp-audio-playlist { display: block; }
 tp-audio-playlist > .tp-audio-playlist-controls { display: grid; gap: .2em; }
 tp-audio-playlist > .tp-audio-playlist-controls > audio { width: 100%; margin: 0; }

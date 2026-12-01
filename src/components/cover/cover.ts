@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./cover.css?inline";
 
 /**
@@ -62,8 +62,11 @@ function isSimpleSelector(value: string): boolean {
  *   <p>Supporting information stays below.</p>
  * </tp-cover>
  */
-export class TpCover extends TpBase {
-	private static readonly styleId = "tp-cover-styles";
+export class TpCover extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-cover-styles",
+		cssText: style,
+	};
 
 	private headingStyleEl: HTMLStyleElement | null = null;
 	private instanceId: string | null = null;
@@ -133,14 +136,13 @@ export class TpCover extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.ensureInstanceId();
-		this.updateStyles();
+		this.render();
 		this.updateHeadingStyle();
 	}
 
 	protected attributeChangedCallback(name: string): void {
-		this.updateStyles();
+		this.render();
 
 		if (name === "heading") {
 			this.updateHeadingStyle();
@@ -150,18 +152,6 @@ export class TpCover extends TpBase {
 	public disconnectedCallback(): void {
 		super.connectedCallback();
 		this.removeHeadingStyle();
-	}
-
-	private ensureStyles(): void {
-		if (document.getElementById(TpCover.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpCover.styleId;
-		styleEl.textContent = style;
-
-		document.head.append(styleEl);
 	}
 
 	private ensureInstanceId(): void {
@@ -174,7 +164,7 @@ export class TpCover extends TpBase {
 		this.setAttribute("data-tp-cover-id", this.instanceId);
 	}
 
-	private updateStyles(): void {
+	protected override render(): void {
 		if (this.minHeight === "") {
 			this.style.removeProperty("--tp-cover-min-height");
 		} else {

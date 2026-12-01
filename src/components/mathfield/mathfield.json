@@ -1,7 +1,7 @@
 {
   "tagname": "tp-mathfield",
   "classname": "TpMathfield",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a mathematical expression field with live LaTeX or AsciiMath rendering.",
   "examples": [
     {
@@ -159,7 +159,7 @@
     {
       "name": "clear(): void",
       "inherited": false,
-      "description": "Clears the expression and emits `input`, `change`, and `tp-clear`."
+      "description": "Clears the expression and emits `input`, `change`, and `tp-mathfield-clear`."
     },
     {
       "name": "closeVisualEditor(): void",
@@ -175,6 +175,11 @@
       "name": "getValue(): string",
       "inherited": false,
       "description": "Returns the mathematical expression source."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "openVisualEditor(): Promise<void>",
@@ -206,19 +211,29 @@
       "detail": "void"
     },
     {
-      "name": "tp-clear",
+      "name": "tp-mathfield-clear",
       "emitted": true,
       "description": "Emitted after the embedded button clears the expression.",
       "detail": "void"
     },
     {
-      "name": "tp-math-rendered",
+      "name": "tp-mathfield-rendered",
       "emitted": true,
       "description": "Emitted when the formula preview reports that rendering has finished; mode is the input notation and value is the current expression.",
       "detail": "{ mode: \"latexmath\" | \"asciimath\"; value: string }"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-mathfield-inline-size",
       "default": "28rem",
@@ -238,6 +253,11 @@
       "name": "--tp-mathfield-preview-padding",
       "default": "0.75rem",
       "description": "Inner spacing around the rendered formula preview."
+    },
+    {
+      "name": "--tp-textfield-padding-inline",
+      "default": "0.75em",
+      "description": "Horizontal padding inside the input."
     }
   ],
   "dependencies": [

@@ -1,13 +1,13 @@
 <tp-html-viewer label="tp-control" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Change Color or Theme and observe the inline code and background inside the box. Open Controllers to show or hide the available controls; the surrounding page keeps its colors.">
       <tp-box data-tp-color-scope="">
         <tp-control value="color,theme"></tp-control>
         <p>Change the color or theme of this box. The inline code <code>hello(world)</code> uses the selected brand color.</p>
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/control/control.js";
@@ -38,11 +38,11 @@
       </script>
     </div>
 
-    <div role="example" label="All controllers">
+    <div role="example" label="All controllers" data-description="All seven entries start visible. Uncheck All controllers to hide them, then select individual entries.">
       <tp-control value="clock,lang,dir,color,theme,screen,fullscreen" langs="en,fr"></tp-control>
     </div>
 
-    <div role="example" label="Initially hidden">
+    <div role="example" label="Initially hidden" data-description="Only the Controllers button is initially visible. Open it and select the controllers you want to display.">
       <tp-control></tp-control>
     </div>
   </template>

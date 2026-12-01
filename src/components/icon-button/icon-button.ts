@@ -14,11 +14,12 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import style from "./icon-button.css?inline";
 
 import "../icon/icon.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -49,6 +50,12 @@ function isIconButtonNativeType(
  *
  * @summary Provides an icon action button with an accessible text label.
  * @tagname tp-icon-button
+ * @cssprop --tp-icon-button-brand Foreground color of the brand button variant.
+ * @cssprop --tp-icon-button-danger Foreground color of the danger button variant.
+ * @cssprop --tp-icon-button-info Foreground color of the info button variant.
+ * @cssprop --tp-icon-button-neutral Foreground color of the neutral button variant.
+ * @cssprop --tp-icon-button-success Foreground color of the success button variant.
+ * @cssprop --tp-icon-button-warning Foreground color of the warning button variant.
  * @attr {boolean} outlined = false - Uses an outlined appearance instead of a filled background.
  * @attr {boolean} pill = false - Rounds the button ends to form a pill.
  * @attr {boolean} loading = false - Displays a loading spinner and prevents activation while present.
@@ -92,12 +99,11 @@ function isIconButtonNativeType(
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export class TpIconButton extends TpBase {
-	/**
-	 * @summary Global style ID.
-	 * @internal
-	 */
-	private static readonly iconButtonStyleId = "tp-icon-button-styles";
+export class TpIconButton extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-icon-button-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary API documentation summary.
@@ -398,9 +404,8 @@ export class TpIconButton extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpIconButton.iconButtonStyleId, style);
 		this.ensureButton();
-		this.updateIconButton();
+		this.render();
 	}
 
 	/**
@@ -420,7 +425,7 @@ export class TpIconButton extends TpBase {
 		}
 
 		this.ensureButton();
-		this.updateIconButton();
+		this.render();
 	}
 
 	/**
@@ -442,6 +447,9 @@ export class TpIconButton extends TpBase {
 	 */
 	private ensureButton(): void {
 		const isLink = this.href !== "";
+		const source = this.querySelector(
+			componentScriptSelector(this),
+		)?.textContent;
 		let button = this.querySelector<HTMLButtonElement | HTMLAnchorElement>(
 			":scope > button, :scope > a",
 		);
@@ -465,6 +473,12 @@ export class TpIconButton extends TpBase {
 		if (!(icon instanceof HTMLElement)) {
 			icon = document.createElement("tp-icon");
 			icon.setAttribute("aria-hidden", "true");
+			if (source) {
+				const script = this.ownerDocument.createElement("script");
+				script.type = "tp/icon";
+				script.textContent = source;
+				icon.append(script);
+			}
 			button.append(icon);
 		}
 
@@ -476,7 +490,7 @@ export class TpIconButton extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private updateIconButton(): void {
+	protected override render(): void {
 		this.setAttribute("variant", this.variant);
 		this.setAttribute("size", this.size);
 

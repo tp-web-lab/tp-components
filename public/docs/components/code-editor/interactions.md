@@ -1,6 +1,6 @@
 ### User interactions
 
-Use F1 while the editor is focused to show or hide its toolbar. Mod means ⌘ on macOS and Ctrl elsewhere; Shift and Alt are shown as ⇧ and ⌥ on macOS.
+F1 toggles the toolbar while the editor is visible. F2 toggles the editor while the toolbar is visible. Mod means ⌘ on macOS and Ctrl elsewhere; Shift and Alt are shown as ⇧ and ⌥ on macOS.
 
 In read-only mode, the palette omits editing commands: Undo, Redo, Cut, Paste, Indent, Dedent, Replace, Toggle line comment and Toggle block comment. Reading, selection, copying and navigation remain available.
 
@@ -11,6 +11,7 @@ In read-only mode, the palette omits editing commands: Undo, Redo, Cut, Paste, I
 | Editor text | Click to place the cursor; drag to select text. Editing does not execute the code. |  |
 | Numbered comment marker, when linked to tp-code-comment | Hover to read its formatted explanation in a tooltip. |  |
 | :tp-icon:{name="keyboard-outline" size="2em"} Keyboard shortcuts | Open or close the command palette. | Mod Shift P |
+| :tp-icon:{name="keyboard-f2" library="tp" size="2em"} Show or hide editor | Show or hide the editor while the toolbar is visible. | F2 |
 | :tp-icon:{name="file-upload-as" size="2em"} Save as | Choose a filename and save the current source code, including in read-only mode. | Mod S |
 | :tp-icon:{name="copy" size="2em"} Copy code | Copy the entire editor content, unlike Copy in the palette, which copies the selection. | — |
 | :tp-icon:{name="theme-light-dark" size="2em"} Theme | Choose light, dark or automatic appearance for this editor. | — |
@@ -35,7 +36,7 @@ In read-only mode, the palette omits editing commands: Undo, Redo, Cut, Paste, I
 | Palette: Toggle line comment | Toggles line comments for the current line or selection. | Mod Alt C |
 | Palette: Toggle block comment | Toggles block comments for the current selection. | Mod Alt B |
 | Palette: Toggle Command Palette | Opens or closes the command palette. | Mod Shift P |
-| Palette: Toggle toolbar | Opens or closes the toolbar. | F1 |
+| Palette: Toggle toolbar | Opens or closes the toolbar. | — |
 | Clipboard permission | Paste may require browser permission. Read-only content cannot be edited. |  |
 
 #### Keyboard interactions
@@ -63,7 +64,8 @@ In read-only mode, the palette omits editing commands: Undo, Redo, Cut, Paste, I
 | <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> | Toggles line comments for the current line or selection. |
 | <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> | Toggles block comments for the current selection. |
 | <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Opens or closes the command palette. |
-| <kbd>F1</kbd> | Opens or closes the toolbar. |
+| <kbd>F1</kbd> | Show or hide the toolbar while the editor is visible. |
+| <kbd>F2</kbd> | Show or hide the editor while the toolbar is visible. |
 | <kbd>Up</kbd> / <kbd>Down</kbd> in the open palette | Move between commands. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> in the open palette | Activate the focused command. |
 | <kbd>Escape</kbd> in the open palette | Close the palette. |

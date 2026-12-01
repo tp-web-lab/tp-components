@@ -12,7 +12,7 @@
 // tp-docgen:dependencies:end
 
 import * as FormulaJs from "@formulajs/formulajs";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./formula-picker.css?inline";
 
 export const spreadsheetFormulaNames = Object.entries(FormulaJs)
@@ -57,16 +57,18 @@ export function spreadsheetFormulaSignature(name: string): string {
  * @example
  * <tp-formula-picker></tp-formula-picker>
  */
-export class TpFormulaPicker extends TpBase {
-	private static readonly styleId = "tp-formula-picker-styles";
+export class TpFormulaPicker extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-formula-picker-styles",
+		cssText: style,
+	};
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpFormulaPicker.styleId, style);
 		this.render();
 	}
 
-	private render(): void {
+	protected override render(): void {
 		const label = document.createElement("label");
 		label.textContent = "Formula";
 		const select = document.createElement("select");

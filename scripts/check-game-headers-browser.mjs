@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium,expect} from '@playwright/test';
-const games=['binary','checkers','chess','crossword','cryptarithm','kakuro','logigram','loto','mastermind','memory','puzzle','solitaire','sudoku','tangram','wari','yakazu'];
+const games=['binary','checkers','chess','crossword','cryptarithm','kakuro','logigram','logiku','loto','mastermind','memory','puzzle','solitaire','sudoku','suguru','tangram','wari','yakazu'];
 const browser=await chromium.launch({args:['--disable-features=LocalNetworkAccessChecks']});
 try{
  const page=await browser.newPage({viewport:{width:1400,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.stack??e.message));
@@ -9,7 +9,7 @@ try{
  await page.evaluate(async()=>{await import('/src/tp-loader.ts');});
  for(const slug of games){
   await page.evaluate(async slug=>{document.body.innerHTML=await(await fetch(`/docs/components/${slug}/examples/introduction.html`)).text();},slug);
-  const game=page.locator(`tp-${slug}`).first();const header=game.locator('.tp-game-header');await expect(header).toHaveCount(1,{timeout:20000});
+  const game=page.locator(`tp-${slug}`).first();const header=game.locator('tp-toolbar.tp-game-header[role="toolbar"]');await expect(header).toHaveCount(1,{timeout:20000});
   const types=await header.locator('.tp-game-header-actions').evaluate(el=>Array.from(el.children,e=>e.tagName));assert.deepEqual(types,['TP-ICON-BUTTON','TP-ICON-BUTTON','TP-ICON-BUTTON','TP-ICON-BUTTON','TP-CHRONOMETER','TP-COLOR','TP-THEME','TP-FULLSCREEN'],slug);
   assert.deepEqual(await header.locator('.tp-game-header-actions > tp-icon-button').evaluateAll(nodes=>nodes.map(n=>n.dataset.gameCommand)),['reset','undo','redo','help'],slug);
   await expect(header.locator('.tp-game-header-title tp-icon')).toHaveAttribute('name',slug);
@@ -31,10 +31,10 @@ try{
   await expect(rulesItem.locator('xpath=preceding-sibling::*[1]/tp-divider')).toHaveCount(1);
   await rulesItem.focus();await page.keyboard.press('Enter');
   const drawer=game.locator('tp-drawer.tp-game-rules');await expect(drawer).toHaveAttribute('open','');
-  assert.ok(await drawer.locator('ol > li').count()>=3,`${slug}: missing rules`);
+  assert.ok(await drawer.locator('section:last-child ol > li').count()>0,`${slug}: missing rules`);
   await expect(drawer.locator('[data-tp-drawer-header] > tp-icon').first()).toHaveAttribute('name',slug);
   await expect(drawer.locator('[data-tp-drawer-title]')).toHaveText(await header.locator('.tp-game-header-title').innerText());
-  await expect(drawer.locator('[data-tp-drawer-content] > h3')).toHaveText('Rules of the game');
+  await expect(drawer.locator('[data-tp-drawer-content] > section > h3')).toHaveText(['Objectives','Rules']);
   assert.deepEqual(await drawer.locator('[data-tp-drawer-actions]').evaluate(el=>Array.from(el.children,e=>e.tagName)),['TP-COLOR','TP-THEME','TP-ICON-BUTTON','TP-ICON-BUTTON','TP-ICON-BUTTON']);
   await drawer.locator('tp-color').evaluate(el=>el.setAttribute('preset','tp-green'));await expect(drawer).toHaveClass(/tp-green/);await expect(game).not.toHaveClass(/tp-green/);
   await drawer.locator('tp-theme').evaluate(el=>el.setAttribute('mode','dark'));await expect(drawer).toHaveClass(/tp-dark/);await expect(game).not.toHaveClass(/tp-dark/);

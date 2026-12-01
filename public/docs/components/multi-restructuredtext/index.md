@@ -1,5 +1,7 @@
 # RestructuredText documentation
 
+<tp-toc position="end" expand-all></tp-toc>
+
 <!-- tp-docgen:dependencies:start -->
 ## Dependencies
 

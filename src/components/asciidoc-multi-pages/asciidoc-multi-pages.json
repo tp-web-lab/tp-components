@@ -118,6 +118,11 @@
       "description": "Navigates to the introduction using the document history."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "navigateToFragment(fragment: string): void",
       "inherited": true,
       "description": "Navigates to a fragment in the current document while recording the preceding reading position."
@@ -164,7 +169,43 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-markup-multi-pages-brand",
+      "default": "tp-default",
+      "description": "Legacy brand preset name reflected from the brand attribute."
+    },
+    {
+      "name": "--tp-markup-multi-pages-sidebar-level",
+      "default": "2",
+      "description": "Initial expansion depth of the sidebar tree."
+    },
+    {
+      "name": "--tp-markup-multi-pages-sidebar-position",
+      "default": "20%",
+      "description": "Initial sidebar width as a percentage of the document layout."
+    },
+    {
+      "name": "--tp-markup-multi-pages-sidebar-width",
+      "default": "12rem",
+      "description": "Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter."
+    },
+    {
+      "name": "--tp-sidebar-expanded-width",
+      "default": "unset",
+      "description": "Width measured for the expanded navigation sidebar."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-markup-multi-pages",

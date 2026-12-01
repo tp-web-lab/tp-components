@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-memory-clock-size: 0.85rem;
+  --tp-memory-game-icon-size: 2em;
+}
+
 .tp-memory {
   box-sizing: border-box;
   display: flow-root;

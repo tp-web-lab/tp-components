@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { expect, it } from "vitest";
+import { expect, expectTypeOf, it } from "vitest";
+import type { TpRenderable } from "../components/base/base.js";
 
 it("keeps every TP component implementation in light DOM", () => {
 	const root = resolve(process.cwd(), "src/components");
@@ -13,4 +14,14 @@ it("keeps every TP component implementation in light DOM", () => {
 			),
 		);
 	expect(violations).toEqual([]);
+});
+
+it("requires the render contract for every TP element with its own presentation", () => {
+	type Tag = Extract<keyof HTMLElementTagNameMap, `tp-${string}`>;
+	type WithoutRender = {
+		[K in Tag]: HTMLElementTagNameMap[K] extends TpRenderable ? never : K;
+	}[Tag];
+	expectTypeOf<WithoutRender>().toEqualTypeOf<
+		"tp-base" | "tp-biblio" | "tp-glossary" | "tp-index" | "tp-note"
+	>();
 });

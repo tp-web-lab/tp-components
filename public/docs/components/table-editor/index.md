@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="table-editor" library="components" size="1.25em"></tp-icon> Table editor
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-table-editor>` element builds and edits tables and exports them as markup, spreadsheet data or images.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -28,12 +20,6 @@ The custom `<tp-table-editor>` element builds and edits tables and exports them 
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -45,31 +31,78 @@ The custom `<tp-table-editor>` element builds and edits tables and exports them 
 ### Initial content
 
 ::: tp-tabs
-empty grid
+no content
 : ```html
   <tp-table-editor rows="4" columns="3"></tp-table-editor>
   ```
 
-element content
-: ```html
+  To initialize the grid with rows instead, provide a child table.
+
+  ```html
   <tp-table-editor>
     <table><tr><th>Item</th><th>Count</th></tr><tr><td>Books</td><td>3</td></tr></table>
   </tp-table-editor>
   ```
 
-JavaScript data
-: ```javascript
-  const editor = document.createElement("tp-table-editor");
-  editor.setData([["Item", "Count"], ["Books", "3"]]);
-  document.body.append(editor);
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: Use a child script of type `tp/table-editor` or `tp/tp-table-editor` containing an HTML table.
+
+external file
+: ```html
+  <tp-table-editor src="/docs/components/table-editor/examples/import.md"></tp-table-editor>
+  ```
+
+Javascript API
+: ```js
+  import "/components/table-editor/table-editor.js";
+
+  const component = document.createElement("tp-table-editor");
+  document.body.append(component);
+  component.setData([["Item", "Count"], ["Books", "3"]]);
   ```
 :::
 
-Image exports use the HTML table rendering, preserving line breaks, merged cells, alignment, the caption, rendered formulas and computed theme colors. `exportSvg()` is asynchronous and returns a `Promise<string>`. The standalone SVG embeds the styled table in a `foreignObject`; it requires an SVG viewer with HTML embedding support.
+### Initial configuration
 
-### Configuration
+- To caption the exported table, set `caption` to the caption text.
+- To set the initial number of columns, set `columns` to the column count.
+- To preselect the export format, set `format` to the format name.
+- To use the first row as column headings, add the boolean `heading` attribute.
+- To treat the first row as ordinary data, add the boolean `no-header` attribute.
+- To prevent interactive edits while keeping exports available, add the boolean `readonly` attribute.
+- To set the initial number of rows, set `rows` to the row count.
+- To load a table from a file, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
-The boolean `heading` attribute uses the first row as column headings. It follows the **Heading** checkbox and imported table headings. Without an explicit setting, headings are detected from the initial table; newly created tables have headings by default. The inverse `no-header` attribute remains supported.
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To open the focused cell’s context menu, press <kbd>Shift</kbd>+<kbd>F10</kbd>/<kbd>ContextMenu</kbd>.
+- To close an open dropdown, press <kbd>Escape</kbd>.
+- To extend the rectangular cell selection, press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>/<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>ArrowUp</kbd>/<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>ArrowRight</kbd>/<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>ArrowDown</kbd> in a cell.
+- To undo a table edit, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo a table edit, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>/<kbd>Mod</kbd>+<kbd>Y</kbd>.
+- To reduce column width by 8 pixels, press <kbd>ArrowLeft</kbd> on the column boundary.
+- To increase column width by 8 pixels, press <kbd>ArrowRight</kbd> on the column boundary.
+- To open the Cell type submenu, press <kbd>ArrowRight</kbd>.
+- To return to the parent cell menu, press <kbd>ArrowLeft</kbd>.
+- To select the highlighted command, press <kbd>Enter</kbd> in the table menu.
+- To focus the next command, press <kbd>ArrowDown</kbd> in the table menu.
+- To focus the previous command, press <kbd>ArrowUp</kbd> in the table menu.
+- To move to the next focusable cell or control, press <kbd>Tab</kbd> in the grid.
+- To move to the previous focusable cell or control, press <kbd>Shift</kbd>+<kbd>Tab</kbd> in the grid.
+- To open the table size picker, press <kbd>ArrowRight</kbd> on Insert table when the table is empty and editable.
+
+### Column headings
+
+To use the first row as column headings, add the boolean `heading` attribute. It follows the **Heading** checkbox and imported table headings. Without an explicit setting, headings are detected from the initial table; newly created tables have headings by default. The inverse `no-header` attribute remains supported.
 
 ### Importing a table
 
@@ -183,6 +216,8 @@ Embedded Markdown, AsciiDoc, HTML, reStructuredText and LaTeX blocks are rendere
 
 ### Spreadsheet and image exports
 
+Image exports use the HTML table rendering, preserving line breaks, merged cells, alignment, the caption, rendered formulas and computed theme colors. `exportSvg()` is asynchronous and returns a `Promise<string>`. The standalone SVG embeds the styled table in a `foreignObject`; it requires an SVG viewer with HTML embedding support.
+
 The **html**, **tp-asciidoc**, **tp-latex**, **tp-markdown** and **tp-restructuredtext** tabs select the markup language. Each contains **Code** and **Render** tabs. **Code** shows the generated source with syntax highlighting on a dark background and a **Save as** button. **Render** previews the table and updates after edits; its **Screen preview** button opens the table alone at selectable device sizes with the editor’s color and theme. Renderers load when their preview is opened.
 
 Below these tabs, the **Spreadsheet** disclosure is closed by default. Open it to inspect **csv**, **json** or **xlsx**. Each format has **Code** and **Render** tabs. Render displays literal cell values, including mathematical source. CSV and JSON show an unformatted grid; XLSX also preserves merges and horizontal and vertical alignment. The XLSX tab displays `xl/worksheets/sheet1.xml`, extracted from the generated workbook; its save button downloads the complete `.xlsx` file, not the XML alone. Spreadsheet sources load on demand and reflect the current table.
@@ -224,7 +259,7 @@ import
   import "/path/to/components/table-editor/table-editor.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/table-editor/table-editor.js";
   ```
@@ -233,45 +268,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit the workshop schedule, insert a row or column, then export markup, spreadsheet data or an image.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Typed cells
-: Edit numbers, dates, times and mathematical source with their TP fields. Right-click a cell to change its type or insert a row or column before or after it.
-
-Rich content
-: Edit bold text, an image, a video and an audio clip in four separate rich cells. Compare Code and Render for each markup export, then inspect the text representations in CSV, JSON and XLSX.
-
-Empty table
-: Fill the empty four-row, three-column grid, then inspect the generated markup.
-
-Headerless table
-: Export ordinary data without column headings. Switch to Markdown to observe the empty heading row required by pipe tables.
-
-Read-only exports
-: Export markup, spreadsheet data or images from a table whose contents cannot be edited interactively.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/table-editor/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -308,6 +306,10 @@ All tp-components and external tools used by this component are loaded automatic
 <!--
 @tp-dependency tp-divider
 @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+-->
+<!--
+@tp-dependency tp-dropdown
+@summary Dropdown menu component.
 -->
 <!--
 @tp-dependency tp-fullscreen
@@ -369,6 +371,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-contextmenu>`](#/components/contextmenu/index.md) : Accessible context menu built from a nested list.
 - [`<tp-datefield>`](#/components/datefield/index.md) : Native date field with labels, constraints, picker access, and clearing.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
+- [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
@@ -382,6 +385,17 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-timefield>`](#/components/timefield/index.md) : Native time field with labels, constraints, picker access, and clearing.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-html-viewer>`](#/components/html-viewer/index.md) | Interactive HTML viewer with editable source, live rendering, and DOM inspection. |
+| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures. |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
+| [`<tp-math>`](#/components/math/index.md) | Displays mathematical expressions as inline formulas or separate equations. |
+| [`<tp-prose-editor>`](#/components/prose-editor/index.md) | ProseMirror-based rich text editor component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
+| [`<tp-spreadsheet-editor>`](#/components/spreadsheet-editor/index.md) | Editable spreadsheet with Excel-style formulas powered by Formula.js. |
 
 ### External
 

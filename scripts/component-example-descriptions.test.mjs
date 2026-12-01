@@ -1,6 +1,5 @@
 /**
- * Tests example title extraction and idempotent description lists, including invalid-title
- * errors.
+ * Tests example title extraction, inline description synchronization and invalid titles.
  *
  * Run with the Node.js test runner from the tp-components package root after installing
  * workspace dependencies.
@@ -13,7 +12,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
 	exampleLabels,
-	synchronizeDescriptions,
+	synchronizeCatalog,
 } from "./sync-component-example-descriptions.mjs";
 
 test("reads exact titles in order and ignores nested examples", () => {
@@ -25,31 +24,22 @@ test("reads exact titles in order and ignores nested examples", () => {
 	]);
 });
 
-test("inserts a definition list before tabs, preserves prose and is idempotent", () => {
+test("adds missing descriptions and preserves authored metadata and literal content", () => {
 	const source =
-		"# Test\n\n## Examples\n\nKeep this introduction.\n\n### Notes\n\nKeep this note.\n\n::::::::::::::: tp-tabs\nHTML\n: content\n:::::::::::::::\n\n## API\n\nKeep this API.\n";
-	const labels = ["Basic usage", "Selected answer with tp-blank"];
-	const result = synchronizeDescriptions(source, "fill-blank", labels);
-	assert.ok(result.includes("Basic usage\n: Type a city"));
-	assert.ok(
-		result.includes("Selected answer with tp-blank\n: Select the triangle"),
-	);
-	assert.ok(result.includes("Keep this note."));
-	assert.ok(result.endsWith("## API\n\nKeep this API.\n"));
-	assert.ok(
-		result.indexOf("Selected answer with tp-blank") <
-			result.indexOf("::::::::::::::: tp-tabs"),
-	);
-	assert.equal(synchronizeDescriptions(result, "fill-blank", labels), result);
+		'<tp-html-viewer><template><div role="example" label="Basic usage"><pre>  source</pre></div><div role="example" label="Other" data-description="Custom &amp; exact">Other</div></template></tp-html-viewer>';
+	const result = synchronizeCatalog(source, "button");
+	assert.match(result, /label="Basic usage" data-description="[^"]+"/);
+	assert.ok(result.includes("<pre>  source</pre>"));
+	assert.ok(result.includes('data-description="Custom &amp; exact"'));
+	assert.equal(synchronizeCatalog(result, "button"), result);
 });
 
-test("fails for an undocumented new example rather than inventing an objective", () => {
+test("rejects a new example without an editorial description", () => {
 	assert.throws(
 		() =>
-			synchronizeDescriptions(
-				"## Examples\n\n::: tp-tabs\n:::\n",
+			synchronizeCatalog(
+				'<tp-html-viewer><div role="example" label="New example"></div></tp-html-viewer>',
 				"fill-blank",
-				["New example"],
 			),
 		/Missing editorial description/,
 	);

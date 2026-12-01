@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="tabs" library="components" size="1.25em"></tp-icon> Tabs
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-tabs>` element provides an accessible tab group.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-tabs>
@@ -29,12 +21,6 @@ The custom `<tp-tabs>` element provides an accessible tab group.
       </tp-tabs>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -42,6 +28,96 @@ The custom `<tp-tabs>` element provides an accessible tab group.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-tabs></tp-tabs>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/tabs/tabs.js";
+  import "/components/icon/icon.js";
+
+  const component = document.createElement("tp-tabs");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Tab 1";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.append("Content of panel ");
+  const icon = document.createElement("tp-icon");
+  icon.setAttribute("size", "2em");
+  icon.setAttribute("name", "numeric-1");
+  dd.append(icon);
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Tab 2";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.append("Content of panel ");
+  const icon2 = document.createElement("tp-icon");
+  icon2.setAttribute("size", "2em");
+  icon2.setAttribute("name", "numeric-2");
+  dd2.append(icon2);
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Tab 3";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  dd3.append("Content of panel ");
+  const icon3 = document.createElement("tp-icon");
+  icon3.setAttribute("size", "2em");
+  icon3.setAttribute("name", "numeric-3");
+  dd3.append(icon3);
+  dl.append(dd3);
+  const dt4 = document.createElement("dt");
+  dt4.textContent = "Tab 4";
+  dl.append(dt4);
+  const dd4 = document.createElement("dd");
+  dd4.append("Content of panel ");
+  const icon4 = document.createElement("tp-icon");
+  icon4.setAttribute("size", "2em");
+  icon4.setAttribute("name", "numeric-4");
+  dd4.append(icon4);
+  dl.append(dd4);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose how tabs activate from the keyboard, set `activation` to `auto` or `manual`.
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To open a particular tab initially, set `selected` to its zero-based index.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To move focus to the next tab according to orientation, press <kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd>.
+- To move focus to the previous tab according to orientation, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>.
+- To move focus to the first tab, press <kbd>Home</kbd>.
+- To move focus to the last tab, press <kbd>End</kbd>.
+- To activate the focused tab in manual activation mode, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To request closing a dynamically added tab, press <kbd>Delete</kbd>.
 
 ### Authoring
 
@@ -85,7 +161,7 @@ import
   import "/path/to/components/tabs/tabs.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/tabs/tabs.js";
   ```
@@ -94,30 +170,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Select the tabs to switch between their content panels.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/tabs/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

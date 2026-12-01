@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./contextmenu.css?inline";
 
 /**
@@ -110,14 +110,11 @@ let instanceCount = 0;
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export class TpContextmenu extends TpBase {
-	/**
-	 * Identifiant de la feuille de styles globale injectée une seule fois.
-	 *
-	 * @summary Identifiant du style global du composant.
-	 * @internal
-	 */
-	private static readonly contextmenuStyleId = "tp-contextmenu-styles";
+export class TpContextmenu extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-contextmenu-styles",
+		cssText: style,
+	};
 
 	/**
 	 * Élément actuellement lié comme ancrage.
@@ -264,10 +261,9 @@ export class TpContextmenu extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpContextmenu.contextmenuStyleId, style);
 		this.ensureInstanceId();
 		this.bindAnchor();
-		this.updateMenu();
+		this.render();
 		document.addEventListener("pointerdown", this.handleDocumentPointerDown);
 		document.addEventListener("keydown", this.handleDocumentKeydown);
 	}
@@ -294,7 +290,7 @@ export class TpContextmenu extends TpBase {
 			this.bindAnchor();
 		}
 
-		this.updateMenu();
+		this.render();
 	}
 
 	/**
@@ -485,7 +481,7 @@ export class TpContextmenu extends TpBase {
 	 * @summary Décore le menu et ses sous-menus.
 	 * @internal
 	 */
-	private updateMenu(): void {
+	protected override render(): void {
 		const rootMenu = this.getRootMenu();
 		if (rootMenu === null) {
 			return;

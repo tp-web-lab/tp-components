@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-tangram-clock-size: 0.85rem;
+  --tp-tangram-game-icon-size: 2em;
+}
+
 tp-tangram { display:block; color:var(--tp-color-text, #242c33); }
 tp-tangram .tp-tangram-ui { background:var(--tp-color-background, #fff); padding:1rem; border:1px solid #d6d5ce; border-radius:1rem; }
 tp-tangram .tp-tangram-heading { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }

@@ -49,7 +49,7 @@ import "../icon-button/icon-button.js";
 import "../textfield/textfield.js";
 
 import type { MathfieldElement } from "mathlive";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 export type TpMathfieldMode = "latexmath" | "asciimath";
 export type TpMathfieldLabelPosition = "top" | "bottom" | "start" | "end";
@@ -59,6 +59,7 @@ export type TpMathfieldLabelPosition = "top" | "bottom" | "start" | "end";
  *
  * @summary Provides a mathematical expression field with live LaTeX or AsciiMath rendering.
  * @tagname tp-mathfield
+ * @cssprop --tp-textfield-padding-inline Horizontal padding inside the input.
  * @attr {string} mode = "latexmath" - Mathematical notation (`latexmath` or `asciimath`).
  * @attr {boolean} multiline = false - Uses a multiline editor and display-style rendering.
  * @attr {number} rows = 3 - Minimum number of rows in multiline mode.
@@ -77,22 +78,26 @@ export type TpMathfieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @attr {boolean} clearable = false - Shows the clear button; it is disabled when empty, readonly or disabled.
  * @event input Emitted when the expression changes while editing.
  * @event change Emitted when the expression is committed or a different notation is selected in the menu.
- * @event tp-clear Emitted after the embedded button clears the expression.
+ * @event tp-mathfield-clear Emitted after the embedded button clears the expression.
  *
  *  @cssprop [--tp-mathfield-inline-size=28rem] Preferred width of the math editor, limited by available space; also caps the multiline component width.
  * @cssprop [--tp-mathfield-preview-background=Canvas] Background color of the rendered formula preview.
  * @cssprop [--tp-mathfield-preview-border-color=var(--tp-neutral-stroke-soft)] Border color of the rendered formula preview.
  * @cssprop [--tp-mathfield-preview-padding=0.75rem] Inner spacing around the rendered formula preview.
- * @event tp-math-rendered Emitted when the formula preview reports that rendering has finished; mode is the input notation and value is the current expression.
- * @eventdetail tp-math-rendered { mode: "latexmath" | "asciimath"; value: string }
+ * @event tp-mathfield-rendered Emitted when the formula preview reports that rendering has finished; mode is the input notation and value is the current expression.
+ * @eventdetail tp-mathfield-rendered { mode: "latexmath" | "asciimath"; value: string }
  * @example
  * <tp-mathfield label="Formula" value="E = mc^2" clearable=""></tp-mathfield>
  */
-export class TpMathfield extends TpBase {
+export class TpMathfield extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-mathfield-styles",
+		cssText: style,
+	};
+
 	private static nextModeId = 0;
 	private modeButton: HTMLButtonElement | null = null;
 	private modeDropdown: TpDropdown | null = null;
-	private static readonly styleId = "tp-mathfield-styles";
 	private editor: HTMLElement | null = null;
 	private previewPanel: HTMLElement | null = null;
 	private previewButton: HTMLElement | null = null;
@@ -241,8 +246,7 @@ export class TpMathfield extends TpBase {
 	protected override connectedCallback(): void {
 		initializeFieldName(this);
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpMathfield.styleId, style);
-		this.renderStructure();
+		this.render();
 	}
 
 	protected attributeChangedCallback(name: string): void {
@@ -260,7 +264,7 @@ export class TpMathfield extends TpBase {
 		)?.focus(options);
 	}
 
-	/** Clears the expression and emits `input`, `change`, and `tp-clear`. */
+	/** Clears the expression and emits `input`, `change`, and `tp-mathfield-clear`. */
 	public clear(): void {
 		if (this.disabled || this.readOnly || this.value === "") return;
 		(this.editor as (HTMLElement & { clear(): void }) | null)?.clear();
@@ -275,12 +279,12 @@ export class TpMathfield extends TpBase {
 		this.closeVisualEditor();
 	}
 
-	private renderStructure(): void {
+	protected override render(): void {
 		this.editor = document.createElement("tp-textfield");
 		this.editor.setAttribute("data-tp-mathfield-editor", "");
 		this.editor.addEventListener("input", this.handleInput);
 		this.editor.addEventListener("change", this.handleChange);
-		this.editor.addEventListener("tp-clear", this.handleClear);
+		this.editor.addEventListener("tp-textfield-clear", this.handleClear);
 		this.previewButton = document.createElement("tp-icon-button");
 		this.previewButton.setAttribute("data-tp-mathfield-preview-button", "");
 		this.previewButton.setAttribute("name", "eye-outline");
@@ -604,7 +608,7 @@ export class TpMathfield extends TpBase {
 	private readonly handleClear = (event: Event): void => {
 		event.stopPropagation();
 		this.dispatchEvent(
-			new CustomEvent("tp-clear", { bubbles: true, composed: true }),
+			new CustomEvent("tp-mathfield-clear", { bubbles: true, composed: true }),
 		);
 	};
 	private readonly handlePreviewToggle = (): void => {
@@ -614,7 +618,7 @@ export class TpMathfield extends TpBase {
 	private readonly handleRendered = (event: Event): void => {
 		event.stopPropagation();
 		this.dispatchEvent(
-			new CustomEvent("tp-math-rendered", {
+			new CustomEvent("tp-mathfield-rendered", {
 				bubbles: true,
 				composed: true,
 				detail: { mode: this.mode, value: this.value },

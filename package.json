@@ -7,6 +7,10 @@
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./components/sudoku/sudoku.js": {
+      "types": "./dist/components/sudoku/sudoku.d.ts",
+      "import": "./dist/components/sudoku/sudoku.js"
+    },
     "./components/prolog/prolog.js": {
       "types": "./dist/components/prolog/prolog.d.ts",
       "import": "./dist/components/prolog/prolog.js"
@@ -44,6 +48,18 @@
     "./components/theorem/theorem.js": {
       "types": "./dist/components/theorem/theorem.d.ts",
       "import": "./dist/components/theorem/theorem.js"
+    },
+    "./components/logiku/logiku.js": {
+      "types": "./dist/components/logiku/logiku.d.ts",
+      "import": "./dist/components/logiku/logiku.js"
+    },
+    "./components/suguru/suguru.js": {
+      "types": "./dist/components/suguru/suguru.d.ts",
+      "import": "./dist/components/suguru/suguru.js"
+    },
+    "./components/draft/draft.js": {
+      "types": "./dist/components/draft/draft.d.ts",
+      "import": "./dist/components/draft/draft.js"
     },
     "./components/diff-code-editor/diff-code-editor.js": {
       "types": "./dist/components/diff-code-editor/diff-code-editor.d.ts",

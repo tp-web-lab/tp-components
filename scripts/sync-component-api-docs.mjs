@@ -64,7 +64,7 @@ function effectiveAttributes(manifest) {
         });
       }
     }
-    current = manifestsByClass.get(current.superclass);
+    current = manifestsByClass.get(current.superclass === "TpRenderable" ? "TpBase" : current.superclass);
   }
   return [...attributes.values()];
 }

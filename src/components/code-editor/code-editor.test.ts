@@ -285,7 +285,22 @@ Content with *unparsed markup*.
 		expect(editor.querySelector(".cm-editor")).toBeTruthy();
 	});
 
-	it("affiche la toolbar uniquement avec l’attribut et la bascule avec F1", async () => {
+	it("bascule uniquement la toolbar avec F1 quand l’éditeur est visible", async () => {
+		document.body.innerHTML = "<tp-code-editor></tp-code-editor>";
+		await flush();
+		const editor = getEditor();
+		const content = editor.querySelector<HTMLElement>(".cm-content")!;
+		content.focus();
+		for (const expected of [true, false]) {
+			content.dispatchEvent(new KeyboardEvent("keydown", { key: "F1", bubbles: true }));
+			expect(editor.hasAttribute("toolbar")).toBe(expected);
+			expect(content.closest("[hidden]")).toBeNull();
+			expect(document.activeElement).toBe(content);
+		}
+	});
+
+	it("bascule uniquement l’éditeur avec F2 quand la toolbar est visible", async () => {
+		const key = "F2";
 		document.body.innerHTML = "<tp-code-editor></tp-code-editor>";
 		await flush();
 
@@ -298,20 +313,36 @@ Content with *unparsed markup*.
 		expect(panel).not.toBeNull();
 		expect(getComputedStyle(panel as HTMLElement).display).toBe("none");
 
+		const inactive = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+		content?.dispatchEvent(inactive);
+		expect(inactive.defaultPrevented).toBe(false);
+		expect(editor.hasAttribute("toolbar")).toBe(false);
+		expect(content?.closest("[hidden]")).toBeNull();
+		editor.setAttribute("toolbar", "");
+
 		content?.dispatchEvent(
-			new KeyboardEvent("keydown", { key: "F1", bubbles: true }),
+			new KeyboardEvent("keydown", { key, bubbles: true }),
 		);
 		await flush();
 
 		expect(editor.hasAttribute("toolbar")).toBe(true);
 		expect(getComputedStyle(panel as HTMLElement).display).toBe("flex");
 
-		content?.dispatchEvent(
-			new KeyboardEvent("keydown", { key: "F1", bubbles: true }),
+		expect(content?.closest("[hidden]")).toBeTruthy();
+		expect(panel?.contains(document.activeElement)).toBe(true);
+		const ignored = new KeyboardEvent("keydown", { key: "F1", bubbles: true, cancelable: true });
+		document.activeElement?.dispatchEvent(ignored);
+		expect(ignored.defaultPrevented).toBe(false);
+		expect(content?.closest("[hidden]")).toBeTruthy();
+		expect(editor.hasAttribute("toolbar")).toBe(true);
+		document.activeElement?.dispatchEvent(
+			new KeyboardEvent("keydown", { key, bubbles: true }),
 		);
 		await flush();
 
-		expect(editor.hasAttribute("toolbar")).toBe(false);
+		expect(editor.hasAttribute("toolbar")).toBe(true);
+		expect(content?.closest("[hidden]")).toBeNull();
+		expect(document.activeElement).toBe(content);
 	});
 
 	it("place Toggle toolbar à la fin de la palette de commandes", async () => {
@@ -329,7 +360,6 @@ Content with *unparsed markup*.
 			"toggle-toolbar",
 		);
 		expect(last?.textContent).toContain("Toggle toolbar");
-		expect(last?.textContent).toContain("F1");
 		expect(last?.textContent).not.toContain("Opens or closes the toolbar");
 	});
 
@@ -796,6 +826,20 @@ Content with *unparsed markup*.
 
 		const editor = getEditor();
 		expect(editor.getValue()).toBe("<section>From file</section>");
+	});
+
+	it.each(["tp/code-editor", "tp/tp-code-editor"])("uses src, value, then the %s script", async type => {
+		vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("external"));
+		document.body.innerHTML = `<tp-code-editor src="example.py" value="attribute">
+			<script type="${type}" filename="example.py">inline</script>
+		</tp-code-editor>`;
+		const editor = getEditor();
+		await vi.waitFor(() => expect(editor.getValue()).toBe("external"));
+		editor.removeAttribute("src");
+		await vi.waitFor(() => expect(editor.getValue()).toBe("attribute"));
+		editor.removeAttribute("value");
+		await vi.waitFor(() => expect(editor.getValue()).toBe("inline"));
+		expect(editor.querySelector("tp-badge")?.textContent?.trim()).toBe("python");
 	});
 
 	it("déduit le langage depuis l’extension src avant l’attribut language", async () => {
@@ -1278,7 +1322,7 @@ Content with *unparsed markup*.
 	});
 
 	it('applique size="xs" aux contrôles du panel', async () => {
-		document.body.innerHTML = "<tp-code-editor></tp-code-editor>";
+		document.body.innerHTML = "<tp-code-editor toolbar></tp-code-editor>";
 		await flush();
 
 		const editor = getEditor();
@@ -1311,7 +1355,12 @@ Content with *unparsed markup*.
 		expect(fullscreen?.getAttribute("anchor")).toBe(`#${editor.id}`);
 		const save = editor.querySelector("[data-tp-code-editor-save]");
 		expect(save?.getAttribute("size")).toBe("xs");
-		expect(endItems).toEqual([save, keyboardButton, copy, theme, fullscreen]);
+		const toggle = editor.querySelector<HTMLElement>('tp-icon-button[name="keyboard-f2"][library="tp"]');
+		expect(endItems).toEqual([toggle, save, keyboardButton, copy, theme, fullscreen]);
+		toggle?.click();
+		expect(editor.querySelector("[data-tp-code-editor]")?.hasAttribute("hidden")).toBe(true);
+		toggle?.click();
+		expect(editor.querySelector("[data-tp-code-editor]")?.hasAttribute("hidden")).toBe(false);
 	});
 
 	it("ajoute un tp-theme dans le panel pour choisir le thème local", async () => {

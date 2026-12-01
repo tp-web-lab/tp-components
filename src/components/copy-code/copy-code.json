@@ -1,7 +1,7 @@
 {
   "tagname": "tp-copy-code",
   "classname": "TpCopyCode",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Copies the textual content of a target component to the clipboard.",
   "examples": [
     {
@@ -70,6 +70,11 @@
       "name": "copy(): Promise<boolean>",
       "inherited": false,
       "description": "Copies the target source text to the clipboard. Resolves to true on success, or false when the target is missing or copying fails; updates feedback and emits the corresponding result event."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     }
   ],
   "events": [
@@ -87,6 +92,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-copy-code-error-color",
       "default": "var(--tp-danger-text-colorful)",

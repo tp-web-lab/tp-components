@@ -22,6 +22,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "pause(): void",
       "inherited": true,
       "description": "Pauses speech or a scheduled silence."
@@ -45,19 +50,39 @@
   "events": [],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-dropdown-available-height",
+      "default": "100dvh",
+      "description": "Available vertical space for the scrollable menu."
+    },
+    {
+      "name": "--tp-dropdown-padding",
+      "default": ".25rem",
+      "description": "Padding around the dropdown menu."
+    },
+    {
       "name": "--tp-slide-note-anchor-bottom",
-      "default": "0px",
-      "description": "Controls the anchor bottom."
+      "default": "0px (height limit), 4rem (bottom inset)",
+      "description": "Distance from the bottom of the viewport to the top of the presentation menu or navigation, measured in pixels at runtime. Without a measurement, the CSS uses 0px to limit note height and 4rem to position a docked note."
     },
     {
       "name": "--tp-slide-note-gap",
       "default": ".5rem",
-      "description": "= .5rem - Space between docked notes and the presentation menu."
+      "description": "Vertical space between a docked note and its presentation menu or navigation anchor."
     },
     {
       "name": "--tp-slide-note-width",
       "default": "36rem",
-      "description": "= 36rem - Maximum width of docked notes."
+      "description": "Maximum width of a docked note. The note also leaves at least 2rem of the viewport width free."
     }
   ],
   "dependencies": [

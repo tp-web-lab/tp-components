@@ -1,7 +1,7 @@
 {
   "tagname": "tp-save-image",
   "classname": "TpSaveImage",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Saves an anchored image in several formats.",
   "examples": [
     {
@@ -67,6 +67,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "save(format: TpSaveImageFormat): Promise<void>",
       "inherited": false,
       "description": "Saves the anchored image or exportable component as svg, png or webp using filename. Resolves after saving or cancellation; unsupported formats and missing targets reject."
@@ -91,7 +96,18 @@
       "detail": "{ format: \"svg\" | \"png\" | \"webp\"; filename: string; anchor: string; target: Element }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

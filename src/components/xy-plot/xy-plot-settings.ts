@@ -1,3 +1,4 @@
+import "../toolbar/toolbar.js";
 import {
 	normalizeXYGraphAssignments,
 	parseXYGraph,
@@ -141,7 +142,7 @@ export class XYPlotSettings {
 		const details = document.createElement("details");
 		details.className = "tp-xy-plot-definition";
 		const menuId = `tp-xy-source-${++sourceMenuSequence}`;
-		details.innerHTML = `<summary>Graph definition</summary><div class="tp-xy-source-toolbar"><div><tp-icon-button id="${menuId}" name="file-outline" library="tp" label="Graph files (.txt)" title="Graph files (.txt)" aria-haspopup="menu" data-source-action="files"></tp-icon-button><tp-dropdown anchor="#${menuId}" outside-click><ul><li data-source-file="load">Load (.txt)</li><li data-source-file="save">Save (.txt)</li><li data-source-file="save-as">Save as (.txt)</li></ul></tp-dropdown></div><div class="tp-xy-source-actions"><tp-icon-button name="keyboard-f1" library="tp" label="F1 — Toggle editor toolbar" title="Toggle editor toolbar (F1)" data-source-action="toolbar"></tp-icon-button><tp-icon-button name="refresh" library="tp" label="Reset definition" title="Reset definition to the displayed graph" data-source-action="reset"></tp-icon-button><tp-icon-button name="play" library="tp" label="Play" title="Play — Apply graph definition" data-source-action="play"></tp-icon-button></div></div>`;
+		details.innerHTML = `<summary>Graph definition</summary><tp-toolbar class="tp-xy-source-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Graph definition controls"><div><tp-icon-button id="${menuId}" name="file-outline" library="tp" label="Graph files (.txt)" title="Graph files (.txt)" aria-haspopup="menu" data-source-action="files"></tp-icon-button><tp-dropdown anchor="#${menuId}" outside-click><ul><li data-source-file="load">Load (.txt)</li><li data-source-file="save">Save (.txt)</li><li data-source-file="save-as">Save as (.txt)</li></ul></tp-dropdown></div><div class="tp-xy-source-actions"><tp-icon-button name="keyboard-f1" library="tp" label="F1 — Toggle editor toolbar" title="Toggle editor toolbar (F1)" data-source-action="toolbar"></tp-icon-button><tp-icon-button name="refresh" library="tp" label="Reset definition" title="Reset definition to the displayed graph" data-source-action="reset"></tp-icon-button><tp-icon-button name="play" library="tp" label="Play" title="Play — Apply graph definition" data-source-action="play"></tp-icon-button></div></tp-toolbar>`;
 		this.generated.setAttribute("language", "text");
 		this.generated.setAttribute("line-numbers", "");
 		this.generated.setAttribute("aria-label", "Graph definition");

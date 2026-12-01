@@ -27,6 +27,7 @@ test("all components use Basic usage, complementary scenarios and complementary 
 });
 test("every grouped panel has a documented objective and no per-attribute examples remain", () => {
 	for (const component of documentedComponents()) {
+		const descriptions = new Map(readExamples(component, "html").map(example => [example.label, example.description]));
 		for (const language of ["html", "md", "adoc", "rst"]) {
 			const examples = readExamples(component, language);
 			assert.ok(
@@ -35,7 +36,7 @@ test("every grouped panel has a documented objective and no per-attribute exampl
 			);
 			for (const example of examples)
 				assert.ok(
-					describeExample(component, example.label),
+					descriptions.get(example.label) || describeExample(component, example.label),
 					`${component}/${example.label}`,
 				);
 

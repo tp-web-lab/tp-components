@@ -23,7 +23,7 @@ import style from "./timer.css?inline";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
 type AudioContextLike = {
 	createOscillator(): OscillatorNode;
@@ -54,8 +54,12 @@ type AudioContextLike = {
  * @example
  * <tp-timer></tp-timer>
  */
-export class TpTimer extends TpBase {
-	private static readonly styleId = "tp-timer-styles";
+export class TpTimer extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-timer-styles",
+		cssText: style,
+	};
+
 	private static readonly ringCount = 3;
 	private static readonly ringGapMs = 420;
 
@@ -146,7 +150,6 @@ export class TpTimer extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpTimer.styleId, style);
 		this.ensureDom();
 		this.resetCountdown();
 		if (this.hasAttribute("manual")) this.setAttribute("data-stopped", "");
@@ -181,7 +184,7 @@ export class TpTimer extends TpBase {
 			}
 		}
 
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -296,7 +299,7 @@ export class TpTimer extends TpBase {
 
 		const nextRemaining = Math.max(0, this.endTimestampMs - Date.now());
 		this.remainingMs = nextRemaining;
-		this.updateDisplay();
+		this.render();
 
 		if (nextRemaining > 0) {
 			return;
@@ -318,7 +321,7 @@ export class TpTimer extends TpBase {
 		this.removeAttribute("data-elapsed");
 		this.remainingMs = this.duration * 1000;
 		this.endTimestampMs = null;
-		this.updateDisplay();
+		this.render();
 	}
 
 	/**
@@ -423,7 +426,7 @@ export class TpTimer extends TpBase {
 	 *
 	 * @summary Updates the timer UI state.
 	 */
-	private updateDisplay(): void {
+	protected override render(): void {
 		this.ensureDom();
 		if (
 			!(this.displayEl instanceof HTMLSpanElement) ||

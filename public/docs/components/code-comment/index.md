@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="code-comment" library="components" size="1.25em"></tp-icon> Code comments
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-code-comment>` element associates an ordered annotation list with numbered comments in a code editor.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -33,12 +25,6 @@ The custom `<tp-code-comment>` element associates an ordered annotation list wit
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -46,6 +32,66 @@ The custom `<tp-code-comment>` element associates an ordered annotation list wit
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-code-comment></tp-code-comment>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/code-editor/code-editor.js";
+  import "/components/code-comment/code-comment.js";
+
+  const codeEditor = document.createElement("tp-code-editor");
+  codeEditor.setAttribute("id", "commented-function");
+  codeEditor.setAttribute("language", "typescript");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/typescript");
+  script.textContent = "function f(x: number): number {\n  if (x > 0) { return 2 * x; } // <1>\n  else { return 4 * x; } // <2>\n}";
+  codeEditor.append(script);
+  const component = document.createElement("tp-code-comment");
+  component.setAttribute("for", "commented-function");
+  const ol = document.createElement("ol");
+  const li = document.createElement("li");
+  li.textContent = "Positive values are doubled.";
+  ol.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "Zero and negative values are multiplied by four.";
+  ol.append(li2);
+  component.append(ol);
+  document.body.append(codeEditor, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To attach comments to a code editor, set `for` to the editor ID without a leading `#`.
+- To open the explanation list, add the boolean `open` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To close the tooltip without changing the source, press <kbd>Escape</kbd> while a tooltip is open.
+- To leave indentation mode before tabbing to a numbered marker, press <kbd>Escape</kbd>.
+- To focus a numbered marker and show its explanation after leaving indentation mode, press <kbd>Tab</kbd>.
 
 ### Authoring
 
@@ -97,7 +143,7 @@ import
   import "/path/to/components/code-comment/code-comment.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/code-comment/code-comment.js";
   ```
@@ -106,30 +152,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Hover or focus a numbered code marker to read its explanation in a tooltip; press Escape to close it. Edit the code without changing how the original source is copied or saved.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/code-comment/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

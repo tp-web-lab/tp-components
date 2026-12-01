@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-multi-choice-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Select the styling languages and submit the question to inspect the feedback and solution.">
       <tp-multi-choice-question answer="1,3,5" random="">
         <dl>
           <dt>Title</dt><dd>Web languages</dd>
@@ -12,7 +12,7 @@
       </tp-multi-choice-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/multi-choice-question/multi-choice-question.js";
 
@@ -122,7 +122,7 @@
       </script>
     </div>
 
-    <div role="example" label="Derivatives of tan(x)">
+    <div role="example" label="Derivatives of tan(x)" data-description="Select all correct derivatives of the tangent among five MathJax-rendered LaTeX expressions, then submit to compare the equivalent formulas and the distractors.">
       <tp-multi-choice-question answer="1,3" lang="en" random="">
         <dl>
           <dt>Title</dt><dd>Equivalent derivatives of the tangent</dd>
@@ -154,7 +154,7 @@
       <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
     </div>
 
-    <div role="example" label="Markup languages">
+    <div role="example" label="Markup languages" data-description="Select the three markup languages among six SVG language logos, then submit to distinguish document markup from programming languages.">
       <tp-multi-choice-question answer="1,3,5" lang="en" orientation="horizontal" random="">
         <dl>
           <dt>Title</dt><dd>Recognize markup languages</dd>
@@ -173,7 +173,7 @@
       </tp-multi-choice-question>
     </div>
 
-    <div role="example" label="No correct choices">
+    <div role="example" label="No correct choices" data-description="Submit without checking a box to obtain full credit and unlock the solution. Reset, select a distractor and submit again to compare the feedback.">
       <tp-multi-choice-question answer=""><dl><dt>Title</dt><dd>No correct choices</dd><dt>Prompt</dt><dd>Select the even numbers. If none applies, submit without selecting a box.</dd><dt>Form</dt><dd><ul><li>3</li><li>5</li><li>7</li></ul></dd><dt>Solution</dt><dd>All three numbers are odd. Leaving every box unchecked is correct.</dd></dl></tp-multi-choice-question>
     </div>
   </template>

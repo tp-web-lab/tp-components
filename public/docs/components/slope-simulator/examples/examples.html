@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-slope-simulator" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Adjust the slope, drag either point or use arrow keys, then compare the three cycling profiles.">
       <tp-slope-simulator></tp-slope-simulator>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/slope-simulator/slope-simulator.js";
 
@@ -17,12 +17,12 @@
       </script>
     </div>
 
-    <div role="example" label="Tour of Lombardy 2026">
+    <div role="example" label="Tour of Lombardy 2026" data-description="Explore an approximate 239.6 km reconstruction from the supplied route-profile image. Compare the climbs and descents, reverse direction to change the signed slope, and edit the JSON in Profile code.">
       <p>Approximate reconstruction of the supplied Tour of Lombardy 2026 profile image (239.6 km). Distances and elevations are estimated for this interactive example, not official route or GPS data. Every segment stays within ±20%; vertical exaggeration affects only the drawing.</p>
       <tp-slope-simulator src="/docs/components/slope-simulator/examples/2026-lombardy-tour.json"></tp-slope-simulator>
     </div>
 
-    <div role="example" label="Alpe d’Huez 2026">
+    <div role="example" label="Alpe d’Huez 2026" data-description="Explore an approximate 170.9 km reconstruction through the Croix de Fer, Télégraphe, Galibier and Sarenne passes to Alpe d’Huez. Toggle the grid, compare uphill and downhill effort, and edit the profile JSON.">
       <p>Approximate reconstruction of the supplied Alpe d’Huez 2026 stage profile image (170.9 km), from Le Bourg d’Oisans via the Croix de Fer, Télégraphe, Galibier and Sarenne passes. Labelled distances and elevations are taken from the image; intermediate points are estimated for this interactive example, not official GPS data. Every segment stays within ±20%; vertical exaggeration affects only the drawing.</p>
       <tp-slope-simulator src="/docs/components/slope-simulator/examples/2026-alpe-huez.json"></tp-slope-simulator>
     </div>

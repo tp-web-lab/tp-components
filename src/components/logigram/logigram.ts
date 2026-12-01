@@ -1,4 +1,6 @@
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 /** @module components/logigram */
 // tp-docgen:dependencies:start
 /**
@@ -49,6 +51,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -56,7 +62,7 @@ import {
 	mountLegacyGameHeader,
 } from "../../utilities/game-header.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../checkbox-list/checkbox-list.js";
 import style from "./logigram.css?inline";
@@ -72,6 +78,8 @@ import { deriveLogigramResults } from "./logigram-results.js";
  *
  * @summary Solves logic-grid puzzles by matching items across categories using written clues.
  * @tagname tp-logigram
+ * @cssprop [--tp-logigram-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-logigram-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} label = "Logigram" - Puzzle title.
  * @attr {string} src = "" - Markdown file containing Prompt, Categories, Clues and Solution definitions.
  * @attr {boolean} auto-exclude = false - Marks other cells in the same pair row and column as no after a yes.
@@ -120,7 +128,12 @@ import { deriveLogigramResults } from "./logigram-results.js";
  *   </dl>
  * </tp-logigram>
  */
-export class TpLogigram extends TpBase {
+export class TpLogigram extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-logigram-styles",
+		cssText: style,
+	};
+
 	private model: LogigramModel | null = null;
 	private original: string | null = null;
 	private revision = 0;
@@ -173,7 +186,6 @@ export class TpLogigram extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-logigram-styles", style);
 		if (this.model) {
 			this.update();
 			return;
@@ -212,12 +224,14 @@ export class TpLogigram extends TpBase {
 		const revision = ++this.revision;
 		this.request = new AbortController();
 		this.observer.disconnect();
-		this.original ??= this.innerHTML;
+		this.original ??=
+			this.querySelector(componentScriptSelector(this))?.textContent ??
+			this.innerHTML;
 		this.setAttribute("aria-busy", "true");
 		try {
 			let html = this.original;
 			if (this.src) {
-				const response = await fetch(
+				const response = await fetchSourceFile(
 					resolveComponentSourceUrl(this, this.src),
 					{ signal: this.request.signal },
 				);
@@ -293,7 +307,7 @@ export class TpLogigram extends TpBase {
 		);
 		return result;
 	}
-	private render(): void {
+	protected override render(): void {
 		const model = this.model;
 		if (!model) return;
 		this.replaceChildren();

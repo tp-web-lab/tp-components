@@ -60,8 +60,8 @@ try {
  const commandPanel = page.locator('.tp-component-viewer-docs [role="tabpanel"]:visible');
  assert.match(await commandPanel.innerText(), /Copy the entire editor content/);
  assert.match(await commandPanel.innerText(), /Mod Shift P/);
- assert.match(await commandPanel.innerText(), /F1/);
- assert.equal(await commandPanel.locator('tbody tr').count(), 23);
+ assert.match(await commandPanel.innerText(), /Toggle toolbar/);
+ assert.equal(await commandPanel.locator('tbody tr').count(), 24);
  await page.screenshot({path:'/tmp/tp-component-viewer-commands.png',fullPage:true});
  await page.locator('[data-component-mode] input').nth(2).check();
  assert.equal(await page.locator('[data-component-title]').innerText(), 'tp-code-editor');

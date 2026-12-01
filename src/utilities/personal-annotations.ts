@@ -1,3 +1,4 @@
+import { initialIntegerAttribute } from "./initial-layout.js";
 import "../components/box/box.js";
 import "../components/button/button.js";
 import "../components/button-group/button-group.js";
@@ -346,7 +347,10 @@ export class PersonalAnnotations {
 		helpSummary.textContent = "Help and local storage";
 		helpDetails.append(helpSummary, help);
 		this.field.setAttribute("multiline", "");
-		this.field.setAttribute("rows", "2");
+		this.field.setAttribute(
+			"rows",
+			initialIntegerAttribute(this.host, "--tp-post-it-editor-note-rows", 2),
+		);
 		this.field.setAttribute("aria-label", "Annotation text");
 		this.field.setAttribute("label", "Annotation text");
 		this.field.setAttribute("clearable", "");
@@ -356,9 +360,9 @@ export class PersonalAnnotations {
 		this.colorField.id = `annotation-color-${crypto.randomUUID()}`;
 		this.colorField.anchor = `#${this.colorField.id}`;
 		this.colorField.preset = "tp-yellow";
-		[this.opacityField, this.rotationField].forEach((control) => {
+		for (const control of [this.opacityField, this.rotationField]) {
 			control.setAttribute("range", "");
-		});
+		}
 		this.opacityField.setAttribute("label", "opacity");
 		this.opacityField.setAttribute("min", "0");
 		this.opacityField.setAttribute("max", "1");
@@ -369,10 +373,10 @@ export class PersonalAnnotations {
 		this.rotationField.setAttribute("step", "1");
 		const ranges = document.createElement("tp-cluster");
 		ranges.setAttribute("data-annotation-ranges", "");
-		ranges.setAttribute("gap", "0.75rem");
+		ranges.setAttribute("gap", "var(--tp-post-it-editor-range-gap)");
 		ranges.append(this.opacityField, this.rotationField);
 		const settings = document.createElement("tp-stack");
-		settings.setAttribute("gap", "0.5rem");
+		settings.setAttribute("gap", "var(--tp-post-it-editor-settings-gap)");
 		settings.append(this.headingField, ranges);
 		const actions = document.createElement("tp-button-group");
 		actions.append(
@@ -416,7 +420,7 @@ export class PersonalAnnotations {
 			rst: "reStructuredText",
 			txt: "Plain text",
 		};
-		annotationLanguages.forEach((language) => {
+		for (const language of annotationLanguages) {
 			const item = document.createElement("li");
 			item.setAttribute("data-language", language);
 			const icon = document.createElement("tp-icon");
@@ -449,7 +453,7 @@ export class PersonalAnnotations {
 				item.click();
 			});
 			languages.append(item);
-		});
+		}
 		dropdown.append(languages);
 		this.syncLanguageMenu();
 		this.languageButton.addEventListener("click", () => dropdown.toggle());
@@ -505,12 +509,12 @@ export class PersonalAnnotations {
 			"library",
 			selectedIcon?.getAttribute("library") ?? "tp",
 		);
-		this.languageItems.forEach((item, language) => {
+		for (const [language, item] of this.languageItems) {
 			const selected = language === this.language;
 			item.setAttribute("aria-current", String(selected));
 			const check = item.querySelector<HTMLElement>("[data-language-check]");
 			if (check) check.hidden = !selected;
-		});
+		}
 	}
 	/** Aligns the editor with the current document column and viewport. */
 	private readonly positionPanel = (): void => {
@@ -560,9 +564,9 @@ export class PersonalAnnotations {
 	}
 	/** Switches storage scope before page content is replaced; an empty key suspends notes. */
 	public setPage(url: string): void {
-		this.notes.forEach((note) => {
+		for (const note of this.notes.values()) {
 			note.remove();
-		});
+		}
 		this.notes.clear();
 		this.cancelSelection();
 		this.draft = null;
@@ -586,18 +590,18 @@ export class PersonalAnnotations {
 	}
 	/** Renders notes once their validated targets are available. */
 	private restore(): void {
-		this.records.forEach((record) => {
+		for (const record of this.records) {
 			const target = resolveAnnotationTarget(this.root, record);
 			const existing = this.notes.get(record.id);
 			if (!target) {
 				existing?.remove();
 				this.notes.delete(record.id);
-				return;
+				continue;
 			}
 			if (existing?.isConnected) {
 				if (existing.attachment?.element !== target)
 					existing.attachTo(target, record.x, record.y);
-				return;
+				continue;
 			}
 			const note = document.createElement("tp-post-it");
 			note.setAttribute("data-personal-annotation", record.id);
@@ -658,7 +662,7 @@ export class PersonalAnnotations {
 				this.persist();
 			});
 			this.notes.set(record.id, note);
-		});
+		}
 		if (!this.panel.hidden) this.renderList();
 	}
 	/** Persists only explicit edits; failures remain visible and notes stay usable in memory. */
@@ -680,7 +684,7 @@ export class PersonalAnnotations {
 	private renderList(): void {
 		this.list.hidden = this.draft !== null;
 		this.list.replaceChildren();
-		this.records.forEach((record) => {
+		for (const record of this.records) {
 			const row = document.createElement("div");
 			const title = document.createElement("p");
 			title.textContent = `${record.text}${resolveAnnotationTarget(this.root, record) ? "" : " — Target unavailable. Reattach this annotation."}`;
@@ -692,7 +696,7 @@ export class PersonalAnnotations {
 			);
 			row.append(title, buttons);
 			this.list.append(row);
-		});
+		}
 	}
 	/** Selects the default for new notes and the language of an active unsaved draft. */
 	public setMarkup(markup: AnnotationMarkup): void {
@@ -771,14 +775,12 @@ export class PersonalAnnotations {
 			"Select an element in the document. Escape cancels.";
 		this.showPanel(true);
 		this.root.setAttribute("data-annotation-selecting", "");
-		this.root
-			.querySelectorAll<HTMLElement>(
-				"p, li, h1, h2, h3, h4, h5, h6, figure, img, blockquote, pre",
-			)
-			.forEach((element) => {
-				this.focusTargets.set(element, element.getAttribute("tabindex"));
-				element.tabIndex = 0;
-			});
+		for (const element of this.root.querySelectorAll<HTMLElement>(
+			"p, li, h1, h2, h3, h4, h5, h6, figure, img, blockquote, pre",
+		)) {
+			this.focusTargets.set(element, element.getAttribute("tabindex"));
+			element.tabIndex = 0;
+		}
 		this.focusTargets.set(this.root, this.root.getAttribute("tabindex"));
 		this.root.tabIndex = 0;
 		this.root.focus();
@@ -787,10 +789,10 @@ export class PersonalAnnotations {
 	private cancelSelection(): void {
 		this.selecting = null;
 		this.root.removeAttribute("data-annotation-selecting");
-		this.focusTargets.forEach((value, element) => {
+		for (const [element, value] of this.focusTargets) {
 			if (value === null) element.removeAttribute("tabindex");
 			else element.setAttribute("tabindex", value);
-		});
+		}
 		this.focusTargets.clear();
 	}
 	/** Intercepts clicks only while the user is deliberately choosing a target. */
@@ -870,9 +872,9 @@ export class PersonalAnnotations {
 		this.cancelSelection();
 		this.root.removeEventListener("click", this.pick, true);
 		this.host.ownerDocument.removeEventListener("keydown", this.keyboard, true);
-		this.notes.forEach((note) => {
+		for (const note of this.notes.values()) {
 			note.remove();
-		});
+		}
 		this.notes.clear();
 		this.panel.remove();
 		this.button.remove();

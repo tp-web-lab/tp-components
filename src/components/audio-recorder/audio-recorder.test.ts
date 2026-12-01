@@ -68,7 +68,7 @@ describe("audio recorder lifecycle", () => {
 		const host = mount();
 		expect(getUserMedia).not.toHaveBeenCalled();
 		const event = vi.fn();
-		host.addEventListener("tp-audio-recorded", event);
+		host.addEventListener("tp-audio-recorder-recorded", event);
 		click(host, "Record");
 		await flush();
 		expect(getUserMedia).toHaveBeenCalledWith({ audio: true });

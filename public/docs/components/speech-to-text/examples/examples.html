@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-speech-to-text" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Start recognition, allow microphone access when requested and speak to inspect the transcript in a supported browser.">
       <tp-speech-to-text lang="en-US" interim-results=""></tp-speech-to-text>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/speech-to-text/speech-to-text.js";
 
@@ -19,11 +19,11 @@
       </script>
     </div>
 
-    <div role="example" label="French">
+    <div role="example" label="French" data-description="Speak French and inspect the transcript with French recognition configured.">
       <tp-speech-to-text lang="fr-FR"></tp-speech-to-text>
     </div>
 
-    <div role="example" label="Recording">
+    <div role="example" label="Recording" data-description="In Safari, select Start, wait for audio capture, then speak and select Stop. Review the transcript and replay the recording. Other browsers show a warning and offer transcription alone.">
       <tp-speech-to-text lang="en-GB" continuous="" interim-results="" record=""></tp-speech-to-text>
     </div>
   </template>

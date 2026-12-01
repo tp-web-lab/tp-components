@@ -314,7 +314,7 @@ describe("<tp-graph-geometry>", () => {
 			Number(editor.querySelector('[data-id="A"] .point')?.getAttribute("cx"));
 		const before = position();
 		let changes = 0;
-		editor.addEventListener("tp-geometry-change", () => changes++);
+		editor.addEventListener("tp-graph-geometry-change", () => changes++);
 		canvas.dispatchEvent(
 			new MouseEvent("pointerdown", {
 				clientX: 20,
@@ -583,7 +583,7 @@ describe("construction files", () => {
 			document.body.append(element);
 			const before = element.value;
 			const error = vi.fn();
-			element.addEventListener("tp-geometry-error", error);
+			element.addEventListener("tp-graph-geometry-error", error);
 			element.src = "broken.geometry";
 			await vi.waitFor(() => expect(error).toHaveBeenCalledOnce());
 			expect(element.value).toBe(before);

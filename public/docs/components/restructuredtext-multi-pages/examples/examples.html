@@ -1,12 +1,12 @@
 <tp-html-viewer label="tp-restructuredtext-multi-pages" allow-script preserve-source style="--tp-html-viewer-frame-min-height: 32rem">
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Navigate between the restructuredtext documentation pages and observe dynamic page loading inside the isolated example.">
       <tp-box style="position: relative; contain: layout; block-size: 32rem; padding: 0;">
         <tp-restructuredtext-multi-pages repository="/docs/components/_shared/intro-documents/restructuredtext" label="A small guide" menu=""></tp-restructuredtext-multi-pages>
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/restructuredtext/restructuredtext.js";

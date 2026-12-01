@@ -111,6 +111,7 @@ export function namedExamples(extension, source) {
 			.filter((node) => attr(node, "role") === "example")
 			.map((node) => ({
 				label: attr(node, "label") ?? "Example",
+				...(attr(node, "data-description") ? {description: attr(node, "data-description")} : {}),
 				source: dedent(originalContent(node, source)),
 			}));
 	}
@@ -163,9 +164,9 @@ export function exampleFile(extension, tag, examples) {
 			? `--tp-html-viewer-frame-min-height: ${frameMinHeight}`
 			: `--tp-markup-viewer-frame-min-height: ${frameMinHeight}`;
 	const body = examples
-		.map(({ label, source }) => {
+		.map(({ label, source, description }) => {
 			if (extension === "html")
-				return `<div role="example" label="${label.replaceAll('"', "&quot;")}">\n${indent(source, 2)}\n</div>`;
+				return `<div role="example" label="${label.replaceAll('"', "&quot;")}"${description ? ` data-description="${description.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;")}"` : ""}>\n${indent(source, 2)}\n</div>`;
 			if (extension === "md") {
 				const marker = fence("`", source, 3);
 				return `${marker} example {label=${JSON.stringify(label)}}\n${source}\n${marker}`;
@@ -208,5 +209,5 @@ export function withBasicUsage(examples, source, firstIsIntro = false) {
 		firstIsIntro || examples[0]?.label === "Basic usage"
 			? examples.slice(1)
 			: examples;
-	return [{ label: "Basic usage", source }, ...remaining];
+	return [{ ...examples.find(example => example.label === "Basic usage"), label: "Basic usage", source }, ...remaining];
 }

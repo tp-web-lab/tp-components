@@ -47,6 +47,11 @@
       "description": "Exports a standalone interactive HTML notebook."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "loadNotebookFile(file: File): Promise<void>",
       "inherited": true,
       "description": "Imports a notebook file and replaces the current cells."
@@ -88,7 +93,43 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-notebook-add-icon-size",
+      "default": "1.25rem",
+      "description": "Size of the add-cell icon."
+    },
+    {
+      "name": "--tp-notebook-export-brand",
+      "default": "unset",
+      "description": "Brand seed captured from the computed --tp-brand-seed when exporting standalone HTML. Written on the exported body only when a seed is available, as a fallback for its color theme."
+    },
+    {
+      "name": "--tp-notebook-language-icon-size",
+      "default": "1.25em",
+      "description": "Size of language icons in cell controls."
+    },
+    {
+      "name": "--tp-notebook-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-notebook-title-icon-size",
+      "default": "1.75em",
+      "description": "Size of the component title icon."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-notebook",

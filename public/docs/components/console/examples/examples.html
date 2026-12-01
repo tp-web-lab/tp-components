@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-console" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the sample messages and use Clear to empty the console.">
       <tp-box data-intro-action="console" data-allow-script="">
         <p>Inspect these example messages, then use Clear to empty the console.</p>
         <tp-console></tp-console>
@@ -9,7 +9,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/console/console.js";
@@ -46,7 +46,7 @@
       </script>
     </div>
 
-    <div role="example" label="Values and tables">
+    <div role="example" label="Values and tables" data-description="Inspect how the console displays structured values and tabular data.">
       <tp-console id="values-console"></tp-console>
           <script>
             {
@@ -70,7 +70,7 @@
           </script>
     </div>
 
-    <div role="example" label="Groups and timers">
+    <div role="example" label="Groups and timers" data-description="Inspect grouped console output and timing information.">
       <tp-console id="group-console"></tp-console>
           <script>
             {
@@ -93,7 +93,7 @@
           </script>
     </div>
 
-    <div role="example" label="Redirect global console">
+    <div role="example" label="Redirect global console" data-description="Observe global console messages redirected into the component.">
       <tp-console id="redirect-console"></tp-console>
           <script>
             {
@@ -112,7 +112,7 @@
           </script>
     </div>
 
-    <div role="example" label="Message levels">
+    <div role="example" label="Message levels" data-description="Compare standard, informative, warning and error messages in the console, then clear its output.">
       <tp-console id="basic-console"></tp-console>
           <script>
             {
@@ -130,7 +130,7 @@
           </script>
     </div>
 
-    <div role="example" label="Console presentation modes">
+    <div role="example" label="Console presentation modes" data-description="Compare the same message, information and error in default, lite and simple modes. Default shows the toolbar and entry metadata, lite hides the toolbar, and simple shows only the results; simple starts with a light theme, while default and lite start with a dark theme.">
       <h3>Default</h3>
       <tp-console mode="default" data-console-mode-example></tp-console>
       <h3>Lite</h3>

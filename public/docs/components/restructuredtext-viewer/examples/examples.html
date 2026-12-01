@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-restructuredtext-viewer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the rendered output of the supplied restructuredtext example and open the source panel to compare it with the code.">
       <tp-restructuredtext-viewer>
               <script type="tp/restructuredtext">
                 Live reStructuredText
@@ -14,7 +14,7 @@
             </tp-restructuredtext-viewer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/restructuredtext/restructuredtext.js";
       import "/components/restructuredtext-viewer/restructuredtext-viewer.js";
@@ -35,7 +35,7 @@
       </script>
     </div>
 
-    <div role="example" label="Multiple examples">
+    <div role="example" label="Multiple examples" data-description="Switch between the named examples and compare their source and rendered output.">
       <tp-restructuredtext-viewer>
               <script type="tp/restructuredtext">
                 .. example:: Paragraph and list
@@ -57,7 +57,7 @@
             </tp-restructuredtext-viewer>
     </div>
 
-    <div role="example" label="Compare presentation modes">
+    <div role="example" label="Compare presentation modes" data-description="Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Enter&lt;/kbd> (Return) from the editor to update only that viewer.">
       <section>
       <h3>mode="default" — Standard controls</h3>
       <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>

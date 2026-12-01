@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-file-tree" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Expand folders and select a file to display its path in the in-memory file tree.">
       <tp-box data-intro-action="file-tree" data-allow-script="">
         <p>Expand the folders and select a file in this in-memory example.</p>
         <tp-file-tree></tp-file-tree>
@@ -9,7 +9,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/file-tree/file-tree.js";

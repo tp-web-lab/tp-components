@@ -10,6 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import {
 	TP_GRAPH_COMMENT,
 	type TpGraphDocument,
@@ -1076,13 +1077,17 @@ function lineIntersection(
  *
  * @summary Edits and simulates a paraxial geometric-optics bench.
  * @tagname tp-graph-geometric-optics
- * @event tp-optics-trace Emitted after trace recomputes the displayed ray paths; analysis contains the optical-system analysis and graph is the resulting snapshot.
- * @eventdetail tp-optics-trace { analysis: TpOpticsAnalysis; graph: TpGraphDocument }
+ * @event tp-graph-geometric-optics-trace Emitted after trace recomputes the displayed ray paths; analysis contains the optical-system analysis and graph is the resulting snapshot.
+ * @eventdetail tp-graph-geometric-optics-trace { analysis: TpOpticsAnalysis; graph: TpGraphDocument }
  * @example
  * <tp-graph-geometric-optics id="optics-example" grid="" grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
  */
 export class TpGraphGeometricOptics extends TpGraphEditor {
-	private static readonly opticsStyleId = "tp-graph-geometric-optics-styles";
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-graph-geometric-optics-styles",
+		cssText: style,
+	};
+
 	private static instanceCounter = 0;
 	private readonly opticsInstanceId = ++TpGraphGeometricOptics.instanceCounter;
 	private selectedOpticsId: string | null = null;
@@ -1335,16 +1340,12 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 				},
 			],
 		});
-		this.addEventListener("tp-graph-selection-change", (event) => {
+		this.addEventListener("tp-graph-editor-selection-change", (event) => {
 			this.selectedOpticsId = (
 				event as CustomEvent<{ id: string | null }>
 			).detail.id;
 			this.updateControls();
 		});
-	}
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle(TpGraphGeometricOptics.opticsStyleId, style);
 	}
 	/**
 	 * @summary Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph.
@@ -1404,12 +1405,12 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		return analyzeGeometricOptics(this.value);
 	}
 	/**
-	 * @summary Revalidates and redraws the current scene, then emits tp-optics-trace with its analysis and graph snapshot.
+	 * @summary Revalidates and redraws the current scene, then emits tp-graph-geometric-optics-trace with its analysis and graph snapshot.
 	 */
 	public trace(): void {
 		this.setGraph(this.value);
 		this.dispatchEvent(
-			new CustomEvent("tp-optics-trace", {
+			new CustomEvent("tp-graph-geometric-optics-trace", {
 				bubbles: true,
 				detail: { analysis: this.analyze(), graph: this.value },
 			}),

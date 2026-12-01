@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-graph-geometry" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Drag A or B and observe the arcs, intersections and perpendicular bisector follow the segment.">
       <tp-graph-geometry></tp-graph-geometry>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/graph-geometry/graph-geometry.js";
 
@@ -17,7 +17,7 @@
       </script>
     </div>
 
-    <div role="example" label="Attached points">
+    <div role="example" label="Attached points" data-description="Move the centre O and slide P around its circle or Q along its line. The fixed-radius circle and attached points keep their construction relationships.">
       <tp-graph-geometry>
       <script type="tp/geometry">
       point O = (0, 0)
@@ -30,7 +30,7 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Arc only">
+    <div role="example" label="Arc only" data-description="Inspect a single visible arc with its circle hidden, then drag the centre to move the arc.">
       <tp-graph-geometry>
       <script type="tp/geometry">
       point O = (0, 0)
@@ -40,11 +40,11 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="From a file">
+    <div role="example" label="From a file" data-description="Load a construction from a local text file, then move O or slide P along the circle. The file uses the same commands as the construction editor.">
       <tp-graph-geometry src="/docs/components/graph-geometry/examples/circle.geometry"></tp-graph-geometry>
     </div>
 
-    <div role="example" label="Ruler primitives">
+    <div role="example" label="Ruler primitives" data-description="Move A or B to compare a free segment with a fixed-length segment, a ray and a vector. The sector and comment follow their supports; use the toolbar to add another construction.">
       <tp-graph-geometry grid="">
       <script type="tp/geometry">
       point A = (-4, 0)
@@ -64,7 +64,7 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Direct constructions">
+    <div role="example" label="Direct constructions" data-description="Use the extra built-in tools to add midpoints, perpendiculars, parallels, bisectors and tangents. Drag P inside and outside the circle to see its tangents disappear and reappear.">
       <tp-graph-geometry built-in="" grid="">
       <script type="tp/geometry">
       point A = (-4, -2)
@@ -85,7 +85,7 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Styles and export">
+    <div role="example" label="Styles and export" data-description="Select an object in Move mode and change its stroke style or library color. Reveal the hidden circle from the object list, then use Save image to export the current view as SVG, PNG or WebP.">
       <tp-graph-geometry grid="">
       <script type="tp/geometry">
       point O = (0, 0)
@@ -100,7 +100,7 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Polygons">
+    <div role="example" label="Polygons" data-description="Move the defining points to reshape the irregular polygon or resize and rotate the regular pentagon. Use the built-in polygon tools to create more figures, then change their color and export the light fills with their outlines.">
       <tp-graph-geometry built-in="" grid="">
       <script type="tp/geometry">
       point A = (-5, -2)
@@ -115,7 +115,7 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Transformations">
+    <div role="example" label="Transformations" data-description="Move the source triangle points, the centre or the translation vector endpoint and observe the five dependent images. Use the built-in transformation tools to add another image, then edit its color independently.">
       <tp-graph-geometry built-in="" grid="">
       <script type="tp/geometry">
       point O = (0, 0)
@@ -136,7 +136,7 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Transform in place">
+    <div role="example" label="Transform in place" data-description="Choose Transform the object, select Rotation, then the circle c and centre O. The circle keeps its name and its attached point Q follows; Undo restores the original construction. Switch to Create a copy to compare both modes.">
       <tp-graph-geometry built-in="" grid="">
       <script type="tp/geometry">
       point O = (0, 0)
@@ -147,7 +147,7 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Measurements">
+    <div role="example" label="Measurements" data-description="Drag A, B or C to update the length and marked angles: the right-angle square becomes an arc with its value when the sides are no longer perpendicular. Change the circle radius in Construction source to update its area. In Move mode, drag the measurement labels apart or select them and use the arrow keys. Use the three standard measurement tools to add distances, perimeters and areas without enabling built-in.">
       <tp-graph-geometry grid="">
       <script type="tp/geometry">
       point A = (-4, -1)
@@ -167,11 +167,11 @@
       </tp-graph-geometry>
     </div>
 
-    <div role="example" label="Interactive figure">
+    <div role="example" label="Interactive figure" data-description="Drag O or slide P around its circle in canvas-only mode. Scroll to pan and use the corner theme switcher to change only this figure.">
       <tp-graph-geometry label="Circle and attached points" canvas-only="" grid="" src="/docs/components/graph-geometry/examples/circle.geometry"></tp-graph-geometry>
     </div>
 
-    <div role="example" label="Shared points and vectors">
+    <div role="example" label="Shared points and vectors" data-description="Open the source, change point A and press Play. The vector follows its endpoints; the same title, point and vector declarations work in both components.">
       <p>Open the source and change A to (6, 2), then press Play. Vector u follows the two endpoints. The same source works in both plot components.</p>
       <tp-graph-geometry canvas-only="" style="--tp-plot-height:440px">
       <script type="tp/geometry">

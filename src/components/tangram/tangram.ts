@@ -45,6 +45,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @tp-dependency tp-theme
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -52,7 +56,7 @@ import {
 	mountGameHeader,
 	resetGameClock,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../button-group/button-group.js";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
@@ -91,6 +95,8 @@ const copy = (p: Placement[]): Placement[] => p.map((v) => ({ ...v }));
  *
  * @summary Provides a seven-piece puzzle for assembling a target silhouette.
  * @tagname tp-tangram
+ * @cssprop [--tp-tangram-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-tangram-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} src = "" - Text or JSON file containing the seven solution placements.
  * @attr {boolean} exact-orientation = false - Starts every piece in its solution orientation, including reflection; changing it restarts the puzzle.
  *
@@ -108,7 +114,12 @@ const copy = (p: Placement[]): Placement[] => p.map((v) => ({ ...v }));
  * @example
  * <tp-tangram></tp-tangram>
  */
-export class TpTangram extends TpBase {
+export class TpTangram extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-tangram-style",
+		cssText: style,
+	};
+
 	private source = new TpDeclarativeTextSource(this, {
 		scriptTypes: ["tp/tangram"],
 	});
@@ -154,7 +165,6 @@ export class TpTangram extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-tangram-style", style);
 		this.source.capture();
 		this.ownerDocument.addEventListener(
 			"click",
@@ -516,7 +526,7 @@ export class TpTangram extends TpBase {
 		};
 		return `<tp-icon-button ${action === "help" ? `id="${this.assistId}" aria-haspopup="menu"` : ""} data-action="${action}" name="${icons[action]}" label="${label}" ${disabled ? "disabled" : ""}></tp-icon-button>`;
 	}
-	private render(): void {
+	protected override render(): void {
 		if (!this.ui) return;
 		// Expand the shared view instead of rejecting or hiding freely placed pieces.
 		this.viewExtent = Math.max(

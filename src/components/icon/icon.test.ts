@@ -614,11 +614,11 @@ describe("<tp-icon>", () => {
 		expect(el.querySelector("#inline")).not.toBeNull();
 	});
 
-	it("prefers inline over src and name", async () => {
-		vi.stubGlobal("fetch", vi.fn());
+	it("prefers src over inline SVG and name", async () => {
+		vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response('<svg data-remote="true"></svg>')));
 
 		document.body.innerHTML = `
-      <tp-icon name="close" src="/x.svg">
+      <tp-icon name="close" src="/priority.svg">
         <svg id="inline"></svg>
       </tp-icon>
     `;
@@ -626,8 +626,7 @@ describe("<tp-icon>", () => {
 		const el = document.querySelector("tp-icon") as TpIcon;
 		await Promise.resolve();
 
-		expect(el.querySelector("#inline")).not.toBeNull();
-		expect(fetch).not.toHaveBeenCalled();
+		await vi.waitFor(() => expect(el.querySelector("[data-tp-icon-container] svg[data-remote]")).not.toBeNull());
 	});
 
 	it("uses src when no inline", async () => {

@@ -9,6 +9,7 @@
  * @summary SQL playground component.
  */
 // tp-docgen:dependencies:end
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import "../sql-playground/sql-playground.js";
 import { TpSqlPlayground } from "../sql-playground/sql-playground.js";
 import type { TpSqlProject } from "../sql-playground/sql-project.js";
@@ -17,6 +18,9 @@ import type { TpSqlProject } from "../sql-playground/sql-project.js";
  * The custom `<tp-sql-viewer>` element displays and runs one SQL example in a compact interface.
  *
  * @tagname tp-sql-viewer
+ * @cssprop [--tp-sql-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-sql-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-sql-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one SQL example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or sql source file to load.
@@ -44,7 +48,7 @@ export class TpSqlViewer extends TpSqlPlayground {
 		const project = super.createInitialProject();
 		const scripts = Array.from(
 			this.querySelectorAll<HTMLScriptElement>(
-				':scope > script:is([type="tp/sql"], [type="tp/sql-viewer"])',
+				componentScriptSelector(this, "tp/sql", "tp/sql-viewer"),
 			),
 		);
 

@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-table-editor-cell-rows: 1;
+  --tp-table-editor-format-icon-size: 1.25em;
+}
+
 tp-table-editor {
  display: block;
  min-inline-size: 0;
@@ -18,7 +23,7 @@ tp-table-editor .tp-table-editor-surface table { display: table; overflow: visib
 .tp-table-editor-surface :is(th,td) { padding: .2rem; border: 1px solid var(--tp-neutral-stroke-soft); min-inline-size: 8rem; }
 .tp-table-editor-surface th { background: color-mix(in oklab, var(--tp-brand-text-colorful) 12%, var(--tp-paper-color)); }
 .tp-table-editor-surface :is(tp-textfield,tp-numberfield,tp-datefield,tp-timefield,tp-mathfield) { --tp-textfield-inline-size: 100%; --tp-mathfield-inline-size: 100%; --tp-textfield-background: transparent; --tp-textfield-border-color: transparent; }
-.tp-table-editor-surface :is(input,textarea) { text-align: var(--tp-table-cell-align,left); }
+.tp-table-editor-surface :is(input,textarea) { text-align: var(--tp-table-editor-cell-align,left); }
 .tp-table-editor-surface th :is(input,textarea) { font-weight: 700; }
 .tp-table-editor-surface :is(th,td):focus-within { outline: 2px solid var(--tp-brand-text-colorful); outline-offset: -2px; }
 tp-table-editor :is([data-markup], [data-spreadsheet-code]) pre { margin: 0; overflow-x: auto; background: var(--tp-syntax-surface, #1e1e1e); color: var(--tp-syntax-foreground, #d4d4d4); }
@@ -147,6 +152,6 @@ tp-table-editor > [data-spreadsheet-details] > [data-spreadsheet-tabs] { margin-
 .tp-table-editor-surface tp-textfield[multiline] :is([data-tp-textfield-label],[data-tp-textfield-control]) { height: 100%; }
 .tp-table-editor-surface tp-textfield[multiline] [data-tp-textfield-label] { grid-template-rows: auto minmax(0,1fr); }
 /* Align the editable content inside the full-height cell field. */
-.tp-table-editor-surface tp-textfield[multiline] [data-tp-textfield-input] { align-self: var(--tp-table-cell-vertical, start); }
+.tp-table-editor-surface tp-textfield[multiline] [data-tp-textfield-input] { align-self: var(--tp-table-editor-cell-vertical, start); }
 .tp-table-editor-surface tp-mathfield[multiline] { align-content: stretch; }
 .tp-table-editor-surface tp-mathfield[multiline] > [data-tp-mathfield-editor] { flex-grow: 1; }

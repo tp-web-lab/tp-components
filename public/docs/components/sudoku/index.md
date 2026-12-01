@@ -2,39 +2,25 @@
 <!-- -->
 # <tp-icon name="sudoku" library="components" size="1.25em"></tp-icon> Sudoku
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-sudoku>` element displays an interactive Sudoku puzzle.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-sudoku>
         <ol>
-          <li>39465!7!1!8!2</li>
-          <li>2!85913!4!67</li>
-          <li>6!718!4!2395</li>
-          <li>7!2!63!8!95!41!</li>
-          <li>4!38!5612!79!</li>
-          <li>159!27483!6!</li>
-          <li>8674!2!5!913!</li>
-          <li>9127!38654!</li>
-          <li>54!3!1!9!6728</li>
+          <li>36!518927!4!</li>
+          <li>18472!36!59</li>
+          <li>729!65!43!18</li>
+          <li>93281!7546!</li>
+          <li>5!4!1936827!</li>
+          <li>876245!9!31</li>
+          <li>2!1!7368!495!</li>
+          <li>4!98!57!2163</li>
+          <li>6534!9!1782</li>
         </ol>
       </tp-sudoku>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -44,6 +30,56 @@ The custom `<tp-sudoku>` element displays an interactive Sudoku puzzle.
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-sudoku></tp-sudoku>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/sudoku/sudoku.js";
+
+  const puzzle = document.createElement("tp-sudoku");
+  const rows = [
+    "36!518927!4!",
+    "18472!36!59",
+    "729!65!43!18",
+    "93281!7546!",
+    "5!4!1936827!",
+    "876245!9!31",
+    "2!1!7368!495!",
+    "4!98!57!2163",
+    "6534!9!1782",
+  ];
+  puzzle.setAttribute("puzzle", rows.join("\n"));
+  document.body.append(puzzle);
+  ```
+:::::
+
+### Initial configuration
+
+- To initialize the puzzle grid, set `puzzle` to the rows separated by newlines.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
 ### Authoring
 
 Set `puzzle` to nine rows separated by line breaks. Each row must describe nine cells. In HTML attributes, use `&#10;` to preserve each line break.
@@ -52,7 +88,7 @@ Digits from `1` to `9` define the solution. Add `!` after a digit to display it 
 
 ```html
 <tp-sudoku
-  puzzle="39465!7!1!8!2&#10;2!85913!4!67&#10;6!718!4!2395&#10;7!2!63!8!95!41!&#10;4!38!5612!79!&#10;159!27483!6!&#10;8674!2!5!913!&#10;9127!38654!&#10;54!3!1!9!6728"
+  puzzle="36!518927!4!&#10;18472!36!59&#10;729!65!43!18&#10;93281!7546!&#10;5!4!1936827!&#10;876245!9!31&#10;2!1!7368!495!&#10;4!98!57!2163&#10;6534!9!1782"
 ></tp-sudoku>
 ```
 
@@ -61,20 +97,31 @@ The same puzzle can also be provided as an ordered or unordered list:
 ```html
 <tp-sudoku>
   <ol>
-    <li>39465!7!1!8!2</li>
-    <li>2!85913!4!67</li>
-    <li>6!718!4!2395</li>
-    <li>7!2!63!8!95!41!</li>
-    <li>4!38!5612!79!</li>
-    <li>159!27483!6!</li>
-    <li>8674!2!5!913!</li>
-    <li>9127!38654!</li>
-    <li>54!3!1!9!6728</li>
+    <li>36!518927!4!</li>
+    <li>18472!36!59</li>
+    <li>729!65!43!18</li>
+    <li>93281!7546!</li>
+    <li>5!4!1936827!</li>
+    <li>876245!9!31</li>
+    <li>2!1!7368!495!</li>
+    <li>4!98!57!2163</li>
+    <li>6534!9!1782</li>
   </ol>
 </tp-sudoku>
 ```
 
 Click an editable square, then enter a digit. The controls let you change entry mode, undo or redo moves, and request assistance.
+
+### Using a grid from another language
+
+The Sudoku module exports the four documented starting grids (Basic, Intermediate, Advanced and Expert) as `sudokuExamples`. Use `readSudokuClues` to turn nine lines of digits, dots or zeros into a matrix. Pass that matrix to `showSudokuBoard` to preview the puzzle. When a solver returns a completed matrix, pass it as the third argument and use `true` as the fourth argument to reveal the solution.
+
+```js
+import { readSudokuClues, showSudokuBoard, sudokuExamples } from "@tp/tp-components/components/sudoku/sudoku.js";
+
+const clues = readSudokuClues(sudokuExamples[0]);
+showSudokuBoard(document.getElementById("board"), clues);
+```
 
 ### Importing
 
@@ -97,7 +144,7 @@ import
   import "/path/to/components/sudoku/sudoku.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/sudoku/sudoku.js";
   ```
@@ -106,36 +153,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Fill the Sudoku grid while respecting its row, column and region constraints.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-sudoku ⭐⭐
-: Try the sudoku puzzle at the difficulty indicated by the stars and use its feedback to refine your answers.
-
-sudoku ⭐⭐⭐
-: Try the sudoku puzzle at the difficulty indicated by the stars and use its feedback to refine your answers.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/sudoku/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -189,6 +208,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
@@ -201,6 +224,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

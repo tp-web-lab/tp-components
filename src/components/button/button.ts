@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -92,6 +92,7 @@ function escapeButtonAttribute(value: string): string {
  * @cssprop [--tp-button-font-size=0.875em] Font size of the button label; size presets also update this value.
  * @cssprop [--tp-button-foreground=var(--tp-neutral-text-on-loud)] Text and icon color of the button or link.
  * @cssprop [--tp-button-outline-background=var(--tp-neutral-fill-softer)] Background color of an enabled outlined button on hover.
+ * @cssprop [--tp-button-outline-foreground=var(--tp-neutral-text-on-soft)] Text color of an enabled outlined button or link on hover. Each variant uses its matching text-on-soft color.
  * @cssprop [--tp-button-padding-block=0.35em] Inner spacing above and below the button content.
  * @cssprop [--tp-button-padding-inline=0.7em] Inner spacing before and after the button content.
  * @cssprop [--tp-button-radius=0.5em] Corner radius of the button or link; pill uses a fully rounded radius.
@@ -102,12 +103,11 @@ function escapeButtonAttribute(value: string): string {
  * @example
  * <tp-button href="/#/components/button/index.md#usage">Read the usage guide</tp-button>
  */
-export class TpButton extends TpBase {
-	/**
-	 * @summary Global style ID.
-	 * @internal
-	 */
-	private static readonly buttonStyleId = "tp-button-styles";
+export class TpButton extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-button-styles",
+		cssText: style,
+	};
 
 	/**
 	 * @summary Reference to the element interactif internal.
@@ -340,7 +340,6 @@ export class TpButton extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpButton.buttonStyleId, style);
 		this.observeLightDomContent();
 		queueMicrotask(() => {
 			if (!this.isConnected) {
@@ -348,7 +347,7 @@ export class TpButton extends TpBase {
 			}
 
 			this.ensureControl();
-			this.updateButton();
+			this.render();
 			this.syncLightDomContent();
 			this.updateHelpSource();
 		});
@@ -368,7 +367,7 @@ export class TpButton extends TpBase {
 	): void {
 		if (this.isConnected && oldValue !== newValue) {
 			this.ensureControl();
-			this.updateButton();
+			this.render();
 			this.syncLightDomContent();
 			this.updateHelpSource();
 		}
@@ -589,7 +588,7 @@ export class TpButton extends TpBase {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private updateButton(): void {
+	protected override render(): void {
 		this.ensureControl();
 		this.setAttribute("variant", this.variant);
 		this.setAttribute("size", this.size);

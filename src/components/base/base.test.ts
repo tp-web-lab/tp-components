@@ -6,7 +6,7 @@ import { required } from "../../test-helpers/required.js";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import baseStyle from "./base.css?inline";
-import { ensureTpBaseStyles, TpBase } from "./base.js";
+import { ensureTpBaseStyles, TpBase, type TpComponentStyle } from "./base.js";
 import resetStyle from "./tp-reset.css?inline";
 import tokenStyle from "./tp-tokens.css?inline";
 import "../icon-button/icon-button.js";
@@ -52,27 +52,10 @@ async function waitForElement<T extends Element>(selector: string): Promise<T> {
  * @internal
  */
 class TpBaseFixture extends TpBase {
-	/**
-	 * Identifiant du style global de fixture.
-	 *
-	 * @summary Identifiant de style de fixture.
-	 * @internal
-	 */
-	private static readonly fixtureStyleId = "tp-base-fixture-styles";
-
-	/**
-	 * Initialise la fixture.
-	 *
-	 * @summary Initialise la fixture de test.
-	 * @internal
-	 */
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle(
-			TpBaseFixture.fixtureStyleId,
-			":where(tp-base-fixture) { display: block; }",
-		);
-	}
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-base-fixture-styles",
+		cssText: ":where(tp-base-fixture) { display: block; }",
+	};
 
 	/**
 	 * Expose `getBooleanAttribute()` pour les tests.
@@ -308,15 +291,34 @@ describe("<tp-base>", () => {
 		expect(fixture?.hasAttribute("data-tp-base-host")).toBe(true);
 	});
 
-	it("ensureGlobalStyle() n’injecte un style de fixture qu’une seule fois", async () => {
-		document.body.innerHTML = `
-      <tp-base-fixture></tp-base-fixture>
-      <tp-base-fixture></tp-base-fixture>
-    `;
-		await flush();
-
-		const styleEls = document.querySelectorAll("#tp-base-fixture-styles");
-		expect(styleEls).toHaveLength(1);
+	it("installe les styles hérités une seule fois par document, dans l’ordre de la cascade", () => {
+		class StyledChild extends TpBaseFixture {
+			protected static override readonly componentStyle: TpComponentStyle = [
+				{ id: "tp-fixture-shared", cssText: "body {color: navy}" },
+				{ id: "tp-fixture-child", cssText: "body {color: teal}" },
+			];
+		}
+		class Leaf extends StyledChild {}
+		customElements.define("tp-style-fixture-leaf", Leaf);
+		const element = new Leaf();
+		const frame = document.createElement("iframe");
+		document.body.append(frame, element, new Leaf());
+		element.remove();
+		document.body.append(element);
+		const frameDocument = required(frame.contentDocument);
+		frameDocument.body.append(element);
+		const selector =
+			"#tp-base-fixture-styles, #tp-fixture-shared, #tp-fixture-child";
+		for (const doc of [document, frameDocument]) {
+			expect(
+				Array.from(doc.head.querySelectorAll(selector), (node) => node.id),
+			).toEqual([
+				"tp-base-fixture-styles",
+				"tp-fixture-shared",
+				"tp-fixture-child",
+			]);
+		}
+		for (const node of document.querySelectorAll(selector)) node.remove();
 	});
 
 	it("lit et écrit correctement les attributs texte", async () => {

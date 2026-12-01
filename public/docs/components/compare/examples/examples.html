@@ -1,13 +1,13 @@
 <tp-html-viewer label="tp-compare" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Move the comparison handle to reveal more of the before or after content.">
       <tp-compare position="50%" before-label="Before" after-label="After" style="height: 12rem;">
         <tp-box slot="before" style="height: 100%; background: var(--tp-neutral-fill-softer); color: var(--tp-neutral-text-on-soft);">Before: the original design</tp-box>
         <tp-box slot="after" style="height: 100%; background: var(--tp-brand-fill-softer); color: var(--tp-brand-text-on-soft);">After: the updated design</tp-box>
       </tp-compare>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/compare/compare.js";

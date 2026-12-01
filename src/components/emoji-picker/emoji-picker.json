@@ -1,7 +1,7 @@
 {
   "tagname": "tp-emoji-picker",
   "classname": "TpEmojiPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Lets readers browse and select Unicode emoji.",
   "examples": [
     {
@@ -49,6 +49,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "selectItem(item: TpEmojiPickerItem): void",
       "inherited": false,
       "description": "Selects the supplied item, updates its preview, requests copying in the chosen format and emits the selection event."
@@ -68,7 +73,18 @@
       "detail": "{ emoji: string; name: string; group: string; subgroup: string; version: string; codepoints: string[]; copy: TpEmojiPickerCopyFormat; value: string | null }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

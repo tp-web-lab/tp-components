@@ -1,7 +1,7 @@
 {
   "tagname": "tp-animation",
   "classname": "TpAnimation",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Animates a target element and provides playback controls.",
   "examples": [
     {
@@ -144,6 +144,11 @@
       "description": "Cancels the current animation, clears its playback reference and emits tp-animation-cancel when an animation existed."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "pause(): void",
       "inherited": false,
       "description": "Pauses the current animation at its current time; does nothing when no animation exists."
@@ -194,7 +199,18 @@
       "detail": "{ in: string; out: string; phase: \"in\" | \"out\" }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

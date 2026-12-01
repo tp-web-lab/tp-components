@@ -147,6 +147,10 @@ function createBody(project: TpJavascriptProject): string {
  *
  * @summary Edits and runs a JavaScript project.
  * @tagname tp-javascript-playground
+ * @cssprop [--tp-javascript-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-javascript-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-javascript-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-javascript-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a JavaScript playground project to load at initialization.
  * @attr {string} src = "" - JSON project or javascript source file to load.

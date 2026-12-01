@@ -18,7 +18,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import "../code-editor/code-editor.js";
 import "../icon/icon.js";
@@ -30,6 +30,7 @@ import style from "./code-comment.css?inline";
  *
  * @summary Associates an ordered annotation list with numbered comments in a code editor.
  * @tagname tp-code-comment
+ * @cssprop [--tp-code-comment-marker-size=1.25em] Size of a numbered comment marker.
  * @attr {string} for = "" - Exact ID, without #, of the tp-code-editor to annotate.
  * @attr {boolean} open = false - Show the explanation list; code markers and tooltips remain available when absent.
  * @accessibility Preserves the ordered-list semantics and names each code marker by its number.
@@ -49,7 +50,12 @@ import style from "./code-comment.css?inline";
  *   </ol>
  * </tp-code-comment>
  */
-export class TpCodeComment extends TpBase {
+export class TpCodeComment extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-code-comment-style",
+		cssText: style,
+	};
+
 	/** Editor currently receiving this list's marker numbers. */
 	private target: TpCodeEditor | null = null;
 	/** Original ordered-list entries, never cloned or replaced. */
@@ -59,10 +65,10 @@ export class TpCodeComment extends TpBase {
 	/** Inline configuration warning; never inserted into the author list. */
 	private status: HTMLElement | null = null;
 	/** Tracks late editor insertion, ID changes and list edits without reacting to icon rendering. */
-	private readonly observer = new MutationObserver(() => this.sync());
+	private readonly observer = new MutationObserver(() => this.render());
 	/** Attributes affecting the editor association. */
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "for"];
+		return [...TpRenderable.observedAttributes, "for"];
 	}
 	/** Exact editor ID; this is not a CSS selector. */
 	public get htmlFor(): string {
@@ -83,8 +89,7 @@ export class TpCodeComment extends TpBase {
 	/** Installs shared styles and watches for declarative content and target changes. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-code-comment-style", style);
-		this.sync(true);
+		this.render(true);
 		this.observer.observe(this.ownerDocument.documentElement, {
 			childList: true,
 			subtree: true,
@@ -100,7 +105,7 @@ export class TpCodeComment extends TpBase {
 	): void {
 		super.attributeChangedCallback(name, oldValue, newValue);
 		if (name === "for" && oldValue !== newValue && this.isConnected)
-			this.sync(true);
+			this.render(true);
 	}
 	/** Releases only this list's editor decorations and restores the author list. */
 	public disconnectedCallback(): void {
@@ -114,7 +119,7 @@ export class TpCodeComment extends TpBase {
 		this.status = null;
 	}
 	/** Resolves a possibly late editor and synchronizes only when entry identities change. */
-	private sync(force = false): void {
+	protected override render(force = false): void {
 		const candidate = this.htmlFor
 			? this.ownerDocument.getElementById(this.htmlFor)
 			: null;
@@ -151,7 +156,7 @@ export class TpCodeComment extends TpBase {
 				icon = document.createElement("tp-icon");
 				icon.setAttribute("data-code-comment-number", "");
 				icon.setAttribute("library", "numbers");
-				icon.setAttribute("size", "1.25em");
+				icon.setAttribute("size", "var(--tp-code-comment-marker-size)");
 				icon.setAttribute("aria-hidden", "true");
 				this.icons.set(item, icon);
 				item.prepend(icon);

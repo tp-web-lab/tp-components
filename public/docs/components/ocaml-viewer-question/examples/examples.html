@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-ocaml-viewer-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit double, then submit to run the three OCaml assertions.">
       <tp-ocaml-viewer-question open src="/docs/components/ocaml-playground/examples/double.ml">
         <dl>
           <dt>Title</dt><dd>Double a number</dd>
@@ -11,7 +11,7 @@
       </tp-ocaml-viewer-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/ocaml/ocaml.js";
       import "/components/ocaml-viewer/ocaml-viewer.js";
@@ -70,7 +70,7 @@
       </script>
     </div>
 
-    <div role="example" label="Passing solution">
+    <div role="example" label="Passing solution" data-description="Submit the completed function to see three passing assertions. Modify it to compare with an incorrect answer.">
       <tp-ocaml-viewer-question open src="/docs/components/ocaml-playground/examples/double-solved.ml" test="/docs/components/ocaml-playground/examples/double.test.ml">
         <dl>
           <dt>Title</dt><dd>Double a number</dd>
@@ -80,7 +80,7 @@
       </tp-ocaml-viewer-question>
     </div>
 
-    <div role="example" label="Explicit Feedback file">
+    <div role="example" label="Explicit Feedback file" data-description="Edit the program supplied in an inline script; the Feedback field explicitly names its test file, without src or a test attribute. Submit the initial program, correct double in the editor and submit again to compare failing and passing results.">
       <tp-ocaml-viewer-question open>
         <script type="tp/ocaml">
           let double x = x + 1;;

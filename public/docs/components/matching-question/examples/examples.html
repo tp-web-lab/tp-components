@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-matching-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Associate the English expressions with their French translations, then submit to check the answer. Try an incorrect response, correct it and compare the feedback; Reset clears and reshuffles the lists.">
       <tp-matching-question>
         <dl>
           <dt>Title</dt><dd>English and French</dd>
@@ -15,7 +15,7 @@
       </tp-matching-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/matching/matching.js";
       import "/components/matching-question/matching-question.js";
@@ -112,7 +112,7 @@
       </script>
     </div>
 
-    <div role="example" label="Rich content">
+    <div role="example" label="Rich content" data-description="Identify the flag, sound and video, associate each with its description and submit your answer. Media controls remain independent of association controls.">
       <tp-matching-question>
         <dl>
           <dt>Title</dt><dd>Identify the media</dd>
@@ -129,11 +129,11 @@
       </tp-matching-question>
     </div>
 
-    <div role="example" label="External definition">
+    <div role="example" label="External definition" data-description="Complete an animal-translation question loaded from a local JSON file. Submit to check the pairs and open the Solution tab to compare your answer.">
       <tp-matching-question src="/docs/components/matching-question/examples/translations.json"></tp-matching-question>
     </div>
 
-    <div role="example" label="Irregular verbs">
+    <div role="example" label="Irregular verbs" data-description="Associate each base form with its past simple, past participle and French translation across four headed columns. Complete or revise a group one member at a time.">
       <tp-matching-question>
       <dl>
        <dt>Title</dt><dd>Irregular verbs</dd>
@@ -150,7 +150,7 @@
       </tp-matching-question>
     </div>
 
-    <div role="example" label="Header list">
+    <div role="example" label="Header list" data-description="Use the first list as English and French column headings. Match the three expressions; headings remain fixed and do not count as answers.">
       <tp-matching-question heading="">
       <dl><dt>Prompt</dt><dd>Match each expression with its translation.</dd><dt>Form</dt><dd>
       <ul><li>English</li><li>French</li></ul>

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-fullscreen",
   "classname": "TpFullscreen",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Switches content between fullscreen and its normal display.",
   "examples": [
     {
@@ -49,6 +49,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "toggleFullscreen(): Promise<void>",
       "inherited": false,
       "description": "Enters or leaves fullscreen for the configured target."
@@ -57,11 +62,23 @@
   "events": [
     {
       "name": "tp-fullscreen-change",
+      "emitted": true,
       "description": "Emitted when the fullscreen state of the controlled target changes.",
       "detail": "{ fullscreen: boolean; anchor: string; target: HTMLElement }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

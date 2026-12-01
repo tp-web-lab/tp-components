@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="graph-geometry" library="components" size="1.25em"></tp-icon> Geometry
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-graph-geometry>` element creates interactive geometric constructions whose dependent objects follow changes to their defining objects.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-graph-geometry></tp-graph-geometry>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,117 @@ The custom `<tp-graph-geometry>` element creates interactive geometric construct
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-graph-geometry></tp-graph-geometry>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: ```html
+  <tp-graph-geometry>
+    <script type="tp/geometry">
+      point O = (0, 0)
+      circle c = circle(O, 5)
+    </script>
+  </tp-graph-geometry>
+  ```
+
+  The component also accepts `tp/graph-geometry` and `tp/tp-graph-geometry`.
+
+external file
+: ```html
+  <tp-graph-geometry src="/docs/components/graph-geometry/examples/circle.geometry"></tp-graph-geometry>
+  ```
+
+Javascript API
+: ```js
+  import "/components/graph-geometry/graph-geometry.js";
+
+  const component = document.createElement("tp-graph-geometry");
+  component.setAttribute("src", "/docs/components/graph-geometry/examples/circle.geometry");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To offer direct midpoint, perpendicular, parallel, perpendicular bisector, angle bisector, tangent, polygon and transformation tools, add the boolean `built-in` attribute.
+- To show the drawing canvas and tools without the object list, add the boolean `canvas-only` attribute.
+- To show a light grid without axes or graduations, add the boolean `grid` attribute.
+- To title the drawing, set `label` to the title text.
+- To prevent changes to the construction, add the boolean `readonly` attribute.
+- To load a file of construction commands, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To open the inline name field for the selected object, press <kbd>F2</kbd> on the drawing.
+- To remove the selected object and its dependent constructions as one undoable action (except in readonly mode), press <kbd>Delete</kbd>.
+- To finish a pending irregular polygon with at least three vertices, press <kbd>Enter</kbd> on the drawing.
+- To cancel the pending selection, discard uncommitted polygon vertices and return to Move, press <kbd>Escape</kbd> on the drawing.
+- To select Move, press <kbd>V</kbd>.
+- To select Pan view, press <kbd>H</kbd>.
+- To select Point, press <kbd>P</kbd>.
+- To select Point on object, press <kbd>Shift</kbd>+<kbd>P</kbd>.
+- To select Segment, press <kbd>S</kbd>.
+- To select Line, press <kbd>L</kbd>.
+- To select Segment · length, press <kbd>Shift</kbd>+<kbd>S</kbd>.
+- To select Ray, press <kbd>R</kbd>.
+- To select Vector, press <kbd>W</kbd>.
+- To select Angular sector, press <kbd>E</kbd>.
+- To select Comment, press <kbd>T</kbd>.
+- To select Measure length, press <kbd>D</kbd>.
+- To select Measure area, press <kbd>A</kbd>.
+- To select Measure angle, press <kbd>Shift</kbd>+<kbd>A</kbd>.
+- To select Circle · radius, press <kbd>C</kbd>.
+- To select Circle · through point, press <kbd>Shift</kbd>+<kbd>C</kbd>.
+- To select Arc, press <kbd>B</kbd>.
+- To select Intersection, press <kbd>I</kbd>.
+- To select Midpoint (requires `built-in`), press <kbd>M</kbd>.
+- To select Perpendicular (requires `built-in`), press <kbd>Shift</kbd>+<kbd>L</kbd>.
+- To select Parallel (requires `built-in`), press <kbd>J</kbd>.
+- To select Perpendicular bisector · direct (requires `built-in`), press <kbd>Shift</kbd>+<kbd>M</kbd>.
+- To select Angle bisector (requires `built-in`), press <kbd>Shift</kbd>+<kbd>B</kbd>.
+- To select Tangents (requires `built-in`), press <kbd>Shift</kbd>+<kbd>T</kbd>.
+- To select Polygon (requires `built-in`), press <kbd>N</kbd>.
+- To select Regular polygon (requires `built-in`), press <kbd>Shift</kbd>+<kbd>N</kbd>.
+- To select Axial symmetry (requires `built-in`), press <kbd>X</kbd>.
+- To select Central symmetry (requires `built-in`), press <kbd>Shift</kbd>+<kbd>X</kbd>.
+- To select Homothety (requires `built-in`), press <kbd>K</kbd>.
+- To select Rotation (requires `built-in`), press <kbd>Shift</kbd>+<kbd>R</kbd>.
+- To select Translation (requires `built-in`), press <kbd>Shift</kbd>+<kbd>W</kbd>.
+- To apply the new name, press <kbd>Enter</kbd> in the inline name field.
+- To cancel renaming, press <kbd>Escape</kbd> in the inline name field.
+- To toggle the action palette, press <kbd>F1</kbd> outside the source editor.
+- To toggle the enlarged drawing, press <kbd>Z</kbd>.
+- To close the enlarged drawing, press <kbd>Escape</kbd> in the enlarged view.
+- To undo a construction change, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo a construction change, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.
+- To move the selection or pan the view when nothing is selected, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> in canvas-only mode.
+- To pan by 40 drawing pixels or move the selected object according to the active tool, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> on the drawing.
+- To pan by 8 drawing pixels or move a point by 0.02 units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>/<kbd>Shift</kbd>+<kbd>ArrowUp</kbd>/<kbd>Shift</kbd>+<kbd>ArrowRight</kbd>/<kbd>Shift</kbd>+<kbd>ArrowDown</kbd> on the drawing.
+- To zoom out, press <kbd>-</kbd> on the drawing.
+- To zoom in, press <kbd>+</kbd> on the drawing.
+- To fit the drawing, press <kbd>F</kbd> on the drawing.
+- To toggle the grid, press <kbd>G</kbd> on the drawing.
+- To zoom in on the drawing, press <kbd>=</kbd>.
+- To toggle the toolbar while editing Construction source, press <kbd>F1</kbd>.
+- To focus the first action in the open palette, press <kbd>Home</kbd>.
+- To focus the last action in the open palette, press <kbd>End</kbd>.
+- To navigate the open action palette, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd>.
+- To choose the focused action in the palette, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Shared points, vectors and title
 
@@ -68,7 +165,7 @@ Use `src` to load a UTF-8 text file containing these same commands (without an H
 <tp-graph-geometry src="/docs/components/graph-geometry/examples/circle.geometry"></tp-graph-geometry>
 ```
 
-A nonempty `src` takes precedence over inline content at initialization. Relative URLs resolve against the document base URL. Changing `src` loads a new construction and fits the view; removing or clearing it cancels a pending load and keeps the current figure. Successful loads can be undone. HTTP, network and syntax errors are announced and emit `tp-geometry-error`; the last valid figure remains intact. Files served from another origin require CORS permission. File contents are parsed as construction commands, never executed as JavaScript.
+A nonempty `src` takes precedence over inline content at initialization. Relative URLs resolve against the containing source document. Changing `src` loads a new construction and fits the view; removing or clearing it cancels a pending load and keeps the current figure. Successful loads can be undone. HTTP, network and syntax errors are announced and emit `tp-graph-geometry-error`; the last valid figure remains intact. Files served from another origin require CORS permission. File contents are parsed as construction commands, never executed as JavaScript.
 
 Angles in source accept `deg` (degrees), `rad` (radians), `grad` (gradians) and `turn` (turns). **An angle without a unit now means radians**: `angle=1.5707963267948966`, `angle=1.5707963267948966rad`, `angle=90deg`, `angle=100grad` and `angle=0.25turn` are equivalent. This applies to attached points, arcs, sectors and rotations. Older unitless angles interpreted as degrees must add `deg`. Interface fields and normalized source remain in degrees; expressions such as `pi/2` are not supported.
 
@@ -282,7 +379,7 @@ import
   import "/path/to/components/graph-geometry/graph-geometry.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/graph-geometry/graph-geometry.js";
   ```
@@ -291,66 +388,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Drag A or B and observe the arcs, intersections and perpendicular bisector follow the segment.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Attached points
-: Move the centre O and slide P around its circle or Q along its line. The fixed-radius circle and attached points keep their construction relationships.
-
-Arc only
-: Inspect a single visible arc with its circle hidden, then drag the centre to move the arc.
-
-From a file
-: Load a construction from a local text file, then move O or slide P along the circle. The file uses the same commands as the construction editor.
-
-Ruler primitives
-: Move A or B to compare a free segment with a fixed-length segment, a ray and a vector. The sector and comment follow their supports; use the toolbar to add another construction.
-
-Direct constructions
-: Use the extra built-in tools to add midpoints, perpendiculars, parallels, bisectors and tangents. Drag P inside and outside the circle to see its tangents disappear and reappear.
-
-Styles and export
-: Select an object in Move mode and change its stroke style or library color. Reveal the hidden circle from the object list, then use Save image to export the current view as SVG, PNG or WebP.
-
-Polygons
-: Move the defining points to reshape the irregular polygon or resize and rotate the regular pentagon. Use the built-in polygon tools to create more figures, then change their color and export the light fills with their outlines.
-
-Transformations
-: Move the source triangle points, the centre or the translation vector endpoint and observe the five dependent images. Use the built-in transformation tools to add another image, then edit its color independently.
-
-Transform in place
-: Choose Transform the object, select Rotation, then the circle c and centre O. The circle keeps its name and its attached point Q follows; Undo restores the original construction. Switch to Create a copy to compare both modes.
-
-Measurements
-: Drag A, B or C to update the length and marked angles: the right-angle square becomes an arc with its value when the sides are no longer perpendicular. Change the circle radius in Construction source to update its area. In Move mode, drag the measurement labels apart or select them and use the arrow keys. Use the three standard measurement tools to add distances, perimeters and areas without enabling built-in.
-
-Interactive figure
-: Drag O or slide P around its circle in canvas-only mode. Scroll to pan and use the corner theme switcher to change only this figure.
-
-Shared points and vectors
-: Open the source, change point A and press Play. The vector follows its endpoints; the same title, point and vector declarations work in both components.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/graph-geometry/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -363,6 +402,10 @@ All tp-components and external tools used by this component are loaded automatic
 <!--
 @tp-dependency tp-base
 @summary Shared base class for tp-* components.
+-->
+<!--
+@tp-dependency tp-button
+@summary Button component that supports native button and link rendering.
 -->
 <!--
 @tp-dependency tp-button-group
@@ -385,6 +428,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Dropdown menu component.
 -->
 <!--
+@tp-dependency tp-icon
+@summary SVG icon component with inline, URL, and registry sources.
+-->
+<!--
 @tp-dependency tp-icon-button
 @summary Accessible icon button component.
 -->
@@ -404,18 +451,25 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-button-group>`](#/components/button-group/index.md) : Button group component for organizing multiple buttons.
 - [`<tp-callout>`](#/components/callout/index.md) : Callout component for highlighted contextual content.
 - [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
+- [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-radio-list>`](#/components/radio-list/index.md) : Transforms a list into a group of radio buttons.
 - [`<tp-save-image>`](#/components/save-image/index.md) : Downloads an anchored image as SVG, PNG or WebP.
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

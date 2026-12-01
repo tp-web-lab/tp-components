@@ -1,7 +1,7 @@
 <!-- tp-i18n: source="index.md" hash="b5e0e3416f12db9c" from="en" to="fr" provider="openai" model="gpt-4.1-mini" -->
 # Callout
 
-<tp-toc position="end" open expand-all></tp-toc>
+<tp-toc position="end" expand-all></tp-toc>
 
 L'élément HTML personnalisé `<tp-callout>` met en valeur son contenu de différentes manières.
 

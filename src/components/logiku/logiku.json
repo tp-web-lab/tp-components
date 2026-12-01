@@ -1,0 +1,162 @@
+{
+  "tagname": "tp-logiku",
+  "classname": "TpLogiku",
+  "superclass": "TpRenderable",
+  "description": "Places suspects and a victim on a furnished floor plan using witness clues.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-logiku>\n  <dl>\n    <dt>Zones</dt>\n    <dd>\n      <dl>\n        <dt>Study</dt>\n        <dd>a1a2c2c1</dd>\n        <dt>Gallery</dt>\n        <dd>a3c3</dd>\n      </dl>\n    </dd>\n    <dt>Permitted</dt>\n    <dd>\n      <dl>\n        <dt>Armchair</dt>\n        <dd>a1</dd>\n        <dt>Rug</dt>\n        <dd>b2</dd>\n      </dl>\n    </dd>\n    <dt>Blocked</dt>\n    <dd>\n      <dl>\n        <dt>Plant</dt>\n        <dd>a2</dd>\n        <dt>Table</dt>\n        <dd>b3</dd>\n      </dl>\n    </dd>\n    <dt>Clues</dt>\n    <dd>\n      <dl>\n        <dt>A</dt>\n        <dd>I was sitting in the armchair.</dd>\n        <dt>B</dt>\n        <dd>I was in the gallery.</dd>\n      </dl>\n    </dd>\n    <dt>Openings</dt>\n    <dd>\n      <dl>\n        <dt>Door</dt>\n        <dd>b2:E</dd>\n        <dt>Window</dt>\n        <dd>a1:N</dd>\n      </dl>\n    </dd>\n    <dt>Solution</dt>\n    <dd>\n      <ul>\n        <li>a1</li>\n        <li>c3</li>\n        <li>b2</li>\n      </ul>\n    </dd>\n  </dl>\n</tp-logiku>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "all-rooms",
+      "description": "Requires an occupant in each room when using legacy positional lists.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "place(id: string, coord: string): boolean",
+      "inherited": false,
+      "description": "Places or moves one person onto an available tile. Pass an empty ID to erase."
+    },
+    {
+      "name": "redo(): void",
+      "inherited": false,
+      "description": "Restores the next undone placement or candidate change."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": false,
+      "description": "Clears placements and notes and resets the game clock."
+    },
+    {
+      "name": "undo(): void",
+      "inherited": false,
+      "description": "Reverses the last placement or candidate change."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-logiku-cell-size",
+      "default": "4em",
+      "description": "Preferred side length of a floor tile."
+    },
+    {
+      "name": "--tp-logiku-clock-size",
+      "default": "0.85rem",
+      "description": "Game clock size."
+    },
+    {
+      "name": "--tp-logiku-clue-icon-size",
+      "default": "1.5em",
+      "description": "Character icon size in the clue list."
+    },
+    {
+      "name": "--tp-logiku-columns",
+      "default": "unset",
+      "description": "Controls the columns."
+    },
+    {
+      "name": "--tp-logiku-game-icon-size",
+      "default": "2em",
+      "description": "Game header icon size."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-checkbox-list",
+      "summary": "Transforms a list into a group of checkboxes."
+    },
+    {
+      "name": "tp-chronometer",
+      "summary": "Chronometer component with play, pause and stop controls."
+    },
+    {
+      "name": "tp-color",
+      "summary": "Brand color preset controller scoped to the containing element."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-theme",
+      "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [],
+  "userHelp": {
+    "displayName": "Logiku",
+    "introduction": "The custom `<tp-logiku>` element displays a room-based detective puzzle in which players place suspects and identify the murderer.",
+    "interactions": "The header shows the game icon and name on the left. Rounded controls appear on the right, in this order: Reset, Undo, Redo, Help, chronometer, Color, Theme and Fullscreen.\n\n#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"refresh\"} Reset (header or notes grid) | Clears placements and notes and resets the timer. |\n| :tp-icon:{name=\"undo\"} Undo (header or notes grid) | Takes back the last move. |\n| :tp-icon:{name=\"redo\"} Redo (header or notes grid) | Replays the next undone move. Disabled when there is no recorded continuation. |\n| :tp-icon:{name=\"help\"} Help | Opens the assistance menu. Placement hints require an authored solution. |\n| Help → Show all incorrect placements | Marks misplaced people on both grids. |\n| Help → Clear incorrect placements | Removes misplaced people in one undoable move. |\n| Help → Reveal the selected tile | Select a tile in either grid first. Reveals its occupant or tells you it should be empty. Removes conflicting placements. |\n| Help → Show the solution | Places everyone, clears candidate notes and identifies the murderer. Undo restores the previous state. |\n| Help → Rules of the game | Opens a drawer with the rules of this game. |\n| Chronometer | Displays elapsed play time; starts with play and pauses on completion. Reset clears it. |\n| :tp-icon:{name=\"palette-swatch\"} Color | Changes the brand color of this game only. |\n| :tp-icon:{name=\"sun\"} :tp-icon:{name=\"moon\"} Theme | Changes the light, dark or automatic theme of this game only. |\n| :tp-icon:{name=\"fullscreen\"} :tp-icon:{name=\"fullscreen-exit\"} Fullscreen | Enters or leaves fullscreen for this game. |\n| Clues and assertions | Check or uncheck each statement as you verify it. Reset clears the checklist. |\n| Notes grid | Open or close the blank floor plan. Click to focus a cell and highlight its row and column. Type a letter to enter it. |\n| <!-- button --> Game / Note | Switch the notes grid between placing people and toggling candidate letters. Confirmed placements cross out the other cells in the same row and column. |\n| Click an available official board tile | Outline the selected tile for keyboard entry. The outline follows arrow-key navigation. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>A</kbd> through <kbd>L</kbd>, <kbd>V</kbd> | Place the named person in Game or toggle a candidate in Note. A new Game letter replaces the occupant on both grids. |\n| <kbd>Backspace</kbd> / <kbd>Delete</kbd> | Erase the person in Game or clear the candidates in Note. |\n| <kbd>↑</kbd> / <kbd>↓</kbd> / <kbd>←</kbd> / <kbd>→</kbd> | Move within either grid. Skip cells blocked by furniture and wrap to the opposite end of the same row or column. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Arrow keys",
+        "description": "Move to the next available cell, wrapping within the row or column in either grid."
+      },
+      {
+        "key": "A–L/V",
+        "description": "Place the corresponding person on the focused tile."
+      },
+      {
+        "key": "Backspace/Delete",
+        "description": "Clear the focused tile."
+      }
+    ]
+  }
+}

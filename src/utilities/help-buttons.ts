@@ -159,7 +159,7 @@ export function createHelpButtonTable(
 				: library;
 			if (iconLibrary) glyph.setAttribute("library", iconLibrary);
 			glyph.setAttribute("aria-hidden", "true");
-			glyph.setAttribute("size", "2em");
+			glyph.setAttribute("size", "var(--tp-component-viewer-help-icon-size)");
 			button.append(glyph, " ");
 		}
 		button.append(doc.createTextNode(label));

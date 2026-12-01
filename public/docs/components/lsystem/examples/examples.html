@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-lsystem" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the Koch curve produced by an internal definition. Reset to the initial segment, then use Step or Play to observe successive rewriting iterations; save the current drawing with Save image.">
       <tp-lsystem label="Koch curve">
         <script type="tp/lsystem">
           axiom: F
@@ -11,7 +11,7 @@
       </tp-lsystem>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/lsystem/lsystem.js";
 
@@ -32,11 +32,11 @@
       </script>
     </div>
 
-    <div role="example" label="Branching tree">
+    <div role="example" label="Branching tree" data-description="Load a branching tree from a local definition file. Reset, then play its four iterations to observe how saved turtle positions create branches.">
       <tp-lsystem src="/docs/components/lsystem/examples/tree.lsys" label="Branching tree"></tp-lsystem>
     </div>
 
-    <div role="example" label="Preset gallery">
+    <div role="example" label="Preset gallery" data-description="Compare a fern, a dragon curve and a Sierpinski triangle. Each drawing has independent playback controls and can be exported separately.">
       <tp-grid min-width="16rem"><tp-lsystem preset="barnsley-fern" label="Barnsley fern"></tp-lsystem><tp-lsystem preset="dragon-curve" label="Dragon curve"></tp-lsystem><tp-lsystem preset="sierpinski-triangle" label="Sierpinski triangle"></tp-lsystem></tp-grid>
     </div>
   </template>

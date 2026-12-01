@@ -156,7 +156,7 @@ export async function initializeAttributes(config) {
 		const setting = config.settings.find(
 			(item) => item.name === control.dataset.setting,
 		);
-		control.addEventListener("tp-clear", (event) => {
+		control.addEventListener("tp-textfield-clear", (event) => {
 			if (event.target !== control || control.localName !== "tp-textfield")
 				return;
 			control.value = "";

@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="scheme-tracer" library="components" size="1.25em"></tp-icon> Scheme tracer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-scheme-tracer>` element records and replays Scheme execution with variables, call frames and object references.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/recursion.scm"></tp-scheme-tracer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -34,16 +20,66 @@ The custom `<tp-scheme-tracer>` element records and replays Scheme execution wit
 
 ### Initial content
 
-Use `src` for a Scheme file, `value` for source text, or an inline `<script type="tp/scheme">`. Sources are dedented and loaded without execution. `trace` takes precedence and opens a saved JSON recording. `filename` overrides the name displayed in the toolbar.
+::::: tp-tabs
+no content
+: ```html
+  <tp-scheme-tracer></tp-scheme-tracer>
+  ```
 
-```html
-<tp-scheme-tracer>
-  <script type="tp/scheme">
-    (define (square x) (* x x))
-    (square 7)
-  </script>
-</tp-scheme-tracer>
-```
+value attribute
+: ```html
+  <tp-scheme-tracer value="(+ 40 2)"></tp-scheme-tracer>
+  ```
+
+  Loading source initializes the editor without executing the program.
+
+internal script
+: ```html
+  <tp-scheme-tracer>
+    <script type="tp/scheme">
+      (+ 40 2)
+    </script>
+  </tp-scheme-tracer>
+  ```
+
+  Common indentation is removed from the inline source.
+
+  The component also accepts `tp/scheme-tracer` and `tp/tp-scheme-tracer`.
+
+external file
+: ```html
+  <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/closures.scm"></tp-scheme-tracer>
+  ```
+
+  Set `trace` to load a saved JSON recording in place of the source program.
+
+Javascript API
+: ```js
+  import "/components/scheme-tracer/scheme-tracer.js";
+
+  const component = document.createElement("tp-scheme-tracer");
+  component.setAttribute("src", "/docs/components/scheme-tracer/examples/recursion.scm");
+  document.body.append(component);
+  ```
+:::::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To supply the initial query, set `query` to the query text.
+- To load a Scheme program, set `src` to its URL.
+- To replay a saved recording, set `trace` to the URL of its JSON trace.
+- To supply Scheme source inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Recording and navigation
 
@@ -136,7 +172,7 @@ import
   import "/path/to/components/scheme-tracer/scheme-tracer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/scheme-tracer/scheme-tracer.js";
   ```
@@ -145,63 +181,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Record factorial(5), inspect its five call frames and follow return values up to 120.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Subexpressions on one line
-: Record execution and use Next and Previous to follow the two additions and their multiplication on one line. Setting x to its existing value adds no visible state change: these identical internal snapshots are grouped; the final output is 30, including after saving and reloading the trace.
-
-Tail recursion
-: Record sum-iter with 50 iterations. The result is 1275, and tail calls replace the active frame instead of growing the call stack.
-
-Independent closures
-: Follow the separate count bindings captured by first and second. set! updates their retained environments; the output is 1, 2 and 11.
-
-Shared pairs and mutation
-: Compare shared and independent lists. set-car! changes both references to shared, while the separately constructed lists remain unchanged.
-
-Cyclic pair
-: Follow the cdr arrow back to the same pair after set-cdr!. set-car! updates that same object through the cycle.
-
-Vectors and aliases
-: Inspect the shared vector and its alias. vector-set! changes element 1 to 99 without creating a new vector.
-
-Higher-order procedures
-: Step through map callbacks, first with square and then with a lambda capturing factor. The results are (1 4 9 16) and (3 6 9).
-
-Error and call stack
-: Pass a number to car. Inspect the error, its source line and the active first-item call; previous steps remain available.
-
-Replay a saved trace
-: Replay factorial from JSON without loading LIPS or executing Scheme. Save trace and Load trace save and reopen the complete recording.
-
-Nested calls and a separate query
-: Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.
-
-Constant expressions and intermediate values
-: Record execution and use Next to follow the highlighted operations and their Expression value until the result is 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running the program again.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/scheme-tracer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

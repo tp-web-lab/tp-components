@@ -1,7 +1,7 @@
 {
   "tagname": "tp-prose-editor",
   "classname": "TpProseEditor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Edits rich text with formatting, lists, tables and embedded media.",
   "examples": [
     {
@@ -142,6 +142,11 @@
       "name": "getMarkup(language: MarkupBlockLanguage = \"html\"): Promise<string>",
       "inherited": false,
       "description": "Converts the document to one of the five markup languages, preferring native syntax."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "insertDefinitionListCommand(): void",
@@ -399,7 +404,28 @@
       "detail": "{ value: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-icon-size",
+      "default": "1em",
+      "description": "Size of the icon inside the control."
+    },
+    {
+      "name": "--tp-prose-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-asciidoc",

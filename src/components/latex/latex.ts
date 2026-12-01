@@ -1,7 +1,9 @@
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import {
 	expandMarkupIncludes,
 	extractMarkupIncludes,
 } from "../../utilities/markup-includes.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/latex
  * @summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
@@ -49,10 +51,6 @@ import {
  */
 // tp-docgen:dependencies:end
 
-/**
- * @credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
- * @summary LaTeX.js conversion and patched TikZJax assets.
- */
 import { renderLatexToFragment } from "@tp/tp-latex";
 import { dedent } from "../../utilities/code.js";
 import {
@@ -64,7 +62,7 @@ import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../math/math.js";
 import "../theorem/theorem.js";
 import "../ref/ref.js";
@@ -79,6 +77,7 @@ import style from "./latex.css?inline";
  *
  * @summary Renders LaTeX documents, mathematical formulas and TikZ drawings.
  * @tagname tp-latex
+ * @cssprop [--tp-latex-listing-tab-size=2] Width of a tab character in a LaTeX code listing, measured in spaces.
  * @attr {string} src = "" - URL of a LaTeX document; takes precedence over value and inline source.
  * @attr {string} value = "" - LaTeX source; takes precedence over inline source when present.
  *  @event tp-latex-rendered Emitted after document conversion. Nested formulas and figures may still be rendering.
@@ -90,7 +89,12 @@ import style from "./latex.css?inline";
  * <tp-latex><script type="tp/latex">\section{A first document}
  * The area of a circle is $A=\pi r^2$.</script></tp-latex>
  */
-export class TpLatex extends TpBase {
+export class TpLatex extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-latex-styles",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["src", "value"];
 	}
@@ -113,13 +117,13 @@ export class TpLatex extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.snapshot ??= dedent(
-			this.querySelector('script[type="tp/latex"]')?.textContent ??
+			this.querySelector(componentScriptSelector(this, "tp/latex"))
+				?.textContent ??
 				this.textContent ??
 				"",
 		);
 		this.output.className = "tp-latex-output";
 		this.output.setAttribute("data-tp-reference-scope", "");
-		this.ensureGlobalStyle("tp-latex-styles", style);
 		this.replaceChildren(this.output);
 		void this.render();
 	}
@@ -130,7 +134,7 @@ export class TpLatex extends TpBase {
 		this.revision++;
 		this.request?.abort();
 	}
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const revision = ++this.revision;
 		this.request?.abort();
 		this.request = new AbortController();
@@ -140,7 +144,9 @@ export class TpLatex extends TpBase {
 			let source = this.value;
 			if (this.src.trim()) {
 				const url = resolveComponentSourceUrl(this, this.src);
-				const response = await fetch(url, { signal: this.request.signal });
+				const response = await fetchSourceFile(url, {
+					signal: this.request.signal,
+				});
 				if (!response.ok)
 					throw new Error(`Unable to load LaTeX (${response.status}).`);
 				source = await response.text();

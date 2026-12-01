@@ -1,7 +1,7 @@
 {
   "tagname": "tp-inline",
   "classname": "TpInline",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Arranges content side by side in a single row.",
   "examples": [
     {
@@ -47,9 +47,25 @@
       "default": "false"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-inline-gap",
       "default": "0.5rem",

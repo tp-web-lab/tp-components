@@ -43,7 +43,7 @@ test('text-to-speech dependencies stay synchronized with imports in source, JSON
   assert.match(output, /up to date/);
   assert.deepEqual(paths.map(path => readFileSync(path, 'utf8')), before);
   const manifest = JSON.parse(before[1]);
-  for (const tag of ['tp-base', 'tp-button-group', 'tp-dropdown', 'tp-icon-button']) {
+  for (const tag of ['tp-base', 'tp-button', 'tp-button-group', 'tp-dropdown', 'tp-icon-button']) {
     assert.ok(manifest.dependencies.some(dependency => dependency.name === tag));
     assert.ok(before[0].includes(`@tp-dependency ${tag}`));
     assert.ok(before[2].includes(`@tp-dependency ${tag}`));
@@ -76,12 +76,16 @@ export { value } from '../exported/exported.js';
 import { helper } from '../../utilities/helper.js';
 // import '../example/example.js';
 const example = "import '../example/example.js'";
-const load = () => import('../lazy/lazy.js');
+const load = () => import('../eager/eager.js');
 ` : '';
       writeFileSync(join(dir, `${name}.ts`), `${imports}\nclass Component {}\ncustomElements.define('tp-${name}', Component);\n`);
       writeFileSync(join(dir, `${name}.json`), JSON.stringify({tagname:`tp-${name}`,classname:'Component'}));
     }
-    writeFileSync(join(root, 'src/utilities/helper.ts'), "import '../components/shared/shared.js'; export const helper = 1;");
+    writeFileSync(join(root, 'src/utilities/helper.js'), "import '../components/shared/shared'; export const helper = () => import('../components/lazy/lazy.js');");
+    const demo = join(root, 'public/docs/components/owner/demo');
+    mkdirSync(demo, { recursive: true });
+    writeFileSync(join(demo, 'index.md'), 'Example with <tp-owner>.');
+    writeFileSync(join(root, 'public/docs/components/owner/index.md'), '# tp-owner\n');
     const script = join(root, 'scripts/sync-component-dependencies.mjs');
     execFileSync(process.execPath, [script], {encoding:'utf8'});
     const path = join(root, 'src/components/owner/owner.json');
@@ -89,6 +93,8 @@ const load = () => import('../lazy/lazy.js');
     assert.deepEqual(JSON.parse(before).dependencies.map(item => item.name), ['tp-eager', 'tp-exported', 'tp-shared']);
     execFileSync(process.execPath, [script, '--check'], {encoding:'utf8'});
     assert.equal(readFileSync(path, 'utf8'), before);
+    assert.equal(readFileSync(join(demo, 'index.md'), 'utf8'), 'Example with <tp-owner>.');
+    assert.match(readFileSync(join(root, 'public/docs/components/owner/index.md'), 'utf8'), /\| Loaded on demand \| Role \|\n\| --- \| --- \|\n\| `<tp-lazy>` \|/);
   } finally { rmSync(root, {recursive:true, force:true}); }
 });
 

@@ -27,6 +27,8 @@ it("finds accent-insensitive matches, opens ancestors, clears and closes with Es
 	if (!field) throw new Error("Missing search");
 	field.value = "ELEPHANT";
 	field.dispatchEvent(new Event("input", { bubbles: true }));
+	expect(tree.hidden).toBe(false);
+	expect(controls.querySelector("tp-tabs")).toBeNull();
 	expect(tree.querySelectorAll("[data-tp-sidebar-match]")).toHaveLength(1);
 	expect(tree.querySelector("[data-tp-sidebar-match]")?.textContent).toContain(
 		"Éléphant guide",
@@ -46,6 +48,7 @@ it("finds accent-insensitive matches, opens ancestors, clears and closes with Es
 	).toBe(false);
 	field.value = "missing";
 	field.dispatchEvent(new Event("input", { bubbles: true }));
+	expect(tree.hidden).toBe(false);
 	expect(tree.querySelectorAll("[data-tp-sidebar-match]")).toHaveLength(0);
 	expect(controls.querySelector('[role="status"]')?.textContent).toBe(
 		"0 results",

@@ -1,5 +1,7 @@
 # Playground question
 
+<tp-toc position="end" expand-all></tp-toc>
+
 `TpPlaygroundQuestion<TPlayground extends TpPlayground<TpProject>>` is the abstract base for programming questions. It inherits `TpQuestion` through the shared `TpEditorQuestion` lifecycle and takes the response control's TypeScript type as its generic parameter. It does not register a `<tp-playground-question>` element: use a concrete language-specific tag. [Markup viewer questions](../markup-viewer-question/index.md) share that lifecycle but test rendered HTML instead of executing a programming project.
 
 | Language | Compact interface | Full project interface |
@@ -69,18 +71,17 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Controlled iframe component.
 -->
 <!--
-@tp-dependency tp-javascript-viewer
-@summary Compact JavaScript code viewer and runner.
--->
-<!--
 @tp-dependency tp-question
 @summary Base description-list container for question components.
 -->
 
 - [`<tp-console>`](#/components/console/index.md) : Displays structured console output.
 - [`<tp-iframe>`](#/components/iframe/index.md) : Controlled iframe component.
-- [`<tp-javascript-viewer>`](#/components/javascript-viewer/index.md) : Compact JavaScript code viewer and runner.
 - [`<tp-question>`](#/components/question/index.md) : Base description-list container for question components.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 

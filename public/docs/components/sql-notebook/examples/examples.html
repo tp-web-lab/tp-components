@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-sql-notebook" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Run the sql notebook cells and inspect their outputs.">
       <tp-sql-notebook>
           <script type="tp/markdown"># Interactive SQL
 
@@ -11,7 +11,7 @@
         </tp-sql-notebook>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/sql-notebook/sql-notebook.js";
 
@@ -45,7 +45,7 @@
       </script>
     </div>
 
-    <div role="example" label="Messages, errors and HTML export">
+    <div role="example" label="Messages, errors and HTML export" data-description="Run each cell separately with &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Return&lt;/kbd> to observe a SQL result message and automatic console opening on an error. Export HTML and repeat the same actions in the downloaded notebook.">
       <tp-sql-notebook label="Messages and errors">
         <script type="tp/markdown">
           # Messages and errors

@@ -273,7 +273,7 @@ describe("<tp-graph-logical-circuit>", () => {
 			window.requestAnimationFrame(() => resolve()),
 		);
 		const listener = vi.fn();
-		editor.addEventListener("tp-logic-toggle", listener);
+		editor.addEventListener("tp-graph-logical-circuit-toggle", listener);
 		editor
 			.querySelector('[data-node-id="a"]')
 			?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -305,7 +305,7 @@ describe("<tp-graph-logical-circuit>", () => {
 			window.requestAnimationFrame(() => resolve()),
 		);
 		const listener = vi.fn();
-		editor.addEventListener("tp-logic-toggle", listener);
+		editor.addEventListener("tp-graph-logical-circuit-toggle", listener);
 
 		editor
 			.querySelector('[data-node-id="a"]')

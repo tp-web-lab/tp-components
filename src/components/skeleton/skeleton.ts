@@ -10,11 +10,12 @@
 // tp-docgen:dependencies:end
 
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	getComponentSourceBaseUrl,
 	resolveComponentSourceUrl,
 } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./skeleton.css?inline";
 
 /** Elements represented by a fixed visual pattern without inspecting their children. */
@@ -60,7 +61,12 @@ const leaves = new Set([
  *   </script>
  * </tp-skeleton>
  */
-export class TpSkeleton extends TpBase {
+export class TpSkeleton extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-skeleton-styles",
+		cssText: style,
+	};
+
 	/** Shared source acquisition with src, value and script precedence. */
 	private readonly source = new TpDeclarativeTextSource(this, {
 		scriptTypes: ["tp/html", "tp/skeleton"],
@@ -71,7 +77,7 @@ export class TpSkeleton extends TpBase {
 	private generation = 0;
 	/** Source and accessible-name attributes. */
 	public static get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "src", "value", "label"];
+		return [...TpRenderable.observedAttributes, "src", "value", "label"];
 	}
 	/** HTML file URL.
 	 * @attr src
@@ -109,7 +115,6 @@ export class TpSkeleton extends TpBase {
 	/** Installs styles and captures scripts even when parsed after connection. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-skeleton-styles", style);
 		this.source.observe(() => {
 			void this.render();
 		});
@@ -152,11 +157,11 @@ export class TpSkeleton extends TpBase {
 						: /^h[1-6]$/.test(tag)
 							? 1
 							: 3;
-		Array.from({ length: count }).forEach(() => {
+		for (let index = 0; index < count; index++) {
 			const bar = document.createElement("span");
 			bar.className = "tp-skeleton-bar";
 			block.append(bar);
-		});
+		}
 		return block;
 	}
 	/** Walks only main and iframe containers; all other unselected subtrees are skipped. */
@@ -224,7 +229,10 @@ export class TpSkeleton extends TpBase {
 				visited.has(url.href)
 			)
 				return null;
-			const response = await fetch(url.href, { signal, mode: "same-origin" });
+			const response = await fetchSourceFile(url.href, {
+				signal,
+				mode: "same-origin",
+			});
 			if (!response.ok) return null;
 			return {
 				html: await response.text(),
@@ -247,7 +255,7 @@ export class TpSkeleton extends TpBase {
 	}
 
 	/** Resolves the source and atomically publishes only the latest completed preview. */
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const generation = ++this.generation;
 		this.controller?.abort();
 		const controller = new AbortController();

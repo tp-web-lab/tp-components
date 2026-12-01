@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-menu" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Select a documentation entry from the menu.">
       <tp-menu>
         <ul>
           <li><a href="/#/components/button/index.md">Buttons</a></li>
@@ -11,7 +11,7 @@
       <script src="/docs/components/menu/examples/navigation.js"></script>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/menu/menu.js";
 
@@ -62,7 +62,7 @@
       </script>
     </div>
 
-    <div role="example" label="Nested submenus">
+    <div role="example" label="Nested submenus" data-description="Open Components, Layout and Rows to explore three submenu levels with the mouse or arrow keys. Arrow Left returns to the parent menu, and selecting a link opens its documentation page.">
       <p>Open Components, then Layout, then Rows to explore three submenu levels. Click a branch to open it, or focus Components and press Arrow Down, then Arrow Right twice. Arrow Left closes a submenu and returns focus to its parent. Links open the corresponding documentation page.</p>
       <tp-box style="min-height: 22rem">
       <tp-menu orientation="horizontal">

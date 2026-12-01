@@ -1,7 +1,7 @@
 {
   "tagname": "tp-save-audio",
   "classname": "TpSaveAudio",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Saves the associated audio in its original format.",
   "examples": [
     {
@@ -76,6 +76,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "save(format: TpSaveAudioFormat = this.format): Promise<void>",
       "inherited": false,
       "description": "Requests the anchored component to save mp3, ogg or wav audio using filename. Resolves after completion or cancellation; does nothing when disabled or already saving. Invalid formats and incompatible targets reject."
@@ -100,7 +105,18 @@
       "detail": "{ format: \"mp3\" | \"ogg\" | \"wav\"; filename: string; anchor: string; target: Element }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

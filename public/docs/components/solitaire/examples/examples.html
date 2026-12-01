@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-solitaire" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Play the card layout using the game’s available moves and controls.">
       <tp-solitaire></tp-solitaire>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/solitaire/solitaire.js";
 
@@ -17,7 +17,7 @@
       </script>
     </div>
 
-    <div role="example" label="32 cards with red back">
+    <div role="example" label="32 cards with red back" data-description="Play solitaire using the 32-card red-backed deck.">
       <tp-solitaire deck-size="32" back="red"></tp-solitaire>
     </div>
   </template>

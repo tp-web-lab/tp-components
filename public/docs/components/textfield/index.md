@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="textfield" library="components" size="1.25em"></tp-icon> Text field
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-textfield>` element provides a single-line and automatically growing multiline text field.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-textfield label="Single line" placeholder="Type some text..." clearable=""></tp-textfield>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,68 @@ The custom `<tp-textfield>` element provides a single-line and automatically gro
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-textfield></tp-textfield>
+  ```
+
+value attribute
+: ```html
+  <tp-textfield value="Ada"></tp-textfield>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/textfield/textfield.js";
+
+  const component = document.createElement("tp-textfield");
+  component.setAttribute("label", "Name");
+  component.setAttribute("value", "Ada");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To provide an accessible name, set `aria-label` to a short descriptive label.
+- To suggest an autofill category to the browser, set `autocomplete` to a native autocomplete token.
+- To show the clear button, add the boolean `clearable` attribute.
+- To show a button to copy the current value, add the boolean `copy-code` attribute.
+- To disable the field and its clear button, add the boolean `disabled` attribute.
+- To display an icon before the label, set `icon` to its registered name.
+- To choose the icon library, set `icon-library` to its registered name.
+- To display a label for the field, set `label` to the label text.
+- To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
+- To use an automatically growing text area, add the boolean `multiline` attribute.
+- To name the field in form data, set `name` to the field name.
+- To show a hint when the field is empty, set `placeholder` to the hint text.
+- To prevent value editing, add the boolean `readonly` attribute.
+- To grade the full answer against a pattern, set `regexp` to the regular expression.
+- To mark the field as required, add the boolean `required` attribute.
+- To keep a minimum number of lines visible, set `rows` to the row count.
+- To choose the native input type, set `type` to a type such as `email` or `password`.
+- To prefill the field, set `value` to its initial text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To copy the current text to the clipboard, press <kbd>Enter</kbd>/<kbd>Space</kbd> on Copy code.
+- To clear the field, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the clear button.
 
 ### Configuration
 
@@ -62,7 +110,7 @@ A required field displays a colored `*` after its label. Without a label, the ma
 | <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>Z</kbd> | Undoes the last native text edit. |
 | <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>, or <kbd>Ctrl</kbd> + <kbd>Y</kbd> | Redoes the last undone text edit. |
 | Commit the value | Emits `change`. |
-| Select the clear button | Clears the value and emits `input`, `change`, and `tp-clear`. |
+| Select the clear button | Clears the value and emits `input`, `change`, and `tp-textfield-clear`. |
 | Call `focus()` | Focuses the native input or textarea. |
 | Call `select()` | Selects the complete value. |
 
@@ -91,7 +139,7 @@ import
   import "/path/to/components/textfield/textfield.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/textfield/textfield.js";
   ```
@@ -100,36 +148,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Enter and edit text in the field using its available controls.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Inline named field
-: Edit the inline field. Its role content supplies the form name, while value supplies the initial data; inspect the source to compare the shared convention across markup languages.
-
-Clearable search
-: Edit the search text, then use Clear to empty the field.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/textfield/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

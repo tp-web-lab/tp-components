@@ -1,7 +1,7 @@
 {
   "tagname": "tp-markup-converter",
   "classname": "TpMarkupConverter",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews.",
   "examples": [
     {
@@ -20,6 +20,15 @@
       "default": "\"markdown\""
     },
     {
+      "name": "lite",
+      "description": "Shows only the five language tabs and their frame.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "show-code",
       "description": "Initially displays code and rendered output together in every language viewer.",
       "reflected": true,
@@ -30,7 +39,7 @@
     },
     {
       "name": "src",
-      "description": "Source file URL; takes precedence over value and its extension determines the language.",
+      "description": "One or more comma-separated source URLs. Each file extension determines its language; src takes precedence over value.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -57,6 +66,11 @@
       "name": "getMarkup(language?: string): Promise<string>",
       "inherited": false,
       "description": "Returns the source for a target language after the current conversion finishes."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "importFile(file: File): Promise<void>",
@@ -98,7 +112,38 @@
       "detail": "{ message: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-markup-converter-menu-icon-size",
+      "default": "1.25em",
+      "description": "Size of format and action icons."
+    },
+    {
+      "name": "--tp-markup-converter-title-icon-size",
+      "default": "1.5em",
+      "description": "Size of the converter title icon."
+    },
+    {
+      "name": "--tp-toolbar-divider-size",
+      "default": "2em",
+      "description": "Length of the toolbar divider."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-asciidoc-viewer",
@@ -180,7 +225,7 @@
   "userHelp": {
     "displayName": "Markup converter",
     "introduction": "The custom `<tp-markup-converter>` element provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Files → Import → format | Choose a source file; its extension determines the language and selects its tab. |\n| Files → Export as → format | Choose a filename and save the document in that format. |\n| Language tabs | Compare the five source formats. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color / Theme / Fullscreen | Change the converter appearance or open it fullscreen. |\n| :tp-icon:{name=\"file\" size=\"2em\"} Files | Import a document or save it in another markup format. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Move between controls. |\n| <kbd>Left</kbd> / <kbd>Right</kbd> | Move between focused tabs. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused control. |\n| <kbd>Escape</kbd> | Close the Files menu. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, falling back to the focused component. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the hierarchy and open its help. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Files → Import → format | Choose a source file; its extension determines the language and selects its tab. |\n| Files → Export as → format | Choose a filename and save the document in that format. |\n| Example selector | Choose a named example to load it in all five language tabs. |\n| Language tabs | Compare the five source formats. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color / Theme / Fullscreen | Change the converter appearance or open it fullscreen. |\n| :tp-icon:{name=\"file\" size=\"2em\"} Files | Import a document or save it in another markup format. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Move between controls. |\n| <kbd>Left</kbd> / <kbd>Right</kbd> | Move between focused tabs. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused control. |\n| <kbd>Escape</kbd> | Close the Files menu. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, falling back to the focused component. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the hierarchy and open its help. |",
     "keyboard": []
   }
 }

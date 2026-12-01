@@ -68,6 +68,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
@@ -78,7 +82,7 @@ import {
 	gameActivity,
 	mountLegacyGameHeader,
 } from "../../utilities/game-header.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
 import style from "./binary.css?inline";
 
@@ -91,6 +95,11 @@ import style from "./binary.css?inline";
  *
  * @summary Displays an interactive Binary puzzle.
  * @tagname tp-binary
+ * @cssprop [--tp-binary-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-binary-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
+ * @cssprop --tp-game-symbol-font-size Font size of the symbols inside game cells.
+ * @cssprop --tp-game-symbol-font-weight Font weight of the symbols inside game cells.
  *
  * @attr {string} puzzle = "" - Puzzle rows separated by newlines.
  *
@@ -108,11 +117,12 @@ import style from "./binary.css?inline";
  *         </ol>
  *       </tp-binary>
  */
-export class TpBinary extends TpBase {
-	/**
-	 * Global stylesheet identifier injected once per document.
-	 */
-	private static readonly styleId = "tp-binary-styles";
+export class TpBinary extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-binary-styles",
+		cssText: style,
+	};
+
 	/**
 	 * Core puzzle engine managing game logic and validation.
 	 * @private
@@ -162,7 +172,6 @@ export class TpBinary extends TpBase {
 	 */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpBinary.styleId, style);
 		this.classList.add("tp-binary");
 		const puzzle =
 			this.getAttribute("puzzle") ??
@@ -221,7 +230,7 @@ export class TpBinary extends TpBase {
 	 *
 	 * @private
 	 */
-	private render(): void {
+	protected override render(): void {
 		this.innerHTML = `
       <div class="tp-binary-container">
         <div class="tp-binary-header">

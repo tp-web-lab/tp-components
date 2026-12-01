@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-timeline" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Read the three workshop events in order: time appears opposite the title and content, and events without an icon use an empty circle.">
       <tp-timeline>
         <dl>
           <dt>Time</dt><dd>09:00</dd>
@@ -20,7 +20,7 @@
       </tp-timeline>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/icon/icon.js";
       import "/components/timeline/timeline.js";

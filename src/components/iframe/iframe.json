@@ -1,7 +1,7 @@
 {
   "tagname": "tp-iframe",
   "classname": "TpIframe",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Embeds a web page or HTML content within the current page.",
   "examples": [
     {
@@ -66,7 +66,7 @@
     },
     {
       "name": "src",
-      "description": "URL of the document to embed; a nonempty srcdoc takes precedence.",
+      "description": "URL of the document to embed; takes precedence over inline HTML.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -75,7 +75,7 @@
     },
     {
       "name": "srcdoc",
-      "description": "Inline HTML document to embed, taking precedence over src.",
+      "description": "Inline HTML document to embed, when src is absent.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -108,6 +108,11 @@
       "description": "Returns the maximum scroll/offset height of the embedded document in CSS pixels. Returns 0 if its document is unavailable, including inaccessible cross-origin content."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "resetZoom(value = 1): void",
       "inherited": false,
       "description": "Sets the magnification factor to value; 1 restores 100%. Rejects negative or nonfinite values with TypeError."
@@ -138,6 +143,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-iframe-zoom",
       "default": "1",

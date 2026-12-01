@@ -58,6 +58,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import { isTpBlank } from "../blank/blank.js";
 import "../mathfield/mathfield.js";
 import { TpQuestion } from "../question/question.js";
@@ -104,6 +105,7 @@ class StringValueProxy {
  *
  * @summary Presents and grades a fill-in-the-blank question.
  * @tagname tp-fill-blank-question
+ * @cssprop [--tp-fill-blank-question-answer-list-width=10rem] Preferred width of the closed-answer choices.
  *
  * @attr {boolean} case-sensitive = false - Requires matching uppercase and lowercase letters in answers.
  * @attr {string} mode = "mixed" - Blank mode: opened, closed, or mixed local choices.
@@ -133,6 +135,11 @@ class StringValueProxy {
  * </tp-fill-blank-question>
  */
 export class TpFillBlankQuestion extends TpQuestion {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-fill-blank-question-closed-styles",
+		cssText: closedAnswersStyle,
+	};
+
 	public static override get observedAttributes(): string[] {
 		return [
 			...(TpQuestion.observedAttributes ?? []),
@@ -219,10 +226,6 @@ export class TpFillBlankQuestion extends TpQuestion {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(
-			"tp-fill-blank-question-closed-styles",
-			closedAnswersStyle,
-		);
 		this.updateCaseSensitiveNotice();
 		this.addEventListener("tp-blank-mode-change", this.onBlankModeChange);
 		this.addEventListener("input", this.clearEditedResult);

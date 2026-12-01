@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-restructuredtext" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect how the embedded restructuredtext source is rendered as a formatted document.">
       <tp-restructuredtext>
         <script type="tp/restructuredtext">
           Hello, **Docutils**!
@@ -8,7 +8,7 @@
       </tp-restructuredtext>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/restructuredtext/restructuredtext.js";
 
@@ -28,7 +28,7 @@
       </script>
     </div>
 
-    <div role="example" label="External document">
+    <div role="example" label="External document" data-description="Load a reStructuredText document through src instead of an internal script.">
       <tp-restructuredtext src="/docs/components/restructuredtext/examples/basic-usage.rst"></tp-restructuredtext>
     </div>
   </template>

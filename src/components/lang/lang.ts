@@ -33,7 +33,7 @@ import "../icon/icon.js";
 import "../icon-button/icon-button.js";
 import "../divider/divider.js";
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import {
 	isTpSizeType,
 	isTpVariantType,
@@ -101,7 +101,12 @@ function joinRepository(base: string, part: string): string {
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export class TpLang extends TpBase {
+export class TpLang extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: STYLE_ID,
+		cssText: style,
+	};
+
 	private static readonly dropdownPlacement = "bottom";
 	private static readonly changeEventName = "tp-lang-change";
 	private static nextControlId = 0;
@@ -162,9 +167,8 @@ export class TpLang extends TpBase {
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(STYLE_ID, style);
 		this.ensureControl();
-		this.updateControl();
+		this.render();
 		window.addEventListener("hashchange", this.handleLocationChange);
 	}
 
@@ -175,7 +179,7 @@ export class TpLang extends TpBase {
 	protected attributeChangedCallback(): void {
 		if (!this.isConnected) return;
 		this.ensureControl();
-		this.updateControl();
+		this.render();
 	}
 
 	private ensureControl(): void {
@@ -280,7 +284,7 @@ export class TpLang extends TpBase {
 		this.dropdownEl.replaceChildren(ul);
 	}
 
-	private updateControl(): void {
+	protected override render(): void {
 		this.ensureControl();
 
 		const langs = this.readLangs();
@@ -456,7 +460,7 @@ export class TpLang extends TpBase {
 		const singlePage = this.resolveSinglePage();
 		if (singlePage) {
 			singlePage.setDocumentLanguage(lang);
-			this.updateControl();
+			this.render();
 			this.emitChange(choice, lang, "", singlePage);
 			return;
 		}
@@ -468,7 +472,7 @@ export class TpLang extends TpBase {
 		}
 
 		this.updateUrlForRepository(repository);
-		this.updateControl();
+		this.render();
 		this.emitChange(choice, lang, repository, markdownDoc);
 	}
 
@@ -565,7 +569,7 @@ export class TpLang extends TpBase {
 	};
 
 	private handleLocationChange = (): void => {
-		this.updateControl();
+		this.render();
 	};
 
 	/** Opens or closes the choices menu, unless this control is disabled. */

@@ -230,7 +230,7 @@ const rows = components.map((item) => {
 
 const report = `# Accessibility review
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all brand></tp-toc>
 
 This report is the transversal accessibility inventory for the \`tp-components\` library. It targets the Standard profile of [A11Y.md](https://github.com/fecarrico/A11Y.md/blob/main/docs/en/A11Y.md), based on [WCAG 2.2](https://www.w3.org/TR/WCAG22/) Level AA.
 

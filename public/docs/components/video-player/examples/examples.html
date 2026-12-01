@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-video-player" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Play the three-second moving-shapes clip, pause it and seek with the native video controls.">
       <tp-video-player src="/docs/components/video-player/examples/clip-1.mp4" controls="" label="Moving shapes"></tp-video-player>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/video-player/video-player.js";
 
@@ -20,7 +20,7 @@
       </script>
     </div>
 
-    <div role="example" label="YouTube video">
+    <div role="example" label="YouTube video" data-description="Play the author’s French virtual-reality introduction with the YouTube controls. Internet access and an embeddable video are required.">
       <tp-video-player src="https://www.youtube.com/watch?v=4n0M4YRAVjc" controls="" label="Virtual reality introduction"></tp-video-player>
     </div>
   </template>

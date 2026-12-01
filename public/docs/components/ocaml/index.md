@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="ocaml" library="components" size="1.25em"></tp-icon> OCaml
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-ocaml>` element provides an interactive OCaml interpreter.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -23,12 +15,6 @@ The custom `<tp-ocaml>` element provides an interactive OCaml interpreter.
 </tp-ocaml>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -41,7 +27,17 @@ The custom `<tp-ocaml>` element provides an interactive OCaml interpreter.
 ### Initial content
 
 ::: tp-tabs
-script
+no content
+: ```html
+  <tp-ocaml></tp-ocaml>
+  ```
+
+value attribute
+: ```html
+  <tp-ocaml value="let count = ref 0;;" query="incr count; !count;;"></tp-ocaml>
+  ```
+
+internal script
 : ```html
   <tp-ocaml query="square 7;;">
     <script type="tp/ocaml">
@@ -50,16 +46,47 @@ script
   </tp-ocaml>
   ```
 
-value
-: ```html
-  <tp-ocaml value="let count = ref 0;;" query="incr count; !count;;"></tp-ocaml>
-  ```
+  The component also accepts `tp/ocaml` and `tp/tp-ocaml`.
 
-src
+external file
 : ```html
   <tp-ocaml src="/docs/components/ocaml/examples/functions.ml" query="square 7;;"></tp-ocaml>
   ```
+
+Javascript API
+: ```js
+  import "/components/ocaml/ocaml.js";
+
+  const component = document.createElement("tp-ocaml");
+  component.setAttribute("query", "square 7;;");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/ocaml");
+  script.textContent = "let square x = x * x;;";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To override the displayed source filename, set `filename` to a name such as `example.txt`.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To supply the initial query, set `query` to the query text.
+- To load an OCaml program, set `src` to its URL.
+- To enable tracing the current source and query in a drawer initially 75% wide, add the boolean `tracer` attribute.
+- To supply program inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To recall the previous command, press <kbd>ArrowUp</kbd> in the query field.
+- To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
+- To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 
 ### Configuration
 
@@ -110,7 +137,7 @@ import
   import "/path/to/components/ocaml/ocaml.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/ocaml/ocaml.js";
   ```
@@ -119,48 +146,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Wait for the OCaml engine to load, then run the prefilled expression.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-DOM elements and click events
-: Run setup_dom (), then click the generated button. Its callback updates the paragraph and prints a message.
-
-Type errors and recovery
-: Run to see an OCaml type error, then enter square 7;; and run again. Earlier definitions remain available.
-
-Lists and pattern matching
-: Run the expression to pattern-match optional values and return a typed list of strings.
-
-External OCaml file
-: Load a .ml source file, then run square 9;; to obtain 81.
-
-Presentation modes and automatic reload
-: Compare default, lite and simple using the same program. Run the query to obtain 10, edit the source to return 20, then use Run or Return in the query field. Only a changed program displays “> Program reloaded.”; run again without editing to keep the session.
-
-Execution trace drawer
-: Enable tracer and open Trace execution to record the current program and query in a drawer initially 75% wide. Edit factorial or its argument and reopen the drawer; the recording is independent of the interpreter session.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/ocaml/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -216,6 +203,12 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-drawer>`](#/components/drawer/index.md) | Drawer overlay component. |
+| [`<tp-ocaml-tracer>`](#/components/ocaml-tracer/index.md) | Records and replays OCaml execution with variables, call frames and object references. |
 
 ### External
 

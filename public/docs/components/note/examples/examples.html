@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-note" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Hover or focus the reference to read its HTML content; inspect the same entry in the generated list.">
       <div data-tp-reference-scope="">
         <p>Read more <tp-ref href="^example"></tp-ref>.</p>
         <tp-note ref="example" title="Example"><p>Additional information with <strong>HTML content</strong>.</p></tp-note>
@@ -8,7 +8,7 @@
       </div>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/listof/listof.js";
       import "/components/note/note.js";

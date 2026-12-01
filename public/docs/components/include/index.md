@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="include" library="components" size="1.25em"></tp-icon> Include
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-include>` element loads remote markup content and displays it as HTML.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-include src="/docs/components/include/examples/welcome.html" loading="Loading the shared notice…"></tp-include>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,55 @@ The custom `<tp-include>` element loads remote markup content and displays it as
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-include></tp-include>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: Use a child script of type `tp/include` or `tp/tp-include` containing HTML.
+
+external file
+: ```html
+  <tp-include src="/docs/components/include/examples/welcome.html"></tp-include>
+  ```
+
+Javascript API
+: ```js
+  import "/components/include/include.js";
+
+  const component = document.createElement("tp-include");
+  component.setAttribute("src", "/docs/components/include/examples/welcome.html");
+  component.setAttribute("loading", "Loading the shared notice…");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To allow included scripts to run, add the boolean `allow-scripts` attribute.
+- To keep included `<style>` and stylesheet links, add the boolean `allow-styles` attribute.
+- To show alternative content if loading fails, set `fallback` to a CSS selector for the fallback element.
+- To control how the source is fetched, set `fetch-mode` to `cors`, `no-cors` or `same-origin`.
+- To display a message while loading, set `loading` to the message text.
+- To choose how the included file is interpreted, set `mode` to `auto` or `raw`.
+- To sanitize included HTML with DOMPurify, add the boolean `sanitize` attribute.
+- To load a markup document, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -76,7 +111,7 @@ import
   import "/path/to/components/include/include.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/include/include.js";
   ```
@@ -85,57 +120,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the content inserted from the external source file.
-
-Raw HTML
-: Display the original HTML notice without interpreting its tags and compare it with Basic usage.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Converted Markdown
-: Load a Markdown notice and display its heading, emphasis and list as HTML.
-
-Raw Markdown
-: Load the same Markdown notice in raw mode to inspect its original syntax without conversion.
-
-Converted AsciiDoc
-: Load an AsciiDoc notice and display its heading, emphasis and list as HTML.
-
-Raw AsciiDoc
-: Display the original AsciiDoc notice without conversion and compare it with Converted AsciiDoc.
-
-Converted LaTeX
-: Load a LaTeX notice and display its heading, emphasis and itemize list as HTML.
-
-Raw LaTeX
-: Display the original LaTeX notice without conversion and compare it with Converted LaTeX.
-
-Converted reStructuredText
-: Load a reStructuredText notice and display its heading, emphasis and bullet list as HTML.
-
-Raw reStructuredText
-: Display the original reStructuredText notice without conversion and compare it with Converted reStructuredText.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/include/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -151,6 +137,11 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

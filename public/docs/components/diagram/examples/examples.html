@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-diagram" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the diagram rendered from the embedded Mermaid source.">
       <tp-diagram label="Request flow">
         <script type="tp/diagram">
           flowchart LR
@@ -10,7 +10,7 @@
       </tp-diagram>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/diagram/diagram.js";
 
@@ -31,7 +31,7 @@
       </script>
     </div>
 
-    <div role="example" label="Architecture diagram">
+    <div role="example" label="Architecture diagram" data-description="Compare the architecture diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/architecture.mmd" label="Architecture diagram" engine="mermaid"></tp-diagram>
 
@@ -39,7 +39,7 @@
       <tp-diagram src="/docs/components/diagram/examples/architecture.mmd" label="Architecture diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Block diagram">
+    <div role="example" label="Block diagram" data-description="Compare the block diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/block.mmd" label="Block diagram" engine="mermaid"></tp-diagram>
 
@@ -47,7 +47,7 @@
       <tp-diagram src="/docs/components/diagram/examples/block.mmd" label="Block diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="C4 diagram">
+    <div role="example" label="C4 diagram" data-description="Compare the c4 diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/c4.mmd" label="C4 diagram" engine="mermaid"></tp-diagram>
 
@@ -55,7 +55,7 @@
       <tp-diagram src="/docs/components/diagram/examples/c4.mmd" label="C4 diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Class diagram">
+    <div role="example" label="Class diagram" data-description="Compare the class diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/class.mmd" label="Class diagram" engine="mermaid"></tp-diagram>
 
@@ -63,7 +63,7 @@
       <tp-diagram src="/docs/components/diagram/examples/class.mmd" label="Class diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Cynefin framework">
+    <div role="example" label="Cynefin framework" data-description="Compare the cynefin framework rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/cynefin.mmd" label="Cynefin framework" engine="mermaid"></tp-diagram>
 
@@ -71,7 +71,7 @@
       <tp-diagram src="/docs/components/diagram/examples/cynefin.mmd" label="Cynefin framework" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Entity relationship diagram">
+    <div role="example" label="Entity relationship diagram" data-description="Compare the entity relationship diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/entity-relationship.mmd" label="Entity relationship diagram" engine="mermaid"></tp-diagram>
 
@@ -79,7 +79,7 @@
       <tp-diagram src="/docs/components/diagram/examples/entity-relationship.mmd" label="Entity relationship diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Event modeling diagram">
+    <div role="example" label="Event modeling diagram" data-description="Compare the event modeling diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/event-modeling.mmd" label="Event modeling diagram" engine="mermaid"></tp-diagram>
 
@@ -87,7 +87,7 @@
       <tp-diagram src="/docs/components/diagram/examples/event-modeling.mmd" label="Event modeling diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Flowchart">
+    <div role="example" label="Flowchart" data-description="Compare the flowchart rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/flowchart.mmd" label="Flowchart" engine="mermaid"></tp-diagram>
 
@@ -95,7 +95,7 @@
       <tp-diagram src="/docs/components/diagram/examples/flowchart.mmd" label="Flowchart" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Gantt diagram">
+    <div role="example" label="Gantt diagram" data-description="Compare the gantt diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/gantt.mmd" label="Gantt diagram" engine="mermaid"></tp-diagram>
 
@@ -103,7 +103,7 @@
       <tp-diagram src="/docs/components/diagram/examples/gantt.mmd" label="Gantt diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Git graph">
+    <div role="example" label="Git graph" data-description="Compare the git graph rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/git-graph.mmd" label="Git graph" engine="mermaid"></tp-diagram>
 
@@ -111,7 +111,7 @@
       <tp-diagram src="/docs/components/diagram/examples/git-graph.mmd" label="Git graph" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Ishikawa diagram">
+    <div role="example" label="Ishikawa diagram" data-description="Compare the ishikawa diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/ishikawa.mmd" label="Ishikawa diagram" engine="mermaid"></tp-diagram>
 
@@ -119,7 +119,7 @@
       <tp-diagram src="/docs/components/diagram/examples/ishikawa.mmd" label="Ishikawa diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Kanban diagram">
+    <div role="example" label="Kanban diagram" data-description="Compare the kanban diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/kanban.mmd" label="Kanban diagram" engine="mermaid"></tp-diagram>
 
@@ -127,7 +127,7 @@
       <tp-diagram src="/docs/components/diagram/examples/kanban.mmd" label="Kanban diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Mind map">
+    <div role="example" label="Mind map" data-description="Compare the mind map rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/mindmap.mmd" label="Mind map" engine="mermaid"></tp-diagram>
 
@@ -135,7 +135,7 @@
       <tp-diagram src="/docs/components/diagram/examples/mindmap.mmd" label="Mind map" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Packet diagram">
+    <div role="example" label="Packet diagram" data-description="Compare the packet diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/packet.mmd" label="Packet diagram" engine="mermaid"></tp-diagram>
 
@@ -143,7 +143,7 @@
       <tp-diagram src="/docs/components/diagram/examples/packet.mmd" label="Packet diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Pie chart">
+    <div role="example" label="Pie chart" data-description="Compare the pie chart rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/pie.mmd" label="Pie chart" engine="mermaid"></tp-diagram>
 
@@ -151,7 +151,7 @@
       <tp-diagram src="/docs/components/diagram/examples/pie.mmd" label="Pie chart" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Quadrant chart">
+    <div role="example" label="Quadrant chart" data-description="Compare the quadrant chart rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/quadrant.mmd" label="Quadrant chart" engine="mermaid"></tp-diagram>
 
@@ -159,7 +159,7 @@
       <tp-diagram src="/docs/components/diagram/examples/quadrant.mmd" label="Quadrant chart" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Radar chart">
+    <div role="example" label="Radar chart" data-description="Compare the radar chart rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/radar.mmd" label="Radar chart" engine="mermaid"></tp-diagram>
 
@@ -167,7 +167,7 @@
       <tp-diagram src="/docs/components/diagram/examples/radar.mmd" label="Radar chart" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Requirement diagram">
+    <div role="example" label="Requirement diagram" data-description="Compare the requirement diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/requirement.mmd" label="Requirement diagram" engine="mermaid"></tp-diagram>
 
@@ -175,7 +175,7 @@
       <tp-diagram src="/docs/components/diagram/examples/requirement.mmd" label="Requirement diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Sankey diagram">
+    <div role="example" label="Sankey diagram" data-description="Compare the sankey diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/sankey.mmd" label="Sankey diagram" engine="mermaid"></tp-diagram>
 
@@ -183,7 +183,7 @@
       <tp-diagram src="/docs/components/diagram/examples/sankey.mmd" label="Sankey diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Sequence diagram">
+    <div role="example" label="Sequence diagram" data-description="Compare the sequence diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/sequence.mmd" label="Sequence diagram" engine="mermaid"></tp-diagram>
 
@@ -191,7 +191,7 @@
       <tp-diagram src="/docs/components/diagram/examples/sequence.mmd" label="Sequence diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="State diagram">
+    <div role="example" label="State diagram" data-description="Compare the state diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/state.mmd" label="State diagram" engine="mermaid"></tp-diagram>
 
@@ -199,7 +199,7 @@
       <tp-diagram src="/docs/components/diagram/examples/state.mmd" label="State diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Swimlanes diagram">
+    <div role="example" label="Swimlanes diagram" data-description="Compare the swimlanes diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/swimlanes.mmd" label="Swimlanes diagram" engine="mermaid"></tp-diagram>
 
@@ -207,7 +207,7 @@
       <tp-diagram src="/docs/components/diagram/examples/swimlanes.mmd" label="Swimlanes diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Timeline">
+    <div role="example" label="Timeline" data-description="Compare the timeline rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/timeline.mmd" label="Timeline" engine="mermaid"></tp-diagram>
 
@@ -215,7 +215,7 @@
       <tp-diagram src="/docs/components/diagram/examples/timeline.mmd" label="Timeline" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="TreeView diagram">
+    <div role="example" label="TreeView diagram" data-description="Compare the treeview diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/tree-view.mmd" label="TreeView diagram" engine="mermaid"></tp-diagram>
 
@@ -223,7 +223,7 @@
       <tp-diagram src="/docs/components/diagram/examples/tree-view.mmd" label="TreeView diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Treemap">
+    <div role="example" label="Treemap" data-description="Compare the treemap rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/treemap.mmd" label="Treemap" engine="mermaid"></tp-diagram>
 
@@ -231,7 +231,7 @@
       <tp-diagram src="/docs/components/diagram/examples/treemap.mmd" label="Treemap" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="User journey">
+    <div role="example" label="User journey" data-description="Compare the user journey rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/user-journey.mmd" label="User journey" engine="mermaid"></tp-diagram>
 
@@ -239,7 +239,7 @@
       <tp-diagram src="/docs/components/diagram/examples/user-journey.mmd" label="User journey" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Venn diagram">
+    <div role="example" label="Venn diagram" data-description="Compare the venn diagram rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/venn.mmd" label="Venn diagram" engine="mermaid"></tp-diagram>
 
@@ -247,7 +247,7 @@
       <tp-diagram src="/docs/components/diagram/examples/venn.mmd" label="Venn diagram" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="Wardley map">
+    <div role="example" label="Wardley map" data-description="Compare the wardley map rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/wardley.mmd" label="Wardley map" engine="mermaid"></tp-diagram>
 
@@ -255,7 +255,7 @@
       <tp-diagram src="/docs/components/diagram/examples/wardley.mmd" label="Wardley map" engine="pele"></tp-diagram>
     </div>
 
-    <div role="example" label="XY chart">
+    <div role="example" label="XY chart" data-description="Compare the xy chart rendered from the same source: Mermaid first, then Pele (engine=&quot;pele&quot;).">
       <h6><a href="https://mermaid.ai">Mermaid</a></h6>
       <tp-diagram src="/docs/components/diagram/examples/xy-chart.mmd" label="XY chart" engine="mermaid"></tp-diagram>
 

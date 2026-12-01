@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-html-playground" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit and run the supplied html example, then compare the source with its output.">
       <tp-html-playground src="/docs/components/_shared/intro-projects/html.json"></tp-html-playground>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/html-playground/html-playground.js";
 
@@ -18,7 +18,7 @@
       </script>
     </div>
 
-    <div role="example" label="Single source file">
+    <div role="example" label="Single source file" data-description="Load the standalone html file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.">
       <tp-html-playground src="/docs/components/_shared/single-source/example.html"></tp-html-playground>
     </div>
   </template>

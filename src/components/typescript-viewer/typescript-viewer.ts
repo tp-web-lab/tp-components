@@ -16,6 +16,9 @@ import { TpTypescriptPlayground } from "../typescript-playground/typescript-play
  * The custom `<tp-typescript-viewer>` element displays and runs one TypeScript example in a compact interface.
  *
  * @tagname tp-typescript-viewer
+ * @cssprop [--tp-typescript-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-typescript-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-typescript-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one TypeScript example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or typescript source file to load.

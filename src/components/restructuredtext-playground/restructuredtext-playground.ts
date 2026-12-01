@@ -123,6 +123,10 @@ export { TpRestructuredTextProject } from "./restructuredtext-project.js";
  *
  * @summary Edits and renders a reStructuredText project.
  * @tagname tp-restructuredtext-playground
+ * @cssprop [--tp-restructuredtext-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-restructuredtext-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-restructuredtext-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-restructuredtext-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a reStructuredText playground project to load at initialization.
  * @attr {string} src = "" - JSON project or restructuredtext source file to load.

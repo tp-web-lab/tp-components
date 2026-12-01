@@ -94,7 +94,7 @@
     {
       "name": "fire(transitionId: string, duration = 350): Promise<void>",
       "inherited": false,
-      "description": "Fires the enabled transition identified by transitionId, animates for duration milliseconds and emits tp-petri-fire. Resolves after animation; invalid or disabled transitions reject."
+      "description": "Fires the enabled transition identified by transitionId, animates for duration milliseconds and emits tp-graph-petri-fire. Resolves after animation; invalid or disabled transitions reject."
     },
     {
       "name": "fireNext(duration = 350): Promise<string | null>",
@@ -102,9 +102,14 @@
       "description": "Randomly chooses and fires an enabled transition with duration in milliseconds. Resolves to its ID, or null when no transition is enabled."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "importJson(source: string): void",
       "inherited": true,
-      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement."
+      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement."
     },
     {
       "name": "moveMeasurement(id: string, position: number): void",
@@ -159,7 +164,7 @@
     {
       "name": "resetMarking(): void",
       "inherited": false,
-      "description": "Restores each place to its initial token count, clears fired-transition highlights and emits tp-petri-reset."
+      "description": "Restores each place to its initial token count, clears fired-transition highlights and emits tp-graph-petri-reset."
     },
     {
       "name": "resetZoom(): void",
@@ -219,7 +224,7 @@
     {
       "name": "step(simulatorName: string): Promise<void>",
       "inherited": true,
-      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator."
+      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator."
     },
     {
       "name": "syncGraphCode(): void",
@@ -269,35 +274,95 @@
   ],
   "events": [
     {
-      "name": "tp-graph-change",
+      "name": "tp-graph-petri-change",
       "emitted": true,
-      "description": "Emitted after adding a token, as well as for inherited graph mutations. reason identifies the operation and graph contains the resulting snapshot.",
-      "detail": "{ reason: string; graph: TpGraphDocument }"
+      "description": "Emitted after adding a token. reason identifies the operation and graph contains the resulting snapshot.",
+      "detail": "{ reason: \"add-token\"; graph: TpGraphDocument }"
     },
     {
-      "name": "tp-graph-error",
+      "name": "tp-graph-petri-error",
       "emitted": true,
-      "description": "Emitted if adding a token from the UI fails, or for an inherited graph loading or edge-editing failure. operation identifies the failed action.",
-      "detail": "{ error: unknown; operation: \"add-token\" | \"load-src\" | \"reconnect-edge\" | \"add-edge\"; src?: string }"
+      "description": "Emitted if adding a token from the UI fails. operation identifies the failed action.",
+      "detail": "{ error: unknown; operation: \"add-token\" }"
     },
     {
-      "name": "tp-petri-fire",
+      "name": "tp-graph-petri-fire",
       "emitted": true,
       "description": "Emitted after a transition fires and its animation finishes; marking maps each place ID to its remaining token count.",
       "detail": "{ transitionId: string; marking: Record<string, number>; graph: TpGraphDocument }"
     },
     {
-      "name": "tp-petri-reset",
+      "name": "tp-graph-petri-reset",
       "emitted": true,
       "description": "Emitted after the initial marking is restored; marking maps each place ID to its reset token count.",
       "detail": "{ marking: Record<string, number>; graph: TpGraphDocument }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-editor-edge-color",
+      "default": "var(--tp-neutral-text-colorful, #657084)",
+      "description": "Stroke color of graph edges."
+    },
+    {
+      "name": "--tp-graph-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-graph-editor-node-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-editor-node-stroke",
+      "default": "var(--tp-neutral-text-colorful, var(--tp-text-body, #263248))",
+      "description": "Outline color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-petri-enabled-color",
+      "default": "var(--tp-success-stroke-mid, #1c9b57)",
+      "description": "Outline color of an enabled transition."
+    },
+    {
+      "name": "--tp-graph-petri-fired-color",
+      "default": "var(--tp-brand-fill-mid, #5268d8)",
+      "description": "Fill color of a fired transition."
+    },
+    {
+      "name": "--tp-graph-petri-place-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of places."
+    },
+    {
+      "name": "--tp-graph-petri-token-color",
+      "default": "var(--tp-text-body, #172033)",
+      "description": "Fill color of tokens inside a place."
+    },
+    {
+      "name": "--tp-graph-petri-transition-fill",
+      "default": "var(--tp-neutral-fill-loud, #263248)",
+      "description": "Fill color of transitions."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-graph-editor",
       "summary": "Extensible interactive graph editor."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
     }
   ],
   "credits": [],

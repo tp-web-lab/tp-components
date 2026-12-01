@@ -86,6 +86,11 @@
       "description": "Expands the drawer to its maximum configured width."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "hide(): void",
       "inherited": true,
       "description": "Closes the overlay and removes its backdrop."
@@ -109,11 +114,22 @@
   "events": [
     {
       "name": "tp-drawer-toggle",
+      "emitted": true,
       "description": "Emitted when the drawer open state changes.",
       "detail": "{ backdrop: boolean; open: boolean; outsideClick: boolean; contained: boolean; placement: \"top\" | \"end\" | \"bottom\" | \"start\" }"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-drawer-duration",
       "default": "200ms",

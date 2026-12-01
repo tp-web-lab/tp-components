@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-prolog-notebook" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Run the prolog notebook cells and inspect their outputs.">
       <tp-prolog-notebook>
             <script type="tp/markdown">
               # Family relations
@@ -19,7 +19,7 @@
         </tp-prolog-notebook>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/prolog/prolog.js";
       import "/components/prolog-notebook/prolog-notebook.js";
@@ -54,7 +54,7 @@
       </script>
     </div>
 
-    <div role="example" label="Constraints and PlUnit">
+    <div role="example" label="Constraints and PlUnit" data-description="Run all cells to enumerate the two CLP(FD) solutions and execute three PlUnit tests. Export the notebook as HTML and run it again to verify the same results; change a test expectation to observe a failure.">
       <tp-prolog-notebook label="Constraints and PlUnit">
         <script type="tp/markdown">
           # Integer constraints
@@ -105,7 +105,7 @@
       </tp-prolog-notebook>
     </div>
 
-    <div role="example" label="Messages, errors and HTML export">
+    <div role="example" label="Messages, errors and HTML export" data-description="Run each cell with &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Return&lt;/kbd> to see its message or error directly in the output. Export HTML and repeat the same actions; these interpreters have a required prefilled query and no separate console.">
       <tp-prolog-notebook label="Messages and errors">
         <script type="tp/markdown">
           # Messages and errors
@@ -135,7 +135,7 @@
       </tp-prolog-notebook>
     </div>
 
-    <div role="example" label="Program queries and automatic reload">
+    <div role="example" label="Program queries and automatic reload" data-description="Run the prefilled query to obtain 10. Change 10 to 20 in the program and press Return in the query field or Shift+Return in the editor. A successful reload displays “> Program reloaded.” before the query. Export HTML and repeat the change: the source and query remain editable. Clear the query to verify that no program is executed without one.">
       <tp-prolog-notebook>
         <script type="tp/markdown">
           # Program and query
@@ -152,7 +152,7 @@
       </tp-prolog-notebook>
     </div>
 
-    <div role="example" label="Multiple solutions and HTML export">
+    <div role="example" label="Multiple solutions and HTML export" data-description="Run answer(X). for X = 10, select Next solution for X = 20, then All solutions for the remaining answer X = 30. After the query finishes, Clear and All solutions display all three answers directly. Export HTML and repeat the same steps in the standalone notebook; Prolog keeps these controls in simple mode.">
       <tp-prolog-notebook label="Multiple Prolog solutions">
         <script type="tp/markdown">
           # Multiple solutions

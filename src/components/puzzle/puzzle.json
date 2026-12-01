@@ -1,7 +1,7 @@
 {
   "tagname": "tp-puzzle",
   "classname": "TpPuzzle",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an image puzzle with movable and rotatable pieces.",
   "examples": [
     {
@@ -57,6 +57,11 @@
     }
   ],
   "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
     {
       "name": "place(id: number, x: number, y: number, angle?: number): boolean",
       "inherited": false,
@@ -124,7 +129,33 @@
       "detail": "{ pieces: number; rows: number; columns: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-puzzle-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-puzzle-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    },
+    {
+      "name": "--tp-puzzle-menu-offset",
+      "default": "2px",
+      "description": "Distance between the dropdown and its anchor."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -169,6 +200,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

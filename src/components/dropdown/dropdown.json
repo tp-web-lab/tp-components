@@ -63,6 +63,11 @@
       "description": "Closes all submenus."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "hide(): void",
       "inherited": true,
       "description": "Closes the overlay and removes its backdrop."
@@ -86,11 +91,27 @@
   "events": [
     {
       "name": "tp-dropdown-toggle",
+      "emitted": true,
       "description": "Emitted when the dropdown open state changes.",
       "detail": "{ backdrop: boolean; open: boolean; outsideClick: boolean; anchor: string; placement: \"top\" | \"end\" | \"bottom\" | \"start\" }"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-dropdown-available-height",
+      "default": "unset",
+      "description": "Available height in pixels, measured when the menu opens."
+    },
     {
       "name": "--tp-dropdown-gap",
       "default": "0.125rem",

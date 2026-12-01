@@ -1,7 +1,7 @@
 {
   "tagname": "tp-toc",
   "classname": "TpToc",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a table of contents generated from page headings.",
   "examples": [
     {
@@ -56,9 +56,25 @@
       "default": "\"center\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-toc-background",
       "default": "color-mix(in srgb, Canvas 94%, CanvasText 6%)",

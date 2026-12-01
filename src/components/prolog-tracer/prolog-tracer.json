@@ -1,7 +1,7 @@
 {
   "tagname": "tp-prolog-tracer",
   "classname": "TpPrologTracer",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Records and replays Prolog execution with the explored resolution tree and backtracking.",
   "examples": [
     {
@@ -73,6 +73,11 @@
       "description": "Displays a zero-based event index; -1 restores the query root."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "lastStep(): void",
       "inherited": false,
       "description": "Displays the final recorded step."
@@ -124,7 +129,18 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

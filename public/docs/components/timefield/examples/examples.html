@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-timefield" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Enter or choose a time using the field and its time controls.">
       <tp-timefield label="Time" value="14:30" clearable=""></tp-timefield>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/timefield/timefield.js";
 
@@ -20,7 +20,7 @@
       </script>
     </div>
 
-    <div role="example" label="Inline named field">
+    <div role="example" label="Inline named field" data-description="Edit the inline field. Its role content supplies the form name, while value supplies the initial data; inspect the source to compare the shared convention across markup languages.">
       <p>Value: <tp-timefield name="identifier" value="14:30" placeholder="Enter a value"></tp-timefield></p>
     </div>
   </template>

@@ -1,3 +1,21 @@
+:where(:root) {
+  --tp-javascript-language-icon-size: 1.5em;
+  --tp-javascript-trace-drawer-width: 75%;
+  --tp-ocaml-language-icon-size: 1.5em;
+  --tp-ocaml-trace-drawer-width: 75%;
+  --tp-python-language-icon-size: 1.5em;
+  --tp-python-trace-drawer-width: 75%;
+  --tp-scheme-language-icon-size: 1.5em;
+  --tp-scheme-trace-drawer-width: 75%;
+  --tp-typescript-language-icon-size: 1.5em;
+  --tp-typescript-trace-drawer-width: 75%;
+  --tp-javascript-query-rows: 1;
+  --tp-ocaml-query-rows: 1;
+  --tp-python-query-rows: 1;
+  --tp-scheme-query-rows: 1;
+  --tp-typescript-query-rows: 1;
+}
+
 :is(tp-prolog, tp-javascript, tp-typescript, tp-python, tp-scheme, tp-ocaml, tp-python-tracer, tp-javascript-tracer, tp-typescript-tracer, tp-scheme-tracer, tp-ocaml-tracer, tp-prolog-tracer) {
 	display: block;
 }

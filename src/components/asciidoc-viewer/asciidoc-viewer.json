@@ -50,6 +50,11 @@
       "description": "Returns the current editable source, including unsaved preview changes."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "reset(): void",
       "inherited": true,
       "description": "Restores the selected example and refreshes its preview."
@@ -86,7 +91,43 @@
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-asciidoc-viewer-language-icon-size",
+      "default": "1.5em",
+      "description": "Size of the language icon in the viewer toolbar."
+    },
+    {
+      "name": "--tp-asciidoc-viewer-panel-gap",
+      "default": "0",
+      "description": "Space between viewer panels."
+    },
+    {
+      "name": "--tp-asciidoc-viewer-panel-threshold",
+      "default": "60rem",
+      "description": "Width below which viewer panels stack."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-html-viewer-frame-min-height",
+      "default": "0",
+      "description": "Fallback minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-markup-viewer-frame-min-height",
+      "default": "var(--tp-html-viewer-frame-min-height, 0)",
+      "description": "Minimum height of the rendered document frame."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-asciidoc",
@@ -123,6 +164,10 @@
     {
       "name": "tp-switcher",
       "summary": "Switches between horizontal and vertical layouts based on available space."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],

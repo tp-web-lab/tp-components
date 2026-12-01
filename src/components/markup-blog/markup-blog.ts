@@ -15,8 +15,9 @@
 // tp-docgen:dependencies:end
 
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../radio-list/radio-list.js";
 import style from "./markup-blog.css?inline";
@@ -173,10 +174,15 @@ async function renderMarkup(
  *   </script>
  * </tp-markup-blog>
  */
-export class TpMarkupBlog extends TpBase {
+export class TpMarkupBlog extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-markup-blog-styles",
+		cssText: style,
+	};
+
 	public static override get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"src",
 			"value",
 			"language",
@@ -207,7 +213,6 @@ export class TpMarkupBlog extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.classList.add("tp-markup-blog");
-		this.ensureGlobalStyle("tp-markup-blog-styles", style);
 		this.captureLanguage();
 		this.source.observe(() => {
 			this.captureLanguage();
@@ -410,7 +415,7 @@ export class TpMarkupBlog extends TpBase {
 		});
 		return group;
 	}
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const revision = ++this.viewRevision;
 		const id = this.getAttribute("article") ?? "";
 		this.ui.replaceChildren();
@@ -441,7 +446,7 @@ export class TpMarkupBlog extends TpBase {
 			try {
 				if (article.src) {
 					content.textContent = "Loading article…";
-					const response = await fetch(article.src, {
+					const response = await fetchSourceFile(article.src, {
 						signal: this.controller?.signal,
 					});
 					if (!response.ok)

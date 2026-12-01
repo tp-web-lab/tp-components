@@ -10,7 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./divider.css?inline";
 
 export type TpDividerOrientation = "horizontal" | "vertical";
@@ -36,8 +36,11 @@ function isTpDividerOrientation(value: string): value is TpDividerOrientation {
  *       <p>Secondary content group.</p>
  *     </tp-box>
  */
-export class TpDivider extends TpBase {
-	private static readonly styleId = "tp-divider-styles";
+export class TpDivider extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-divider-styles",
+		cssText: style,
+	};
 
 	public static get observedAttributes(): string[] {
 		return ["orientation"];
@@ -65,8 +68,7 @@ export class TpDivider extends TpBase {
 
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle(TpDivider.styleId, style);
-		this.updateDivider();
+		this.render();
 	}
 
 	protected attributeChangedCallback(): void {
@@ -74,10 +76,10 @@ export class TpDivider extends TpBase {
 			return;
 		}
 
-		this.updateDivider();
+		this.render();
 	}
 
-	private updateDivider(): void {
+	protected override render(): void {
 		const orientation = this.orientation;
 
 		if (this.getAttribute("orientation") !== orientation) {

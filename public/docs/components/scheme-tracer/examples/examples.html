@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-scheme-tracer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Record factorial(5), inspect its five call frames and follow return values up to 120.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/recursion.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/scheme/scheme.js";
       import "/components/scheme-tracer/scheme-tracer.js";
@@ -19,46 +19,46 @@
       </script>
     </div>
 
-    <div role="example" label="Subexpressions on one line">
+    <div role="example" label="Subexpressions on one line" data-description="Record execution and use Next and Previous to follow the two additions and their multiplication on one line. Setting x to its existing value adds no visible state change: these identical internal snapshots are grouped; the final output is 30, including after saving and reloading the trace.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/same-line.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Tail recursion">
+    <div role="example" label="Tail recursion" data-description="Record sum-iter with 50 iterations. The result is 1275, and tail calls replace the active frame instead of growing the call stack.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/tail-recursion.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Independent closures">
+    <div role="example" label="Independent closures" data-description="Follow the separate count bindings captured by first and second. set! updates their retained environments; the output is 1, 2 and 11.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/closures.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Shared pairs and mutation">
+    <div role="example" label="Shared pairs and mutation" data-description="Compare shared and independent lists. set-car! changes both references to shared, while the separately constructed lists remain unchanged.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/shared-pairs.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Cyclic pair">
+    <div role="example" label="Cyclic pair" data-description="Follow the cdr arrow back to the same pair after set-cdr!. set-car! updates that same object through the cycle.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/cyclic-pair.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Vectors and aliases">
+    <div role="example" label="Vectors and aliases" data-description="Inspect the shared vector and its alias. vector-set! changes element 1 to 99 without creating a new vector.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/vectors.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Higher-order procedures">
+    <div role="example" label="Higher-order procedures" data-description="Step through map callbacks, first with square and then with a lambda capturing factor. The results are (1 4 9 16) and (3 6 9).">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/higher-order.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Error and call stack">
+    <div role="example" label="Error and call stack" data-description="Pass a number to car. Inspect the error, its source line and the active first-item call; previous steps remain available.">
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/error.scm"></tp-scheme-tracer>
     </div>
 
-    <div role="example" label="Replay a saved trace">
+    <div role="example" label="Replay a saved trace" data-description="Replay factorial from JSON without loading LIPS or executing Scheme. Save trace and Load trace save and reopen the complete recording.">
       <tp-scheme-tracer trace="/docs/components/scheme-tracer/examples/recursion.trace.json"></tp-scheme-tracer>
     </div>
-    <div role="example" label="Nested calls and a separate query">
+    <div role="example" label="Nested calls and a separate query" data-description="Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.">
       <p>Record execution, then choose Start at query to skip the warmup calculation and reach fact(4), whose result is 24. Use Next to enter a nested call: Step over completes that call without visiting its body, while Step out returns from the active function to its caller. Use Previous to revisit the skipped steps; First also restores access to initialization. All steps remain available after saving and reloading the trace.</p>
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/nested-calls.scm" query="(display (fact 4))"></tp-scheme-tracer>
     </div>
-    <div role="example" label="Constant expressions and intermediate values">
+    <div role="example" label="Constant expressions and intermediate values" data-description="Record execution and use Next to follow the highlighted operations and their Expression value until the result is 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running the program again.">
       <p>Record execution and use Next to follow the highlighted operations and their Expression value until the result is 57. Previous revisits each calculation; Save trace and Load trace preserve the intermediate values without running the program again.</p>
       <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/constant-expressions.scm"></tp-scheme-tracer>
     </div>

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-turtle",
   "classname": "TpTurtle",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a turtle DSL rendering component.",
   "examples": [
     {
@@ -90,17 +90,41 @@
       "description": "Downloads the current turtle drawing as SVG."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "replayCurrentProgram(): void",
       "inherited": false,
       "description": "Replays the current turtle program from its beginning."
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [

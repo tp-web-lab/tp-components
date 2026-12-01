@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-dragdrop" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Move tasks between To do and Done, including an empty column, by dragging or using the Move buttons.">
       <tp-box id="dragdrop-board" data-dragdrop-demo="" data-allow-script="">
         <p>Drag a task to <strong>To do</strong> or <strong>Done</strong>, including an empty column. The Move button sends a task to the other column without dragging.</p>
         <p>Keyboard: focus a card, press Enter, use the arrow keys to choose another card, then press Enter to drop before or after it. Escape cancels.</p>
@@ -25,7 +25,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/button/button.js";
@@ -185,7 +185,7 @@
       </script>
     </div>
 
-    <div role="example" label="Sortable list">
+    <div role="example" label="Sortable list" data-description="Reorder the publishing steps by dragging or using the Up and Down buttons, and observe the insertion indicator.">
       <tp-box id="dragdrop-sortable" data-sortable-demo="" data-allow-script="">
         <p>Arrange these steps in the order you prefer. Drag an entry above or below another entry, or use its Up and Down buttons.</p>
         <p>Keyboard: Tab to an entry, press Enter or Space to grab it, use the arrow keys to choose a position, then press Enter or Space to drop. Escape cancels.</p>
@@ -202,7 +202,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Tree drag and drop">
+    <div role="example" label="Tree drag and drop" data-description="Move files and folders within the tree and observe the highlighted destination; this example uses tp-dragdrop through tp-tree.">
       <tp-box>
         <p>Organize this project by dragging files or folders. Try moving <strong>notes.md</strong> into <strong>Documentation</strong>, then move <strong>index.html</strong> above <strong>app.js</strong>.</p>
         <p>Drop in the middle of a folder row to move an item into it, or near the top or bottom of a row to insert it before or after that item. The tree highlights the destination. Moving a folder also moves its children.</p>

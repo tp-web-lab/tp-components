@@ -1,3 +1,9 @@
+:where(:root) {
+  --tp-html-viewer-language-icon-size: 1.5em;
+  --tp-html-viewer-panel-gap: 0;
+  --tp-html-viewer-panel-threshold: 60rem;
+}
+
 .tp-html-viewer-output pre {
   margin: 0;
   max-width: 100%;

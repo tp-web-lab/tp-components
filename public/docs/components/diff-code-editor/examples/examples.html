@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-diff-code-editor" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Compare two JavaScript versions, edit either side and apply a selected difference in either direction.">
       <tp-diff-code-editor>
         <dl>
           <dt>left</dt>
@@ -23,7 +23,7 @@
       </tp-diff-code-editor>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/diff-code-editor/diff-code-editor.js";
 
@@ -72,11 +72,11 @@
       </script>
     </div>
 
-    <div role="example" label="Read-only files">
+    <div role="example" label="Read-only files" data-description="Compare two JavaScript files without editing them; navigate differences and save either source.">
       <tp-diff-code-editor readonly src-left="/docs/components/diff-code-editor/examples/before.js" src-right="/docs/components/diff-code-editor/examples/after.js"></tp-diff-code-editor>
     </div>
 
-    <div role="example" label="Wrapped Markdown">
+    <div role="example" label="Wrapped Markdown" data-description="Compare Markdown sources with wrapped lines, heading colors and list markers.">
       <tp-diff-code-editor wrap language="markdown" filename-left="draft.md" filename-right="review.md">
         <dl>
           <dt>left</dt><dd><script type="tp/markdown">

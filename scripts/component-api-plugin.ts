@@ -222,25 +222,13 @@ export async function generateComponentApiForChangedFile(
 		.relative(rootDir, filePath)
 		.split(path.sep)
 		.join(path.posix.sep);
-	const directory = path.posix.dirname(relativePath);
-	const name = path.posix.basename(directory);
-	const sourcePath = path.posix.join(componentsDir, name, `${name}.ts`);
-
+	if (!relativePath.startsWith(`${componentsDir}/`)) return;
 	if (
-		relativePath !== sourcePath &&
-		relativePath !== `${directory}/${name}.css`
+		relativePath.endsWith(".css") ||
+		(relativePath.endsWith(".ts") && isPrimaryComponentSource(relativePath))
 	) {
-		return;
-	}
-
-	// Shared style directories (trace, interpreter, ...) have no component class.
-	if (!(await readOptionalFile(path.join(rootDir, sourcePath)))) return;
-
-	// Public methods and attributes may be inherited by any component family.
-	if (relativePath.endsWith(".ts") || /-multi-(pages|slides)$/.test(name)) {
+		// A stylesheet or class may supply the public API of several descendants.
 		await generateComponentApiFiles(rootDir, componentsDir);
-	} else {
-		await generateComponentApiFile(rootDir, sourcePath);
 	}
 }
 
@@ -264,10 +252,35 @@ async function generateComponentApiFile(
 	const componentDirectory = path.dirname(sourcePath);
 	const componentName = path.basename(componentDirectory);
 	const cssPath = path.join(componentDirectory, `${componentName}.css`);
-	const cssText = await readOptionalFile(cssPath);
+	const cssText = await componentCssText(parsed, cssPath);
 	const outputPath = path.join(componentDirectory, `${componentName}.json`);
-	const api = buildComponentApi(parsed, cssText, componentName);
-	api.methods = await documentMethods(parsed, new Set());
+
+	const ancestors = [];
+	let current = await parentSource(parsed);
+	const visited = new Set([sourcePath]);
+	while (current && !visited.has(current.sourceFile.fileName)) {
+		visited.add(current.sourceFile.fileName);
+		ancestors.push(current);
+		current = await parentSource(current);
+	}
+	const cssProperties = new Map<string, ComponentApiCssProperty>();
+	ancestors.reverse();
+	for (const base of ancestors) {
+		const file = base.sourceFile.fileName.replace(/\.ts$/, ".css");
+		for (const property of extractCssProperties(
+			base,
+			await componentCssText(base, file),
+			path.basename(file, ".css"),
+			cssProperties,
+		)) {
+			cssProperties.set(property.name, property);
+		}
+	}
+	const api = buildComponentApi(parsed, cssText, componentName, cssProperties);
+	for (const property of api.cssproperties)
+		cssProperties.set(property.name, property);
+	api.cssproperties = [...cssProperties.values()].sort(compareByName);
+	api.methods = documentMethods(parsed, ancestors);
 	if (
 		/-multi-(pages|slides)$|-(interpreter|playground|viewer)-question$/.test(
 			componentName,
@@ -318,7 +331,13 @@ async function documentAttributes(
 ): Promise<ComponentApiAttribute[]> {
 	const own = extractAttributes(parsed);
 	const parent = extractSuperclass(parsed.classNode, parsed.sourceFile);
-	if (!parent || parent === "TpBase" || seen.has(parent)) return own;
+	if (
+		!parent ||
+		parent === "TpBase" ||
+		parent === "TpRenderable" ||
+		seen.has(parent)
+	)
+		return own;
 	seen.add(parent);
 	for (const statement of parsed.sourceFile.statements) {
 		if (
@@ -352,15 +371,11 @@ async function documentAttributes(
 	return own;
 }
 
-/** Includes inherited public actions in every concrete component API. */
-async function documentMethods(
+async function parentSource(
 	parsed: ParsedSource,
-	seen: Set<string>,
-): Promise<ComponentApiMethod[]> {
-	const own = extractMethods(parsed);
+): Promise<ParsedSource | null> {
 	const parent = extractSuperclass(parsed.classNode, parsed.sourceFile);
-	if (!parent || parent === "TpBase" || seen.has(parent)) return own;
-	seen.add(parent);
+	if (!parent) return null;
 	for (const statement of parsed.sourceFile.statements) {
 		if (
 			!ts.isImportDeclaration(statement) ||
@@ -374,23 +389,74 @@ async function documentMethods(
 			!bindings.elements.some((item) => item.name.text === parent)
 		)
 			continue;
+		const specifier = statement.moduleSpecifier.text;
 		const file = path.resolve(
 			path.dirname(parsed.sourceFile.fileName),
-			statement.moduleSpecifier.text.replace(/\.js$/, ".ts"),
+			path.extname(specifier)
+				? specifier.replace(/\.js$/, ".ts")
+				: `${specifier}.ts`,
 		);
 		const source = await readOptionalFile(file);
 		const base = source ? parseSource(file, source) : null;
-		if (!base) continue;
-		const methods = new Map(
-			(await documentMethods(base, seen)).map((item) => [
-				item.name.split("(")[0],
-				{ ...item, inherited: true },
-			]),
-		);
-		for (const item of own) methods.set(item.name.split("(")[0], item);
-		return [...methods.values()].sort(compareByName);
+		if (base) return base;
 	}
-	return own;
+	return null;
+}
+
+function documentMethods(
+	parsed: ParsedSource,
+	ancestors: ParsedSource[],
+): ComponentApiMethod[] {
+	let methods: ComponentApiMethod[] = [];
+	for (const component of [...ancestors, parsed]) {
+		const own = extractMethods(component);
+		const ownNames = new Set(own.map((method) => methodKey(method.name)));
+		methods = methods.filter((method) => !ownNames.has(methodKey(method.name)));
+		methods.push(
+			...(component === parsed
+				? own
+				: own.map((method) => ({ ...method, inherited: true }))),
+		);
+	}
+	return methods.sort(compareByName);
+}
+
+async function componentCssText(
+	parsed: ParsedSource,
+	primary: string,
+): Promise<string> {
+	const files = new Set<string>();
+	async function readStyle(file: string): Promise<string> {
+		if (files.has(file)) return "";
+		files.add(file);
+		const css = await readOptionalFile(file);
+		const parts = [css];
+		for (const match of css.matchAll(/@import\s+["'](\.[^"']+\.css)["']/g)) {
+			if (match[1])
+				parts.push(await readStyle(path.resolve(path.dirname(file), match[1])));
+		}
+		return parts.join("\n");
+	}
+	const parts = [await readStyle(primary)];
+	for (const statement of parsed.sourceFile.statements) {
+		if (
+			!ts.isImportDeclaration(statement) ||
+			!ts.isStringLiteral(statement.moduleSpecifier)
+		)
+			continue;
+		const specifier = statement.moduleSpecifier.text;
+		if (specifier.startsWith(".") && specifier.endsWith(".css?inline")) {
+			parts.push(
+				await readStyle(
+					path.resolve(
+						path.dirname(primary),
+						specifier.replace(/\?inline$/, ""),
+					),
+				),
+			);
+		}
+	}
+	return parts.join("\n");
 }
 
 function isPrimaryComponentSource(relativePath: string): boolean {
@@ -459,6 +525,7 @@ function buildComponentApi(
 	parsed: ParsedSource,
 	cssText: string,
 	componentName: string,
+	inherited: ReadonlyMap<string, ComponentApiCssProperty>,
 ): ComponentApiManifest {
 	return {
 		tagname: extractTagName(parsed.classNode),
@@ -470,7 +537,12 @@ function buildComponentApi(
 		attributes: extractAttributes(parsed),
 		methods: extractMethods(parsed),
 		events: extractEvents(parsed),
-		cssproperties: extractCssProperties(parsed, cssText, componentName),
+		cssproperties: extractCssProperties(
+			parsed,
+			cssText,
+			componentName,
+			inherited,
+		),
 		dependencies: extractDependencyMetadata(parsed.sourceText),
 		credits: extractCreditMetadata(parsed.sourceText),
 	};
@@ -915,8 +987,21 @@ function parseAttributeRemainder(value: string): {
 	};
 }
 
+/** Group overloads during inheritance, keeping static and instance names distinct. */
+function methodKey(signature: string): string {
+	return signature.replace(/[<(][\s\S]*$/, "");
+}
+
 function extractMethods(parsed: ParsedSource): ComponentApiMethod[] {
 	const methods: ComponentApiMethod[] = [];
+	const overloads = new Set(
+		parsed.classNode.members
+			.filter(ts.isMethodDeclaration)
+			.filter((member) => !member.body)
+			.map((member) =>
+				methodKey(renderMethodSignature(member, parsed.sourceFile)),
+			),
+	);
 
 	for (const member of parsed.classNode.members) {
 		if (!ts.isMethodDeclaration(member) || !ts.isIdentifier(member.name)) {
@@ -930,10 +1015,7 @@ function extractMethods(parsed: ParsedSource): ComponentApiMethod[] {
 			continue;
 		}
 
-		if (
-			hasModifier(member, ts.SyntaxKind.StaticKeyword) ||
-			hasJSDocTag(member, "internal")
-		) {
+		if (hasJSDocTag(member, "internal")) {
 			continue;
 		}
 
@@ -947,8 +1029,10 @@ function extractMethods(parsed: ParsedSource): ComponentApiMethod[] {
 			continue;
 		}
 
+		const name = renderMethodSignature(member, parsed.sourceFile);
+		if (member.body && overloads.has(methodKey(name))) continue;
 		methods.push({
-			name: renderMethodSignature(member, parsed.sourceFile),
+			name,
 			inherited: false,
 			description:
 				getSummary(member) ||
@@ -964,10 +1048,13 @@ function extractEvents(parsed: ParsedSource): ComponentApiEvent[] {
 	const descriptions = extractEventDescriptions(parsed.classNode);
 	const details = extractEventDetails(parsed.classNode);
 	const events = new Map<string, ComponentApiEvent>();
+	const prefix = `${extractTagName(parsed.classNode)}-`;
 
 	for (const [name, description] of descriptions) {
 		events.set(name, {
 			name,
+			// A public event can be dispatched by a helper or by a base class using the concrete tag.
+			emitted: name.startsWith(prefix),
 			description: description || inferEventDescription(name),
 			detail: details.get(name) ?? "void",
 		});
@@ -986,7 +1073,7 @@ function extractEvents(parsed: ParsedSource): ComponentApiEvent[] {
 			if (name !== undefined) {
 				events.set(name, {
 					name,
-					emitted: node.expression.getText(parsed.sourceFile) === "CustomEvent",
+					emitted: name.startsWith(prefix),
 					description: descriptions.get(name) || inferEventDescription(name),
 					detail:
 						details.get(name) ??
@@ -1047,17 +1134,25 @@ function extractCssProperties(
 	parsed: ParsedSource,
 	cssText: string,
 	componentName: string,
+	inherited: ReadonlyMap<string, ComponentApiCssProperty>,
 ): ComponentApiCssProperty[] {
 	const descriptions = extractCssPropertyDescriptions(parsed.classNode);
+	for (const match of cssText.matchAll(
+		/\/\*\s*@cssprop\s+(--[\w-]+)\s+([^*]+?)\s*\*\//g,
+	)) {
+		if (match[1] && match[2] && !descriptions.has(match[1]))
+			descriptions.set(match[1], { description: match[2].trim() });
+	}
 	const properties = new Map<string, ComponentApiCssProperty>();
 	const componentPrefix = `--tp-${componentName}-`;
 
 	for (const variable of collectCssVariables(
-		`${parsed.sourceText}\n${cssText}`,
+		`${cssText}\n${parsed.sourceText.replace(/\/\*[\s\S]*?\*\//g, "")}`,
 	)) {
 		if (
 			!variable.name.startsWith(componentPrefix) &&
-			!descriptions.has(variable.name)
+			!descriptions.has(variable.name) &&
+			!inherited.has(variable.name)
 		) {
 			continue;
 		}
@@ -1065,9 +1160,11 @@ function extractCssProperties(
 		properties.set(variable.name, {
 			name: variable.name,
 			default:
-				descriptions.get(variable.name)?.default ?? variable.defaultValue,
+				descriptions.get(variable.name)?.default ??
+				(variable.defaultValue || "unset"),
 			description:
 				descriptions.get(variable.name)?.description ||
+				inherited.get(variable.name)?.description ||
 				inferCssPropertyDescription(variable.name, componentName),
 		});
 	}
@@ -1078,16 +1175,13 @@ function extractCssProperties(
 		if (property === undefined) {
 			properties.set(name, {
 				name,
-				default: documented.default ?? '""',
+				default: documented.default ?? "unset",
 				description,
 			});
 			continue;
 		}
 
 		property.description = description;
-		if (property.default === "") {
-			property.default = '""';
-		}
 	}
 
 	return [...properties.values()].sort(compareByName);
@@ -1171,7 +1265,8 @@ function collectCssVariables(sourceText: string): CssVariable[] {
 	let searchIndex = 0;
 
 	for (const declaration of declarations) {
-		variables.set(declaration.name, declaration);
+		if (!variables.has(declaration.name))
+			variables.set(declaration.name, declaration);
 	}
 
 	while (searchIndex < sourceText.length) {
@@ -1190,7 +1285,7 @@ function collectCssVariables(sourceText: string): CssVariable[] {
 		const content = sourceText.slice(contentStart, end);
 		const [namePart, fallbackPart = ""] = splitTopLevelComma(content);
 		const name = namePart.trim();
-		if (name.startsWith("--") && !variables.has(name)) {
+		if (/^--[\w-]+$/.test(name) && !variables.get(name)?.defaultValue) {
 			variables.set(name, {
 				name,
 				defaultValue: normalizeCssFallback(fallbackPart),
@@ -1205,7 +1300,7 @@ function collectCssVariables(sourceText: string): CssVariable[] {
 
 function collectCssDeclarations(sourceText: string): CssVariable[] {
 	const variables: CssVariable[] = [];
-	const pattern = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+);/g;
+	const pattern = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+)(?=[;}])/g;
 
 	for (const match of sourceText.matchAll(pattern)) {
 		const name = match[1] ?? "";
@@ -1231,17 +1326,17 @@ function inferCustomEventDetail(
 	}
 
 	const detail = options.properties.find(
-		(property): property is Ts.PropertyAssignment => {
-			return (
-				ts.isPropertyAssignment(property) &&
-				getPropertyName(property.name, sourceFile) === "detail"
-			);
-		},
+		(
+			property,
+		): property is Ts.PropertyAssignment | Ts.ShorthandPropertyAssignment =>
+			(ts.isPropertyAssignment(property) ||
+				ts.isShorthandPropertyAssignment(property)) &&
+			getPropertyName(property.name, sourceFile) === "detail",
 	);
-
-	if (detail === undefined) {
-		return "void";
-	}
+	if (!detail) return "void";
+	const payloadType = node.typeArguments?.[0];
+	if (payloadType) return payloadType.getText(sourceFile);
+	if (ts.isShorthandPropertyAssignment(detail)) return "unknown";
 
 	if (!ts.isObjectLiteralExpression(detail.initializer)) {
 		return inferExpressionType(detail.initializer, "detail");
@@ -1312,7 +1407,10 @@ function renderMethodSignature(
 		.join(", ");
 	const returnType = method.type?.getText(sourceFile) ?? "void";
 	const genericPart = typeParameters === undefined ? "" : `<${typeParameters}>`;
-	return `${name}${genericPart}(${parameters}): ${returnType}`;
+	const prefix = hasModifier(method, ts.SyntaxKind.StaticKeyword)
+		? "static "
+		: "";
+	return `${prefix}${name}${genericPart}(${parameters}): ${returnType}`;
 }
 
 function getSummary(node: Ts.Node): string {

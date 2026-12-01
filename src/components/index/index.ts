@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { TpBase, type TpComponentStyle } from "../base/base.js";
 import style from "./index.css?inline";
 /**
  * The custom `<tp-index>` element defines an alphabetical index entry with optional descriptive content and links to its occurrences.
@@ -32,6 +32,11 @@ import style from "./index.css?inline";
  * </div>
  */
 export class TpIndex extends TpBase {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-index-styles",
+		cssText: style,
+	};
+
 	public get ref(): string {
 		return this.getAttribute("ref") ?? "";
 	}
@@ -55,10 +60,6 @@ export class TpIndex extends TpBase {
 	}
 	public set index(value: string) {
 		this.setAttribute("index", value);
-	}
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle("tp-index-styles", style);
 	}
 }
 if (!customElements.get("tp-index")) customElements.define("tp-index", TpIndex);

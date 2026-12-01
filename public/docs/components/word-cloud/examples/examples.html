@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-word-cloud" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Compare the tp logo with the ranked word groups inside the circular silhouette. Empty list items create additional size steps between groups.">
       <tp-word-cloud shape="circle" color="glaz" bg-color="glaz" scale="1" rotate="0">
         <ol>
           <li><tp-icon name="logo-tp" aria-label="tp logo"></tp-icon></li>
@@ -17,7 +17,7 @@
       </tp-word-cloud>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/icon/icon.js";
       import "/components/word-cloud/word-cloud.js";

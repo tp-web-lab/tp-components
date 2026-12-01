@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-component-viewer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the button documentation, then select Demo to change its configuration.">
       <tp-component-viewer tag="tp-button"></tp-component-viewer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/component-viewer/component-viewer.js";
 
@@ -18,7 +18,7 @@
       </script>
     </div>
 
-    <div role="example" label="Custom content">
+    <div role="example" label="Custom content" data-description="Load an outlined button from an HTML file, then change its variant or size while preserving its label.">
       <tp-component-viewer src="/docs/components/component-viewer/examples/button.html"></tp-component-viewer>
     </div>
   </template>

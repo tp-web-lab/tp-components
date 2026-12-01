@@ -1,7 +1,7 @@
 {
   "tagname": "tp-button",
   "classname": "TpButton",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an action button or navigation link, with configurable appearance and loading feedback.",
   "examples": [
     {
@@ -124,16 +124,32 @@
       "name": "activate(): void",
       "inherited": false,
       "description": "Activates the button or follows its link, unless disabled or loading. Browser permission prompts still require a user gesture."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     }
   ],
   "events": [
     {
       "name": "click",
+      "emitted": false,
       "description": "Native click event bubbling from the inner button or link when activated by pointer or keyboard; disabled controls suppress activation. This is not a CustomEvent, so there is no custom detail payload.",
       "detail": "void"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-button-accent",
       "default": "var(--tp-neutral-text-colorful)",
@@ -171,8 +187,8 @@
     },
     {
       "name": "--tp-button-outline-foreground",
-      "default": "var(--tp-brand-text-on-soft)",
-      "description": "Controls the outline foreground."
+      "default": "var(--tp-neutral-text-on-soft)",
+      "description": "Text color of an enabled outlined button or link on hover. Each variant uses its matching text-on-soft color."
     },
     {
       "name": "--tp-button-padding-block",

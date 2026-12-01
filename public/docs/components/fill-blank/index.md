@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="fill-blank" library="components" size="1.25em"></tp-icon> Fill in blank
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-fill-blank>` element collects answers in text fields and rich-content blanks.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-fill-blank>
   <p>The capital of France is <tp-textfield name="capital" placeholder="City name" aria-label="Capital of France" clearable=""></tp-textfield>.</p>
 </tp-fill-blank>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -33,6 +19,54 @@ The custom `<tp-fill-blank>` element collects answers in text fields and rich-co
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-fill-blank></tp-fill-blank>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/fill-blank/fill-blank.js";
+  import "/components/textfield/textfield.js";
+
+  const component = document.createElement("tp-fill-blank");
+  const p = document.createElement("p");
+  p.append("The capital of France is ");
+  const textfield = document.createElement("tp-textfield");
+  textfield.setAttribute("name", "capital");
+  textfield.setAttribute("placeholder", "City name");
+  textfield.setAttribute("aria-label", "Capital of France");
+  textfield.setAttribute("clearable", "");
+  p.append(textfield);
+  p.append(".");
+  component.append(p);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -78,7 +112,7 @@ import
   import "/path/to/components/fill-blank/fill-blank.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/fill-blank/fill-blank.js";
   ```
@@ -87,33 +121,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Type a city name into the textfield to complete the sentence, then use its clear button to empty it.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Selected answer with tp-blank
-: Select the triangle or square, or drag its image onto the blank, then clear it. Observe each tp-fill-blank-change event, including the stored value and the FormData entries.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/fill-blank/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -32,6 +32,10 @@
  * @summary Switches between horizontal and vertical layouts based on available space.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
  * @summary LaTeX.js conversion and patched TikZJax assets.
  */
@@ -43,6 +47,7 @@
 
 import { renderLatexToFragment } from "@tp/tp-latex";
 import { dedent } from "../../utilities/code.js";
+import { componentScriptSelector } from "../../utilities/component-script.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
 import {
 	fetchLatexBibliographyFiles,
@@ -60,11 +65,26 @@ import {
 } from "../markup-viewer/markup-viewer.js";
 
 type LatexMode = "render" | "html";
+/** Reads named LaTeX documents separated by example markers. */
+export function extractLatexExamples(source: string) {
+	const markers = [...source.matchAll(/^% !tp-example (.+)$/gm)];
+	if (!markers.length) return [];
+	return markers.map((marker, index) => ({
+		label: (marker[1] ?? "Example").trim(),
+		source: source
+			.slice((marker.index ?? 0) + marker[0].length, markers[index + 1]?.index)
+			.trim(),
+	}));
+}
+
 /**
  * The custom `<tp-latex-viewer>` element presents editable LaTeX examples with rendered and generated HTML views.
  *
  * @summary Presents editable LaTeX examples with rendered and generated HTML views.
  * @tagname tp-latex-viewer
+ * @cssprop [--tp-latex-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-latex-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-latex-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @attr {string} src = "" - Comma-separated URLs of LaTeX example files.
  * @attr {boolean} allow-script = false - Executes scripts in the generated HTML preview.
  * @attr {boolean} lite = false - Compact viewer with rendered output.
@@ -90,7 +110,7 @@ export class TpLatexViewer extends TpMarkupViewer<
 	];
 	protected readInlineSource(): MarkupViewerExample<string | undefined> {
 		const script = this.querySelector(
-			':scope > script:is([type="tp/latex"], [type="tp/latex-viewer"])',
+			componentScriptSelector(this, "tp/latex", "tp/latex-viewer"),
 		);
 		return {
 			label: "Example",
@@ -101,18 +121,10 @@ export class TpLatexViewer extends TpMarkupViewer<
 	protected override extractExamples(
 		example: MarkupViewerExample<string | undefined>,
 	): MarkupViewerExample<string | undefined>[] {
-		const markers = [...example.source.matchAll(/^% !tp-example (.+)$/gm)];
-		if (!markers.length) return [example];
-		return markers.map((marker, index) => ({
-			label: (marker[1] ?? "Example").trim(),
-			source: example.source
-				.slice(
-					(marker.index ?? 0) + marker[0].length,
-					markers[index + 1]?.index,
-				)
-				.trim(),
-			context: example.context,
-		}));
+		const entries = extractLatexExamples(example.source);
+		return entries.length
+			? entries.map((entry) => ({ ...entry, context: example.context }))
+			: [example];
 	}
 	protected createExternalContext(url: URL): string {
 		return url.href;

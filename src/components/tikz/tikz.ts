@@ -20,8 +20,10 @@
 import fontsAsset from "@tp/tp-latex/tikz-fonts.css?url&no-inline";
 import engineAsset from "@tp/tp-latex/tikzjax.js?url&no-inline";
 import { dedent } from "../../utilities/code.js";
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./tikz.css?inline";
 
 const tikzjaxURL = new URL(engineAsset, import.meta.url).href;
@@ -54,7 +56,12 @@ const textFontsURL = new URL(fontsAsset, import.meta.url).href;
  *   \draw[color=orange] plot (\x,{0.05*exp(\x)}) node[right] {$f(x) = \frac{1}{20} \mathrm e^x$};
  * \end{tikzpicture}</script></tp-tikz>
  */
-export class TpTikz extends TpBase {
+export class TpTikz extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-tikz-styles",
+		cssText: style,
+	};
+
 	public static get observedAttributes(): string[] {
 		return ["src", "value", "libraries", "label", "scale"];
 	}
@@ -122,9 +129,9 @@ export class TpTikz extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-tikz-styles", style);
 		this.snapshot ??= dedent(
-			this.querySelector('script[type="tp/tikz"]')?.textContent ??
+			this.querySelector(componentScriptSelector(this, "tp/tikz"))
+				?.textContent ??
 				this.textContent ??
 				"",
 		);
@@ -178,7 +185,7 @@ export class TpTikz extends TpBase {
 		);
 	}
 
-	private async render(): Promise<void> {
+	protected override async render(): Promise<void> {
 		const revision = ++this.revision;
 		this.request?.abort();
 		this.request = new AbortController();
@@ -190,7 +197,7 @@ export class TpTikz extends TpBase {
 		try {
 			let source = this.value;
 			if (this.src.trim()) {
-				const response = await fetch(
+				const response = await fetchSourceFile(
 					resolveComponentSourceUrl(this, this.src),
 					{ signal: this.request.signal },
 				);

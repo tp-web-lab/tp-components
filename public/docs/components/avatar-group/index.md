@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="avatar-group" library="components" size="1.25em"></tp-icon> Avatar group
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-avatar-group>` element groups avatars into a compact visual collection.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-avatar-group>
@@ -22,12 +14,6 @@ The custom `<tp-avatar-group>` element groups avatars into a compact visual coll
 </tp-avatar-group>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -35,6 +21,59 @@ The custom `<tp-avatar-group>` element groups avatars into a compact visual coll
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-avatar-group></tp-avatar-group>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/avatar-group/avatar-group.js";
+  import "/components/avatar/avatar.js";
+
+  const component = document.createElement("tp-avatar-group");
+  const avatar = document.createElement("tp-avatar");
+  avatar.setAttribute("initials", "AL");
+  avatar.setAttribute("label", "Ada Lovelace");
+  component.append(avatar);
+  const avatar2 = document.createElement("tp-avatar");
+  avatar2.setAttribute("initials", "GH");
+  avatar2.setAttribute("label", "Grace Hopper");
+  component.append(avatar2);
+  const avatar3 = document.createElement("tp-avatar");
+  avatar3.setAttribute("initials", "KT");
+  avatar3.setAttribute("label", "Katherine Johnson");
+  component.append(avatar3);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To adjust the overlap between avatars, set `offset` to a nonnegative CSS length.
+- To choose the avatar stacking order, set `order` to `ltr` or `rtl`.
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -67,7 +106,7 @@ import
   import "/path/to/components/avatar-group/avatar-group.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/avatar-group/avatar-group.js";
   ```
@@ -76,30 +115,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Compare three overlapping avatars. Later avatars cover earlier ones while names remain in their original reading order.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/avatar-group/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -11,12 +11,6 @@
             :src: /docs/components/include/examples/welcome.html
             :loading: Loading the shared notice…
 
-      .. example:: Raw HTML
-
-         .. tp-include::
-            :src: /docs/components/include/examples/welcome.html
-            :mode: raw
-
       .. example:: Javascript API
 
          .. script::
@@ -32,6 +26,12 @@
             example.append(element1);
 
             document.body.append(example);
+
+      .. example:: Raw HTML
+
+         .. tp-include::
+            :src: /docs/components/include/examples/welcome.html
+            :mode: raw
 
       .. example:: Converted Markdown
 

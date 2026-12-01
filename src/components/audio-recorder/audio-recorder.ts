@@ -17,7 +17,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { AudioTranscript } from "./transcript.js";
 import "../button/button.js";
 import type { TpButton } from "../button/button.js";
@@ -32,17 +32,22 @@ import style from "./audio-recorder.css?inline";
  * @attr {string} legend = "Audio recorder" - Caption of the fieldset surrounding the controls.
  * @attr {string} transcript = "" - Safari only (temporary): CSS selector of the element receiving recognized speech; fields receive their value, other elements receive text.
  * @tagname tp-audio-recorder
- * @event tp-audio-recorded Emitted when a recording is ready.
- * @eventdetail tp-audio-recorded { blob: Blob }
+ * @event tp-audio-recorder-recorded Emitted when a recording is ready.
+ * @eventdetail tp-audio-recorder-recorded { blob: Blob }
  *  @accessibility Groups recording controls in a native fieldset with a legend; Record, Stop and Clear use labelled buttons whose disabled state follows recording availability.
  * @accessibility Exposes recording and transcription messages through status regions and provides labelled native audio playback controls and a download link.
  * @accessibilityresponsibility Provide a meaningful legend and an alternative response method when microphone recording is unavailable or unsuitable; review any automatic transcript before using it as an equivalent text alternative.
  * @example
  * <tp-audio-recorder></tp-audio-recorder>
  */
-export class TpAudioRecorder extends TpBase {
+export class TpAudioRecorder extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-speech-controls-styles", cssText: speechControlsStyle },
+		{ id: "tp-audio-recorder-styles", cssText: style },
+	];
+
 	public static override get observedAttributes(): string[] {
-		return [...TpBase.observedAttributes, "legend", "transcript"];
+		return [...TpRenderable.observedAttributes, "legend", "transcript"];
 	}
 	/** CSS selector for the transcript destination. */
 	public get transcript(): string {
@@ -83,8 +88,6 @@ export class TpAudioRecorder extends TpBase {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
-		this.ensureGlobalStyle("tp-speech-controls-styles", speechControlsStyle);
-		this.ensureGlobalStyle("tp-audio-recorder-styles", style);
 		if (!this.status) this.render();
 		this.transcription.checkBrowser();
 		window.addEventListener("pagehide", this.onPageHide);
@@ -96,7 +99,7 @@ export class TpAudioRecorder extends TpBase {
 		this.release();
 	}
 
-	private render(): void {
+	protected override render(): void {
 		const controls = document.createElement("tp-button-group");
 		controls.className = "tp-speech-controls";
 		controls.dataset.helpGroup = "Recording";
@@ -182,9 +185,9 @@ export class TpAudioRecorder extends TpBase {
 				throw new Error("unsupported");
 			const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
 			if (generation !== this.generation || !this.isConnected) {
-				stream.getTracks().forEach((t) => {
+				for (const t of stream.getTracks()) {
 					t.stop();
-				});
+				}
 				return;
 			}
 			this.stream = stream;
@@ -194,9 +197,9 @@ export class TpAudioRecorder extends TpBase {
 				if (e.data.size) chunks.push(e.data);
 			};
 			recording.onstop = () => {
-				stream.getTracks().forEach((t) => {
+				for (const t of stream.getTracks()) {
 					t.stop();
-				});
+				}
 				if (generation !== this.generation) return;
 				this.transcription.stop();
 				this.recorder = null;
@@ -220,7 +223,7 @@ export class TpAudioRecorder extends TpBase {
 						this.status.textContent =
 							"Recording ready. Listen back and download it before leaving this page.";
 					this.dispatchEvent(
-						new CustomEvent("tp-audio-recorded", {
+						new CustomEvent("tp-audio-recorder-recorded", {
 							bubbles: true,
 							detail: { blob },
 						}),
@@ -246,9 +249,9 @@ export class TpAudioRecorder extends TpBase {
 					"Recording… Press Stop when you have finished.";
 		} catch {
 			if (generation !== this.generation) return;
-			this.stream?.getTracks().forEach((t) => {
+			for (const t of this.stream?.getTracks() ?? []) {
 				t.stop();
-			});
+			}
 			this.stream = null;
 			if (this.status)
 				this.status.textContent =
@@ -270,9 +273,9 @@ export class TpAudioRecorder extends TpBase {
 		}
 		this.transcription.stop();
 		if (this.recorder?.state === "recording") this.recorder.stop();
-		this.stream?.getTracks().forEach((t) => {
+		for (const t of this.stream?.getTracks() ?? []) {
 			t.stop();
-		});
+		}
 		this.stopButton?.setAttribute("disabled", "");
 	}
 
@@ -297,9 +300,9 @@ export class TpAudioRecorder extends TpBase {
 		this.pending = false;
 		if (this.recorder?.state === "recording") this.recorder.stop();
 		this.recorder = null;
-		this.stream?.getTracks().forEach((t) => {
+		for (const t of this.stream?.getTracks() ?? []) {
 			t.stop();
-		});
+		}
 		this.stream = null;
 		this.clear(false);
 	}

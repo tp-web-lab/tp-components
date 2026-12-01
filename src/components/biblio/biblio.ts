@@ -5,7 +5,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { TpBase, type TpComponentStyle } from "../base/base.js";
 import style from "./biblio.css?inline";
 /**
  * The custom `<tp-biblio>` element defines a hidden bibliography entry for reference tooltips and generated lists.
@@ -24,15 +24,16 @@ import style from "./biblio.css?inline";
  * </div>
  */
 export class TpBiblio extends TpBase {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-biblio-styles",
+		cssText: style,
+	};
+
 	public get ref(): string {
 		return this.getAttribute("ref") ?? "";
 	}
 	public set ref(value: string) {
 		this.setAttribute("ref", value);
-	}
-	protected override connectedCallback(): void {
-		super.connectedCallback();
-		this.ensureGlobalStyle("tp-biblio-styles", style);
 	}
 }
 if (!customElements.get("tp-biblio"))

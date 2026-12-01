@@ -1,10 +1,10 @@
 <tp-html-viewer label="tp-latex-multi-slides" allow-script preserve-source style="--tp-html-viewer-frame-min-height: 32rem">
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Move between the slides rendered from the latex source.">
       <tp-latex-multi-slides repository="/docs/components/_shared/intro-documents/latex" label="A small guide"></tp-latex-multi-slides>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/latex/latex.js";
       import "/components/latex-multi-slides/latex-multi-slides.js";

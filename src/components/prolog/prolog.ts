@@ -1,3 +1,4 @@
+import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { claimInterpreterEngineNotice } from "../../utilities/interpreter-engine-notice.js";
 import { InterpreterTraceController } from "../interpreter/interpreter-trace-controller.js";
 import { prologNotebookSource } from "./prolog-notebook-source.js";
@@ -59,7 +60,7 @@ import { prologNotebookSource } from "./prolog-notebook-source.js";
 
 import { getCodeFromScript } from "../../utilities/code.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { readInterpreterSource } from "../interpreter/interpreter-source.js";
 import "../toolbar/toolbar.js";
 import "../divider/divider.js";
@@ -103,6 +104,10 @@ const prologLibraries = [
  *
  * @summary Provides an interactive Prolog interpreter.
  * @tagname tp-prolog
+ * @cssprop [--tp-prolog-query-rows=1] Initial number of visible rows in a multiline query.
+ * @cssprop [--tp-prolog-check-icon-size=1em] Size of the library selection checkmark.
+ * @cssprop [--tp-prolog-language-icon-size=1.5em] Size of the language icon in the toolbar.
+ * @cssprop [--tp-prolog-trace-drawer-width=75%] Width of the trace drawer.
  * @keyboard {Shift+Enter} Reload changed source, then execute the current query from its input field.
  * @attr {string} src = "" - External Prolog source file; takes precedence over value and the inline script. Changes take effect on Reset.
  * @attr {boolean} tracer = false - Enables recording the current program and query in a drawer initially 75% wide.
@@ -122,7 +127,12 @@ const prologLibraries = [
  *   </script>
  * </tp-prolog>
  */
-export class TpProlog extends TpBase {
+export class TpProlog extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-prolog-style",
+		cssText: style,
+	};
+
 	private readonly traceController = new InterpreterTraceController(this, {
 		language: "prolog",
 		languageName: "Prolog",
@@ -238,7 +248,7 @@ export class TpProlog extends TpBase {
 	set mode(value: "default" | "lite" | "simple") {
 		this.setAttribute("mode", value);
 	}
-	private updateMode(): void {
+	protected override render(): void {
 		if (!this.panel) return;
 		const simple = this.mode === "simple";
 		for (const node of this.panel.querySelectorAll<HTMLElement>(
@@ -263,7 +273,7 @@ export class TpProlog extends TpBase {
 		return ["filename", "src", "query", "mode", "tracer"];
 	}
 	protected attributeChangedCallback(name: string): void {
-		if (name === "mode") this.updateMode();
+		if (name === "mode") this.render();
 		if (name === "mode" || name === "tracer")
 			this.traceController.updateTraceCommand();
 		this.updateFilename();
@@ -281,7 +291,6 @@ export class TpProlog extends TpBase {
 	}
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-prolog-style", style);
 		if (this.panel) {
 			this.traceController.updateTraceCommand();
 			return;
@@ -290,7 +299,7 @@ export class TpProlog extends TpBase {
 		this.panel.dataset.tpGenerated = "";
 		this.panel.className = "tp-interpreter-panel tp-prolog-panel";
 		this.panel.innerHTML = `<tp-toolbar class="tp-interpreter-toolbar tp-prolog-toolbar">
-        <span section="start" class="tp-interpreter-title tp-prolog-title"><tp-icon name="file_type_prolog" library="languages" size="1.5em" aria-hidden="true"></tp-icon> Prolog</span>
+        <span section="start" class="tp-interpreter-title tp-prolog-title"><tp-icon name="file_type_prolog" library="languages" size="var(--tp-prolog-language-icon-size)" aria-hidden="true"></tp-icon> Prolog</span>
         <span section="center" class="tp-interpreter-file tp-prolog-file"><span data-interpreter-filename data-prolog-filename></span></span>
         <tp-icon-button section="end" data-prolog-edit name="code" label="Edit source" title="Edit source" pill outlined variant="brand" aria-expanded="false"></tp-icon-button><tp-divider section="end" orientation="vertical" inline data-document-navbar-divider></tp-divider><tp-color section="end"></tp-color><tp-theme section="end"></tp-theme><tp-fullscreen section="end"></tp-fullscreen>
       </tp-toolbar><div class="tp-interpreter-source tp-prolog-source" hidden><div data-prolog-editor></div></div><div class="tp-interpreter-output tp-prolog-output" role="log" aria-label="Prolog transcript" aria-live="polite" tabindex="0"></div>
@@ -307,7 +316,10 @@ export class TpProlog extends TpBase {
 				this.query.includes("\n")
 			) {
 				this.input.multiline = true;
-				this.input.setAttribute("rows", "1");
+				this.input.setAttribute(
+					"rows",
+					initialIntegerAttribute(this, "--tp-prolog-query-rows", 1),
+				);
 			}
 			this.input.value = this.query;
 		}
@@ -322,7 +334,7 @@ export class TpProlog extends TpBase {
 		libraries.className = "tp-prolog-libraries";
 		const menuId = `tp-prolog-libraries-${++prologSequence}`;
 		libraries.innerHTML = `<tp-icon-button id="${menuId}-trigger" name="file_type_swiprolog" library="languages" label="Libraries" title="SWI-Prolog libraries" pill outlined variant="brand" data-prolog-libraries-trigger data-tp-dropdown-action="toggle" data-tp-dropdown-target="#${menuId}" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
-		<tp-dropdown id="${menuId}" anchor="#${menuId}-trigger" placement="bottom" outside-click><tp-menu><ul aria-label="SWI-Prolog libraries">${prologLibraries.map(([name]) => `<li data-prolog-library="${name}" aria-label="${name}: not loaded"><tp-icon name="check" size="1em" aria-hidden="true"></tp-icon><span>${name}</span></li>`).join("")}</ul></tp-menu></tp-dropdown>`;
+		<tp-dropdown id="${menuId}" anchor="#${menuId}-trigger" placement="bottom" outside-click><tp-menu><ul aria-label="SWI-Prolog libraries">${prologLibraries.map(([name]) => `<li data-prolog-library="${name}" aria-label="${name}: not loaded"><tp-icon name="check" size="var(--tp-prolog-check-icon-size)" aria-hidden="true"></tp-icon><span>${name}</span></li>`).join("")}</ul></tp-menu></tp-dropdown>`;
 		this.panel.querySelector(".tp-interpreter-actions")?.append(libraries);
 		libraries.addEventListener("tp-menu-item-select", (event) => {
 			const item = (event as CustomEvent<{ item: HTMLElement }>).detail.item;
@@ -381,7 +393,7 @@ export class TpProlog extends TpBase {
 			true,
 		);
 		this.writeGreeting();
-		this.updateMode();
+		this.render();
 	}
 
 	private writeGreeting(): void {
@@ -580,7 +592,7 @@ export class TpProlog extends TpBase {
 			this.controls();
 			if (this.modePending) {
 				this.modePending = false;
-				this.updateMode();
+				this.render();
 			}
 			this.input?.querySelector<HTMLInputElement>("input")?.focus();
 		}
@@ -597,6 +609,7 @@ export class TpProlog extends TpBase {
 			const { TpCodeEditor } = await import("../code-editor/code-editor.js");
 			if (!this.editor) {
 				this.editor = new TpCodeEditor();
+				this.editor.id = `${this.id}-source-editor`;
 				this.editor.language = "prolog";
 				this.editor.filename = this.filename;
 				this.editor.value = source;

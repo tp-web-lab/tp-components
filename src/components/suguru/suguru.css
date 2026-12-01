@@ -1,0 +1,88 @@
+tp-suguru[data-tp-game-scope] {
+  display: flow-root;
+  inline-size: auto;
+  max-inline-size: 100%;
+  padding: 1em;
+  color: var(--tp-text-body, CanvasText);
+  background: var(--tp-paper-color);
+  border: var(--tp-border-width) var(--tp-border-style) var(--tp-neutral-stroke-soft);
+  border-radius: var(--tp-border-radius-lg);
+}
+
+tp-suguru .tp-game-entry-board {
+  inline-size: min(100%, calc(var(--tp-game-columns) * var(--tp-suguru-cell-size, 2.75em)));
+}
+
+tp-suguru .tp-suguru-board {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(var(--tp-game-columns), minmax(0, 1fr));
+}
+
+tp-suguru .tp-suguru-board input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  text-align: center;
+  font: inherit;
+  font-weight: 500;
+  border: 0;
+  border-top: 1px solid var(--tp-neutral-stroke-mid);
+  border-left: 1px solid var(--tp-neutral-stroke-mid);
+  border-radius: 0;
+}
+
+tp-suguru .tp-suguru-board .top { border-top: 3px solid #333; }
+tp-suguru .tp-suguru-board .bottom { border-bottom: 3px solid #333; }
+tp-suguru .tp-suguru-board .left { border-left: 3px solid #333; }
+tp-suguru .tp-suguru-board .right { border-right: 3px solid #333; }
+
+tp-suguru input[data-region-color="success"] {
+  background: var(--tp-success-fill-soft);
+  color: var(--tp-success-text-on-soft);
+}
+tp-suguru input[data-region-color="danger"] {
+  background: var(--tp-danger-fill-soft);
+  color: var(--tp-danger-text-on-soft);
+}
+tp-suguru input[data-region-color="warning"] {
+  background: var(--tp-warning-fill-soft);
+  color: var(--tp-warning-text-on-soft);
+}
+tp-suguru input[data-region-color="info"] {
+  background: var(--tp-info-fill-soft);
+  color: var(--tp-info-text-on-soft);
+}
+tp-suguru .tp-suguru-board .current-neighbor {
+  box-shadow: inset 0 0 0 2px var(--tp-brand-stroke-mid);
+}
+tp-suguru .tp-suguru-board input:read-only { font-weight: 800; }
+tp-suguru .tp-suguru-board input.current-cell {
+  outline: var(--tp-focus-ring, 2px solid #0b63ce);
+  outline-offset: -3px;
+}
+tp-suguru .tp-suguru-board input.incorrect { text-decoration: underline wavy var(--tp-danger-text-colorful); }
+tp-suguru .tp-suguru-board input::placeholder {
+  font-size: .65em;
+  letter-spacing: .04em;
+  color: inherit;
+  opacity: .85;
+}
+
+tp-suguru > [role="status"] {
+  margin-block: 1em 0;
+  padding: .75em;
+  text-align: center;
+  border-radius: 4px;
+  color: var(--tp-neutral-text-on-soft);
+  background: var(--tp-neutral-fill-soft);
+  border: 1px solid var(--tp-neutral-stroke-soft);
+}
+tp-suguru > [role="status"].success {
+  color: var(--tp-success-text-on-soft);
+  background: var(--tp-success-fill-soft);
+  border-color: var(--tp-success-stroke-soft);
+}

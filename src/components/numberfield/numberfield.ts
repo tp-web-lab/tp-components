@@ -21,7 +21,7 @@
  */
 // tp-docgen:dependencies:end
 
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpCopyCode } from "../copy-code/copy-code.js";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
@@ -41,6 +41,7 @@ export type TpNumberfieldLabelPosition = TpChoiceLabelPosition;
  *
  * @summary Provides a numeric field with an optional native range slider.
  * @tagname tp-numberfield
+ * @cssprop [--tp-numberfield-type-icon-size=1.25em] Size of the field type marker.
  * @attr {string} label = "" - Visible label associated with the native input.
  * @attr {string} label-position = "top" - Label position (`top`, `bottom`, `start`, or `end`).
  * @attr {string} aria-label = "" - Accessible name when a visible label is not supplied.
@@ -59,7 +60,8 @@ export type TpNumberfieldLabelPosition = TpChoiceLabelPosition;
  * @attr {boolean} clearable = false - Shows a button that empties a number or resets a slider to its native midpoint.
  * @event input Emitted when the value changes during editing or clearing.
  * @event change Emitted when the value is committed or cleared.
- * @event tp-clear Emitted after clearing a number or resetting the slider.
+ * @event tp-numberfield-clear Emitted after clearing a number or resetting the slider.
+ * @cssprop --tp-toolbar-section-gap Spacing between controls in the field toolbar.
  * @cssprop [--tp-numberfield-label-font-weight=500] Font weight of the field label.
  * @cssprop [--tp-numberfield-label-gap=0.35em] Space between the label and the input control.
  * @cssprop [--tp-numberfield-padding-block=0.6em] Inner spacing above and below the input value.
@@ -81,7 +83,12 @@ export type TpNumberfieldLabelPosition = TpChoiceLabelPosition;
  *   <tp-numberfield label="Level" value="40" min="0" max="100" step="5" range="" clearable=""></tp-numberfield>
  * </tp-cluster>
  */
-export class TpNumberfield extends TpBase {
+export class TpNumberfield extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-numberfield-styles",
+		cssText: fieldStyle.replaceAll("tp-textfield", "tp-numberfield") + style,
+	};
+
 	/** Native editor, retained when labels and modes change. */
 	private readonly field = document.createElement("input");
 	/** Existing library control used for clearing and resetting. */
@@ -109,7 +116,7 @@ export class TpNumberfield extends TpBase {
 
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"label",
 			"label-position",
 			"aria-label",
@@ -250,10 +257,6 @@ export class TpNumberfield extends TpBase {
 	protected override connectedCallback(): void {
 		initializeFieldName(this);
 		super.connectedCallback();
-		this.ensureGlobalStyle(
-			"tp-numberfield-styles",
-			fieldStyle.replaceAll("tp-textfield", "tp-numberfield") + style,
-		);
 		this.field.addEventListener("input", this.handleInput);
 		this.field.addEventListener("change", this.handleChange);
 		this.clearButton.addEventListener("click", this.handleClear);
@@ -293,12 +296,15 @@ export class TpNumberfield extends TpBase {
 		this.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
 		this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
 		this.dispatchEvent(
-			new CustomEvent("tp-clear", { bubbles: true, composed: true }),
+			new CustomEvent("tp-numberfield-clear", {
+				bubbles: true,
+				composed: true,
+			}),
 		);
 	}
 
 	/** Build the familiar field shell using shared styles and existing icon components. */
-	private render(): void {
+	protected override render(): void {
 		const wrapper = document.createElement("span");
 		wrapper.setAttribute("data-tp-numberfield-control", "");
 		this.field.setAttribute("data-tp-numberfield-input", "");
@@ -309,7 +315,7 @@ export class TpNumberfield extends TpBase {
 		marker.setAttribute("data-tp-numberfield-type", "");
 		marker.setAttribute("name", "numberfield-mark");
 		marker.setAttribute("library", "components");
-		marker.setAttribute("size", "1.25em");
+		marker.setAttribute("size", "var(--tp-numberfield-type-icon-size)");
 		marker.setAttribute("aria-hidden", "true");
 		this.readout.setAttribute("data-tp-numberfield-value", "");
 		this.readout.setAttribute("aria-hidden", "true");

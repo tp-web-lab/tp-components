@@ -9,6 +9,10 @@
  * @summary Shared base class for tp-* components.
  */
 /**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
  * @tp-dependency tp-button-group
  * @summary Button group component for organizing multiple buttons.
  */
@@ -30,10 +34,11 @@
  */
 // tp-docgen:dependencies:end
 
+import "../button/button.js";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
 import speechControlsStyle from "../../utilities/speech-controls.css?inline";
 import { readSpeechText } from "../../utilities/speech-text.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button-group/button-group.js";
 import type { TpDropdown } from "../dropdown/dropdown.js";
 import "../dropdown/dropdown.js";
@@ -59,6 +64,8 @@ type SpeechGlobals = {
  * The custom `<tp-text-to-speech>` element reads text aloud.
  *
  * @tagname tp-text-to-speech
+ * @cssprop --tp-dropdown-available-height Available vertical space for the scrollable menu.
+ * @cssprop --tp-dropdown-padding Padding around the dropdown menu.
  * @summary Reads text aloud.
  * @attr {string} legend = "Text to speech" - Caption of the fieldset surrounding the controls.
  * @attr {string} src = "" - Text file loaded relative to the containing document.
@@ -103,7 +110,12 @@ type SpeechGlobals = {
  *   </script>
  * </tp-text-to-speech>
  */
-export class TpTextToSpeech extends TpBase {
+export class TpTextToSpeech extends TpRenderable {
+	protected static override readonly componentStyle: TpComponentStyle = [
+		{ id: "tp-text-to-speech-styles", cssText: style },
+		{ id: "tp-speech-controls-styles", cssText: speechControlsStyle },
+	];
+
 	/** Counter ensuring that each settings trigger has a distinct anchor. */
 	private static settingsSequence = 0;
 	/** Stable identifier shared by the settings trigger and its dropdown. */
@@ -118,7 +130,7 @@ export class TpTextToSpeech extends TpBase {
 	/** Attributes whose changes can update the source, rendering or speech. */
 	public static get observedAttributes(): string[] {
 		return [
-			...TpBase.observedAttributes,
+			...TpRenderable.observedAttributes,
 			"legend",
 			"src",
 			"for",
@@ -352,8 +364,6 @@ export class TpTextToSpeech extends TpBase {
 	/** Initializes shared styles, source observation and rendering when connected. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureGlobalStyle("tp-text-to-speech-styles", style);
-		this.ensureGlobalStyle("tp-speech-controls-styles", speechControlsStyle);
 		this.classList.add("tp-text-to-speech");
 		this.observedSynthesis = this.getSpeechGlobals().speechSynthesis;
 		this.observedSynthesis?.addEventListener(
@@ -613,7 +623,7 @@ export class TpTextToSpeech extends TpBase {
 	}
 
 	/** Renders visible text, playback controls and the status region. */
-	protected render(): void {
+	protected override render(): void {
 		// Initial attribute callbacks may render before connectedCallback during upgrade.
 		// Preserve author content before replacing the light DOM in every render path.
 		this.source.capture();

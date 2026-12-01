@@ -10,6 +10,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 import style from "./popover.css?inline";
 
@@ -82,6 +83,11 @@ function isCssLength(value: string): boolean {
  * </tp-box>
  */
 export class TpPopover extends TpOverlayElement {
+	protected static override readonly componentStyle: TpComponentStyle = {
+		id: "tp-popover-styles",
+		cssText: style,
+	};
+
 	protected readonly overlayName = "tp-popover";
 	protected readonly backdropTagName = "tp-popover-backdrop";
 	protected readonly toggleEventName = "tp-popover-toggle";
@@ -89,8 +95,6 @@ export class TpPopover extends TpOverlayElement {
 	protected override get usesTopLayer(): boolean {
 		return true;
 	}
-
-	private static readonly styleId = "tp-popover-styles";
 
 	private resizeObserver: ResizeObserver | null = null;
 
@@ -225,7 +229,6 @@ export class TpPopover extends TpOverlayElement {
 	 */
 	protected connectedCallback(): void {
 		super.connectedCallback();
-		this.ensureStyles();
 		this.observeLayout();
 		this.positionPopover();
 		window.addEventListener("resize", this.handleViewportChange);
@@ -290,17 +293,6 @@ export class TpPopover extends TpOverlayElement {
 
 	protected override afterOverlayUpdate(): void {
 		this.positionPopover();
-	}
-
-	private ensureStyles(): void {
-		if (document.getElementById(TpPopover.styleId)) {
-			return;
-		}
-
-		const styleEl = document.createElement("style");
-		styleEl.id = TpPopover.styleId;
-		styleEl.textContent = style;
-		document.head.append(styleEl);
 	}
 
 	private observeLayout(): void {

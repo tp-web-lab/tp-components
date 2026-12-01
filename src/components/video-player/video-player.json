@@ -1,7 +1,7 @@
 {
   "tagname": "tp-video-player",
   "classname": "TpVideoPlayer",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Plays video files and YouTube videos.",
   "examples": [
     {
@@ -85,6 +85,11 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "pause(): void",
       "inherited": false,
       "description": "Pauses playback and cancels a queued playback request."
@@ -103,36 +108,63 @@
   "events": [
     {
       "name": "tp-video-player-autoplay-blocked",
+      "emitted": true,
       "description": "Emitted when YouTube blocks a playback request. Native play() rejects its promise when blocked.",
       "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
     },
     {
       "name": "tp-video-player-ended",
+      "emitted": true,
       "description": "Emitted when a non-looping video reaches its end.",
       "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
     },
     {
       "name": "tp-video-player-error",
+      "emitted": true,
       "description": "Emitted when a source is invalid, unavailable or playback fails.",
       "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\"; message: string; code?: number }"
     },
     {
       "name": "tp-video-player-pause",
+      "emitted": true,
       "description": "Emitted when playback pauses.",
       "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
     },
     {
       "name": "tp-video-player-play",
+      "emitted": true,
       "description": "Emitted when playback starts.",
       "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
     },
     {
       "name": "tp-video-player-ready",
+      "emitted": true,
       "description": "Emitted when native metadata or the YouTube player is ready.",
       "detail": "{ src: string; provider: \"native\" | \"youtube\" | \"\" }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-video-player-embed-height",
+      "default": "100%",
+      "description": "Height of the embedded video frame."
+    },
+    {
+      "name": "--tp-video-player-embed-width",
+      "default": "100%",
+      "description": "Width of the embedded video frame."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",

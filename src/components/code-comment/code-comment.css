@@ -1,3 +1,7 @@
+:where(:root) {
+  --tp-code-comment-marker-size: 1.25em;
+}
+
 tp-code-comment {
   display: flow-root;
   min-inline-size: 0;

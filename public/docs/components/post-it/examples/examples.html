@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-post-it" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Drag the yellow reminder over the surrounding page using its header, or focus the header and use arrow keys. Click the pin to fold and reopen the note without losing its content.">
       <tp-box style="min-block-size: 20rem">
         <p>Drag the note by its header to move it over the page. The pin folds and opens it.</p>
         <tp-post-it heading="Remember">
@@ -13,7 +13,7 @@
       </tp-box>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/box/box.js";
       import "/components/post-it/post-it.js";
@@ -65,11 +65,11 @@
       </script>
     </div>
 
-    <div role="example" label="Lite note">
+    <div role="example" label="Lite note" data-description="Drag the double-size pushpin or move it with arrow keys without opening the note. Click it or press Enter or Space to open the reminder and reveal its header and reset controls, then fold it again without deleting its content.">
       <tp-post-it heading="Reminder" lite=""><p>Keep examples <strong>simple and meaningful</strong>.</p></tp-post-it>
     </div>
 
-    <div role="example" label="Notes board">
+    <div role="example" label="Notes board" data-description="Move three independently floating notes using their headers and compare their colors and rotations. The third contains a text field whose value remains intact while moving or folding the note.">
       <tp-cluster gap="2rem" style="padding: 1rem"><tp-post-it heading="Plan" color="yellow" rotation="-2"><p>Write one useful example.</p></tp-post-it><tp-post-it heading="Review" color="blue" rotation="2"><p>Check the result with the keyboard.</p></tp-post-it><tp-post-it heading="Your reminder" color="pink"><tp-textfield label="Reminder" placeholder="What comes next?" clearable=""></tp-textfield></tp-post-it></tp-cluster>
     </div>
   </template>

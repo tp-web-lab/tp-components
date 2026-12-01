@@ -110,7 +110,7 @@ class CommentNumberWidget extends WidgetType {
 		const icon = view.dom.ownerDocument.createElement("tp-icon");
 		icon.setAttribute("library", "numbers");
 		icon.setAttribute("name", String(this.number));
-		icon.setAttribute("size", "1.25em");
+		icon.setAttribute("size", "var(--tp-code-editor-comment-marker-size)");
 		icon.setAttribute("aria-hidden", "true");
 		marker.append(icon);
 		const source = this.source;

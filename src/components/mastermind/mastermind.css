@@ -1,3 +1,8 @@
+:where(:root) {
+  --tp-mastermind-clock-size: 0.85rem;
+  --tp-mastermind-game-icon-size: 2em;
+}
+
 .tp-mastermind {
   --tp-game-cell-size: 3rem;
 
@@ -64,16 +69,6 @@
 
 .tp-mastermind button {
   font: inherit;
-}
-
-.tp-mastermind-check {
-  min-height: 2.25rem;
-  padding: 0 0.9rem;
-  border: 0;
-  border-radius: 4px;
-  background: #0b63ce;
-  color: white;
-  cursor: pointer;
 }
 
 .tp-mastermind button:disabled {

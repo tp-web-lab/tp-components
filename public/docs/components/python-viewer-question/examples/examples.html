@@ -1,6 +1,6 @@
 <tp-html-viewer label="tp-python-viewer-question" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Edit double and submit to inspect failing tests, then correct addition to multiplication and submit again. Reset restores the initial code.">
       <tp-python-viewer-question open="" src="/docs/components/playground-question/examples/python/double.py">
         <dl>
           <dt>Title</dt><dd>Double a number</dd>
@@ -11,7 +11,7 @@
       </tp-python-viewer-question>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/python/python.js";
       import "/components/python-viewer/python-viewer.js";
@@ -70,7 +70,7 @@
       </script>
     </div>
 
-    <div role="example" label="Explicit Feedback file">
+    <div role="example" label="Explicit Feedback file" data-description="Edit the program supplied in an inline script; the Feedback field explicitly names its test file, without src or a test attribute. Submit the initial program, correct double in the editor and submit again to compare failing and passing results.">
       <tp-python-viewer-question open="">
         <script type="tp/python">
           def double(value):

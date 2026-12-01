@@ -1,5 +1,6 @@
 /** @module components/playground-question */
 
+import { copyComponentScripts } from "../../utilities/component-script.js";
 import { TpEditorQuestion } from "../editor-question/editor-question.js";
 import type { TpFile } from "../filesystem/filesystem.types.js";
 import type {
@@ -30,11 +31,7 @@ export abstract class TpPlaygroundQuestion<
 	/** Adapts the programming factory to the shared editable question lifecycle. */
 	protected override createEditor(): TPlayground {
 		const control = this.createPlayground();
-		for (const script of this.querySelectorAll<HTMLScriptElement>(
-			":scope > script[type^='tp/']",
-		)) {
-			control.append(script.cloneNode(true));
-		}
+		copyComponentScripts(this, control);
 		return control;
 	}
 	/** Playground source readiness event. */

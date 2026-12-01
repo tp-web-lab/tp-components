@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="audio-playlist" library="components" size="1.25em"></tp-icon> Audio playlist
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-audio-playlist>` element provides an audio playlist with playback controls and an elapsed-time seek bar.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-audio-playlist>
@@ -27,12 +19,6 @@ The custom `<tp-audio-playlist>` element provides an audio playlist with playbac
 </tp-audio-playlist>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -40,6 +26,63 @@ The custom `<tp-audio-playlist>` element provides an audio playlist with playbac
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-audio-playlist></tp-audio-playlist>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal script
+: Use a child script of type `tp/audio-playlist` or `tp/tp-audio-playlist` containing an HTML playlist.
+
+external file
+: ```html
+  <tp-audio-playlist src="/docs/components/audio-playlist/examples/playlist-1.html"></tp-audio-playlist>
+  ```
+
+Javascript API
+: ```js
+  import "/components/audio-playlist/audio-playlist.js";
+
+  const component = document.createElement("tp-audio-playlist");
+  const ol = document.createElement("ol");
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.setAttribute("href", "/docs/components/audio-playlist/examples/track-1.wav");
+  a.textContent = "Morning melody";
+  li.append(a);
+  ol.append(li);
+  const li2 = document.createElement("li");
+  const a2 = document.createElement("a");
+  a2.setAttribute("href", "/docs/components/audio-playlist/examples/track-2.wav");
+  a2.textContent = "Evening melody";
+  li2.append(a2);
+  ol.append(li2);
+  component.append(ol);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To shuffle tracks without repetition, add the boolean `random` attribute.
+- To load a playlist from an HTML list, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To play that track, press <kbd>Enter</kbd> on a track.
 
 ### Authoring
 
@@ -93,7 +136,7 @@ import
   import "/path/to/components/audio-playlist/audio-playlist.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/audio-playlist/audio-playlist.js";
   ```
@@ -102,30 +145,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Select a melody, use the native audio controls and advance with Previous or Next. Playback stops at the end of the list.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-:tp-icon:{name="file_type_html" library="languages" size="1.25em" aria-hidden="true"} HTML
-: ::include{examples/examples.html}
-
-:tp-icon:{name="file_type_asciidoc" library="languages" size="1.25em" aria-hidden="true"} tp-asciidoc
-: ::include{examples/examples.adoc}
-
-:tp-icon:{name="file_type_latex" library="languages" size="1.25em" aria-hidden="true"} tp-latex
-: ::include{examples/examples-latex.html}
-
-:tp-icon:{name="file_type_markdown" library="languages" size="1.25em" aria-hidden="true"} tp-markdown
-: ::include{examples/examples.md}
-
-:tp-icon:{name="file_type_restructuredtext" library="languages" size="1.25em" aria-hidden="true"} tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/audio-playlist/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
