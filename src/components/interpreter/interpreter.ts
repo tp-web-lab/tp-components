@@ -209,7 +209,7 @@ export abstract class TpInterpreter extends TpRenderable {
 			if (key.key === "ArrowUp" || key.key === "ArrowDown") {
 				key.preventDefault();
 				if (key.key === "ArrowUp") this.previousHistoryEntry();
-			else this.nextHistoryEntry();
+				else this.nextHistoryEntry();
 			}
 		});
 		this.panel.addEventListener(
@@ -309,6 +309,7 @@ export abstract class TpInterpreter extends TpRenderable {
 	}
 	private async perform(action: () => Promise<void>): Promise<void> {
 		if (this.busy) return;
+		const promptHadFocus = this.input?.contains(this.ownerDocument.activeElement);
 		this.busy = true;
 		this.setAttribute("aria-busy", "true");
 		this.updateBusyControls();
@@ -322,6 +323,8 @@ export abstract class TpInterpreter extends TpRenderable {
 			this.busy = false;
 			this.setAttribute("aria-busy", "false");
 			this.updateBusyControls();
+			if (promptHadFocus && this.ownerDocument.activeElement === this.ownerDocument.body)
+				this.input?.focus({ preventScroll: true });
 			if (this.modePending) {
 				this.modePending = false;
 				this.render();

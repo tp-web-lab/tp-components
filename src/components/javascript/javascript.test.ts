@@ -68,10 +68,25 @@ describe("tp-javascript", () => {
 		await el.run("second");
 		const field = el.querySelector("tp-textfield");
 		if (!field) throw new Error("Missing prompt");
+		const input = field.querySelector("input");
+		if (!input) throw new Error("Missing query input");
+		input.focus();
+		execute.mockImplementationOnce(async () => {
+			input.blur();
+			return "49";
+		});
+		input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+		await vi.waitFor(() => expect(el.getAttribute("aria-busy")).toBe("false"));
+		expect(document.activeElement).toBe(input);
 		field.value = "draft";
-		field.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp" }));
+		const press = (key: string) => input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+		press("ArrowUp");
+		expect(field.value).toBe("square(7)");
+		press("ArrowUp");
 		expect(field.value).toBe("second");
-		field.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
+		press("ArrowDown");
+		expect(field.value).toBe("square(7)");
+		press("ArrowDown");
 		expect(field.value).toBe("draft");
 	});
 	it("gives an external source precedence and disposes on removal", async () => {

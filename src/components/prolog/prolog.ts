@@ -613,7 +613,7 @@ export class TpProlog extends TpRenderable {
 				this.modePending = false;
 				this.render();
 			}
-			this.input?.querySelector<HTMLInputElement>("input")?.focus();
+			this.input?.focus({ preventScroll: true });
 		}
 	}
 

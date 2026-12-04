@@ -7,12 +7,15 @@
 The custom `<tp-color>` element changes the color scheme of the surrounding content.
 
 <!-- tp-docgen:introduction:start -->
-<section>
-      <tp-color></tp-color>
-      <p>The selected brand color is scoped to this section.</p>
-      <code>Inline code uses the selected brand colour.</code>
-    </section>
+<p>Before the <code>tp-box</code>.</p>
+<tp-box>
+  <tp-color></tp-color>
+  <p>The selected brand color is scoped to this <code>tp-box</code>.</p>
+  <code>Inline code uses the selected brand colour.</code>
+</tp-box>
+<p>After the <code>tp-box</code>.</p>
 <!-- tp-docgen:introduction:end -->
+
 
 <!-- -->
 ## Component viewer
@@ -64,11 +67,6 @@ Javascript API
 ### Keyboard shortcuts
 
 This component has no dedicated keyboard shortcuts.
-
-### Configuration
-
-<p>The selected brand color is scoped to this section.</p>
-<p><code>Inline code</code> is displayed in the brand colour.</p>
 
 ### Authoring
 

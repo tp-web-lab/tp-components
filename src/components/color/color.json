@@ -6,7 +6,7 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<section>\n      <tp-color></tp-color>\n      <p>The selected brand color is scoped to this section.</p>\n      <code>Inline code uses the selected brand colour.</code>\n    </section>"
+      "code": "<p>Before the <code>tp-box</code>.</p>\n<tp-box>\n  <tp-color></tp-color>\n  <p>The selected brand color is scoped to this <code>tp-box</code>.</p>\n  <code>Inline code uses the selected brand colour.</code>\n</tp-box>\n<p>After the <code>tp-box</code>.</p>"
     }
   ],
   "attributes": [
