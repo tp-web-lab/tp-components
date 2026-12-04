@@ -38,15 +38,16 @@ export const resultFormatter = String.raw`
 run(Source, Text) :-
     read_term_from_atom(Source, Goal, [variable_names(Names), module(user)]),
     user:expand_goal(Goal, Expanded),
-    call_residue_vars(user:Expanded, Residue),
-    copy_term(Names-Residue, Copies-_, Constraints),
+    call(user:Expanded),
+    include(visible_binding, Names, Visible),
+    copy_term(Visible, Copies, Constraints),
     findall(Part, (member(Name=Value, Copies),
-                  \+ sub_atom(Name, 0, 1, _, '_'),
                   format(atom(Part), '~w = ~W', [Name,Value,[quoted(true),variable_names(Copies)]])), Parts),
     findall(Part, (member(Constraint, Constraints),
                   format(atom(Part), '~W', [Constraint,[quoted(true),variable_names(Copies)]])), Goals),
     append(Parts, Goals, All),
     ( All = [] -> Text = 'true.' ; atomic_list_concat(All, ', ', Text) ).
+visible_binding(Name=_) :- \+ sub_atom(Name, 0, 1, _, '_').
 `;
 
 /** Runtime shared by viewers, playgrounds, notebooks and question tests. */

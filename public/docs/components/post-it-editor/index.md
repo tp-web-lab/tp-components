@@ -101,6 +101,49 @@ In the Attributes example, enter `#post-it-editor-example` in the `for` field to
 
 Notes are stored only in this browser's localStorage, not on a server. Clearing browser data removes them. The original source and chosen language are retained when editing. Existing annotations without a language remain plain text (`txt`). The editor uses the library's Markdown, AsciiDoc and reStructuredText parsers; HTML and parser output are sanitized before display. Scripts, event handlers, embedded frames and custom elements other than `tp-math` are not executed. Formula source URLs are not loaded. If conversion fails, the source remains visible with an error message.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-post-it-editor`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

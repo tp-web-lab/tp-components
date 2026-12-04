@@ -1,0 +1,16 @@
+{
+  "name": "tp-save-audio — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<p>Listen to the sound of breaking glass, then save the MP3 file.</p>\n<audio id=\\\"save-audio-example\\\" controls=\\\"\\\" preload=\\\"metadata\\\" aria-label=\\\"Sound of breaking glass\\\">\n  <source src=\\\"/docs/medias/audios/glass-break.mp3\\\" type=\\\"audio/mpeg\\\">\n</audio>\n<tp-save-audio anchor=\\\"#save-audio-example\\\" filename=\\\"glass-break\\\"></tp-save-audio>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

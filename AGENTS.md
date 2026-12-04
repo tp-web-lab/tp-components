@@ -103,7 +103,7 @@ Use the generated counts, never placeholders or hand estimates: documented compo
 
 # Named public actions
 
-Every user-facing button or menu action must have a documented, named public method on the component that owns the action. Prefer sharing the implementation between the event handler and that method. Preserve disabled, read-only and busy guards, emitted events and asynchronous completion. Do not add a generic command-name dispatcher as a substitute for named actions. Embedded functional components own their own commands; do not duplicate their APIs on every parent. Test meaningful button/method equivalence and regenerate API manifests and TypeDoc when adding or changing an action.
+Every component-owned user action, including buttons, menus, keyboard shortcuts, pointer gestures and drag-and-drop operations, must have a documented, named public method on the component that owns the action. Route a button and its equivalent keyboard shortcut through the same public action so both apply identical state and focus rules. Preserve disabled, read-only and busy guards, emitted events and asynchronous completion. Do not add a generic command-name dispatcher as a substitute for named actions. Embedded functional components own their own commands; do not duplicate their APIs on every parent. Test meaningful button/method equivalence and regenerate API manifests and TypeDoc when adding or changing an action.
 
 # Components sidebar order
 

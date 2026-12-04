@@ -345,7 +345,7 @@ Content with *unparsed markup*.
 		expect(document.activeElement).toBe(content);
 	});
 
-	it("place Toggle toolbar à la fin de la palette de commandes", async () => {
+	it("affiche les commandes de visibilité et leurs raccourcis en fin de palette", async () => {
 		document.body.innerHTML = "<tp-code-editor toolbar></tp-code-editor>";
 		await flush();
 
@@ -354,13 +354,15 @@ Content with *unparsed markup*.
 				"[data-tp-code-editor-keyboard-action]",
 			),
 		);
-		const last = actions.at(-1);
-
-		expect(last?.getAttribute("data-tp-code-editor-keyboard-action")).toBe(
-			"toggle-toolbar",
-		);
-		expect(last?.textContent).toContain("Toggle toolbar");
-		expect(last?.textContent).not.toContain("Opens or closes the toolbar");
+		expect(actions.slice(-2).map((item) => [
+			item.querySelector("span")?.textContent,
+			item.querySelector("kbd")?.textContent,
+		])).toEqual([["Toggle toolbar", "F1"], ["Toggle editor panel", "F2"]]);
+		const panel = getEditor().querySelector<HTMLElement>("[data-tp-code-editor]");
+		actions.at(-1)?.click();
+		expect(panel?.hidden).toBe(true);
+		actions.at(-1)?.click();
+		expect(panel?.hidden).toBe(false);
 	});
 
 	it("exécute toutes les commandes accessibles de la palette clavier", async () => {
@@ -1257,9 +1259,13 @@ Content with *unparsed markup*.
 		await flush();
 
 		const editor = getEditor();
-		const copyButton = editor.querySelector("tp-copy-code");
-
-		expect(copyButton).toBeTruthy();
+		const actions = editor.querySelector("[data-tp-code-editor-hover-actions]");
+		expect(actions?.querySelector("tp-copy-code")?.forElement).toBe(editor);
+		const toggle = actions?.querySelector<HTMLButtonElement>('[name="keyboard-f1"] button');
+		toggle?.click();
+		expect(editor.hasAttribute("toolbar")).toBe(true);
+		toggle?.click();
+		expect(editor.hasAttribute("toolbar")).toBe(false);
 	});
 
 	it("ouvre le menu clavier sans déclencher la copie", async () => {
@@ -1356,7 +1362,13 @@ Content with *unparsed markup*.
 		const save = editor.querySelector("[data-tp-code-editor-save]");
 		expect(save?.getAttribute("size")).toBe("xs");
 		const toggle = editor.querySelector<HTMLElement>('tp-icon-button[name="keyboard-f2"][library="tp"]');
-		expect(endItems).toEqual([toggle, save, keyboardButton, copy, theme, fullscreen]);
+		const toolbarToggle = editor.querySelector<HTMLElement>(
+			'[data-tp-code-editor-action-section="end"] > tp-icon-button[name="keyboard-f1"][library="tp"]',
+		);
+		expect(endItems).toEqual([toolbarToggle, toggle, save, keyboardButton, copy, theme, fullscreen]);
+		toolbarToggle?.click();
+		expect(editor.hasAttribute("toolbar")).toBe(false);
+		editor.setAttribute("toolbar", "");
 		toggle?.click();
 		expect(editor.querySelector("[data-tp-code-editor]")?.hasAttribute("hidden")).toBe(true);
 		toggle?.click();

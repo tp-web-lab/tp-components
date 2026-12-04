@@ -115,6 +115,49 @@ Open the closed **Trace JSON** section below Source and Solutions/Output to insp
 
 Recording is limited to 2,000 debugger events (plus a possible terminal exception) and 30 seconds including engine loading. Reaching the event limit retains the partial tree for inspection. Stop recording terminates its Worker. The recorder disables last-call optimization to retain parent frames and therefore does not measure normal execution performance. Interactive input and DOM access are not supported in the isolated Worker. Programs that replace debugger hooks or change tracing settings can disrupt recording. Infinite searches require a bound or may reach the recording limit. A JSON recording is a Prolog event stream, not the variables/heap format of the other tracers.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-prolog-tracer`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

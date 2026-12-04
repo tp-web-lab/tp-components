@@ -38,7 +38,13 @@ value attribute
   Set `value` to a comma-separated list of 1-based option indexes to preselect options.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-checkbox-list>`** element.
+
+  ```html
+  <tp-checkbox-list name="topics" value="1,3">
+      <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+    </tp-checkbox-list>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -94,6 +100,49 @@ The `value` attribute contains comma-separated, one-based item indexes. Listen f
   <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
 </tp-checkbox-list>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-checkbox-list`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

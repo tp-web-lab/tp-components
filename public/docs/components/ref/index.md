@@ -33,7 +33,12 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. For an index reference, place the link text directly inside the **`<tp-ref>`** element.
+
+  ```html
+  <tp-index ref="matrix" title="Matrix"><p>A rectangular array of numbers.</p></tp-index>
+  <p>Learn about <tp-ref href="!matrix"><em>matrices</em></tp-ref>.</p>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -119,6 +124,49 @@ Use `href="=energy"` to reference `<tp-equanum ref="energy" number="2.1">`. The 
 ### Reading long references
 
 Move the pointer from a citation into its tooltip to follow links or scroll a long note or bibliography entry. Previews fit within the viewport and scroll when needed. They remain open while the pointer or keyboard focus is in the citation or preview. Use <kbd>Tab</kbd> to focus the preview or its links, and <kbd>Escape</kbd> to close it.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-ref`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

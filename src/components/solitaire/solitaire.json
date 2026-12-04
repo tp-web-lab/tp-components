@@ -31,6 +31,16 @@
   ],
   "methods": [
     {
+      "name": "activateCard(source: Source, pile: number, index: number): void",
+      "inherited": false,
+      "description": "Activates a card by its source, zero-based pile and index, as with a board click."
+    },
+    {
+      "name": "autoMoveToFoundation(source: Source, pile: number, index: number): void",
+      "inherited": false,
+      "description": "Moves an exposed top card to its matching foundation when legal."
+    },
+    {
       "name": "draw(): void",
       "inherited": false,
       "description": "Draws the next card or turns the waste pile back into the stock."
@@ -39,6 +49,21 @@
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
+    },
+    {
+      "name": "moveSelectionToFoundation(targetPile: number): boolean",
+      "inherited": false,
+      "description": "Places the selected card on a foundation when legal. Returns true when the cards moved."
+    },
+    {
+      "name": "moveSelectionToTableau(targetPile: number): boolean",
+      "inherited": false,
+      "description": "Places the selected cards on a tableau pile when legal. Returns true when the cards moved."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "redo(): void",

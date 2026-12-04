@@ -6,6 +6,9 @@ The header shows the game icon and name on the left. Rounded controls appear on 
 
 | Control or gesture | Result |
 | --- | --- |
+| <!-- button --> Create | Start a new Basic, Intermediate, Advanced or Expert puzzle. |
+| <!-- button --> Player | Choose User for manual play or Prolog to follow deductions from the starting clues. |
+| Prolog playback | Rewind, step back or forward, play or pause. Adjust speed from 0.8× to 16×. |
 | :tp-icon:{name="refresh"} Reset | Restores the loaded position or puzzle and resets the timer. |
 | :tp-icon:{name="undo"} Undo | Takes back the last move. |
 | :tp-icon:{name="redo"} Redo | Replays the next undone move. Disabled when there is no recorded continuation. |

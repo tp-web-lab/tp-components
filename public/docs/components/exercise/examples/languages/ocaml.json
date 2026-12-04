@@ -1,0 +1,16 @@
+{
+  "name": "tp-exercise — Basic usage",
+  "entry": "/main.ml",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ml",
+      "language": "ocaml",
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-exercise open=\"\">\n  <dl>\n    <dt>Title</dt><dd>A day at the museum</dd>\n    <dt>Context</dt><dd>The museum opens at 9 a.m. Admission costs 8 euros.</dd>\n    <dt>Questions</dt><dd><ol class=\"questions\">\n      <li><tp-question open=\"input\"><dl>\n        <dt>Title</dt><dd>Opening time</dd>\n        <dt>Prompt</dt><dd>When does the museum open?</dd>\n        <dt>Form</dt><dd><tp-textfield label=\"Your answer\"></tp-textfield></dd>\n        <dt>Feedback</dt><dd>Compare your answer with the opening time in the context.</dd>\n        <dt>Solution</dt><dd>At 9 a.m.</dd>\n      </dl></tp-question></li>\n      <li><tp-question open=\"input\"><dl>\n        <dt>Title</dt><dd>Admission</dd>\n        <dt>Prompt</dt><dd>How much do two tickets cost?</dd>\n        <dt>Form</dt><dd><tp-textfield label=\"Your answer\"></tp-textfield></dd>\n        <dt>Feedback</dt><dd>Multiply the price of one ticket by two.</dd>\n        <dt>Solution</dt><dd>16 euros.</dd>\n      </dl></tp-question></li>\n    </ol></dd>\n  </dl>\n</tp-exercise>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+    }
+  ]
+}

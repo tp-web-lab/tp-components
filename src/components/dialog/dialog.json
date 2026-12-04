@@ -22,6 +22,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "setContent(options: {\n\t\ttitle?: string;\n\t\tbody?: Node[];\n\t\tconfirmText?: string;\n\t\tcancelText?: string;\n\t}): void",
       "inherited": false,
       "description": "Replaces the title, body nodes and button labels. Supplied nodes are moved into the dialog; omitted title/body become empty and button labels default to Confirm/Cancel."

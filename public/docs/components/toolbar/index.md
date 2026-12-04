@@ -40,7 +40,18 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-toolbar>`** element.
+
+  ```html
+  <tp-toolbar>
+    <tp-icon section="start" name="home" aria-label="Home"></tp-icon>
+    <tp-icon section="start" name="menu" aria-label="Menu"></tp-icon>
+    <span section="center">Document</span>
+    <tp-icon section="end" name="github" aria-label="GitHub"></tp-icon>
+    <tp-icon section="end" name="settings" aria-label="Settings"></tp-icon>
+    <tp-icon section="end" name="help" aria-label="Help"></tp-icon>
+  </tp-toolbar>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -113,6 +124,49 @@ Use `top` or `bottom` with a horizontal toolbar, and `start` or `end` with a ver
   <tp-icon section="end" name="help" aria-label="Help"></tp-icon>
 </tp-toolbar>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-toolbar`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

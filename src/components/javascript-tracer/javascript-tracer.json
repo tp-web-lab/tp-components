@@ -93,6 +93,11 @@
       "description": "Displays the following step."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "previousStep(): void",
       "inherited": false,
       "description": "Displays the preceding step."

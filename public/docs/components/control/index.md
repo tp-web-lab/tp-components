@@ -80,6 +80,49 @@ Set `langs` and `repository` to configure the embedded language controller. `lan
 
 Listen to `tp-control-change` for reader selections; `event.detail` contains the comma-separated `value` and the `controllers` array. Updating `value` from JavaScript also updates the toolbar and menu.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-control`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

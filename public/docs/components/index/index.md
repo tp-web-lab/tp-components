@@ -36,7 +36,11 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-index>`** element.
+
+  ```html
+  <tp-index ref="matrix" title="Matrix"><p>A rectangular array of numbers.</p></tp-index>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -92,6 +96,49 @@ Use the same `index="people"` on definitions, references and the list to select 
 ### Markup conversion
 
 The converter maps index occurrences to native imakeidx commands: makeindex, index and printindex. Visible reference labels and rich descriptions require additional TP wc commands because imakeidx does not describe interactive references or HTML definitions. Silent occurrences remain native index commands. Independent reference scopes use TP commands instead of merging their document-local indexes. Markdown, AsciiDoc and reStructuredText use their TP custom-element notation. No raw HTML is needed. The imakeidx subset limits entries to three levels and plain sorting/display terms; invalid native terms or cyclic parents cannot be exported as imakeidx.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-index`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

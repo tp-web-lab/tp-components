@@ -87,9 +87,24 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "nextHistoryEntry(): void",
+      "inherited": true,
+      "description": "Recalls the following command, restoring the unfinished prompt after the last entry."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "openTrace(): Promise<void>",
       "inherited": false,
       "description": "Opens the trace drawer when tracer is enabled."
+    },
+    {
+      "name": "previousHistoryEntry(): void",
+      "inherited": true,
+      "description": "Recalls the preceding command, saving the unfinished prompt on first use."
     },
     {
       "name": "reset(): Promise<void>",

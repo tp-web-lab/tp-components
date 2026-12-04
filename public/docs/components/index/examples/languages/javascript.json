@@ -1,0 +1,16 @@
+{
+  "name": "tp-index — Basic usage",
+  "entry": "/main.js",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.js",
+      "language": "javascript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<div data-tp-reference-scope=\"\">\n  <p>A <tp-ref href=\"!matrix\">matrix</tp-ref> represents a linear map.</p>\n  <p>A square matrix<tp-ref href=\"!square\" silent></tp-ref> has equal dimensions.</p>\n  <tp-index ref=\"matrix\" title=\"Matrix\"><p>A rectangular array of numbers.</p></tp-index>\n  <tp-index ref=\"square\" title=\"Square matrix\" parent=\"matrix\"></tp-index>\n  <tp-listof selector=\"tp-index\" title=\"Subject index\"></tp-listof>\n</div>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+    }
+  ]
+}

@@ -77,6 +77,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "setAnswer(value: string, content: Node): void",
       "inherited": false,
       "description": "Assigns an identity and clones its visual content without moving the source."

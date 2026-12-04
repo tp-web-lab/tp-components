@@ -41,6 +41,11 @@
       "description": "Plays the following track in the current order."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "play(random = false): void",
       "inherited": false,
       "description": "Starts the playlist from the beginning, optionally in shuffled order."

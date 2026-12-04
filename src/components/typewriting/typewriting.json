@@ -79,6 +79,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "revealSpeech(controller: HTMLElement, charIndex: number): void",
       "inherited": false,
       "description": "Reveals through the word at a Web Speech UTF-16 character offset."

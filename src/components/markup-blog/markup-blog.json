@@ -100,6 +100,11 @@
       "description": "Opens the article with the supplied identifier in the reader."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "previousPage(): void",
       "inherited": false,
       "description": "Displays the preceding page of articles unless already on the first page."

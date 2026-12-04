@@ -41,7 +41,22 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-tabs>`** element.
+
+  ```html
+  <tp-tabs>
+          <dl>
+            <dt>Tab 1</dt>
+            <dd>Content of panel <tp-icon size="2em" name="numeric-1"></tp-icon></dd>
+            <dt>Tab 2</dt>
+            <dd>Content of panel <tp-icon size="2em" name="numeric-2"></tp-icon></dd>
+            <dt>Tab 3</dt>
+            <dd>Content of panel <tp-icon size="2em" name="numeric-3"></tp-icon></dd>
+            <dt>Tab 4</dt>
+            <dd>Content of panel <tp-icon size="2em" name="numeric-4"></tp-icon></dd>
+          </dl>
+        </tp-tabs>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -139,6 +154,49 @@ Use `<tp-tabs>` as shown below.
 ```
 
 Authors keep the familiar `dl`/`dt`/`dd` structure and do not add ARIA roles themselves. At runtime, `tp-tabs` converts it into generic elements carrying the compatible `tablist`, `tab`, and `tabpanel` roles, relationships, selection state, and keyboard behavior.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-tabs`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

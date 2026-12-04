@@ -22,12 +22,32 @@
   ],
   "methods": [
     {
+      "name": "clearIncorrect(): void",
+      "inherited": false,
+      "description": "Removes incorrect placements."
+    },
+    {
+      "name": "enterNoteCell(id: string, coord: string): void",
+      "inherited": false,
+      "description": "Enters or erases a letter in the notes grid using its current mode."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
     },
     {
-      "name": "place(id: string, coord: string): boolean",
+      "name": "moveSelection(key: string, notes = false, index?: number): void",
+      "inherited": false,
+      "description": "Moves focus one square in either grid, wrapping past blocked squares."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "place(id: string, coord: string, replace = false): boolean",
       "inherited": false,
       "description": "Places or moves one person onto an available tile. Pass an empty ID to erase."
     },
@@ -40,6 +60,41 @@
       "name": "reset(): void",
       "inherited": false,
       "description": "Clears placements and notes and resets the game clock."
+    },
+    {
+      "name": "revealSolution(): void",
+      "inherited": false,
+      "description": "Places everyone according to the solution."
+    },
+    {
+      "name": "revealTile(): void",
+      "inherited": false,
+      "description": "Reveals the occupant of the selected tile."
+    },
+    {
+      "name": "selectTile(coord: string, notes = false): void",
+      "inherited": false,
+      "description": "Focuses a tile on the board or in the notes grid."
+    },
+    {
+      "name": "setNoteMode(enabled: boolean): void",
+      "inherited": false,
+      "description": "Switches between confirmed placements and candidate notes."
+    },
+    {
+      "name": "showIncorrect(): void",
+      "inherited": false,
+      "description": "Highlights incorrect placements."
+    },
+    {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the game rules."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the assistance menu."
     },
     {
       "name": "undo(): void",

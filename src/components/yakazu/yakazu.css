@@ -239,3 +239,10 @@ tp-yakazu .tp-yakazu-input {
 tp-yakazu .tp-yakazu-notes {
   font-size: 23cqi;
 }
+
+tp-yakazu :is(.tp-yakazu-menus, .tp-yakazu-playback) {
+  inline-size: 100%;
+  --tp-toolbar-padding: 0;
+  --tp-toolbar-size: auto;
+}
+tp-yakazu .tp-yakazu-playback input[type="range"] { inline-size: 5rem; }

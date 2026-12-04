@@ -264,6 +264,49 @@ See the [programmatic conversion API](../markup-converter/index.md#javascript-ap
 
 The first conversion loads Pyodide and Docutils. The Pyodide bootstrap script is retried once after a network error or a 15-second timeout. Two failed attempts produce an error rather than leaving later conversions blocked; a new conversion can retry initialization. Runtime initialization also has a 60-second deadline: if WebAssembly loading stalls, the conversion reports an error and a later conversion can initialize the runtime again. The parser API accepts `initializationTimeout` in milliseconds for slower networks. This limits the wait without cancelling Pyodide’s internal requests; late initialization results are ignored. Before converting, the parser also checks that Docutils and Pygments were actually installed. A failed download reports the missing package; retrying after connection recovery preserves the working runtime and restores highlighting. See the [package download recovery audit](../../appendices/restructuredtext-package-loading.md). Package loading has a separate 60-second deadline, configurable as `packageTimeout` through the parser API. After expiration, retrying the same parser creates a fresh runtime so that an unfinished package installation cannot block it. The old internal requests are not cancelled. See the [loading verification](../../appendices/restructuredtext-loading.md).
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-restructuredtext`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

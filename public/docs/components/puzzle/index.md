@@ -30,7 +30,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the image directly inside the **`<tp-puzzle>`** element.
+
+  ```html
+  <tp-puzzle pieces="12">
+    <img src="/docs/components/puzzle/examples/landscape.svg" alt="Mountain lake at sunrise">
+  </tp-puzzle>
+  ```
 
 external file
 : Set `src` to an SVG, PNG, WebP or JPEG image. Relative URLs resolve against the containing source document.
@@ -108,6 +114,49 @@ The `src`, `pieces`, `shape`, `alt` and `exactOrientation` properties reflect th
 `undo()`, `redo()`, `reset()` and `showImage(show = true)` expose the same actions as the controls. Wait for `tp-puzzle-load` before acting on pieces; its detail contains `pieces`, `rows` and `columns`. Each accepted edit or shuffle emits `tp-puzzle-change` with independent `placements` and `solved` values. A move that completes the arrangement also emits `tp-puzzle-complete`. Errors emit `tp-puzzle-error` with a `message`. All these events bubble.
 
 The introductory landscape is an original local SVG fixture; it needs no external image service.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-puzzle`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

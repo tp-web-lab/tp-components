@@ -716,14 +716,13 @@ export class TpTabs extends TpRenderable {
 					target instanceof HTMLElement &&
 					target.closest("[data-tp-tab-close]")
 				) {
-					this.dispatchCloseEvent(i);
+					this.requestCloseTab(i);
 					event.stopPropagation();
 					return;
 				}
 
 				event.preventDefault();
-				this.selected = i;
-				this.dispatchSelectEvent(i);
+				this.activateTab(i);
 			};
 
 			tab.onkeydown = (event: KeyboardEvent) => {
@@ -738,7 +737,7 @@ export class TpTabs extends TpRenderable {
 					event.target.closest("[data-tp-tab-close]")
 				) {
 					if (event.key === "Enter" || event.key === " ") {
-						this.dispatchCloseEvent(i);
+						this.requestCloseTab(i);
 						event.preventDefault();
 					}
 
@@ -749,7 +748,7 @@ export class TpTabs extends TpRenderable {
 					event.key === "Delete" &&
 					tab.querySelector("[data-tp-tab-close]") !== null
 				) {
-					this.dispatchCloseEvent(i);
+					this.requestCloseTab(i);
 					event.preventDefault();
 					return;
 				}
@@ -813,7 +812,10 @@ export class TpTabs extends TpRenderable {
 
 		for (const [i, panel] of panels.entries()) {
 			panel.setAttribute("role", "tabpanel");
-			panel.hidden = i !== index;
+			panel.inert = i !== index;
+			panel.hidden =
+				panel.inert &&
+				!panel.querySelector("[data-tp-programming-viewer-root]");
 		}
 	}
 
@@ -836,13 +838,27 @@ export class TpTabs extends TpRenderable {
 		);
 	}
 
-	/**
-	 * @summary API documentation summary.
-	 * @param index Parameter.
-	 * @internal
-	 */
-	private dispatchCloseEvent(index: number): void {
-		const value = this.getTabs()[index]?.getAttribute("data-value") ?? "";
+	/** Moves focus to a tab and activates it when automatic activation is enabled. */
+	public focusTab(index: number): void {
+		const tab = this.getTabs()[index];
+		if (!tab) return;
+		tab.focus();
+		if (this.activation === "auto") this.activateTab(index);
+	}
+
+	/** Activates an enabled tab and emits the same selection event as a click. */
+	public activateTab(index: number): void {
+		const tab = this.getTabs()[index];
+		if (!tab || tab.hasAttribute("disabled")) return;
+		this.selected = index;
+		this.dispatchSelectEvent(index);
+	}
+
+	/** Requests closure of an enabled, closable tab by its zero-based index. */
+	public requestCloseTab(index: number): void {
+		const tab = this.getTabs()[index];
+		if (!tab || tab.hasAttribute("disabled") || !tab.querySelector("[data-tp-tab-close]")) return;
+		const value = tab.getAttribute("data-value") ?? "";
 
 		this.dispatchEvent(
 			new CustomEvent<TpTabsCloseDetail>("tp-tabs-close", {
@@ -918,12 +934,7 @@ export class TpTabs extends TpRenderable {
 		}
 
 		if (next !== index) {
-			tabs[next]?.focus();
-
-			if (this.activation === "auto") {
-				this.selected = next;
-				this.dispatchSelectEvent(next);
-			}
+			this.focusTab(next);
 
 			event.preventDefault();
 			return;
@@ -933,8 +944,7 @@ export class TpTabs extends TpRenderable {
 			this.activation === "manual" &&
 			(event.key === "Enter" || event.key === " ")
 		) {
-			this.selected = index;
-			this.dispatchSelectEvent(index);
+			this.activateTab(index);
 			event.preventDefault();
 		}
 	}

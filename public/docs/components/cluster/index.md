@@ -36,7 +36,15 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-cluster>`** element.
+
+  ```html
+  <tp-cluster justify="center" gap="0.5rem">
+    <tp-button>Alpha</tp-button>
+    <tp-button>Beta</tp-button>
+    <tp-button>Gamma</tp-button>
+  </tp-cluster>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -91,6 +99,49 @@ Unlike `tp-grid`, `tp-cluster` uses a wrapping flex row: items normally keep the
 ```
 
 Use `justify` for the main-axis distribution, `align` for cross-axis alignment, and `gap` for the distance between children.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-cluster`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

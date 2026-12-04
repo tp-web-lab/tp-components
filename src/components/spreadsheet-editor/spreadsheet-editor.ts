@@ -814,7 +814,7 @@ export class TpSpreadsheetEditor extends TpRenderable {
 		formula.type = "text";
 		formula.setAttribute("aria-label", "Cell value or formula");
 		formula.addEventListener("change", () =>
-			this.commit(this.activeReference, formula.value),
+			this.setCellValue(this.activeReference, formula.value),
 		);
 		formulaBar.append(picker, name, formula);
 
@@ -829,16 +829,13 @@ export class TpSpreadsheetEditor extends TpRenderable {
 			colgroup.append(col);
 		}
 		table.append(colgroup);
-		let totalWidth =
+		const totalWidth =
 			48 +
 			Array.from(
 				{ length: this.columns },
 				(_, index) => this.columnWidths.get(index) ?? 112,
 			).reduce((sum, width) => sum + width, 0);
-		const updateWidth = (): void => {
-			table.style.width = `${totalWidth}px`;
-		};
-		updateWidth();
+		table.style.width = `${totalWidth}px`;
 		const head = table.createTHead().insertRow();
 		head.append(document.createElement("th"));
 		for (let column = 0; column < this.columns; column += 1) {
@@ -856,17 +853,7 @@ export class TpSpreadsheetEditor extends TpRenderable {
 				"aria-valuenow",
 				String(this.columnWidths.get(column) ?? 112),
 			);
-			const resize = (width: number): void => {
-				const next = Math.max(48, Math.round(width));
-				const previous = this.columnWidths.get(column) ?? 112;
-				if (next === previous) return;
-				totalWidth += next - previous;
-				this.columnWidths.set(column, next);
-				const col = colgroup.children[column + 1] as HTMLElement;
-				col.style.width = `${next}px`;
-				handle.setAttribute("aria-valuenow", String(next));
-				updateWidth();
-			};
+			const resize = (width: number) => this.resizeColumn(column, width);
 			let drag: { id: number; x: number; width: number } | null = null;
 			let frame = 0;
 			let pendingWidth: number | null = null;
@@ -930,12 +917,12 @@ export class TpSpreadsheetEditor extends TpRenderable {
 				input.setAttribute("aria-label", reference);
 				input.value = this.displayValue(reference);
 				input.addEventListener("focus", () => {
-					this.select(reference, input.hasAttribute("data-selected"));
+					this.selectCell(reference, input.hasAttribute("data-selected"));
 				});
 				input.addEventListener("pointerdown", (event) => {
 					if (event.button !== 0) return;
 					if (event.shiftKey) event.preventDefault();
-					this.select(reference, event.shiftKey);
+					this.selectCell(reference, event.shiftKey);
 				});
 				input.addEventListener("keydown", (event) => {
 					if (
@@ -988,17 +975,17 @@ export class TpSpreadsheetEditor extends TpRenderable {
 											: 0),
 							),
 						);
-						this.select(`${columnName(nextColumn)}${nextRow + 1}`, true);
+						this.selectCell(`${columnName(nextColumn)}${nextRow + 1}`, true);
 					} else if (
 						(event.key === "Delete" || event.key === "Backspace") &&
 						this.selectedReferences().length > 1
 					) {
 						event.preventDefault();
 						this.clearSelection();
-					} else if (event.key === "Escape") this.select(reference);
+					} else if (event.key === "Escape") this.selectCell(reference);
 				});
 				input.addEventListener("change", () =>
-					this.commit(reference, input.value),
+					this.setCellValue(reference, input.value),
 				);
 				td.append(input);
 			}
@@ -1009,7 +996,7 @@ export class TpSpreadsheetEditor extends TpRenderable {
 		this.replaceChildren(toolbar, formulaBar, viewport);
 		this.formulaInput = formula;
 		this.nameOutput = name;
-		this.select(this.activeReference, true);
+		this.selectCell(this.activeReference, true);
 	}
 
 	private createToolbar(): HTMLElement {
@@ -1188,7 +1175,7 @@ export class TpSpreadsheetEditor extends TpRenderable {
 		toolbar
 			.querySelector<HTMLInputElement>('[type="search"]')
 			?.addEventListener("input", (event) =>
-				this.search((event.target as HTMLInputElement).value),
+				this.searchCells((event.target as HTMLInputElement).value),
 			);
 		return toolbar;
 	}
@@ -1242,7 +1229,43 @@ export class TpSpreadsheetEditor extends TpRenderable {
 			);
 	}
 
-	private select(reference: string, extend = false): void {
+	/** Resizes a zero-based column in pixels. The minimum width is 48 pixels. */
+	public resizeColumn(column: number, width: number): void {
+		if (
+			!Number.isInteger(column) ||
+			column < 0 ||
+			column >= this.columns ||
+			!Number.isFinite(width)
+		)
+			return;
+		const next = Math.max(48, Math.round(width));
+		const previous = this.columnWidths.get(column) ?? 112;
+		if (next === previous) return;
+		this.columnWidths.set(column, next);
+		const handle = this.querySelector<HTMLElement>(
+			`[data-column-resize="${column}"]`,
+		);
+		const table = handle?.closest("table");
+		const col = table?.querySelector<HTMLTableColElement>(
+			`colgroup > col:nth-child(${column + 2})`,
+		);
+		if (table && col && handle) {
+			col.style.width = `${next}px`;
+			table.style.width = `${parseFloat(table.style.width) + next - previous}px`;
+			handle.setAttribute("aria-valuenow", String(next));
+		}
+	}
+
+	/** Selects a cell by its spreadsheet reference and optionally extends the range. */
+	public selectCell(reference: string, extend = false): void {
+		const coordinates = cellCoordinates(reference);
+		if (
+			!coordinates ||
+			coordinates[0] >= this.rows ||
+			coordinates[1] >= this.columns
+		)
+			return;
+		reference = `${columnName(coordinates[1])}${coordinates[0] + 1}`;
 		this.activeReference = reference;
 		if (!extend) this.selectionAnchor = reference;
 		const selected = new Set(this.selectedReferences());
@@ -1255,17 +1278,17 @@ export class TpSpreadsheetEditor extends TpRenderable {
 			);
 		}
 		if (this.nameOutput !== null) this.nameOutput.textContent = reference;
-		const coordinates = cellCoordinates(reference);
-		if (coordinates !== null && this.formulaInput !== null)
+		if (this.formulaInput !== null)
 			this.formulaInput.value =
 				this.data[coordinates[0]]?.[coordinates[1]] ?? "";
 	}
 
-	private commit(reference: string, raw: string): void {
+	/** Stores cell text or a formula, records undo history and emits the input event. */
+	public setCellValue(reference: string, raw: string): void {
 		const coordinates = cellCoordinates(reference);
 		if (coordinates === null) return;
 		const [row, column] = coordinates;
-		if (this.data[row] === undefined) return;
+		if (this.data[row] === undefined || column >= this.columns) return;
 		if (this.data[row][column] === raw) return;
 		this.rememberState();
 		this.data[row][column] = raw;
@@ -1410,7 +1433,7 @@ export class TpSpreadsheetEditor extends TpRenderable {
 		if (command === "close-search") {
 			if (searchInput !== null && searchInput !== undefined)
 				searchInput.value = "";
-			this.search("");
+			this.searchCells("");
 			if (searchControl !== null && searchControl !== undefined)
 				searchControl.hidden = true;
 			return;
@@ -1428,7 +1451,7 @@ export class TpSpreadsheetEditor extends TpRenderable {
 					column: coordinates[1],
 					cut: command === "cut",
 				};
-				if (command === "cut") this.commit(reference, "");
+				if (command === "cut") this.setCellValue(reference, "");
 			} else if (command === "paste") {
 				const text = await navigator.clipboard.readText();
 				const copied = TpSpreadsheetEditor.copiedCell;
@@ -1442,7 +1465,7 @@ export class TpSpreadsheetEditor extends TpRenderable {
 						: text;
 				if (copied && copied.raw !== text)
 					TpSpreadsheetEditor.copiedCell = null;
-				this.commit(reference, translated);
+				this.setCellValue(reference, translated);
 			}
 		} catch {
 			this.dispatchEvent(
@@ -1455,7 +1478,8 @@ export class TpSpreadsheetEditor extends TpRenderable {
 		}
 	}
 
-	private search(query: string): void {
+	/** Highlights cells whose displayed text contains the search string. */
+	public searchCells(query: string): void {
 		const normalized = query.trim().toLocaleLowerCase();
 		for (const input of this.querySelectorAll<HTMLInputElement>(
 			"[data-cell]",

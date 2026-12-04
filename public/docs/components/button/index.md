@@ -32,7 +32,11 @@ value attribute
 : The button takes its label from child text.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-button>`** element.
+
+  ```html
+  <tp-button href="/#/components/button/index.md#usage">Read the usage guide</tp-button>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -86,6 +90,49 @@ Without `href`, the component creates a native button. With `href`, it creates a
 <tp-button outlined>Cancel</tp-button>
 <tp-button href="#programming">Read the API</tp-button>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-button`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

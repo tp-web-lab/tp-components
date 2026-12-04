@@ -117,6 +117,32 @@ describe("<tp-tabs>", () => {
 		expect(panels[1]?.hidden).toBe(true);
 	});
 
+	it("keeps an initialized preview in layout between visits", () => {
+		const tabs = createTabs();
+		const panel = tabs.querySelector<HTMLElement>("[data-tp-tabpanel]");
+		if (!panel) throw new Error("Missing first panel");
+		panel.innerHTML = "<div data-tp-programming-viewer-root><iframe></iframe></div>";
+		const frame = panel.querySelector("iframe");
+
+		tabs.select(1);
+		expect(panel.inert).toBe(true);
+		expect(panel.hidden).toBe(false);
+		tabs.select(0);
+		expect(panel.inert).toBe(false);
+		expect(panel.querySelector("iframe")).toBe(frame);
+	});
+
+	it("lays out an inactive panel as soon as its viewer initializes", async () => {
+		const tabs = createTabs();
+		const panel = tabs.querySelector<HTMLElement>("[data-tp-tabpanel][hidden]");
+		if (!panel) throw new Error("Missing inactive panel");
+		panel.innerHTML = "<div data-tp-programming-viewer-root><iframe></iframe></div>";
+		await vi.waitFor(() => expect(panel.hidden).toBe(false));
+		expect(panel.inert).toBe(true);
+		tabs.select(1);
+		expect(panel.inert).toBe(false);
+	});
+
 	it("reflects the selected property", () => {
 		const element = createTabs();
 

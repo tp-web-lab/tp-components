@@ -32,7 +32,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the image directly inside the **`<tp-frame>`** element.
+
+  ```html
+  <tp-frame aspect-ratio="16:9" style="max-width: 24rem;">
+    <img src="/docs/medias/logos/logo-tp.svg" alt="tp-components logo">
+  </tp-frame>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -75,6 +81,49 @@ Set `aspect-ratio` with the `width:height` syntax. Direct image and video childr
   <img src="https://images.unsplash.com/photo-1559209172-0ff8f6d49ff7?auto=format&fit=crop&w=800&q=80" alt="Landscape">
 </tp-frame>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-frame`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

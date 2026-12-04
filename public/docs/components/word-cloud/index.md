@@ -43,7 +43,24 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-word-cloud>`** element.
+
+  ```html
+  <tp-word-cloud shape="circle" color="glaz" bg-color="glaz" scale="1" rotate="0">
+    <ol>
+      <li><tp-icon name="logo-tp" aria-label="tp logo"></tp-icon></li>
+      <li></li>
+      <li>quizzes, playgrounds, viewers, notebooks</li>
+      <li>simulators, plots, games</li>
+      <li></li>
+      <li>documentations, editors, pickers, controllers, feedbacks</li>
+      <li>markdown, asciidoc, latex, restructuredtext</li>
+      <li>forms, overlays, medias, times</li>
+      <li></li>
+      <li>utilities</li>
+    </ol>
+  </tp-word-cloud>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -102,6 +119,49 @@ Icons reuse `tp-icon` inside an SVG `foreignObject`, including its asynchronous 
 - `rotate`: rotation in degrees (default 0, range −90–90). Words alternate between horizontal, positive and negative rotation.
 
 Invalid values use their defaults; finite numeric values are clamped to the documented ranges. The silhouette constrains the complete bounds of each word, icon and image, including the concave edges of the cloud, heart and puzzle piece. Placement is deterministic and avoids overlaps. Short lists may not fill the silhouette. The SVG adapts to the available width. The original list remains available to screen readers. Above 500 words, or if placement cannot complete, the original list is displayed instead.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-word-cloud`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

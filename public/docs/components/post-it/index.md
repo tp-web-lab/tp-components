@@ -39,7 +39,17 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-post-it>`** element.
+
+  ```html
+  <tp-post-it heading="Remember">
+    <p>Keep examples <strong>simple and meaningful</strong>.</p>
+    <ul>
+      <li>Show a useful result.</li>
+      <li>Try the keyboard controls.</li>
+    </ul>
+  </tp-post-it>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -113,6 +123,49 @@ To postit a fragment of HTML, simply wrap it in the **`<tp-post-it>`** element.
 - `moveTo(x, y)` moves the note to viewport coordinates in pixels and attaches its pin to the element underneath it. Invalid coordinates are ignored.
 - `attachTo(element, x, y, initial = false)` attaches the pin to an element, using pixel offsets from that element's top-left corner. The note follows the target when the page scrolls or its layout changes. By default, this changes only the current attachment. Passing `true` as the fourth argument (as in `note.attachTo(target, 20, 30, true)`) also makes this attachment the destination for later calls to `resetPosition()`.
 - `resetPosition()` restores the initial attachment without changing the note's content or folded state.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-post-it`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

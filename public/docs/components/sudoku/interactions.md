@@ -1,11 +1,14 @@
 ### User interactions
 
-The header shows the game icon and name on the left. Rounded controls appear on the right, in this order: Reset, Undo, Redo, Help, chronometer, Color, Theme and Fullscreen. Additional game commands remain below the header.
+The header shows the game icon and name on the left. Rounded controls appear on the right, in this order: Reset, Undo, Redo, Help, chronometer, Color, Theme and Fullscreen. Directly above the grid, Create and Player appear on the left and Game / Note on the right. Create displays the selected generation level.
 
 #### Mouse interactions
 
 | Control or gesture | Result |
 | --- | --- |
+| <!-- button --> Create | Start a new Basic, Intermediate, Advanced or Expert puzzle. |
+| <!-- button --> Player | Choose User to play or Prolog to solve the starting clues. Returning from Prolog to User restarts the puzzle. |
+| Prolog playback | Return to the starting clues, move one step back or forward, or play and pause the solution. The speed slider ranges from 0.8× to 16×. |
 | :tp-icon:{name="refresh"} Reset | Restores the puzzle, clears all notes, returns to Game mode and resets the timer. |
 | :tp-icon:{name="undo"} Undo | Takes back the last move. |
 | :tp-icon:{name="redo"} Redo | Replays the next undone move. Disabled when there is no recorded continuation. |

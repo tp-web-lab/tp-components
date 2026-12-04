@@ -73,6 +73,11 @@
       "description": "Places the note in viewport pixels and attaches its pin to the underlying element."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "resetPosition(): void",
       "inherited": false,
       "description": "Restores the loading position in the document without changing content or folded state."

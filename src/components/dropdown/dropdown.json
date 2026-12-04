@@ -63,6 +63,11 @@
       "description": "Closes all submenus."
     },
     {
+      "name": "focusItem(item: HTMLLIElement | undefined): void",
+      "inherited": false,
+      "description": "Focuses a menu item and updates the roving tab stop."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -71,6 +76,11 @@
       "name": "hide(): void",
       "inherited": true,
       "description": "Closes the overlay and removes its backdrop."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "reposition(): void",
@@ -86,6 +96,11 @@
       "name": "toggle(): void",
       "inherited": false,
       "description": "Toggles the dropdown."
+    },
+    {
+      "name": "toggleSubmenu(item: HTMLLIElement, focusChild = false, expanded = item.getAttribute(\"aria-expanded\") !== \"true\"): void",
+      "inherited": false,
+      "description": "Opens or closes a submenu and optionally focuses its first child."
     }
   ],
   "events": [

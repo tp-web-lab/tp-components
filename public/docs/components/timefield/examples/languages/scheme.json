@@ -1,0 +1,16 @@
+{
+  "name": "tp-timefield — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-timefield label=\\\"Time\\\" value=\\\"14:30\\\" clearable=\\\"\\\"></tp-timefield>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

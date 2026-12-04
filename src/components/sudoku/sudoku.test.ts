@@ -1,9 +1,18 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { gameHelp } from "../../utilities/game-header-test-helpers.js";
 import "./sudoku.js";
 import { TpSudoku } from "./sudoku.js";
 
-afterEach(() => document.body.replaceChildren());
+const { forEach } = vi.hoisted(() => ({ forEach: vi.fn() }));
+vi.mock("../prolog/prolog-engine.js", () => ({
+	createPrologEngine: async () => ({
+		prolog: { load_string: async () => {}, forEach },
+	}),
+}));
+afterEach(() => {
+	document.body.replaceChildren();
+	forEach.mockReset();
+});
 
 const puzzle = [
 	"123456789",
@@ -18,11 +27,114 @@ const puzzle = [
 ].join("\n");
 
 describe("<tp-sudoku>", () => {
-	it("is registered and reports an empty puzzle", () => {
+	it("generates by level, rates the clues and switches between User and Prolog", async () => {
+		const solution = puzzle.split("\n").map((row) => Array.from(row, Number));
+		const clues = solution.map((row) => [0, ...row.slice(1)]);
+		forEach.mockImplementation(async (goal: string) => {
+			if (goal.includes("create_rated(") || goal.includes("create_target("))
+				return [{ Clues: clues, Solution: solution }];
+			if (goal.includes("replay_steps("))
+				return [
+					{
+						Moves: solution.map((row, r) => [
+							"naked_single",
+							"place",
+							[[r * 9 + 1, row[0]]],
+						]),
+					},
+				];
+			if (goal.includes("evaluate_puzzle("))
+				return [
+					{
+						Count: 1,
+						Level: "basic",
+						First: solution,
+						Steps: [],
+						Remaining: 0,
+					},
+				];
+			return [{ Solution: solution }];
+		});
 		const element = document.createElement("tp-sudoku");
+		element.setAttribute("level", "intermediate");
 		document.body.append(element);
 		expect(element).toBeInstanceOf(TpSudoku);
-		expect(element.textContent).toContain("Empty sudoku puzzle");
+		await vi.waitFor(() =>
+			expect(element.querySelectorAll(".tp-sudoku-input")).toHaveLength(81),
+		);
+		expect(forEach.mock.calls[0]?.[0]).toContain("create_rated(intermediate,");
+		expect(element.clues).toEqual(clues);
+		expect(await element.evaluate()).toEqual({
+			solutionCount: 1,
+			level: "basic",
+			solution,
+			steps: [],
+			remaining: 0,
+		});
+		expect(await element.estimate()).toBe("basic");
+		expect(forEach.mock.lastCall?.[0]).toContain(JSON.stringify(clues));
+		element.querySelector<HTMLElement>("[data-player=prolog]")?.click();
+		await vi.waitFor(() =>
+			expect(
+				element.querySelector(".tp-sudoku-grid")?.hasAttribute("inert") ||
+					element.querySelector<HTMLElement>(".tp-sudoku-grid")?.inert,
+			).toBe(true),
+		);
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("");
+		element.querySelector<HTMLElement>("[data-playback=next]")?.click();
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("1");
+		element.previousFrame();
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("");
+		element.nextFrame();
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("1");
+		element.setPlaybackSpeed(16);
+		expect(element.querySelector("[data-rate]")?.textContent).toBe("16×");
+		const controls = element.querySelector<HTMLElement>(
+			".tp-game-header-actions",
+		);
+		expect(controls).toBeTruthy();
+		expect(controls?.hasAttribute("inert")).toBe(false);
+		const command = (name: string) =>
+			controls?.querySelector<HTMLButtonElement>(
+				`[data-game-command="${name}"] button`,
+			);
+		expect(command("redo")?.disabled).toBe(false);
+		command("undo")?.click();
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("");
+		command("redo")?.click();
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("1");
+		expect(command("help")?.disabled).toBe(false);
+		command("reset")?.click();
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("");
+		element.querySelector<HTMLElement>("[data-player=user]")?.click();
+		expect(
+			element.querySelector<HTMLInputElement>(".tp-sudoku-input")?.value,
+		).toBe("");
+		element.querySelector<HTMLElement>("[data-level=expert]")?.click();
+		await vi.waitFor(() =>
+			expect(forEach.mock.lastCall?.[0]).toContain("create_rated(expert,"),
+		);
+		expect(
+			element.querySelector(".tp-sudoku-menus [data-toolbar-start] tp-button")
+				?.textContent,
+		).toBe("Create: Expert");
+		await element.create("any", 34);
+		expect(forEach.mock.lastCall?.[0]).toContain("create_target(any, 34,");
+		await expect(element.create("any", 82)).rejects.toThrow(RangeError);
 	});
 
 	it("renders an attribute-authored grid and its controls", () => {
@@ -45,10 +157,13 @@ describe("<tp-sudoku>", () => {
 		const mode = element.querySelector<HTMLElement>("tp-button.tp-sudoku-mode");
 		const button = mode?.querySelector("button");
 		expect(button).toBeTruthy();
+		expect(
+			mode?.closest("[data-toolbar-end]")?.parentElement?.nextElementSibling,
+		).toBe(element.querySelector(".tp-sudoku-grid"));
 		for (const [label, variant, pressed] of [
-			["Game", "neutral", "false"],
+			["Game", "brand", "false"],
 			["Note", "brand", "true"],
-			["Game", "neutral", "false"],
+			["Game", "brand", "false"],
 		]) {
 			expect(mode?.getAttribute("size")).toBe("s");
 			expect(mode?.getAttribute("variant")).toBe(variant);
@@ -86,7 +201,8 @@ describe("<tp-sudoku>", () => {
 			.split("\n")
 			.map((row) => `<li>${row}</li>`)
 			.join("");
-		document.body.innerHTML = `<tp-sudoku><ol>${rows}</ol></tp-sudoku>`;
+		document.body.innerHTML = `<tp-sudoku puzzle="invalid"><ol>${rows}</ol></tp-sudoku>`;
+		expect(forEach).not.toHaveBeenCalled();
 		expect(document.querySelector("tp-sudoku .tp-sudoku-grid")).not.toBeNull();
 	});
 
@@ -148,7 +264,7 @@ describe("<tp-sudoku>", () => {
 			const element = document.createElement("tp-sudoku");
 			element.setAttribute("puzzle", puzzle);
 			document.body.append(element);
-			const internal = element as HTMLElement & {
+			const internal = element as unknown as {
 				engine: unknown;
 				updateStatus(): void;
 			};

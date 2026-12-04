@@ -681,8 +681,8 @@ export class TpPuzzle extends TpRenderable {
 		this.render();
 	}
 	/** Rotates the selected piece by the given angle in degrees. */
-	rotate(angle: number): void {
-		const p = this.state.find((p) => p.id === this.selected);
+	rotate(angle: number, id = this.selected): void {
+		const p = this.state.find((p) => p.id === id);
 		if (p) this.place(p.id, p.x, p.y, p.angle + angle);
 	}
 	private changed(): void {
@@ -817,7 +817,9 @@ export class TpPuzzle extends TpRenderable {
 			drag.board.releasePointerCapture(drag.pointer);
 		this.render();
 	};
-	private openMenu(id: number, x: number, y: number): void {
+	/** Opens the rotation menu for a piece at viewport coordinates. */
+	openRotationMenu(id: number, x: number, y: number): void {
+		if (!this.nodes.has(id)) return;
 		this.cancel();
 		this.selected = id;
 		this.render();
@@ -836,8 +838,27 @@ export class TpPuzzle extends TpRenderable {
 		const id = this.pieceId(event.target);
 		if (id === null) return;
 		event.preventDefault();
-		this.openMenu(id, event.clientX, event.clientY);
+		this.openRotationMenu(id, event.clientX, event.clientY);
 	};
+	/** Cancels a drag, dismisses the rotation menu and restores piece focus. */
+	cancelInteraction(): void {
+		this.cancel();
+		this.closeMenu(true);
+	}
+	/** Moves a piece by the given horizontal and vertical offsets in board units. */
+	movePieceBy(id: number, dx: number, dy: number): void {
+		const p = this.state.find((piece) => piece.id === id);
+		if (!p || !Number.isFinite(dx) || !Number.isFinite(dy)) return;
+		const x = p.x + dx,
+			y = p.y + dy;
+		const target = this.layout ? puzzleTarget(p.id, this.layout) : undefined;
+		// Magnetic snapping must not prevent keyboard users from leaving a solved position.
+		const snap =
+			!target ||
+			Math.hypot(x - target.x, y - target.y) <
+				Math.hypot(p.x - target.x, p.y - target.y);
+		this.commit(p.id, x, y, p.angle, snap);
+	}
 	private key = (event: KeyboardEvent): void => {
 		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
 			event.preventDefault();
@@ -846,8 +867,7 @@ export class TpPuzzle extends TpRenderable {
 		}
 		if (event.key === "Escape") {
 			event.preventDefault();
-			this.cancel();
-			this.closeMenu(true);
+			this.cancelInteraction();
 			return;
 		}
 		const id = this.pieceId(event.target),
@@ -861,42 +881,36 @@ export class TpPuzzle extends TpRenderable {
 			const matrix = this.board?.getScreenCTM();
 			if (matrix) {
 				const center = new DOMPoint(p.x, p.y).matrixTransform(matrix);
-				this.openMenu(p.id, center.x, center.y);
+				this.openRotationMenu(p.id, center.x, center.y);
 			}
 			return;
 		}
 		if (event.ctrlKey || event.altKey || event.metaKey) return;
 		const step = event.shiftKey ? 0.25 : 0.05;
-		let { x, y, angle } = p;
 		switch (event.key) {
 			case "ArrowLeft":
-				x -= step;
+				this.movePieceBy(p.id, -step, 0);
 				break;
 			case "ArrowRight":
-				x += step;
+				this.movePieceBy(p.id, step, 0);
 				break;
 			case "ArrowUp":
-				y -= step;
+				this.movePieceBy(p.id, 0, -step);
 				break;
 			case "ArrowDown":
-				y += step;
+				this.movePieceBy(p.id, 0, step);
 				break;
 			case "r":
 			case "R":
-				angle += (event.shiftKey ? -1 : 1) * puzzleRotationStep(this.shape);
+				this.rotate(
+					(event.shiftKey ? -1 : 1) * puzzleRotationStep(this.shape),
+					p.id,
+				);
 				break;
 			default:
 				return;
 		}
 		event.preventDefault();
-		const target = this.layout ? puzzleTarget(p.id, this.layout) : undefined;
-		// Magnetic snapping must not prevent keyboard users from leaving a solved position.
-		const snap =
-			!event.key.startsWith("Arrow") ||
-			!target ||
-			Math.hypot(x - target.x, y - target.y) <
-				Math.hypot(p.x - target.x, p.y - target.y);
-		this.commit(p.id, x, y, angle, snap);
 	};
 
 	/** Opens or closes the game assistance menu. */

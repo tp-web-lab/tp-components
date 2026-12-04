@@ -507,16 +507,7 @@ describe("<tp-base>", () => {
 		expect(outerHelp).toHaveBeenCalledTimes(1);
 		expect(innerHelp).not.toHaveBeenCalled();
 		expect(document.querySelector("#tp-help-hierarchy")).toBeNull();
-		inner.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
-		inner.dispatchEvent(
-			new KeyboardEvent("keydown", {
-				key: "?",
-				ctrlKey: true,
-				altKey: true,
-				bubbles: true,
-				cancelable: true,
-			}),
-		);
+		await inner.openHelpHierarchy();
 		await vi.waitFor(() =>
 			expect(document.querySelector("#tp-help-hierarchy[open]")).not.toBeNull(),
 		);

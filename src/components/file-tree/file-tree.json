@@ -42,6 +42,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "setActivePath(path: string | null): void",
       "inherited": false,
       "description": "Sets the active-file path; null clears the active marker without changing selection."

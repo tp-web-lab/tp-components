@@ -180,6 +180,49 @@ The inherited `src` attribute can load a reviewed JSON definition at initializat
 
 The inherited `tp-question-submit` event exposes `event.detail.value` as an array of `{ left, right }` objects. Both ranks refer to the original author lists and are one-based. Only complete, changed responses emit this event, whether correct or incorrect. Read or restore the embedded `tp-matching.value` when needed; assigning it does not submit the question.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-matching-question`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

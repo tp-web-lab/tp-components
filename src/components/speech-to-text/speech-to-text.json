@@ -82,6 +82,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "start(): void",
       "inherited": false,
       "description": "Starts recognition after an explicit user action; never retries automatically."

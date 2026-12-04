@@ -58,6 +58,21 @@
   ],
   "methods": [
     {
+      "name": "activateSquare(square: Square): void",
+      "inherited": false,
+      "description": "Selects a playable square or completes the selected move during a human turn."
+    },
+    {
+      "name": "cancelCapturePath(): void",
+      "inherited": false,
+      "description": "Dismisses a pending capture choice and returns focus to the board."
+    },
+    {
+      "name": "cancelSelection(): void",
+      "inherited": false,
+      "description": "Cancels the current move and clears its visual selection."
+    },
+    {
       "name": "clear(): void",
       "inherited": false,
       "description": "Removes all pieces and stops automatic play; the empty board cannot play moves."
@@ -93,9 +108,19 @@
       "description": "Plays one complete legal turn, including a whole capture sequence. Ambiguous endpoints require the full path; promotion is automatic."
     },
     {
+      "name": "moveFocus(vertical: number, horizontal: number, square = this.focusSquare): void",
+      "inherited": false,
+      "description": "Moves focus between playable squares in the displayed row or column direction."
+    },
+    {
       "name": "nextMove(): boolean",
       "inherited": false,
       "description": "Replays the next recorded half-move, or plays one random legal move at the end of the recording. Pauses automatic play."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "pause(): void",

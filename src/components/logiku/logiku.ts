@@ -58,6 +58,8 @@ import {
 	gameActivity,
 	mountGameHeader,
 	resetGameClock,
+	showGameRules,
+	toggleGameHelp,
 	updateGameHeader,
 } from "../../utilities/game-header.js";
 import "../icon/icon.js";
@@ -78,7 +80,17 @@ function letterIcon(id: string) {
 	return icon;
 }
 
-function enableArrowNavigation(grid: HTMLElement, width: number) {
+const directions: Record<string, readonly [number, number]> = {
+	ArrowUp: [-1, 0],
+	ArrowDown: [1, 0],
+	ArrowLeft: [0, -1],
+	ArrowRight: [0, 1],
+};
+
+function enableArrowNavigation(
+	grid: HTMLElement,
+	move: (key: string, index: number) => void,
+) {
 	const cells = Array.from(grid.children) as (
 		| HTMLButtonElement
 		| HTMLInputElement
@@ -104,16 +116,10 @@ function enableArrowNavigation(grid: HTMLElement, width: number) {
 		cell.tabIndex = 0;
 		entry = cell;
 	});
-	const directions: Record<string, readonly [number, number]> = {
-		ArrowUp: [-1, 0],
-		ArrowDown: [1, 0],
-		ArrowLeft: [0, -1],
-		ArrowRight: [0, 1],
-	};
+
 	grid.addEventListener("keydown", (event) => {
-		const direction = directions[event.key];
 		if (
-			!direction ||
+			!Object.hasOwn(directions, event.key) ||
 			event.altKey ||
 			event.ctrlKey ||
 			event.metaKey ||
@@ -131,20 +137,7 @@ function enableArrowNavigation(grid: HTMLElement, width: number) {
 		const index = cells.indexOf(target);
 		if (index < 0) return;
 		event.preventDefault();
-		const row = Math.floor(index / width);
-		const col = index % width;
-		const height = cells.length / width;
-		const [dr, dc] = direction;
-		const count = dr === 0 ? width : height;
-		for (let step = 1; step < count; step++) {
-			const nextRow = (row + dr * step + height) % height;
-			const nextCol = (col + dc * step + width) % width;
-			const next = cells[nextRow * width + nextCol];
-			if (next && canNavigate(next)) {
-				next.focus();
-				return;
-			}
-		}
+		move(event.key, index);
 	});
 }
 
@@ -387,13 +380,13 @@ export class TpLogiku extends TpRenderable {
 				this.selectedCoord = tile.coord;
 			});
 			note.addEventListener("click", () => {
-				note.focus();
+				this.selectTile(tile.coord, true);
 			});
 			notesGrid.append(note);
 			const marker = document.createElement("strong");
 			this.markers.set(tile.coord, marker);
 			button.append(marker);
-			button.addEventListener("click", () => button.focus());
+			button.addEventListener("click", () => this.selectTile(tile.coord));
 			const onEntryKey = (event: KeyboardEvent) => {
 				if (event.altKey || event.ctrlKey || event.metaKey) return;
 				const id = event.key.toUpperCase();
@@ -406,14 +399,18 @@ export class TpLogiku extends TpRenderable {
 				const person = scene.clues.has(id) ? id : "";
 				if (event.currentTarget === note)
 					this.enterNoteCell(person, tile.coord);
-				else this.updatePlacement(person, tile.coord, true);
+				else this.place(person, tile.coord, true);
 			};
 			button.addEventListener("keydown", onEntryKey);
 			note.addEventListener("keydown", onEntryKey);
 			board.append(button);
 		}
-		enableArrowNavigation(board, scene.width);
-		enableArrowNavigation(notesGrid, scene.width);
+		enableArrowNavigation(board, (key, index) =>
+			this.moveSelection(key, false, index),
+		);
+		enableArrowNavigation(notesGrid, (key, index) =>
+			this.moveSelection(key, true, index),
+		);
 		this.checklist.className = "tp-logiku-clues";
 		this.checklist.setAttribute(
 			"label",
@@ -476,31 +473,66 @@ export class TpLogiku extends TpRenderable {
 					id: "show-incorrect",
 					label: "Show all incorrect placements",
 					disabled: () => !scene.key.size,
-					run: () => this.markIncorrect(true),
+					run: () => this.showIncorrect(),
 				},
 				{
 					id: "clear-incorrect",
 					label: "Clear incorrect placements",
 					disabled: () => !scene.key.size,
-					run: () => this.applySolution("clear"),
+					run: () => this.clearIncorrect(),
 				},
 				{
 					id: "show-cell",
 					label: "Reveal the selected tile",
 					disabled: () => !scene.key.size || !this.selectedCoord,
-					run: () => this.applySolution("tile"),
+					run: () => this.revealTile(),
 				},
 				{
 					id: "show-solution",
 					label: "Show the solution",
 					disabled: () => !scene.key.size,
-					run: () => this.applySolution("all"),
+					run: () => this.revealSolution(),
 				},
 			],
 		});
 		this.refresh();
 	}
-	private setNoteMode(enabled: boolean) {
+	/** Moves focus one square in either grid, wrapping past blocked squares. */
+	moveSelection(key: string, notes = false, index?: number): void {
+		const direction = directions[key];
+		const width = this.scene?.width;
+		if (!width || !Object.hasOwn(directions, key) || !direction) return;
+		const cells = Array.from(
+			this.querySelectorAll<HTMLButtonElement>(
+				notes ? ".tp-logiku-note" : ".tp-logiku-tile",
+			),
+		);
+		index ??= cells.findIndex((cell) => cell.tabIndex === 0);
+		if (index < 0 || index >= cells.length) return;
+		const row = Math.floor(index / width);
+		const col = index % width;
+		const height = cells.length / width;
+		const [dr, dc] = direction;
+		const count = dr === 0 ? width : height;
+		for (let step = 1; step < count; step++) {
+			const nextRow = (row + dr * step + height) % height;
+			const nextCol = (col + dc * step + width) % width;
+			const next = cells[nextRow * width + nextCol];
+			if (next && !next.disabled && !next.classList.contains("is-blocked")) {
+				next.focus();
+				return;
+			}
+		}
+	}
+	/** Focuses a tile on the board or in the notes grid. */
+	selectTile(coord: string, notes = false): void {
+		const cell = notes
+			? this.noteCells.get(coord)
+			: this.markers.get(coord)?.parentElement;
+		cell?.focus();
+	}
+	/** Switches between confirmed placements and candidate notes. */
+	setNoteMode(enabled: boolean) {
 		this.noteMode = enabled;
 		const label = enabled ? "Note" : "Game";
 		this.modeText.textContent = label;
@@ -510,9 +542,12 @@ export class TpLogiku extends TpRenderable {
 			.querySelector("button")
 			?.setAttribute("aria-pressed", String(enabled));
 	}
-	private enterNoteCell(id: string, coord: string) {
+	/** Enters or erases a letter in the notes grid using its current mode. */
+	enterNoteCell(id: string, coord: string): void {
+		if (!this.noteCells.has(coord) || (id && !this.scene?.clues.has(id)))
+			return;
 		if (!this.noteMode) {
-			this.updatePlacement(id, coord, true);
+			this.place(id, coord, true);
 			return;
 		}
 		const state = this.states[this.turn];
@@ -543,14 +578,7 @@ export class TpLogiku extends TpRenderable {
 		this.refresh();
 	}
 	/** @summary Places or moves one person onto an available tile. Pass an empty ID to erase. */
-	public place(id: string, coord: string): boolean {
-		return this.updatePlacement(id, coord, false);
-	}
-	private updatePlacement(
-		id: string,
-		coord: string,
-		replace: boolean,
-	): boolean {
+	public place(id: string, coord: string, replace = false): boolean {
 		const scene = this.scene,
 			old = this.states[this.turn]?.placements;
 		if (!scene || !old) return false;
@@ -581,6 +609,31 @@ export class TpLogiku extends TpRenderable {
 		}
 		this.record(next, this.states[this.turn]?.candidates ?? new Map());
 		return true;
+	}
+	/** Highlights incorrect placements. */
+	showIncorrect(): void {
+		if (!this.scene?.key.size) return;
+		this.markIncorrect(true);
+	}
+	/** Removes incorrect placements. */
+	clearIncorrect(): void {
+		this.applySolution("clear");
+	}
+	/** Reveals the occupant of the selected tile. */
+	revealTile(): void {
+		this.applySolution("tile");
+	}
+	/** Places everyone according to the solution. */
+	revealSolution(): void {
+		this.applySolution("all");
+	}
+	/** Opens the game rules. */
+	showRules(): void {
+		showGameRules(this);
+	}
+	/** Opens or closes the assistance menu. */
+	toggleHelp(): void {
+		toggleGameHelp(this);
 	}
 	private markIncorrect(show: boolean): void {
 		const placements = this.states[this.turn]?.placements;

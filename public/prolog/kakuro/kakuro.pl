@@ -1,0 +1,1 @@
+../../../src/components/kakuro/kakuro.pl

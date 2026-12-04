@@ -39,7 +39,17 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-menu>`** element.
+
+  ```html
+  <tp-menu>
+    <ul>
+      <li><a href="/#/components/button/index.md">Buttons</a></li>
+      <li><a href="/#/components/tabs/index.md">Tabs</a></li>
+      <li><a href="/#/components/tree/index.md">Trees</a></li>
+    </ul>
+  </tp-menu>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -102,6 +112,49 @@ Use `<tp-menu>` as shown below.
 ```html
 <tp-menu></tp-menu>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-menu`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

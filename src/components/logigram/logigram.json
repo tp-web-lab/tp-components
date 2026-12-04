@@ -64,6 +64,21 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "markCell(index: number, mark: LogigramMark): void",
+      "inherited": false,
+      "description": "Marks a cell by its zero-based index and applies the configured automatic exclusions."
+    },
+    {
+      "name": "moveFocus(index: number, vertical: number, horizontal: number): void",
+      "inherited": false,
+      "description": "Focuses the neighbouring box in the same category pair."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "redo(): void",
       "inherited": false,
       "description": "Reapplies an undone move."

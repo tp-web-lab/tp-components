@@ -4203,7 +4203,8 @@ export class TpProseEditor extends TpRenderable {
 		this.searchInputElement.focus();
 	}
 
-	private closeTableMenu(): void {
+	/** Closes the table commands dropdown. */
+	closeTableMenu(): void {
 		if (this.tableDropdownElement === null) {
 			return;
 		}

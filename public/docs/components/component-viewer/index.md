@@ -105,6 +105,49 @@ Command metadata comes from the `Shortcut` column in the Mouse interactions tabl
 
 Doc describes the component's general API and documented controls, independently of the example's current state. Optional commands remain documented even when the example does not display them. Demo uses the supplied example and reflects changes made to its attributes and content. Its preview height follows the rendered content, including asynchronous updates and changes in width.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-component-viewer`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

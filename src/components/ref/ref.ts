@@ -86,6 +86,15 @@ export class TpRef extends TpRenderable {
 	public static get observedAttributes(): string[] {
 		return ["href", "silent", "index", "label"];
 	}
+	/** Displays the resolved reference tooltip. */
+	showReference(): void {
+		if (!this.silent && this.link && !this.link.disabled && this.content.trim())
+			this.tooltip?.show();
+	}
+	/** Closes the reference tooltip. */
+	hideReference(): void {
+		this.tooltip?.hide();
+	}
 	public get silent(): boolean {
 		return this.hasAttribute("silent");
 	}
@@ -129,14 +138,7 @@ export class TpRef extends TpRenderable {
 			this.labelElement = document.createElement("span");
 			this.link.append(this.labelElement);
 			this.link.type = "button";
-			this.link.addEventListener("click", () => {
-				if (
-					!this.hasAttribute("silent") &&
-					!this.link?.disabled &&
-					this.content.trim()
-				)
-					this.tooltip?.show();
-			});
+			this.link.addEventListener("click", () => this.showReference());
 			this.link.dataset.tpReferenceOutput = "";
 			referenceId(this.link);
 			this.append(this.link);

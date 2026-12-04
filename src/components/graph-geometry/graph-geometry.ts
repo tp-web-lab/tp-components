@@ -694,7 +694,8 @@ export class TpGraphGeometry extends TpRenderable {
 			`Image export failed: ${String((event as CustomEvent<{ error: unknown }>).detail.error)}`,
 		);
 	};
-	private changeAppearance(stroke?: string, color?: string): void {
+	/** Changes the stroke or color of the selected construction object. */
+	public changeAppearance(stroke?: string, color?: string): void {
 		if (this.readonly || !this.selected) return;
 		const id = this.selected;
 		const next = parseGeometry(this.value);
@@ -872,7 +873,8 @@ export class TpGraphGeometry extends TpRenderable {
 		const library = id in sharedIcons ? "tp" : "geometry";
 		return `<tp-icon-button id="${this.controlId}-${id}" library="${library}" name="${name}" label="${label}" title="${label} (${key})" aria-keyshortcuts="${key}" data-geometry-control data-action="${id}"></tp-icon-button>`;
 	}
-	private chooseTool(tool: Tool, focusCanvas = true): void {
+	/** Selects a construction tool and resets its pending operands. */
+	public chooseTool(tool: Tool, focusCanvas = true): void {
 		this.movingName = false;
 		if (this.readonly && tool !== "pan") return;
 		if (!(tool in TOOLS) && !this.builtIn) return;
@@ -882,6 +884,17 @@ export class TpGraphGeometry extends TpRenderable {
 		this.updateTool();
 		if (focusCanvas)
 			this.querySelector<SVGElement>("[data-geometry-canvas]")?.focus();
+	}
+	/** Opens or closes the construction tool palette, as with F1. */
+	toggleToolPalette(): void {
+		this.querySelector<TpDropdown>("[data-tool-palette]")?.toggle();
+	}
+	/** Cancels a pending construction and returns to the Move tool. */
+	cancelConstruction(): void {
+		this.pending = [];
+		this.polygonDraft = [];
+		this.tool = "move";
+		this.updateTool();
 	}
 	private shortcut(event: KeyboardEvent): void {
 		const target = event.target;
@@ -1229,9 +1242,7 @@ export class TpGraphGeometry extends TpRenderable {
 			if (button.dataset.object) this.selectObject(button.dataset.object);
 			const action = button.dataset.action;
 			if (button.dataset.animation) {
-				this.activeAnimation = button.dataset.animation;
-				this.animationStep = 0;
-				this.draw();
+				this.selectAnimation(button.dataset.animation);
 			}
 			this.performControlAction(action);
 		};
@@ -1434,10 +1445,7 @@ export class TpGraphGeometry extends TpRenderable {
 				return;
 			}
 			if (event.key === "Escape") {
-				this.pending = [];
-				this.polygonDraft = [];
-				this.tool = "move";
-				this.updateTool();
+				this.cancelConstruction();
 				return;
 			}
 			if (
@@ -1574,8 +1582,7 @@ export class TpGraphGeometry extends TpRenderable {
 		if (action === "source-reset")
 			this.querySelector<TpCodeEditor>("tp-code-editor")?.setValue(this.value);
 
-		if (action === "palette")
-			this.querySelector<TpDropdown>("[data-tool-palette]")?.toggle();
+		if (action === "palette") this.toggleToolPalette();
 		if (action === "zoom") this.toggleZoom();
 		if (action === "style-menu" || action === "color-menu") {
 			this.querySelector<TpDropdown>(
@@ -1723,7 +1730,8 @@ export class TpGraphGeometry extends TpRenderable {
 		);
 		this.draw();
 	}
-	private renameObject(id: string, name: string): void {
+	/** Changes an object identifier and updates the construction references. */
+	public renameObject(id: string, name: string): void {
 		if (this.readonly) return;
 		const next = renameGeometry(this.objects, id, name);
 		if (this.activeAnimation === id) this.activeAnimation = name;
@@ -1731,7 +1739,8 @@ export class TpGraphGeometry extends TpRenderable {
 		this.selected = name;
 		this.draw();
 	}
-	private editObjectName(id: string, position?: GeometryPoint): void {
+	/** Opens the inline name editor for an existing construction object. */
+	public editObjectName(id: string, position?: GeometryPoint): void {
 		if (this.readonly || !this.objects.some((object) => object.id === id))
 			return;
 		const canvas = this.querySelector<HTMLElement>(".tp-geometry-canvas");
@@ -1795,7 +1804,9 @@ export class TpGraphGeometry extends TpRenderable {
 		field.focus({ preventScroll: true });
 		field.select();
 	}
-	private selectObject(id: string): void {
+	/** Activates an object in the construction list using the current tool. */
+	selectObject(id: string): void {
+		if (!this.objects.some((object) => object.id === id)) return;
 		if (
 			this.objects.find((object) => object.id === id)?.definition.kind ===
 			"animation"
@@ -1888,7 +1899,9 @@ export class TpGraphGeometry extends TpRenderable {
 		}
 		this.updateTool();
 	}
-	private useTool(id: string | undefined, p: GeometryPoint): void {
+	/** Applies the active construction tool at a world point, optionally using an existing object. */
+	public useTool(id: string | undefined, p: GeometryPoint): void {
+		if (this.readonly || this.tool === "move" || this.tool === "pan") return;
 		if (this.tool === "polygon" || this.tool === "regularPolygon") {
 			this.polygonClick(id, p);
 			return;
@@ -2638,6 +2651,18 @@ export class TpGraphGeometry extends TpRenderable {
 		this.performControlAction("clear");
 	}
 
+	/** Selects an animation and returns it to its initial step. */
+	selectAnimation(id: string): void {
+		if (
+			!this.objects.some(
+				(object) => object.id === id && object.definition.kind === "animation",
+			)
+		)
+			return;
+		this.activeAnimation = id;
+		this.animationStep = 0;
+		this.draw();
+	}
 	/** Runs the finish polygon construction command, retaining selection and readonly guards. */
 	finishPolygonAction(): void {
 		this.performControlAction("finish-polygon");

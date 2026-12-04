@@ -45,6 +45,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "renderPreview(): void",
       "inherited": false,
       "description": "Rebuilds the independent demo from the current attribute controls and source."
@@ -53,6 +58,11 @@
       "name": "resetDefaults(): void",
       "inherited": false,
       "description": "Restores documented attribute defaults and restarts the preview."
+    },
+    {
+      "name": "selectPanel(panel: \"Doc\" | \"Demo\" | \"API\"): void",
+      "inherited": false,
+      "description": "Displays the documentation, live demo or developer API panel."
     },
     {
       "name": "toggleSource(): Promise<void>",

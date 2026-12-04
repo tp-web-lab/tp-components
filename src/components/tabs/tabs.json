@@ -40,6 +40,11 @@
   ],
   "methods": [
     {
+      "name": "activateTab(index: number): void",
+      "inherited": false,
+      "description": "Activates an enabled tab and emits the same selection event as a click."
+    },
+    {
       "name": "addTab(value: string, label: string): number",
       "inherited": false,
       "description": "Adds a tab and its empty panel."
@@ -48,6 +53,11 @@
       "name": "clearTabs(): void",
       "inherited": false,
       "description": "Removes all tabs and panels."
+    },
+    {
+      "name": "focusTab(index: number): void",
+      "inherited": false,
+      "description": "Moves focus to a tab and activates it when automatic activation is enabled."
     },
     {
       "name": "getSelectedValue(): string | null",
@@ -65,6 +75,11 @@
       "description": "Moves a tab from one index to another."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "refresh(): void",
       "inherited": false,
       "description": "Rebuilds tab roles and selection state."
@@ -73,6 +88,11 @@
       "name": "removeTab(value: string): void",
       "inherited": false,
       "description": "Removes a tab by value."
+    },
+    {
+      "name": "requestCloseTab(index: number): void",
+      "inherited": false,
+      "description": "Requests closure of an enabled, closable tab by its zero-based index."
     },
     {
       "name": "select(index: number): void",

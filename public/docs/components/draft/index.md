@@ -35,7 +35,12 @@ value attribute
 : The draft takes its label from child text.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-draft>`** element.
+
+  ```html
+  <p id="draft-text">Workshop notes</p>
+  <tp-draft for="draft-text">DRAFT</tp-draft>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -73,6 +78,49 @@ The introductory stamp spans the full width of its target and follows the center
 Set `--tp-draft-width: 100%` to fit the stamp to the available width, preserving its proportions. The default width fits the text and frame. Set `--tp-draft-color` for the ink. Use `--tp-draft-border-color`, `--tp-draft-border-width` and `--tp-draft-border-dasharray` to customize the outline.
 
 Give the stamp an ID and point a `tp-save-image` control at it with `anchor="#stamp"`. The **Full-width stamp and export** example saves the transparent drawing as SVG, PNG or WebP. JavaScript callers can obtain the standalone SVG string with `exportSvg()`.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-draft`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

@@ -63,9 +63,19 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
       "description": "Resets checked items to the initial value."
+    },
+    {
+      "name": "toggleChoice(index: number): void",
+      "inherited": false,
+      "description": "Toggles the enabled checkbox at a one-based index."
     }
   ],
   "events": [

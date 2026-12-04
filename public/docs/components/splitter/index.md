@@ -35,7 +35,16 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-splitter>`** element.
+
+  ```html
+  <tp-splitter position="40%">
+    <dl>
+      <dt>start</dt><dd><tp-box>Drag the divider to resize this panel.</tp-box></dd>
+      <dt>end</dt><dd><tp-box>This panel uses the remaining space.</tp-box></dd>
+    </dl>
+  </tp-splitter>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -108,6 +117,49 @@ Declare two panels in a definition list, labelled `start` and `end`. Use `axis="
   </dl>
 </tp-splitter>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-splitter`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

@@ -319,14 +319,7 @@ export class TpCryptarithm extends TpRenderable {
 				cell
 					?.querySelector(".tp-cryptarithm-char-symbol")
 					?.textContent?.trim() ?? "";
-			if (letter !== "") {
-				this.engine?.setActiveLetter(letter, true);
-				this.boardElement
-					?.querySelector<HTMLInputElement>(
-						`.tp-cryptarithm-assignment-input[data-letter="${letter}"]`,
-					)
-					?.focus();
-			}
+			if (letter) this.selectLetter(letter);
 		});
 
 		this.updateStatus();
@@ -390,6 +383,18 @@ export class TpCryptarithm extends TpRenderable {
 		this.innerHTML = `<div class="tp-cryptarithm-error">Error: ${message}</div>`;
 	}
 
+	/** Focuses the digit input for a puzzle letter. */
+	selectLetter(letter: string): void {
+		if (!/^[A-Z]$/.test(letter)) return;
+		const selector = `.tp-cryptarithm-assignment-input[data-letter="${letter}"]`;
+		if (!this.boardElement?.querySelector(selector)) return;
+		this.engine?.setActiveLetter(letter, true);
+		this.boardElement.querySelector<HTMLInputElement>(selector)?.focus();
+	}
+	/** Assigns a digit to an editable letter, or clears it with an empty value. */
+	setAssignment(letter: string, value: string): boolean {
+		return this.engine?.setAssignment(letter, value) ?? false;
+	}
 	/** Applies the reset game assistance action and updates the grid status. */
 	reset(): void {
 		this.applyAssistance("reset-game");

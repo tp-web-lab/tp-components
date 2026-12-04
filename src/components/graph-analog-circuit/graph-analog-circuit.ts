@@ -1294,7 +1294,8 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 			};
 		return null;
 	}
-	private updateSelectedLabel(value: string): void {
+	/** Changes the label of the selected circuit element. */
+	public updateSelectedLabel(value: string): void {
 		if (!this.selectedAnalogId) return;
 		const graph = this.value;
 		const node = graph.nodes.find(
@@ -1321,7 +1322,8 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 				?.scale ?? 1e-12
 		);
 	}
-	private updateSelectedValue(value: number): void {
+	/** Sets the numeric value of the selected circuit element. */
+	public updateSelectedValue(value: number): void {
 		if (!this.selectedAnalogId || !Number.isFinite(value)) return;
 		const graph = this.value;
 		const node = graph.nodes.find(
@@ -1338,7 +1340,8 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 		};
 		this.setGraph(graph);
 	}
-	private updateSelectedUnit(scale: number): void {
+	/** Applies a unit scale to the selected circuit element. */
+	public updateSelectedUnit(scale: number): void {
 		if (
 			!this.selectedAnalogId ||
 			!SI_PREFIXES.some((prefix) => prefix.scale === scale)
@@ -1352,7 +1355,8 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 		node.data = { ...(node.data ?? {}), displayScale: scale };
 		this.setGraph(graph);
 	}
-	private updatePotentiometerPosition(percent: number): void {
+	/** Sets the wiper position of the selected potentiometer as a percentage. */
+	public updatePotentiometerPosition(percent: number): void {
 		if (!this.selectedAnalogId || !Number.isFinite(percent)) return;
 		const graph = this.value;
 		const node = graph.nodes.find(
@@ -1365,7 +1369,8 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 		};
 		this.setGraph(graph);
 	}
-	private updateVoltageSourceWaveform(waveform: string): void {
+	/** Selects the waveform of the selected voltage source. */
+	public updateVoltageSourceWaveform(waveform: string): void {
 		if (!this.selectedAnalogId || !["dc", "sine", "square"].includes(waveform))
 			return;
 		const graph = this.value;
@@ -1376,7 +1381,8 @@ export class TpGraphAnalogCircuit extends TpGraphEditor {
 		node.data = { ...(node.data ?? {}), waveform };
 		this.setGraph(graph);
 	}
-	private updateVoltageSourceFrequency(frequency: number): void {
+	/** Changes the frequency of the selected voltage source. */
+	public updateVoltageSourceFrequency(frequency: number): void {
 		if (!this.selectedAnalogId || !Number.isFinite(frequency)) return;
 		const graph = this.value;
 		const node = graph.nodes.find(

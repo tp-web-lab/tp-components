@@ -74,6 +74,11 @@
       "description": "Removes formatting from the current selection."
     },
     {
+      "name": "closeTableMenu(): void",
+      "inherited": false,
+      "description": "Closes the table commands dropdown."
+    },
+    {
       "name": "copy(): Promise<void>",
       "inherited": false,
       "description": "Copies the current selection."
@@ -207,6 +212,11 @@
       "name": "openFormat(): void",
       "inherited": false,
       "description": "Applies the format action to the current editing selection."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "openIconPicker(): void",

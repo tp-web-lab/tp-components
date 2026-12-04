@@ -90,10 +90,42 @@ import { YakazuEngine } from "@tp/tp-utilities/games/yakazu";
 import {
 	gameActivity,
 	mountLegacyGameHeader,
+	resetGameClock,
 } from "../../utilities/game-header.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
+import { GamePlayback, playbackMarkup } from "../../utilities/game-playback.js";
+import type { TpDropdown } from "../dropdown/dropdown.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
+import {
+	describeYakazuMove,
+	paintYakazuFrame,
+	type YakazuMove,
+} from "./yakazu-playback.js";
+import { levels, type YakazuLevel } from "./yakazu-presets.js";
+import {
+	evaluateYakazu,
+	generateYakazu,
+	solveYakazu,
+	traceYakazu,
+	type YakazuEvaluation,
+	type YakazuGrid,
+} from "./yakazu-prolog.js";
+
+export {
+	describeYakazuMove,
+	paintYakazuFrame,
+	yakazuTechniques,
+} from "./yakazu-playback.js";
+export type { YakazuLevel } from "./yakazu-presets.js";
+export { createYakazu, levels as yakazuLevels } from "./yakazu-presets.js";
+export type { YakazuEvaluation, YakazuGrid } from "./yakazu-prolog.js";
+
+let menuSequence = 0;
+function title(word: string) {
+	return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
 import style from "./yakazu.css?inline";
 
 /**
@@ -101,6 +133,12 @@ import style from "./yakazu.css?inline";
  *
  * @summary Presents a Yakazu number puzzle with pencil marks, validation and undo controls.
  * @element tp-yakazu
+ * @event tp-yakazu-playback-frame - Fires after displaying a Prolog frame. The solved frame includes the technique for each deduction in order.
+ * @eventdetail tp-yakazu-playback-frame - { solved: boolean, techniques: string[] }
+ * @attr {string} level - Initial puzzle creation level. Defaults to basic.
+ * @attr {boolean} player-disabled - Locks the Player menu to the configured player.
+ * @attr {boolean} playback-disabled - Disables built-in playback for an externally controlled board.
+ * @attr {string} player - User or prolog. Defaults to user.
  * @tagname tp-yakazu
  * @cssprop [--tp-yakazu-clock-size=0.85rem] Font size of the game chronometer.
  * @cssprop [--tp-yakazu-game-icon-size=2em] Size of the game icon in the header and rules drawer.
@@ -134,6 +172,33 @@ export class TpYakazu extends TpRenderable {
 	 * @private
 	 */
 	private engine: YakazuEngine | null = null;
+
+	/** Enters a value at zero-based grid coordinates using the current entry mode. */
+	enterDigit(row: number, col: number, value: string): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.enterDigit(row, col, value);
+	}
+	/** Moves focus to the next editable square in the given cardinal direction. */
+	moveFocus(row: number, col: number, rowStep: number, colStep: number): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.moveFocus(row, col, rowStep, colStep);
+	}
+	/** Erases a cell according to the active editing mode. */
+	eraseCell(row: number, col: number): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.eraseCell(row, col);
+	}
+
+	/** Focuses a grid cell by its zero-based row and column. */
+	selectCell(row: number, col: number): void {
+		if (this.gridElement?.inert || this.inert) return;
+		if (!Number.isInteger(row) || !Number.isInteger(col)) return;
+		this.gridElement
+			?.querySelector<HTMLInputElement>(
+				`input[data-row="${row}"][data-col="${col}"]`,
+			)
+			?.focus();
+	}
 
 	/**
 	 * Container element for the interactive game grid.
@@ -185,21 +250,253 @@ export class TpYakazu extends TpRenderable {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.classList.add("tp-yakazu");
-		const puzzle = this.dataset.yakazuPuzzle ?? this.parsePuzzleFromLists();
-
-		if (!puzzle) {
+		if (
+			this.ownerDocument.readyState === "loading" &&
+			!this.firstElementChild &&
+			!this.dataset.yakazuPuzzle
+		) {
+			this.ownerDocument.addEventListener("DOMContentLoaded", this.initialize, {
+				once: true,
+			});
+		} else this.initialize();
+	}
+	private readonly initialize = (): void => {
+		if (this.creating) return;
+		const authored =
+			this.parsePuzzleFromLists() ?? (this.puzzle || this.dataset.yakazuPuzzle);
+		const requested = this.getAttribute("level");
+		this.level = levels.find((value) => value === requested) ?? this.level;
+		if (
+			authored === undefined &&
+			!this.puzzle &&
+			this.querySelector(":scope > ol,:scope > ul")
+		) {
 			this.renderError("Empty yakazu puzzle");
 			return;
 		}
+		if (authored !== undefined) this.install(authored);
+		else this.requestCreation(this.level);
+	};
+	private readonly menuId = ++menuSequence;
+	private level: YakazuLevel = "basic";
+	private puzzle = "";
+	private playback?: GamePlayback<YakazuMove>;
+	/** Returns playback to the starting clues. */
+	restartPlayback(): void {
+		this.playback?.activate("restart");
+	}
+	/** Displays the preceding solution frame. */
+	previousFrame(): void {
+		this.playback?.activate("previous");
+	}
+	/** Displays the next solution frame. */
+	nextFrame(): void {
+		this.playback?.activate("next");
+	}
+	/** Starts automatic playback from the current frame. */
+	play(): void {
+		this.playback?.activate("play");
+	}
+	/** Pauses automatic playback at the current frame. */
+	pause(): void {
+		this.playback?.activate("pause");
+	}
+	/** Sets the solution playback rate to 0.8, 1, 2, 4, 8 or 16 times normal speed. */
+	setPlaybackSpeed(rate: number): void {
+		this.playback?.setSpeed(rate);
+	}
 
+	private revision = 0;
+	private creating?: Promise<void>;
+	private get prologPlayer() {
+		return this.getAttribute("player") === "prolog";
+	}
+	public disconnectedCallback(): void {
+		this.ownerDocument.removeEventListener("DOMContentLoaded", this.initialize);
+		this.playback?.stop();
+		this.revision++;
+		this.creating = undefined;
+	}
+	private install(puzzle: string, preparePlayback = true) {
+		this.playback?.stop();
+		this.playback = undefined;
+		const revision = ++this.revision;
 		try {
-			this.engine = new YakazuEngine({
-				onChange: () => this.updateStatus(),
-			});
+			this.engine = new YakazuEngine({ onChange: () => this.updateStatus() });
 			this.engine.initialize(puzzle);
+			this.puzzle = puzzle;
+			this.focusedCell = null;
+			resetGameClock(this);
 			this.render();
+			if (
+				preparePlayback &&
+				this.prologPlayer &&
+				!this.hasAttribute("playback-disabled")
+			)
+				void this.preparePlayback(revision).catch((error) => {
+					if (revision === this.revision && this.statusElement)
+						this.statusElement.textContent = String(error);
+				});
 		} catch (error) {
 			this.renderError(error instanceof Error ? error.message : String(error));
+		}
+	}
+	private async preparePlayback(revision: number) {
+		const { trace, clues, labels } = await traceYakazu(this.puzzle);
+		if (revision !== this.revision) return;
+		this.attachPlayback({ trace, clues, labels }, true);
+	}
+	private attachPlayback(
+		{ trace, clues, labels }: Awaited<ReturnType<typeof traceYakazu>>,
+		fromBeginning: boolean,
+	) {
+		const draw = (moves: YakazuMove[]) => {
+			if (!this.gridElement || !this.engine || !this.statusElement) return;
+			this.engine.renderGrid(this.gridElement);
+			const inputs =
+				this.gridElement.querySelectorAll<HTMLInputElement>("input");
+			for (const [, , action, i, digit] of moves) {
+				const input = inputs[i];
+				if (action === "place" && input) input.value = String(digit);
+			}
+			paintYakazuFrame(this, clues, trace, moves.length);
+			const end = moves.length === trace.Frames.length;
+			this.statusElement.textContent = end
+				? trace.Status === "solved"
+					? moves.some(([technique]) => technique === "search")
+						? "Solved with Prolog search."
+						: "Solved by deduction."
+					: "No further deduction is available."
+				: "";
+			if (this.undoButton) this.undoButton.disabled = !moves.length;
+			if (this.redoButton) this.redoButton.disabled = end;
+			gameActivity(this, moves.length > 0, end);
+			const solved = end && trace.Status === "solved";
+			this.dispatchEvent(
+				new CustomEvent("tp-yakazu-playback-frame", {
+					bubbles: true,
+					detail: {
+						solved,
+						techniques: solved ? moves.map(([technique]) => technique) : [],
+					},
+				}),
+			);
+		};
+		this.playback = new GamePlayback(
+			this,
+			trace.Frames.map(([move]) => move),
+			draw,
+			(move) => describeYakazuMove(move, labels),
+		);
+		this.playback.command(fromBeginning ? "restart" : "end");
+	}
+	/** Generates a unique puzzle with Prolog. Optionally requests an exact count of starting clues. */
+	async create(
+		level: YakazuLevel | "any" = "basic",
+		target?: number,
+	): Promise<void> {
+		const revision = ++this.revision;
+		const task = generateYakazu(level, target).then((result) => {
+			if (revision !== this.revision) return;
+			this.level = result.level;
+			this.setAttribute("level", result.level);
+			this.install(result.puzzle);
+		});
+		this.creating = task;
+		try {
+			await task;
+		} finally {
+			if (this.creating === task) this.creating = undefined;
+		}
+	}
+	private requestCreation(level: YakazuLevel): void {
+		const task = this.create(level);
+		const revision = this.revision;
+		void task.catch((error) => {
+			if (revision !== this.revision) return;
+			const message = error instanceof Error ? error.message : String(error);
+			if (this.statusElement) this.statusElement.textContent = message;
+			else this.renderError(message);
+		});
+	}
+	private async readyPuzzle(): Promise<string> {
+		if (
+			!this.puzzle &&
+			!this.creating &&
+			this.isConnected &&
+			this.ownerDocument.readyState === "loading"
+		)
+			await new Promise<void>((resolve) =>
+				this.ownerDocument.addEventListener(
+					"DOMContentLoaded",
+					() => resolve(),
+					{ once: true },
+				),
+			);
+		while (this.creating) await this.creating;
+		if (!this.puzzle) throw new Error("No Yakazu puzzle is available.");
+		return this.puzzle;
+	}
+	/** Counts solutions up to two and rates a unique puzzle from its starting clues using Prolog. */
+	async evaluate(): Promise<YakazuEvaluation> {
+		return evaluateYakazu(await this.readyPuzzle());
+	}
+	/** Solves the current puzzle with Prolog and displays its completion, or starts playback paused at the clues. */
+	async solve(fromBeginning = false): Promise<YakazuGrid> {
+		if (this.creating || !this.puzzle) await this.readyPuzzle();
+		const puzzle = this.puzzle;
+		const revision = ++this.revision;
+		const { solution, digits, puzzle: completed } = await solveYakazu(puzzle);
+		if (revision !== this.revision) return solution;
+		const replay = this.hasAttribute("playback-disabled")
+			? null
+			: await traceYakazu(puzzle, digits);
+		if (revision !== this.revision) return solution;
+		this.setAttribute("player", "prolog");
+		this.install(completed, false);
+		if (replay) this.attachPlayback(replay, fromBeginning);
+		else {
+			this.engine?.showSolution();
+			this.updateStatus();
+		}
+		return solution;
+	}
+	/** Switches the current puzzle between user and Prolog play. */
+	setPlayer(player: "user" | "prolog"): void {
+		if (
+			this.inert ||
+			this.hasAttribute("player-disabled") ||
+			this.prologPlayer === (player === "prolog")
+		)
+			return;
+		this.setAttribute("player", player);
+		if (this.puzzle) this.install(this.puzzle);
+	}
+	private bindMenus() {
+		for (const menu of this.querySelectorAll<TpDropdown>(
+			".tp-yakazu-menus tp-dropdown",
+		)) {
+			const trigger = menu.previousElementSibling;
+			trigger?.setAttribute("aria-expanded", "false");
+			trigger?.addEventListener("click", () => menu.toggle());
+			menu.addEventListener("tp-dropdown-toggle", () =>
+				trigger?.setAttribute("aria-expanded", String(menu.open)),
+			);
+			const choose = (event: Event) => {
+				const item =
+					event.target instanceof Element ? event.target.closest("li") : null;
+				const level = levels.find((value) => value === item?.dataset.level);
+				if (level) this.requestCreation(level);
+				else if (
+					item?.dataset.player === "user" ||
+					item?.dataset.player === "prolog"
+				)
+					this.setPlayer(item.dataset.player);
+			};
+			menu.addEventListener("click", choose);
+			menu.addEventListener("keydown", (event) => {
+				if (event.key === "Enter" || event.key === " ") choose(event);
+			});
 		}
 	}
 
@@ -245,7 +542,7 @@ export class TpYakazu extends TpRenderable {
         <div class="tp-yakazu-header">
           <div class="tp-yakazu-title">Yakazu</div>
           <div class="tp-yakazu-controls">
-            <tp-button class="tp-yakazu-mode" size="s" variant="neutral" label="Game"><span data-entry-mode-label>Game</span></tp-button>
+
             <tp-icon-button class="tp-yakazu-undo" name="undo" label="Undo" disabled></tp-icon-button>
             <tp-icon-button class="tp-yakazu-redo" name="redo" label="Redo" disabled></tp-icon-button>
             <select class="tp-yakazu-assist" aria-label="Assistance actions">
@@ -259,7 +556,17 @@ export class TpYakazu extends TpRenderable {
           </div>
         </div>
 
-        <div class="tp-yakazu-grid"></div>
+        <div class="tp-game-entry-board">
+          <tp-toolbar class="tp-yakazu-menus tp-toolbar-embedded">
+            <tp-button id="create-yakazu-${this.menuId}" size="s" variant="brand" aria-haspopup="menu">Create: ${this.getAttribute("level") === "unrated" ? "Unrated" : title(this.level)}</tp-button>
+            <tp-dropdown anchor="#create-yakazu-${this.menuId}" outside-click><ul>${levels.map((l) => `<li data-level="${l}">${title(l)}</li>`).join("")}</ul></tp-dropdown>
+            <tp-button id="player-yakazu-${this.menuId}" ${this.hasAttribute("player-disabled") ? "disabled" : ""} size="s" variant="brand" aria-haspopup="menu">Player: ${this.prologPlayer ? "Prolog" : "User"}</tp-button>
+            <tp-dropdown anchor="#player-yakazu-${this.menuId}" outside-click><ul><li data-player="user">User</li><li data-player="prolog">Prolog</li></ul></tp-dropdown>
+            <tp-button class="tp-yakazu-mode" size="s" section="end" variant="brand" label="Game"><span data-entry-mode-label>Game</span></tp-button>
+          </tp-toolbar>
+          <div class="tp-yakazu-grid"></div>
+          ${this.prologPlayer && !this.hasAttribute("playback-disabled") ? playbackMarkup("yakazu", this.menuId) : ""}
+        </div>
         <div class="tp-yakazu-status"></div>
       </div>
     `;
@@ -276,6 +583,13 @@ export class TpYakazu extends TpRenderable {
 		if (!this.engine || !this.gridElement) return;
 
 		this.engine.renderGrid(this.gridElement);
+		this.bindMenus();
+		this.gridElement.inert = this.prologPlayer;
+		this.modeButton.toggleAttribute("disabled", this.prologPlayer);
+		for (const option of this.assistSelect.options)
+			option.disabled =
+				this.prologPlayer &&
+				!["show-solution", "reset-game"].includes(option.value);
 		this.attachEventListeners();
 		mountLegacyGameHeader(this, "yakazu");
 		this.updateStatus();
@@ -358,7 +672,6 @@ export class TpYakazu extends TpRenderable {
 		const modeText = this.modeButton.querySelector("[data-entry-mode-label]");
 		if (modeText) modeText.textContent = modeLabel;
 		this.modeButton.setAttribute("label", modeLabel);
-		this.modeButton.setAttribute("variant", noteMode ? "brand" : "neutral");
 		this.modeButton
 			.querySelector("button")
 			?.setAttribute("aria-pressed", String(noteMode));
@@ -425,22 +738,36 @@ export class TpYakazu extends TpRenderable {
 
 	/** Restores the preceding grid state and updates the controls. */
 	undo(): void {
+		if (this.prologPlayer) {
+			this.playback?.command("previous");
+			return;
+		}
 		this.engine?.undo();
 		this.updateStatus();
 	}
 
 	/** Restores the next grid state and updates the controls. */
 	redo(): void {
+		if (this.prologPlayer) {
+			this.playback?.command("next");
+			return;
+		}
 		this.engine?.redo();
 		this.updateStatus();
 	}
 
 	/** Switches between entering a value and entering notes. */
 	toggleEntryMode(): void {
+		if (this.prologPlayer) return;
 		this.engine?.toggleEntryMode();
 		this.updateStatus();
 	}
 	private applyAssistance(action: string): void {
+		if (this.prologPlayer) {
+			if (action === "reset-game") this.playback?.command("restart");
+			if (action === "show-solution") this.playback?.command("end");
+			return;
+		}
 		if (!this.engine) return;
 		switch (action) {
 			case "reset-game":
@@ -484,4 +811,10 @@ export class TpYakazu extends TpRenderable {
  */
 if (!customElements.get("tp-yakazu")) {
 	customElements.define("tp-yakazu", TpYakazu);
+}
+
+declare global {
+	interface HTMLElementTagNameMap {
+		"tp-yakazu": TpYakazu;
+	}
 }

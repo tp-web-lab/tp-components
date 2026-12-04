@@ -109,6 +109,14 @@ it("solves the introductory case and supports keyboard play, undo, redo and rese
 		first.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
 	expect(first.querySelectorAll("tp-icon")).toHaveLength(1);
 	expect(first.querySelector("tp-icon")?.getAttribute("name")).toBe("b");
+	game.enterNoteCell("B", "a1");
+	expect(first.querySelector("tp-icon")).toBeNull();
+	game.undo();
+	expect(first.querySelector("tp-icon")?.getAttribute("name")).toBe("b");
+	game.moveSelection("ArrowRight", true);
+	expect(document.activeElement).toBe(notes[2]);
+	game.selectTile("a1", true);
+	expect(document.activeElement).toBe(first);
 	mode?.click();
 	first.click();
 	expect(field.textContent).toBe("");

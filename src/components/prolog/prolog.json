@@ -20,6 +20,15 @@
       "default": "\"program.pl\""
     },
     {
+      "name": "inference-limit",
+      "description": "Maximum inference count per query answer.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1000000"
+    },
+    {
       "name": "mode",
       "description": "Presentation mode: default and lite show the normal interface; simple opens the editor and hides the header and welcome information while retaining all query actions.",
       "reflected": true,
@@ -27,6 +36,15 @@
       "inherited": false,
       "type": "\"default\" | \"lite\" | \"simple\"",
       "default": "\"default\""
+    },
+    {
+      "name": "preload",
+      "description": "Space-separated Prolog sources consulted before the editable program on session creation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
     },
     {
       "name": "query",
@@ -107,9 +125,24 @@
       "description": "Requests the next answer without recomputing earlier solutions."
     },
     {
+      "name": "nextHistoryEntry(): void",
+      "inherited": false,
+      "description": "Recalls the following command, restoring the unfinished prompt after the last entry."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "openTrace(): Promise<void>",
       "inherited": false,
       "description": "Records the current program and query in a drawer initially 75% wide."
+    },
+    {
+      "name": "previousHistoryEntry(): void",
+      "inherited": false,
+      "description": "Recalls the preceding command, saving the unfinished prompt on first use."
     },
     {
       "name": "reset(): Promise<void>",
@@ -117,7 +150,7 @@
       "description": "Discards session changes and reloads the initial program in a fresh interpreter."
     },
     {
-      "name": "run(source = this.input?.value ?? this.query): Promise<void>",
+      "name": "run(source = this.input?.value ?? this.query, reload = true): Promise<void>",
       "inherited": false,
       "description": "Reloads changed source, then executes a query and displays its first answer."
     },

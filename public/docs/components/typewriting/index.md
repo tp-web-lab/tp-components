@@ -32,7 +32,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-typewriting>`** element.
+
+  ```html
+  <tp-typewriting speed="20">
+    <p>Welcome to <strong>tp-components</strong>. Make your words appear progressively.</p>
+  </tp-typewriting>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -88,6 +94,49 @@ Readers requesting reduced motion see the complete content immediately, even wit
 ### Programming notes
 
 Set `speed`, `delay`, `loop` or `word` through attributes or their corresponding JavaScript properties. Changes restart the animation asynchronously. No custom events are emitted.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-typewriting`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

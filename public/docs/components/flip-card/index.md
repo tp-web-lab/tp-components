@@ -35,7 +35,16 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-flip-card>`** element.
+
+  ```html
+  <tp-flip-card>
+  <dl>
+    <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>
+    <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>
+  </dl>
+  </tp-flip-card>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -137,6 +146,49 @@ Add the boolean `disabled` attribute to prevent the card from being flipped by t
   </dl>
 </tp-flip-card>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-flip-card`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

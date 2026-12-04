@@ -39,7 +39,7 @@ describe("buildPrologExecutionDocument", () => {
 		expect(document.html).toContain(
 			"prolog.forEach('tp_runtime:run(Source, Text)'",
 		);
-		expect(document.html).toContain("call_residue_vars");
+		expect(document.html).toContain("copy_term(Visible, Copies, Constraints)");
 		expect(document.html).toContain("prologErrorMessage");
 		expect(document.html).toContain("console.log(text)");
 		expect(document.html).toContain("console.error(message)");

@@ -108,6 +108,26 @@
       "description": "Expands a tree item that has children."
     },
     {
+      "name": "focusChild(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Expands the branch or focuses its first child."
+    },
+    {
+      "name": "focusNextItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Focuses the following visible tree item."
+    },
+    {
+      "name": "focusParent(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Collapses the branch or focuses its parent."
+    },
+    {
+      "name": "focusPreviousItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Focuses the preceding visible tree item."
+    },
+    {
       "name": "getSelectedItem(): HTMLLIElement | null",
       "inherited": false,
       "description": "Returns the selected tree item."
@@ -123,9 +143,19 @@
       "description": "Opens the global context menu at viewport coordinates."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "openNodeContextMenuAt(node: HTMLLIElement, x: number, y: number): void",
       "inherited": false,
       "description": "Opens the context menu for a tree node at viewport coordinates."
+    },
+    {
+      "name": "selectItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Selects a node belonging to this tree and emits the selection event."
     },
     {
       "name": "setContextMenuConfig(config: TpTreeContextMenuConfig | null): void",

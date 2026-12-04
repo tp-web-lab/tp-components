@@ -31,7 +31,12 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-mask>`** element.
+
+  ```html
+  <tp-textfield id="mask-answer" label="Answer" value="Thursday" clearable=""></tp-textfield>
+  <tp-mask anchor="#mask-answer" active="">The answer is hidden until the review.</tp-mask>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -78,6 +83,49 @@ The mask temporarily takes the target’s place in the document flow. Its height
 Deactivation, changing the anchor or removing the mask restores the target’s previous display, inert and ARIA state. The target itself is not moved or recreated, preserving its input values and listeners. Its scripts and media are not paused automatically. This is a presentation control, not access control: the underlying content remains in the document.
 
 An empty, invalid or missing selector displays nothing and changes no target. A target inserted later is detected automatically. A resolved target remains bound until it is removed, the anchor changes or the mask is deactivated. Self, ancestor and descendant targets are ignored to avoid hiding the mask itself. Multiple active masks keep their shared target hidden until the last one is released.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-mask`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

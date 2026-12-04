@@ -88,7 +88,67 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-logiku>`** element.
+
+  ```html
+  <tp-logiku>
+    <dl>
+      <dt>Zones</dt>
+      <dd>
+        <dl>
+          <dt>Study</dt>
+          <dd>a1a2c2c1</dd>
+          <dt>Gallery</dt>
+          <dd>a3c3</dd>
+        </dl>
+      </dd>
+      <dt>Permitted</dt>
+      <dd>
+        <dl>
+          <dt>Armchair</dt>
+          <dd>a1</dd>
+          <dt>Rug</dt>
+          <dd>b2</dd>
+        </dl>
+      </dd>
+      <dt>Blocked</dt>
+      <dd>
+        <dl>
+          <dt>Plant</dt>
+          <dd>a2</dd>
+          <dt>Table</dt>
+          <dd>b3</dd>
+        </dl>
+      </dd>
+      <dt>Clues</dt>
+      <dd>
+        <dl>
+          <dt>A</dt>
+          <dd>I was sitting in the armchair.</dd>
+          <dt>B</dt>
+          <dd>I was in the gallery.</dd>
+        </dl>
+      </dd>
+      <dt>Openings</dt>
+      <dd>
+        <dl>
+          <dt>Door</dt>
+          <dd>b2:E</dd>
+          <dt>Window</dt>
+          <dd>a1:N</dd>
+        </dl>
+      </dd>
+      <dt>Solution</dt>
+      <dd>
+        <ul>
+          <li>a1</li>
+          <li>c3</li>
+          <li>b2</li>
+        </ul>
+      </dd>
+    </dl>
+  </tp-logiku>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -166,6 +226,49 @@ Rows start at `a` at the top and columns at `1` on the left. Use one row and one
 | Blocks placement | Plant / plante, table, shelf / étagères, television / téléviseur, box / carton, cash register / caisse enregistreuse, rock / rocher, rubble / gravats, statue, locker / casier, punching bag / sac de frappe, gas pump / pompe à essence, tree / arbre, crate / caisse, bin / poubelle |
 
 A solution must use available tiles in distinct rows and columns. Exactly one suspect must share V’s zone. Only the entries in Assertions supply additional clues. Include “No room was empty.” there to require an occupant in every zone. Without a solution, players check the written statements themselves. Existing investigations using separate room, object and witness lists are also supported.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-logiku`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 
@@ -282,8 +385,3 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 No external dependency
 <!-- tp-docgen:dependencies:end -->
-
-
-
-
-

@@ -77,6 +77,21 @@
       "description": "Runs the apply construction command, retaining selection and readonly guards."
     },
     {
+      "name": "cancelConstruction(): void",
+      "inherited": false,
+      "description": "Cancels a pending construction and returns to the Move tool."
+    },
+    {
+      "name": "changeAppearance(stroke?: string, color?: string): void",
+      "inherited": false,
+      "description": "Changes the stroke or color of the selected construction object."
+    },
+    {
+      "name": "chooseTool(tool: Tool, focusCanvas = true): void",
+      "inherited": false,
+      "description": "Selects a construction tool and resets its pending operands."
+    },
+    {
       "name": "clear(): void",
       "inherited": false,
       "description": "Runs the clear construction command, retaining selection and readonly guards."
@@ -85,6 +100,11 @@
       "name": "deleteSelected(): void",
       "inherited": false,
       "description": "Runs the delete construction command, retaining selection and readonly guards."
+    },
+    {
+      "name": "editObjectName(id: string, position?: GeometryPoint): void",
+      "inherited": false,
+      "description": "Opens the inline name editor for an existing construction object."
     },
     {
       "name": "exportSvg(): string",
@@ -137,6 +157,11 @@
       "description": "Runs the source files construction command, retaining selection and readonly guards."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "previousStep(): void",
       "inherited": false,
       "description": "Runs the animation previous construction command, retaining selection and readonly guards."
@@ -152,6 +177,11 @@
       "description": "Removes an object and every construction depending on it, as one undoable action."
     },
     {
+      "name": "renameObject(id: string, name: string): void",
+      "inherited": false,
+      "description": "Changes an object identifier and updates the construction references."
+    },
+    {
       "name": "resetSource(): void",
       "inherited": false,
       "description": "Runs the source reset construction command, retaining selection and readonly guards."
@@ -165,6 +195,16 @@
       "name": "saveAs(): Promise<void>",
       "inherited": false,
       "description": "Asks for a destination and saves the current source. Requires a user gesture in browsers that restrict file dialogs."
+    },
+    {
+      "name": "selectAnimation(id: string): void",
+      "inherited": false,
+      "description": "Selects an animation and returns it to its initial step."
+    },
+    {
+      "name": "selectObject(id: string): void",
+      "inherited": false,
+      "description": "Activates an object in the construction list using the current tool."
     },
     {
       "name": "setConstruction(source: string): void",
@@ -197,6 +237,11 @@
       "description": "Shows or hides the construction source."
     },
     {
+      "name": "toggleToolPalette(): void",
+      "inherited": false,
+      "description": "Opens or closes the construction tool palette, as with F1."
+    },
+    {
       "name": "toggleZoom(): void",
       "inherited": false,
       "description": "Opens or closes the enlarged construction."
@@ -205,6 +250,11 @@
       "name": "undo(): void",
       "inherited": false,
       "description": "Undoes one construction change."
+    },
+    {
+      "name": "useTool(id: string | undefined, p: GeometryPoint): void",
+      "inherited": false,
+      "description": "Applies the active construction tool at a world point, optionally using an existing object."
     },
     {
       "name": "zoomIn(): void",

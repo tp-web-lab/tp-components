@@ -76,6 +76,8 @@ Javascript API
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To supply the initial Prolog goal, set `query` to the Prolog goal text.
 - To load a Prolog program, set `src` to its URL.
+- To consult supporting files before the editable program, list their URLs in load order in `preload`, separated by spaces.
+- To set the inference budget for an answer, set `inference-limit` to a positive integer.
 - To enable recording the current program and query in a drawer initially 75% wide, add the boolean `tracer` attribute.
 - To supply Prolog program inline, set `value` to its text.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
@@ -157,13 +159,56 @@ Scripts and files are consulted as programs, not automatically executed as queri
 
 ### Execution limits
 
-This prompt evaluates one query at a time and displays one solution at a time. Each answer is limited to one million Prolog inferences to prevent an unbounded search; the prompt reports a resource error if the limit is reached. It is a browser query interpreter, not an operating-system terminal: interactive standard input and a terminal debugger are not provided. The runtime needs network access on first load.
+This prompt evaluates one query at a time and displays one solution at a time. The default budget is one million Prolog inferences per answer. The prompt reports a resource error if the configured budget is reached. It is a browser query interpreter, not an operating-system terminal: interactive standard input and a terminal debugger are not provided. The runtime needs network access on first load.
 
 ### Execution tracing
 
 Add `tracer` to show Trace execution. It opens `tp-prolog-tracer` in a drawer initially 75% wide, recording the current editor source and query in an independent SWI-Prolog engine. The existing interpreter session and its pending solutions are unchanged. In simple mode the button is beside the query; Next solution and All solutions remain available.
 
 Closing the drawer stops recording. Reopen it after editing the program or query to create a new trace. Removing `tracer` removes the command and closes the drawer. See the [Prolog tracer](components/prolog-tracer/index.md) for the supported recording environment and limits.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-prolog`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

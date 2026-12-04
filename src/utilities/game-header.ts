@@ -346,7 +346,10 @@ export function mountLegacyGameHeader(host: HTMLElement, slug: string): void {
 	const mode = host.querySelector<HTMLElement>(`.tp-${slug}-mode`);
 	if (mode || slug === "binary") {
 		const grid = host.querySelector<HTMLElement>(`.tp-${slug}-grid`);
-		if (grid) {
+		if (
+			grid &&
+			!grid.parentElement?.classList.contains("tp-game-entry-board")
+		) {
 			const board = document.createElement("div");
 			board.className = "tp-game-entry-board";
 			const columns =
@@ -355,7 +358,7 @@ export function mountLegacyGameHeader(host: HTMLElement, slug: string): void {
 			grid.before(board);
 			if (mode) board.append(mode);
 			board.append(grid);
-		} else if (mode) target.after(mode);
+		} else if (!grid && mode) target.after(mode);
 	}
 	mountGameHeader(host, {
 		name,

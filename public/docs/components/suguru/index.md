@@ -54,7 +54,33 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-suguru>`** element.
+
+  ```html
+  <tp-suguru>
+    <ol>
+      <li>3!214!3</li>
+      <li>14321</li>
+      <li>52!153</li>
+      <li>1434!2</li>
+      <li>35!215!</li>
+      <li>14342</li>
+      <li>2!5151</li>
+    </ol>
+    <p>Regions</p>
+    <ol>
+      <li>a1c1c2b2a1</li>
+      <li>a2a3b3a2</li>
+      <li>c3c4a4a5</li>
+      <li>b5</li>
+      <li>d1d3e3e2d1</li>
+      <li>d4c5e5e4</li>
+      <li>e1g1g2f2e1</li>
+      <li>f3g3g4f5</li>
+      <li>g5</li>
+    </ol>
+  </tp-suguru>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -102,6 +128,49 @@ In the second list, each item traces one region through cell centres. Rows are l
 Regions sharing an edge have different background colours. A bold digit is a fixed clue.
 
 Regions must partition the rectangle into edge-connected groups of one to five cells. A region of size *n* contains each digit from 1 through *n* once. Equal digits may never touch, including diagonally across region boundaries.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-suguru`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

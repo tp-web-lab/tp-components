@@ -32,7 +32,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-fill-blank>`** element.
+
+  ```html
+  <tp-fill-blank>
+    <p>The capital of France is <tp-textfield name="capital" placeholder="City name" aria-label="Capital of France" clearable=""></tp-textfield>.</p>
+  </tp-fill-blank>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -90,6 +96,49 @@ if (blanks) {
 ```
 
 Assignment uses the first string entry for each name, ignores file entries and clears fields missing from the supplied data. An unmatched select value leaves no selection. Assigning `value` or calling `reset()` does not emit change events. `reset()` restores the cleared initialization state, not authored prefilled values.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-fill-blank`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

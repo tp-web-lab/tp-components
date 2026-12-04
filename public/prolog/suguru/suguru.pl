@@ -1,0 +1,1 @@
+../../../src/components/suguru/suguru.pl

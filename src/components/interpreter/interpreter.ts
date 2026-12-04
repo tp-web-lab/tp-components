@@ -53,6 +53,17 @@ export abstract class TpInterpreter extends TpRenderable {
 	private history: string[] = [];
 	private cursor = 0;
 	private draft = "";
+	/** Recalls the preceding command, saving the unfinished prompt on first use. */
+	public previousHistoryEntry(): void { this.moveInHistory(-1); }
+	/** Recalls the following command, restoring the unfinished prompt after the last entry. */
+	public nextHistoryEntry(): void { this.moveInHistory(1); }
+	private moveInHistory(delta: number): void {
+		if (!this.input || this.busy) return;
+		if (this.cursor === this.history.length) this.draft = this.input.value;
+		this.cursor = Math.max(0, Math.min(this.history.length, this.cursor + delta));
+		this.input.value = this.history[this.cursor] ?? this.draft;
+	}
+
 	get value(): string {
 		return (
 			this.getAttribute("value") ??
@@ -197,15 +208,8 @@ export abstract class TpInterpreter extends TpRenderable {
 			}
 			if (key.key === "ArrowUp" || key.key === "ArrowDown") {
 				key.preventDefault();
-				if (this.cursor === this.history.length) this.draft = this.input.value;
-				this.cursor = Math.max(
-					0,
-					Math.min(
-						this.history.length,
-						this.cursor + (key.key === "ArrowUp" ? -1 : 1),
-					),
-				);
-				this.input.value = this.history[this.cursor] ?? this.draft;
+				if (key.key === "ArrowUp") this.previousHistoryEntry();
+			else this.nextHistoryEntry();
 			}
 		});
 		this.panel.addEventListener(

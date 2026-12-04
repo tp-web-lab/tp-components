@@ -88,6 +88,49 @@ Provide a literal source in a `script[type="tp/tikz"]`, set `value`, or load a f
 
 Use a tikzpicture environment, with definitions inside the source. The libraries attribute loads comma-separated TikZ libraries. Compilation takes place in an isolated frame. Initial compilation requires the remote TikZJax WebAssembly engine and TeX core; later updates compile again. Only south, north, east and west fading presets are supported by the patched renderer.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-tikz`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

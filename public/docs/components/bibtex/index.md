@@ -112,6 +112,49 @@ CSL-JSON accepts an array of records or a single record with a unique id. Suppor
 
 This is a simple fixed-order bibliography, not a citation-style processor: no BST/CSL style files, locale-specific author formatting, bibliography sorting or automatic citation numbering are applied. The entry type does not select a different citation template.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-bibtex`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

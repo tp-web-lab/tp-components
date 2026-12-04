@@ -142,9 +142,19 @@
       "description": "Moves the marker identified by id to a relative edge position clamped to 0..1; throws when the marker is unknown."
     },
     {
+      "name": "moveSelectionBy(dx: number, dy: number): boolean",
+      "inherited": false,
+      "description": "Moves selected nodes by canvas units and restores keyboard focus to the canvas."
+    },
+    {
       "name": "openFile(): Promise<void>",
       "inherited": false,
       "description": "Opens the graph JSON file chooser."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "openLabelEditor(id: string): void",
@@ -195,6 +205,11 @@
       "name": "selectCommentColor(value: string | undefined): void",
       "inherited": false,
       "description": "Selects the color of subsequently inserted comments, closes the palette and refreshes it."
+    },
+    {
+      "name": "selectMany(ids: readonly string[]): void",
+      "inherited": false,
+      "description": "Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection."
     },
     {
       "name": "selectShapeType(type: string): void",

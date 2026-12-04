@@ -62,6 +62,11 @@
       "description": "Marks an existing file as open and active. Set emitEvent to false to suppress open/active notifications."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "readFile(path: string): string | null",
       "inherited": false,
       "description": "Returns the content of the normalized file path, or null when no file exists at that path."

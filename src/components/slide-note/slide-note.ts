@@ -47,6 +47,11 @@ export class TpSlideNote extends TpTextToSpeech {
 		this.toggleAttribute("open", value);
 	}
 
+	/** Expands or collapses the notes while keeping narration in its current state. */
+	toggleNotes(expanded = !this.open): void {
+		this.open = expanded;
+	}
+
 	private panel: HTMLDetailsElement | null = null;
 	private anchor: HTMLElement | null = null;
 	private resizeObserver: ResizeObserver | null = null;
@@ -106,7 +111,8 @@ export class TpSlideNote extends TpTextToSpeech {
 		this.replaceChildren(panel);
 		this.panel = panel;
 		panel.addEventListener("toggle", () => {
-			if (this.panel === panel) this.open = panel.open;
+			if (this.panel === panel && this.open !== panel.open)
+				this.toggleNotes(panel.open);
 		});
 		this.schedulePosition();
 	}

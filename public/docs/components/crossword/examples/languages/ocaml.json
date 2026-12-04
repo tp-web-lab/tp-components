@@ -1,0 +1,16 @@
+{
+  "name": "tp-crossword — Basic usage",
+  "entry": "/main.ml",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ml",
+      "language": "ocaml",
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-crossword>\n  <dl>\n    <dt>solution</dt><dd><ol><li>BALL</li><li>AREA</li><li>LEAD</li><li>LADY</li></ol></dd>\n    <dt>across</dt><dd><ol><li>A. A round toy used in many sports</li><li>B. The size of a surface</li><li>C. A heavy metal</li><li>D. A polite word for a woman</li></ol></dd>\n    <dt>down</dt><dd><ol><li>1. A round toy used in many sports</li><li>2. The size of a surface</li><li>3. A heavy metal</li><li>4. A polite word for a woman</li></ol></dd>\n  </dl>\n</tp-crossword>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+    }
+  ]
+}

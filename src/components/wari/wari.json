@@ -40,6 +40,11 @@
   ],
   "methods": [
     {
+      "name": "activatePit(pit: number): void",
+      "inherited": false,
+      "description": "Plays a pit on a human turn and retains it as the board focus."
+    },
+    {
       "name": "clear(): void",
       "inherited": false,
       "description": "Empties the board and scores and stops play."
@@ -75,9 +80,19 @@
       "description": "Sows one pit and applies captures and end-of-game collection. Returns false for illegal input."
     },
     {
+      "name": "moveFocus(vertical: number, horizontal: number, pit = this.focusPit): void",
+      "inherited": false,
+      "description": "Moves focus one pit along the displayed board."
+    },
+    {
       "name": "nextMove(): boolean",
       "inherited": false,
       "description": "Replays one recorded move, or chooses one random legal move at the end of the recording."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "pause(): void",

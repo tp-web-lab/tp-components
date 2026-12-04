@@ -130,6 +130,49 @@ When the source contains no representable elements, the rectangle says “No sup
 
 In Attributes, “Inline HTML” previews the introduction with navigation, a figure, a list, a table and a quotation. “Article HTML” is deliberately simpler: two headings and three paragraphs. “Reference HTML with iframe” shows lists and an embedded document. Changing only the text would not change the skeleton: the recognized element sequence determines its appearance.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-skeleton`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

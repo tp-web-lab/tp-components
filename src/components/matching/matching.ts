@@ -498,12 +498,9 @@ export class TpMatching extends TpRenderable {
 		const item = this.itemFromEvent(event);
 		if (!item || !(event.target instanceof Node)) return;
 		if (item.clear.contains(event.target)) {
-			this.unpair(item);
-			this.selected = null;
-			this.render();
-			item.select.querySelector("button")?.focus();
-			this.emitChange();
-		} else if (item.select.contains(event.target)) this.choose(item);
+			this.removeMatch(item.side, item.rank);
+		} else if (item.select.contains(event.target))
+			this.chooseItem(item.side, item.rank);
 		else {
 			// Inspect the composed path so controls inside a shadow root are protected too.
 			for (const target of event.composedPath()) {
@@ -517,7 +514,7 @@ export class TpMatching extends TpRenderable {
 				)
 					return;
 			}
-			this.choose(item);
+			this.chooseItem(item.side, item.rank);
 		}
 	};
 	/** Cancels only a pending selection; embedded widgets keep other key events. */
@@ -525,11 +522,35 @@ export class TpMatching extends TpRenderable {
 		if (event.key !== "Escape" || !this.selected || !this.itemFromEvent(event))
 			return;
 		event.preventDefault();
+		this.cancelSelection();
+	};
+
+	/** Cancels the pending item selection without changing existing groups. */
+	public cancelSelection(): void {
+		if (!this.selected) return;
 		this.selected = null;
 		this.render();
-	};
+	}
+
+	/** Removes an item identified by its zero-based column and original one-based rank. */
+	public removeMatch(side: number, rank: number): void {
+		const item = this.items.find(
+			(entry) => entry.side === side && entry.rank === rank,
+		);
+		if (!item || this.disabled) return;
+		this.unpair(item);
+		this.selected = null;
+		this.render();
+		item.select.querySelector("button")?.focus();
+		this.emitChange();
+	}
+
 	/** Adds or replaces one member in the selected group, retaining its other columns. */
-	private choose(item: MatchingItem): void {
+	public chooseItem(side: number, rank: number): void {
+		const item = this.items.find(
+			(entry) => entry.side === side && entry.rank === rank,
+		);
+		if (!item || this.disabled) return;
 		if (this.selected && this.selected.side !== item.side) {
 			const existing = this.groupOf(this.selected);
 			if (existing?.[1][item.side] === item.rank) {
@@ -583,7 +604,7 @@ export class TpMatching extends TpRenderable {
 			this.selected &&
 			target.side !== this.selected.side
 		)
-			this.choose(target);
+			this.chooseItem(target.side, target.rank);
 	};
 	/** Clears drag highlighting on drop or cancellation. */
 	private readonly onDragEnd = (): void => {

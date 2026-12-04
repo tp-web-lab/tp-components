@@ -58,6 +58,26 @@
   ],
   "methods": [
     {
+      "name": "activateSquare(square: Square): void",
+      "inherited": false,
+      "description": "Selects a playable square or completes the selected move during a human turn."
+    },
+    {
+      "name": "cancelPromotion(): void",
+      "inherited": false,
+      "description": "Dismisses the pending promotion and restores focus to the board."
+    },
+    {
+      "name": "cancelSelection(): void",
+      "inherited": false,
+      "description": "Cancels the current move and clears its visual selection."
+    },
+    {
+      "name": "choosePromotion(piece: ChessPromotion): void",
+      "inherited": false,
+      "description": "Completes a pending pawn promotion with the chosen piece."
+    },
+    {
       "name": "clear(): void",
       "inherited": false,
       "description": "Removes all pieces and stops automatic play; the empty board cannot play moves."
@@ -88,9 +108,19 @@
       "description": "Plays a legal move, returning false for an illegal move or a finished game. Promotion defaults to queen."
     },
     {
+      "name": "moveFocus(direction: -8 | -1 | 1 | 8, square = this.focusSquare): void",
+      "inherited": false,
+      "description": "Moves board focus one square by its displayed offset."
+    },
+    {
       "name": "nextMove(): boolean",
       "inherited": false,
       "description": "Replays the next recorded half-move, or plays one random legal move at the end of the recording. Pauses automatic play."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "pause(): void",

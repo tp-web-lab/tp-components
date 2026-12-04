@@ -17,9 +17,24 @@
       "description": "Clears incorrect answers as a single undoable move."
     },
     {
+      "name": "enterDigit(row: number, col: number, value: string): void",
+      "inherited": false,
+      "description": "Enters a digit at zero-based row and column coordinates, or clears the cell with an empty string."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
+    },
+    {
+      "name": "moveFocus(row: number, col: number, dr: number, dc: number): void",
+      "inherited": false,
+      "description": "Focuses the next editable square, wrapping along the chosen row or column."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "redo(): void",

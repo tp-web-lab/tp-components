@@ -69,39 +69,63 @@ export class TpSlider extends TpRenderable {
 		)
 			return;
 		const vertical = this.orientation === "vertical";
-		const limit = vertical
-			? this.scrollHeight - this.clientHeight
-			: this.scrollWidth - this.clientWidth;
-		const rtl = !vertical && getComputedStyle(this).direction === "rtl";
-		const step = (vertical ? this.clientHeight : this.clientWidth) * 0.8;
-		let position: number;
 		switch (event.key) {
 			case "ArrowUp":
 				if (!vertical) return;
-				position = this.scrollTop - step;
+				this.scrollPage(-1);
 				break;
 			case "ArrowDown":
 				if (!vertical) return;
-				position = this.scrollTop + step;
+				this.scrollPage(1);
 				break;
 			case "ArrowLeft":
 				if (vertical) return;
-				position = this.scrollLeft - step;
+				this.scrollPage(-1);
 				break;
 			case "ArrowRight":
 				if (vertical) return;
-				position = this.scrollLeft + step;
+				this.scrollPage(1);
 				break;
 			case "Home":
-				position = 0;
+				this.scrollToStart();
 				break;
 			case "End":
-				position = rtl ? -limit : limit;
+				this.scrollToEnd();
 				break;
 			default:
 				return;
 		}
 		event.preventDefault();
+	};
+	/** Scrolls by four fifths of the visible width or height. */
+	scrollPage(direction: 1 | -1): void {
+		const vertical = this.orientation === "vertical";
+		this.scrollToPosition(
+			vertical
+				? this.scrollTop + direction * this.clientHeight * 0.8
+				: this.scrollLeft + direction * this.clientWidth * 0.8,
+		);
+	}
+	/** Scrolls to the beginning of the slider. */
+	scrollToStart(): void {
+		this.scrollToPosition(0);
+	}
+	/** Scrolls to the end of the slider, respecting right-to-left layout. */
+	scrollToEnd(): void {
+		this.scrollToPosition(
+			this.orientation === "horizontal" &&
+				getComputedStyle(this).direction === "rtl"
+				? -Infinity
+				: Infinity,
+		);
+	}
+	private scrollToPosition(position: number): void {
+		if (!this.overflowing) return;
+		const vertical = this.orientation === "vertical";
+		const limit = vertical
+			? this.scrollHeight - this.clientHeight
+			: this.scrollWidth - this.clientWidth;
+		const rtl = !vertical && getComputedStyle(this).direction === "rtl";
 		// Immediate scrolling also respects reduced-motion preferences.
 		const next = Math.max(
 			rtl ? -limit : 0,
@@ -109,7 +133,7 @@ export class TpSlider extends TpRenderable {
 		);
 		if (vertical) this.scrollTop = next;
 		else this.scrollLeft = next;
-	};
+	}
 
 	public static get observedAttributes(): string[] {
 		return [

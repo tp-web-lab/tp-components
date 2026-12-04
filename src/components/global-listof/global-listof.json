@@ -63,6 +63,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "refresh(): Promise<void>",
       "inherited": false,
       "description": "Reloads the document index after files have changed."

@@ -88,6 +88,49 @@ Use `srcdoc` to preview a complete HTML document supplied as a string. It inheri
 
 Absolute presets preserve their CSS pixel dimensions and scale down visually if needed. Relative presets resize with the available area. Media queries and viewport units respond to the actual iframe size. This is viewport sizing, not hardware emulation: browser engine, touch input, device pixel ratio and user agent remain unchanged. A remote page can refuse embedding. Use a served page URL rather than an inline `srcdoc` document for current-page preview.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-screen`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

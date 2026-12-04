@@ -58,9 +58,29 @@
   ],
   "methods": [
     {
+      "name": "cancelInteraction(): void",
+      "inherited": false,
+      "description": "Cancels a drag, dismisses the rotation menu and restores piece focus."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
+    },
+    {
+      "name": "movePieceBy(id: number, dx: number, dy: number): void",
+      "inherited": false,
+      "description": "Moves a piece by the given horizontal and vertical offsets in board units."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openRotationMenu(id: number, x: number, y: number): void",
+      "inherited": false,
+      "description": "Opens the rotation menu for a piece at viewport coordinates."
     },
     {
       "name": "place(id: number, x: number, y: number, angle?: number): boolean",
@@ -78,7 +98,7 @@
       "description": "Shuffles pieces into the tray and starts a fresh move history."
     },
     {
-      "name": "rotate(angle: number): void",
+      "name": "rotate(angle: number, id = this.selected): void",
       "inherited": false,
       "description": "Rotates the selected piece by the given angle in degrees."
     },

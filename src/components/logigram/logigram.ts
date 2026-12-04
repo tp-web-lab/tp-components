@@ -263,7 +263,8 @@ export class TpLogigram extends TpRenderable {
 			if (revision === this.revision) this.removeAttribute("aria-busy");
 		}
 	}
-	private move(index: number, mark: LogigramMark): void {
+	/** Marks a cell by its zero-based index and applies the configured automatic exclusions. */
+	public markCell(index: number, mark: LogigramMark): void {
 		if (this.disabled || !this.model) return;
 		this.model.set(index, mark, this.autoExclude);
 		this.changed();
@@ -529,7 +530,7 @@ export class TpLogigram extends TpRenderable {
 			this.selectedCell = index;
 			this.updateAssistance();
 			const current = this.model?.value[index] ?? 0;
-			this.move(
+			this.markCell(
 				index,
 				e.ctrlKey || e.metaKey
 					? 0
@@ -542,29 +543,35 @@ export class TpLogigram extends TpRenderable {
 		});
 		button.addEventListener("contextmenu", (e) => {
 			e.preventDefault();
-			this.move(index, 1);
+			this.markCell(index, 1);
 		});
 		button.addEventListener("keydown", (e) => {
 			if (e.key === "Delete" || e.key === "Backspace") {
 				e.preventDefault();
-				this.move(index, 0);
+				this.markCell(index, 0);
 				return;
 			}
 			const dx = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
 			const dy = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
 			if (!dx && !dy) return;
 			e.preventDefault();
-			const row = cell.row + (transposed ? dx : dy);
-			const col = cell.col + (transposed ? dy : dx);
-			const target = model.cells.findIndex(
-				(c) =>
-					c.a === cell.a && c.b === cell.b && c.row === row && c.col === col,
-			);
-			this.cells[target]?.focus();
+			this.moveFocus(index, transposed ? dx : dy, transposed ? dy : dx);
 		});
 		return button;
 	}
 
+	/** Focuses the neighbouring box in the same category pair. */
+	moveFocus(index: number, vertical: number, horizontal: number): void {
+		const model = this.model,
+			cell = model?.cells[index];
+		if (!model || !cell || this.disabled) return;
+		const row = cell.row + vertical;
+		const col = cell.col + horizontal;
+		const target = model.cells.findIndex(
+			(c) => c.a === cell.a && c.b === cell.b && c.row === row && c.col === col,
+		);
+		this.cells[target]?.focus();
+	}
 	private updateAssistance(): void {
 		if (!this.assistSelect) return;
 		this.assistSelect.disabled = this.disabled;

@@ -111,6 +111,49 @@ Use `tp-index` to define a term and `tp-ref href="!term"` to mark each occurrenc
 
 `tp-listof selector="tp-index"` produces an alphabetical hierarchy with occurrence links and see/see also cross-references. The optional `title` names the index. See the [Index examples](#/components/index/index.md) for visible references, silent occurrences and multiple indexes.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-listof`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

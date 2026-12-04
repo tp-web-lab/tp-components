@@ -521,9 +521,9 @@ export class TpComponentViewer extends TpRenderable {
 		});
 		const mode = this.querySelector<ValueControl>("[data-component-mode]");
 		mode?.addEventListener("tp-radio-list-change", () => {
-			this.activePanel =
-				mode.value === "3" ? "API" : mode.value === "2" ? "Demo" : "Doc";
-			this.updatePanel();
+			this.selectPanel(
+				mode.value === "3" ? "API" : mode.value === "2" ? "Demo" : "Doc",
+			);
 		});
 		this.updatePanel();
 		const container = this.querySelector("[data-component-controls]");
@@ -594,6 +594,14 @@ export class TpComponentViewer extends TpRenderable {
 		this.syncControls();
 		this.syncButtonInteractions();
 		this.renderPreview();
+	}
+	/** Displays the documentation, live demo or developer API panel. */
+	selectPanel(panel: "Doc" | "Demo" | "API"): void {
+		this.activePanel = panel;
+		const mode = this.querySelector<ValueControl>("[data-component-mode]");
+		const value = panel === "API" ? "3" : panel === "Demo" ? "2" : "1";
+		if (mode && mode.value !== value) mode.value = value;
+		this.updatePanel();
 	}
 	private updatePanel(): void {
 		const docs = this.querySelector<HTMLElement>(".tp-component-viewer-docs");

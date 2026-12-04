@@ -227,10 +227,31 @@ export class TpRadioList extends TpRenderable {
 	 * @param value Selected item index, or `""` for no selection.
 	 */
 	public set value(value: string) {
+		this.initializeChoices();
 		const previousValue = this.value;
 		this.setValueAttribute(value.trim());
 		this.syncSelectionFromValue();
 		this.emitValueChangeIfNeeded(previousValue);
+	}
+
+	/** Selects the enabled radio choice at a one-based index. */
+	selectChoice(index: number): void {
+		if (!Number.isInteger(index) || index < 1) return;
+		this.initializeChoices();
+		const list = this.getListElement();
+		if (!list) return;
+		const input = this.getRadioInputs(list)[index - 1];
+		if (input && !input.disabled) input.click();
+	}
+	private initializeChoices(): void {
+		if (
+			!this.isConnected ||
+			this.initialValue !== null ||
+			!this.getListElement()
+		)
+			return;
+		this.render();
+		this.initialValue = this.value;
 	}
 
 	/**

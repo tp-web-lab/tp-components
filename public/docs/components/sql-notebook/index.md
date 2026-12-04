@@ -113,6 +113,49 @@ Cell viewers use `mode="simple"`: the source editor and rendered output remain v
 
 Each programming cell's console is initially hidden and opens automatically for a message or error. Clearing it hides it again. Exported HTML notebooks use the same simple viewers for their executable cells, with the same keyboard shortcut and console behaviour; markup cells remain rendered document content.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-sql-notebook`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

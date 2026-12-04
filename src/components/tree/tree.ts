@@ -1183,17 +1183,58 @@ export class TpTree extends TpRenderable {
 		)
 			return;
 		event.preventDefault();
-		const children = getDirectChildList(item);
-		let next: HTMLLIElement | null | undefined;
 		switch (event.key) {
 			case "ArrowRight":
+				this.focusChild(item);
+				break;
+			case "ArrowLeft":
+				this.focusParent(item);
+				break;
+			case "ArrowDown":
+				this.focusNextItem(item);
+				break;
+			case "ArrowUp":
+				this.focusPreviousItem(item);
+				break;
+		}
+	};
+
+	/** Expands the branch or focuses its first child. */
+	public focusChild(item: HTMLLIElement): void {
+		this.navigateFrom(item, "child");
+	}
+
+	/** Collapses the branch or focuses its parent. */
+	public focusParent(item: HTMLLIElement): void {
+		this.navigateFrom(item, "parent");
+	}
+
+	/** Focuses the following visible tree item. */
+	public focusNextItem(item: HTMLLIElement): void {
+		this.navigateFrom(item, "next");
+	}
+
+	/** Focuses the preceding visible tree item. */
+	public focusPreviousItem(item: HTMLLIElement): void {
+		this.navigateFrom(item, "previous");
+	}
+
+	private navigateFrom(
+		item: HTMLLIElement,
+		direction: "child" | "parent" | "next" | "previous",
+	): void {
+		if (item.closest("tp-tree") !== this) return;
+		const children = getDirectChildList(item);
+		let next: HTMLLIElement | null | undefined;
+		switch (direction) {
+			case "child":
 				if (children?.hidden) this.expandNode(item);
 				else
 					next = children?.querySelector<HTMLLIElement>(
 						":scope > li:not([hidden])",
 					);
 				break;
-			case "ArrowLeft":
+			case "parent":
 				if (children && !children.hidden) this.collapseNode(item);
 				else next = item.parentElement?.closest("li");
 				break;
@@ -1204,8 +1245,7 @@ export class TpTree extends TpRenderable {
 						!node.closest("[hidden], [inert]"),
 				);
 				const index = visible.indexOf(item);
-				if (index >= 0)
-					next = visible[index + (event.key === "ArrowDown" ? 1 : -1)];
+				if (index >= 0) next = visible[index + (direction === "next" ? 1 : -1)];
 			}
 		}
 		if (next?.closest("tp-tree") === this) {
@@ -1213,7 +1253,7 @@ export class TpTree extends TpRenderable {
 			const link = nextRow?.querySelector<HTMLAnchorElement>("a[href]");
 			(link ?? nextRow)?.focus();
 		}
-	};
+	}
 
 	/**
 	 * @summary Opens or closes a node if possible.
@@ -1561,12 +1601,9 @@ export class TpTree extends TpRenderable {
 		return {};
 	}
 
-	/**
-	 * @summary API documentation summary.
-	 * @param item Parameter.
-	 * @internal
-	 */
-	private selectItem(item: HTMLLIElement): void {
+	/** Selects a node belonging to this tree and emits the selection event. */
+	public selectItem(item: HTMLLIElement): void {
+		if (item.closest("tp-tree") !== this) return;
 		this.selectedItem = item;
 		this.updateSelectionDom();
 

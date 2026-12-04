@@ -54,6 +54,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "selectItem(item: TpSymbolPickerItem): void",
       "inherited": false,
       "description": "Selects the supplied item, updates its preview, requests copying in the chosen format and emits the selection event."

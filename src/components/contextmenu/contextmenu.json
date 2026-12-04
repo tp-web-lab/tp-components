@@ -36,6 +36,11 @@
       "description": "Collapses all expanded submenus without closing the context-menu container."
     },
     {
+      "name": "focusItem(item: HTMLLIElement | undefined): void",
+      "inherited": false,
+      "description": "Focuses a menu item and updates the roving tab stop."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -46,9 +51,24 @@
       "description": "Closes the context menu by clearing its open state."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Selects an enabled leaf, emits its action and closes the menu."
+    },
+    {
       "name": "showAt(x: number, y: number): void",
       "inherited": false,
       "description": "Opens the context menu at viewport coordinates x and y in CSS pixels."
+    },
+    {
+      "name": "toggleSubmenu(item: HTMLLIElement, focusChild = false, expanded = item.getAttribute(\"aria-expanded\") !== \"true\"): void",
+      "inherited": false,
+      "description": "Opens or closes a submenu and optionally focuses its first child."
     }
   ],
   "events": [

@@ -1524,7 +1524,10 @@ ${bodyOpening}
 		return `${this.instanceId}-execution-${this.executionScopeVersion}`;
 	}
 
-	private selectCell(index: number): void {
+	/** Selects a notebook cell by zero-based index and updates its available commands. */
+	selectCell(index: number): void {
+		if (!Number.isInteger(index) || index < 0 || index >= this.cells.length)
+			return;
 		if (this.selectedIndex === index) return;
 		this.selectedIndex = index;
 		this.syncSelection();

@@ -159,6 +159,49 @@ Arithmetic and unary operations, comparisons, Boolean expressions and conditiona
 
 Previous revisits intermediate values, and saved JSON retains them for replay. Older recordings without these values remain readable but cannot reconstruct them. Type annotations and structural pattern literals are not instrumented. Function calls retain their existing call/return steps. The additional snapshots count toward the existing 1,000-event recording limit; this is an execution aid, not a timing profiler.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-python-tracer`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

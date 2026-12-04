@@ -32,7 +32,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-memory>`** element.
+
+  ```html
+  <tp-memory label="Match the fruits">
+    <ol><li>Apple</li><li>Pear</li><li>Plum</li></ol>
+  </tp-memory>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -94,6 +100,49 @@ The default card back is the blue OpenDecks SVG. Use `back="blue"` or `back="red
 ### History
 
 Undo and Redo revisit completed pair attempts without reshuffling the cards. They are unavailable during the unmatched-pair animation. Reset begins a new shuffled game and clears the recorded attempts.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-memory`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

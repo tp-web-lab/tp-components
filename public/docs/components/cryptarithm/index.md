@@ -30,7 +30,16 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-cryptarithm>`** element.
+
+  ```html
+  <tp-cryptarithm>
+    <dl>
+      <dt>Equation</dt><dd>SEND + MORE = MONEY</dd>
+      <dt>Solution</dt><dd>9567 + 1085 = 10652</dd>
+    </dl>
+  </tp-cryptarithm>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -71,6 +80,49 @@ Set `equation` to an addition written with letters and `solution` to the matchin
   solution="9567 + 1085 = 10652">
 </tp-cryptarithm>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-cryptarithm`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

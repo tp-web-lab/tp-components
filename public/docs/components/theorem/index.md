@@ -32,7 +32,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-theorem>`** element.
+
+  ```html
+  <tp-theorem type="theorem" heading="Nonnegativity" number="1" id="square">
+    <p>The square of every real number is nonnegative.</p>
+  </tp-theorem>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -99,6 +105,49 @@ The `qed` attribute appends an ending character or short text to any statement t
 ### Markup conversion
 
 The HTML pivot uses `tp-theorem`. Markdown, AsciiDoc and reStructuredText use their native custom-element syntax. LaTeX uses `amsthm` declarations and theorem/proof environments, with TP attribute metadata when needed to preserve explicit numbers, IDs and settings. Automatic numbers are resolved when converting a whole document. Source labels and shared/reset counter metadata survive; the converter does not reconstruct arbitrary TeX macros or original declaration spelling.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-theorem`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

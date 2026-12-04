@@ -120,8 +120,7 @@ export async function buildPrologExecutionDocument(
     body {
       box-sizing: border-box;
       font-family: system-ui, sans-serif;
-      margin: 0;
-      padding: 1rem;
+      ${htmlFile ? "" : "margin: 0; padding: 1rem;"}
     }
 
     pre[data-tp-prolog-output] {

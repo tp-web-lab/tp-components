@@ -38,7 +38,13 @@ value attribute
   Set `value` to the 1-based index of an option to preselect an option.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-radio-list>`** element.
+
+  ```html
+  <tp-radio-list name="theme" value="2" orientation="horizontal">
+      <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
+    </tp-radio-list>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -96,6 +102,49 @@ The `value` attribute is the one-based index of the selected item. Listen for `t
   <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
 </tp-radio-list>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-radio-list`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

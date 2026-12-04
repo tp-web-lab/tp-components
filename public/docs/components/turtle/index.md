@@ -191,6 +191,49 @@ call polygon(4, 40)
 
 A macro can call itself directly or through another macro. Use an integer counter and an `if` branch that ends the chain. In **Recursive square spiral**, the last call draws the eighth side, then chooses `move 0` instead of calling itself again. In **Recursive tree**, depth zero draws one final segment. At greater depths, `fork` calls `tree` twice at the next smaller depth. Each `push` / `pop` pair brings the turtle back to the fork.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-turtle`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

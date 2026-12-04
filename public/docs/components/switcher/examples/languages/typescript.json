@@ -1,0 +1,16 @@
+{
+  "name": "tp-switcher — Basic usage",
+  "entry": "/main.ts",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ts",
+      "language": "typescript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-switcher threshold=\"35rem\" gap=\"1rem\">\n  <tp-box>1. Plan the content.</tp-box>\n  <tp-box>2. Write a draft.</tp-box>\n  <tp-box>3. Review the text.</tp-box>\n  <tp-box>4. Add illustrations.</tp-box>\n  <tp-box>5. Publish the result.</tp-box>\n</tp-switcher>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
+    }
+  ]
+}

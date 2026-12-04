@@ -450,13 +450,19 @@ export class TpSplitter extends TpRenderable {
 		if (this.axis === "horizontal") {
 			const relativeX = event.clientX - rect.left;
 			const percentage = (relativeX / rect.width) * 100;
-			this.position = `${String(this.clampPercentage(percentage))}%`;
+			this.setPosition(percentage);
 			return;
 		}
 
 		const relativeY = event.clientY - rect.top;
 		const percentage = (relativeY / rect.height) * 100;
-		this.position = `${String(this.clampPercentage(percentage))}%`;
+		this.setPosition(percentage);
+	}
+
+	/** Positions the divider at a percentage within its interactive limits. */
+	public setPosition(percentage: number): void {
+		if (Number.isFinite(percentage))
+			this.position = `${this.clampPercentage(percentage)}%`;
 	}
 
 	/**
@@ -487,7 +493,7 @@ export class TpSplitter extends TpRenderable {
 		else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next -= step;
 		else next += step;
 
-		this.position = `${String(this.clampPercentage(next))}%`;
+		this.setPosition(next);
 		this.savePosition();
 		this.dispatchChangeEvent();
 	}
@@ -515,7 +521,7 @@ export class TpSplitter extends TpRenderable {
 			const saved = localStorage.getItem(this.storageKey);
 			const percentage = saved === null ? null : parsePercentage(saved);
 			if (percentage !== null) {
-				this.position = `${String(this.clampPercentage(percentage))}%`;
+				this.setPosition(percentage);
 			}
 		} catch {
 			// ignore storage errors

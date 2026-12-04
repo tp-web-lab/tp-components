@@ -1579,7 +1579,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		this.renderOverlay();
 		this.updateControls();
 	}
-	private updateParameter(key: string, value: number): void {
+	/** Sets a numeric optical parameter on the selected object. */
+	public updateParameter(key: string, value: number): void {
 		if (!this.selectedOpticsId || !Number.isFinite(value)) return;
 		const graph = this.value;
 		const node = graph.nodes.find(
@@ -1680,7 +1681,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		} else return;
 		this.setGraph(graph);
 	}
-	private updateCurvature(curvature: string): void {
+	/** Changes the curvature of the selected optical surface. */
+	public updateCurvature(curvature: string): void {
 		if (
 			!this.selectedOpticsId ||
 			(curvature !== "convex" && curvature !== "concave")
@@ -1698,7 +1700,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		};
 		this.setGraph(graph);
 	}
-	private updateMirrorShape(shape: string): void {
+	/** Chooses the shape of the selected mirror. */
+	public updateMirrorShape(shape: string): void {
 		if (
 			!this.selectedOpticsId ||
 			(shape !== "plane" && shape !== "convex" && shape !== "concave")
@@ -1716,7 +1719,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		};
 		this.setGraph(graph);
 	}
-	private updateGrinProfile(profile: string): void {
+	/** Chooses a gradient-index profile for the selected optical element. */
+	public updateGrinProfile(profile: string): void {
 		if (
 			!this.selectedOpticsId ||
 			(profile !== "linear" &&
@@ -1733,7 +1737,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		node.data = { ...(node.data ?? {}), profile };
 		this.setGraph(graph);
 	}
-	private updateObjectDirection(direction: string): void {
+	/** Sets the orientation of the selected optical object. */
+	public updateObjectDirection(direction: string): void {
 		if (!this.selectedOpticsId || (direction !== "up" && direction !== "down"))
 			return;
 		const graph = this.value;
@@ -1744,7 +1749,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		node.data = { ...(node.data ?? {}), direction };
 		this.setGraph(graph);
 	}
-	private updateGrinExpression(expression: string): void {
+	/** Updates the gradient-index expression for the selected optical element. */
+	public updateGrinExpression(expression: string): void {
 		if (!this.selectedOpticsId) return;
 		const graph = this.value;
 		const node = graph.nodes.find(

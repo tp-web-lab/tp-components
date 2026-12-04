@@ -34,7 +34,15 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the images directly inside the **`<tp-carousel>`** element.
+
+  ```html
+  <tp-carousel aria-label="Outdoor activities" height="18rem">
+    <img src="/docs/medias/images/canoe.svg" alt="Canoe">
+    <img src="/docs/medias/images/basketball.svg" alt="Basketball">
+    <img src="/docs/medias/images/walking-shoe.svg" alt="Walking shoe">
+  </tp-carousel>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -118,6 +126,49 @@ Set `transition="start-to-end"` to move each selected slide all the way from out
 Use `previous()`, `next()` or `goTo(index)` to select an image from JavaScript. The `tp-carousel-change` event provides `{ index, count }` in `event.detail`.
 
 Use [tp-slider](#/components/slider/index.md) for a freely scrolling strip of arbitrary content; use `tp-carousel` for an image gallery with one image per view and navigation controls.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-carousel`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

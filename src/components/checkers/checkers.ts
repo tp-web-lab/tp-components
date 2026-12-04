@@ -549,7 +549,7 @@ export class TpCheckers extends TpRenderable {
 				return;
 			}
 			const square = this.squareAt(event.target);
-			if (square) this.activate(square);
+			if (square) this.activateSquare(square);
 		});
 		board.addEventListener("keydown", this.key);
 		board.addEventListener("pointerdown", this.down);
@@ -573,9 +573,7 @@ export class TpCheckers extends TpRenderable {
 		this.pathPanel.addEventListener("keydown", (event) => {
 			if (event.key === "Escape") {
 				event.preventDefault();
-				this.pending = undefined;
-				this.render();
-				this.focusCell();
+				this.cancelCapturePath();
 			}
 		});
 		this.status = document.createElement("p");
@@ -751,6 +749,13 @@ export class TpCheckers extends TpRenderable {
 		return `${move.number}${move.color === "w" ? "." : "…"} ${move.color === "w" ? "White" : "Black"} ${names[move.piece]}: ${move.path.join(" → ")}`;
 	}
 
+	/** Dismisses a pending capture choice and returns focus to the board. */
+	cancelCapturePath(): void {
+		if (!this.pending) return;
+		this.pending = undefined;
+		this.render();
+		this.focusCell();
+	}
 	private renderPaths(): void {
 		if (!this.pathPanel) return;
 		this.pathPanel.replaceChildren();
@@ -803,7 +808,8 @@ export class TpCheckers extends TpRenderable {
 			?.querySelector<HTMLButtonElement>(`[data-square="${this.focusSquare}"]`)
 			?.focus();
 	}
-	private activate(square: Square): void {
+	/** Selects a playable square or completes the selected move during a human turn. */
+	public activateSquare(square: Square): void {
 		if (!this.humanTurn()) return;
 		if (
 			this.selected &&
@@ -836,11 +842,7 @@ export class TpCheckers extends TpRenderable {
 		const square = this.squareAt(event.target);
 		if (!square) return;
 		if (event.key === "Escape") {
-			this.cancelDrag();
-			this.selected = undefined;
-			this.pending = undefined;
-			this.highlightLegalMove();
-			this.renderPaths();
+			this.cancelSelection();
 			return;
 		}
 		const direction: Record<string, [number, number]> = {
@@ -852,18 +854,34 @@ export class TpCheckers extends TpRenderable {
 		const delta = direction[event.key];
 		if (!delta) return;
 		event.preventDefault();
+		this.moveFocus(delta[0], delta[1], square);
+	};
+	/** Cancels the current move and clears its visual selection. */
+	cancelSelection(): void {
+		this.cancelDrag();
+		this.selected = undefined;
+		this.pending = undefined;
+		this.highlightLegalMove();
+		this.renderPaths();
+	}
+	/** Moves focus between playable squares in the displayed row or column direction. */
+	moveFocus(
+		vertical: number,
+		horizontal: number,
+		square = this.focusSquare,
+	): void {
 		const sign = this.orientation === "white" ? 1 : -1;
 		let [row, column] = coordinates(square);
 		// Only the 50 dark squares receive focus; skip the intervening light square.
-		row += delta[0] * sign * 2;
-		column += delta[1] * sign * 2;
+		row += vertical * sign * 2;
+		column += horizontal * sign * 2;
 		const next = numberedSquare(row, column);
 		if (next) {
 			this.focusSquare = next;
 			this.mark();
 			this.focusCell();
 		}
-	};
+	}
 	private down = (event: PointerEvent): void => {
 		this.suppressClick = false;
 		if (event.button !== 0 || !this.humanTurn()) return;
@@ -916,7 +934,7 @@ export class TpCheckers extends TpRenderable {
 		this.suppressClick = true;
 		if (drag.active) {
 			if (to && this.humanTurn()) this.humanMove(drag.from, to);
-		} else if (to === drag.from) this.activate(drag.from);
+		} else if (to === drag.from) this.activateSquare(drag.from);
 	};
 	private cancelDrag = (): void => {
 		const drag = this.drag;

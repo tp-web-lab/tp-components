@@ -40,9 +40,34 @@
   ],
   "methods": [
     {
+      "name": "beginMove(item: HTMLElement): void",
+      "inherited": false,
+      "description": "Grabs a managed item and starts the standalone keyboard move workflow."
+    },
+    {
+      "name": "cancelMove(): void",
+      "inherited": false,
+      "description": "Cancels the active standalone move and announces its end."
+    },
+    {
+      "name": "dropMove(): void",
+      "inherited": false,
+      "description": "Emits the pending drop and ends the standalone move."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "targetMove(target: HTMLElement, position: TpDragDropPosition): void",
+      "inherited": false,
+      "description": "Chooses a managed drop target and announces the requested position."
     }
   ],
   "events": [

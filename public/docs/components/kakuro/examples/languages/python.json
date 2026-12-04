@@ -1,0 +1,16 @@
+{
+  "name": "tp-kakuro — Basic usage",
+  "entry": "/main.py",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.py",
+      "language": "python",
+      "content": "from js import document\n\nmarkup = '''<tp-kakuro>\n  <ol>\n    <li><code># 23/0 30/0 # # 27/0 12/0 16/0</code></li>\n    <li><code>0/16 . . # 17/24 . . .</code></li>\n    <li><code>0/17 . . 15/29 . . . .</code></li>\n    <li><code>0/35 . . . . . 12/0 #</code></li>\n    <li><code># 0/7 . . 7/8 . . 7/0</code></li>\n    <li><code># 11/0 10/16 . . . . .</code></li>\n    <li><code>0/21 . . . . 0/5 . .</code></li>\n    <li><code>0/6 . . . # 0/3 . .</code></li>\n  </ol>\n</tp-kakuro>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+    }
+  ]
+}

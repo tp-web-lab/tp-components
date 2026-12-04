@@ -259,27 +259,12 @@ export class TpMenu extends TpRenderable {
 				}
 
 				if (submenu !== null) {
-					const expanded = item.getAttribute("aria-expanded") === "true";
-
-					if (!expanded) {
-						this.closeSiblingSubmenus(item);
-					}
-
-					item.setAttribute("aria-expanded", String(!expanded));
+					this.toggleSubmenu(item);
 					event.stopPropagation();
 					return;
 				}
 
-				this.closeAll();
-
-				this.dispatchEvent(
-					new CustomEvent("tp-menu-item-select", {
-						bubbles: true,
-						composed: true,
-						detail: { item },
-					}),
-				);
-
+				this.selectItem(item);
 				event.stopPropagation();
 			};
 
@@ -295,6 +280,38 @@ export class TpMenu extends TpRenderable {
 		}
 	}
 
+	/** Selects a leaf item and emits its selection event. */
+	selectItem(item: HTMLLIElement): void {
+		if (
+			item.closest("tp-menu") !== this ||
+			item.getAttribute("role") !== "menuitem" ||
+			this.getSubmenu(item)
+		)
+			return;
+		this.closeAll();
+
+		this.dispatchEvent(
+			new CustomEvent("tp-menu-item-select", {
+				bubbles: true,
+				composed: true,
+				detail: { item },
+			}),
+		);
+	}
+	/** Opens or closes a submenu, optionally focusing its first child on opening. */
+	toggleSubmenu(
+		item: HTMLLIElement,
+		focusChild = false,
+		expanded = item.getAttribute("aria-expanded") !== "true",
+	): void {
+		if (item.closest("tp-menu") !== this) return;
+		const submenu = this.getSubmenu(item);
+		if (!submenu) return;
+		if (expanded) this.closeSiblingSubmenus(item);
+		item.setAttribute("aria-expanded", String(expanded));
+		if (expanded && focusChild)
+			this.focusItem(this.getDirectMenuItems(submenu)[0]);
+	}
 	private closeSiblingSubmenus(item: HTMLLIElement): void {
 		const parentMenu = item.parentElement;
 
@@ -349,9 +366,7 @@ export class TpMenu extends TpRenderable {
 		if (event.key === "ArrowRight") {
 			const submenu = this.getSubmenu(item);
 			if (submenu !== null) {
-				item.setAttribute("aria-expanded", "true");
-				const firstChild = this.getDirectMenuItems(submenu)[0];
-				this.focusItem(firstChild);
+				this.toggleSubmenu(item, true, true);
 				event.preventDefault();
 				return;
 			}
@@ -360,7 +375,7 @@ export class TpMenu extends TpRenderable {
 		if (event.key === "ArrowLeft") {
 			const parentItem = item.parentElement?.closest("li");
 			if (parentItem instanceof HTMLLIElement) {
-				parentItem.setAttribute("aria-expanded", "false");
+				this.toggleSubmenu(parentItem, false, false);
 				this.focusItem(parentItem);
 				event.preventDefault();
 				return;
@@ -370,9 +385,7 @@ export class TpMenu extends TpRenderable {
 		if (event.key === "ArrowDown" && currentOrientation === "horizontal") {
 			const submenu = this.getSubmenu(item);
 			if (submenu !== null) {
-				item.setAttribute("aria-expanded", "true");
-				const firstChild = this.getDirectMenuItems(submenu)[0];
-				this.focusItem(firstChild);
+				this.toggleSubmenu(item, true, true);
 				event.preventDefault();
 				return;
 			}
@@ -393,13 +406,7 @@ export class TpMenu extends TpRenderable {
 		if (event.key === "Enter" || event.key === " ") {
 			const submenu = this.getSubmenu(item);
 			if (submenu !== null) {
-				const expanded = item.getAttribute("aria-expanded") === "true";
-				item.setAttribute("aria-expanded", String(!expanded));
-
-				if (!expanded) {
-					const firstChild = this.getDirectMenuItems(submenu)[0];
-					this.focusItem(firstChild);
-				}
+				this.toggleSubmenu(item, true);
 			} else {
 				const link = item.querySelector<HTMLAnchorElement>(
 					":scope > a[href], :scope > p > a[href]",
@@ -418,8 +425,9 @@ export class TpMenu extends TpRenderable {
 		}
 	}
 
-	private focusItem(item: HTMLLIElement | undefined): void {
-		if (item === undefined) {
+	/** Moves keyboard focus to a menu item and updates the roving tab stop. */
+	focusItem(item: HTMLLIElement | undefined): void {
+		if (!item || item.closest("tp-menu") !== this) {
 			return;
 		}
 

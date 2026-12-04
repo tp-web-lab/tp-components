@@ -67,11 +67,44 @@ tp-code-editor .cm-line {
 }
 
 tp-code-editor > [data-tp-code-editor] {
+  position: relative;
   block-size: 100%;
   inline-size: 100%;
   min-block-size: 0;
   min-inline-size: 0;
   overflow: hidden;
+}
+
+tp-code-editor [data-tp-code-editor-hover-actions] {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.25rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--tp-code-editor-surface);
+  border-radius: var(--tp-radius-s);
+  opacity: 0;
+  pointer-events: none;
+}
+
+tp-code-editor [data-tp-code-editor-hover-actions] > tp-copy-code {
+  position: static;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+}
+
+tp-code-editor [data-tp-code-editor]:is(:hover, :focus-within) > [data-tp-code-editor-hover-actions] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  tp-code-editor [data-tp-code-editor-hover-actions] {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 tp-code-editor .cm-editor {
@@ -200,7 +233,6 @@ tp-code-editor [data-tp-code-editor-action-panel] button {
 tp-code-editor [data-tp-code-editor-action-panel] tp-theme > tp-icon-button,
 tp-code-editor [data-tp-code-editor-action-panel] tp-fullscreen > tp-icon-button {
   --tp-icon-button-size: 1.4rem;
-  --tp-icon-button-icon-size: 0.85rem;
 }
 
 tp-code-editor [data-tp-code-editor-action-panel] tp-copy-code[size='xs'] {
@@ -208,8 +240,9 @@ tp-code-editor [data-tp-code-editor-action-panel] tp-copy-code[size='xs'] {
   min-inline-size: 1.5rem;
 }
 
-tp-code-editor [data-tp-code-editor-action-panel] tp-copy-code[size='xs'] tp-icon {
-  --tp-icon-size: 0.875rem;
+/* Keep glyphs equally legible inside and outside the smaller panel font. */
+tp-code-editor :is([data-tp-code-editor-action-panel], [data-tp-code-editor-hover-actions]) tp-icon-button {
+  --tp-icon-button-icon-size: 0.875rem;
 }
 
 tp-code-editor [data-tp-code-editor-cursor-position] {

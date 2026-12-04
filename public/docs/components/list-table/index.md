@@ -37,7 +37,18 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-list-table>`** element.
+
+  ```html
+  <tp-list-table heading="">
+    <ul>
+      <li><ul><li>Country</li><li>Capital</li></ul></li>
+      <li><ul><li>Estonia</li><li>Tallinn</li></ul></li>
+      <li><ul><li>Latvia</li><li>Riga</li></ul></li>
+      <li><ul><li>Lithuania</li><li>Vilnius</li></ul></li>
+    </ul>
+  </tp-list-table>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -115,6 +126,49 @@ Add the boolean `heading` attribute to use the first row as column headings (`th
 ### Programming notes
 
 Change `heading` to update the header row.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-list-table`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

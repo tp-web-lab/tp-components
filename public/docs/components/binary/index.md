@@ -41,7 +41,22 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-binary>`** element.
+
+  ```html
+  <tp-binary>
+          <ol>
+            <li>1010110!0</li>
+            <li>01!01!0011!</li>
+            <li>0010101!1!</li>
+            <li>11!01!0100</li>
+            <li>10011001!</li>
+            <li>0!110!1010</li>
+            <li>0110!0!101</li>
+            <li>10!0101!10</li>
+          </ol>
+        </tp-binary>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -108,6 +123,49 @@ The same puzzle can also be provided as an ordered or unordered list:
 ```
 
 Click an editable square, then enter `0` or `1`. The controls let you undo or redo moves and request assistance.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-binary`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

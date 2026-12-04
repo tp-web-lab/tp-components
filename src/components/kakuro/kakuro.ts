@@ -268,8 +268,8 @@ export class TpKakuro extends TpRenderable {
 				);
 				input.addEventListener("input", () => {
 					const text = input.value;
-					if (/^[1-9]$/.test(text)) this.enter(index, Number(text));
-					else if (!text || text === "0") this.enter(index, 0);
+					if (/^[1-9]$/.test(text)) this.enterDigit(index, Number(text));
+					else if (!text || text === "0") this.enterDigit(index, 0);
 					else this.update();
 				});
 				const notes = document.createElement("span");
@@ -351,8 +351,17 @@ export class TpKakuro extends TpRenderable {
 		this.redoStack = [];
 		this.update(true);
 	}
-	private enter(index: number, digit: number): void {
-		if (this.grid?.cells[index]?.given) return;
+	/** Enters a digit at a zero-based board index using the current mode. Zero clears the cell. */
+	public enterDigit(index: number, digit: number): void {
+		const cell = this.grid?.cells[index];
+		if (
+			!cell?.white ||
+			cell.given ||
+			!Number.isInteger(digit) ||
+			digit < 0 ||
+			digit > 9
+		)
+			return;
 		this.change(() => {
 			if (this.noteMode && digit) {
 				this.values[index] = 0;
@@ -410,19 +419,20 @@ export class TpKakuro extends TpRenderable {
 		if (event.ctrlKey || event.metaKey) {
 			if (event.key.toLowerCase() === "z" || event.key.toLowerCase() === "y") {
 				event.preventDefault();
-				this.history(event.key.toLowerCase() === "y" || event.shiftKey);
+				if (event.key.toLowerCase() === "y" || event.shiftKey) this.redo();
+				else this.undo();
 			}
 			return;
 		}
 		if (event.altKey) return;
 		if (/^[1-9]$/.test(event.key)) {
 			event.preventDefault();
-			this.enter(index, Number(event.key));
+			this.enterDigit(index, Number(event.key));
 			return;
 		}
 		if (["Backspace", "Delete", "0"].includes(event.key)) {
 			event.preventDefault();
-			this.enter(index, 0);
+			this.enterDigit(index, 0);
 			return;
 		}
 		const offset: Record<string, [number, number]> = {
@@ -431,21 +441,33 @@ export class TpKakuro extends TpRenderable {
 			ArrowUp: [-1, 0],
 			ArrowDown: [1, 0],
 		};
-		const move = offset[event.key],
-			grid = this.grid,
-			cell = grid?.cells[index];
-		if (!move || !grid || !cell) return;
+		const move = offset[event.key];
+		if (!move) return;
 		event.preventDefault();
-		let row = cell.row + move[0],
-			col = cell.col + move[1];
+		this.moveFocus(index, move[0], move[1]);
+	}
+	/** Focuses the next editable square in a cardinal direction from a cell index. */
+	moveFocus(index: number, vertical: number, horizontal: number): void {
+		const grid = this.grid,
+			cell = grid?.cells[index];
+		if (
+			!grid ||
+			!cell ||
+			Math.abs(vertical) + Math.abs(horizontal) !== 1 ||
+			!Number.isInteger(vertical) ||
+			!Number.isInteger(horizontal)
+		)
+			return;
+		let row = cell.row + vertical,
+			col = cell.col + horizontal;
 		while (row >= 0 && col >= 0 && row < grid.rows && col < grid.columns) {
 			const next = row * grid.columns + col;
 			if (this.inputs.has(next)) {
 				this.inputs.get(next)?.focus();
 				return;
 			}
-			row += move[0];
-			col += move[1];
+			row += vertical;
+			col += horizontal;
 		}
 	}
 	private update(emit = false): void {

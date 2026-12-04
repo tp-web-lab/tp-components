@@ -64,9 +64,20 @@ describe("<tp-crossword>", () => {
 	});
 
 	it("executes focus, history, and every assistance action", async () => {
-		const element = document.createElement("tp-crossword");
+		const element = new TpCrossword();
 		element.dataset.crosswordPuzzle = puzzle;
 		document.body.append(element);
+		const cellValue = () =>
+			element.querySelector<HTMLInputElement>(
+				'input[data-row="0"][data-col="0"]',
+			)?.value;
+		element.enterLetter(0, 0, "é");
+		expect(cellValue()).toBe("E");
+		element.eraseCell(0, 0);
+		expect(cellValue()).toBe("");
+		element.undo();
+		expect(cellValue()).toBe("E");
+		element.reset();
 		const input = element.querySelector<HTMLInputElement>(
 			".tp-crossword-grid input",
 		);

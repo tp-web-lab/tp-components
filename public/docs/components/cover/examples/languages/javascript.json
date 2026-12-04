@@ -1,0 +1,16 @@
+{
+  "name": "tp-cover — Basic usage",
+  "entry": "/main.js",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.js",
+      "language": "javascript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-cover min-height=\"16rem\" heading=\"h2\">\n  <p>A short introduction</p>\n  <h2>A heading centered in the cover</h2>\n  <p>Supporting information stays below.</p>\n</tp-cover>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+    }
+  ]
+}

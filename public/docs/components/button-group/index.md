@@ -40,7 +40,14 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-button-group>`** element.
+
+  ```html
+  <tp-button-group aria-label="Component guides">
+    <tp-button href="/#/components/button/index.md">Buttons</tp-button>
+    <tp-button href="/#/components/menu/index.md">Menus</tp-button>
+  </tp-button-group>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -90,6 +97,49 @@ Use `orientation="vertical"` for a column, `attached` to join adjacent controls,
   <tp-button variant="primary">Next</tp-button>
 </tp-button-group>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-button-group`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

@@ -926,7 +926,7 @@ it("does not present reading instructions as buttons", async () => {
 	);
 });
 
-it("limits code-editor Buttons to its five toolbar controls, not palette shortcuts", async () => {
+it("limits code-editor Buttons to its toolbar controls, not palette shortcuts", async () => {
 	vi.spyOn(globalThis, "fetch").mockImplementation(
 		async () => new Response(JSON.stringify(codeEditorApi)),
 	);
@@ -941,6 +941,8 @@ it("limits code-editor Buttons to its five toolbar controls, not palette shortcu
 		),
 	).toEqual([
 		"Keyboard shortcuts",
+		"Toggle toolbar",
+		"Toggle editor",
 		"Save as",
 		"Copy code",
 		"Theme",
@@ -952,6 +954,8 @@ it("limits code-editor Buttons to its five toolbar controls, not palette shortcu
 		),
 	).toEqual([
 		"keyboard-outline",
+		"keyboard-f1",
+		"keyboard-f2",
 		"file-upload-as",
 		"copy",
 		"theme-light-dark",

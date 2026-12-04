@@ -542,7 +542,8 @@ export class TpGraphQueryTree extends TpGraphEditor {
 		if (type === TP_QUERY_AGGREGATION) return "expressions";
 		return "orderBy";
 	}
-	private updateSelectedData(key: string, value: string): void {
+	/** Sets a query field on the selected relational operator. */
+	public updateSelectedData(key: string, value: string): void {
 		if (!this.selectedQueryId) return;
 		const graph = this.value;
 		const node = graph.nodes.find(

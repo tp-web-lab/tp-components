@@ -197,7 +197,7 @@ export class TpSlopeSimulator extends TpRenderable {
 		}
 	}
 	private applyProfiles(next: NormalizedProfile[]): void {
-		this.finish();
+		this.endMovement();
 		this.available = next;
 		this.originals = [...next];
 		this.saveTargets.clear();
@@ -278,7 +278,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 			this.stopLoading();
 			this.source.disconnect();
 			this.programmatic = true;
-			this.finish();
+			this.endMovement();
 			this.available[this.profile] = next;
 			this.drafts[this.profile] = this.profileCode(next);
 			this.positions[1] = 0.1;
@@ -423,58 +423,54 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 			this.update(0);
 		});
 		this.ui.addEventListener("tp-radio-list-change", () => {
-			this.drafts[this.profile] =
-				this.ui?.querySelector("tp-code-editor")?.getValue() ?? "";
-			this.finish();
-			this.profile =
+			const index =
 				Number(this.ui?.querySelector("tp-radio-list")?.value ?? 1) - 1;
-			this.positions[1] = 0.1;
-			this.directions[1] = 1;
-			this.render();
-			this.syncEditor();
+			if (index !== this.profile) this.selectProfile(index);
 		});
 		this.ui.addEventListener("click", (event) => {
 			const target = event.target as Element;
 			if (target.closest("[data-profile-grid]")) {
-				this.gridVisible = !this.gridVisible;
-				this.render();
+				this.toggleGrid();
 				return;
 			}
 			if (target.closest("[data-profile-files]")) {
-				this.ui?.querySelector<TpDropdown>("tp-dropdown")?.toggle();
+				this.openFiles();
 				return;
 			}
 			if (target.closest("[data-profile-toolbar]")) {
-				const editor = this.ui?.querySelector("tp-code-editor");
-				if (editor) editor.toolbar = !editor.toolbar;
+				this.toggleEditorToolbar();
 				return;
 			}
 			if (target.closest("[data-profile-play]")) {
-				this.editProfile(false);
+				this.applySource();
 				return;
 			}
 			if (target.closest("[data-profile-reset]")) {
-				this.editProfile(true);
+				this.resetSource();
 				return;
 			}
 			const reset = (event.target as Element).closest<HTMLElement>(
 				"[data-reset]",
 			);
 			if (!reset) return;
-			this.finish();
-			const track = Number(reset.dataset.reset);
-			this.positions[track] = 0.1;
-			this.directions[track] = 1;
-			this.update(track);
+			this.restart(reset.dataset.reset === "1" ? 1 : 0);
 		});
 		for (const item of this.ui.querySelectorAll<HTMLElement>(
 			"[data-profile-file]",
 		)) {
 			const activate = () => {
-				if (item.getAttribute("aria-disabled") !== "true")
-					void this.profileFileAction(
-						item.dataset.profileFile as "load" | "save" | "save-as",
-					);
+				if (item.getAttribute("aria-disabled") === "true") return;
+				switch (item.dataset.profileFile) {
+					case "load":
+						void this.loadFile();
+						break;
+					case "save":
+						void this.save();
+						break;
+					case "save-as":
+						void this.saveAs();
+						break;
+				}
 			};
 			item.addEventListener("click", activate);
 			item.addEventListener("keydown", (event) => {
@@ -510,7 +506,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 	protected disconnectedCallback(): void {
 		this.stopLoading();
 		this.source.disconnect();
-		this.finish();
+		this.endMovement();
 	}
 	private board(track: number, label: string): string {
 		return `<p class="tp-slope-speed-note" data-speed-note="${track}"></p>
@@ -638,8 +634,10 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 		this.moving[track] = false;
 		this.update(track);
 	}
-	private travel(track: number, effort: number): void {
-		if (!effort) return;
+	/** Moves a route point by signed effort, accounting for the local slope. */
+	movePoint(track: number, effort: number): void {
+		if ((track !== 0 && track !== 1) || !Number.isFinite(effort) || !effort)
+			return;
 		const previous = this.positions[track] ?? 0.1;
 		this.directions[track] = Math.sign(effort);
 		this.positions[track] = advance(
@@ -654,7 +652,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 	}
 	private key = (event: KeyboardEvent): void => {
 		if (event.key === "Escape") {
-			this.finish();
+			this.endMovement();
 			return;
 		}
 		const point = (event.target as Element).closest<HTMLElement>(
@@ -669,7 +667,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 		)
 			return;
 		event.preventDefault();
-		this.travel(
+		this.movePoint(
 			Number(point.dataset.track),
 			event.key === "ArrowRight" ? 0.01 : -0.01,
 		);
@@ -694,7 +692,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 		if (!drag || drag.id !== event.pointerId) return;
 		const width = drag.target.parentElement?.getBoundingClientRect().width ?? 0;
 		if (width > 0)
-			this.travel(
+			this.movePoint(
 				drag.track,
 				(event.clientX - drag.x) /
 					(width *
@@ -703,9 +701,10 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 		drag.x = event.clientX;
 	};
 	private end = (event: PointerEvent): void => {
-		if (this.drag?.id === event.pointerId) this.finish();
+		if (this.drag?.id === event.pointerId) this.endMovement();
 	};
-	private finish(): void {
+	/** Ends point movement and releases any captured pointer. */
+	endMovement(): void {
 		this.stopSpeed(0);
 		this.stopSpeed(1);
 		const drag = this.drag;
@@ -714,6 +713,21 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 			drag.target.releasePointerCapture(drag.id);
 	}
 
+	/** Selects a cycling stage by zero-based index and restarts its point. */
+	selectProfile(index: number): void {
+		if (!this.available[index] || !Number.isInteger(index)) return;
+		this.drafts[this.profile] =
+			this.ui?.querySelector("tp-code-editor")?.getValue() ?? "";
+		this.endMovement();
+		this.profile = index;
+		const radio = this.ui?.querySelector("tp-radio-list");
+		if (radio && radio.value !== String(index + 1))
+			radio.value = String(index + 1);
+		this.positions[1] = 0.1;
+		this.directions[1] = 1;
+		this.render();
+		this.syncEditor();
+	}
 	/** Shows or hides distance and elevation grid lines. */
 	toggleGrid(): void {
 		this.gridVisible = !this.gridVisible;
@@ -743,7 +757,7 @@ ${p.points.map((point) => `      ${JSON.stringify(point)}`).join(",\n")}
 
 	/** Restarts the selected cyclist from its initial position. */
 	restart(track: 0 | 1): void {
-		this.finish();
+		this.endMovement();
 		this.positions[track] = 0.1;
 		this.directions[track] = 1;
 		this.update(track);

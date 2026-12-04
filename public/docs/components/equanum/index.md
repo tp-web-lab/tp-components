@@ -35,7 +35,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-equanum>`** element.
+
+  ```html
+  <tp-equanum ref="energy" number="2.1">
+    <tp-math displaystyle value="E = mc^2"></tp-math>
+  </tp-equanum>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -87,6 +93,49 @@ Set `target="#formula-id"` to associate the definition with an existing equation
 ### Native LaTeX conversion
 
 Simple wrappers export as `equation` with `tag` and `label`; references export as `ref` or `eqref`. TP LaTeX's equation groups retain their native environment, row tags and labels. Markdown, AsciiDoc and reStructuredText retain the preview association through TP custom elements because their native mathematical notation does not describe this interaction. Unsupported rich wrappers, AsciiMath and unresolved targets retain their custom-element form.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-equanum`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

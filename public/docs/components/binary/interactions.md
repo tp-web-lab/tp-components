@@ -19,6 +19,9 @@ The header shows the game icon and name on the left. Rounded controls appear on 
 | :tp-icon:{name="palette-swatch"} Color | Changes the brand color of this game only. |
 | :tp-icon:{name="sun"} :tp-icon:{name="moon"} Theme | Changes the light, dark or automatic theme of this game only. |
 | :tp-icon:{name="fullscreen"} :tp-icon:{name="fullscreen-exit"} Fullscreen | Enters or leaves fullscreen for this game. |
+| Create | Generates a new 6×6, 8×8, 10×10 or 12×12 puzzle. |
+| Player | Choose Prolog to follow the solution below the grid. Step forward or back, return to the beginning, or play and pause at 0.8× to 16×. Choose User to play the puzzle yourself. |
+| Game / Note | Switches between entering digits and toggling 0 and 1 as pencil marks. |
 | Click an editable cell | Selects the cell to enter a value. Fixed clues cannot be changed. |
 
 #### Keyboard interactions

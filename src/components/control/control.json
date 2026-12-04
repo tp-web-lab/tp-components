@@ -45,6 +45,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "selectControllers(value: string): void",
       "inherited": false,
       "description": "Selects a comma-separated list of controller names and emits tp-control-change. An empty string hides all controllers."

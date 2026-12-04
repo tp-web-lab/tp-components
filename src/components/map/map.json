@@ -104,6 +104,11 @@
       "description": "Requests geolocation only following an explicit user action; stale replies are ignored."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "zoomIn(): void",
       "inherited": false,
       "description": "Increases the map zoom by one step."

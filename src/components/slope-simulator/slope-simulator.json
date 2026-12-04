@@ -36,6 +36,11 @@
       "description": "Applies the profile currently edited."
     },
     {
+      "name": "endMovement(): void",
+      "inherited": false,
+      "description": "Ends point movement and releases any captured pointer."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -46,9 +51,19 @@
       "description": "Opens a file chooser and loads the selected source. Requires a user gesture in browsers that restrict file dialogs."
     },
     {
+      "name": "movePoint(track: number, effort: number): void",
+      "inherited": false,
+      "description": "Moves a route point by signed effort, accounting for the local slope."
+    },
+    {
       "name": "openFiles(): void",
       "inherited": false,
       "description": "Opens or closes the profile file menu."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "resetSource(): void",
@@ -69,6 +84,11 @@
       "name": "saveAs(): Promise<void>",
       "inherited": false,
       "description": "Asks for a destination and saves the current source. Requires a user gesture in browsers that restrict file dialogs."
+    },
+    {
+      "name": "selectProfile(index: number): void",
+      "inherited": false,
+      "description": "Selects a cycling stage by zero-based index and restarts its point."
     },
     {
       "name": "setProfiles(data: TpSlopeProfiles | string): boolean",

@@ -165,7 +165,8 @@ type TpCodeEditorKeyboardAction =
 	| "toggle-gutters"
 	| "toggle-line-numbers"
 	| "toggle-command-palette"
-	| "toggle-toolbar";
+	| "toggle-toolbar"
+	| "toggle-editor-panel";
 
 export interface TpSqlTableSchema {
 	name: string;
@@ -1927,8 +1928,12 @@ export class TpCodeEditor extends TpRenderable {
 				this.toggleKeyboardDropdown();
 				return;
 
+			case "toggle-editor-panel":
+				this.toggleEditorPanel();
+				return;
+
 			case "toggle-toolbar":
-				this.toolbar = !this.toolbar;
+				await this.toggleToolbar();
 				return;
 
 			default:
@@ -1951,27 +1956,21 @@ export class TpCodeEditor extends TpRenderable {
 		event.stopPropagation();
 		if (event.repeat) return;
 		if (event.key === "F1") {
-			const restoreFocus = this.toolbar && !this.editor?.hasFocus;
-			this.toolbar = !this.toolbar;
-			if (restoreFocus) this.focus();
+			void this.toggleToolbar();
 		} else {
-			this.toggleEditorVisibility();
+			this.toggleEditorPanel();
 		}
 	};
 
-	private toggleEditorVisibility(): void {
-		if (!this.toolbar || !this.container || !this.editor) return;
-		this.container.hidden = !this.container.hidden;
-		this.scheduleSyncHeight();
-		this.keyboardDropdownEl?.hide();
-		if (this.container.hidden) {
-			this.querySelector<HTMLElement>(
-				'tp-icon-button[name="keyboard-f2"] button',
-			)?.focus();
-		} else {
-			this.editor.requestMeasure();
-			this.focus();
-		}
+	private createToolbarToggle(): HTMLElement {
+		const toggle = document.createElement("tp-icon-button");
+		toggle.setAttribute("name", "keyboard-f1");
+		toggle.setAttribute("library", "tp");
+		toggle.setAttribute("size", "xs");
+		toggle.setAttribute("label", "Toggle toolbar");
+		toggle.title = "Toggle toolbar (F1)";
+		toggle.addEventListener("click", () => void this.toggleToolbar());
+		return toggle;
 	}
 
 	private readonly handleKeyboardDropdownClick = (event: Event): void => {
@@ -2291,15 +2290,15 @@ export class TpCodeEditor extends TpRenderable {
 			indentWithTab,
 			{
 				key: "Mod-Alt-ArrowDown",
-				run: (view) => {
-					foldCode(view);
+				run: () => {
+					void this.foldCode();
 					return true;
 				},
 			},
 			{
 				key: "Mod-Alt-ArrowUp",
-				run: (view) => {
-					unfoldCode(view);
+				run: () => {
+					void this.unfoldCode();
 					return true;
 				},
 			},
@@ -2319,29 +2318,29 @@ export class TpCodeEditor extends TpRenderable {
 			},
 			{
 				key: "Mod-Alt-f",
-				run: (view) => {
-					openSearchPanel(view);
+				run: () => {
+					void this.openSearch();
 					return true;
 				},
 			},
 			{
 				key: "Mod-g",
-				run: (view) => {
-					gotoLine(view);
+				run: () => {
+					void this.goToLine();
 					return true;
 				},
 			},
 			{
 				key: "Mod-Alt-c",
-				run: (view) => {
-					toggleLineComment(view);
+				run: () => {
+					void this.toggleLineComment();
 					return true;
 				},
 			},
 			{
 				key: "Mod-Alt-b",
-				run: (view) => {
-					toggleBlockComment(view);
+				run: () => {
+					void this.toggleBlockComment();
 					return true;
 				},
 			},
@@ -2684,8 +2683,8 @@ export class TpCodeEditor extends TpRenderable {
 			toggle.setAttribute("size", "xs");
 			toggle.setAttribute("label", "Show or hide editor");
 			toggle.setAttribute("title", "Show or hide editor (F2)");
-			toggle.addEventListener("click", () => this.toggleEditorVisibility());
-			save.before(toggle);
+			toggle.addEventListener("click", () => this.toggleEditorPanel());
+			save.before(this.createToolbarToggle(), toggle);
 		}
 
 		let copy = panel.querySelector("tp-copy-code[data-tp-code-editor-copy]");
@@ -2885,7 +2884,10 @@ export class TpCodeEditor extends TpRenderable {
         </li>
 
         <li data-tp-code-editor-keyboard-action="toggle-toolbar">
-          <span>Toggle toolbar</span>
+          <span>Toggle toolbar</span><kbd>F1</kbd>
+        </li>
+        <li data-tp-code-editor-keyboard-action="toggle-editor-panel">
+          <span>Toggle editor panel</span><kbd>F2</kbd>
         </li>
 
       </ul>
@@ -3066,6 +3068,21 @@ export class TpCodeEditor extends TpRenderable {
 			container.setAttribute("data-tp-code-editor", "");
 			this.append(container);
 			this.container = container;
+		}
+
+		if (
+			!this.container.querySelector(
+				":scope > [data-tp-code-editor-hover-actions]",
+			)
+		) {
+			const actions = document.createElement("div");
+			actions.setAttribute("data-tp-code-editor-hover-actions", "");
+
+			const copy = document.createElement("tp-copy-code");
+			copy.setAttribute("size", "xs");
+			copy.forElement = this;
+			actions.append(this.createToolbarToggle(), copy);
+			this.container.append(actions);
 		}
 
 		if (existingPanelContainer instanceof HTMLDivElement) {
@@ -3286,7 +3303,27 @@ export class TpCodeEditor extends TpRenderable {
 
 	/** Runs the toggle toolbar editor command, retaining its readonly and selection behavior. */
 	async toggleToolbar(): Promise<void> {
-		await this.runKeyboardAction("toggle-toolbar");
+		if (!this.editor || this.container?.hidden) return;
+		const restoreFocus = this.toolbar && !this.editor.hasFocus;
+		this.toolbar = !this.toolbar;
+		if (restoreFocus) this.focus();
+	}
+
+	/** Shows or hides the editor panel while the toolbar is visible. Pass false to preserve focus during initialization. */
+	public toggleEditorPanel(moveFocus = true): void {
+		if (!this.toolbar || !this.container || !this.editor) return;
+		this.container.hidden = !this.container.hidden;
+		this.scheduleSyncHeight();
+		this.keyboardDropdownEl?.hide();
+		if (this.container.hidden) {
+			if (moveFocus)
+				this.querySelector<HTMLElement>(
+					'tp-icon-button[name="keyboard-f2"] button',
+				)?.focus();
+		} else {
+			this.editor.requestMeasure();
+			if (moveFocus) this.focus();
+		}
 	}
 }
 

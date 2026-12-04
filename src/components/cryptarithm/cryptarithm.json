@@ -41,6 +41,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "redo(): void",
       "inherited": false,
       "description": "Restores the next grid state and updates the controls."
@@ -59,6 +64,16 @@
       "name": "revealSolution(): void",
       "inherited": false,
       "description": "Applies the show solution assistance action and updates the grid status."
+    },
+    {
+      "name": "selectLetter(letter: string): void",
+      "inherited": false,
+      "description": "Focuses the digit input for a puzzle letter."
+    },
+    {
+      "name": "setAssignment(letter: string, value: string): boolean",
+      "inherited": false,
+      "description": "Assigns a digit to an editable letter, or clears it with an empty value."
     },
     {
       "name": "showIncorrect(): void",

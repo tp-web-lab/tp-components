@@ -101,6 +101,49 @@ For editing an expression, use [tp-mathfield](../mathfield/index.md). This compo
 
 Set `value`, `mode`, `displaystyle`, `label` or `src` to update the formula. Listen for `tp-math-rendered` after a successful nonempty render, or `tp-math-error` for a loading or rendering failure. Updates are asynchronous and consecutive attribute changes are grouped into one render.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-math`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

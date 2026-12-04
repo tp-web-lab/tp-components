@@ -1,7 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { gameHelp } from "../../utilities/game-header-test-helpers.js";
 import "./yakazu.js";
 import { TpYakazu } from "./yakazu.js";
+import * as prolog from "./yakazu-prolog.js";
 
 afterEach(() => document.body.replaceChildren());
 
@@ -18,11 +19,20 @@ const rows = [
 ];
 
 describe("<tp-yakazu>", () => {
-	it("is registered and reports an empty puzzle", () => {
+	it("creates a basic puzzle when no rows are supplied", async () => {
+		const generate = vi
+			.spyOn(prolog, "generateYakazu")
+			.mockResolvedValueOnce({ level: "basic", puzzle: rows.join("\n") });
 		const element = document.createElement("tp-yakazu");
 		document.body.append(element);
 		expect(element).toBeInstanceOf(TpYakazu);
-		expect(element.textContent).toContain("Empty yakazu puzzle");
+		await vi.waitFor(() =>
+			expect(element.textContent).toContain("Create: Basic"),
+		);
+		expect(generate).toHaveBeenCalledWith("basic", undefined);
+		generate.mockRestore();
+		expect(element.querySelectorAll(".tp-yakazu-cell")).toHaveLength(81);
+		expect(element.querySelector(".tp-yakazu-playback")).toBeNull();
 	});
 
 	it("renders a data-authored grid with labelled controls", () => {
@@ -37,20 +47,20 @@ describe("<tp-yakazu>", () => {
 		).toBe("Help");
 	});
 
-	it("keeps the entry button functional when switching Game/Note styles", () => {
+	it("keeps the brand variant when switching between Game and Note", () => {
 		const element = document.createElement("tp-yakazu");
 		element.dataset.yakazuPuzzle = rows.join("\n");
 		document.body.append(element);
 		const mode = element.querySelector<HTMLElement>("tp-button.tp-yakazu-mode");
 		const button = mode?.querySelector("button");
 		expect(button).toBeTruthy();
-		for (const [label, variant, pressed] of [
-			["Game", "neutral", "false"],
-			["Note", "brand", "true"],
-			["Game", "neutral", "false"],
+		for (const [label, pressed] of [
+			["Game", "false"],
+			["Note", "true"],
+			["Game", "false"],
 		]) {
 			expect(mode?.getAttribute("size")).toBe("s");
-			expect(mode?.getAttribute("variant")).toBe(variant);
+			expect(mode?.getAttribute("variant")).toBe("brand");
 			expect(mode?.querySelector("[data-entry-mode-label]")?.textContent).toBe(
 				label,
 			);
@@ -99,6 +109,9 @@ describe("<tp-yakazu>", () => {
 		]) {
 			gameHelp(element, action);
 		}
+		expect(element.querySelector(".tp-yakazu-status")?.textContent).toContain(
+			"Solved",
+		);
 		const mode = element.querySelector<HTMLButtonElement>(".tp-yakazu-mode");
 		expect(
 			mode?.dispatchEvent(new MouseEvent("mousedown", { cancelable: true })),
@@ -117,7 +130,7 @@ describe("<tp-yakazu>", () => {
 			const element = document.createElement("tp-yakazu");
 			element.dataset.yakazuPuzzle = rows.join("\n");
 			document.body.append(element);
-			const internal = element as HTMLElement & {
+			const internal = element as unknown as {
 				engine: unknown;
 				updateStatus(): void;
 			};

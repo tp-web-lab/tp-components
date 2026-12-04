@@ -33,7 +33,14 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-sidebar>`** element.
+
+  ```html
+  <tp-sidebar side-width="12rem" gap="1rem">
+    <tp-box><h3>Navigation</h3><p>Overview</p><p>Examples</p></tp-box>
+    <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>
+  </tp-sidebar>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -93,6 +100,49 @@ Without `right-sidebar`, place the sidebar first and the main content second. Wi
 ```html
 <tp-sidebar></tp-sidebar>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-sidebar`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

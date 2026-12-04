@@ -1,0 +1,16 @@
+{
+  "name": "tp-ocaml-notebook — Basic usage",
+  "entry": "/main.ts",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ts",
+      "language": "typescript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-ocaml-notebook>\n  <script type=\"tp/markdown\"># OCaml functions\n\nRun all cells in order. The second cell uses the function defined by the first.</script>\n  <script type=\"tp/ocaml\" filename=\"functions.ml\" query=\"square 3;;\">\n    let square x = x * x;;\n  </script>\n  <script type=\"tp/markdown\">## Use the function\n\nThis cell uses the definition from the preceding cell.</script>\n  <script type=\"tp/ocaml\" filename=\"example.ml\" query=\"square 7;;\">\n  </script>\n</tp-ocaml-notebook>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
+    }
+  ]
+}

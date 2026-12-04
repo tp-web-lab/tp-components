@@ -63,6 +63,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "selectMode(mode: TpDirType): void",
       "inherited": false,
       "description": "Applies the chosen mode and closes its menu, unless the controller is disabled."

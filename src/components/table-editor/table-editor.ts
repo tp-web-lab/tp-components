@@ -1202,12 +1202,8 @@ export class TpTableEditor extends TpRenderable {
 		this.append(menu);
 		this.cellMenu = menu;
 	}
-	private openCellMenu(
-		row: number,
-		column: number,
-		x: number,
-		y: number,
-	): void {
+	/** Opens the context menu for a cell at the given viewport coordinates. */
+	public openCellMenu(row: number, column: number, x: number, y: number): void {
 		if (this.readonly || !this.cellMenu) return;
 		const range = this.mergeRange();
 		if (
@@ -1961,34 +1957,16 @@ export class TpTableEditor extends TpRenderable {
 						)
 					) {
 						event.preventDefault();
-						const end = this.selectionEnd ?? { row: r, column: c };
-						this.selectionEnd = {
-							row: Math.max(
-								0,
-								Math.min(
-									this.rows - 1,
-									end.row +
-										(event.key === "ArrowDown"
-											? 1
-											: event.key === "ArrowUp"
-												? -1
-												: 0),
-								),
-							),
-							column: Math.max(
-								0,
-								Math.min(
-									this.columns - 1,
-									end.column +
-										(event.key === "ArrowRight"
-											? 1
-											: event.key === "ArrowLeft"
-												? -1
-												: 0),
-								),
-							),
-						};
-						this.refresh();
+						this.extendSelection(
+							event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0,
+							event.key === "ArrowRight"
+								? 1
+								: event.key === "ArrowLeft"
+									? -1
+									: 0,
+							r,
+							c,
+						);
 						return;
 					}
 					if (
@@ -2012,13 +1990,29 @@ export class TpTableEditor extends TpRenderable {
 		this.surface.replaceChildren(table);
 		this.installColumnResize(table);
 	}
-	private installColumnResize(table: HTMLTableElement): void {
+	/** Extends the current selection by the given row and column offsets. */
+	extendSelection(
+		vertical: number,
+		horizontal: number,
+		row = this.row,
+		column = this.column,
+	): void {
+		if (
+			this.readonly ||
+			!Number.isInteger(vertical) ||
+			!Number.isInteger(horizontal)
+		)
+			return;
+		const end = this.selectionEnd ?? { row, column };
+		this.selectionEnd = {
+			row: Math.max(0, Math.min(this.rows - 1, end.row + vertical)),
+			column: Math.max(0, Math.min(this.columns - 1, end.column + horizontal)),
+		};
+		this.refresh();
+	}
+	private columnWidths(table: HTMLTableElement): number[] {
 		const cells = Array.from(table.rows[0]?.cells ?? []);
-		const group = this.ownerDocument.createElement("colgroup");
-		for (let column = 0; column < this.columns; column++)
-			group.append(this.ownerDocument.createElement("col"));
-		table.insertBefore(group, table.tBodies[0] ?? null);
-		const widths = (): number[] =>
+		return (
 			this.data.columnWidths ??
 			Array.from({ length: this.columns }, (_, column) => {
 				const cell = cells.find(
@@ -2032,7 +2026,37 @@ export class TpTableEditor extends TpRenderable {
 						(cell?.getBoundingClientRect().width ?? 0) / (cell?.colSpan ?? 1),
 					) || 160,
 				);
-			});
+			})
+		);
+	}
+	/** Sets a column width in pixels and records the edit for undo. */
+	resizeColumn(column: number, width: number): void {
+		const table = this.surface?.querySelector("table");
+		if (
+			this.readonly ||
+			!table ||
+			!Number.isInteger(column) ||
+			column < 0 ||
+			column >= this.columns ||
+			!Number.isFinite(width)
+		)
+			return;
+		const widths = this.columnWidths(table);
+		const next = Math.max(128, Math.round(width));
+		if (next === widths[column]) return;
+		this.remember();
+		widths[column] = next;
+		this.data.columnWidths = widths;
+		this.refresh();
+		this.emitEdit();
+	}
+	private installColumnResize(table: HTMLTableElement): void {
+		const cells = Array.from(table.rows[0]?.cells ?? []);
+		const group = this.ownerDocument.createElement("colgroup");
+		for (let column = 0; column < this.columns; column++)
+			group.append(this.ownerDocument.createElement("col"));
+		table.insertBefore(group, table.tBodies[0] ?? null);
+		const widths = (): number[] => this.columnWidths(table);
 		const apply = (): void => {
 			if (!this.data.columnWidths) return;
 			for (const [column, width] of this.data.columnWidths.entries()) {
@@ -2105,24 +2129,17 @@ export class TpTableEditor extends TpRenderable {
 			handle.addEventListener("pointercancel", finish);
 			handle.addEventListener("lostpointercapture", finish);
 			handle.addEventListener("dblclick", () => {
-				if (resize(160)) {
-					this.refresh();
-					this.emitEdit();
-				}
+				this.resizeColumn(column, 160);
 			});
 			handle.addEventListener("keydown", (event) => {
 				if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 				event.preventDefault();
 				const direction = getComputedStyle(table).direction === "rtl" ? -1 : 1;
-				if (
-					resize(
-						(widths()[column] ?? 160) +
-							direction * (event.key === "ArrowRight" ? 8 : -8),
-					)
-				) {
-					this.refresh();
-					this.emitEdit();
-				}
+				this.resizeColumn(
+					column,
+					(widths()[column] ?? 160) +
+						direction * (event.key === "ArrowRight" ? 8 : -8),
+				);
 			});
 			cell.append(handle);
 		}

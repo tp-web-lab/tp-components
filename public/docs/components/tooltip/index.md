@@ -37,7 +37,12 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-tooltip>`** element.
+
+  ```html
+  <tp-button id="intro-tooltip-trigger">Hover or focus for help</tp-button>
+  <tp-tooltip anchor="#intro-tooltip-trigger">This help also appears when the trigger receives keyboard focus.</tp-tooltip>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -87,6 +92,49 @@ Use `<tp-tooltip>` as shown below.
 Move the pointer from the anchor into the tooltip to follow links, select text or scroll its content. A short closing delay lets the pointer cross the gap. The tooltip stays open while the pointer or keyboard focus remains in either the anchor or the tooltip, and closes after both leave. Press <kbd>Escape</kbd> to close it immediately.
 
 For long content, constrain its height and enable scrolling on the content container, for example `max-height: 20rem; overflow: auto`. Keep links keyboard accessible and place the tooltip after its anchor in document order.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-tooltip`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

@@ -36,7 +36,17 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-card>`** element.
+
+  ```html
+  <tp-card>
+    <dl>
+      <dt>header</dt><dd>Workshop</dd>
+      <dt>main</dt><dd><p>Bring your laptop.</p></dd>
+      <dt>footer</dt><dd>Room 2</dd>
+    </dl>
+  </tp-card>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -118,6 +128,49 @@ The card dimensions can also be set explicitly. The header and footer retain the
   </dl>
 </tp-card>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-card`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

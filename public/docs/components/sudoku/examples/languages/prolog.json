@@ -1,0 +1,22 @@
+{
+  "name": "Display the Basic usage Sudoku",
+  "entry": "/main.pl",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"board\" style=\"min-block-size: 1em\">Loading Sudoku…</main>\n<script>\n  // Load the documentation site's TP components in this preview as well.\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.pl",
+      "language": "prolog",
+      "content": ":- use_module(library(wasm)).\n\nshow_sudoku :-\n    Board := document.createElement(\"tp-sudoku\"),\n    atomics_to_string([\n        \"36!518927!4!\",\n        \"18472!36!59\",\n        \"729!65!43!18\",\n        \"93281!7546!\",\n        \"5!4!1936827!\",\n        \"876245!9!31\",\n        \"2!1!7368!495!\",\n        \"4!98!57!2163\",\n        \"6534!9!1782\"\n    ], \"\\n\", Puzzle),\n    _ := Board.setAttribute(\"puzzle\", Puzzle),\n    Host := document.getElementById(\"board\"),\n    _ := Host.replaceChildren(Board).\n"
+    },
+    {
+      "path": "/query.pl",
+      "language": "prolog",
+      "content": "show_sudoku."
+    }
+  ],
+  "query": "/query.pl"
+}

@@ -45,9 +45,34 @@
       "description": "Applies the clear incorrect assistance action and updates the grid status."
     },
     {
+      "name": "clearSelection(): void",
+      "inherited": false,
+      "description": "Clears the active clue and cell highlights."
+    },
+    {
+      "name": "enterLetter(row: number, col: number, value: string): void",
+      "inherited": false,
+      "description": "Enters a value at zero-based grid coordinates using the current entry mode."
+    },
+    {
+      "name": "eraseCell(row: number, col: number, backward = false): void",
+      "inherited": false,
+      "description": "Erases a cell according to the active editing mode."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
+    },
+    {
+      "name": "moveFocus(row: number, col: number, rowStep: number, colStep: number): void",
+      "inherited": false,
+      "description": "Moves focus to the next editable square in the given cardinal direction."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "redo(): void",
@@ -75,6 +100,11 @@
       "description": "Applies the show word assistance action and updates the grid status."
     },
     {
+      "name": "selectCell(row: number, col: number): void",
+      "inherited": false,
+      "description": "Focuses a crossword cell by its zero-based row and column."
+    },
+    {
       "name": "showIncorrect(): void",
       "inherited": false,
       "description": "Applies the show incorrect assistance action and updates the grid status."
@@ -88,6 +118,11 @@
       "name": "toggleHelp(): void",
       "inherited": false,
       "description": "Opens or closes the game assistance menu."
+    },
+    {
+      "name": "toggleOrientation(): void",
+      "inherited": false,
+      "description": "Switches between across and down entry and restores grid focus."
     },
     {
       "name": "undo(): void",

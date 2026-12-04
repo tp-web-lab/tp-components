@@ -376,7 +376,7 @@ export class TpDrawer extends TpOverlayElement {
 						: current +
 							(event.key === "ArrowRight" ? step : -step) *
 								this.resizeDirection();
-			this.setResizedWidth(next);
+			this.resizeTo(next);
 		});
 		this.resizeHandle = handle;
 		this.append(handle);
@@ -398,7 +398,8 @@ export class TpDrawer extends TpOverlayElement {
 	}
 
 	/** Applies a bounded width while keeping the public attribute synchronized. */
-	private setResizedWidth(width: number): void {
+	public resizeTo(width: number): void {
+		if (!Number.isFinite(width)) return;
 		const maximum = this.maximumWidth();
 		this.width = `${Math.round(Math.min(maximum, Math.max(Math.min(160, maximum), width)))}px`;
 		this.updateResizeAria();
@@ -445,7 +446,7 @@ export class TpDrawer extends TpOverlayElement {
 			"pointermove",
 			(move) => {
 				if (move.pointerId === event.pointerId)
-					this.setResizedWidth(width + (move.clientX - start) * direction);
+					this.resizeTo(width + (move.clientX - start) * direction);
 			},
 			{ signal: controller.signal },
 		);

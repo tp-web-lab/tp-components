@@ -32,7 +32,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-box>`** element.
+
+  ```html
+  <tp-box>
+    <p>The workshop starts at <strong>9 a.m.</strong></p>
+  </tp-box>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -75,6 +81,49 @@ To border a fragment of HTML, simply wrap it in the `<tp-box>` element.
   <p>Here is a paragraph enclosed within the <code>tp-box</code> element.</p>
 </tp-box>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-box`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

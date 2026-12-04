@@ -1,0 +1,1 @@
+../../../src/components/mastermind/mastermind.pl

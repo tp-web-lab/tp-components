@@ -438,7 +438,13 @@ export {
 } from "./components/sql-playground/sql-playground.js";
 export { TpSqlViewer } from "./components/sql-viewer/sql-viewer.js";
 export { TpStack } from "./components/stack/stack.js";
-export { readSudokuClues, showSudokuBoard, sudokuExamples, type SudokuGrid, TpSudoku } from "./components/sudoku/sudoku.js";
+export {
+	readSudokuClues,
+	type SudokuGrid,
+	showSudokuBoard,
+	sudokuExamples,
+	TpSudoku,
+} from "./components/sudoku/sudoku.js";
 export { TpSuguru } from "./components/suguru/suguru.js";
 export { TpSwitcher } from "./components/switcher/switcher.js";
 export {
@@ -490,7 +496,12 @@ export { TpTypescriptViewer } from "./components/typescript-viewer/typescript-vi
 export { TpTypescriptViewerQuestion } from "./components/typescript-viewer-question/typescript-viewer-question.js";
 export { TpTypewriting } from "./components/typewriting/typewriting.js";
 export { TpXYPlot, type TpXYPlotData } from "./components/xy-plot/xy-plot.js";
-export { TpYakazu } from "./components/yakazu/yakazu.js";
+export {
+	TpYakazu,
+	type YakazuEvaluation,
+	type YakazuGrid,
+	type YakazuLevel,
+} from "./components/yakazu/yakazu.js";
 
 console.log("tp-lib loaded");
 

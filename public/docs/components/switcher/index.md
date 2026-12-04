@@ -36,7 +36,17 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-switcher>`** element.
+
+  ```html
+  <tp-switcher threshold="35rem" gap="1rem">
+    <tp-box>1. Plan the content.</tp-box>
+    <tp-box>2. Write a draft.</tp-box>
+    <tp-box>3. Review the text.</tp-box>
+    <tp-box>4. Add illustrations.</tp-box>
+    <tp-box>5. Publish the result.</tp-box>
+  </tp-switcher>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -91,6 +101,49 @@ The default gap is `1rem`, and the default width threshold is `30rem`. Below thi
 ```html
 <tp-switcher></tp-switcher>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-switcher`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

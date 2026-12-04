@@ -270,6 +270,11 @@ export class TpAccordion extends TpRenderable {
 		this.dlEl.setAttribute("role", "presentation");
 	}
 
+	/** Moves focus to the header at the given zero-based section index. */
+	public focusHeader(index: number): void {
+		this.getSummaries()[index]?.focus();
+	}
+
 	/**
 	 * Returns direct `<dt>` children from the source `<dl>`.
 	 *
@@ -390,10 +395,7 @@ export class TpAccordion extends TpRenderable {
 		}
 
 		if (next !== index) {
-			const nextSummary = summaries[next];
-			if (nextSummary !== undefined) {
-				nextSummary.focus();
-			}
+			this.focusHeader(next);
 
 			event.preventDefault();
 			return;

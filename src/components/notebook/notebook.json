@@ -122,6 +122,11 @@
       "description": "Runs the up notebook action on the selected cell or notebook, respecting readonly mode."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "reset(): Promise<void>",
       "inherited": false,
       "description": "Runs the reset notebook action on the selected cell or notebook, respecting readonly mode."
@@ -135,6 +140,11 @@
       "name": "saveNotebook(saveAs: boolean): Promise<void>",
       "inherited": false,
       "description": "Saves the notebook; true requests a new destination."
+    },
+    {
+      "name": "selectCell(index: number): void",
+      "inherited": false,
+      "description": "Selects a notebook cell by zero-based index and updates its available commands."
     },
     {
       "name": "toggleEditorToolbar(): Promise<void>",

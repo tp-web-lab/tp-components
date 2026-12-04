@@ -452,8 +452,7 @@ export class TpDropdown extends TpOverlayElement {
 
 			item.onclick = () => {
 				if (submenu !== null) {
-					const expanded = item.getAttribute("aria-expanded") === "true";
-					item.setAttribute("aria-expanded", String(!expanded));
+					this.toggleSubmenu(item);
 					return;
 				}
 
@@ -491,8 +490,7 @@ export class TpDropdown extends TpOverlayElement {
 		if (event.key === "ArrowRight") {
 			const submenu = this.getSubmenu(item);
 			if (submenu !== null) {
-				item.setAttribute("aria-expanded", "true");
-				this.focusItem(this.getDirectMenuItems(submenu)[0]);
+				this.toggleSubmenu(item, true, true);
 			}
 			event.preventDefault();
 			return;
@@ -501,7 +499,7 @@ export class TpDropdown extends TpOverlayElement {
 		if (event.key === "ArrowLeft") {
 			const parentItem = item.parentElement?.closest("li");
 			if (parentItem instanceof HTMLLIElement) {
-				parentItem.setAttribute("aria-expanded", "false");
+				this.toggleSubmenu(parentItem, false, false);
 				this.focusItem(parentItem);
 			}
 			event.preventDefault();
@@ -524,12 +522,7 @@ export class TpDropdown extends TpOverlayElement {
 			const submenu = this.getSubmenu(item);
 
 			if (submenu !== null) {
-				const expanded = item.getAttribute("aria-expanded") === "true";
-				item.setAttribute("aria-expanded", String(!expanded));
-
-				if (!expanded) {
-					this.focusItem(this.getDirectMenuItems(submenu)[0]);
-				}
+				this.toggleSubmenu(item, true);
 			} else {
 				this.hide();
 			}
@@ -544,8 +537,26 @@ export class TpDropdown extends TpOverlayElement {
 		}
 	}
 
-	private focusItem(item: HTMLLIElement | undefined): void {
-		if (item === undefined) {
+	/** Opens or closes a submenu and optionally focuses its first child. */
+	toggleSubmenu(
+		item: HTMLLIElement,
+		focusChild = false,
+		expanded = item.getAttribute("aria-expanded") !== "true",
+	): void {
+		const submenu = this.getSubmenu(item);
+		if (
+			!submenu ||
+			item.closest("tp-dropdown") !== this ||
+			item.getAttribute("aria-disabled") === "true"
+		)
+			return;
+		item.setAttribute("aria-expanded", String(expanded));
+		if (expanded && focusChild)
+			this.focusItem(this.getDirectMenuItems(submenu)[0]);
+	}
+	/** Focuses a menu item and updates the roving tab stop. */
+	focusItem(item: HTMLLIElement | undefined): void {
+		if (!item || item.closest("tp-dropdown") !== this) {
 			return;
 		}
 

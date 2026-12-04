@@ -664,17 +664,16 @@ export class TpTangram extends TpRenderable {
 				this.redo();
 				break;
 			case "left":
-				this.place(p.id, p.x, p.y, p.angle - 45);
+				this.rotateLeft();
 				break;
 			case "right":
-				this.place(p.id, p.x, p.y, p.angle + 45);
+				this.rotateRight();
 				break;
 			case "flip":
-				if (p.id === "parallelogram")
-					this.place(p.id, p.x, p.y, p.angle, !p.flipped);
+				this.flipSelected();
 				break;
 			case "help":
-				this.ui?.querySelector<TpDropdown>("tp-dropdown")?.toggle();
+				this.toggleHelp();
 				break;
 			case "reset":
 				this.reset();
@@ -683,6 +682,21 @@ export class TpTangram extends TpRenderable {
 				void this.fullscreen();
 		}
 	};
+	/** Cancels a drag and dismisses the selected piece controls. */
+	cancelInteraction(): void {
+		this.cancel();
+		this.dismissSelectionTools();
+	}
+	/** Moves a piece by the given horizontal and vertical offsets in board units. */
+	movePieceBy(id: string, dx: number, dy: number): void {
+		const p = this.state.find((piece) => piece.id === id);
+		if (!p || this.showing || !Number.isFinite(dx) || !Number.isFinite(dy))
+			return;
+		const x = p.x + dx,
+			y = p.y + dy;
+		this.cancel();
+		this.place(p.id, x, y, p.angle, p.flipped);
+	}
 	private key = (event: KeyboardEvent): void => {
 		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
 			event.preventDefault();
@@ -690,8 +704,7 @@ export class TpTangram extends TpRenderable {
 			return;
 		}
 		if (event.key === "Escape") {
-			this.cancel();
-			this.dismissSelectionTools();
+			this.cancelInteraction();
 			return;
 		}
 		const id = (event.target as Element).getAttribute("data-piece");
@@ -699,35 +712,33 @@ export class TpTangram extends TpRenderable {
 		if (this.showing || !p || event.ctrlKey || event.metaKey || event.altKey)
 			return;
 		const step = event.shiftKey ? 0.5 : 0.05;
-		let { x, y, angle, flipped } = p;
 		switch (event.key) {
 			case "ArrowLeft":
-				x -= step;
+				this.movePieceBy(p.id, -step, 0);
 				break;
 			case "ArrowRight":
-				x += step;
+				this.movePieceBy(p.id, step, 0);
 				break;
 			case "ArrowUp":
-				y -= step;
+				this.movePieceBy(p.id, 0, -step);
 				break;
 			case "ArrowDown":
-				y += step;
+				this.movePieceBy(p.id, 0, step);
 				break;
 			case "r":
 			case "R":
-				angle += event.shiftKey ? -45 : 45;
+				if (event.shiftKey) this.rotateLeft(p.id);
+				else this.rotateRight(p.id);
 				break;
 			case "f":
 			case "F":
 				if (p.id !== "parallelogram") return;
-				flipped = !flipped;
+				this.flipSelected(p.id);
 				break;
 			default:
 				return;
 		}
 		event.preventDefault();
-		this.cancel();
-		this.place(p.id, x, y, angle, flipped);
 	};
 	private position(event: PointerEvent, svg: SVGSVGElement): Point | null {
 		const matrix = svg.getScreenCTM();
@@ -826,23 +837,26 @@ export class TpTangram extends TpRenderable {
 	}
 
 	/** Rotates the selected piece counterclockwise by 45 degrees. */
-	rotateLeft(): void {
+	rotateLeft(id = this.selected): void {
+		if (this.showing) return;
 		this.cancel();
-		const p = this.state.find((p) => p.id === this.selected);
+		const p = this.state.find((p) => p.id === id);
 		if (p) this.place(p.id, p.x, p.y, p.angle - 45);
 	}
 
 	/** Rotates the selected piece clockwise by 45 degrees. */
-	rotateRight(): void {
+	rotateRight(id = this.selected): void {
+		if (this.showing) return;
 		this.cancel();
-		const p = this.state.find((p) => p.id === this.selected);
+		const p = this.state.find((p) => p.id === id);
 		if (p) this.place(p.id, p.x, p.y, p.angle + 45);
 	}
 
 	/** Flips the selected parallelogram. Other pieces are unchanged. */
-	flipSelected(): void {
+	flipSelected(id = this.selected): void {
+		if (this.showing) return;
 		this.cancel();
-		const p = this.state.find((p) => p.id === this.selected);
+		const p = this.state.find((p) => p.id === id);
 		if (p?.id === "parallelogram")
 			this.place(p.id, p.x, p.y, p.angle, !p.flipped);
 	}

@@ -281,25 +281,41 @@ export class TpSuguru extends TpRenderable {
 		const direction = directions[event.key];
 		if (direction && this.puzzle) {
 			event.preventDefault();
-			const [dr, dc] = direction;
-			const { width, cells } = this.puzzle;
-			for (let step = 1; step <= (dr ? cells.length : width); step++) {
-				const row = (square.row + dr * step + cells.length) % cells.length;
-				const col = (square.col + dc * step + width) % width;
-				const next = this.fields[row * width + col];
-				if (next && !next.field.readOnly) {
-					next.field.focus();
-					return;
-				}
-			}
+			this.moveFocus(square.row, square.col, direction[0], direction[1]);
 		} else if (
 			event.key === "Backspace" ||
 			event.key === "Delete" ||
 			/^[1-5]$/.test(event.key)
 		) {
 			event.preventDefault();
-			this.enter(square, event.key.length === 1 ? event.key : "");
+			this.enterDigit(
+				square.row,
+				square.col,
+				event.key.length === 1 ? event.key : "",
+			);
 		}
+	}
+	/** Focuses the next editable square, wrapping along the chosen row or column. */
+	moveFocus(row: number, col: number, dr: number, dc: number): void {
+		if (!this.puzzle) return;
+		const { width, cells } = this.puzzle;
+		for (let step = 1; step <= (dr ? cells.length : width); step++) {
+			const nextRow = (row + dr * step + cells.length) % cells.length;
+			const nextCol = (col + dc * step + width) % width;
+			const next = this.fields[nextRow * width + nextCol];
+			if (next && !next.field.readOnly) {
+				next.field.focus();
+				return;
+			}
+		}
+	}
+	/** Enters a digit at zero-based row and column coordinates, or clears the cell with an empty string. */
+	public enterDigit(row: number, col: number, value: string): void {
+		const square = this.fields.find(
+			(cell) => cell.row === row && cell.col === col,
+		);
+		if (square && (value === "" || /^[1-5]$/.test(value)))
+			this.enter(square, value);
 	}
 	private enter(square: Square, value: string): void {
 		if (square.field.readOnly) return;

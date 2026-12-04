@@ -119,6 +119,49 @@ Inside any `tp-*-multi-slides`, notes dock above the mode menu. Mark that menu w
 
 The component identifies itself as the slide's notes automatically: no `data-slide-notes` or `details` wrapper is required. In `auto="notes"`, `[trigger=clic]` advances the presentation. Interacting with notes does not advance slides; leaving a slide stops its speech. Keep one note per slide. For several presentations on a page, give each presentation and its menu their own shared container.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-slide-note`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

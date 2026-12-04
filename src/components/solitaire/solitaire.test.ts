@@ -39,8 +39,16 @@ type TestSolitaire = HTMLElement & {
 	draw(): void;
 	moveSelectionToFoundation(pile: number): boolean;
 	moveSelectionToTableau(pile: number): boolean;
-	autoMoveToFoundation(element: HTMLElement): void;
-	handleCardClick(element: HTMLElement): void;
+	autoMoveToFoundation(
+		source: "tableau" | "waste" | "foundation",
+		pile: number,
+		index: number,
+	): void;
+	activateCard(
+		source: "tableau" | "waste" | "foundation",
+		pile: number,
+		index: number,
+	): void;
 	handleDrop(detail: { source: HTMLElement; target: HTMLElement | null }): void;
 	afterMove(): void;
 	canPlaceOnTableau(card: Card, target?: Card): boolean;
@@ -296,7 +304,7 @@ describe("<tp-solitaire>", () => {
 		element.foundations = [[], [], [], []];
 		element.render();
 		const ace = element.querySelector<HTMLElement>('[data-source="waste"]');
-		if (ace) element.autoMoveToFoundation(ace);
+		ace?.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
 		expect(element.foundations[0]).toHaveLength(1);
 
 		element.tableau = [
@@ -312,10 +320,7 @@ describe("<tp-solitaire>", () => {
 			],
 		];
 		element.render();
-		const hidden = element.querySelector<HTMLElement>(
-			'[data-source="tableau"]',
-		);
-		if (hidden) element.autoMoveToFoundation(hidden);
+		element.autoMoveToFoundation("tableau", 0, 0);
 		expect(element.foundations[1]).toHaveLength(0);
 	});
 
@@ -343,10 +348,9 @@ describe("<tp-solitaire>", () => {
 		const hidden = element.querySelector<HTMLElement>(
 			'[data-source="tableau"]',
 		);
-		if (hidden) element.handleCardClick(hidden);
+		hidden?.click();
 		expect(element.tableau[0]?.[0]?.faceUp).toBe(true);
-		const shown = element.querySelector<HTMLElement>('[data-source="tableau"]');
-		if (shown) element.handleCardClick(shown);
+		element.activateCard("tableau", 0, 0);
 		expect(element.querySelector(".tp-solitaire-card.selected")).not.toBeNull();
 	});
 

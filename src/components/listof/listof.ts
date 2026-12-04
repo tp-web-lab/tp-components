@@ -102,6 +102,18 @@ export class TpListof extends TpRenderable {
 	protected override attributeChangedCallback(): void {
 		if (this.isConnected) this.render();
 	}
+	/** Follows a list entry to its target in the current document route. */
+	navigateToEntry(target: Element): void {
+		if (target.ownerDocument !== this.ownerDocument) return;
+		navigateDocumentAnchor(target, this.entryHref(referenceId(target)));
+	}
+	private entryHref(id: string): string {
+		const hash = this.ownerDocument.defaultView?.location.hash ?? "";
+		const route = hash.startsWith("#/")
+			? hash.split("#").slice(0, 2).join("#")
+			: "";
+		return `${route}#${encodeURIComponent(id)}`;
+	}
 	protected override render(): void {
 		if (!this.output) return;
 		let targets: Element[] = [];
@@ -224,11 +236,7 @@ export class TpListof extends TpRenderable {
 			for (const entry of others) {
 				const item = document.createElement("li");
 				const link = document.createElement("a");
-				const hash = this.ownerDocument.defaultView?.location.hash ?? "";
-				const route = hash.startsWith("#/")
-					? hash.split("#").slice(0, 2).join("#")
-					: "";
-				link.href = `${route}#${encodeURIComponent(entry.id)}`;
+				link.href = this.entryHref(entry.id);
 				link.addEventListener("click", (event) => {
 					if (
 						event.button ||
@@ -239,10 +247,7 @@ export class TpListof extends TpRenderable {
 					)
 						return;
 					event.preventDefault();
-					navigateDocumentAnchor(
-						entry.element,
-						link.getAttribute("href") ?? "",
-					);
+					this.navigateToEntry(entry.element);
 				});
 				link.textContent = entry.label;
 				item.append(link);

@@ -118,6 +118,49 @@ A required field displays a colored `*` after its label. Without a label, the ma
 
 Set `regexp="colou?r"` on a field in an open `tp-fill-blank-question` to accept either “color” or “colour”. Supply the expression without slash delimiters or flags. The question matches the whole trimmed response and applies its `case-sensitive` setting. Keep the expected solution in the question's Answers list for correction display. Without `regexp`, the question compares the trimmed response with that solution. An accepted wording variant receives a comment and the expected answer; differences only in ignored case or outer spaces do not add that comment. An invalid expression reports an author configuration error without grading the response. This attribute does not set native HTML `pattern` validation outside a question.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-textfield`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

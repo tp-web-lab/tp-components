@@ -328,15 +328,14 @@ export class TpGameLife extends TpRenderable {
 		this.querySelector<HTMLElement>(
 			'tp-button[data-action="play"]',
 		)?.addEventListener("click", () => {
-			if (this.autoplayTimer === null) this.startAutoplay();
-			else this.stopAutoplay();
-			this.renderWithToolbar();
+			if (this.autoplayTimer === null) this.play();
+			else this.pause();
 		});
 
 		this.querySelector<HTMLElement>(
 			'tp-button[data-action="reset"]',
 		)?.addEventListener("click", () => {
-			void this.render();
+			void this.reset();
 		});
 	}
 

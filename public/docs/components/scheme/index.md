@@ -119,6 +119,49 @@ Trace execution opens a drawer initially 75% wide containing `tp-scheme-tracer`.
 
 `openTrace()` provides the same action when `tracer` is present. The tracer supports synchronous programs; see [Scheme tracer](#/components/scheme-tracer/index.md) for its scope and limits.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-scheme`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

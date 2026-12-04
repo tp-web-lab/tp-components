@@ -45,6 +45,11 @@
       "description": "Closes the section at the zero-based index without changing other sections."
     },
     {
+      "name": "focusHeader(index: number): void",
+      "inherited": false,
+      "description": "Moves focus to the header at the given zero-based section index."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -53,6 +58,11 @@
       "name": "open(index: number): void",
       "inherited": false,
       "description": "Opens the section at the zero-based index; in single mode, closes the previously open section."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "toggle(index: number): void",

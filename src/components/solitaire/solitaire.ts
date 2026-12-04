@@ -480,8 +480,15 @@ export class TpSolitaire extends TpRenderable {
 		for (const card of this.querySelectorAll<HTMLElement>(
 			".tp-solitaire-card",
 		)) {
-			card.addEventListener("click", () => this.handleCardClick(card));
-			card.addEventListener("dblclick", () => this.autoMoveToFoundation(card));
+			const source = card.dataset.source as Source;
+			const pile = Number(card.dataset.pile);
+			const index = Number(card.dataset.index);
+			card.addEventListener("click", () =>
+				this.activateCard(source, pile, index),
+			);
+			card.addEventListener("dblclick", () =>
+				this.autoMoveToFoundation(source, pile, index),
+			);
 		}
 		for (const pile of this.querySelectorAll<HTMLElement>(
 			".tp-solitaire-tableau-pile",
@@ -523,10 +530,8 @@ export class TpSolitaire extends TpRenderable {
 		this.afterMove();
 	}
 
-	private handleCardClick(element: HTMLElement): void {
-		const source = element.dataset.source as Source;
-		const pile = Number(element.dataset.pile);
-		const index = Number(element.dataset.index);
+	/** Activates a card by its source, zero-based pile and index, as with a board click. */
+	activateCard(source: Source, pile: number, index: number): void {
 		const cards = this.sourcePile(source, pile);
 		const card = cards[index];
 		if (!card) return;
@@ -552,7 +557,8 @@ export class TpSolitaire extends TpRenderable {
 		this.render();
 	}
 
-	private moveSelectionToTableau(targetPile: number): boolean {
+	/** Places the selected cards on a tableau pile when legal. Returns true when the cards moved. */
+	moveSelectionToTableau(targetPile: number): boolean {
 		const selection = this.selection;
 		if (
 			!selection ||
@@ -577,7 +583,8 @@ export class TpSolitaire extends TpRenderable {
 		return true;
 	}
 
-	private moveSelectionToFoundation(targetPile: number): boolean {
+	/** Places the selected card on a foundation when legal. Returns true when the cards moved. */
+	moveSelectionToFoundation(targetPile: number): boolean {
 		const selection = this.selection;
 		if (!selection) return false;
 		const source = this.sourcePile(selection.source, selection.pile);
@@ -599,10 +606,8 @@ export class TpSolitaire extends TpRenderable {
 		return true;
 	}
 
-	private autoMoveToFoundation(element: HTMLElement): void {
-		const source = element.dataset.source as Source;
-		const pile = Number(element.dataset.pile);
-		const index = Number(element.dataset.index);
+	/** Moves an exposed top card to its matching foundation when legal. */
+	autoMoveToFoundation(source: Source, pile: number, index: number): void {
 		const cards = this.sourcePile(source, pile);
 		const card = cards[index];
 		if (!card?.faceUp || index !== cards.length - 1) return;

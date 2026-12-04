@@ -25,7 +25,6 @@ const delegated = new Map([
 		"prose-editor.runFileAction.import-markdown",
 		"public openImport(language) constructs the language-specific import action",
 	],
-	["tangram.handleClick.help", "public toggleHelp uses the same dropdown"],
 	[
 		"tree.handleGlobalContextAction.sort-all",
 		"public sortAll delegates to sortAllItems",
@@ -64,6 +63,18 @@ const pub = (m) =>
 			x.kind,
 		),
 	);
+const lifecycle = new Set([
+	"connectedCallback",
+	"disconnectedCallback",
+	"attributeChangedCallback",
+	"render",
+]);
+const isPublicMethod = (member) =>
+	ts.isMethodDeclaration(member) &&
+	pub(member) &&
+	!member.modifiers?.some(
+		(modifier) => modifier.kind === ts.SyntaxKind.StaticKeyword,
+	);
 const walk = (n, f) => {
 	f(n);
 	ts.forEachChild(n, (x) => walk(x, f));
@@ -77,12 +88,20 @@ for (const data of all.values()) {
 	while (cursor && !seen.has(cursor)) {
 		seen.add(cursor);
 		for (const [n, x] of cursor.m)
-			if (pub(x)) {
+			if (isPublicMethod(x) && !lifecycle.has(n)) {
 				publicNames.add(n);
-				if (ts.isMethodDeclaration(x))
-					walk(x, (y) => {
-						if (ts.isStringLiteral(y)) literals.add(y.text);
-					});
+				walk(x, (y) => {
+					if (
+						!ts.isCallExpression(y) ||
+						!ts.isPropertyAccessExpression(y.expression) ||
+						y.expression.expression.kind !== ts.SyntaxKind.ThisKeyword
+					)
+						return;
+					for (const arg of y.arguments) {
+						if (ts.isStringLiteral(arg))
+							literals.add(`${y.expression.name.text}.${arg.text}`);
+					}
+				});
 			}
 		const parent = cursor.c.heritageClauses?.[0]?.types[0]?.expression.getText(
 			cursor.sf,
@@ -90,13 +109,20 @@ for (const data of all.values()) {
 		cursor = all.get(parent);
 	}
 	for (const [n, x] of m) {
-		if (pub(x) || !/(action|command|click|select)/i.test(n)) continue;
+		if (pub(x) || !/(action|command|click|select|key)/i.test(n)) continue;
 		walk(x, (node) => {
 			if (!ts.isCaseClause(node) || !ts.isStringLiteral(node.expression))
 				return;
 			const key = node.expression.text;
 			checked++;
-			if (literals.has(key)) return;
+			if (literals.has(`${n}.${key}`)) return;
+			// The tree routes node actions through its shared event-emitting entry point.
+			if (
+				d === "tree" &&
+				n === "handleNodeContextAction" &&
+				literals.has(`executeContextAction.${key}`)
+			)
+				return;
 			let covered = false,
 				calls = [];
 			for (const stmt of node.statements)
@@ -123,16 +149,210 @@ for (const data of all.values()) {
 	}
 }
 
+// These actions also have direct pointer, keyboard or playback bindings outside
+// switch statements. Check both the owning class and its published Methods list.
+const playback = [
+	"restartPlayback",
+	"previousFrame",
+	"nextFrame",
+	"play",
+	"pause",
+	"setPlaybackSpeed",
+];
 for (const [owner, methods] of [
-	["TpCodeEditor", ["saveAs"]],
-	["TpTree", ["toggleGuides", "sortAll", "sortNodeChildren"]],
-	["TpProseEditor", ["openImport"]],
-	["TpTangram", ["toggleHelp"]],
+	["TpNotebook", ["selectCell"]],
+	["TpCheckboxList", ["toggleChoice"]],
+	["TpRadioList", ["selectChoice"]],
+	["TpListof", ["navigateToEntry"]],
+	["TpRef", ["showReference", "hideReference"]],
+	["TpComponentViewer", ["selectPanel"]],
+	["TpDropdown", ["toggleSubmenu", "focusItem"]],
+	["TpContextmenu", ["toggleSubmenu", "selectItem", "focusItem"]],
+	["TpMenu", ["toggleSubmenu", "selectItem", "focusItem"]],
+	["TpSlider", ["scrollPage", "scrollToStart", "scrollToEnd"]],
+	["TpTimeline", ["scrollPage"]],
+	["TpXYPlot", ["panView", "zoomIn", "zoomOut", "resetZoom", "undo", "redo"]],
+	[
+		"TpSlopeSimulator",
+		["selectProfile", "movePoint", "endMovement", "restart", "toggleGrid"],
+	],
+	[
+		"TpLogiku",
+		[
+			"moveSelection",
+			"selectTile",
+			"setNoteMode",
+			"enterNoteCell",
+			"place",
+			"revealTile",
+			"clearIncorrect",
+			"showIncorrect",
+			"revealSolution",
+			"showRules",
+			"toggleHelp",
+		],
+	],
+	["TpPuzzle", ["openRotationMenu", "cancelInteraction", "movePieceBy"]],
+	["TpWari", ["moveFocus", "activatePit"]],
+	[
+		"TpCrossword",
+		[
+			"toggleOrientation",
+			"selectCell",
+			"clearSelection",
+			"enterLetter",
+			"eraseCell",
+			"moveFocus",
+		],
+	],
+	["TpCryptarithm", ["selectLetter", "setAssignment"]],
+	["TpMatching", ["chooseItem", "cancelSelection"]],
+	["TpCodeEditor", ["saveAs", "toggleToolbar", "toggleEditorPanel"]],
+	[
+		"TpBinary",
+		[
+			"create",
+			"setPlayer",
+			"toggleEntryMode",
+			"enterDigit",
+			"eraseCell",
+			"selectCell",
+			"moveFocus",
+			...playback,
+		],
+	],
+	[
+		"TpSudoku",
+		[
+			"create",
+			"setPlayer",
+			"toggleEntryMode",
+			"enterDigit",
+			"eraseCell",
+			"selectCell",
+			"moveFocus",
+			...playback,
+		],
+	],
+	[
+		"TpYakazu",
+		[
+			"create",
+			"evaluate",
+			"solve",
+			"setPlayer",
+			"toggleEntryMode",
+			"enterDigit",
+			"eraseCell",
+			"selectCell",
+			"moveFocus",
+			...playback,
+		],
+	],
+	[
+		"TpChess",
+		[
+			"activateSquare",
+			"moveFocus",
+			"cancelSelection",
+			"choosePromotion",
+			"cancelPromotion",
+		],
+	],
+	[
+		"TpGraphAnalogCircuit",
+		[
+			"updateSelectedLabel",
+			"updateSelectedValue",
+			"updateSelectedUnit",
+			"updatePotentiometerPosition",
+			"updateVoltageSourceFrequency",
+			"updateVoltageSourceWaveform",
+		],
+	],
+	[
+		"TpGraphGeometricOptics",
+		[
+			"updateParameter",
+			"updateCurvature",
+			"updateMirrorShape",
+			"updateGrinProfile",
+			"updateGrinExpression",
+			"updateObjectDirection",
+		],
+	],
+	["TpGraphQueryTree", ["updateSelectedData"]],
+	["TpTableEditor", ["openCellMenu", "extendSelection", "resizeColumn"]],
+	[
+		"TpSpreadsheetEditor",
+		["selectCell", "setCellValue", "searchCells", "resizeColumn"],
+	],
+	["TpKakuro", ["enterDigit", "moveFocus"]],
+	["TpSuguru", ["enterDigit", "moveFocus"]],
+	["TpCompare", ["setPosition"]],
+	["TpSplitter", ["setPosition"]],
+	["TpDrawer", ["resizeTo"]],
+	["TpSlideNote", ["toggleNotes"]],
+	["TpGraphEditor", ["selectMany", "moveSelectionBy"]],
+	[
+		"TpCheckers",
+		["activateSquare", "moveFocus", "cancelSelection", "cancelCapturePath"],
+	],
+	["TpDragdrop", ["beginMove", "targetMove", "dropMove", "cancelMove"]],
+	[
+		"TpGraphGeometry",
+		[
+			"chooseTool",
+			"useTool",
+			"changeAppearance",
+			"editObjectName",
+			"renameObject",
+			"selectAnimation",
+			"selectObject",
+		],
+	],
+	["TpMastermind", ["selectColor", "setPeg", "checkGuess"]],
+	["TpLogigram", ["markCell", "moveFocus"]],
+	[
+		"TpSolitaire",
+		[
+			"activateCard",
+			"moveSelectionToTableau",
+			"moveSelectionToFoundation",
+			"autoMoveToFoundation",
+		],
+	],
+	[
+		"TpTree",
+		[
+			"toggleGuides",
+			"sortAll",
+			"sortNodeChildren",
+			"selectItem",
+			"focusNextItem",
+			"focusPreviousItem",
+			"focusChild",
+			"focusParent",
+		],
+	],
+	["TpProseEditor", ["openImport", "closeTableMenu"]],
+	["TpTangram", ["toggleHelp", "cancelInteraction", "movePieceBy"]],
 ]) {
+	const data = all.get(owner);
+	const file = data && path.join(root, data.d, `${data.d}.json`);
+	const manifest =
+		file && fs.existsSync(file)
+			? JSON.parse(fs.readFileSync(file, "utf8"))
+			: {};
+	const published = new Set(
+		(manifest.methods ?? []).map((method) => method.name.split("(")[0]),
+	);
 	for (const name of methods) {
-		const method = all.get(owner)?.m.get(name);
-		if (!method || !pub(method))
+		const method = data?.m.get(name);
+		if (!method || !isPublicMethod(method))
 			missing.push(`${owner}: missing public delegate ${name}`);
+		else if (!published.has(name))
+			missing.push(`${owner}: missing Methods entry for ${name}`);
 	}
 }
 

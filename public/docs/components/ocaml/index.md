@@ -116,6 +116,49 @@ Add the boolean `tracer` attribute to show Trace execution. The button opens `tp
 
 The button remains beside the query in `mode="simple"`. Reopen it after editing the source or query to record the new version. The [OCaml tracer](components/ocaml-tracer/index.md) documents the supported synchronous subset and its limits.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-ocaml`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

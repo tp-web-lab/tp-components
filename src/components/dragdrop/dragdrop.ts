@@ -666,44 +666,18 @@ export class TpDragdrop extends TpRenderable {
 
 		if (event.key === "Escape" && this.sourceEl !== null) {
 			event.preventDefault();
-			this.announce(`Move cancelled for ${this.getItemName(this.sourceEl)}.`);
-			this.dispatchEvent(new CustomEvent("tp-dragdrop-end", { bubbles: true }));
-			this.clearState();
+			this.cancelMove();
 			return;
 		}
 
 		if (event.key === "Enter" || event.key === " ") {
 			event.preventDefault();
 			if (this.sourceEl === null) {
-				this.sourceEl = item;
-				item.setAttribute("data-tp-dragdrop-keyboard-source", "");
-				this.announce(
-					`${this.getItemName(item)} grabbed. Use arrow keys to choose a position, then press Enter or Space to drop.`,
-				);
-				this.dispatchEvent(
-					new CustomEvent<TpDragDropStartDetail>("tp-dragdrop-start", {
-						bubbles: true,
-						detail: { source: item },
-					}),
-				);
+				this.beginMove(item);
 				return;
 			}
 
-			if (this.targetEl === null || this.position === null) return;
-			const source = this.sourceEl;
-			const target = this.targetEl;
-			const position = this.position;
-			this.dispatchEvent(
-				new CustomEvent<TpDragDropDropDetail>("tp-dragdrop-drop", {
-					bubbles: true,
-					detail: { source, target, position },
-				}),
-			);
-			this.announce(
-				`${this.getItemName(source)} dropped ${position} ${this.getItemName(target)}.`,
-			);
-			this.dispatchEvent(new CustomEvent("tp-dragdrop-end", { bubbles: true }));
-			this.clearState();
+			this.dropMove();
 			return;
 		}
 
@@ -726,14 +700,71 @@ export class TpDragdrop extends TpRenderable {
 		const target = items[targetIndex];
 		if (target === undefined || target === this.sourceEl) return;
 
+		this.targetMove(target, forwards ? "after" : "before");
+	};
+
+	/** Grabs a managed item and starts the standalone keyboard move workflow. */
+	beginMove(item: HTMLElement): void {
+		if (this.integration || this.sourceEl || !this.getItems().includes(item))
+			return;
+		this.sourceEl = item;
+		item.setAttribute("data-tp-dragdrop-keyboard-source", "");
+		this.announce(
+			`${this.getItemName(item)} grabbed. Use arrow keys to choose a position, then press Enter or Space to drop.`,
+		);
+		this.dispatchEvent(
+			new CustomEvent<TpDragDropStartDetail>("tp-dragdrop-start", {
+				bubbles: true,
+				detail: { source: item },
+			}),
+		);
+	}
+
+	/** Chooses a managed drop target and announces the requested position. */
+	targetMove(target: HTMLElement, position: TpDragDropPosition): void {
+		if (
+			this.integration ||
+			!this.sourceEl ||
+			target === this.sourceEl ||
+			!this.getItems().includes(target)
+		)
+			return;
 		this.targetEl = target;
-		this.position = forwards ? "after" : "before";
+		this.position = position;
 		this.getKeyboardTarget(target).focus();
 		this.announce(
 			`Drop ${this.getItemName(this.sourceEl)} ${this.position} ${this.getItemName(target)}.`,
 		);
 		this.emitOver();
-	};
+	}
+
+	/** Emits the pending drop and ends the standalone move. */
+	dropMove(): void {
+		if (this.integration || !this.sourceEl) return;
+		if (this.targetEl === null || this.position === null) return;
+		const source = this.sourceEl;
+		const target = this.targetEl;
+		const position = this.position;
+		this.dispatchEvent(
+			new CustomEvent<TpDragDropDropDetail>("tp-dragdrop-drop", {
+				bubbles: true,
+				detail: { source, target, position },
+			}),
+		);
+		this.announce(
+			`${this.getItemName(source)} dropped ${position} ${this.getItemName(target)}.`,
+		);
+		this.dispatchEvent(new CustomEvent("tp-dragdrop-end", { bubbles: true }));
+		this.clearState();
+	}
+
+	/** Cancels the active standalone move and announces its end. */
+	cancelMove(): void {
+		if (this.integration || !this.sourceEl) return;
+		this.announce(`Move cancelled for ${this.getItemName(this.sourceEl)}.`);
+		this.dispatchEvent(new CustomEvent("tp-dragdrop-end", { bubbles: true }));
+		this.clearState();
+	}
 
 	/**
 	 * Emits the drag-over event.

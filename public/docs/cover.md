@@ -107,13 +107,13 @@ footer
 Components <tp-divider orientation="vertical"></tp-divider> 249
 ::::
 :::: tp-badge {variant=brand}
-Examples <tp-divider orientation="vertical"></tp-divider> 1024
+Examples <tp-divider orientation="vertical"></tp-divider> 1034
 ::::
 :::: tp-badge {variant=brand}
-Tests <tp-divider orientation="vertical"></tp-divider> 5101
+Tests <tp-divider orientation="vertical"></tp-divider> 5105
 ::::
 
-Update 2026/12/01
+Update 2026/12/03
 
 :::::
 :::::::::

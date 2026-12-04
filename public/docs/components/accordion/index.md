@@ -36,7 +36,16 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-accordion>`** element.
+
+  ```html
+  <tp-accordion>
+    <dl>
+      <dt>What is HTML?</dt><dd>The language used to structure web pages.</dd>
+      <dt>What is CSS?</dt><dd>The language used to style web pages.</dd>
+    </dl>
+  </tp-accordion>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -104,6 +113,49 @@ Use `multiple` to keep several sections open and `open-indexes` with space-separ
   </dl>
 </tp-accordion>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-accordion`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

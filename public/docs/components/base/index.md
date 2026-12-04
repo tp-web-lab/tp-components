@@ -30,7 +30,11 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-base>`** element.
+
+  ```html
+  <tp-base>This element provides the common tp-components foundation.</tp-base>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -133,6 +137,49 @@ protected override render(): void {
 ```
 
 Here `super.connectedCallback()` installs the shared and component styles. The explicit `this.render()` call then applies the current variant and synchronizes the heading. When an observed attribute such as `heading` changes, the callout calls `this.render()` again to update its presentation. Declarative components such as `tp-note` can extend `TpBase` directly because they leave presentation to the components that display their content.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-base`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

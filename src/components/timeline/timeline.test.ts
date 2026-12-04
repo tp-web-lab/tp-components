@@ -32,6 +32,10 @@ describe("tp-timeline", () => {
 			}),
 		);
 		expect(list.scrollLeft).toBe(80);
+		element.scrollPage(-1);
+		expect(list.scrollLeft).toBe(0);
+		element.scrollPage(1);
+		expect(list.scrollLeft).toBe(80);
 		list.dispatchEvent(
 			new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
 		);

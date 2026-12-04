@@ -269,7 +269,9 @@ export class TpAudioPlaylist extends TpRenderable {
 			element.setAttribute("label", label);
 			element.setAttribute("name", offset < 0 ? "previous" : "next");
 			element.dataset.helpDescription = `Play the ${label.toLowerCase()} track in the current order.`;
-			element.addEventListener("click", () => this.move(offset));
+			element.addEventListener("click", () =>
+				offset < 0 ? this.previousTrack() : this.nextTrack(),
+			);
 			group.append(element);
 			return element;
 		};

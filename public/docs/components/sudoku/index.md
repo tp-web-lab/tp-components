@@ -34,7 +34,9 @@ The custom `<tp-sudoku>` element displays an interactive Sudoku puzzle.
 
 ::::: tp-tabs
 no content
-: ```html
+: Prolog creates a unique Basic grid for the user.
+
+  ```html
   <tp-sudoku></tp-sudoku>
   ```
 
@@ -42,7 +44,23 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-sudoku>`** element.
+
+  ```html
+  <tp-sudoku>
+          <ol>
+            <li>36!518927!4!</li>
+            <li>18472!36!59</li>
+            <li>729!65!43!18</li>
+            <li>93281!7546!</li>
+            <li>5!4!1936827!</li>
+            <li>876245!9!31</li>
+            <li>2!1!7368!495!</li>
+            <li>4!98!57!2163</li>
+            <li>6534!9!1782</li>
+          </ol>
+        </tp-sudoku>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -70,6 +88,7 @@ Javascript API
 
 ### Initial configuration
 
+- To choose the starting difficulty of a generated grid, set `level` to `basic` (default), `intermediate`, `advanced` or `expert`.
 - To initialize the puzzle grid, set `puzzle` to the rows separated by newlines.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
@@ -81,6 +100,20 @@ Javascript API
 This component has no dedicated keyboard shortcuts.
 
 ### Authoring
+
+A direct ordered list takes priority over the `puzzle` attribute. With neither source, the component loads SWI-Prolog to generate a grid. The **Create** menu starts a new puzzle at the selected difficulty. In **Player**, **Prolog** solves the starting clues and displays the solution. Choose **User** to play from the starting clues again.
+
+The asynchronous methods are also available from JavaScript:
+
+```js
+await puzzle.create("advanced");
+const difficulty = await puzzle.estimate();
+const solution = await puzzle.solve();
+```
+
+`estimate()` rates the hardest technique used and returns `null` for ambiguous, inconsistent or unrated grids. `solve()` returns the nine solution rows. The `clues` getter returns the starting rows with zeros for empty cells. `evaluate()` returns `solutionCount` (0, 1, or 2 for at least two), the unique `solution` when available, the estimated `level`, ordered `steps` as [level, technique] pairs, and the number of cells `remaining` after deduction.
+
+`create("any", target)` generates a unique puzzle with exactly the requested number of clues, from 17 to 81. With a specific level and target, creation uses a verified clue pattern when available and otherwise tests up to six candidates. Only Basic is possible with 80 or 81 clues. Without a target, level-based creation tries a fresh unique grid, then a digit permutation of a rated example, with the original example as a fallback. These operations require the SWI-Prolog WebAssembly runtime, loaded on first use.
 
 Set `puzzle` to nine rows separated by line breaks. Each row must describe nine cells. In HTML attributes, use `&#10;` to preserve each line break.
 
@@ -112,7 +145,7 @@ The same puzzle can also be provided as an ordered or unordered list:
 
 Click an editable square, then enter a digit. The controls let you change entry mode, undo or redo moves, and request assistance.
 
-### Using a grid from another language
+### From a programming language
 
 The Sudoku module exports the four documented starting grids (Basic, Intermediate, Advanced and Expert) as `sudokuExamples`. Use `readSudokuClues` to turn nine lines of digits, dots or zeros into a matrix. Pass that matrix to `showSudokuBoard` to preview the puzzle. When a solver returns a completed matrix, pass it as the third argument and use `true` as the fourth argument to reveal the solution.
 
@@ -122,6 +155,46 @@ import { readSudokuClues, showSudokuBoard, sudokuExamples } from "@tp/tp-compone
 const clues = readSudokuClues(sudokuExamples[0]);
 showSudokuBoard(document.getElementById("board"), clues);
 ```
+
+Each program creates a `tp-sudoku` element, sets its `puzzle` attribute to the nine rows from **Basic usage**, then displays it with `replaceChildren`. Select **Code** to see the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+:::::
 
 ### Importing
 

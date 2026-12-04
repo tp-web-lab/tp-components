@@ -33,7 +33,14 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-matching>`** element.
+
+  ```html
+  <tp-matching>
+    <ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
+    <ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
+  </tp-matching>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -128,6 +135,49 @@ matching.reset();
 ```
 
 `complete` means that every item is associated, not that the associations are correct. `reset()` clears all groups, independently reshuffles every list and emits `tp-matching-change` if any group was removed. A random shuffle can occasionally produce the same order. The component does not automatically participate in native form submission; serialize its `value` in the containing form.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-matching`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

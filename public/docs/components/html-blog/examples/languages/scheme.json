@@ -1,0 +1,16 @@
+{
+  "name": "tp-html-blog — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-html-blog page-size=\\\"2\\\">\n  <script type=\\\"tp/html\\\">\n    <h2>A small garden</h2>\n    <dl>\n      <dt>Id</dt><dd>garden</dd>\n      <dt>Date</dt><dd>2026-06-03</dd>\n      <dt>Summary</dt><dd>Three ideas for a greener balcony.</dd>\n      <dt>Categories</dt><dd>Life</dd>\n      <dt>Tags</dt><dd>plants, outdoors</dd>\n    </dl>\n    <p>Start with herbs, choose a sunny spot, and water regularly.</p>\n\n    <h2>Learning together</h2>\n    <dl>\n      <dt>Id</dt><dd>learning</dd>\n      <dt>Date</dt><dd>2026-06-02</dd>\n      <dt>Summary</dt><dd>Notes from our first workshop.</dd>\n      <dt>Categories</dt><dd>Learning</dd>\n      <dt>Tags</dt><dd>community, ideas</dd>\n    </dl>\n    <p>A short shared exercise makes a good starting point for discussion.</p>\n\n    <h2>Welcome</h2>\n    <dl>\n      <dt>Id</dt><dd>welcome</dd>\n      <dt>Date</dt><dd>2026-06-01</dd>\n      <dt>Summary</dt><dd>What you will find in this blog.</dd>\n      <dt>Categories</dt><dd>Life</dd>\n      <dt>Tags</dt><dd>community</dd>\n    </dl>\n    <p>We share practical ideas and small discoveries. Come back for the next article.</p>\n  </script>\n</tp-html-blog>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

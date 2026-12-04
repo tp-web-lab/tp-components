@@ -41,7 +41,22 @@ value attribute
 : To supply puzzle rows as an attribute, use `puzzle`. Separate rows with `&#10;` in HTML. This attribute takes precedence over an ordered or unordered child list with one row per item.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-kakuro>`** element.
+
+  ```html
+  <tp-kakuro>
+    <ol>
+      <li><code># 23/0 30/0 # # 27/0 12/0 16/0</code></li>
+      <li><code>0/16 . . # 17/24 . . .</code></li>
+      <li><code>0/17 . . 15/29 . . . .</code></li>
+      <li><code>0/35 . . . . . 12/0 #</code></li>
+      <li><code># 0/7 . . 7/8 . . 7/0</code></li>
+      <li><code># 11/0 10/16 . . . . .</code></li>
+      <li><code>0/21 . . . . 0/5 . .</code></li>
+      <li><code>0/6 . . . # 0/3 . .</code></li>
+    </ol>
+  </tp-kakuro>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -116,6 +131,49 @@ Set `--tp-kakuro-cell-size` to adjust the maximum square width (3rem by default)
 ### Example source
 
 The introductory puzzle is transcribed from the grid illustrated in [Wikipedia's Kakuro article](https://fr.wikipedia.org/wiki/Kakuro). The [original diagram](https://commons.wikimedia.org/wiki/File:Kakuro_black_box.svg) and [solution](https://commons.wikimedia.org/wiki/File:Kakuro_black_box_solution.svg) are by Octahedron80, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This interactive transcription preserves the clues and changes the presentation. The transcribed example data is distributed under the same license.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-kakuro`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

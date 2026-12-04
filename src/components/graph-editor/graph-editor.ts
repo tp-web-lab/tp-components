@@ -2900,24 +2900,36 @@ export class TpGraphEditor extends TpRenderable {
 			const delta = arrowDeltas[event.key];
 			if (!editing && delta && this.selectedIds.size > 0 && !this.readonly) {
 				const step = event.shiftKey ? 10 : 1;
-				let moved = false;
-				for (const node of this.graphValue.nodes) {
-					if (!this.selectedIds.has(node.id)) continue;
-					node.x += delta.x * step;
-					node.y += delta.y * step;
-					moved = true;
-				}
-				if (moved) {
+				if (this.moveSelectionBy(delta.x * step, delta.y * step))
 					event.preventDefault();
-					this.changed("move-node-keyboard");
-					this.querySelector<SVGSVGElement>(".tp-graph-canvas")?.focus({
-						preventScroll: true,
-					});
-				}
 			}
 		});
 	}
 
+	/** Moves selected nodes by canvas units and restores keyboard focus to the canvas. */
+	moveSelectionBy(dx: number, dy: number): boolean {
+		if (
+			this.readonly ||
+			!Number.isFinite(dx) ||
+			!Number.isFinite(dy) ||
+			(!dx && !dy)
+		)
+			return false;
+		let moved = false;
+		for (const node of this.graphValue.nodes) {
+			if (!this.selectedIds.has(node.id)) continue;
+			node.x += dx;
+			node.y += dy;
+			moved = true;
+		}
+		if (moved) {
+			this.changed("move-node-keyboard");
+			this.querySelector<SVGSVGElement>(".tp-graph-canvas")?.focus({
+				preventScroll: true,
+			});
+		}
+		return moved;
+	}
 	private onPointerDown(event: PointerEvent, svg: SVGSVGElement): void {
 		const target = event.target instanceof Element ? event.target : null;
 		const measurementElement = target?.closest<SVGGElement>(
@@ -3499,7 +3511,8 @@ export class TpGraphEditor extends TpRenderable {
 		this.selectMany(id === null ? [] : [id]);
 	}
 
-	protected selectMany(ids: readonly string[]): void {
+	/** Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection. */
+	public selectMany(ids: readonly string[]): void {
 		this.selectedIds = new Set(ids);
 		this.selectedId = ids.length === 1 ? (ids[0] ?? null) : null;
 		for (const element of this.querySelectorAll<SVGElement>(

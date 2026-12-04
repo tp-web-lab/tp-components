@@ -42,7 +42,23 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-yakazu>`** element.
+
+  ```html
+  <tp-yakazu>
+        <ol>
+        <li>25431#9#4!</li>
+        <li>1#1524673</li>
+        <li>#13!2#12#2</li>
+        <li>2#563274!1</li>
+        <li>12674385!#</li>
+        <li>34!21!5#1!2#</li>
+        <li>#1#412563</li>
+        <li>2!31#2!#312</li>
+        <li>1#21#2431</li>
+        </ol>
+        </tp-yakazu>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -74,7 +90,29 @@ Javascript API
   ```
 :::::
 
+#### Programmatic puzzle management
+
+```javascript
+const puzzle = document.createElement("tp-yakazu");
+document.body.append(puzzle);
+await puzzle.create("advanced");
+const rating = await puzzle.evaluate();
+console.log(rating.solutionCount, rating.level, rating.steps);
+const solution = await puzzle.solve();
+```
+
+All three methods use SWI-Prolog. `create()` defaults to Basic. Choose `"basic"`, `"intermediate"`, `"advanced"`, `"expert"` or `"any"`. Generation transforms a rated layout and verifies its uniqueness and difficulty. An optional second argument requests an exact number of clues on its 65 playable squares. If Prolog cannot meet both requirements within eight attempts, the promise rejects and the current board is preserved.
+
+`evaluate()` examines the starting clues and black-square layout without changing the displayed game. Its `solutionCount` is 0, 1 or 2 (at least two). A unique puzzle returns its solution, ordered `[level, technique]` steps and the number of cells remaining after deduction. Its level is `null` if deduction stalls. Ambiguous or impossible puzzles return `null` for solution, level and remaining, with an empty step list.
+
+`solve()` displays and returns one completion as rows of digits with `null` for black squares. It respects any hidden solution digits supplied by the author and rejects an inconsistent puzzle. Pass `true` to start playback paused at the clues. When deductions stall, the remaining frames show placements from Prolog constraint search. With `playback-disabled`, the component displays the final grid directly.
+
 ### Initial configuration
+
+- To generate a puzzle when no rows are supplied, set `level` to `basic` (default), `intermediate`, `advanced` or `expert`.
+- To start with solution playback paused on the initial clues, set `player="prolog"`. The default player is `user`.
+- To lock the Player menu to the configured player, add `player-disabled`.
+- To supply external playback controls, add `playback-disabled`.
 
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
@@ -105,6 +143,48 @@ Use `<tp-yakazu>` as shown below.
 </tp-yakazu>
 ```
 
+### From a programming language
+
+Each program creates a `tp-yakazu` element, adds the ordered list of rows from **Basic usage**, then displays it with `replaceChildren`. A `#` marks a black square and a digit followed by `!` is a starting clue. Select **Code** to see the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+:::::
+
 ### Importing
 
 ::: tp-tabs
@@ -134,6 +214,8 @@ bundle
 
 <!-- -->
 ## Examples
+
+Choose **Grid 1** through **Grid 10** to play the puzzles from the [*Yakazu Gratuit*](https://yakazu-gratuit.fr) booklet in their printed order. Each grid starts with the original clues.
 
 ::: tp-markup-converter { lite src="/docs/components/yakazu/examples/examples.html" }
 :::

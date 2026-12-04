@@ -92,6 +92,11 @@
       "description": "Writes a standard entry."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "redirectConsoleToSelf(): () => void",
       "inherited": false,
       "description": "Routes global console methods to this component and returns a cleanup function that restores the previous methods."

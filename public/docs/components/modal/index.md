@@ -37,7 +37,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-modal>`** element.
+
+  ```html
+  <tp-modal open aria-label="Workshop details">
+    <p>Meet in room 2 at 9 a.m.</p>
+  </tp-modal>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -91,6 +97,49 @@ Use `<tp-modal>` as shown below.
 ```html
 <tp-modal></tp-modal>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-modal`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

@@ -63,6 +63,11 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "selectLang(choice: TpLangChoice): void",
       "inherited": false,
       "description": "Selects a document language, emits the language change and closes the language menu."

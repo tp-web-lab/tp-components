@@ -119,6 +119,11 @@
       "description": "Inserts an empty row before or after the active cell, selects it, clears cell formatting and emits a structure-change event. Does nothing without a valid active cell."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "openSearch(): Promise<void>",
       "inherited": false,
       "description": "Runs the search action for the selected cells."
@@ -132,6 +137,26 @@
       "name": "redo(): void",
       "inherited": false,
       "description": "Restores the next spreadsheet state."
+    },
+    {
+      "name": "resizeColumn(column: number, width: number): void",
+      "inherited": false,
+      "description": "Resizes a zero-based column in pixels. The minimum width is 48 pixels."
+    },
+    {
+      "name": "searchCells(query: string): void",
+      "inherited": false,
+      "description": "Highlights cells whose displayed text contains the search string."
+    },
+    {
+      "name": "selectCell(reference: string, extend = false): void",
+      "inherited": false,
+      "description": "Selects a cell by its spreadsheet reference and optionally extends the range."
+    },
+    {
+      "name": "setCellValue(reference: string, raw: string): void",
+      "inherited": false,
+      "description": "Stores cell text or a formula, records undo history and emits the input event."
     },
     {
       "name": "setData(value: readonly (readonly unknown[])[]): void",

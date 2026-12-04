@@ -122,6 +122,17 @@ tp-tabs > [role='tabpanel'][hidden] {
   display: none;
 }
 
+/* Keep preview viewports at their active width while switching language tabs.
+   Taking an iframe out of layout can leave WebKit painting its old viewport. */
+tp-tabs > [role='tabpanel'][inert]:not([hidden]) {
+  visibility: hidden;
+  block-size: 0;
+  min-block-size: 0;
+  overflow: clip;
+  padding-block: 0;
+  border-block-width: 0;
+}
+
 tp-tabs[orientation='vertical'] {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -149,6 +160,7 @@ tp-tabs[orientation='vertical'] > [data-tp-tablist] > [role='tab']:not(:last-of-
 
 tp-tabs[orientation='vertical'] > [role='tabpanel'] {
   grid-column: 2;
+  grid-row: 1;
   border-radius: 0;
   border-start-end-radius: 0.5rem;
   border-end-end-radius: 0.5rem;

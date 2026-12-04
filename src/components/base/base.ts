@@ -279,15 +279,8 @@ export class TpBase extends HTMLElement {
 			? TpBase.hoveredHelpElement
 			: TpBase.helpOwner(target);
 		TpBase.currentHelpElement = selected;
-		if (event.altKey) {
-			const pointer = TpBase.helpPointer;
-			void TpBase.helpPresenter().showHelpHierarchy(
-				selected,
-				TpBase.hoveredHelpElement === selected && pointer?.target === selected
-					? pointer
-					: undefined,
-			);
-		} else void selected.help();
+		if (event.altKey) void selected.openHelpHierarchy();
+		else void selected.help();
 	}
 
 	/**
@@ -314,6 +307,16 @@ export class TpBase extends HTMLElement {
 			getComputedStyle(this)
 				.getPropertyValue("--tp-base-help-drawer-width")
 				.trim(),
+		);
+	}
+
+	/** Opens the contextual help chooser for this component and its containing components. */
+	public async openHelpHierarchy(): Promise<void> {
+		const selected = TpBase.helpOwner(this);
+		const pointer = TpBase.helpPointer;
+		await TpBase.helpPresenter().showHelpHierarchy(
+			selected,
+			TpBase.hoveredHelpElement === selected && pointer?.target === selected ? pointer : undefined,
 		);
 	}
 

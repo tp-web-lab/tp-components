@@ -51,7 +51,32 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-exercise>`** element.
+
+  ```html
+  <tp-exercise open="">
+    <dl>
+      <dt>Title</dt><dd>A day at the museum</dd>
+      <dt>Context</dt><dd>The museum opens at 9 a.m. Admission costs 8 euros.</dd>
+      <dt>Questions</dt><dd><ol class="questions">
+        <li><tp-question open="input"><dl>
+          <dt>Title</dt><dd>Opening time</dd>
+          <dt>Prompt</dt><dd>When does the museum open?</dd>
+          <dt>Form</dt><dd><tp-textfield label="Your answer"></tp-textfield></dd>
+          <dt>Feedback</dt><dd>Compare your answer with the opening time in the context.</dd>
+          <dt>Solution</dt><dd>At 9 a.m.</dd>
+        </dl></tp-question></li>
+        <li><tp-question open="input"><dl>
+          <dt>Title</dt><dd>Admission</dd>
+          <dt>Prompt</dt><dd>How much do two tickets cost?</dd>
+          <dt>Form</dt><dd><tp-textfield label="Your answer"></tp-textfield></dd>
+          <dt>Feedback</dt><dd>Multiply the price of one ticket by two.</dd>
+          <dt>Solution</dt><dd>16 euros.</dd>
+        </dl></tp-question></li>
+      </ol></dd>
+    </dl>
+  </tp-exercise>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -114,6 +139,49 @@ The **Title** description supplies the summary beside the `exercise` icon from t
 Set `timing="00:05:00"` for a five-minute limit. As with questions, hours use two digits and minutes/seconds range from 00 to 59. Missing, invalid and zero durations disable timing. Start reveals the entire context and question list and begins a silent countdown. At expiry, the content is replaced by a message and Continue. Continue reveals the same content and answers without restarting the timer. Changing timing creates a new waiting session; removing it cancels the timer and reveals the content.
 
 The exercise timer controls access to the whole activity. A verified correct answer gives access to that question’s solution immediately, including when the question has its own timer. All other questions keep their solutions locked until the exercise expires and Continue is selected. This shared restriction adds no timer to question headers. For nested exercises or questions with their own timer, all applicable deadlines must be released unless that question has a verified correct answer. Countdowns continue. Questions retain their optional timers; omit individual question timers when only a shared deadline is wanted. Removing and reconnecting the exercise starts a new waiting session.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-exercise`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

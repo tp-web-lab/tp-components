@@ -1,0 +1,16 @@
+{
+  "name": "tp-speech-to-text — Basic usage",
+  "entry": "/main.ts",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ts",
+      "language": "typescript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-speech-to-text lang=\"en-US\" interim-results=\"\"></tp-speech-to-text>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
+    }
+  ]
+}

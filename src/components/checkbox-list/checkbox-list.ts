@@ -227,11 +227,32 @@ export class TpCheckboxList extends TpRenderable {
 	 * @param value Comma-separated indexes, or `""` for no selection.
 	 */
 	public set value(value: string) {
+		this.initializeChoices();
 		const previousValue = this.value;
 		const normalizedValue = this.normalizeValueString(value);
 		this.setValueAttribute(normalizedValue);
 		this.syncSelectionFromValue();
 		this.emitValueChangeIfNeeded(previousValue);
+	}
+
+	/** Toggles the enabled checkbox at a one-based index. */
+	toggleChoice(index: number): void {
+		if (!Number.isInteger(index) || index < 1) return;
+		this.initializeChoices();
+		const list = this.getListElement();
+		if (!list) return;
+		const input = this.getCheckboxInputs(list)[index - 1];
+		if (input && !input.disabled) input.click();
+	}
+	private initializeChoices(): void {
+		if (
+			!this.isConnected ||
+			this.initialValue !== null ||
+			!this.getListElement()
+		)
+			return;
+		this.render();
+		this.initialValue = this.value;
 	}
 
 	/**

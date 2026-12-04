@@ -77,14 +77,23 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  */
 // tp-docgen:dependencies:end
 
-import { BinaryEngine } from "@tp/tp-utilities/games/binary";
+import { BinaryEngine, parseBinary } from "@tp/tp-utilities/games/binary";
 import {
 	gameActivity,
 	mountLegacyGameHeader,
 } from "../../utilities/game-header.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpIconButton } from "../icon-button/icon-button.js";
+import "../button/button.js";
+
+import { GamePlayback, playbackMarkup } from "../../utilities/game-playback.js";
+import type { TpDropdown } from "../dropdown/dropdown.js";
 import style from "./binary.css?inline";
+import { type BinaryMove, describeBinaryMove } from "./binary-playback.js";
+import { binaryQuery } from "./binary-prolog.js";
+
+const sizes = [6, 8, 10, 12];
+let nextMenuId = 0;
 
 /**
  * The custom `<tp-binary>` element displays an interactive Binary puzzle.
@@ -128,11 +137,68 @@ export class TpBinary extends TpRenderable {
 	 * @private
 	 */
 	private engine: BinaryEngine | null = null;
+	private readonly menuId = ++nextMenuId;
+	private currentPuzzle = "";
+	private player = "user";
+	private revision = 0;
+	private playback?: GamePlayback<BinaryMove>;
+
+	/** Enters a value at zero-based grid coordinates using the current entry mode. */
+	enterDigit(row: number, col: number, value: string): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.enterDigit(row, col, value);
+	}
+	/** Moves focus to the next editable square in the given cardinal direction. */
+	moveFocus(row: number, col: number, rowStep: number, colStep: number): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.moveFocus(row, col, rowStep, colStep);
+	}
+	/** Erases a cell according to the active editing mode. */
+	eraseCell(row: number, col: number, backward = false): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.eraseCell(row, col, backward);
+	}
+
+	/** Focuses a grid cell by its zero-based row and column. */
+	selectCell(row: number, col: number): void {
+		if (this.gridElement?.inert || this.inert) return;
+		if (!Number.isInteger(row) || !Number.isInteger(col)) return;
+		this.gridElement
+			?.querySelector<HTMLInputElement>(
+				`input[data-row="${row}"][data-col="${col}"]`,
+			)
+			?.focus();
+	}
 
 	/**
 	 * Container element for the interactive game grid.
 	 * @private
 	 */
+	/** Returns playback to the starting clues. */
+	restartPlayback(): void {
+		this.playback?.activate("restart");
+	}
+	/** Displays the preceding solution frame. */
+	previousFrame(): void {
+		this.playback?.activate("previous");
+	}
+	/** Displays the next solution frame. */
+	nextFrame(): void {
+		this.playback?.activate("next");
+	}
+	/** Starts automatic playback from the current frame. */
+	play(): void {
+		this.playback?.activate("play");
+	}
+	/** Pauses automatic playback at the current frame. */
+	pause(): void {
+		this.playback?.activate("pause");
+	}
+	/** Sets the solution playback rate to 0.8, 1, 2, 4, 8 or 16 times normal speed. */
+	setPlaybackSpeed(rate: number): void {
+		this.playback?.setSpeed(rate);
+	}
+
 	private gridElement: HTMLElement | null = null;
 
 	/**
@@ -176,10 +242,13 @@ export class TpBinary extends TpRenderable {
 		const puzzle =
 			this.getAttribute("puzzle") ??
 			this.dataset.binaryPuzzle ??
-			this.parsePuzzleFromLists();
+			this.parsePuzzleFromLists() ??
+			this.currentPuzzle;
 
 		if (!puzzle) {
-			this.renderError("Empty binary puzzle");
+			this.render();
+			this.statusElement?.replaceChildren("Empty binary puzzle");
+			this.statusElement?.classList.add("tp-binary-error");
 			return;
 		}
 
@@ -188,7 +257,12 @@ export class TpBinary extends TpRenderable {
 				onChange: () => this.updateStatus(),
 			});
 			this.engine.initialize(puzzle);
+			this.currentPuzzle = puzzle;
+			this.player =
+				this.getAttribute("player") === "prolog" ? "prolog" : "user";
 			this.render();
+			if (this.player === "prolog" && !this.inert)
+				void this.preparePlayback(++this.revision);
 		} catch (error) {
 			this.renderError(error instanceof Error ? error.message : String(error));
 		}
@@ -231,6 +305,11 @@ export class TpBinary extends TpRenderable {
 	 * @private
 	 */
 	protected override render(): void {
+		const size =
+			this.currentPuzzle
+				.trim()
+				.split(/\n/)
+				.filter((row) => row.trim()).length || 6;
 		this.innerHTML = `
       <div class="tp-binary-container">
         <div class="tp-binary-header">
@@ -249,7 +328,17 @@ export class TpBinary extends TpRenderable {
           </div>
         </div>
 
-        <div class="tp-binary-grid"></div>
+        <div class="tp-game-entry-board" style="--tp-game-columns:${size}">
+          <tp-toolbar class="tp-binary-menus tp-toolbar-embedded">
+            <tp-button id="create-binary-${this.menuId}" size="s" variant="brand" aria-haspopup="menu">Create: ${size}×${size}</tp-button>
+            <tp-dropdown anchor="#create-binary-${this.menuId}" outside-click><ul>${sizes.map((n) => `<li data-size="${n}">${n}×${n}</li>`).join("")}</ul></tp-dropdown>
+            <tp-button id="player-binary-${this.menuId}" size="s" variant="brand" aria-haspopup="menu" ${!this.engine || this.hasAttribute("player-disabled") ? "disabled" : ""}><span data-player-label>Player: ${this.player === "prolog" ? "Prolog" : "User"}</span></tp-button>
+            <tp-dropdown anchor="#player-binary-${this.menuId}" outside-click><ul><li data-player="user">User</li><li data-player="prolog">Prolog</li></ul></tp-dropdown>
+            <tp-button class="tp-binary-mode" size="s" section="end" variant="brand" aria-pressed="false" ${this.engine ? "" : "disabled"}><span data-entry-mode-label>Game</span></tp-button>
+          </tp-toolbar>
+          <div class="tp-binary-grid"></div>
+          ${this.player === "prolog" && !this.inert ? playbackMarkup("binary", this.menuId) : ""}
+        </div>
         <div class="tp-binary-status"></div>
       </div>
     `;
@@ -262,12 +351,147 @@ export class TpBinary extends TpRenderable {
 			".tp-binary-assist",
 		) as HTMLSelectElement;
 
-		if (!this.engine || !this.gridElement) return;
+		this.playback?.stop();
+		this.playback = undefined;
+		this.bindMenus();
+		if (!this.engine || !this.gridElement) {
+			this.querySelector(".tp-binary-header")?.setAttribute("hidden", "");
+			this.gridElement?.setAttribute("hidden", "");
+			return;
+		}
 
 		this.engine.renderGrid(this.gridElement);
+		this.gridElement.inert = this.player === "prolog";
 		this.attachEventListeners();
 		mountLegacyGameHeader(this, "binary");
 		this.updateStatus();
+	}
+
+	private bindMenus(): void {
+		for (const menu of this.querySelectorAll<TpDropdown>(
+			".tp-binary-menus tp-dropdown",
+		)) {
+			const trigger = menu.previousElementSibling;
+			trigger?.setAttribute("aria-expanded", "false");
+			trigger?.addEventListener("click", () => {
+				if (!trigger.hasAttribute("disabled")) menu.toggle();
+			});
+			menu.addEventListener("tp-dropdown-toggle", () =>
+				trigger?.setAttribute("aria-expanded", String(menu.open)),
+			);
+			const choose = (event: Event) => {
+				const item =
+					event.target instanceof Element ? event.target.closest("li") : null;
+				if (item && !trigger?.hasAttribute("disabled")) {
+					if (item.dataset.size) void this.create(Number(item.dataset.size));
+					else if (
+						item.dataset.player === "user" ||
+						item.dataset.player === "prolog"
+					)
+						void this.setPlayer(item.dataset.player);
+				}
+			};
+			menu.addEventListener("click", choose);
+			menu.addEventListener("keydown", (event) => {
+				if (event.key === "Enter" || event.key === " ") choose(event);
+			});
+		}
+		this.querySelector(".tp-binary-mode")?.addEventListener("click", () =>
+			this.toggleEntryMode(),
+		);
+	}
+
+	/** Switches between entering digits and entering notes on the player's board. */
+	toggleEntryMode(): void {
+		if (!this.engine || this.player === "prolog") return;
+		this.engine.noteMode = !this.engine.noteMode;
+		this.updateStatus();
+	}
+
+	/** Generates and displays a puzzle of the requested supported size. */
+	async create(size: number): Promise<void> {
+		if (sizes.includes(size) && !this.inert) await this.configure(size);
+	}
+
+	/** Switches between human play and the Prolog solution player. */
+	async setPlayer(player: "user" | "prolog"): Promise<void> {
+		if (this.engine && !this.inert && !this.hasAttribute("player-disabled"))
+			await this.configure(player);
+	}
+
+	private async configure(choice: number | "user" | "prolog"): Promise<void> {
+		const revision = ++this.revision;
+		const size = typeof choice === "number" ? choice : 0;
+		try {
+			if (sizes.includes(size)) {
+				const answer = await binaryQuery(
+					`example(${size},Base), clue_count(Base,Min), Target is Min+2, generate_puzzle(${size},Target,Clues,Solution)`,
+				);
+				if (revision !== this.revision || !this.isConnected) return;
+				const clues = answer.Clues as number[][];
+				const solution = answer.Solution as number[][];
+				this.currentPuzzle = solution
+					.map((row, r) =>
+						row.map((d, c) => (clues[r]?.[c] === -1 ? d : `${d}!`)).join(""),
+					)
+					.join("\n");
+				this.engine = new BinaryEngine({ onChange: () => this.updateStatus() });
+				this.engine.initialize(this.currentPuzzle);
+				if (!this.hasAttribute("player-disabled")) this.player = "user";
+				this.render();
+				if (this.player === "prolog") await this.preparePlayback(revision);
+			} else if (choice === "user" && this.engine) {
+				if (this.player === "prolog") this.engine.resetGame();
+				this.player = "user";
+				this.render();
+			} else if (choice === "prolog" && this.engine) {
+				this.player = "prolog";
+				this.render();
+				await this.preparePlayback(revision);
+			}
+		} catch (error) {
+			if (revision === this.revision && this.isConnected && this.statusElement)
+				this.statusElement.textContent =
+					error instanceof Error ? error.message : String(error);
+		}
+	}
+
+	protected disconnectedCallback(): void {
+		this.revision++;
+		this.playback?.stop();
+	}
+
+	private async preparePlayback(revision: number): Promise<void> {
+		try {
+			const cells = parseBinary(this.currentPuzzle);
+			const clues = cells.map((row) =>
+				row.map((cell) => (cell.isInitial ? Number(cell.value) : -1)),
+			);
+			const reference = cells.map((row) =>
+				row.map((cell) => Number(cell.solution)),
+			);
+			const answer = await binaryQuery(
+				`Clues=${JSON.stringify(clues)}, Solution=${JSON.stringify(reference)}, solve(Clues,Solution), replay(Clues,Solution,Moves)`,
+			);
+			if (revision !== this.revision || !this.isConnected || !this.engine)
+				return;
+			this.playback = new GamePlayback(
+				this,
+				answer.Moves as BinaryMove[],
+				(moves) => {
+					this.engine?.displaySteps(
+						moves.map(([, r, c, d]) => [r - 1, c - 1, d === 0 ? "0" : "1"]),
+					);
+					this.updateStatus();
+				},
+				describeBinaryMove,
+			);
+			this.playback.command("restart");
+		} catch (error) {
+			if (revision === this.revision && this.statusElement)
+				this.statusElement.textContent =
+					error instanceof Error ? error.message : String(error);
+		}
 	}
 
 	/**
@@ -323,10 +547,24 @@ export class TpBinary extends TpRenderable {
 		)
 			return;
 
+		const mode = this.querySelector(".tp-binary-mode");
+		const modeLabel = mode?.querySelector("[data-entry-mode-label]");
+		if (modeLabel)
+			modeLabel.textContent = this.engine.noteMode ? "Note" : "Game";
+		mode?.toggleAttribute("disabled", this.player === "prolog");
+		mode?.setAttribute("aria-pressed", String(Boolean(this.engine.noteMode)));
+		const playerLabel = this.querySelector("[data-player-label]");
+		if (playerLabel)
+			playerLabel.textContent =
+				this.player === "prolog" ? "Player: Prolog" : "Player: User";
 		const validation = this.engine.getValidation();
 		gameActivity(this, this.engine.canUndo(), validation.isComplete);
-		this.undoButton.disabled = !this.engine.canUndo();
-		this.redoButton.disabled = !this.engine.canRedo();
+		this.undoButton.disabled = !(
+			this.playback?.canPrevious ?? this.engine.canUndo()
+		);
+		this.redoButton.disabled = !(
+			this.playback?.canNext ?? this.engine.canRedo()
+		);
 		this.statusElement.className = "tp-binary-status";
 
 		if (validation.isComplete) {
@@ -384,20 +622,23 @@ export class TpBinary extends TpRenderable {
 
 	/** Restores the preceding grid state and updates the controls. */
 	undo(): void {
-		this.engine?.undo();
+		if (this.playback) this.playback.command("previous");
+		else this.engine?.undo();
 		this.updateStatus();
 	}
 
 	/** Restores the next grid state and updates the controls. */
 	redo(): void {
-		this.engine?.redo();
+		if (this.playback) this.playback.command("next");
+		else this.engine?.redo();
 		this.updateStatus();
 	}
 	private applyAssistance(action: string): void {
 		if (!this.engine) return;
 		switch (action) {
 			case "reset-game":
-				this.engine.resetGame();
+				if (this.playback) this.playback.command("restart");
+				else this.engine.resetGame();
 				break;
 			case "show-incorrect":
 				this.engine.showIncorrectCells();
@@ -414,7 +655,8 @@ export class TpBinary extends TpRenderable {
 				}
 				break;
 			case "show-solution":
-				this.engine.showSolution();
+				if (this.playback) this.playback.command("end");
+				else this.engine.showSolution();
 				break;
 			default:
 				break;

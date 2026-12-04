@@ -525,10 +525,7 @@ export class TpWari extends TpRenderable {
 			total.textContent = String(count);
 			b.append(label, seeds, total);
 			b.addEventListener("click", () => {
-				if (this.humanTurn()) {
-					this.focusPit = pit;
-					this.move(pit);
-				}
+				this.activatePit(pit);
 			});
 			b.addEventListener("focus", () => {
 				this.focusPit = pit;
@@ -614,15 +611,17 @@ export class TpWari extends TpRenderable {
 				`tp-icon-button[data-playback="${id}"]`,
 			)?.toggleAttribute("disabled", disabled);
 	}
+	/** Plays a pit on a human turn and retains it as the board focus. */
+	activatePit(pit: number): void {
+		if (!this.humanTurn() || !this.order().includes(pit)) return;
+		this.focusPit = pit;
+		this.move(pit);
+	}
 	private key = (event: KeyboardEvent): void => {
 		const cell = (event.target as Element).closest<HTMLButtonElement>(
 			"[data-pit]",
 		);
 		if (!cell) return;
-		const order = this.order(),
-			index = order.indexOf(Number(cell.dataset.pit)),
-			r = Math.floor(index / 6),
-			c = index % 6;
 		const offsets: Record<string, [number, number]> = {
 			ArrowLeft: [0, -1],
 			ArrowRight: [0, 1],
@@ -632,15 +631,24 @@ export class TpWari extends TpRenderable {
 		const offset = offsets[event.key];
 		if (!offset) return;
 		event.preventDefault();
-		const rr = r + offset[0],
-			cc = c + offset[1];
+		this.moveFocus(offset[0], offset[1], Number(cell.dataset.pit));
+	};
+	/** Moves focus one pit along the displayed board. */
+	moveFocus(vertical: number, horizontal: number, pit = this.focusPit): void {
+		const order = this.order(),
+			index = order.indexOf(pit),
+			r = Math.floor(index / 6),
+			c = index % 6;
+		if (index < 0) return;
+		const rr = r + vertical,
+			cc = c + horizontal;
 		if (rr < 0 || rr > 1 || cc < 0 || cc > 5) return;
 		this.focusPit = order[rr * 6 + cc] ?? this.focusPit;
 		this.mark();
 		this.board
 			?.querySelector<HTMLButtonElement>(`[data-pit="${this.focusPit}"]`)
 			?.focus();
-	};
+	}
 
 	/** Opens or closes the game assistance menu. */
 	toggleHelp(): void {

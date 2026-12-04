@@ -105,6 +105,11 @@
       "description": "Opens the project file at the given path and selects its editor tab."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "openLocalProject(jsonProject: boolean): Promise<void>",
       "inherited": true,
       "description": "Opens a local project chooser; true selects project JSON."

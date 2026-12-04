@@ -122,9 +122,19 @@
       "description": "Opens or closes the graph definition files menu."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "openZoom(): void",
       "inherited": false,
       "description": "Opens the enlarged graph dialog."
+    },
+    {
+      "name": "panView(horizontal: number, vertical: number): void",
+      "inherited": false,
+      "description": "Pans the plot in tenths of each visible axis range. Positive arguments match Right and Up."
     },
     {
       "name": "previous(): void",

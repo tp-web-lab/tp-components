@@ -42,7 +42,23 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-tree>`** element.
+
+  ```html
+  <tp-tree selectable="" guides="" level="2">
+    <ul>
+      <li>Project
+        <ul>
+          <li>Documentation
+            <ul><li>Getting started</li><li>Examples</li></ul>
+          </li>
+          <li>Source code</li>
+          <li>README.md</li>
+        </ul>
+      </li>
+    </ul>
+  </tp-tree>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -119,6 +135,49 @@ Use `<tp-tree>` as shown below.
 ### Long item labels
 
 Items stay on a single line. When a label or a nested branch exceeds the available width, scroll horizontally inside the tree to read the remaining content. The tree stays within its container.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-tree`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

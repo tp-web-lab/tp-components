@@ -107,9 +107,19 @@
       "description": "Moves the marker identified by id to a relative edge position clamped to 0..1; throws when the marker is unknown."
     },
     {
+      "name": "moveSelectionBy(dx: number, dy: number): boolean",
+      "inherited": true,
+      "description": "Moves selected nodes by canvas units and restores keyboard focus to the canvas."
+    },
+    {
       "name": "openFile(): Promise<void>",
       "inherited": true,
       "description": "Opens the graph JSON file chooser."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "openLabelEditor(id: string): void",
@@ -170,6 +180,11 @@
       "name": "selectCommentColor(value: string | undefined): void",
       "inherited": true,
       "description": "Selects the color of subsequently inserted comments, closes the palette and refreshes it."
+    },
+    {
+      "name": "selectMany(ids: readonly string[]): void",
+      "inherited": true,
+      "description": "Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection."
     },
     {
       "name": "selectShapeType(type: string): void",
@@ -270,6 +285,36 @@
       "name": "unregisterPalette(id: string): void",
       "inherited": true,
       "description": "Removes the palette with the supplied ID and selects a remaining shape if needed; does not remove existing graph nodes."
+    },
+    {
+      "name": "updatePotentiometerPosition(percent: number): void",
+      "inherited": false,
+      "description": "Sets the wiper position of the selected potentiometer as a percentage."
+    },
+    {
+      "name": "updateSelectedLabel(value: string): void",
+      "inherited": false,
+      "description": "Changes the label of the selected circuit element."
+    },
+    {
+      "name": "updateSelectedUnit(scale: number): void",
+      "inherited": false,
+      "description": "Applies a unit scale to the selected circuit element."
+    },
+    {
+      "name": "updateSelectedValue(value: number): void",
+      "inherited": false,
+      "description": "Sets the numeric value of the selected circuit element."
+    },
+    {
+      "name": "updateVoltageSourceFrequency(frequency: number): void",
+      "inherited": false,
+      "description": "Changes the frequency of the selected voltage source."
+    },
+    {
+      "name": "updateVoltageSourceWaveform(waveform: string): void",
+      "inherited": false,
+      "description": "Selects the waveform of the selected voltage source."
     },
     {
       "name": "zoomIn(): void",

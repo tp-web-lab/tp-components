@@ -40,9 +40,19 @@
   ],
   "methods": [
     {
+      "name": "checkGuess(): void",
+      "inherited": false,
+      "description": "Scores the current row or asks the player to fill the missing pegs."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "redo(): void",
@@ -70,9 +80,24 @@
       "description": "Fills the current guess with the complete solution."
     },
     {
+      "name": "selectColor(color: MastermindColor): void",
+      "inherited": false,
+      "description": "Selects a palette color and fills the first empty peg of the current attempt."
+    },
+    {
+      "name": "setPeg(col: number, color: MastermindColor = this.selectedColor): void",
+      "inherited": false,
+      "description": "Places an available color at a zero-based position in the current guess."
+    },
+    {
       "name": "showRules(): void",
       "inherited": false,
       "description": "Opens the rules of this game in its drawer."
+    },
+    {
+      "name": "submitGuess(colors: readonly string[]): Feedback",
+      "inherited": false,
+      "description": "Submits a complete proposal as one turn and returns its exact and misplaced counts."
     },
     {
       "name": "toggleHelp(): void",

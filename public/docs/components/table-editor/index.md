@@ -238,6 +238,49 @@ CSV, JSON and XLSX contain all cell strings, including the heading row. JSON is 
 
 Images include the caption below the table, column alignment and the current colors. Column widths follow the rendered HTML table; exports contain the complete table, including columns outside the scrollable area. `exportSvg()` asynchronously returns the standalone SVG source. Raster formats use the same drawing through `tp-save-image`. PNG was verified in Chrome, Firefox and Safari; native WebP encoding was verified in Chrome and Firefox. Safari may return PNG when asked for WebP: this unsupported encoding is reported as an error instead of saving a PNG with a `.webp` extension.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-table-editor`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

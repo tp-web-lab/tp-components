@@ -34,7 +34,13 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-slider>`** element.
+
+  ```html
+  <tp-slider scrollbar="" item-width="10rem" gap="1rem" style="max-block-size: 8rem">
+    <tp-box>First</tp-box><tp-box>Second</tp-box><tp-box>Third</tp-box><tp-box>Fourth</tp-box>
+  </tp-slider>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -109,6 +115,49 @@ The defaults are `gap="1rem"`, `item-width="auto"`, `slider-height="auto"`, a tr
   </tp-slider>
 </tp-box>
 ```
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-slider`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

@@ -496,6 +496,23 @@ export class TpXYPlot extends TpRenderable {
 		}
 	}
 
+	/** Pans the plot in tenths of each visible axis range. Positive arguments match Right and Up. */
+	panView(horizontal: number, vertical: number): void {
+		if (
+			!this.zoomDiagram ||
+			!Number.isFinite(horizontal) ||
+			!Number.isFinite(vertical)
+		)
+			return;
+		const x = this.zoomRange(this.zoomDiagram.xAxis, this.zoomLevel);
+		const y = this.zoomRange(this.zoomDiagram.yAxis, this.zoomLevel);
+		this.renderViewport(
+			this.zoomLevel,
+			this.panX - (horizontal * (x[1] - x[0])) / 10,
+			this.panY - (vertical * (y[1] - y[0])) / 10,
+		);
+	}
+
 	/** Enables dragging and keyboard panning on the stable SVG container. */
 	private bindPan(host: HTMLElement): void {
 		host.tabIndex = 0;
@@ -508,7 +525,7 @@ export class TpXYPlot extends TpRenderable {
 			if (event.target !== host || !this.zoomDiagram) return;
 			if (event.key === "Home") {
 				event.preventDefault();
-				this.renderViewport(0, 0, 0);
+				this.resetZoom();
 				return;
 			}
 			const direction = {
@@ -519,13 +536,7 @@ export class TpXYPlot extends TpRenderable {
 			}[event.key];
 			if (!direction) return;
 			event.preventDefault();
-			const x = this.zoomRange(this.zoomDiagram.xAxis, this.zoomLevel);
-			const y = this.zoomRange(this.zoomDiagram.yAxis, this.zoomLevel);
-			this.renderViewport(
-				this.zoomLevel,
-				this.panX - ((direction[0] ?? 0) * (x[1] - x[0])) / 10,
-				this.panY - ((direction[1] ?? 0) * (y[1] - y[0])) / 10,
-			);
+			this.panView(direction[0] ?? 0, direction[1] ?? 0);
 		});
 		host.addEventListener("pointerdown", (event) => {
 			if (
@@ -874,9 +885,9 @@ export class TpXYPlot extends TpRenderable {
 			}
 			for (const button of this.querySelectorAll("[data-xy-history]")) {
 				button.addEventListener("click", () =>
-					this.navigateHistory(
-						button.getAttribute("data-xy-history") === "redo",
-					),
+					button.getAttribute("data-xy-history") === "redo"
+						? this.redo()
+						: this.undo(),
 				);
 			}
 			this.querySelector(".tp-xy-plot-dialog")?.addEventListener("close", () =>
@@ -885,12 +896,9 @@ export class TpXYPlot extends TpRenderable {
 			for (const button of this.querySelectorAll("[data-xy-zoom]")) {
 				button.addEventListener("click", () => {
 					if (button.hasAttribute("disabled")) return;
-					if (button.getAttribute("data-xy-zoom") === "reset")
-						this.renderViewport(0, 0, 0);
-					else
-						this.changeZoom(
-							button.getAttribute("data-xy-zoom") === "in" ? 1 : -1,
-						);
+					if (button.getAttribute("data-xy-zoom") === "reset") this.resetZoom();
+					else if (button.getAttribute("data-xy-zoom") === "in") this.zoomIn();
+					else this.zoomOut();
 				});
 			}
 		}

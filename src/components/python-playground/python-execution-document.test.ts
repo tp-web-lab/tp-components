@@ -3,6 +3,22 @@ import { TpProject } from '../playground/project.js';
 import { buildPythonExecutionDocument } from './python-execution-document.js';
 
 describe('buildPythonExecutionDocument', () => {
+  it('preserves project scripts when embedding files inside the Python runner', async () => {
+    const html = '<main id="board"></main><script>window.ready = true;</script>';
+    const result = await buildPythonExecutionDocument(new TpProject({
+      files: [
+        { path: '/index.html', content: html },
+        { path: '/main.py', content: 'print("</script>")' },
+      ],
+    }));
+    const preview = new DOMParser().parseFromString(result.html, 'text/html');
+    const scripts = Array.from(preview.scripts, script => script.textContent);
+    expect(scripts).toContain('window.ready = true;');
+    const runner = scripts.find(source => source.includes('function writeProjectFiles'));
+    expect(runner).toContain('void main();');
+    expect(runner).toContain('\\u003c/script>');
+  });
+
   it('reloads Matplotlib modules for each preview document', async () => {
     const document = await buildPythonExecutionDocument(new TpProject({
       files: [{ path: '/main.py', content: 'from matplotlib import pyplot as plt\nplt.show()' }],

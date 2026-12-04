@@ -122,6 +122,49 @@ File choosers may require a user gesture. Await asynchronous methods to wait for
 
 In a test file, `tp-test-program-output` contains the initial program’s printed output followed by its final value, as a trimmed string. It is captured before the tests run. Use it for integration tests of a program that runs at load time, without executing a stateful or expensive program twice. Ordinary procedure tests should call the procedures directly with `test-equal` or `test-assert`.
 
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-scheme-playground`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
 ### Importing
 
 ::: tp-tabs

@@ -407,14 +407,7 @@ export class TpMastermind extends TpRenderable {
 		)) {
 			button.addEventListener("click", () => {
 				const color = button.dataset.color as MastermindColor;
-				this.selectedColor = color;
-				const firstEmpty =
-					this.guesses[this.currentAttempt]?.indexOf(null) ?? -1;
-				if (firstEmpty >= 0) {
-					this.setPeg(firstEmpty, color);
-				} else {
-					this.render();
-				}
+				this.selectColor(color);
 			});
 		}
 
@@ -431,7 +424,18 @@ export class TpMastermind extends TpRenderable {
 		}
 	}
 
-	private setPeg(col: number, color: MastermindColor): void {
+	/** Selects a palette color and fills the first empty peg of the current attempt. */
+	selectColor(color: MastermindColor): void {
+		if (!this.colors.includes(color)) return;
+		this.selectedColor = color;
+		const empty = this.guesses[this.currentAttempt]?.indexOf(null) ?? -1;
+		if (empty >= 0) this.setPeg(empty, color);
+		else this.render();
+	}
+
+	/** Places an available color at a zero-based position in the current guess. */
+	setPeg(col: number, color: MastermindColor = this.selectedColor): void {
+		if (!Number.isInteger(col) || !this.colors.includes(color)) return;
 		const guess = this.guesses[this.currentAttempt];
 		if (!guess || this.outcome !== "playing" || col < 0 || col >= guess.length)
 			return;
@@ -444,14 +448,38 @@ export class TpMastermind extends TpRenderable {
 		this.render();
 	}
 
-	private checkGuess(): void {
+	/** Submits a complete proposal as one turn and returns its exact and misplaced counts. */
+	submitGuess(colors: readonly string[]): Feedback {
+		if (this.outcome !== "playing" || !this.solution.length)
+			throw new Error("Start a game before submitting a guess.");
+		if (
+			colors.length !== this.solution.length ||
+			!colors.every((c) => this.colors.includes(c as MastermindColor))
+		)
+			throw new Error("Use one available color for each peg.");
+		if (!this.chronometerStarted) {
+			this.querySelector<TpChronometer>(".tp-mastermind-chronometer")?.play();
+			this.chronometerStarted = true;
+		}
+		const guess = [...colors] as MastermindColor[];
+		this.guesses[this.currentAttempt] = guess;
+		return this.finishGuess(guess);
+	}
+
+	/** Scores the current row or asks the player to fill the missing pegs. */
+	checkGuess(): void {
+		if (this.outcome !== "playing") return;
 		const guess = this.guesses[this.currentAttempt];
 		if (!guess || guess.some((color) => color === null)) {
 			this.setStatusMessage("Complete the current guess first");
 			return;
 		}
 
-		const result = this.scoreGuess(guess as MastermindColor[]);
+		this.finishGuess(guess as MastermindColor[]);
+	}
+
+	private finishGuess(guess: MastermindColor[]): Feedback {
+		const result = this.scoreGuess(guess);
 		this.feedback[this.currentAttempt] = result;
 		if (result.exact === this.solution.length) {
 			this.outcome = "won";
@@ -465,6 +493,7 @@ export class TpMastermind extends TpRenderable {
 		}
 		this.pushHistory();
 		this.render();
+		return { ...result };
 	}
 
 	private scoreGuess(guess: MastermindColor[]): Feedback {

@@ -34,7 +34,15 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-avatar-group>`** element.
+
+  ```html
+  <tp-avatar-group>
+    <tp-avatar initials="AL" label="Ada Lovelace"></tp-avatar>
+    <tp-avatar initials="GH" label="Grace Hopper"></tp-avatar>
+    <tp-avatar initials="KT" label="Katherine Johnson"></tp-avatar>
+  </tp-avatar-group>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -84,6 +92,49 @@ Place `tp-avatar` elements directly inside the group. Each avatar keeps its own 
 - `orientation="horizontal"` (default) arranges avatars in a row; `vertical` arranges them from top to bottom, with the same stacking rule.
 
 In a right-to-left document, the horizontal row follows the inherited text direction. The `order` attribute still describes stacking relative to author order, independently of text direction. The group does not wrap.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-avatar-group`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

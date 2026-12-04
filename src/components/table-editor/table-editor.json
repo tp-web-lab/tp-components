@@ -130,6 +130,11 @@
       "description": "Returns the rendered HTML table as a standalone SVG, including formulas and computed theme styles."
     },
     {
+      "name": "extendSelection(vertical: number, horizontal: number, row = this.row, column = this.column): void",
+      "inherited": false,
+      "description": "Extends the current selection by the given row and column offsets."
+    },
+    {
       "name": "getCellType(row: number, column: number): TableCellType",
       "inherited": false,
       "description": "Returns a cell's field type; row and column indexes are zero-based."
@@ -170,6 +175,16 @@
       "description": "Merges an inclusive rectangle (zero-based coordinates), preserving all underlying contents and field types."
     },
     {
+      "name": "openCellMenu(row: number, column: number, x: number, y: number): void",
+      "inherited": false,
+      "description": "Opens the context menu for a cell at the given viewport coordinates."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "redo(): void",
       "inherited": false,
       "description": "Reapplies the last undone table edit."
@@ -178,6 +193,11 @@
       "name": "reset(): void",
       "inherited": false,
       "description": "Restores the initial table; the reset can be undone."
+    },
+    {
+      "name": "resizeColumn(column: number, width: number): void",
+      "inherited": false,
+      "description": "Sets a column width in pixels and records the edit for undo."
     },
     {
       "name": "setCellType(row: number, column: number, type: TableCellType): boolean",

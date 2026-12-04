@@ -562,7 +562,7 @@ export class TpChess extends TpRenderable {
 				return;
 			}
 			const square = this.squareAt(event.target);
-			if (square) this.activate(square);
+			if (square) this.activateSquare(square);
 		});
 		board.addEventListener("keydown", this.key);
 		board.addEventListener("pointerdown", this.down);
@@ -586,9 +586,7 @@ export class TpChess extends TpRenderable {
 		this.promotionPanel.addEventListener("keydown", (event) => {
 			if (event.key === "Escape") {
 				event.preventDefault();
-				this.pending = undefined;
-				this.render();
-				this.focusCell();
+				this.cancelPromotion();
 			}
 		});
 		this.status = document.createElement("p");
@@ -757,6 +755,21 @@ export class TpChess extends TpRenderable {
 		return `${move.before.split(" ")[5]}${move.color === "w" ? "." : "…"} ${move.color === "w" ? "White" : "Black"} ${names[move.piece]}: ${move.from} → ${move.to}`;
 	}
 
+	/** Completes a pending pawn promotion with the chosen piece. */
+	choosePromotion(piece: ChessPromotion): void {
+		if (!this.pending) return;
+		this.move(this.pending.from, this.pending.to, piece);
+		this.focusCell();
+	}
+
+	/** Dismisses the pending promotion and restores focus to the board. */
+	cancelPromotion(): void {
+		if (!this.pending) return;
+		this.pending = undefined;
+		this.render();
+		this.focusCell();
+	}
+
 	private renderPromotion(): void {
 		if (!this.promotionPanel) return;
 		this.promotionPanel.replaceChildren();
@@ -769,13 +782,7 @@ export class TpChess extends TpRenderable {
 			const button = document.createElement("tp-button");
 			button.textContent = names[promotion];
 			button.setAttribute("size", "s");
-			button.addEventListener("click", () => {
-				const pending = this.pending;
-				if (pending) {
-					this.move(pending.from, pending.to, promotion);
-					this.focusCell();
-				}
-			});
+			button.addEventListener("click", () => this.choosePromotion(promotion));
 			this.promotionPanel.append(button);
 		}
 	}
@@ -808,7 +815,8 @@ export class TpChess extends TpRenderable {
 			?.querySelector<HTMLButtonElement>(`[data-square="${this.focusSquare}"]`)
 			?.focus();
 	}
-	private activate(square: Square): void {
+	/** Selects a playable square or completes the selected move during a human turn. */
+	public activateSquare(square: Square): void {
 		if (!this.humanTurn()) return;
 		if (
 			this.selected &&
@@ -842,11 +850,7 @@ export class TpChess extends TpRenderable {
 		const square = this.squareAt(event.target);
 		if (!square) return;
 		if (event.key === "Escape") {
-			this.cancelDrag();
-			this.selected = undefined;
-			this.pending = undefined;
-			this.highlightLegalMove();
-			this.renderPromotion();
+			this.cancelSelection();
 			return;
 		}
 		const direction = {
@@ -854,24 +858,38 @@ export class TpChess extends TpRenderable {
 			ArrowRight: 1,
 			ArrowUp: -8,
 			ArrowDown: 8,
-		}[event.key];
-		if (direction !== undefined) {
+		} as const;
+		const offset = direction[event.key as keyof typeof direction];
+		if (typeof offset === "number") {
 			event.preventDefault();
-			const cells = Array.from(
-				this.board?.querySelectorAll<HTMLButtonElement>("[data-square]") ?? [],
-			);
-			const index = cells.findIndex((c) => c.dataset.square === square);
-			const next = index + direction;
-			if (
-				next < 0 ||
-				next >= 64 ||
-				(Math.abs(direction) === 1 &&
-					Math.floor(index / 8) !== Math.floor(next / 8))
-			)
-				return;
-			cells[next]?.focus();
+			this.moveFocus(offset, square);
 		}
 	};
+	/** Cancels the current move and clears its visual selection. */
+	cancelSelection(): void {
+		this.cancelDrag();
+		this.selected = undefined;
+		this.pending = undefined;
+		this.highlightLegalMove();
+		this.renderPromotion();
+	}
+	/** Moves board focus one square by its displayed offset. */
+	moveFocus(direction: -8 | -1 | 1 | 8, square = this.focusSquare): void {
+		const cells = Array.from(
+			this.board?.querySelectorAll<HTMLButtonElement>("[data-square]") ?? [],
+		);
+		const index = cells.findIndex((c) => c.dataset.square === square);
+		if (index < 0) return;
+		const next = index + direction;
+		if (
+			next < 0 ||
+			next >= 64 ||
+			(Math.abs(direction) === 1 &&
+				Math.floor(index / 8) !== Math.floor(next / 8))
+		)
+			return;
+		cells[next]?.focus();
+	}
 	private down = (event: PointerEvent): void => {
 		this.suppressClick = false;
 		if (event.button !== 0 || !this.humanTurn()) return;
@@ -924,7 +942,7 @@ export class TpChess extends TpRenderable {
 		this.suppressClick = true;
 		if (drag.active) {
 			if (to && this.humanTurn()) this.humanMove(drag.from, to);
-		} else if (to === drag.from) this.activate(drag.from);
+		} else if (to === drag.from) this.activateSquare(drag.from);
 	};
 	private cancelDrag = (): void => {
 		const drag = this.drag;

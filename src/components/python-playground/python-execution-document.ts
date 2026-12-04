@@ -40,13 +40,15 @@ export async function buildPythonExecutionDocument(
 	const htmlFile = findProjectFile(project, "/index.html");
 	const body = htmlFile?.content ?? "";
 
-	const filesJson = JSON.stringify(
+	const json = (value: unknown) =>
+		JSON.stringify(value).replaceAll("<", "\\u003c");
+	const filesJson = json(
 		Object.fromEntries(project.files.map((file) => [file.path, file.content])),
 	);
 
-	const entryPathJson = JSON.stringify(entryFile.path);
-	const libsJson = JSON.stringify(options.libs ?? []);
-	const scopeJson = JSON.stringify(options.scope ?? "default");
+	const entryPathJson = json(entryFile.path);
+	const libsJson = json(options.libs ?? []);
+	const scopeJson = json(options.scope ?? "default");
 
 	const setupPython = `
 import sys

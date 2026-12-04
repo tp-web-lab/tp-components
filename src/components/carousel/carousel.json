@@ -100,6 +100,11 @@
       "description": "Selects the next image, wrapping when loop is enabled."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "previous(): void",
       "inherited": false,
       "description": "Selects the previous image, wrapping when loop is enabled."

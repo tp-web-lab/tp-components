@@ -1,0 +1,16 @@
+{
+  "name": "tp-question — Basic usage",
+  "entry": "/main.js",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.js",
+      "language": "javascript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-question>\n    <dl>\n      <dt>Title</dt><dd>Reflection</dd>\n      <dt>Prompt</dt><dd>Describe one benefit of web components.</dd>\n    <dt>Form</dt><dd><tp-textfield multiline=\"\" rows=\"3\" placeholder=\"Type your answer...\"></tp-textfield></dd>\n      <dt>Feedback</dt><dd>Think about encapsulation and reuse.</dd>\n      <dt>Solution</dt><dd>They package reusable behavior behind a custom element.</dd>\n    </dl>\n  </tp-question>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+    }
+  ]
+}

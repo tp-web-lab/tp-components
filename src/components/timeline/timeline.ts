@@ -107,10 +107,14 @@ export class TpTimeline extends TpRenderable {
 			return;
 		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 		event.preventDefault();
-		list.scrollLeft +=
-			(event.key === "ArrowRight" ? 1 : -1) *
-			Math.max(80, list.clientWidth * 0.8);
+		this.scrollPage(event.key === "ArrowRight" ? 1 : -1);
 	};
+	/** Scrolls the horizontal timeline by one keyboard step. */
+	scrollPage(direction: 1 | -1): void {
+		const list = this.querySelector<HTMLOListElement>(":scope > ol");
+		if (list && this.orientation === "horizontal")
+			list.scrollLeft += direction * Math.max(80, list.clientWidth * 0.8);
+	}
 
 	/** Reflects layout changes while retaining event nodes and their state. */
 	protected attributeChangedCallback(): void {

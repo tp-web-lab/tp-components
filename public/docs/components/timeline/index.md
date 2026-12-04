@@ -46,7 +46,27 @@ value attribute
 : This component does not use a `value` attribute for initial content.
 
 internal script
-: This component does not read its initial content from an internal script.
+: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-timeline>`** element.
+
+  ```html
+  <tp-timeline>
+    <dl>
+      <dt>Time</dt><dd>09:00</dd>
+      <dt>Icon</dt><dd><tp-icon name="home"></tp-icon></dd>
+      <dt>Title</dt><dd>Welcome</dd>
+      <dt>Content</dt><dd>Meet the team and explore the project.</dd>
+    </dl>
+    <dl>
+      <dt>Time</dt><dd>10:00</dd>
+      <dt>Title</dt><dd>Workshop</dd>
+      <dt>Content</dt><dd>Build your first component together.</dd>
+    </dl>
+    <dl>
+      <dt>Time</dt><dd>12:00</dd>
+      <dt>Title</dt><dd>Closing session</dd>
+    </dl>
+  </tp-timeline>
+  ```
 
 external file
 : This component does not load its initial content from an external file.
@@ -152,6 +172,49 @@ Field names are case-insensitive and their order inside an event does not matter
 In native markup, consecutive definition lists may be merged by the parser. You can therefore also use one list with repeated groups: start every event with `Time`, followed by its other fields.
 
 Set `orientation="horizontal"` for a horizontal timeline; the default is `vertical`. Invalid orientation values fall back to vertical. In right-to-left documents, the layout follows the reading direction.
+
+### From a programming language
+
+Each program displays the **Basic usage** example for `tp-timeline`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
 
 ### Importing
 

@@ -58,7 +58,7 @@ import { prologNotebookSource } from "./prolog-notebook-source.js";
  */
 // tp-docgen:dependencies:end
 
-import { getCodeFromScript } from "../../utilities/code.js";
+import { getCodeFromFile, getCodeFromScript } from "../../utilities/code.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { readInterpreterSource } from "../interpreter/interpreter-source.js";
@@ -109,6 +109,8 @@ const prologLibraries = [
  * @cssprop [--tp-prolog-language-icon-size=1.5em] Size of the language icon in the toolbar.
  * @cssprop [--tp-prolog-trace-drawer-width=75%] Width of the trace drawer.
  * @keyboard {Shift+Enter} Reload changed source, then execute the current query from its input field.
+ * @attr {number} inference-limit = 1000000 - Maximum inference count per query answer.
+ * @attr {string} preload = "" - Space-separated Prolog sources consulted before the editable program on session creation.
  * @attr {string} src = "" - External Prolog source file; takes precedence over value and the inline script. Changes take effect on Reset.
  * @attr {boolean} tracer = false - Enables recording the current program and query in a drawer initially 75% wide.
  * @attr {string} query = "" - Initial query shown in the prompt and restored by Reset.
@@ -175,6 +177,25 @@ export class TpProlog extends TpRenderable {
 	private history: string[] = [];
 	private historyIndex = 0;
 	private draft = "";
+	/** Recalls the preceding command, saving the unfinished prompt on first use. */
+	public previousHistoryEntry(): void {
+		this.moveInHistory(-1);
+	}
+	/** Recalls the following command, restoring the unfinished prompt after the last entry. */
+	public nextHistoryEntry(): void {
+		this.moveInHistory(1);
+	}
+	private moveInHistory(delta: number): void {
+		if (!this.input || this.busy) return;
+		if (this.historyIndex === this.history.length)
+			this.draft = this.input.value;
+		this.historyIndex = Math.max(
+			0,
+			Math.min(this.history.length, this.historyIndex + delta),
+		);
+		this.input.value = this.history[this.historyIndex] ?? this.draft;
+	}
+
 	private generation = 0;
 
 	/** Program consulted at startup; changes take effect on reset. */
@@ -417,7 +438,7 @@ export class TpProlog extends TpRenderable {
 			event.preventDefault();
 			if (event.repeat) return;
 			const reload = !event.ctrlKey && !event.altKey && !event.metaKey;
-			void this.runQuery(this.input.value, reload);
+			void this.run(this.input.value, reload);
 		}
 		if (event.key === "Escape") {
 			event.preventDefault();
@@ -425,16 +446,8 @@ export class TpProlog extends TpRenderable {
 		}
 		if (event.key === "ArrowUp" || event.key === "ArrowDown") {
 			event.preventDefault();
-			if (this.historyIndex === this.history.length)
-				this.draft = this.input.value;
-			this.historyIndex = Math.max(
-				0,
-				Math.min(
-					this.history.length,
-					this.historyIndex + (event.key === "ArrowUp" ? -1 : 1),
-				),
-			);
-			this.input.value = this.history[this.historyIndex] ?? this.draft;
+			if (event.key === "ArrowUp") this.previousHistoryEntry();
+			else this.nextHistoryEntry();
 		}
 	}
 
@@ -537,6 +550,12 @@ export class TpProlog extends TpRenderable {
 			const engine = await createPrologEngine((text) => {
 				if (generation === this.generation) this.write(text);
 			}, this.hasAttribute("data-tp-notebook-interpreter"));
+			const dependencies =
+				(this.getAttribute("preload") ?? "").match(/\S+/g) ?? [];
+			for (const [index, path] of dependencies.entries()) {
+				const { value } = await getCodeFromFile(path, "prolog", this);
+				await engine.prolog.load_string(value, `/preload-${index}.pl`);
+			}
 			if (source.trim())
 				await engine.prolog.load_string(
 					source,
@@ -641,8 +660,11 @@ export class TpProlog extends TpRenderable {
 	}
 
 	/** Reloads changed source, then executes a query and displays its first answer. */
-	async run(source = this.input?.value ?? this.query): Promise<void> {
-		await this.runQuery(source, true);
+	async run(
+		source = this.input?.value ?? this.query,
+		reload = true,
+	): Promise<void> {
+		await this.runQuery(source, reload);
 	}
 
 	private async runQuery(source: string, reload = false): Promise<void> {
@@ -671,9 +693,13 @@ export class TpProlog extends TpRenderable {
 			this.historyIndex = this.history.length;
 			this.draft = this.input?.value ?? "";
 			const engine = await this.runtime();
+			const limit = Number(this.getAttribute("inference-limit"));
 			await engine.prolog.forEach(
-				"engine_create(Text, (call_with_inference_limit(tp_runtime:run(Source, Text), 1000000, Limit), (Limit == inference_limit_exceeded -> throw(error(resource_error(inference_limit), tp_prolog)); true)), tp_repl)",
-				{ Source: query },
+				"engine_create(Text, (call_with_inference_limit(tp_runtime:run(Source, Text), Budget, Limit), (Limit == inference_limit_exceeded -> throw(error(resource_error(inference_limit), tp_prolog)); true)), tp_repl)",
+				{
+					Source: query,
+					Budget: Number.isSafeInteger(limit) && limit > 0 ? limit : 1_000_000,
+				},
 			);
 			this.pending = true;
 			await this.advance();

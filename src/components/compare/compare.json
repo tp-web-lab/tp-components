@@ -63,9 +63,19 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
       "description": "Resets the position to its initial value."
+    },
+    {
+      "name": "setPosition(percentage: number): void",
+      "inherited": false,
+      "description": "Positions the divider at a percentage within its interactive limits."
     }
   ],
   "events": [],

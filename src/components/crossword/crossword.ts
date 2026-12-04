@@ -148,6 +148,22 @@ export class TpCrossword extends TpRenderable {
 	 */
 	private engine: CrosswordEngine | null = null;
 
+	/** Enters a value at zero-based grid coordinates using the current entry mode. */
+	enterLetter(row: number, col: number, value: string): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.enterLetter(row, col, value);
+	}
+	/** Moves focus to the next editable square in the given cardinal direction. */
+	moveFocus(row: number, col: number, rowStep: number, colStep: number): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.moveFocus(row, col, rowStep, colStep);
+	}
+	/** Erases a cell according to the active editing mode. */
+	eraseCell(row: number, col: number, backward = false): void {
+		if (this.gridElement?.inert || this.inert) return;
+		this.engine?.eraseCell(row, col, backward);
+	}
+
 	/**
 	 * Container element for the interactive crossword grid.
 	 * @private
@@ -842,6 +858,31 @@ export class TpCrossword extends TpRenderable {
 	 */
 	private renderError(message: string): void {
 		this.innerHTML = `<div class="tp-crossword-error">Error: ${message}</div>`;
+	}
+
+	/** Switches between across and down entry and restores grid focus. */
+	toggleOrientation(): void {
+		const active = this.engine?.getActiveCell();
+		this.engine?.toggleOrientation();
+		if (active) this.selectCell(active.row, active.col);
+	}
+	/** Focuses a crossword cell by its zero-based row and column. */
+	selectCell(row: number, col: number): void {
+		const input = this.cellInput(row, col);
+		if (input && input.tabIndex !== -1)
+			this.engine?.setActiveCell(row, col, true);
+	}
+	/** Clears the active clue and cell highlights. */
+	clearSelection(): void {
+		this.engine?.clearActiveCell();
+	}
+	private cellInput(row: number, col: number): HTMLInputElement | null {
+		if (!Number.isInteger(row) || !Number.isInteger(col)) return null;
+		return (
+			this.gridElement?.querySelector<HTMLInputElement>(
+				`input[data-row="${row}"][data-col="${col}"]`,
+			) ?? null
+		);
 	}
 
 	/** Applies the reset game assistance action and updates the grid status. */
