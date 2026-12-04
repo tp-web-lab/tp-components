@@ -26,6 +26,7 @@ import { setupTpIcons } from "./icon-setup.js";
 setupTpIcons();
 
 const builtinLibraries: Record<string, (name: string) => Promise<unknown>> = {
+	geometry: () => import("../graph-geometry/geometry-actions.js"),
 	chess: () => import("./icon-library-chess.js"),
 	languages: () => import("./icon-library-languages.js"),
 	flags: () => import("./icon-library-flags.js"),

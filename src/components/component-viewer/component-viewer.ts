@@ -76,9 +76,8 @@
 import { type DefaultTreeAdapterTypes, parseFragment } from "parse5";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import {
-	gameMouseInstructions,
-	isGameButtonLabel,
-	isGameComponent,
+	isDocumentedButton,
+	mouseInstructions,
 } from "../../utilities/game-help.js";
 import { createHelpButtonTable } from "../../utilities/help-buttons.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
@@ -439,10 +438,7 @@ export class TpComponentViewer extends TpRenderable {
 	protected override render(): void {
 		const api = this.api;
 		if (!api) return;
-		const editing = this.editable
-			? `<h3>Attributes setting</h3><div data-component-controls></div><h3>Content setting</h3><tp-textfield data-component-content label="Content (HTML)" clearable multiline rows="${initialIntegerAttribute(this, "--tp-component-viewer-content-rows", 2)}"></tp-textfield><div class="tp-component-viewer-actions"><tp-button data-component-reset>Reset defaults</tp-button><tp-button data-component-reload>Reload preview</tp-button></div><p>Reload preview applies initialization-only settings.</p>`
-			: `<p>The example does not contain an editable &lt;${escapeHtml(this.componentTag)}&gt; element.</p>`;
-		this.innerHTML = `<header class="tp-component-viewer-header"><h2 data-component-title><tp-icon library="components" name="${escapeHtml(this.componentTag.slice(3))}" size="var(--tp-component-viewer-icon-size)" aria-hidden="true"></tp-icon><span data-component-title-text>${escapeHtml(this.componentTag)}</span></h2><tp-radio-list data-component-mode orientation="horizontal" aria-label="Displayed panel" value="${this.activePanel === "Doc" ? "1" : this.activePanel === "Demo" ? "2" : "3"}"><ul><li>Doc</li><li>Demo</li><li>API</li></ul></tp-radio-list></header><div class="tp-component-viewer-layout"><section class="tp-component-viewer-docs" aria-label="Component API"><tp-tabs><dl>${commandsTable(api)}${table("Attributes", this.attributesApi, ["name", "type", "default", "description"])}${table(
+		const documentation = `<section class="tp-component-viewer-docs" aria-label="Component API"><tp-tabs><dl>${commandsTable(api)}${table("Attributes", this.attributesApi, ["name", "type", "default", "description"])}${table(
 			"Methods",
 			api.methods ?? [],
 			["name", "description"],
@@ -452,7 +448,14 @@ export class TpComponentViewer extends TpRenderable {
 				(item) => item.emitted === true && !item.inherited,
 			),
 			["name", "detail", "description"],
-		)}${table("CSS Properties", api.cssproperties ?? [], ["name", "default", "description"])}</dl></tp-tabs></section><section class="tp-component-viewer-demo" aria-label="Component demo"><div data-component-preview></div><tp-icon-button data-component-source-toggle name="code" label="Show markup source" aria-pressed="false"></tp-icon-button><div data-component-source hidden></div>${editing}</section><section class="tp-component-viewer-api" aria-label="Full component API"></section></div>`;
+		)}${table("CSS Properties", api.cssproperties ?? [], ["name", "default", "description"])}</dl></tp-tabs></section>`;
+		const editing = this.editable
+			? `<h3>Attributes setting</h3><div data-component-controls></div><h3>Content setting</h3><tp-textfield data-component-content label="Content (HTML)" clearable multiline rows="${initialIntegerAttribute(this, "--tp-component-viewer-content-rows", 2)}"></tp-textfield><div class="tp-component-viewer-actions"><tp-button data-component-reset>Reset defaults</tp-button><tp-button data-component-reload>Reload preview</tp-button></div><p>Reload preview applies initialization-only settings.</p>`
+			: `<p>The example does not contain an editable &lt;${escapeHtml(this.componentTag)}&gt; element.</p>`;
+		const docsOnly = this.hasAttribute("data-typedoc-doc");
+		this.innerHTML = docsOnly
+			? documentation
+			: `<header class="tp-component-viewer-header"><h2 data-component-title><tp-icon library="components" name="${escapeHtml(this.componentTag.slice(3))}" size="var(--tp-component-viewer-icon-size)" aria-hidden="true"></tp-icon><span data-component-title-text>${escapeHtml(this.componentTag)}</span></h2><tp-radio-list data-component-mode orientation="horizontal" aria-label="Displayed panel" value="${this.activePanel === "Doc" ? "1" : this.activePanel === "Demo" ? "2" : "3"}"><ul><li>Doc</li><li>Demo</li><li>API</li></ul></tp-radio-list></header><div class="tp-component-viewer-layout">${documentation}<section class="tp-component-viewer-demo" aria-label="Component demo"><div data-component-preview></div><tp-icon-button data-component-source-toggle name="code" label="Show markup source" aria-pressed="false"></tp-icon-button><div data-component-source hidden></div>${editing}</section><section class="tp-component-viewer-api" aria-label="Full component API"></section></div>`;
 		const interactions = this.querySelector<HTMLElement>(
 			"[data-component-interactions]",
 		);
@@ -460,7 +463,7 @@ export class TpComponentViewer extends TpRenderable {
 			const rendered = document.createElement("div");
 			void renderMarkdownInto(
 				formatHelpKeyboard(
-					gameMouseInstructions(this.componentTag, api.userHelp.interactions),
+					mouseInstructions(this.componentTag, api.userHelp.interactions),
 				),
 				rendered,
 			).then(() => {
@@ -489,6 +492,11 @@ export class TpComponentViewer extends TpRenderable {
 				))
 					panel.classList.add("tp-markdown-output");
 			});
+		}
+
+		if (docsOnly) {
+			this.syncButtonInteractions();
+			return;
 		}
 
 		const content = this.querySelector<ValueControl>(
@@ -613,11 +621,15 @@ export class TpComponentViewer extends TpRenderable {
 		);
 		if (apiPanel) {
 			apiPanel.hidden = this.activePanel !== "API";
-			if (this.activePanel === "API" && !apiPanel.firstChild)
-				this.loadFullApi(apiPanel);
+			if (
+				this.activePanel === "API" &&
+				!apiPanel.childElementCount &&
+				!apiPanel.hasAttribute("aria-busy")
+			)
+				void this.loadFullApi(apiPanel);
 		}
 	}
-	private loadFullApi(panel: HTMLElement): void {
+	private async loadFullApi(panel: HTMLElement): Promise<void> {
 		if (!this.api?.classname) {
 			panel.textContent =
 				"The full API page is not declared in this component manifest.";
@@ -634,14 +646,39 @@ export class TpComponentViewer extends TpRenderable {
 						: "./",
 			moduleUrl,
 		);
-		const page = `components_${this.componentTag.slice(3)}.${this.api.classname}.html`;
+		const configuredRoot = this.ownerDocument.querySelector<HTMLMetaElement>(
+			'meta[name="tp-components-api-root"]',
+		)?.content;
+		const apiRoot = configuredRoot
+			? new URL(configuredRoot.replace(/\/?$/, "/"), this.ownerDocument.baseURI)
+			: new URL("api/", root);
+		const tag = this.componentTag;
+		panel.setAttribute("aria-busy", "true");
+		panel.textContent = "Loading the full API…";
+		let page: URL;
+		try {
+			const response = await fetch(
+				new URL("component-pages.json", apiRoot).href,
+				{
+					signal: this.request?.signal,
+				},
+			);
+			if (!response.ok) throw new Error();
+			const pages = await response.json();
+			if (typeof pages[tag] !== "string") throw new Error();
+			page = new URL(pages[tag], apiRoot);
+		} catch {
+			panel.textContent = `Unable to load the full API for ${tag}.`;
+			return;
+		} finally {
+			panel.removeAttribute("aria-busy");
+		}
+		if (!this.contains(panel)) return;
 		const viewer = document.createElement("tp-html-viewer");
 		viewer.setAttribute("lite", "");
 		viewer.setAttribute("no-loader", "");
-		viewer.setAttribute(
-			"src",
-			new URL(`api/classes/${encodeURIComponent(page)}`, root).href,
-		);
+		viewer.setAttribute("preserve-source", "");
+		viewer.setAttribute("src", page.href);
 		viewer.classList.add("tp-component-viewer-preview");
 		viewer.addEventListener(
 			"load",
@@ -657,7 +694,7 @@ export class TpComponentViewer extends TpRenderable {
 			},
 			true,
 		);
-		panel.append(viewer);
+		panel.replaceChildren(viewer);
 	}
 
 	private apply(name: string, value: string | null): void {
@@ -814,21 +851,7 @@ export class TpComponentViewer extends TpRenderable {
 					/^(?:-+|Control or gesture|Control|Action)$/.test(cells[0] ?? "")
 				)
 					continue;
-				if (
-					isGameComponent(this.componentTag) &&
-					!isGameButtonLabel(cells[0] ?? "")
-				)
-					continue;
-				// Gesture rows stay in Mouse. Text-only commands opt in explicitly.
-				if (
-					!/:tp-icon:\{/.test(cells[0] ?? "") &&
-					!/<!--\s*button\s*-->/.test(cells[0] ?? "") &&
-					!(
-						isGameComponent(this.componentTag) &&
-						isGameButtonLabel(cells[0] ?? "")
-					)
-				)
-					continue;
+				if (!isDocumentedButton(this.componentTag, cells[0] ?? "")) continue;
 				const entry = document.createElement("span");
 				entry.dataset.helpLabel = (cells[0] ?? "")
 					.replace(/:tp-icon:\{[^}]*\}|<[^>]*>|[*`]/g, "")

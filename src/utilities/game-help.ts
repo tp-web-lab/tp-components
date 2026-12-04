@@ -27,27 +27,34 @@ export function isGameButtonLabel(label: string): boolean {
 		label.startsWith("Rotate ")
 	);
 }
-/** The Mouse panel contains only gestures; button descriptions stay in Buttons. */
-export function gameMouseInstructions(tag: string, source: string): string {
-	if (!isGameComponent(tag)) return source;
-	const mouse =
-		/#{2,4} Mouse interactions\s*([\s\S]*?)(?=#{2,4} Keyboard interactions|$)/.exec(
-			source,
-		);
-	if (!mouse) return source;
-	const rows = (mouse[1] ?? "").split("\n").filter((line) => {
-		if (!line.startsWith("|")) return false;
-		const label = line.split("|")[1]?.trim() ?? "";
-		return (
-			label &&
-			!/^(?:[-: ]+|Control or gesture|Control|Action)$/.test(label) &&
-			label !== "Chronometer" &&
-			!isGameButtonLabel(label)
-		);
-	});
-	const keyboard = source.slice((mouse.index ?? 0) + mouse[0].length);
-	const content = rows.length
-		? `| Gesture | Result |\n| --- | --- |\n${rows.join("\n")}`
-		: "No mouse interaction beyond the controls described in Buttons.";
-	return `#### Mouse interactions\n\n${content}\n\n${keyboard}`;
+/** Identifies the documented controls shown in the Buttons tab. */
+export function isDocumentedButton(tag: string, label: string): boolean {
+	return (
+		label.includes(":tp-icon:{") ||
+		/<!--\s*button\s*-->/.test(label) ||
+		(isGameComponent(tag) && isGameButtonLabel(label))
+	);
+}
+
+/** Keep prose and gesture columns, removing only rows already covered by Buttons. */
+export function mouseInstructions(tag: string, source: string): string {
+	const sections = source.split(/(?=^#{2,4} )/m);
+	return sections
+		.map((section) => {
+			if (!/^#{2,4} Mouse interactions\s/.test(section)) return section;
+			return section.replace(/^\|[^\n]*(?:\n\|[^\n]*)+/gm, (table) => {
+				const [header, separator, ...rows] = table.split("\n");
+				const gestures = rows.filter((row) => {
+					const label = row.split("|")[1]?.trim() ?? "";
+					return (
+						!isDocumentedButton(tag, label) &&
+						!(isGameComponent(tag) && label === "Chronometer")
+					);
+				});
+				return gestures.length
+					? [header, separator, ...gestures].join("\n")
+					: "No mouse interaction beyond the controls described in Buttons.";
+			});
+		})
+		.join("");
 }

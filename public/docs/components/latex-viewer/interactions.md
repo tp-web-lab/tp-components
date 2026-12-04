@@ -12,7 +12,7 @@
 | :tp-icon:{name="keyboard-f1" size="2em"} Toggle editor toolbar | Show or hide the editor toolbar. |
 | :tp-icon:{name="refresh" size="2em"} Reset | Restore the selected example's initial source. |
 | :tp-icon:{name="play" size="2em"} Run | Render the current source. |
-| Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |
+| :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |
 
 #### Keyboard interactions
 

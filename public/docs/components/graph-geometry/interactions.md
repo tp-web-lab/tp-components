@@ -45,7 +45,7 @@ Use `label="My figure"` to title the drawing. With `canvas-only`, the action pal
 | Circle · through point | Select the centre, then a point the circle must pass through. |
 | Arc | Enter start and end angles, then select the supporting circle. The circle outline is hidden; further arcs can use that circle via the object list. |
 | Intersection | Select two supports. All currently existing distinct intersections are created. |
-| :tp-icon:{name="save-image" size="2em"} Save image | Open the format menu and save the current view as SVG (default, first item), PNG or WebP. The export includes the visible grid, colors and stroke styles. |
+| :tp-icon:{name="image-download" size="2em"} Save image | Open the format menu and save the current view as SVG (default, first item), PNG or WebP. The export includes the visible grid, colors and stroke styles. |
 | Style | In Move mode, select an object and choose hidden, dotted, dashed or solid (default). Hidden objects remain available in the object list and keep their dependencies. |
 | Color | Choose a library palette color for the selected object, or Automatic to restore its normal color. |
 | Object list | Select an object, including a hidden supporting circle. With a construction tool active, use the object as input to the tool. |

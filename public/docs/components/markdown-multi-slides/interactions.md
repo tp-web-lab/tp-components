@@ -21,7 +21,7 @@
 | :tp-icon:{name="palette-swatch" size="2em"} Color | Choose an accent color. |
 | :tp-icon:{name="theme-light-dark" size="2em"} Theme | Choose the light, dark or automatic theme. |
 | :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen | Enter or leave fullscreen. |
-| :tp-icon:{name="screen" size="2em"} Screen | Preview the content at a selected screen size. |
+| :tp-icon:{name="screen" library="components" size="2em"} Screen | Preview the content at a selected screen size. |
 
 #### Keyboard interactions
 

@@ -1,5 +1,76 @@
+@import url('./component-viewer.css');
+
+tp-component-viewer[data-typedoc-doc] {
+  box-sizing: border-box;
+  font: var(--tp-font-weight-normal) var(--tp-font-size) / var(--tp-line-height) var(--tp-font-family);
+  color: var(--tp-text-body);
+}
+
 .tsd-tag-example > tp-html-viewer {
   display: block;
   min-inline-size: 0;
   margin-block: 0.75rem;
+}
+
+.tsd-page-toolbar .tsd-toolbar-contents > a.title {
+  color: var(--tp-brand-text-colorful, var(--color-link));
+}
+
+.tsd-toolbar-contents > .tp-typedoc-home {
+  display: inline-flex;
+  flex: none;
+}
+
+.tsd-toolbar-contents > :is(tp-source, tp-color, tp-theme, tp-fullscreen) {
+  margin-inline-start: 0.5rem;
+}
+
+.tp-typedoc-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  margin-inline-end: 0.5rem;
+}
+
+.tp-typedoc-search #tsd-search-input {
+  width: min(18rem, 26vw);
+  min-width: 0;
+  height: 2rem;
+  margin-inline-start: 0.25rem;
+}
+
+.tp-typedoc-search-list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  width: min(32rem, 65vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: 0 2px 6px var(--color-accent);
+}
+
+.tp-typedoc-search input[hidden] ~ .tp-typedoc-search-list {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .tsd-toolbar-contents:has(.tp-typedoc-search input:not([hidden])) > .title {
+    display: none;
+  }
+
+  .tp-typedoc-search:has(input:not([hidden])) {
+    flex: 1;
+  }
+
+  .tp-typedoc-search #tsd-search-input {
+    flex: 1;
+  }
+
+  .tp-typedoc-search-list {
+    inset-inline: 0 auto;
+    width: min(32rem, 92vw);
+  }
 }

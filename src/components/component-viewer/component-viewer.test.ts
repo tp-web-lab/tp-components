@@ -24,6 +24,10 @@ const api = {
 function mockFetch() {
 	return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
 		const url = String(input);
+		if (url.endsWith("/api/component-pages.json"))
+			return Response.json({
+				"tp-button": "classes/components_button.TpButton.html",
+			});
 		if (url.endsWith(".html"))
 			return new Response('<tp-button href="next.html">From file</tp-button>');
 		return new Response(JSON.stringify(api));
@@ -482,9 +486,13 @@ it("loads the full API lazily and preserves it when changing panels", async () =
 	expect(
 		viewer.querySelector<HTMLElement>(".tp-component-viewer-demo")?.hidden,
 	).toBe(true);
-	const apiViewer = viewer.querySelector(
-		".tp-component-viewer-api tp-html-viewer",
-	);
+	const apiViewer = await vi.waitFor(() => {
+		const element = viewer.querySelector(
+			".tp-component-viewer-api tp-html-viewer",
+		);
+		expect(element).not.toBeNull();
+		return element;
+	});
 	expect(apiViewer?.getAttribute("src")).toMatch(
 		/api\/classes\/components_button\.TpButton\.html$/,
 	);
@@ -500,6 +508,71 @@ it("loads the full API lazily and preserves it when changing panels", async () =
 	expect(viewer.querySelector(".tp-component-viewer-api tp-html-viewer")).toBe(
 		apiViewer,
 	);
+});
+
+it("embeds only the Doc tabs in a TypeDoc class page", async () => {
+	mockFetch();
+	const viewer = document.createElement("tp-component-viewer");
+	viewer.tag = "tp-button";
+	viewer.setAttribute("data-typedoc-doc", "");
+	document.body.append(viewer);
+	await vi.waitFor(() => {
+		const tabs = viewer.querySelector(".tp-component-viewer-docs > tp-tabs");
+		expect(
+			Array.from(
+				tabs?.querySelectorAll(":scope > [role=tablist] [role=tab]") ?? [],
+				(tab) => tab.textContent?.trim(),
+			),
+		).toEqual([
+			"User interactions",
+			"Attributes",
+			"Methods",
+			"Events",
+			"CSS Properties",
+		]);
+	});
+	expect(
+		viewer.querySelector(
+			"[data-component-mode], .tp-component-viewer-demo, iframe",
+		),
+	).toBeNull();
+});
+
+it("opens the interpreter class listed in the configured TypeDoc directory", async () => {
+	const meta = document.createElement("meta");
+	meta.name = "tp-components-api-root";
+	meta.content = "/reference/api/";
+	document.head.append(meta);
+	try {
+		const page = "classes/components_prolog_prolog.TpProlog.html";
+		vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+			const url = String(input);
+			if (url.endsWith("/reference/api/component-pages.json"))
+				return Response.json({ "tp-prolog": page });
+			if (url.endsWith(".html")) return new Response("<h1>TpProlog</h1>");
+			return Response.json({
+				tagname: "tp-prolog",
+				classname: "TpProlog",
+				attributes: [],
+			});
+		});
+		const viewer = await mount(
+			'<tp-component-viewer tag="tp-prolog"></tp-component-viewer>',
+			"tp-prolog",
+		);
+		viewer
+			.querySelectorAll<HTMLInputElement>("[data-component-mode] input")[2]
+			?.click();
+		await vi.waitFor(() =>
+			expect(
+				viewer
+					.querySelector(".tp-component-viewer-api tp-html-viewer")
+					?.getAttribute("src"),
+			).toBe(new URL("/reference/api/" + page, document.baseURI).href),
+		);
+	} finally {
+		meta.remove();
+	}
 });
 
 it("shows the complete mouse and keyboard instructions in the first documentation tab", async () => {
@@ -906,6 +979,33 @@ it("shows declared button icons with their own libraries, excluding gestures", a
 	]);
 	expect(legend?.querySelector("button,tp-icon-button")).toBeNull();
 });
+
+it.each(["javascript", "ocaml", "prolog", "python", "scheme", "typescript"])(
+	"shows the %s interpreter palette icon in Buttons only",
+	async (language) => {
+		const { default: manifest } = await import(
+			`../${language}/${language}.json`
+		);
+		vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+			Response.json(manifest),
+		);
+		const viewer = document.createElement("tp-component-viewer");
+		viewer.tag = manifest.tagname;
+		viewer.setAttribute("data-typedoc-doc", "");
+		document.body.append(viewer);
+		await vi.waitFor(() => {
+			const icon = viewer.querySelector(
+				'[data-component-buttons] tp-icon[name="palette-swatch"]',
+			);
+			expect(icon?.closest("tr")?.textContent).toContain("Color");
+			expect(icon?.querySelector("svg")).not.toBeNull();
+			expect(
+				viewer.querySelector("[data-component-mouse]")?.textContent,
+			).toContain("No mouse interaction beyond");
+			expect(viewer.querySelector("[data-component-mouse] table")).toBeNull();
+		});
+	},
+);
 
 it("does not present reading instructions as buttons", async () => {
 	vi.spyOn(globalThis, "fetch").mockImplementation(

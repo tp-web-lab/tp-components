@@ -45,8 +45,8 @@
 | :tp-icon:{name="theme-light-dark"} Theme | Change the editor's light, dark or automatic theme. | — |
 | :tp-icon:{name="fullscreen-exit" size="2em"} :tp-icon:{name="fullscreen"} Fullscreen | Enter or leave fullscreen for the editor. | — |
 | :tp-icon:{name="plus-minus" size="2em"} Insert or delete | Create or delete the table, or insert or delete rows and columns. |
-| :tp-icon:{name="save-image" size="2em"} Save image | Save the content as an image. |
-| :tp-icon:{name="screen" size="2em"} Screen | Preview the content at a selected screen size. |
+| :tp-icon:{name="image-download" size="2em"} Save image | Save the content as an image. |
+| :tp-icon:{name="screen" library="components" size="2em"} Screen | Preview the content at a selected screen size. |
 
 #### Keyboard interactions
 

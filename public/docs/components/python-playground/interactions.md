@@ -18,7 +18,7 @@
 | :tp-icon:{name="refresh" size="1.25em"} Reset | Restores the initially loaded project. |
 | :tp-icon:{name="test-tube-off" size="2em"} :tp-icon:{name="test-tube" size="1.25em"} Test | Runs the project test file and shows the suite, test, status and details in the common results table. |
 | :tp-icon:{name="play" size="1.25em"} Run | Executes or renders the current project. |
-| Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |
+| :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |
 
 #### Keyboard interactions
 

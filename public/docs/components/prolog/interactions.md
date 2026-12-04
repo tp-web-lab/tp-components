@@ -15,8 +15,9 @@ The query buttons and Libraries dropdown remain available in all three modes, in
 | :tp-icon:{name="delete-outline" size="2em"} Clear | Clears the transcript without changing the program or history. |
 | :tp-icon:{name="file_type_swiprolog" library="languages" size="2em"} Libraries | Opens the library menu below the query field. Selecting a library runs use_module; a check marks loaded libraries. |
 | :tp-icon:{name="refresh" size="2em"} Reset | Discards asserted facts and history and restores the initial program. |
-
-Color, theme and fullscreen are provided by the toolbar controllers and apply only to this interpreter. Their own contextual help describes their commands.
+| :tp-icon:{name="palette-swatch" size="2em"} Color | Choose this interpreter's brand color. |
+| :tp-icon:{name="theme-light-dark" size="2em"} Theme | Change this interpreter's theme. |
+| :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen | Enter or leave fullscreen. |
 
 #### Keyboard interactions
 

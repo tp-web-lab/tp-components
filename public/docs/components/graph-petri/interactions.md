@@ -31,7 +31,7 @@
 | :tp-icon:{name="palette-swatch" size="2em"} Color | Choose an accent color. |
 | :tp-icon:{name="theme-light-dark" size="2em"} Theme | Choose the light, dark or automatic theme. |
 | :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen | Enter or leave fullscreen. |
-| :tp-icon:{name="save-image" size="2em"} Save image | Save the content as an image. |
+| :tp-icon:{name="image-download" size="2em"} Save image | Save the content as an image. |
 
 #### Keyboard interactions
 

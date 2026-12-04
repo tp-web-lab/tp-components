@@ -9,9 +9,9 @@
 | :tp-icon:{name="play" size="2em"} Run | Reload changed source, then execute the query and display its result. Keep the session when the source is unchanged. |
 | :tp-icon:{name="delete-outline" size="2em"} Clear | Clear the transcript while retaining session variables. |
 | :tp-icon:{name="refresh" size="2em"} Reset | Restore the original program and initial command. |
-| :tp-icon:{name="palette" size="2em"} Color | Choose this interpreter's brand color. |
+| :tp-icon:{name="palette-swatch" size="2em"} Color | Choose this interpreter's brand color. |
 | :tp-icon:{name="theme-light-dark" size="2em"} Theme | Change this interpreter's theme. |
-| :tp-icon:{name="fullscreen" size="2em"} Fullscreen | Enter or leave fullscreen. |
+| :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen | Enter or leave fullscreen. |
 
 #### Keyboard interactions
 

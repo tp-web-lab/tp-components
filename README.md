@@ -1,43 +1,47 @@
 # TP Components
 
-`tp-components` is an open-source library of **web components** written in standard HTML, designed for creating **technical documents for educational purposes**.
+`@tp/tp-components` provides **249 web components** for interactive technical and educational documents. Write a puzzle, a programming exercise or a complete course using standard HTML elements that render in the light DOM. The component loader also detects elements added by a running program.
 
-## Features
+[Browse the documentation](https://tp-web-lab.github.io/tp-components/) · [Explore the API](https://tp-web-lab.github.io/tp-components/api/)
 
-- **Declarative, framework-independent components.** Compose interfaces with standard HTML and `tp-*` custom elements, configured through attributes, properties, methods and events.
-- **Four authoring languages.** Use HTML directly or native component extensions in Markdown, AsciiDoc and reStructuredText through `@tp/tp-markdown`, `@tp/tp-asciidoc` and `@tp/tp-restructuredtext`.
-- **A broad component catalog.** More than 140 components cover responsive layouts, forms, overlays, feedback, file handling, pickers, timers and reusable utilities. Explore the [component families](public/docs/components/index.md).
-- **Interactive technical content.** Combine code, prose, graph and spreadsheet editors with viewers, playgrounds and notebooks. Supported execution environments include JavaScript, TypeScript, Python, SQL and Prolog.
-- **Educational activities.** Build single-choice, multiple-choice and fill-in-the-blank questions with feedback and solutions, including closed exercises with draggable text or graphics. Add puzzles, games and domain-specific simulators.
-- **Diagrams and visualizations.** Integrate Mermaid diagrams, turtle graphics, XY plots and timelines into documents and learning activities.
-- **Documentation and presentations.** Render single-page or dynamically loaded multi-page documentation, and create slide presentations from the supported markup languages.
-- **Shared visual foundations.** Reuse consistent sizes, semantic colors, spacing and focus styles, with light and dark themes based on shared [design tokens](public/docs/appendices/design-tokens/index.md).
-- **On-demand loading.** The component loader imports components as they appear in the document, including dynamically inserted content. Content-oriented components can use inline sources or external files where supported.
-- **Built-in user help.** Press `Ctrl+?` to open contextual help for the component under the pointer or the focused component, with a live preview and mouse/keyboard interaction tables.
-- **Documented and tested behavior.** Component documentation provides live introductions, equivalent examples in all four languages, interactive attribute controls and generated API references. Component-level tests, coverage measurements and axe-core checks across Chromium, Firefox and WebKit support the [quality](public/docs/appendices/component-quality/index.md) and [accessibility](public/docs/appendices/accessibility/index.md) reports; automated checks do not replace manual accessibility review.
-- **An extensible library.** Follow the [component creation procedure](public/docs/appendices/component-authoring/index.md) to reuse existing components, shared styles and content-loading mechanisms when adding new functionality.
+## What you can build
+
+- **Documents and presentations.** Author content in HTML, Markdown, AsciiDoc, reStructuredText or LaTeX. Assemble single pages, multi-page courses and slide decks with tables of contents, bibliographies, cross-references and annotations.
+- **Executable programming examples.** Embed interpreters, viewers, playgrounds, notebooks and execution tracers for JavaScript, OCaml, Prolog, Python, Scheme and TypeScript. SQL also has a viewer, a playground and a notebook.
+- **Exercises and games.** Combine choice, matching and fill-in-the-blank questions with programming exercises. Embed games such as Sudoku, Suguru and Yakazu. Sudoku and Yakazu expose methods to create, evaluate and solve a grid.
+- **Diagrams and simulations.** Plot mathematical functions, construct geometric figures, draw with turtle graphics or TikZ, and experiment with automata, Petri nets, circuits and geometric optics.
+- **Interactive interfaces.** Compose layouts, forms, toolbars and dialogs with editors for code, prose, graphs and spreadsheets. Shared design tokens control brand colors, spacing and light and dark themes.
+
+## Try a component
+
+With the built library served from `dist/`, this HTML page displays a playable Sudoku. The loader imports the component and the empty element generates its own grid.
+
+```html
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Play Sudoku</title>
+  <script type="module" src="./dist/tp-loader.js"></script>
+  <h1>Play Sudoku</h1>
+  <tp-sudoku></tp-sudoku>
+</html>
+```
+
+Component guides include live examples, initial content and configuration options, and a **From a programming language** section with examples in all six programming languages. The Component viewer documents buttons, mouse actions, keyboard shortcuts, public methods, events and CSS properties. Open contextual help with `Ctrl+?` or use the TypeDoc class pages to follow a method to its source.
 
 ## Development
-This package is developed and managed in a `Node.js` environment with :
-- `git` for version control, 
-- `pnpm` for packages and scripts, 
-- `typescript` for source code,
-- `typedoc` for API documentation, 
-- `biome` for formatting and static code rules,
-- `vite` for development and builds, 
-- `vitest` for unit tests and code coverage,
-- `playwright` for browser tests across Chromium, Firefox, and WebKit, 
-- `axe-core` for automated accessibility checks.
+
+The project uses TypeScript, pnpm and Vite. Biome checks the source, Vitest runs unit tests and measures coverage, and Playwright runs browser tests and axe-core accessibility checks across Chromium, Firefox and WebKit.
 
 ### Build from source
 
 Version **1.0.0-rc.1** is the first public release candidate. See the
-[release notes](CHANGELOG.md). The project uses the **EUPL-1.2** license;
-see [LICENSE](LICENSE). Third-party assets retain their own notices.
+[release notes](https://github.com/tp-web-lab/tp-components/blob/main/CHANGELOG.md). The project uses the **EUPL-1.2** license.
+See [LICENSE](https://github.com/tp-web-lab/tp-components/blob/main/LICENSE). Third-party assets retain their own notices.
 
-Development requires the sibling `tp-utilities`, `tp-markdown`, `tp-asciidoc`
-and `tp-restructuredtext` packages in a pnpm workspace. The exact CI layout and
-pinned revisions are documented in [.github/ci/README.md](.github/ci/README.md).
+Development requires the sibling `tp-utilities`, `tp-markdown`, `tp-asciidoc`,
+ `tp-restructuredtext` and `tp-latex` packages in a pnpm workspace. The exact CI layout and
+pinned revisions are documented in [.github/ci/README.md](https://github.com/tp-web-lab/tp-components/blob/main/.github/ci/README.md).
 After installing and building the shared dependencies, run in `tp-components`:
 
 ```sh
@@ -88,8 +92,8 @@ maps) to the `runtime` branch and commits its revision to
 `tp-examples/.github/tp-components-revision`. This triggers publication of the
 examples home and derivatives course. Never merge runtime or gh-pages into main.
 
-The shared setup uses four repository-specific read-only deploy keys:
-`TP_UTILITIES_READ_KEY`, `TP_MARKDOWN_READ_KEY`, `TP_ASCIIDOC_READ_KEY` and
+The shared setup uses five repository-specific read-only deploy keys:
+`TP_UTILITIES_READ_KEY`, `TP_MARKDOWN_READ_KEY`, `TP_ASCIIDOC_READ_KEY`, `TP_LATEX_READ_KEY` and
 `TP_RESTRUCTUREDTEXT_READ_KEY`. Dependencies stay private and pinned. Fork pull
 requests skip jobs that need these credentials. `TP_EXAMPLES_UPDATE_KEY` grants
 write access only to tp-examples and is used to update its runtime revision.

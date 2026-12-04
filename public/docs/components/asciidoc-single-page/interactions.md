@@ -7,14 +7,15 @@ The toolbar is optional. The interactions below are available only when the corr
 | Control or gesture | Result |
 | --- | --- |
 | Local navigation link (right of the toolbar) | Open the linked document or website. The local navigation stays available when changing pages in a multipage document. |
-| Source repository | Open the linked Git repository in a new tab. |
+| :tp-icon:{name="source" library="components" size="2em"} Source repository | Open the linked Git repository in a new tab. |
 | :tp-icon:{name="code" size="2em"} Code | Open or close the document source in a drawer, without replacing the rendered document. |
-| :tp-icon:{name="calculator" size="2em"} Calculator | Open or close the scientific calculator. |
+| :tp-icon:{name="calculator" library="components" size="2em"} Calculator | Open or close the scientific calculator. |
 | Clock | Read the time; hover to display the date. |
-| Language | Select an available translation of this document. |
-| Color / Theme | Change the brand color or the light/dark appearance. |
-| Fullscreen | Enter or leave fullscreen for this page. |
-| Personal annotations (comment with pencil in the toolbar) | Open the annotation list. Use the large + button to add an annotation, select a document element, enter text and Save. The close icon is at the right of the panel title. |
+| :tp-icon:{name="lang" library="components" size="2em"} Language | Select an available translation of this document. |
+| :tp-icon:{name="palette-swatch" size="2em"} Color | Choose the document brand color. |
+| :tp-icon:{name="theme-light-dark" size="2em"} Theme | Choose the document appearance. |
+| :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen | Enter or leave fullscreen for this page. |
+| :tp-icon:{name="post-it-editor" library="components" size="2em"} Personal annotations (comment with pencil in the toolbar) | Open the annotation list. Use the large + button to add an annotation, select a document element, enter text and Save. The close icon is at the right of the panel title. |
 | Annotation pin | Click to open the note, or drag it to another document element. Its attachment is saved. |
 | Edit / Reattach / Delete | Update the selected annotation, choose a new target, or remove it from this browser. Each note has pencil (Edit) and delete-outline (Delete) icon buttons in its bottom-right footer. |
 | Annotation appearance | Choose color, heading, opacity (0–1) and rotation (−12–12°). Save stores these settings with the text; Cancel discards edits. Reset appearance defaults restores yellow, an empty heading, opacity 1 and rotation 0 without changing the text. |
