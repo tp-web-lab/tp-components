@@ -1,3 +1,7 @@
+/**
+ * @module components/mathfield/mathlive-editor
+ */
+
 import { MathfieldElement } from "mathlive";
 import fonts from "mathlive/fonts.css?inline";
 

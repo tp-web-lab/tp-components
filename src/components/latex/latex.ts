@@ -1,13 +1,14 @@
+/**
+ * @module components/latex
+ * @summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
+ */
+
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import {
 	expandMarkupIncludes,
 	extractMarkupIncludes,
 } from "../../utilities/markup-includes.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
-/**
- * @module components/latex
- * @summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
- */
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

@@ -1,3 +1,7 @@
+/**
+ * @module components/ocaml-playground/ocaml-execution-document
+ */
+
 import {
 	createOCamlSession,
 	OCAML_RUNTIME_URL,

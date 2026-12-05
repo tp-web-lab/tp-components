@@ -1,9 +1,9 @@
-import { toolLoadedScript } from "@tp/tp-utilities";
 /**
  * @module components/playground/browser-test-document
  * @summary Browser test document builder for playground projects.
  */
 
+import { toolLoadedScript } from "@tp/tp-utilities";
 import type { ImportMap } from "../../utilities/importmap/importmap-types.js";
 import type { TpExecutionDocument } from "./playground.js";
 
@@ -21,8 +21,11 @@ import { createTestReporter, testResultsHead } from "./test-results.js";
 
 /** Options for building a browser test document. */
 export interface BuildBrowserTestDocumentOptions {
+	/** Selects the JavaScript or TypeScript browser test runner. */
 	kind?: "javascript" | "typescript";
+	/** Fallback test file used when resolving the project test entry. */
 	defaultTest?: string;
+	/** Module specifier mappings supplied to the browser test document. */
 	importmap?: ImportMap;
 }
 

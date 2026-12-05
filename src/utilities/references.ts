@@ -1,11 +1,19 @@
+/**
+ * @module utilities/references/references
+ * @summary Document scopes, labels and observation for reference components.
+ */
+
 /** Shared document boundaries and observation for references and generated lists. */
 const boundary =
 	"[data-tp-reference-scope], .tp-markdown-output, .tp-asciidoc-output, .tp-restructuredtext-output, .tp-latex-output, article, main";
+/** Selector for generated reference output excluded from subsequent scans. */
 export const referenceOutput = "[data-tp-reference-output], tp-tooltip";
 let nextId = 0;
+/** Returns the nearest reference scope, falling back to the document body. */
 export function referenceScope(element: Element): Element {
 	return element.closest(boundary) ?? element.ownerDocument.body ?? element;
 }
+/** Returns the element's ID, assigning a unique one if necessary. */
 export function referenceId(element: Element): string {
 	if (!element.id) {
 		let id: string;
@@ -17,6 +25,7 @@ export function referenceId(element: Element): string {
 	}
 	return element.id;
 }
+/** Derives the display label from numbering metadata, captions or element content. */
 export function referenceLabel(element: Element): string {
 	const numbered = element.getAttribute("data-tp-numbering-title");
 	if (numbered) return numbered;
@@ -29,6 +38,7 @@ export function referenceLabel(element: Element): string {
 		?.textContent?.trim();
 	return caption || element.getAttribute("ref")?.trim() || "";
 }
+/** Finds matching authored elements belonging to this reference scope. */
 export function referenceElements(scope: Element, selector: string): Element[] {
 	return Array.from(scope.querySelectorAll(selector)).filter(
 		(element) =>
@@ -39,6 +49,7 @@ const scopes = new WeakMap<
 	Element,
 	{ observer: MutationObserver; listeners: Set<() => void> }
 >();
+/** Subscribes to reference changes in the scope and returns an unsubscribe function. */
 export function observeReferences(
 	element: Element,
 	refresh: () => void,

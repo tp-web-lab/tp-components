@@ -1,3 +1,8 @@
+/**
+ * @module utilities/components/component-script
+ * @summary Declarative script names, selectors and source precedence for custom elements.
+ */
+
 /** Both declarative script names of the actual host, including derived components. */
 export function componentScriptTypes(host: Element): string[] {
 	return [`tp/${host.localName}`, `tp/${host.localName.replace(/^tp-/, "")}`];

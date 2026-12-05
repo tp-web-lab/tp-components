@@ -1,3 +1,8 @@
+/**
+ * @module utilities/browser-and-media/iframe-overlay-bridge
+ * @summary Display of iframe overlays beyond the frame's normal bounds.
+ */
+
 const OPEN_OVERLAY_SELECTOR =
 	'tp-dropdown[open], tp-tooltip[open], tp-popover[open], tp-contextmenu[open], tp-menu li[aria-expanded="true"]';
 
@@ -19,13 +24,16 @@ export class IframeOverlayBridge {
 	private readonly handleLoad = (): void => this.observeDocument();
 	private readonly handleViewportChange = (): void => this.updatePlacement();
 
+	/** Associates the bridge with the frame containing the overlay controls. */
 	public constructor(private readonly iframe: HTMLIFrameElement) {}
 
+	/** Starts observing the frame and reconnects when it loads another document. */
 	public connect(): void {
 		this.iframe.addEventListener("load", this.handleLoad);
 		this.observeDocument();
 	}
 
+	/** Stops observing overlays and restores the frame's original layout. */
 	public disconnect(): void {
 		this.iframe.removeEventListener("load", this.handleLoad);
 		this.mutationObserver?.disconnect();

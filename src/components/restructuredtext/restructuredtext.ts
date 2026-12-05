@@ -1,12 +1,12 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
-import { componentScriptSelector } from "../../utilities/component-script.js";
-import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/restructuredtext
  * @summary reStructuredText rendering component.
  */
 
+import { reportToolLoaded } from "@tp/tp-utilities";
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

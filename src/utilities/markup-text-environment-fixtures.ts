@@ -1,3 +1,9 @@
+/**
+ * @module utilities/testing/markup-text-environment-fixtures
+ * @summary Text layout examples and comparisons for LaTeX environments.
+ */
+
+/** LaTeX source examples for text layout environments. */
 export const textEnvironmentExamples = {
 	center: String.raw`\begin{center}Centered \textbf{text}.\end{center}`,
 	flushleft: String.raw`\begin{flushleft}Left aligned.\end{flushleft}`,
@@ -26,6 +32,7 @@ next line
 	figure: String.raw`\begin{figure}[ht]\includegraphics[width=120px]{https://example.org/image.svg}\caption{A figure}\end{figure}`,
 	table: String.raw`\begin{table}[ht]\begin{tabular}{lr}Name & Value\\Alpha & 12\end{tabular}\caption{A table}\end{table}`,
 };
+/** Extracts text-environment layout information from rendered HTML. */
 export function textEnvironmentSignature(html: string): unknown {
 	const root = document.createElement("div");
 	root.innerHTML = html;

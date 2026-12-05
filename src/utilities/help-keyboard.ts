@@ -1,3 +1,8 @@
+/**
+ * @module utilities/help/help-keyboard
+ * @summary Formatting of keyboard shortcuts in reader instructions.
+ */
+
 /** Formats keyboard prose while preserving code examples and existing key markup. */
 export function formatHelpKeyboard(source: string): string {
 	const named =

@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/latex-listing-files
+ * @summary Resolution of external resources referenced by LaTeX listings.
+ */
+
 import {
 	loadLatexBibliographyFiles,
 	loadLatexListingFiles,

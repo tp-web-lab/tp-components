@@ -1,5 +1,24 @@
-export type Point = { x: number; y: number };
-export type Placement = Point & { id: string; angle: number; flipped: boolean };
+/**
+ * @module components/tangram/geometry
+ */
+
+/** Cartesian coordinates of a point in the drawing plane. */
+export type Point = {
+	/** Horizontal coordinate in drawing units. */
+	x: number;
+	/** Vertical coordinate in drawing units. */
+	y: number;
+};
+/** Position, rotation and reflection of an identified tangram piece. */
+export type Placement = Point & {
+	/** Identifier of the tangram piece. */
+	id: string;
+	/** Rotation angle in degrees. */
+	angle: number;
+	/** Whether the piece is reflected. */
+	flipped: boolean;
+};
+/** Returns the indexed item or throws if the index has no value. */
 export function at<T>(items: readonly T[], index: number): T {
 	const value = items[index];
 	if (value === undefined) throw new Error(`Missing item ${index}`);
@@ -53,6 +72,7 @@ const ids = [
 	"square",
 	"parallelogram",
 ];
+/** Geometry and identifiers of the seven tangram pieces. */
 export const PIECES = vertices.map((v, i) => {
 	if (
 		v.reduce((sum, p, j) => {
@@ -70,6 +90,7 @@ export const PIECES = vertices.map((v, i) => {
 		y: y - 2,
 	};
 });
+/** Placements forming the reference tangram square. */
 export const SQUARE: Placement[] = PIECES.map((p) => ({
 	id: p.id,
 	x: p.x,
@@ -77,6 +98,7 @@ export const SQUARE: Placement[] = PIECES.map((p) => ({
 	angle: 0,
 	flipped: false,
 }));
+/** Computes the transformed vertices of a placed tangram piece. */
 export function polygon(p: Placement): Point[] {
 	const shape = PIECES.find((s) => s.id === p.id);
 	if (!shape) throw new Error(`Unknown piece: ${p.id}`);
@@ -91,6 +113,7 @@ export function polygon(p: Placement): Point[] {
 }
 const cross = (a: Point, b: Point, c: Point): number =>
 	(b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+/** Computes a polygon's unsigned area from its ordered vertices. */
 export function area(points: Point[]): number {
 	return (
 		Math.abs(
@@ -123,9 +146,11 @@ export function intersection(a: Point[], b: Point[]): Point[] {
 	}
 	return result;
 }
+/** Checks for an intersection of positive area between two placed pieces. */
 export function overlaps(a: Placement, b: Placement): boolean {
 	return area(intersection(polygon(a), polygon(b))) > 1e-7;
 }
+/** Validates a seven-piece tangram configuration and throws for invalid placements. */
 export function validate(placements: Placement[]): void {
 	if (
 		placements.length !== 7 ||

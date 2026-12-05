@@ -1,3 +1,8 @@
+/**
+ * @module utilities/references/global-definitions
+ * @summary Aggregation of bibliographies, glossaries and index entries across pages.
+ */
+
 import {
 	type GlobalListHost,
 	type GlobalListPage,
@@ -76,9 +81,11 @@ interface Entry {
 
 /** One definition list, preserving source scopes and every occurrence location. */
 export class GlobalDefinitionList {
+	/** List element used to display the collected entries. */
 	public readonly element = document.createElement("dl");
 	private entries = new Map<string, Entry>();
 	private readonly anchorPrefix = `tp-global-index-${++nextDefinitionListId}`;
+	/** Creates a collection for the supplied global list and document host. */
 	public constructor(
 		private host: GlobalListHost,
 		private kind: "biblio" | "glossary" | "index" = "biblio",
@@ -86,9 +93,11 @@ export class GlobalDefinitionList {
 		this.element.dataset.tpGlobalDefinitions = kind;
 		if (kind === "biblio") this.element.dataset.tpGlobalBibliography = "";
 	}
+	/** Number of distinct entries collected so far. */
 	public get size(): number {
 		return this.entries.size;
 	}
+	/** Collects entries from a target in the specified source page. */
 	public add(target: Element, doc: Document, page: GlobalListPage): void {
 		const content = globalListDefinitionContent(
 			target,
@@ -214,6 +223,7 @@ export class GlobalDefinitionList {
 			entry.returns.append(page.element);
 		});
 	}
+	/** Renders the collected definitions and their page references. */
 	public render(): void {
 		const entries = [...this.entries.values()].sort((a, b) =>
 			(this.kind === "index" ? a.sortKey : a.label).localeCompare(

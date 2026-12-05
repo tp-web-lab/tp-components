@@ -1,3 +1,7 @@
+/**
+ * @module components/notebook/notebook-interpreters
+ */
+
 /** Languages with an interactive prompt; SQL retains its specialized viewer. */
 export const NOTEBOOK_INTERPRETERS = new Set([
 	"javascript",
@@ -7,9 +11,13 @@ export const NOTEBOOK_INTERPRETERS = new Set([
 	"scheme",
 	"ocaml",
 ]);
+/** Language, query and source files supplied to an interactive notebook cell. */
 export interface InterpreterCell {
+	/** Language used to execute this cell. */
 	language: string;
+	/** Optional expression or goal to evaluate after loading the source. */
 	query?: string;
+	/** Inline source files available to the cell. */
 	files?: Array<{ filename?: string; content: string }>;
 }
 const extensions: Record<string, string> = {
@@ -20,6 +28,7 @@ const extensions: Record<string, string> = {
 	scheme: "scm",
 	ocaml: "ml",
 };
+/** Recognizes query files from the basename used in a notebook project. */
 export function isQueryFile(filename = ""): boolean {
 	return /(?:^|\/)(?:query|[^/]+\.query)\.[^/]+$/.test(filename);
 }

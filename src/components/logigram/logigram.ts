@@ -1,7 +1,8 @@
+/** @module components/logigram */
+
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
-/** @module components/logigram */
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/latex-listings
+ * @summary Syntax highlighting for code listings in rendered documents.
+ */
+
 interface HighlightRuntime {
 	getLanguage(name: string): unknown;
 	highlight(
@@ -75,4 +80,5 @@ export async function highlightCodeBlocks(root: HTMLElement): Promise<void> {
 	}
 }
 
+/** Applies syntax highlighting to rendered LaTeX listings. */
 export const highlightLatexListings = highlightCodeBlocks;

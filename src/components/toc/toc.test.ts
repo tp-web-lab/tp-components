@@ -28,6 +28,36 @@ describe("<tp-toc>", () => {
 		expect(customElements.get("tp-toc")).toBeDefined();
 	});
 
+	it("applies the four navigation tools to the local tree", async () => {
+		document.body.innerHTML = '<tp-toc open position="end"><ul><li>Parent<ul><li>Child</li></ul></li></ul></tp-toc>';
+		await flush();
+		const toc = document.querySelector("tp-toc")!;
+		const controls = toc.querySelector(".tp-toc-controls")!;
+		const tree = toc.querySelector("tp-tree")!;
+		expect(controls.nextElementSibling).toBe(tree);
+		const buttons = [...controls.querySelectorAll<HTMLElement>(":scope > tp-icon-button")];
+		expect(buttons.map(button => button.getAttribute("name"))).toEqual([
+			"search", "arrow-expand-vertical", "arrow-collapse-vertical", "arrow-expand-horizontal",
+		]);
+		buttons[2]?.click();
+		expect(tree.querySelector("li")?.dataset.expanded).toBe("false");
+		toc.expandTree();
+		expect(tree.querySelector("li")?.dataset.expanded).toBe("true");
+		buttons[3]?.click();
+		expect(toc.querySelector("nav")?.hasAttribute("data-tp-sidebar-wide")).toBe(true);
+		toc.toggleSidebarWidth();
+		expect(buttons[3]?.getAttribute("aria-pressed")).toBe("false");
+		toc.collapseTree();
+		buttons[0]?.click();
+		const field = controls.querySelector("tp-textfield")!;
+		field.value = "Child";
+		field.dispatchEvent(new Event("input", { bubbles: true }));
+		expect(tree.querySelector("[data-tp-sidebar-match]")?.textContent).toContain("Child");
+		expect(tree.querySelector("li")?.dataset.expanded).toBe("true");
+		toc.toggleSidebarSearch();
+		expect(field.value).toBe("");
+	});
+
 	it("expose les couleurs du panneau avec des propriétés CSS", async () => {
 		document.body.innerHTML = "<tp-toc></tp-toc>";
 		await flush();

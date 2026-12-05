@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-xlsx
+ */
+
 import { borderSides, type TableCellBorders } from "./table-borders.js";
 import {
 	type TableData,

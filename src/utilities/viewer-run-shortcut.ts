@@ -1,3 +1,8 @@
+/**
+ * @module utilities/code-and-viewers/viewer-run-shortcut
+ * @summary Keyboard routing for running code in viewers and execution hosts.
+ */
+
 /** Execution hosts sharing the Run shortcut, including viewers, playgrounds and notebooks. */
 const viewers = new WeakSet<HTMLElement>();
 

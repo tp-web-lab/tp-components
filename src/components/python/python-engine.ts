@@ -1,3 +1,7 @@
+/**
+ * @module components/python/python-engine
+ */
+
 import type { InterpreterEngine } from "../interpreter/interpreter.js";
 import { interpreterConsole } from "../interpreter/interpreter-console.js";
 import { createPyodideRuntimeScript } from "../python-playground/python-runtime-script.js";

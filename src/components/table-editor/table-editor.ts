@@ -1,3 +1,5 @@
+/** @module components/table-editor */
+
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { importedTableBorders, tableBorderCss } from "./table-borders.js";
@@ -7,7 +9,6 @@ import {
 	tableRichText,
 	tableSpreadsheetCells,
 } from "./table-markup.js";
-/** @module components/table-editor */
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

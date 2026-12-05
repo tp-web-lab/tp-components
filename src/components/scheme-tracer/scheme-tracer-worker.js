@@ -1,3 +1,7 @@
+/**
+ * @module components/scheme-tracer/scheme-tracer-worker
+ */
+
 import {packTrace} from "../trace/trace-codec.js";
 import { initializeSchemeRecorder, recordScheme } from "./recorder.js";
 import standardLibrary from "./vendor/std.xcb?url&no-inline";

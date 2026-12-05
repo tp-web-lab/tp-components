@@ -1,3 +1,7 @@
+/**
+ * @module components/map/gpx
+ */
+
 /** A named geographic point, with plain-text content only. */
 export interface MapLocation {
 	/** Latitude in decimal degrees. */

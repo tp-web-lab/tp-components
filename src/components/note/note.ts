@@ -1,3 +1,8 @@
+/**
+ * @module components/note
+ * @summary Defines a hidden HTML note for reference tooltips and generated lists.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

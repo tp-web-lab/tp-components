@@ -1,3 +1,7 @@
+/**
+ * @module components/typescript-tracer/recorder
+ */
+
 import { recordJavaScript } from "../javascript-tracer/recorder.js";
 
 /** Instrument the original TypeScript before erasing types, retaining source line numbers. */

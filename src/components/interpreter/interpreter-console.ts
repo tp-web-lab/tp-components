@@ -1,3 +1,7 @@
+/**
+ * @module components/interpreter/interpreter-console
+ */
+
 /** Console calls from language interop belong to the interpreter transcript. */
 export function interpreterConsole(write: (text: string) => void): Console {
 	const result = Object.create(console) as Console;

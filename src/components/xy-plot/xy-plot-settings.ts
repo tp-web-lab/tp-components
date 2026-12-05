@@ -1,3 +1,7 @@
+/**
+ * @module components/xy-plot/xy-plot-settings
+ */
+
 import "../toolbar/toolbar.js";
 import {
 	normalizeXYGraphAssignments,
@@ -70,7 +74,9 @@ function readFields(source: string): Map<string, string> {
 
 /** Lazily loaded, instance-local editor for a declarative graph. */
 export class XYPlotSettings {
+	/** Stack element containing the plot settings controls. */
 	public readonly element = document.createElement("tp-stack");
+	/** Container for the settings interface. */
 	public readonly container = document.createElement("div");
 	private readonly controls = new Map<string, Control>();
 	private readonly generated = document.createElement("tp-code-editor");
@@ -86,6 +92,7 @@ export class XYPlotSettings {
 	private timer: ReturnType<typeof setTimeout> | undefined;
 	private readonly sampleLimit: number;
 
+	/** Connects the settings editor to its initial source and apply callback. */
 	public constructor(
 		private readonly initialSource: string,
 		private readonly apply: (source: string) => void,
@@ -255,6 +262,7 @@ export class XYPlotSettings {
 		this.element.append(control);
 	}
 
+	/** Populates the plot settings from source and clears pending edits. */
 	public initialize(source: string): void {
 		clearTimeout(this.timer);
 		this.setFields(source);
@@ -503,6 +511,7 @@ export class XYPlotSettings {
 		this.status.setAttribute("variant", failed ? "danger" : "info");
 	}
 
+	/** Cancels pending file requests and scheduled updates. */
 	public destroy(): void {
 		this.fileRequest.abort();
 		clearTimeout(this.timer);

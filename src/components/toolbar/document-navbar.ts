@@ -1,3 +1,7 @@
+/**
+ * @module components/toolbar/document-navbar
+ */
+
 import "../button/button.js";
 import "../icon-button/icon-button.js";
 import "../divider/divider.js";

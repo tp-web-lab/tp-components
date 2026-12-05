@@ -12,6 +12,7 @@ import tpRestructuredtextLogo from "./logos/tp-restructuredtext-logo.svg?raw";
 const attributes =
 	' xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;display:inline;" ';
 
+/** Maps built-in TP icon names to their SVG markup. */
 export const tpInternalIcons: Record<string, string> = {
 	"tp-html-logo": tpHtmlLogo,
 	"tp-markdown-logo": tpMarkdownLogo,

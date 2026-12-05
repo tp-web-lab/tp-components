@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markup-pivot-authorship
+ * @summary Preservation of author markup through the intermediate HTML representation.
+ */
+
 /** Temporary provenance used only while normalizing a conversion's HTML pivot. */
 export const PIVOT_AUTHOR = "data-tp-pivot-authored";
 
@@ -17,6 +22,7 @@ export function protectPivotAttributes(
 	element.setAttribute(PIVOT_AUTHOR, JSON.stringify(attributes));
 }
 
+/** Marks an authored raw element so it survives pivot normalization. */
 export function protectPivotRawElement(element: Element): void {
 	const previous = JSON.parse(
 		element.getAttribute(PIVOT_AUTHOR) || "{}",
@@ -44,6 +50,7 @@ export function protectPivotMarkup(root: ParentNode): void {
 	}
 }
 
+/** Restores protected author markup after conversion through the HTML pivot. */
 export function restorePivotMarkup(root: ParentNode): void {
 	for (const element of root.querySelectorAll(`[${PIVOT_AUTHOR}]`)) {
 		const attributes = JSON.parse(

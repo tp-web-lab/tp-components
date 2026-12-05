@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markup-asciidoc-pivot
+ * @summary Preparation of AsciiDoc content for conversion through HTML.
+ */
+
 import type { TpAsciidocParser } from "@tp/tp-asciidoc";
 import { listOptionNames } from "@tp/tp-utilities";
 import { PIVOT_AUTHOR } from "./markup-pivot-authorship.js";

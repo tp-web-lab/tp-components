@@ -1,3 +1,7 @@
+/**
+ * @module components/interpreter/interpreter-scope
+ */
+
 import type { InterpreterEngine } from "./interpreter.js";
 
 interface Session {

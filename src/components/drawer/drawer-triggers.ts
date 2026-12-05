@@ -58,11 +58,11 @@ function handleAction(trigger: HTMLElement): void {
 }
 
 /**
- * Initialise les triggers externes de tp-drawer sur un root donné.
+ * Installs delegated drawer triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-drawer-action="show|hide|toggle"`
- * - `data-tp-drawer-target="<sélecteur CSS>"`
+ * - `data-tp-drawer-target="<CSS selector>"`
  */
 export function setupTpDrawerTriggers(root: ParentNode = document): void {
   if (initializedRoots.has(root)) {
@@ -89,7 +89,7 @@ export function setupTpDrawerTriggers(root: ParentNode = document): void {
 }
 
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export function teardownTpDrawerTriggers(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);

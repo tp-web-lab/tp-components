@@ -1,3 +1,7 @@
+/**
+ * @module components/base/base-styles
+ */
+
 import baseStyle from "./base.css?inline";
 import resetStyle from "./tp-reset.css?inline";
 import tokenStyle from "./tp-tokens.css?inline";

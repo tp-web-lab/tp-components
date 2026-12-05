@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-markup
+ */
+
 import { nativeMarkup } from "../../utilities/native-markup.js";
 import { type TableCellBorders, tableBorderCss } from "./table-borders.js";
 import { tableLatexBorders } from "./table-latex-borders.js";
@@ -11,8 +15,11 @@ export const tableFormats = [
 	"restructuredtext",
 	"latex",
 ] as const;
+/** File format recognized by the table editor. */
 export type TableFormat = (typeof tableFormats)[number];
+/** Horizontal alignment of a table column or cell. */
 export type TableAlignment = "left" | "center" | "right";
+/** Content type used to interpret a spreadsheet cell. */
 export type TableCellType =
 	| "text"
 	| "number"
@@ -20,10 +27,15 @@ export type TableCellType =
 	| "time"
 	| "math"
 	| "rich";
+/** Anchor cell and row and column spans of a merged region. */
 export interface TableMerge {
+	/** Zero-based row index. */
 	row: number;
+	/** Zero-based column index. */
 	column: number;
+	/** Number of rows occupied by the merged cell. */
 	rowspan: number;
+	/** Number of columns occupied by the merged cell. */
 	colspan: number;
 }
 /** Returns the merged region containing a logical cell, if any. */
@@ -49,7 +61,9 @@ export function tableCellCovered(
 	const merge = tableMergeAt(data, row, column);
 	return !!merge && (merge.row !== row || merge.column !== column);
 }
+/** Vertical placement of content within a table cell. */
 export type TableVerticalAlignment = "top" | "middle" | "bottom";
+/** Editable table contents, merged regions and presentation settings. */
 export interface TableData {
 	/** Imported XLSX edges, including covered cells. */
 	cellBorders?: TableCellBorders[][];
@@ -65,13 +79,18 @@ export interface TableData {
 	cellTypes?: TableCellType[][];
 	/** Input notation of math cells; absent entries use LaTeX. */
 	cellMathModes?: ("latexmath" | "asciimath")[][];
+	/** Editable cell strings in row-major order. */
 	cells: string[][];
+	/** Whether the first row is a header row. */
 	header: boolean;
+	/** Caption associated with the table. */
 	caption: string;
+	/** Horizontal alignment by column. */
 	alignments: TableAlignment[];
 	/** Columns whose alignment was explicitly chosen rather than inferred. */
 	explicitAlignments?: boolean[];
 }
+/** Default filename extension for each supported table format. */
 export const tableFileExtensions: Record<TableFormat, string> = {
 	html: "html",
 	markdown: "md",
@@ -79,6 +98,7 @@ export const tableFileExtensions: Record<TableFormat, string> = {
 	restructuredtext: "rst",
 	latex: "tex",
 };
+/** Escapes characters that have special meaning in HTML. */
 export function escapeTableHtml(value: string): string {
 	return value
 		.replaceAll("&", "&amp;")
@@ -106,6 +126,7 @@ export function tableRichText(value: string): string {
 		block.append("\n");
 	return template.content.textContent?.trim() ?? "";
 }
+/** Converts editable cell values to the strings used for spreadsheet export. */
 export function tableSpreadsheetCells(data: TableData): string[][] {
 	return data.cells.map((row, r) =>
 		row.map((value, c) =>

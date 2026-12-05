@@ -1,3 +1,7 @@
+/**
+ * @module components/audio-recorder/transcript
+ */
+
 import { isSafariBrowser } from "../../utilities/safari-browser.js";
 import type {
 	RecognitionConstructor,
@@ -10,6 +14,7 @@ import type {
 export class AudioTranscript {
 	private engine: RecognitionEngine | null = null;
 	private stopping = false;
+	/** Connects recognition output and status reporting to the recorder host. */
 	constructor(
 		private readonly host: HTMLElement,
 		private readonly report: (message: string) => void,
@@ -23,6 +28,7 @@ export class AudioTranscript {
 		);
 		return false;
 	}
+	/** Starts a fresh transcription session and reports recognition availability. */
 	start(): void {
 		this.abort();
 		this.report("");
@@ -166,6 +172,7 @@ export class AudioTranscript {
 			new Event("change", { bubbles: true, composed: true }),
 		);
 	}
+	/** Requests a graceful stop so recognition can deliver final results. */
 	stop(): void {
 		if (this.stopping) return;
 		this.stopping = true;
@@ -178,6 +185,7 @@ export class AudioTranscript {
 			this.abort();
 		}
 	}
+	/** Cancels recognition and releases the current recognition engine. */
 	abort(): void {
 		this.report("");
 		this.checkBrowser();

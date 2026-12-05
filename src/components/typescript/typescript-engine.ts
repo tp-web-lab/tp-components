@@ -1,3 +1,7 @@
+/**
+ * @module components/typescript/typescript-engine
+ */
+
 import type { InterpreterEngine } from "../interpreter/interpreter.js";
 import { createJavascriptEngine } from "../javascript/javascript-engine.js";
 

@@ -1,3 +1,8 @@
+/**
+ * @module utilities/games/game-fullscreen
+ * @summary Sizing of game boards in fullscreen mode.
+ */
+
 /** Intrinsically sized playing surfaces. SVG and sidebar games use fluid CSS layouts. */
 const surfaces: Record<string, string> = {
 	"tp-binary": ".tp-game-entry-board",

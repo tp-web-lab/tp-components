@@ -1,3 +1,7 @@
+/**
+ * @module components/scheme-playground/scheme-test-runtime
+ */
+
 import srfi64 from "./vendor/srfi-64.scm?raw";
 
 /** SRFI-64 reference implementation, with a browser reporter (no log files). */

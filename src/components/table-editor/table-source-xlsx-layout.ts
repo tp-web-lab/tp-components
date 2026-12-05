@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-source-xlsx-layout
+ */
+
 import type * as Xlsx from "xlsx";
 import {
 	borderSides,

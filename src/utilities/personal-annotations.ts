@@ -1,3 +1,8 @@
+/**
+ * @module utilities/documents/personal-annotations
+ * @summary Creation, anchoring and persistence of reader annotations.
+ */
+
 import { initialIntegerAttribute } from "./initial-layout.js";
 import "../components/box/box.js";
 import "../components/button/button.js";
@@ -26,22 +31,34 @@ export const annotationMarkups = {
 	asciidoc: "adoc",
 	restructuredtext: "rst",
 } as const;
+/** Author-facing markup names supported for personal notes. */
 export type AnnotationMarkup = keyof typeof annotationMarkups;
 
 /** Persisted annotation; selectors are checked against a text fingerprint. */
 export interface PersonalAnnotation {
+	/** Stable identifier of the saved note. */
 	id: string;
+	/** Author's note in its selected markup language. */
 	text: string;
+	/** CSS selector used to locate the annotated element. */
 	selector: string;
+	/** Tag name used to validate the saved anchor. */
 	tag: string;
+	/** Text fingerprint used to recognize the annotated content. */
 	quote: string;
+	/** Horizontal offset from the target's left edge in CSS pixels. */
 	x: number;
+	/** Vertical offset from the target's top edge in CSS pixels. */
 	y: number;
 	/** Optional presentation values preserve compatibility with earlier saved notes. */
 	heading?: string;
+	/** Color used to display the note. */
 	color?: TpPostItColor;
+	/** Opacity used to display the note. */
 	opacity?: number;
+	/** Rotation applied to the note. */
 	rotation?: number;
+	/** Stored markup language of the note body. */
 	language?: AnnotationLanguage;
 }
 

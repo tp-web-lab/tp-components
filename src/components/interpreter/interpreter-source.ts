@@ -1,3 +1,7 @@
+/**
+ * @module components/interpreter/interpreter-source
+ */
+
 import { selectComponentSource } from "../../utilities/component-script.js";
 import { getCodeFromFile, getCodeFromScript } from "../../utilities/code.js";
 

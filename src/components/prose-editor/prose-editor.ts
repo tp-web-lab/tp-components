@@ -1,13 +1,13 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
-import { componentScriptSelector } from "../../utilities/component-script.js";
-import { htmlToMarkup } from "../../utilities/markup-conversion.js";
-import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/prose-editor
  * @summary ProseMirror-based rich text editor component.
  */
 
+import { reportToolLoaded } from "@tp/tp-utilities";
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { htmlToMarkup } from "../../utilities/markup-conversion.js";
+import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-asciidoc

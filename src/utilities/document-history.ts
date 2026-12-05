@@ -1,3 +1,8 @@
+/**
+ * @module utilities/documents/document-history
+ * @summary Document route history and restoration of reading positions.
+ */
+
 import { globalListTarget } from "./global-listof.js";
 import { restoreElementScroll } from "./restore-element-scroll.js";
 
@@ -115,6 +120,7 @@ function restore(root: HTMLElement, saved: Snapshot): () => void {
 	schedule();
 	return stop;
 }
+/** Tracks local document routes and restores reading positions during browser history navigation. */
 export class DocumentHistory {
 	private readonly key: string;
 	private sequence = 0;
@@ -124,6 +130,7 @@ export class DocumentHistory {
 	private skipHash = false;
 	private stopRestore?: () => void;
 	private generation = 0;
+	/** Connects a document reader and its navigation callback to browser history. */
 	public constructor(
 		private root: HTMLElement,
 		private navigate: (href: string) => Promise<void>,
@@ -156,6 +163,7 @@ export class DocumentHistory {
 		entry.snapshot = snapshot(this.root);
 		history.replaceState(this.state(this.current), "");
 	};
+	/** Saves the current reading position and navigates to the requested document route. */
 	public go(href: string, initialHref: string, url?: string): void {
 		this.stopRestore?.();
 		const old = this.entries.get(this.current);
@@ -183,6 +191,7 @@ export class DocumentHistory {
 	public get currentHref(): string | null {
 		return this.entries.get(this.current)?.href ?? null;
 	}
+	/** Consumes the flag for a hash change already handled by history navigation. */
 	public consumeHashChange(): boolean {
 		const skip = this.skipHash;
 		this.skipHash = false;
@@ -209,6 +218,7 @@ export class DocumentHistory {
 				this.stopRestore = restore(this.root, entry.snapshot);
 		});
 	};
+	/** Removes history listeners and cancels pending scroll restoration. */
 	public disconnect(): void {
 		this.generation++;
 		this.stopRestore?.();

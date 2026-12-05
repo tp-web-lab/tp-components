@@ -62,11 +62,13 @@ export class QuestionTiming {
 	private layout: HTMLElement | null = null;
 	private solutionPanel: HTMLElement | null = null;
 	private releaseSolution: (() => void) | null = null;
+	/** Associates the timing controller with a question or exercise. */
 	constructor(
 		private readonly host: HTMLElement,
 		private readonly kind: "question" | "exercise" = "question",
 	) {}
 
+	/** Starts a pending timed attempt when its controls are ready. */
 	start(): void {
 		if (!this.timer || !this.mask || this.startedAt !== null || !this.pending)
 			return;
@@ -75,6 +77,7 @@ export class QuestionTiming {
 		this.timer.start();
 		this.focusContent();
 	}
+	/** Dismisses the timeout mask so the learner can continue. */
 	continueAfterTimeout(): void {
 		if (!this.expired || !this.mask) return;
 		this.pending = false;
@@ -84,6 +87,7 @@ export class QuestionTiming {
 		this.focusContent();
 	}
 
+	/** Updates timing controls from the host's timing attribute and current layout. */
 	configure(): void {
 		const value = this.host.getAttribute("timing") ?? "";
 		const layout = this.host.querySelector<HTMLElement>(
@@ -271,6 +275,7 @@ export class QuestionTiming {
 		this.layout.tabIndex = -1;
 		this.layout.focus({ preventScroll: true });
 	}
+	/** Clears the timing state and detaches notifications. */
 	dispose(): void {
 		this.pending = false;
 		for (const question of this.notifiedQuestions)

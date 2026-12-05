@@ -1,6 +1,14 @@
+/**
+ * @module components/video-player/video-source
+ */
+
+/** Playback provider, resolved URL and optional YouTube video identifier. */
 export interface VideoSource {
+	/** Playback implementation selected for this URL. */
 	provider: "native" | "youtube";
+	/** Resolved playback URL. */
 	url: string;
+	/** YouTube identifier when the source uses that provider. */
 	videoId?: string;
 }
 

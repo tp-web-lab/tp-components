@@ -1,3 +1,8 @@
+/**
+ * @module utilities/games/game-rules
+ * @summary Reader-facing game rules for the shared help menu.
+ */
+
 /** Rules presented by the shared game Help menu. */
 export const GAME_RULES: Record<
 	string,

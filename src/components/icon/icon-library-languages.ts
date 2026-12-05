@@ -1,3 +1,7 @@
+/**
+ * @module components/icon/icon-library-languages
+ */
+
 import { registerTpIconLibraryFromGlob } from "./icon-vite.js";
 
 const languageIcons = import.meta.glob(

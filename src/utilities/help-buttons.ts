@@ -1,3 +1,8 @@
+/**
+ * @module utilities/help/help-buttons
+ * @summary Construction of component help entries for buttons and commands.
+ */
+
 import "../components/divider/divider.js";
 import { documentHelpButtons } from "./document-help-buttons.js";
 

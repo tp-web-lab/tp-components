@@ -1,6 +1,11 @@
+/**
+ * @module components/lorem-ipsum/generator
+ */
+
 /** Generator copied from @tp/tp-markdown/src/markdown/extensions/lorem-ipsum; keep dictionary and seeded output in sync. */
 import { DICTIONARY } from "./dictionary.js";
 
+/** Kind of placeholder text or list to generate. */
 export type LoremType = "sentence" | "title" | "p" | "dl" | "ol" | "ul";
 
 /**

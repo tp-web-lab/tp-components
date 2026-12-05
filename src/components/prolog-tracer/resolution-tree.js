@@ -1,3 +1,7 @@
+/**
+ * @module components/prolog-tracer/resolution-tree
+ */
+
 /** Build only explored attempts, never hypothetical clauses or pruned branches. */
 export function resolutionTree(recording, position) {
 	const nodes = [
@@ -54,6 +58,7 @@ export function resolutionTree(recording, position) {
 			.map((e) => e.goal),
 	};
 }
+/** Parses and validates serialized Prolog resolution trace data. */
 export function parseResolutionTrace(text) {
 	const data = JSON.parse(text);
 	if (

@@ -1,4 +1,3 @@
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/sudoku
  * @summary Sudoku game web component.
@@ -29,6 +28,7 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * </tp-sudoku>
  */
 
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

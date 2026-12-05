@@ -58,6 +58,16 @@
   ],
   "methods": [
     {
+      "name": "collapseTree(): void",
+      "inherited": false,
+      "description": "Collapses every branch of the local table of contents."
+    },
+    {
+      "name": "expandTree(): void",
+      "inherited": false,
+      "description": "Expands every branch of the local table of contents."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -66,6 +76,16 @@
       "name": "openHelpHierarchy(): Promise<void>",
       "inherited": true,
       "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "toggleSidebarSearch(): void",
+      "inherited": false,
+      "description": "Shows or hides the local heading search."
+    },
+    {
+      "name": "toggleSidebarWidth(): void",
+      "inherited": false,
+      "description": "Widens the local table of contents or restores its usual width."
     }
   ],
   "events": [],
@@ -100,6 +120,14 @@
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
     },
     {
       "name": "tp-tree",

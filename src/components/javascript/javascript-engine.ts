@@ -1,3 +1,7 @@
+/**
+ * @module components/javascript/javascript-engine
+ */
+
 import type { InterpreterEngine } from "../interpreter/interpreter.js";
 
 function format(value: unknown): string {

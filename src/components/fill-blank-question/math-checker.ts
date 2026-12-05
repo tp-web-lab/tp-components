@@ -1,3 +1,7 @@
+/**
+ * @module components/fill-blank-question/math-checker
+ */
+
 import {
 	ComputeEngine,
 	type Expression,
@@ -6,11 +10,13 @@ import {
 } from "@cortex-js/compute-engine";
 import { reportToolLoaded } from "@tp/tp-utilities";
 
+/** Symbolic operation used when comparing a submitted expression with the expected answer. */
 export type MathTransformation =
 	| "normalization"
 	| "simplification"
 	| "equivalence";
 
+/** Callback that compares two mathematical expressions using the selected transformation. */
 export type MathChecker = (
 	answer: string,
 	expected: string,

@@ -1,3 +1,8 @@
+/**
+ * @module utilities/testing/markup-native-policy
+ * @summary Allowed HTML fallbacks for native markup conversion examples.
+ */
+
 // Explicit exceptions for the documentation corpus. An unlisted HTML fallback
 // is a regression, even when its rendered output happens to look correct.
 const policy = {};
@@ -26,7 +31,15 @@ policy["LaTeX array and tabularx comparison"] = {};
 policy["LaTeX AMS equations comparison"] = {};
 policy["LaTeX multilingual quotations comparison"] = {};
 
+/** Allowed native-output exceptions by document example and language. */
 export const nativePolicy = policy;
+/**
+ * Reports fallback constructs outside the permitted exceptions.
+ * @param {string} name Name of the example in the documentation corpus.
+ * @param {string} language Target markup language.
+ * @param {string} source Serialized document to check.
+ * @returns {string[]} Unexpected constructs, or a diagnostic for an unknown example.
+ */
 export function unexpectedNativeFallbacks(name, language, source) {
   if (!(name in policy)) return ["Missing native-syntax policy"];
   if (language === "html") return [];

@@ -4,58 +4,58 @@
  */
 
 /**
- * Nom d’une bibliothèque d’icônes.
+ * Name identifying an icon library.
  *
- * Exemples :
+ * Examples:
  * - `tp`
  * - `mdi`
  * - `flags`
  * - `languages`
  *
- * @summary Identifiant textuel d’une bibliothèque d’icônes.
+ * @summary String identifier for an icon library.
  */
 export type TpIconLibraryName = string;
 
 /**
- * Nom d’une icône à l’intérieur d’une bibliothèque.
+ * Name identifying an icon within a library.
  *
- * Exemples :
+ * Examples:
  * - `close`
  * - `home`
  * - `fr`
  * - `html`
  *
- * @summary Identifiant textuel d’une icône dans une bibliothèque.
+ * @summary Library-local icon identifier.
  */
 export type TpIconName = string;
 
 /**
- * Contenu SVG brut d’une icône.
+ * Raw SVG markup for an icon.
  *
- * La valeur attendue est généralement une chaîne commençant par `<svg ...>`.
+ * Typically an SVG element serialized as a string.
  *
- * @summary Chaîne SVG brute représentant une icône.
+ * @summary SVG source stored for an icon.
  */
 export type TpIconSvg = string;
 
 /**
- * Représentation interne d’une bibliothèque d’icônes.
+ * Internal representation of an icon library.
  *
- * La clé est le nom de l’icône.
- * La valeur est son SVG brut.
+ * The key is the icon name.
+ * The value is its raw SVG markup.
  *
- * @summary Structure interne de stockage d’une bibliothèque d’icônes.
+ * @summary Storage for the icons in one library.
  * @internal
  */
 type TpIconLibrary = Map<TpIconName, TpIconSvg>;
 
 /**
- * Registre global partagé entre toutes les instances/modules.
+ * Registry shared across modules and component instances.
  *
- * Important avec Vite/HMR : plusieurs imports du registre peuvent sinon créer
- * plusieurs `Map` différentes.
+ * Sharing a single map also preserves registrations when Vite
+ * reloads modules during development.
  *
- * @summary Stockage singleton global du registre d’icônes.
+ * @summary Global registry of named icon libraries.
  * @internal
  */
 const globalRegistryKey = '__tpIconLibraries__' as const;
@@ -74,13 +74,13 @@ globalScope[globalRegistryKey] = libraries;
 
 
 /**
- * Enregistre une bibliothèque complète d'icônes SVG.
+ * Registers an entire library of SVG icons.
  *
- * Si une bibliothèque du même nom existe déjà, elle est entièrement remplacée.
+ * An existing library with the same name is replaced in full.
  *
- * @summary Enregistre ou remplace une bibliothèque complète d’icônes.
- * @param name Nom de la bibliothèque à enregistrer.
- * @param icons Dictionnaire simple `{ nomIcône: svg }`.
+ * @summary Registers or replaces a complete icon library.
+ * @param name Name under which to register the library.
+ * @param icons Object mapping icon names to SVG source strings.
  */
 export function registerTpIconLibrary(
   name: TpIconLibraryName,
@@ -103,16 +103,16 @@ export function registerTpIconLibrary(
 }
 
 /**
- * Enregistre une seule icône SVG dans une bibliothèque.
+ * Registers one SVG icon in a library.
  *
- * Si la bibliothèque n’existe pas encore, elle est créée.
- * Si une icône du même nom existe déjà dans cette bibliothèque,
- * elle est remplacée.
+ * Creates the library if it does not exist.
+ * Registering the same name in that library again
+ * replaces the previous SVG.
  *
- * @summary Enregistre une seule icône dans une bibliothèque.
- * @param name Nom de l’icône à enregistrer.
- * @param svg Contenu SVG brut de l’icône.
- * @param library Bibliothèque cible.
+ * @summary Registers or replaces one icon.
+ * @param name Registry name for the icon.
+ * @param svg Raw SVG source.
+ * @param library Target library.
  * @default library 'tp'
  */
 export function registerTpIcon(
@@ -127,12 +127,12 @@ export function registerTpIcon(
 }
 
 /**
- * Retourne le SVG d'une icône ou `null` si elle est absente.
+ * Looks up the SVG for a named icon.
  *
- * @summary Recherche une icône dans une bibliothèque.
- * @param name Nom de l’icône recherchée.
- * @param library Bibliothèque dans laquelle effectuer la recherche.
- * @returns Le SVG brut de l’icône, ou `null` si elle n’existe pas.
+ * @summary Looks up an icon in a library.
+ * @param name Name of the icon to find.
+ * @param library Library to search.
+ * @returns The SVG source, or null if the icon is missing.
  * @default library 'tp'
  */
 export function getTpIcon(
@@ -148,12 +148,12 @@ export function getTpIcon(
 }
 
 /**
- * Indique si une icône existe dans une bibliothèque.
+ * Checks whether a library contains the requested icon.
  *
- * @summary Vérifie la présence d’une icône dans une bibliothèque.
- * @param name Nom de l’icône recherchée.
- * @param library Bibliothèque dans laquelle effectuer la recherche.
- * @returns `true` si l’icône existe, sinon `false`.
+ * @summary Tests for the presence of a named icon.
+ * @param name Name of the icon to find.
+ * @param library Library to search.
+ * @returns True when the icon is registered.
  * @default library 'tp'
  */
 export function hasTpIcon(
@@ -164,13 +164,13 @@ export function hasTpIcon(
 }
 
 /**
- * Retourne la liste triée des noms d'icônes d'une bibliothèque.
+ * Returns the icon names in a library in sorted order.
  *
- * Si la bibliothèque n’existe pas, retourne un tableau vide.
+ * An unknown library yields an empty array.
  *
- * @summary Liste les noms d’icônes d’une bibliothèque.
- * @param library Bibliothèque à inspecter.
- * @returns La liste triée des noms d’icônes.
+ * @summary Lists the icons registered in one library.
+ * @param library Library to inspect.
+ * @returns A sorted list of icon names.
  * @default library 'tp'
  */
 export function listTpIcons(library = 'tp'): string[] {
@@ -183,27 +183,27 @@ export function listTpIcons(library = 'tp'): string[] {
 }
 
 /**
- * Retourne la liste triée des bibliothèques enregistrées.
+ * Lists the registered libraries in sorted order.
  *
- * @summary Liste les bibliothèques d’icônes disponibles.
- * @returns La liste des noms de bibliothèques.
+ * @summary Lists available icon libraries.
+ * @returns The sorted library names.
  */
 export function listTpIconLibraries(): string[] {
   return Array.from(libraries.keys()).sort();
 }
 
 /**
- * Retourne le contenu complet d'une bibliothèque sous forme d'objet simple.
+ * Returns the complete contents of one library as a plain object.
  *
- * Cette fonction est utile pour :
- * - l’inspection
- * - la génération d’un catalogue d’icônes
+ * Typical uses include:
+ * - Inspecting a library.
+ * - Generating an icon catalog.
  *
- * Si la bibliothèque n’existe pas, retourne un objet vide.
+ * An unknown library yields an empty object.
  *
- * @summary Retourne une bibliothèque entière sous forme d’objet simple.
- * @param library Bibliothèque à lire.
- * @returns Un objet `{ nomIcône: svg }`.
+ * @summary Exports a library as a plain object.
+ * @param library Library to export.
+ * @returns An object mapping icon names to SVG strings.
  * @default library 'tp'
  */
 export function getTpIconLibrary(
@@ -218,9 +218,9 @@ export function getTpIconLibrary(
 }
 
 /**
- * Retourne toutes les bibliothèques enregistrées sous forme d’objets simples.
+ * Returns every registered library as a plain object.
  *
- * Structure retournée :
+ * Result shape:
  *
  * ```ts
  * {
@@ -229,12 +229,12 @@ export function getTpIconLibrary(
  * }
  * ```
  *
- * Cette fonction est particulièrement utile pour :
- * - le mode catalogue
- * - l’inspection globale du registre
+ * Typical uses include:
+ * - Displaying an icon catalog.
+ * - Inspecting the entire registry.
  *
- * @summary Retourne l’intégralité du registre sous forme sérialisable.
- * @returns Toutes les bibliothèques enregistrées.
+ * @summary Exports a serializable snapshot of the registry.
+ * @returns All registered libraries and their icon sources.
  */
 export function getAllTpIconLibraries(): Record<string, Record<string, string>> {
   const result: Record<string, Record<string, string>> = {};
@@ -247,12 +247,12 @@ export function getAllTpIconLibraries(): Record<string, Record<string, string>> 
 }
 
 /**
- * Supprime toutes les bibliothèques enregistrées.
+ * Removes all registered icon libraries.
  *
- * Cette fonction est surtout utile dans les tests
- * pour repartir d’un registre vide entre deux cas.
+ * Use this when tests need to start
+ * with an empty registry between cases.
  *
- * @summary Réinitialise complètement le registre d’icônes.
+ * @summary Clears the global icon registry.
  */
 export function clearTpIconRegistry(): void {
   libraries.clear();

@@ -1,3 +1,8 @@
+/**
+ * @module components/trace/template
+ */
+
+/** Builds the trace visualizer markup for the selected language and instance. */
 export const traceTemplate = (
 	language,
 	title,

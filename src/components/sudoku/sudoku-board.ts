@@ -1,3 +1,7 @@
+/**
+ * @module components/sudoku/sudoku-board
+ */
+
 import type { SudokuLevel, TpSudoku } from "./sudoku.js";
 
 /** A 9 × 9 matrix of digits. Zero denotes an empty cell. */

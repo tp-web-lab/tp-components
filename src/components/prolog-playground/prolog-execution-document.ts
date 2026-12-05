@@ -1,12 +1,12 @@
-import {
-	createSwiplRuntimeScript,
-	serializePrologData,
-} from "./prolog-runtime.js";
 /**
  * @module components/prolog-playground/prolog-execution-document
  * @summary SWI-Prolog WASM execution document builder.
  */
 
+import {
+	createSwiplRuntimeScript,
+	serializePrologData,
+} from "./prolog-runtime.js";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import {
 	createCommonRuntimeScript,
@@ -30,7 +30,9 @@ export interface BuildPrologExecutionDocumentOptions {
 	entry?: string;
 	/** Query Prolog source file. */
 	query?: string;
+	/** Identifier used to share execution state within a notebook. */
 	scope?: string;
+	/** Position of this cell in the notebook's ordered source sequence. */
 	index?: number;
 }
 

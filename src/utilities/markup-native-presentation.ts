@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markup-native-presentation
+ * @summary Native markup output for lists, images and figures.
+ */
+
 import { imageOptionStyles, listOptionNames } from "@tp/tp-utilities";
 import type { MarkupLanguage } from "./markup-conversion.js";
 
@@ -200,6 +205,7 @@ export function nativeImageOptions(
 	}
 	return options;
 }
+/** Serializes an image using the target format's native syntax when supported. */
 export function nativeImage(
 	image: HTMLImageElement,
 	language: MarkupLanguage,
@@ -259,6 +265,7 @@ export function figureBlocks(
 	flush();
 	return result;
 }
+/** Builds the native figure representation for the target markup language. */
 export function generalFigure(
 	figure: Element,
 	language: MarkupLanguage,

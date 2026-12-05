@@ -1,3 +1,7 @@
+/**
+ * @module components/trace/trace-runtime
+ */
+
 import {unpackTrace,serializeTrace} from "./trace-codec.js";
 import {currentFrame, stepOverIndex, stepOutIndex, queryStepIndex} from "./semantic-navigation.js";
 import {compactTraceSteps} from "./visible-steps.js";
@@ -9,6 +13,7 @@ import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 import { traceTemplate } from "./template.js";
 import { parseTrace } from "./trace-file.js";
 let instance = 0;
+/** Connects the tracer host and source reader to the execution recorder and playback controls. */
 export function createTraceRuntime(host, readSource, options) {
 	const prefix = `${options.language}-tracer-${++instance}-`;
 	const root = document.createElement("div");

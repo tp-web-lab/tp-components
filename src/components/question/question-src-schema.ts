@@ -46,10 +46,12 @@ const SingleChoiceAttributesSchema = z.object({
 	value: z.string().optional(),
 });
 
+/** Validates the JSON source for a question with one correct choice. */
 export const SingleChoiceQuestionSrcSchema = BaseQuestionSrcSchema.extend({
 	attributes: SingleChoiceAttributesSchema,
 });
 
+/** Validated JSON input for a single-choice question. */
 export type SingleChoiceQuestionSrc = z.infer<
 	typeof SingleChoiceQuestionSrcSchema
 >;
@@ -79,10 +81,12 @@ const MultiChoiceAttributesSchema = z.object({
 	value: z.string().optional(),
 });
 
+/** Validates the JSON source for a multiple-choice question. */
 export const MultiChoiceQuestionSrcSchema = BaseQuestionSrcSchema.extend({
 	attributes: MultiChoiceAttributesSchema,
 });
 
+/** Validated JSON input for a multiple-choice question. */
 export type MultiChoiceQuestionSrc = z.infer<
 	typeof MultiChoiceQuestionSrcSchema
 >;
@@ -97,6 +101,7 @@ const FillBlankAttributesSchema = z.object({
 	answer: z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]),
 });
 
+/** Validates the JSON source for a fill-in-the-blank question. */
 export const FillBlankQuestionSrcSchema = z.object({
 	/** Optional title shown in the collapsible summary. */
 	title: z.string().optional(),
@@ -113,4 +118,5 @@ export const FillBlankQuestionSrcSchema = z.object({
 	attributes: FillBlankAttributesSchema,
 });
 
+/** Validated JSON input for a fill-in-the-blank question. */
 export type FillBlankQuestionSrc = z.infer<typeof FillBlankQuestionSrcSchema>;

@@ -1,3 +1,7 @@
+/**
+ * @module components/calculator/calculator-engine
+ */
+
 /** Evaluates calculator expressions without executing JavaScript. */
 export function calculate(source: string, degrees = true): number {
 	if (source.length > 4096) throw new Error("Expression is too long.");

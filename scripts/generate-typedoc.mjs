@@ -31,6 +31,7 @@ export function inputFingerprint(root) {
     ...filesBelow(root, 'src'),
     ...readdirSync(root).filter(name => /^(typedoc|tsconfig).*\.json$/.test(name)),
     ...filesBelow(root, 'scripts').filter(name => /typedoc/i.test(name)),
+    'scripts/generate-document-search.mjs',
     'README.md', 'package.json', 'pnpm-lock.yaml',
     'node_modules/typescript/package.json', 'node_modules/typedoc/package.json',
   ]);

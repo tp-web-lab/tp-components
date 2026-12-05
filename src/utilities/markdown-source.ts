@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markdown-source
+ * @summary Markdown parsing and rendering for components and publications.
+ */
+
 /** Markdown source conversion shared by browser components and publication builds. */
 import { TpMarkdownParser } from "@tp/tp-markdown/markdown/engine/markdown";
 import { markPivotRawHtml } from "./markup-pivot-authorship.js";
@@ -69,6 +74,7 @@ function protectMarkdownRawTextElements(
 	};
 }
 
+/** Renders Markdown while preserving protected source examples. */
 export async function renderProtectedMarkdown(
 	parser: TpMarkdownParserInstance,
 	source: string,
@@ -92,6 +98,7 @@ export async function renderProtectedMarkdown(
 	);
 }
 
+/** Creates the document parser with TP's shared Markdown settings. */
 export function createTpMarkdownParser(
 	path = "/index.md",
 ): TpMarkdownParserInstance {
@@ -171,6 +178,7 @@ function prepareMarkdownPivot(parser: TpMarkdownParserInstance): void {
 		});
 }
 
+/** Renders a Markdown string to HTML using the supplied document path. */
 export async function renderMarkdownToHtml(
 	source: string,
 	path = "/index.md",
@@ -183,6 +191,7 @@ export async function renderMarkdownToHtml(
 	return renderProtectedMarkdown(parser, source, options.pivot);
 }
 
+/** Parses Markdown and returns the document's token sequence. */
 export async function parseMarkdownToTokens(
 	source: string,
 	path = "/index.md",

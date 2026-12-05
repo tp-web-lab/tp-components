@@ -1,3 +1,5 @@
+/** @module components/scheme */
+
 import { interpreterConsole } from "../interpreter/interpreter-console.js";
 // tp-docgen:dependencies:start
 /**
@@ -42,7 +44,6 @@ import { interpreterConsole } from "../interpreter/interpreter-console.js";
  */
 // tp-docgen:dependencies:end
 
-/** @module components/scheme */
 import { TpTraceableInterpreter } from "../interpreter/traceable-interpreter.js";
 import { createSchemeSession } from "./scheme-runtime.js";
 /**

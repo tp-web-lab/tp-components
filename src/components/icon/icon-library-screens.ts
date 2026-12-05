@@ -1,3 +1,7 @@
+/**
+ * @module components/icon/icon-library-screens
+ */
+
 import { registerTpIconLibraryFromGlob } from "./icon-vite.js";
 
 const screenIcons = import.meta.glob(

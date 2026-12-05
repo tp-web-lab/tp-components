@@ -51,6 +51,10 @@ tp-toc > [data-tp-toc-panel] > [data-tp-toc-label] {
   padding: .1rem 1.5rem .1rem 0;
 }
 
+tp-toc > details[data-tp-toc-panel][open] > summary {
+  border-bottom-color: var(--tp-brand-stroke-mid);
+}
+
 tp-toc [data-tp-toc-panel][open] > nav {
   margin-block-start: 0.5rem;
 }
@@ -87,4 +91,39 @@ tp-toc a:hover {
   display: flow-root;
   contain: inline-size;
   overflow-x: auto;
+}
+
+tp-toc[data-position]:has(> details > nav[data-tp-sidebar-wide]) {
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+tp-toc:is([data-position='start'], [data-position='end']):has(> details > nav[data-tp-sidebar-wide]) {
+  max-inline-size: calc(100% - 1rem);
+}
+
+tp-toc > details > nav[data-tp-sidebar-wide] {
+  inline-size: var(--tp-sidebar-expanded-width);
+  max-inline-size: 100%;
+}
+
+tp-toc > details > nav:has([data-tp-sidebar-search]:not([hidden])) {
+  max-block-size: 65vh;
+  overflow: auto;
+}
+
+.tp-toc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  margin-block-end: .375rem;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--tp-toc-background, color-mix(in srgb, Canvas 94%, CanvasText 6%));
+}
+
+.tp-toc-controls > tp-icon-button[name="search"] {
+  margin-inline-end: auto;
 }

@@ -1,3 +1,8 @@
+/**
+ * @module components/markup-multi-pages
+ * @summary Multi-page documentation with support for multiple markup languages.
+ */
+
 import { DocumentHistory } from "../../utilities/document-history.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
@@ -8,11 +13,6 @@ import {
 	type GlobalListPage,
 	globalListTarget,
 } from "../../utilities/global-listof.js";
-/**
- * @module components/markup-multi-pages
- * @summary Multi-page documentation with support for multiple markup languages.
- */
-
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -99,7 +99,9 @@ import {
 import "../button/button.js";
 import "../icon/icon.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import type { TpAccordion } from "../accordion/accordion.js";
 import { observeCurrentSidebarPage } from "../markup-multi-pages/sidebar-current.js";
+import { DocumentSearch, indexedHeading } from "../markup-multi-pages/document-search.js";
 import sidebarToolsStyle from "../markup-multi-pages/sidebar-tools.css?inline";
 import {
 	appendSidebarTools,
@@ -184,7 +186,8 @@ function highlightRestructuredTextSource(source: string): string {
  * @cssprop [--tp-markup-multi-pages-brand=tp-default] Legacy brand preset name reflected from the brand attribute.
  * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing the sidebar, cover and linked documents. The component selects the corresponding HTML, Markdown, AsciiDoc or reStructuredText files.
- * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @keyboard {Mod+K} Opens the documentation search.
+ * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
  * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
@@ -275,6 +278,14 @@ export class TpMarkupMultiPages extends TpRenderable {
 				this,
 				this.sidebarElement,
 			);
+		this.documentSearch?.dispose();
+		const search = this.querySelector<HTMLElement>('[data-action="search"]');
+		if (search) {
+			this.documentSearch = new DocumentSearch(
+				this, search, () => this.repositoryBasePath,
+				() => this.pageLinks.filter(page => this.isRepositoryHref(page.href)), href => this.goTo(href),
+			);
+		}
 		updateMultiPagesToolbar(this);
 		// this.applyTheme();
 		this.stopReadingHistory?.();
@@ -285,6 +296,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 	}
 
 	public disconnectedCallback(): void {
+		this.documentSearch?.dispose();
 		this.stopReadingHistory?.();
 		this.stopReadingHistory = null;
 		this.stopSidebarTracking?.();
@@ -507,10 +519,13 @@ export class TpMarkupMultiPages extends TpRenderable {
 		await this.loadSidebar();
 
 		const view = this.ownerDocument.defaultView;
+		// Inline previews may inherit the enclosing document’s route. A frame
+		// navigated to its own URL owns its fragment, including TypeDoc class links.
 		const ignoresInheritedRoute =
+			view?.location.protocol === "about:" &&
 			this.hasAttribute("repository") &&
-			view?.frameElement !== null &&
-			!view?.frameElement?.hasAttribute("data-tp-screen-preview");
+			view.frameElement !== null &&
+			!view.frameElement?.hasAttribute("data-tp-screen-preview");
 		const initialHref = this.hasParentDocument
 			? this.documentHistory.currentHref
 			: ignoresInheritedRoute
@@ -536,6 +551,7 @@ export class TpMarkupMultiPages extends TpRenderable {
           <tp-icon-button section="start" color="currentColor" data-action="calculator" name="calculator" library="components" label="Calculator"></tp-icon-button>
           <tp-source section="start" url="${escapeHtml(this.git)}"></tp-source>
           <span class="tp-markup-multi-pages-toolbar-label" section="center">${escapeHtml(this.label)}</span>
+          <span section="end" data-action="search" class="tp-document-search"></span>
           <tp-clock section="end"></tp-clock>
           <tp-lang hidden section="end" langs="${escapeHtml(this.langs)}"></tp-lang>
           <tp-color section="end" data-role="brand"></tp-color>
@@ -725,36 +741,9 @@ export class TpMarkupMultiPages extends TpRenderable {
 
 	private createSidebarTreeControls(tree: TpTree): HTMLElement {
 		const controls = document.createElement("div");
-		const expandButton = this.createSidebarTreeButton(
-			"arrow-expand-vertical",
-			"Expand all",
-			() => {
-				tree.expandAll();
-			},
-		);
-		const collapseButton = this.createSidebarTreeButton(
-			"arrow-collapse-vertical",
-			"Collapse all",
-			() => {
-				tree.collapseAll();
-			},
-		);
 		controls.className = "tp-markup-multi-pages-sidebar-controls";
-		controls.append(expandButton, collapseButton);
 		this.sidebarTools = appendSidebarTools(controls, tree);
 		return controls;
-	}
-
-	private createSidebarTreeButton(
-		name: string,
-		label: string,
-		onClick: () => void,
-	): HTMLElement {
-		const button = document.createElement("tp-icon-button");
-		button.setAttribute("name", name);
-		button.setAttribute("label", label);
-		button.addEventListener("click", onClick);
-		return button;
 	}
 
 	private configureSidebarTree(tree: TpTree): void {
@@ -1751,10 +1740,33 @@ export class TpMarkupMultiPages extends TpRenderable {
 
 		const id = decodeURIComponent(fragment.slice(1));
 		const target =
+			indexedHeading(this.contentElement, id) ??
 			globalListTarget(this.contentElement, id) ??
 			this.contentElement?.querySelector<HTMLElement>(
 				`#${this.escapeCssIdentifier(id)}`,
 			);
+		const section = target?.closest("tp-accordion[data-document-sections] > dl > :is(dt,dd)");
+		if (section) {
+			const header = section.matches("dt") ? section : section.previousElementSibling;
+			const accordion = section.closest<TpAccordion>("tp-accordion");
+			if (header && accordion && target) {
+				const headers = Array.from(accordion.querySelectorAll(":scope > dl > dt"));
+				accordion.open(headers.indexOf(header));
+				// The index link can disappear when its panel closes. Scroll the
+				// reading pane once the destination panel has taken its place.
+				const pane = this.contentElement;
+				target.setAttribute("tabindex", "-1");
+				target.focus({ preventScroll: true });
+				requestAnimationFrame(() => {
+					if (!pane || !target.isConnected || !target.getClientRects().length) return;
+					pane.scrollTo({
+						top: pane.scrollTop + target.getBoundingClientRect().top - pane.getBoundingClientRect().top,
+						behavior: "instant",
+					});
+				});
+				return;
+			}
+		}
 		target?.scrollIntoView?.({ block: "start" });
 	}
 
@@ -1879,6 +1891,13 @@ export class TpMarkupMultiPages extends TpRenderable {
 		return extensions.map((extension) => {
 			return `${this.repositoryBasePath}${name}.${extension}`;
 		});
+	}
+
+	private documentSearch?: DocumentSearch;
+
+	/** Opens or closes the toolbar search for pages and sections (Ctrl/Cmd+K). */
+	public toggleDocumentSearch(): void {
+		this.documentSearch?.toggle();
 	}
 
 	private sidebarTools: SidebarTools | undefined;

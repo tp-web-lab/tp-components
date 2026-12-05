@@ -15,6 +15,7 @@
       "types": "./dist/components/prolog/prolog.d.ts",
       "import": "./dist/components/prolog/prolog.js"
     },
+    "./document-search-index": "./scripts/generate-document-search.mjs",
     "./vite-ai": "./server/question-ai.mjs",
     ".": {
       "types": "./dist/index.d.ts",
@@ -183,6 +184,7 @@
     }
   },
   "files": [
+    "scripts/generate-document-search.mjs",
     "server",
     "dist",
     "src",
@@ -215,8 +217,9 @@
     "docs:api:dev": "node scripts/generate-typedoc.mjs --if-needed && pnpm docs:api:check",
     "docs:api:check": "node scripts/sync-typedoc-links.mjs && pnpm docs:check-api-examples && pnpm examples:check-basic && pnpm examples:check-javascript",
     "docs:check-user-interactions": "node --test scripts/component-user-interactions.test.mjs",
-    "dev": "pnpm docs:sync-sidebar && pnpm docs:api:dev && pnpm examples:manifest && vite dev --force",
-    "build": "pnpm docs:sync-sidebar && pnpm viewer:sync-controls && pnpm docs:api && tsc --noEmit && pnpm docs:sync-cover && vite build && pnpm build:types && pnpm build:renderers",
+    "docs:search": "node scripts/generate-document-search.mjs",
+    "dev": "pnpm docs:sync-sidebar && pnpm docs:search && pnpm docs:api:dev && pnpm examples:manifest && vite dev --force",
+    "build": "pnpm docs:sync-sidebar && pnpm docs:search && pnpm viewer:sync-controls && pnpm docs:api && tsc --noEmit && pnpm docs:sync-cover && vite build && pnpm build:types && pnpm build:renderers",
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser:icon-buttons": "node scripts/check-icon-button-geometry-browser.mjs",

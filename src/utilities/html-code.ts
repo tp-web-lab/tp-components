@@ -1,5 +1,5 @@
 /**
- * @module utilities/html-code
+ * @module utilities/code-and-viewers/html-code
  * @summary Utilities for formatting HTML code snippets for display.
  */
 

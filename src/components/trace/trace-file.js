@@ -1,3 +1,7 @@
+/**
+ * @module components/trace/trace-file
+ */
+
 import {unpackTrace} from "./trace-codec.js";
 /** Validate complete recordings before replacing the displayed trace. */
 export function parseTrace(source) {

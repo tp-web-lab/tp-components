@@ -1,3 +1,8 @@
+/**
+ * @module utilities/testing/markup-matrix-fixtures
+ * @summary Source documents and comparisons for the markup conversion matrix.
+ */
+
 import {
 	htmlToMarkup,
 	type MarkupLanguage,
@@ -5,18 +10,21 @@ import {
 } from "./markup-conversion.js";
 import { nativeLatexSources } from "./markup-latex-package-fixtures.js";
 
+/** Markup languages exercised by the conversion matrix. */
 export const matrixLanguages = [
 	"html",
 	"markdown",
 	"asciidoc",
 	"restructuredtext",
 ] as const;
+/** Source cases used for cross-format conversion checks. */
 export const matrixCases = [
 	"native document",
 	"rich media",
 	"table layout",
 	"math and code",
 ] as const;
+/** Representative source documents keyed by markup language. */
 export const richSources = {
 	"rich media":
 		'<p><strong>Bold</strong>, <em>italic</em>, <code>a &lt; b</code> and <a href="https://example.org/a?x=1&amp;y=2#part">link</a>.</p><blockquote><p>A quotation.</p></blockquote><img src="https://example.org/picture.svg" alt="A diagram" width="120"><video controls width="240"><source src="https://example.org/movie.mp4" type="video/mp4"><source src="https://example.org/movie.webm" type="video/webm"><track kind="subtitles" srclang="en" src="https://example.org/captions.vtt"></video><audio src="https://example.org/sound.ogg" controls></audio>',
@@ -30,6 +38,7 @@ const root = (html: string) => {
 	node.innerHTML = html;
 	return node;
 };
+/** Compares document features before and after a conversion. */
 export function conversionDifferences(
 	beforeHtml: string,
 	afterHtml: string,
@@ -168,6 +177,7 @@ export function conversionDifferences(
 	}
 	return errors;
 }
+/** Runs one conversion case and reports differences from the expected document. */
 export async function runMarkupMatrixCase(
 	name: (typeof matrixCases)[number],
 	from: (typeof matrixLanguages)[number],

@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-source
+ */
+
 import { fetchSourceFile } from "../../utilities/source-file.js";
 /** Loads markup as an inert table; no component runtimes or source scripts execute. */
 export async function loadTableSource(
@@ -34,6 +38,7 @@ export async function loadTableSource(
 	return parseTableSource(source, url, signal);
 }
 
+/** Reads text or binary table data according to the source file format. */
 export async function parseTableSource(
 	source: string | ArrayBuffer,
 	url: URL,

@@ -1,3 +1,8 @@
+/**
+ * @module utilities/documents/multi-pages-reading-history
+ * @summary Persistence of reading positions across multi-page navigation.
+ */
+
 import { restoreElementScroll } from "./restore-element-scroll.js";
 
 let activeReaders = 0;

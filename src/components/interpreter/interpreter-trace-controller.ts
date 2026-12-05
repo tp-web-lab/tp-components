@@ -1,3 +1,7 @@
+/**
+ * @module components/interpreter/interpreter-trace-controller
+ */
+
 import type { TpDrawer } from "../drawer/drawer.js";
 import type { TpTextfield } from "../textfield/textfield.js";
 
@@ -22,6 +26,7 @@ export class InterpreterTraceController {
 	private traceDrawer?: TpDrawer;
 	private executionTrace?: ExecutionTracer;
 	private traceRequest = 0;
+	/** Connects an interpreter host to its language-specific trace loader and source builder. */
 	constructor(
 		private readonly host: TraceHost,
 		private readonly options: {
@@ -36,6 +41,7 @@ export class InterpreterTraceController {
 			':scope > .tp-interpreter-panel > .tp-interpreter-toolbar [data-command="trace"], :scope > .tp-interpreter-panel > .tp-interpreter-prompt > [data-command="trace"]',
 		);
 	}
+	/** Invalidates the pending trace request and re-enables the trace command. */
 	cancelTrace(): void {
 		++this.traceRequest;
 		this.traceButton?.removeAttribute("disabled");
@@ -44,6 +50,7 @@ export class InterpreterTraceController {
 		this.executionTrace = undefined;
 		this.traceDrawer = undefined;
 	}
+	/** Synchronizes the trace control with the interpreter mode and tracer setting. */
 	updateTraceCommand(): void {
 		if (!this.host.tracer) {
 			this.cancelTrace();

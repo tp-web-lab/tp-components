@@ -1,3 +1,8 @@
+/**
+ * @module components/global-listof
+ * @summary Lists labelled elements across the pages of a multi-page document, with links to their pages and anchors.
+ */
+
 import { GlobalDefinitionList } from "../../utilities/global-definitions.js";
 // tp-docgen:dependencies:start
 /**

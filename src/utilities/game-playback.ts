@@ -1,4 +1,10 @@
+/**
+ * @module utilities/games/game-playback
+ * @summary Interactive playback of puzzle solution steps.
+ */
+
 const rates = [0.8, 1, 2, 4, 8, 16];
+/** Builds the solution toolbar and live frame description for a puzzle. */
 export function playbackMarkup(
 	game: "binary" | "sudoku" | "yakazu",
 	id: number,
@@ -12,6 +18,7 @@ export function playbackMarkup(
  </tp-toolbar><output data-playback-frame class="tp-${game}-frame" aria-live="polite"></output>`;
 }
 
+/** Controls frame-by-frame or timed playback of a sequence of puzzle moves. */
 export class GamePlayback<T> {
 	private frame = 0;
 	private timer: ReturnType<typeof setTimeout> | undefined;
@@ -19,6 +26,7 @@ export class GamePlayback<T> {
 	private readonly buttons: NodeListOf<HTMLElement>;
 	private readonly output: HTMLElement;
 	private readonly rateLabel: HTMLElement;
+	/** Connects the host's playback controls to the move sequence and rendering callbacks. */
 	constructor(
 		host: HTMLElement,
 		private readonly moves: T[],
@@ -44,6 +52,7 @@ export class GamePlayback<T> {
 
 		this.sync();
 	}
+	/** Updates the playback multiplier and its displayed value. */
 	setSpeed(rate: number): void {
 		const index = rates.indexOf(rate);
 		if (index < 0) throw new RangeError("Choose 0.8, 1, 2, 4, 8 or 16.");
@@ -52,18 +61,22 @@ export class GamePlayback<T> {
 		this.rateLabel.textContent = `${rate}×`;
 		if (this.timer !== undefined) this.schedule();
 	}
+	/** Invokes a playback command if its control is enabled. */
 	activate(action: string): void {
 		const button = Array.from(this.buttons).find(
 			(btn) => btn.dataset.playback === action,
 		);
 		if (button && !button.hasAttribute("disabled")) this.command(action);
 	}
+	/** Whether the player can step back one frame. */
 	get canPrevious() {
 		return this.frame > 0;
 	}
+	/** Whether the player can advance one frame. */
 	get canNext() {
 		return this.frame < this.moves.length;
 	}
+	/** Cancels timed playback at the current frame. */
 	stop() {
 		clearTimeout(this.timer);
 		this.timer = undefined;
@@ -79,6 +92,7 @@ export class GamePlayback<T> {
 				delay / (rates[this.slider.valueAsNumber] ?? 1),
 			);
 	}
+	/** Applies a transport command and updates the board and controls. */
 	command(action: string) {
 		this.stop();
 		if (action === "restart") this.frame = 0;

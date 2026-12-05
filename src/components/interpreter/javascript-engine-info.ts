@@ -1,3 +1,7 @@
+/**
+ * @module components/interpreter/javascript-engine-info
+ */
+
 /** Informational browser identification only; never used to select execution behavior. */
 export function javascriptEngineDescription(
 	userAgent = navigator.userAgent,

@@ -1,3 +1,7 @@
+/**
+ * @module components/binary/binary-prolog
+ */
+
 import rules from "./binary.pl?raw";
 
 async function load() {
@@ -8,6 +12,7 @@ async function load() {
 }
 let runtime: ReturnType<typeof load> | undefined;
 let pending = Promise.resolve();
+/** Queues a goal on the shared binary-puzzle Prolog runtime. */
 export function binaryQuery(goal: string) {
 	const task = pending.then(async () => {
 		runtime ??= load().catch((error) => {

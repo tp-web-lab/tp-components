@@ -89,7 +89,7 @@ This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
-Supply CSV with `src`, an inert `tp/csv-table`, `tp/csv` or `tp/txt` script, or direct text. A nonempty `src` takes precedence over inline content. The shared [TpDeclarativeTextSource](../../../api/classes/utilities_declarative-text-source.TpDeclarativeTextSource.html) preserves the original source across updates. `separator` defaults to a comma and accepts one character; write `separator="\t"` for tabs. Quoted fields may contain separators and newlines; double a quote to escape it. Empty physical lines are ignored. Cell values are plain text: HTML in CSV is never executed. Empty, malformed or unavailable sources display a warning.
+Supply CSV with `src`, an inert `tp/csv-table`, `tp/csv` or `tp/txt` script, or direct text. A nonempty `src` takes precedence over inline content. The shared [TpDeclarativeTextSource](../../../api/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html) preserves the original source across updates. `separator` defaults to a comma and accepts one character; write `separator="\t"` for tabs. Quoted fields may contain separators and newlines; double a quote to escape it. Empty physical lines are ignored. Cell values are plain text: HTML in CSV is never executed. Empty, malformed or unavailable sources display a warning.
 
 Add the boolean `heading` attribute to use the first row as column headings (`th scope="col"` in `thead`). Without it, all rows contain data cells. Boolean attributes are true when present and false when absent. Missing cells in shorter rows are padded with empty cells. Both components reuse the library’s native table styles.
 

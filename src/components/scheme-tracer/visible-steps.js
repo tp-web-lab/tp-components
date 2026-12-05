@@ -1,3 +1,7 @@
+/**
+ * @module components/scheme-tracer/visible-steps
+ */
+
 export { traceVisibleState as schemeVisibleState, compactTraceSteps as compactSchemeSteps } from "../trace/visible-steps.js";
 /** Use LIPS lexical tokens, so strings, characters and comments cannot be
  * mistaken for delimiters. Positions are keyed by line/column because a query

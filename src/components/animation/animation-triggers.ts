@@ -1,3 +1,7 @@
+/**
+ * @module components/animation/animation-triggers
+ */
+
 import { TpAnimation } from './animation.js';
 
 type TpAnimationAction = 'play-in' | 'play-out' | 'pause' | 'cancel' | 'restart';
@@ -83,11 +87,11 @@ function handleAction(trigger: HTMLElement, root: ParentNode = document): void {
 }
 
 /**
- * Initialise les triggers externes de tp-animation.
+ * Installs delegated animation triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-animation-action="play-in|play-out|pause|cancel|restart"`
- * - `data-tp-animation-target="<sélecteur CSS>"`
+ * - `data-tp-animation-target="<CSS selector>"`
  */
 export function setupTpAnimationTriggers(root: ParentNode = document): void {
   if (initializedRoots.has(root)) {
@@ -113,6 +117,7 @@ export function setupTpAnimationTriggers(root: ParentNode = document): void {
   initializedRoots.set(root, listener);
 }
 
+/** Removes the delegated animation trigger listener from the given root. */
 export function teardownTpAnimationTriggers(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);
 

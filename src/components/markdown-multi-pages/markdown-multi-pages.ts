@@ -1,3 +1,8 @@
+/**
+ * @module components/markdown-multi-pages
+ * @summary Multi-page Markdown documentation.
+ */
+
 import { DocumentHistory } from "../../utilities/document-history.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
@@ -8,11 +13,6 @@ import {
 	type GlobalListPage,
 	globalListTarget,
 } from "../../utilities/global-listof.js";
-/**
- * @module components/markdown-multi-pages
- * @summary Multi-page Markdown documentation.
- */
-
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -113,6 +113,7 @@ import "../calculator/calculator.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpDrawer } from "../drawer/drawer.js";
 import { observeCurrentSidebarPage } from "../markup-multi-pages/sidebar-current.js";
+import { DocumentSearch, indexedHeading } from "../markup-multi-pages/document-search.js";
 import sidebarToolsStyle from "../markup-multi-pages/sidebar-tools.css?inline";
 import {
 	appendSidebarTools,
@@ -171,7 +172,8 @@ function wrapAsMarkdownCodeBlock(source: string): string {
  * @cssprop [--tp-markdown-multi-pages-brand=tp-default] Legacy brand preset name reflected from the brand attribute.
  * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing sidebar.md, cover.md and the linked Markdown pages.
- * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @keyboard {Mod+K} Opens the documentation search.
+ * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
  * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
@@ -253,6 +255,14 @@ export class TpMarkdownMultiPages extends TpRenderable {
 				this,
 				this.sidebarElement,
 			);
+		this.documentSearch?.dispose();
+		const search = this.querySelector<HTMLElement>('[data-action="search"]');
+		if (search) {
+			this.documentSearch = new DocumentSearch(
+				this, search, () => this.repositoryBasePath,
+				() => this.pageLinks.filter(page => this.isRepositoryHref(page.href)), href => this.goTo(href),
+			);
+		}
 		updateMultiPagesToolbar(this);
 		// this.applyTheme();
 		this.stopReadingHistory?.();
@@ -263,6 +273,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	}
 
 	public disconnectedCallback(): void {
+		this.documentSearch?.dispose();
 		this.stopReadingHistory?.();
 		this.stopReadingHistory = null;
 		this.stopSidebarTracking?.();
@@ -507,6 +518,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
           <tp-icon-button section="start" color="currentColor" data-action="calculator" name="calculator" library="components" label="Calculator"></tp-icon-button>
           <tp-source section="start" url="${escapeHtml(this.git)}"></tp-source>
           <span class="tp-markdown-multi-pages-toolbar-label" section="center">${escapeHtml(this.label)}</span>
+          <span section="end" data-action="search" class="tp-document-search"></span>
           <tp-clock section="end"></tp-clock>
           <tp-lang hidden section="end" langs="${escapeHtml(this.langs)}"></tp-lang>
           <tp-color section="end" data-role="brand"></tp-color>
@@ -686,37 +698,9 @@ export class TpMarkdownMultiPages extends TpRenderable {
 
 	private createSidebarTreeControls(tree: TpTree): HTMLElement {
 		const controls = document.createElement("div");
-		const expandButton = this.createSidebarTreeButton(
-			"arrow-expand-vertical",
-			"Expand all",
-			() => {
-				tree.expandAll();
-			},
-		);
-		const collapseButton = this.createSidebarTreeButton(
-			"arrow-collapse-vertical",
-			"Collapse all",
-			() => {
-				tree.collapseAll();
-			},
-		);
-
 		controls.className = "tp-markdown-multi-pages-sidebar-controls";
-		controls.append(expandButton, collapseButton);
 		this.sidebarTools = appendSidebarTools(controls, tree);
 		return controls;
-	}
-
-	private createSidebarTreeButton(
-		name: string,
-		label: string,
-		onClick: () => void,
-	): HTMLElement {
-		const button = document.createElement("tp-icon-button");
-		button.setAttribute("name", name);
-		button.setAttribute("label", label);
-		button.addEventListener("click", onClick);
-		return button;
 	}
 
 	private configureSidebarTree(tree: TpTree): void {
@@ -1349,6 +1333,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 
 		const id = decodeURIComponent(fragment.slice(1));
 		const target =
+			indexedHeading(this.contentElement, id) ??
 			globalListTarget(this.contentElement, id) ??
 			this.contentElement?.querySelector<HTMLElement>(
 				`#${this.escapeCssIdentifier(id)}`,
@@ -1418,6 +1403,13 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	/** Navigates to the introduction using the document history. */
 	async goToCover(): Promise<void> {
 		await this.goToCoverAction();
+	}
+
+	private documentSearch?: DocumentSearch;
+
+	/** Opens or closes the toolbar search for pages and sections (Ctrl/Cmd+K). */
+	public toggleDocumentSearch(): void {
+		this.documentSearch?.toggle();
 	}
 
 	private sidebarTools: SidebarTools | undefined;

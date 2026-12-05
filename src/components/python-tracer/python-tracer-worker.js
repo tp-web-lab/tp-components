@@ -1,3 +1,7 @@
+/**
+ * @module components/python-tracer/python-tracer-worker
+ */
+
 import encoder from "./vendor/pg_encoder.py?raw";
 import logger from "./vendor/pg_logger.py?raw";
 /* Disposable classic Worker. No Python Tutor service or third-party visualizer. */

@@ -1,3 +1,8 @@
+/**
+ * @module components/equanum
+ * @summary Associates an equation with its number and reference previews.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

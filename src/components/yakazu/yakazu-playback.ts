@@ -1,3 +1,8 @@
+/**
+ * @module components/yakazu/yakazu-playback
+ */
+
+/** Display labels for the techniques reported by the Yakazu solver. */
 export const yakazuTechniques = {
 	single: "Single candidate",
 	search: "Prolog search",
@@ -9,6 +14,7 @@ export const yakazuTechniques = {
 	x_wing: "X-Wing",
 };
 
+/** Technique, supporting cells, action, target cell and digit for one deduction. */
 export type YakazuMove = [
 	keyof typeof yakazuTechniques,
 	number[],
@@ -16,11 +22,16 @@ export type YakazuMove = [
 	number,
 	number,
 ];
+/** Initial candidates and successive solver frames, with the final playback status. */
 export interface YakazuTrace {
+	/** Candidate lists before the first solver move. */
 	Initial: number[][];
+	/** Solver moves paired with the resulting candidate lists. */
 	Frames: [YakazuMove, number[][]][];
+	/** Whether playback reached a solution or stopped without further deductions. */
 	Status: "solved" | "stalled";
 }
+/** Explains a deduction using the display labels of its supporting cells. */
 export function describeYakazuMove(move: YakazuMove, labels: string[]) {
 	const [technique, witnesses, action, cell, digit] = move;
 	const support = witnesses.map((i) => labels[i]).join(", ");
@@ -38,6 +49,7 @@ export function describeYakazuMove(move: YakazuMove, labels: string[]) {
 }
 
 // The board keeps its original givens. Overlay only the deductions for this frame.
+/** Updates the puzzle cells to show the selected frame of the solver trace. */
 export function paintYakazuFrame(
 	host: HTMLElement,
 	puzzle: number[],

@@ -1,31 +1,51 @@
 /** @module components/wari/model
  * Oware Abapa: counterclockwise sowing, compulsory feeding and void grand slams.
  */
+/** Side of the Wari board controlling the current move. */
 export type WariSide = "south" | "north";
+/** Selects human versus random play or automatic play by both sides. */
 export type WariPlayMode = "user/random" | "random/random";
+/** Seed distribution, captured scores and side to move. */
 export interface WariPosition {
+	/** Counts of seeds in board order. */
 	pits: number[];
+	/** Seeds collected by South and North respectively. */
 	scores: [number, number];
+	/** Side entitled to sow next. */
 	turn: WariSide;
 }
+/** Recorded sowing path, captures and board state before and after a turn. */
 export interface WariMove {
+	/** Move number recorded by the game. */
 	number: number;
+	/** Side that played this move. */
 	side: WariSide;
+	/** Pit selected for sowing. */
 	from: number;
+	/** Pit receiving the final seed. */
 	to: number;
+	/** Number of seeds picked up from the starting pit. */
 	seeds: number;
+	/** Pits receiving seeds, in sowing order. */
 	path: number[];
+	/** Captured pits and the seed count taken from each. */
 	captures: { pit: number; seeds: number }[];
+	/** Whether captures were suppressed to avoid emptying the opponent's side. */
 	grandSlam: boolean;
+	/** Seeds collected for each side during end-of-game settlement. */
 	collected: [number, number];
+	/** Encoded board position before the move. */
 	before: string;
+	/** Encoded board position after the move. */
 	after: string;
 }
 interface State extends WariPosition {
 	number: number;
 	reason: string;
 }
+/** Encoded starting position for a new game. */
 export const DEFAULT_POSITION = "S:4,4,4,4,4,4,4,4,4,4,4,4:0,0";
+/** Encoded empty board with the starting side to move. */
 export const EMPTY_POSITION = "S:0,0,0,0,0,0,0,0,0,0,0,0:0,0";
 const copy = <T>(v: T): T => structuredClone(v);
 const sideIndex = (side: WariSide) => (side === "south" ? 0 : 1);
@@ -94,13 +114,16 @@ function sow(state: WariPosition, from: number) {
 export class WariGame {
 	private state: State;
 	private past: { state: State; move: WariMove }[] = [];
+	/** Initializes game state from an encoded position or a position object. */
 	constructor(value: string | WariPosition = DEFAULT_POSITION) {
 		this.state = parse(value);
 		this.settle();
 	}
+	/** Encodes the pits, scores and side to move as a position string. */
 	position(): string {
 		return encode(this.state);
 	}
+	/** Returns a detached copy of the pits, scores and side to move. */
 	snapshot(): WariPosition {
 		return {
 			pits: [...this.state.pits],
@@ -108,9 +131,11 @@ export class WariGame {
 			turn: this.state.turn,
 		};
 	}
+	/** Returns the side whose turn it is to play. */
 	turn(): WariSide {
 		return this.state.turn;
 	}
+	/** Returns copies of the moves played in chronological order. */
 	history(): WariMove[] {
 		return this.past.map((p) => copy(p.move));
 	}
@@ -126,6 +151,7 @@ export class WariGame {
 				)
 			: choices;
 	}
+	/** Lists the pits from which the current side may sow. */
 	legalMoves(): number[] {
 		return this.isGameOver() ? [] : this.candidates();
 	}
@@ -156,6 +182,7 @@ export class WariGame {
 		}
 		return collected;
 	}
+	/** Sows seeds from a legal pit, records the move and resolves captures. */
 	move(from: number): WariMove {
 		if (!this.legalMoves().includes(from))
 			throw Error(
@@ -199,15 +226,18 @@ export class WariGame {
 		move.after = this.position();
 		return copy(move);
 	}
+	/** Restores the preceding position and returns the move undone, or null if history is empty. */
 	undo(): WariMove | null {
 		const p = this.past.pop();
 		if (!p) return null;
 		this.state = p.state;
 		return copy(p.move);
 	}
+	/** Reports whether play has reached a terminal position. */
 	isGameOver(): boolean {
 		return Boolean(this.state.reason);
 	}
+	/** Describes the side to move or the final game outcome. */
 	result(): string {
 		const s = this.state;
 		if (!s.reason) return `${s.turn === "south" ? "South" : "North"} to move.`;

@@ -1,8 +1,9 @@
+/** @module components/prolog */
+
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { claimInterpreterEngineNotice } from "../../utilities/interpreter-engine-notice.js";
 import { InterpreterTraceController } from "../interpreter/interpreter-trace-controller.js";
 import { prologNotebookSource } from "./prolog-notebook-source.js";
-/** @module components/prolog */
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

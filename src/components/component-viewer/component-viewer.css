@@ -27,7 +27,13 @@ tp-component-viewer .tp-component-viewer-demo [data-component-preview] > .tp-com
 .tp-component-viewer-header > [data-component-mode] { margin-inline-start: auto; }
 .tp-component-viewer-layout > section[hidden] { display: none; }
 
-tp-component-viewer .tp-component-viewer-api > .tp-component-viewer-preview > :is(.tp-markup-viewer-toolbar, .tp-markup-viewer-lite-toolbar) { display: none; }
+/* The API has its own scrolling document and toolbar. */
+.tp-component-viewer-api > iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 75dvh;
+  border: 0;
+}
 
 .tp-component-viewer-demo > [data-component-source-toggle] { margin-block: .5rem; }
 .tp-component-viewer-demo > [data-component-source][hidden] { display: none; }

@@ -1,3 +1,8 @@
+/**
+ * @module components/blank
+ * @summary Provides an answer slot for text, images or drawings.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

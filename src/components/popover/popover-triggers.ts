@@ -9,14 +9,14 @@ type TpPopoverAction = 'show' | 'hide' | 'toggle';
 const initializedRoots = new WeakMap<ParentNode, EventListener>();
 
 /**
- * Vérifie si une valeur correspond à une action valide.
+ * Checks whether the value is a supported trigger action.
  */
 function isTpPopoverAction(value: string): value is TpPopoverAction {
   return value === 'show' || value === 'hide' || value === 'toggle';
 }
 
 /**
- * Retourne le popover cible à partir d'un sélecteur CSS.
+ * Finds the target popover using a CSS selector.
  */
 function getTargetPopover(
   trigger: HTMLElement,
@@ -52,7 +52,7 @@ function getTargetPopover(
 }
 
 /**
- * Retourne tous les popovers du scope courant.
+ * Returns the popovers in the current scope.
  */
 function getScopedPopovers(root: ParentNode = document): TpPopover[] {
   const elements =
@@ -66,7 +66,7 @@ function getScopedPopovers(root: ParentNode = document): TpPopover[] {
 }
 
 /**
- * Ferme tous les autres popovers ouverts du scope courant.
+ * Closes other open popovers in the current scope.
  */
 function closeOtherPopovers(
   current: TpPopover,
@@ -82,7 +82,7 @@ function closeOtherPopovers(
 }
 
 /**
- * Exécute l'action demandée sur le popover cible.
+ * Runs the requested action on the target popover.
  */
 function handleAction(
   trigger: HTMLElement,
@@ -123,13 +123,13 @@ function handleAction(
 }
 
 /**
- * Initialise les triggers externes de tp-popover sur un root donné.
+ * Installs delegated popover triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-popover-action="show|hide|toggle"`
- * - `data-tp-popover-target="<sélecteur CSS>"`
+ * - `data-tp-popover-target="<CSS selector>"`
  *
- * Attribut optionnel :
+ * Optional attribute:
  * - `data-tp-popover-exclusive`
  */
 export function setupTpPopoverTriggers(root: ParentNode = document): void {
@@ -157,7 +157,7 @@ export function setupTpPopoverTriggers(root: ParentNode = document): void {
 }
 
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export function teardownTpPopoverTriggers(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);

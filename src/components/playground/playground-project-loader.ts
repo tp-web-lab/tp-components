@@ -36,14 +36,19 @@ const PlaygroundFilesManifestSchema = z.object({
 	files: z.array(z.string()).default([]),
 });
 
+/** Validated JSON representation of a playground project. */
 export type TpPlaygroundProjectData = z.infer<typeof PlaygroundProjectSchema>;
 
+/** Validated metadata read from a playground repository's project.json. */
 export type TpPlaygroundProjectMetadata = z.infer<
 	typeof PlaygroundProjectMetadataSchema
 >;
 
+/** Project metadata and source files loaded from a repository. */
 export interface TpPlaygroundRepositoryData {
+	/** Settings parsed from the repository's project.json. */
 	metadata: TpPlaygroundProjectMetadata;
+	/** Files loaded from the repository manifest. */
 	files: TpFile[];
 }
 
@@ -84,24 +89,28 @@ async function fetchText(url: string): Promise<string> {
 	return response.text();
 }
 
+/** Validates an inline or fetched project against the playground project schema. */
 export function parsePlaygroundProjectJson(
 	value: unknown,
 ): TpPlaygroundProjectData {
 	return PlaygroundProjectSchema.parse(value);
 }
 
+/** Validates a repository's project metadata and returns the parsed fields. */
 export function parsePlaygroundProjectMetadata(
 	value: unknown,
 ): TpPlaygroundProjectMetadata {
 	return PlaygroundProjectMetadataSchema.parse(value);
 }
 
+/** Fetches a project JSON document and validates its contents. */
 export async function loadPlaygroundProjectJson(
 	url: string,
 ): Promise<TpPlaygroundProjectData> {
 	return parsePlaygroundProjectJson(await fetchJson(url));
 }
 
+/** Reads the host's embedded project script, returning null when no script is present. */
 export function readInlinePlaygroundProjectJson(
 	host: ParentNode,
 ): TpPlaygroundProjectData | null {
@@ -135,6 +144,7 @@ export function readInlinePlaygroundProjectJson(
 		: null;
 }
 
+/** Loads project metadata, the file manifest and the files listed by the repository. */
 export async function loadPlaygroundRepository(
 	baseUrl: string,
 ): Promise<TpPlaygroundRepositoryData> {

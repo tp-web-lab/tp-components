@@ -1,13 +1,3 @@
-import { componentScriptLanguage } from "../../utilities/component-script.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
-import "../toolbar/toolbar.js";
-import { releaseInterpreterScope } from "../interpreter/interpreter-scope.js";
-import {
-	createNotebookInterpreter,
-	isQueryFile,
-	NOTEBOOK_INTERPRETERS,
-	runNotebookCell,
-} from "./notebook-interpreters.js";
 /**
  * @module components/notebook
  * @summary Interactive notebook combining markup and executable code cells.
@@ -40,6 +30,17 @@ import {
  * @tp-dependency tp-sql-viewer
  * @summary Displays and runs one SQL example in a compact interface.
  */
+
+import { componentScriptLanguage } from "../../utilities/component-script.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
+import "../toolbar/toolbar.js";
+import { releaseInterpreterScope } from "../interpreter/interpreter-scope.js";
+import {
+	createNotebookInterpreter,
+	isQueryFile,
+	NOTEBOOK_INTERPRETERS,
+	runNotebookCell,
+} from "./notebook-interpreters.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-asciidoc-viewer

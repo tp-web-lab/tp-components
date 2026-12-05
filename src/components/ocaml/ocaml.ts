@@ -1,6 +1,7 @@
+/** @module components/ocaml */
+
 import { interpreterConsole } from "../interpreter/interpreter-console.js";
 import { formatOCamlResults } from "../ocaml-playground/ocaml-execution-document.js";
-/** @module components/ocaml */
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

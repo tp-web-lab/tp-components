@@ -1,3 +1,9 @@
+/**
+ * @module utilities/testing/markup-presentation-next-fixtures
+ * @summary Presentation examples and comparisons for markup conversions.
+ */
+
+/** Examples covering presentation features across markup languages. */
 export const presentationCases = [
 	{
 		name: "3D image and CSS expressions",
@@ -99,6 +105,7 @@ Again \cref{sec:first,sec:third} and \Cref{sec:second,sec:third,sec:fourth}.`,
 			'<tp-code-editor readonly line-numbers line-number-start="20" language="python" class="tp-light" value="if ready:&#10;  print(1)"></tp-code-editor>',
 	},
 ] as const;
+/** Extracts presentation properties for comparison after conversion. */
 export function presentationSignature(html: string) {
 	const root = document.createElement("div");
 	root.innerHTML = html;

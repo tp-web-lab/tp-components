@@ -1,3 +1,7 @@
+/**
+ * @module components/sql-playground/sql-test-document
+ */
+
 import { toolLoadedScript } from "@tp/tp-utilities";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import {

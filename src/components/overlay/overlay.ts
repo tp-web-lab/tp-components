@@ -1,4 +1,8 @@
 /**
+ * @module components/overlay
+ */
+
+/**
  * Base commune pour les composants d’overlay comme `<tp-modal>`, superpositions
  * `<tp-drawer>` et `<tp-popover>`.
  */

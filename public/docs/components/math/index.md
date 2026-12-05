@@ -84,7 +84,7 @@ Published documents can include a pre-rendered SVG with the original expression 
 
 Use `mode="latexmath"` (default) for LaTeX, or `mode="asciimath"` for AsciiMath. Supply the expression without surrounding `$`, `\(`, `\[` or backtick delimiters. Unknown modes fall back to LaTeX. The default SVG stays inline with the surrounding sentence. Add the boolean `displaystyle` attribute for a centered block with display-style fractions, sums and integrals; remove it to return inline. Boolean attributes use presence=true, absence=false.
 
-Source precedence follows [TpDeclarativeTextSource](../../../api/classes/utilities_declarative-text-source.TpDeclarativeTextSource.html): nonempty `src`, explicit `value`, an internal `tp/math` or `tp/txt` script, then direct text. Use scripts for source that contains HTML-sensitive characters. Their inert `tp/` type prevents JavaScript execution. Inline source is preserved across rendering and reconnection; change `value` or `src` to update the formula rather than editing generated SVG nodes. Empty input produces no formula.
+Source precedence follows [TpDeclarativeTextSource](../../../api/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html): nonempty `src`, explicit `value`, an internal `tp/math` or `tp/txt` script, then direct text. Use scripts for source that contains HTML-sensitive characters. Their inert `tp/` type prevents JavaScript execution. Inline source is preserved across rendering and reconnection; change `value` or `src` to update the formula rather than editing generated SVG nodes. Empty input produces no formula.
 
 ```html
 <tp-math displaystyle>

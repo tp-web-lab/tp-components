@@ -1,14 +1,27 @@
+/**
+ * @module utilities/markup/markup-includes
+ * @summary Recognition, expansion and serialization of markup include directives.
+ */
+
 import type { MarkupLanguage } from "./markup-conversion.js";
 
+/** A source include temporarily replaced during markup conversion. */
 export interface MarkupInclude {
+	/** Placeholder identifying the include in the intermediate source. */
 	marker: string;
+	/** Path referenced by the original include. */
 	path: string;
 }
 /** Protect simple, standalone inclusions while converting the surrounding document. */
 export function extractMarkupIncludes(
 	code: string,
 	language: MarkupLanguage,
-): { source: string; includes: MarkupInclude[] } {
+): {
+	/** Intermediate document source containing include placeholders. */
+	source: string;
+	/** Includes to restore after conversion. */
+	includes: MarkupInclude[];
+} {
 	const includes: MarkupInclude[] = [];
 	let fence = "";
 	let literal = false;
@@ -73,6 +86,7 @@ export function extractMarkupIncludes(
 	return { source, includes };
 }
 
+/** Formats an include path as a directive in the target markup language. */
 export function markupIncludeDirective(
 	path: string,
 	language: MarkupLanguage,

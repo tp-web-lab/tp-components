@@ -1,3 +1,7 @@
+/**
+ * @module components/icon/icon-library-letters
+ */
+
 import { registerTpIconLibraryFromGlob } from "./icon-vite.js";
 
 const letterIcons = import.meta.glob(

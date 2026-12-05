@@ -1,3 +1,8 @@
+/**
+ * @module components/ref
+ * @summary Displays an inline reference with the corresponding HTML content in a tooltip.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

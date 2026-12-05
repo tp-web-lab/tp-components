@@ -1,12 +1,19 @@
 /** @module components/graph-geometry/geometry @summary Dependency-based ruler and compass constructions. */
 import { TP_COLOR_PRESETS } from "../color/color-presets.js";
+/** Color names available when styling a construction object. */
 export const GEOMETRY_COLORS = TP_COLOR_PRESETS.map((color) => color.slice(3));
+/** Display choices for a construction stroke, including hidden lines. */
 export const GEOMETRY_STYLES = ["hidden", "dotted", "dashed", "solid"] as const;
+/** Line patterns supported by visible construction objects. */
 export type GeometryStroke = "dotted" | "dashed" | "solid";
+/** Cartesian coordinates of a point in the drawing plane. */
 export interface GeometryPoint {
+	/** Horizontal coordinate in drawing units. */
 	x: number;
+	/** Vertical coordinate in drawing units. */
 	y: number;
 }
+/** Transformation names recognized by the geometry construction language. */
 export const GEOMETRY_TRANSFORMATIONS = [
 	"axialSymmetry",
 	"centralSymmetry",
@@ -14,8 +21,11 @@ export const GEOMETRY_TRANSFORMATIONS = [
 	"rotation",
 	"translation",
 ] as const;
+/** One of the geometric transformations supported by the construction evaluator. */
 export type GeometryTransformation = (typeof GEOMETRY_TRANSFORMATIONS)[number];
+/** Object identifier or group of identifiers used in one animation step. */
 export type GeometryAnimationStep = string | string[];
+/** Construction recipe identifying an object's kind, operands and parameters. */
 export type GeometryDefinition =
 	| { kind: "animation"; steps: GeometryAnimationStep[] }
 	| {
@@ -62,15 +72,24 @@ export type GeometryDefinition =
 			clockwise: boolean;
 			relativeTo?: string;
 	  };
+/** Named construction definition together with its drawing and label settings. */
 export interface GeometryObject {
+	/** Displacement of the label from its default position. */
 	labelOffset?: GeometryPoint;
+	/** Whether to suppress the object's label. */
 	labelHidden?: boolean;
+	/** Identifier used by other construction definitions to reference this object. */
 	id: string;
+	/** Whether the object is omitted from the drawing. */
 	hidden: boolean;
+	/** Pattern used to draw the object's outline. */
 	stroke?: GeometryStroke;
+	/** Color assigned to the construction object. */
 	color?: string;
+	/** Operands and operation used to construct this object. */
 	definition: GeometryDefinition;
 }
+/** Evaluated geometry of a construction object. */
 export type GeometryValue =
 	| { kind: "polygon"; vertices: GeometryPoint[] }
 	| { kind: "point"; point: GeometryPoint }
@@ -98,14 +117,18 @@ export type GeometryValue =
 			start: number;
 			sweep: number;
 	  };
+/** Computed values and evaluation errors indexed by object identifier. */
 export interface GeometryResult {
+	/** Evaluated geometry by identifier, with null for unresolved objects. */
 	values: Map<string, GeometryValue | null>;
+	/** Evaluation diagnostics keyed by object identifier. */
 	errors: Map<string, string>;
 }
 const EPS = 1e-9;
 const TAU = 2 * Math.PI;
 const rad = (degrees: number): number => (degrees * Math.PI) / 180;
 const norm = (a: number): number => ((a % TAU) + TAU) % TAU;
+/** Computes the Euclidean distance between two points. */
 export const distance = (a: GeometryPoint, b: GeometryPoint): number =>
 	Math.hypot(a.x - b.x, a.y - b.y);
 const cross = (a: GeometryPoint, b: GeometryPoint): number =>
@@ -725,6 +748,7 @@ export function constructionKind(
 	return d.kind as GeometryValue["kind"];
 }
 const parameterKinds = new WeakMap<GeometryDefinition, "linear" | "circular">();
+/** Lists the object identifiers referenced by a construction definition. */
 export function dependencies(d: GeometryDefinition): string[] {
 	switch (d.kind) {
 		case "animation":
@@ -776,6 +800,7 @@ export function dependencies(d: GeometryDefinition): string[] {
 			];
 	}
 }
+/** Narrows a geometry value to a line, segment, ray or vector. */
 export function isLinear(
 	value: GeometryValue,
 ): value is Extract<
@@ -794,6 +819,7 @@ function isCircular(
 ): value is Extract<GeometryValue, { kind: "circle" | "arc" | "sector" }> {
 	return value.kind === "circle" || value.kind === "arc";
 }
+/** Checks whether a point falls within the parameter bounds of a geometric support. */
 export function contains(value: GeometryValue, p: GeometryPoint): boolean {
 	if (value.kind === "arc") {
 		const angle = Math.atan2(p.y - value.center.y, p.x - value.center.x);
@@ -1119,6 +1145,7 @@ function measureGeometry(
 		...(angleMark ? { angleMark } : {}),
 	};
 }
+/** Resolves construction dependencies and records values or errors for each object. */
 export function evaluateGeometry(
 	objects: readonly GeometryObject[],
 ): GeometryResult {
@@ -1395,6 +1422,7 @@ function linearParameter(support: GeometryValue, t: number): number {
 		return Math.max(0, Math.min(1, t));
 	return support.kind === "ray" ? Math.max(0, t) : t;
 }
+/** Converts a point to a parameter on its linear or circular support. */
 export function parameterAt(support: GeometryValue, p: GeometryPoint): number {
 	if (isCircular(support)) {
 		const angle = Math.atan2(p.y - support.center.y, p.x - support.center.x);
@@ -1410,6 +1438,7 @@ export function parameterAt(support: GeometryValue, p: GeometryPoint): number {
 	}
 	throw new Error("Select a line, segment, circle or arc.");
 }
+/** Writes construction objects in the editable geometry notation. */
 export function serializeGeometry(objects: readonly GeometryObject[]): string {
 	const n = (value: number): string => String(Number(value.toPrecision(12)));
 	return objects
@@ -1474,6 +1503,7 @@ export function serializeGeometry(objects: readonly GeometryObject[]): string {
 		)
 		.join("\n");
 }
+/** Example construction of a segment's perpendicular bisector. */
 export const MEDIATRIX_CONSTRUCTION = `point A = (-3, 0)
 point B = (3, 0)
 segment AB = segment(A, B)

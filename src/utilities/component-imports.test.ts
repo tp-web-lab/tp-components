@@ -25,6 +25,16 @@ it("imports only unique components inside the requested root", async () => {
 	expect([...collectTpComponentTags(root)]).toEqual(["tp-box", "tp-button"]);
 });
 
+it("discovers a component created in another window and adopted into the preview", () => {
+	const frame = document.createElement("iframe");
+	document.body.append(frame);
+	const source = frame.contentDocument;
+	if (!source) throw new Error("Missing frame document");
+	const badge = source.createElement("tp-badge");
+	document.body.append(badge);
+	expect([...collectTpComponentTags(badge)]).toEqual(["tp-badge"]);
+});
+
 it.each([
 	[
 		"https://example.test/src/utilities/component-imports.ts",

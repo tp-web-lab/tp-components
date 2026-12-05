@@ -1,3 +1,8 @@
+/**
+ * @module utilities/testing/markup-index-checks
+ * @summary Comparison of index entries across document conversions.
+ */
+
 import { cleanReferenceMarkup } from "./index-markup.js";
 import { indexList, indexName } from "./index-references.js";
 /** Check declarative entries and the list they generate, independently of runtime controls. */

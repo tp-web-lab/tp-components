@@ -1,3 +1,8 @@
+/**
+ * @module utilities/code-and-viewers/viewer-fullscreen
+ * @summary Fullscreen controls for viewer components.
+ */
+
 import "../components/fullscreen/fullscreen.js";
 
 let nextTarget = 0;

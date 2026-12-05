@@ -1,5 +1,10 @@
+/**
+ * @module components/trace/connectors
+ */
+
 /** Local SVG reference arrows. No upstream visualizer or external service. */
 const ns = "http://www.w3.org/2000/svg";
+/** Creates the visualizer's connectors between references and displayed objects. */
 export function createConnectors(host, prefix) {
 	const get = (id) => host.querySelector(`[data-role="${id}"]`);
 	const canvas = get("memory");

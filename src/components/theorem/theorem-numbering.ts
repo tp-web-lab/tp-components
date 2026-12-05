@@ -1,3 +1,7 @@
+/**
+ * @module components/theorem/theorem-numbering
+ */
+
 /** Resolve numbers without mounting components or adding presentation nodes. */
 export function theoremNumbers(root: ParentNode): Map<Element, string> {
 	const result = new Map<Element, string>(),

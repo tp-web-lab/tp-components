@@ -1,3 +1,5 @@
+/** @module components/typescript */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -41,7 +43,6 @@
  */
 // tp-docgen:dependencies:end
 
-/** @module components/typescript */
 import { version as typescriptVersion } from "typescript/package.json";
 import { javascriptEngineDescription } from "../interpreter/javascript-engine-info.js";
 import { TpTraceableInterpreter } from "../interpreter/traceable-interpreter.js";

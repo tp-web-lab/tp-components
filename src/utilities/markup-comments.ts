@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markup-comments
+ * @summary Preservation and placement of comments during markup conversion.
+ */
+
 import { escapeAttributeWhitespace } from "@tp/tp-utilities";
 import type { MarkupLanguage } from "./markup-conversion.js";
 

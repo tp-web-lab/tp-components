@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-source-layout
+ */
+
 /** Read explicit table layout without attaching imported content or loading its CSS. */
 export function tableSourceLayout(
 	table: HTMLTableElement,

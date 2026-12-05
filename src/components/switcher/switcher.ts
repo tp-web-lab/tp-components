@@ -1,3 +1,8 @@
+/**
+ * @module components/switcher
+ * @summary Switches between horizontal and vertical layouts based on available space.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

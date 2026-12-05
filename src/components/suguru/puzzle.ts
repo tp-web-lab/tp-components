@@ -1,3 +1,7 @@
+/**
+ * @module components/suguru/puzzle
+ */
+
 /** Read Suguru solution rows and region outlines through cell centres. */
 import { contains, type Point } from "../../utilities/grid-outline.js";
 
@@ -50,6 +54,7 @@ function regionColors(cells: Cell[][], sizes: number[]): string[] {
 	return colors;
 }
 
+/** Reads Suguru clue rows and region outlines into a playable grid. */
 export function parsePuzzle(rows: string[], outlines: string[]) {
 	if (!rows.length || !outlines.length)
 		throw Error(

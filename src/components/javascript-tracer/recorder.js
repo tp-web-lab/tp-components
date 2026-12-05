@@ -1,3 +1,7 @@
+/**
+ * @module components/javascript-tracer/recorder
+ */
+
 import { compactTraceSteps } from "../trace/visible-steps.js";
 import { instrumentJavaScript } from "./instrument.js";
 

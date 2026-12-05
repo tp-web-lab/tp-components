@@ -1,3 +1,7 @@
+/**
+ * @module components/icon/icon-component-source
+ */
+
 import { getTpIcon, registerTpIcon } from "./icon-registry.js";
 
 const sources = import.meta.glob<string>(

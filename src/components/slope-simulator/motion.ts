@@ -1,5 +1,10 @@
+/**
+ * @module components/slope-simulator/motion
+ */
+
 /** Piecewise linear terrain; altitude uses the same scale as horizontal distance. */
 export type Terrain = readonly (readonly [number, number])[];
+/** Built-in terrain profiles defined by horizontal position and elevation. */
 export const profiles: readonly { name: string; points: Terrain }[] = [
 	{
 		name: "Rolling stage",
@@ -36,6 +41,7 @@ export const profiles: readonly { name: string; points: Terrain }[] = [
 		],
 	},
 ];
+/** Finds the terrain segment at a position, using travel direction to resolve shared endpoints. */
 export function segmentAt(points: Terrain, x: number, direction = 1): number {
 	for (let i = 0; i < points.length - 1; i++) {
 		const end = points[i + 1];
@@ -43,11 +49,17 @@ export function segmentAt(points: Terrain, x: number, direction = 1): number {
 	}
 	return points.length - 2;
 }
+/** Interpolates elevation and returns the local grade as a percentage. */
 export function sample(
 	points: Terrain,
 	x: number,
 	direction = 1,
-): { altitude: number; grade: number } {
+): {
+	/** Elevation interpolated at the sampled horizontal position. */
+	altitude: number;
+	/** Rise divided by horizontal distance, expressed as a percentage. */
+	grade: number;
+} {
 	const i = segmentAt(points, x, direction);
 	const a = points[i];
 	const b = points[i + 1];

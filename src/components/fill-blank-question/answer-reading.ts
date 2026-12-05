@@ -1,3 +1,7 @@
+/**
+ * @module components/fill-blank-question/answer-reading
+ */
+
 import "../callout/callout.js";
 import { labelMathSvg } from "../../utilities/math-accessibility.js";
 import { isTpBlank } from "../blank/blank.js";
@@ -10,6 +14,7 @@ export class AnswerReading {
 	private readonly observer = new MutationObserver(() => this.updateReading());
 	private readonly onEdit = (): void => this.updateReading();
 
+	/** Connects the form to a live reading of the submitted answer. */
 	constructor(private readonly form: HTMLElement) {
 		this.reading.setAttribute("role", "status");
 		this.reading.setAttribute("data-tp-closed-reading", "");
@@ -29,6 +34,7 @@ export class AnswerReading {
 		this.updateReading();
 	}
 
+	/** Disconnects the observer and removes form listeners. */
 	public destroy(): void {
 		this.observer.disconnect();
 		this.form.removeEventListener("input", this.onEdit);

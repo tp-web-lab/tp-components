@@ -93,7 +93,7 @@
     },
     {
       "name": "toolbar",
-      "description": "Comma-separated controls: home, menu, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.",
+      "description": "Comma-separated controls: home, menu, search, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.",
       "reflected": true,
       "static": false,
       "inherited": true,
@@ -151,6 +151,11 @@
       "name": "toggleCalculator(): void",
       "inherited": true,
       "description": "Shows or hides the document calculator."
+    },
+    {
+      "name": "toggleDocumentSearch(): void",
+      "inherited": true,
+      "description": "Opens or closes the toolbar search for pages and sections (Ctrl/Cmd+K)."
     },
     {
       "name": "toggleMenu(): Promise<void>",

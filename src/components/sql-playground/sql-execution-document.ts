@@ -1,3 +1,7 @@
+/**
+ * @module components/sql-playground/sql-execution-document
+ */
+
 import { toolLoadedScript } from "@tp/tp-utilities";
 import type { TpExecutionDocument } from "../playground/playground.js";
 
@@ -29,15 +33,20 @@ function toStorageId(value: string): string {
 	);
 }
 
+/** Derives a browser storage key for a project's database. */
 export function createSqlStorageKey(project: { name?: string }): string {
 	return `tp-sql-db:${toStorageId(project.name ?? "sql-project")}`;
 }
 
+/** Entry file and execution scope overrides for the SQL preview. */
 export interface BuildSqlExecutionDocumentOptions {
+	/** Project file to use as the entry point. */
 	entry?: string;
+	/** Identifier used to share execution state within a notebook. */
 	scope?: string;
 }
 
+/** Builds the browser execution document for a SQL playground project. */
 export async function buildSqlExecutionDocument(
 	project: TpSqlProject,
 	options: BuildSqlExecutionDocumentOptions = {},

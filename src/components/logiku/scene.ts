@@ -1,3 +1,7 @@
+/**
+ * @module components/logiku/scene
+ */
+
 import {
 	contains,
 	type Point,
@@ -110,6 +114,7 @@ const sides: Record<string, readonly [number, number, string]> = {
 	S: [1, 0, "N"],
 	W: [0, -1, "E"],
 };
+/** Reads the authored scene lists into rooms, characters, objects and clues. */
 export function readScene(host: HTMLElement) {
 	const lists = Array.from(host.querySelectorAll(":scope > dl"));
 	const sections = lists.length === 1 ? definitions(lists[0]) : undefined;

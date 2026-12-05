@@ -1,3 +1,8 @@
+/**
+ * @module utilities/games/game-help
+ * @summary Classification of game buttons and gestures for the help menu.
+ */
+
 /** Separates game commands from gestures while keeping one documentation source. */
 export function isGameComponent(tag: string): boolean {
 	return /^tp-(binary|checkers|chess|crossword|cryptarithm|kakuro|logigram|loto|mastermind|memory|puzzle|solitaire|sudoku|tangram|wari|yakazu)$/.test(
@@ -19,6 +24,7 @@ const textButtons = new Set([
 	"Queen / Rook / Bishop / Knight",
 	"Choose capture path",
 ]);
+/** Checks whether a documented label identifies a game button. */
 export function isGameButtonLabel(label: string): boolean {
 	return (
 		label.includes(":tp-icon:") ||

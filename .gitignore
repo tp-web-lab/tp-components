@@ -39,3 +39,6 @@ node_modules
 
 # Per-run accessibility artifact (including selective audits)
 /config/accessibility-run-results.json
+
+# Generated alongside each multi-page sidebar for development and publication.
+public/**/search-index.json

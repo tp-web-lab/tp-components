@@ -1,4 +1,3 @@
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/crossword
  * @summary Crossword game web component.
@@ -52,6 +51,7 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * </tp-crossword>
  */
 
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

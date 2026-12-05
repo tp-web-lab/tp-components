@@ -1,3 +1,8 @@
+/**
+ * @module components/listof
+ * @summary Builds a list of reference entries or links to labelled document elements.
+ */
+
 import { navigateDocumentAnchor } from "../../utilities/document-history.js";
 // tp-docgen:dependencies:start
 /**

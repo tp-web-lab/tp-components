@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markdown-includes
+ * @summary Resolution of includes in Markdown source documents.
+ */
+
 const MAX_INCLUDE_DEPTH = 12;
 type MarkdownIncludeMode = "auto" | "raw";
 
@@ -57,6 +62,7 @@ function maskInlineCode(markdown: string): string {
 	return output.join("");
 }
 
+/** Expands Markdown include directives relative to their containing file. */
 export async function resolveMarkdownIncludes(
 	markdown: string,
 	currentUrl: URL,
@@ -104,6 +110,7 @@ export async function resolveMarkdownIncludes(
 	return parts.join("");
 }
 
+/** Applies the enclosing Markdown indentation or block prefix to included lines. */
 export function applyIncludePrefix(content: string, prefix: string): string {
 	if (prefix === "") {
 		return content;
@@ -137,6 +144,7 @@ export function applyIncludePrefix(content: string, prefix: string): string {
 		.join("\n");
 }
 
+/** Resolves one include and renders it according to its inclusion mode. */
 export async function renderInclude(
 	includePath: string,
 	currentUrl: URL,

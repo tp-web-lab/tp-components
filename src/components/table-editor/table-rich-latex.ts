@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-rich-latex
+ */
+
 import { babelLanguages, quotationMarks } from "@tp/tp-utilities";
 import { nativeImageOptions } from "../../utilities/markup-native-presentation.js";
 import { stripTheoremPresentation } from "../theorem/theorem-numbering.js";

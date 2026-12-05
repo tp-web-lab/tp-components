@@ -1,3 +1,7 @@
+/**
+ * @module components/code-editor/language-support
+ */
+
 import { LanguageDescription } from "@codemirror/language";
 import { languages } from "@codemirror/language-data";
 import type { Extension } from "@codemirror/state";
@@ -66,6 +70,7 @@ function resolveLanguage(language: string): {
 	return { key, load: preferred ?? (() => description.load()) };
 }
 
+/** Returns the cached CodeMirror language extension, or an empty extension list before loading. */
 export function getLoadedLanguageSupport(language: string): Extension {
 	const resolved = resolveLanguage(language);
 	return resolved ? (loaded.get(resolved.key) ?? []) : [];

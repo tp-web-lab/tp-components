@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-latex-embedded
+ */
+
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import type { TableData } from "./table-markup.js";
 

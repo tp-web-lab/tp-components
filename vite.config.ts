@@ -139,6 +139,22 @@ export default defineConfig({
 		},
 	},
 	plugins: [
+		{
+			name: "tp-typedoc-directory-index",
+			configureServer(server) {
+				server.middlewares.use((request, response, next) => {
+					const url = request.url ?? "";
+					if (/^\/api\/?(?:\?|$)/.test(url)) {
+						response.writeHead(302, {
+							Location: url.replace(/^\/api\/?/, "/api/index.html"),
+						});
+						response.end();
+						return;
+					}
+					next();
+				});
+			},
+		},
 		componentsSidebarPlugin(),
 		componentApiPlugin(),
 		documentPreloadPlugin(),

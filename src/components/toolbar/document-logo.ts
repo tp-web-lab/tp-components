@@ -1,3 +1,7 @@
+/**
+ * @module components/toolbar/document-logo
+ */
+
 import "../button/button.js";
 import "../icon/icon.js";
 import { hasTpIcon } from "../icon/icon-registry.js";

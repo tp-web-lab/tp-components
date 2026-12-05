@@ -1,5 +1,6 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
 /** @module components/map */
+
+import { reportToolLoaded } from "@tp/tp-utilities";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

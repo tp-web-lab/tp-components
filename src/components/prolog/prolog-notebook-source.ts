@@ -1,3 +1,7 @@
+/**
+ * @module components/prolog/prolog-notebook-source
+ */
+
 const documents = new WeakMap<Document, Map<string, Map<number, string>>>();
 /** Reconsult preceding executed cells in a fresh Prolog engine, without replaying their queries. */
 export function prologNotebookSource(

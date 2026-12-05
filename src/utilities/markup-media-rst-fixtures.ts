@@ -1,3 +1,9 @@
+/**
+ * @module utilities/testing/markup-media-rst-fixtures
+ * @summary Media conversion cases for reStructuredText.
+ */
+
+/** Media examples used to check reStructuredText conversions. */
 export const mediaRstCases = [
 	{
 		name: "Simple media",
@@ -20,6 +26,7 @@ export const mediaRstCases = [
 		html: '<h2 id="a">First</h2><p>Text.</p><h4 id="b">Child</h4><h3 id="c">Sibling</h3><h6 id="d">Deep</h6><p><a href="#b">Child</a></p>',
 	},
 ] as const;
+/** Extracts comparable media properties from rendered HTML. */
 export function mediaRstSignature(html: string) {
 	const root = document.createElement("div");
 	root.innerHTML = html;

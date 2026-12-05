@@ -62,6 +62,12 @@ tp-tree [data-tp-tree-row] {
   /*color: var(--tp-brand-text-on-soft);*/
 }
 
+/* Section labels in a table of contents use the same row height as links. */
+:is([data-role="sidebar"], tp-toc) tp-tree [data-tp-tree-row] {
+  box-sizing: border-box;
+  min-block-size: calc(28px + 2 * var(--tp-tree-row-padding-block, 0.125rem));
+}
+
 /* Make the link itself a comfortable target, not only its surrounding row. */
 tp-tree [data-tp-tree-row] > a {
   display: inline-flex;
@@ -106,7 +112,8 @@ tp-tree[guides] li > ul {
 
 /* Link rows are at least 28px high; include the toggle's -1px offset
    and center the one-pixel horizontal stroke on the icon. */
-tp-tree[guides] li:has(> [data-tp-tree-row] > a) {
+tp-tree[guides] li:has(> [data-tp-tree-row] > a),
+:is([data-role="sidebar"], tp-toc) tp-tree[guides] li {
   --tp-tree-guide-midline: calc(
     var(--tp-tree-row-padding-block, 0.125rem) +
     max(14px, var(--tp-tree-toggle-half-size, 0.5rem)) - 1.5px

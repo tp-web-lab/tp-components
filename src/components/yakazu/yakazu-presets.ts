@@ -1,4 +1,10 @@
+/**
+ * @module components/yakazu/yakazu-presets
+ */
+
+/** Difficulty names accepted by the puzzle generator, in ascending order. */
 export const levels = ["basic", "intermediate", "advanced", "expert"] as const;
+/** Difficulty rating recognized by the puzzle solver and generator. */
 export type YakazuLevel = (typeof levels)[number];
 // Uniquely solvable puzzles classified by the strongest deduction required.
 const presets = {
@@ -47,6 +53,7 @@ const presets = {
 		"1!#2!1#243!1",
 	],
 } as const;
+/** Builds a puzzle from a difficulty preset and a board symmetry. */
 export function createYakazu(
 	level: YakazuLevel,
 	symmetry = Math.floor(Math.random() * 8),

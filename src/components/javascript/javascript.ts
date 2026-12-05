@@ -1,3 +1,5 @@
+/** @module components/javascript */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -37,7 +39,6 @@
  */
 // tp-docgen:dependencies:end
 
-/** @module components/javascript */
 import { javascriptEngineDescription } from "../interpreter/javascript-engine-info.js";
 import { TpTraceableInterpreter } from "../interpreter/traceable-interpreter.js";
 import { createJavascriptEngine } from "./javascript-engine.js";

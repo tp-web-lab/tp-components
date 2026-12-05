@@ -1,3 +1,8 @@
+/**
+ * @module utilities/documents/fragment-scroll
+ * @summary Alignment of fragment destinations in scrolling readers.
+ */
+
 /** Keep a fragment aligned until reader input or an explicit scroll restoration. */
 export function followFragment(
 	container: HTMLElement,

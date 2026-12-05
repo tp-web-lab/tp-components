@@ -1,3 +1,8 @@
+/**
+ * @module utilities/code-and-viewers/code-block-copy
+ * @summary Installation of copy controls for rendered code blocks.
+ */
+
 import type { TpCopyCode } from "../components/copy-code/copy-code.js";
 import { highlightCodeBlocks } from "./latex-listings.js";
 

@@ -1,3 +1,8 @@
+/**
+ * @module components/prolog-playground/prolog-test-document
+ * @summary SWI-Prolog WASM test document builder.
+ */
+
 import {
 	createTestReporter,
 	testResultsHead,
@@ -6,11 +11,6 @@ import {
 	createSwiplRuntimeScript,
 	serializePrologData,
 } from "./prolog-runtime.js";
-/**
- * @module components/prolog-playground/prolog-test-document
- * @summary SWI-Prolog WASM test document builder.
- */
-
 import type { TpExecutionDocument } from "../playground/playground.js";
 import {
 	createCommonRuntimeScript,

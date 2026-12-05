@@ -1,3 +1,9 @@
+/**
+ * @module utilities/files/source-url
+ * @summary Resolution and rebasing of document-relative resource URLs.
+ */
+
+/** Resolves the base URL inherited from the nearest source-bearing ancestor. */
 export function getComponentSourceBaseUrl(element: Element): string {
 	// Components can be adopted into a preview document with its own <base>.
 	// Resolve there, not against the realm where this module was first loaded.
@@ -17,6 +23,7 @@ export function getComponentSourceBaseUrl(element: Element): string {
 		: markdownBase;
 }
 
+/** Checks whether the element inherits a Markdown source URL. */
 export function hasComponentMarkdownSourceBase(element: Element): boolean {
 	const markdownSource = element
 		.closest("[data-tp-markdown-source]")
@@ -26,6 +33,7 @@ export function hasComponentMarkdownSourceBase(element: Element): boolean {
 	return markdownSource !== undefined && markdownSource !== "";
 }
 
+/** Resolves a component resource path against the source document's base URL. */
 export function resolveComponentSourceUrl(element: Element, src: string): URL {
 	return new URL(src, getComponentSourceBaseUrl(element));
 }

@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/content-table
+ * @summary Extraction and reconstruction of table cell content.
+ */
+
 /** Cell contents grouped by row; original nodes can be moved without serialization. */
 export type ContentTableRows = Node[][][];
 

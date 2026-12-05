@@ -1,8 +1,9 @@
-import "../toolbar/toolbar.js";
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/chess
  * @summary Interactive chess positions and endgames with legal moves and random opponents.
  */
+
+import "../toolbar/toolbar.js";
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

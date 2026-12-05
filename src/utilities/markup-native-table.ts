@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markup-native-table
+ * @summary Native table serialization for markup conversion.
+ */
+
 import { tableCellBorders, tableWidthSpec } from "@tp/tp-utilities";
 import {
 	serializeTable,

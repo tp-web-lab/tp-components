@@ -1,3 +1,7 @@
+/**
+ * @module components/logigram/logigram-results
+ */
+
 import type {
 	LogigramCell,
 	LogigramMark,
@@ -9,7 +13,12 @@ export function deriveLogigramResults(
 	categories: LogigramPuzzle["categories"],
 	cells: readonly LogigramCell[],
 	marks: readonly LogigramMark[],
-): { rows: (string | null)[][]; conflict: boolean } {
+): {
+	/** Inferred associations per entity, with null for undetermined items. */
+	rows: (string | null)[][];
+	/** Whether the player marks imply inconsistent associations. */
+	conflict: boolean;
+} {
 	const size = categories[0]?.items.length ?? 0;
 	const count = categories.length;
 	const total = count * size;

@@ -1,3 +1,7 @@
+/**
+ * @module components/fill-blank/fields
+ */
+
 import type { TpBlank } from "../blank/blank.js";
 import type { TpMathfield } from "../mathfield/mathfield.js";
 

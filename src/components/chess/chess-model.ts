@@ -1,12 +1,19 @@
 /** @module components/chess/model */
 import { Chess, DEFAULT_POSITION, type Square } from "chess.js";
+/** Player controlling the white or black pieces. */
 export type ChessSide = "white" | "black";
+/** Selects human versus random play or automatic play by both sides. */
 export type ChessPlayMode = "user/random" | "random/random";
+/** Encodes a chess piece by color and uppercase piece letter. */
 export type ChessPiece = `${"w" | "b"}${"K" | "Q" | "R" | "B" | "N" | "P"}`;
+/** Maps occupied squares to encoded pieces. */
 export type ChessPosition = Partial<Record<Square, ChessPiece>>;
+/** Piece choices for a pawn reaching its promotion rank. */
 export type ChessPromotion = "q" | "r" | "b" | "n";
 export { DEFAULT_POSITION };
+/** Encoded empty board with the starting side to move. */
 export const EMPTY_FEN = "8/8/8/8/8/8/8/8 w - - 0 1";
+/** Checks whether the supplied string is a valid square identifier. */
 export function isSquare(value: string): value is Square {
 	return /^[a-h][1-8]$/.test(value);
 }

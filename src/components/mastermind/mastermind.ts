@@ -1,10 +1,10 @@
-import "../button/button.js";
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/mastermind
  * @summary Interactive Mastermind game component.
  */
 
+import "../button/button.js";
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

@@ -1,3 +1,7 @@
+/**
+ * @module components/markup-single-page/toolbar-components
+ */
+
 /** Optional document controls, loaded only when a toolbar is requested. */
 import "../drawer/drawer.js";
 import "../calculator/calculator.js";

@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markup-normalize
+ * @summary Normalization of parser output for cross-format conversion.
+ */
+
 /** Remove parser scaffolding, retaining author attributes and document semantics. */
 export function normalizeMarkupHtml(root: ParentNode, language: string): void {
 	// Keep resolved numbers as text; parser-only spans must not force element fallbacks.

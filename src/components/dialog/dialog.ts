@@ -1,3 +1,8 @@
+/**
+ * @module components/dialog
+ * @summary Displays a confirm/cancel dialog.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

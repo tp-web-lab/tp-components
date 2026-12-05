@@ -1,3 +1,8 @@
+/**
+ * @module components/javascript-notebook
+ * @summary Combines written explanations and executable JavaScript code in an interactive notebook.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-notebook

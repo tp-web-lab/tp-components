@@ -1,28 +1,43 @@
+/**
+ * @module components/markup-multi-pages/sidebar-tools
+ */
+
 import "../textfield/textfield.js";
 import type { TpTree } from "../tree/tree.js";
 
+/** Commands for adjusting the contents panel and searching its tree. */
 export interface SidebarTools {
+	/** Fits the navigation pane to its contents or restores its previous width. */
 	toggleWidth(): void;
+	/** Shows the heading search field or clears and hides it. */
 	toggleSearch(): void;
+}
+
+function measureTreeWidth(tree: TpTree, container: HTMLElement): number {
+	// Measure every title, including collapsed descendants, without changing the live tree.
+	const clone = tree.cloneNode(true) as TpTree;
+	clone.setAttribute("aria-hidden", "true");
+	clone.setAttribute("inert", "");
+	clone.style.cssText =
+		"position:fixed;inset-inline-start:-100000px;visibility:hidden;inline-size:max-content;max-inline-size:none;white-space:nowrap";
+	for (const node of clone.querySelectorAll("[id]"))
+		node.removeAttribute("id");
+	for (const item of clone.querySelectorAll("li"))
+		item.setAttribute("data-expanded", "true");
+	container.append(clone);
+	clone.expandAll();
+	const width = Math.ceil(clone.getBoundingClientRect().width);
+	clone.remove();
+	return width;
 }
 
 /** Shared navigation tools for both multi-page implementations. */
 export function appendSidebarTools(
 	controls: HTMLElement,
 	tree: TpTree,
+	localNav?: HTMLElement,
 ): SidebarTools {
 	controls.dataset.helpGroup = "Table of contents";
-	for (const control of controls.querySelectorAll<HTMLElement>(
-		"tp-icon-button",
-	)) {
-		const label = control.getAttribute("label");
-		if (label === "Expand all")
-			control.dataset.helpDescription =
-				"Reveal every nested heading in the table of contents.";
-		if (label === "Collapse all")
-			control.dataset.helpDescription =
-				"Fold every branch to show only the top-level entries.";
-	}
 	const button = (name: string, label: string) => {
 		const element = document.createElement("tp-icon-button");
 		element.name = name;
@@ -31,6 +46,12 @@ export function appendSidebarTools(
 		controls.append(element);
 		return element;
 	};
+	const expandButton = button("arrow-expand-vertical", "Expand all");
+	expandButton.dataset.helpDescription = "Reveal every nested heading in the table of contents.";
+	expandButton.addEventListener("click", () => tree.expandAll());
+	const collapseButton = button("arrow-collapse-vertical", "Collapse all");
+	collapseButton.dataset.helpDescription = "Fold every branch to show only the top-level entries.";
+	collapseButton.addEventListener("click", () => tree.collapseAll());
 	let originalPosition: string | null = null;
 	const widthButton = button(
 		"arrow-expand-horizontal",
@@ -39,10 +60,10 @@ export function appendSidebarTools(
 	widthButton.dataset.helpDescription =
 		"Widen the sidebar to read long titles; click again to restore its previous width.";
 	widthButton.setAttribute("aria-pressed", "false");
-	const toggleWidth = () => {
+	const toggleSplitterWidth = () => {
 		const sidebar = tree.closest<HTMLElement>('[data-role="sidebar"]');
 		const splitter = sidebar?.closest("tp-splitter");
-		if (!sidebar || !splitter) return;
+		if (!sidebar || !splitter) return false;
 		if (originalPosition !== null) {
 			splitter.position = originalPosition;
 			originalPosition = null;
@@ -50,20 +71,7 @@ export function appendSidebarTools(
 			sidebar.style.removeProperty("--tp-sidebar-expanded-width");
 		} else {
 			originalPosition = splitter.position;
-			// Measure every title, including collapsed descendants, without changing the live tree.
-			const clone = tree.cloneNode(true) as TpTree;
-			clone.setAttribute("aria-hidden", "true");
-			clone.setAttribute("inert", "");
-			clone.style.cssText =
-				"position:fixed;inset-inline-start:-100000px;visibility:hidden;inline-size:max-content;max-inline-size:none;white-space:nowrap";
-			for (const node of clone.querySelectorAll("[id]"))
-				node.removeAttribute("id");
-			for (const item of clone.querySelectorAll("li"))
-				item.setAttribute("data-expanded", "true");
-			sidebar.append(clone);
-			clone.expandAll();
-			const needed = Math.ceil(clone.getBoundingClientRect().width + 48);
-			clone.remove();
+			const needed = measureTreeWidth(tree, sidebar) + 48;
 			const total = splitter.getBoundingClientRect().width;
 			const current = sidebar.getBoundingClientRect().width;
 			if (total > 0)
@@ -71,7 +79,19 @@ export function appendSidebarTools(
 			sidebar.style.setProperty("--tp-sidebar-expanded-width", `${needed}px`);
 			sidebar.setAttribute("data-tp-sidebar-wide", "");
 		}
-		const expanded = originalPosition !== null;
+		return originalPosition !== null;
+	};
+	const toggleLocalWidth = (nav: HTMLElement) => {
+		const wide = nav.toggleAttribute("data-tp-sidebar-wide");
+		if (wide) {
+			nav.style.setProperty("--tp-sidebar-expanded-width", `${measureTreeWidth(tree, nav)}px`);
+		} else {
+			nav.style.removeProperty("--tp-sidebar-expanded-width");
+		}
+		return wide;
+	};
+	const toggleWidth = () => {
+		const expanded = localNav ? toggleLocalWidth(localNav) : toggleSplitterWidth();
 		widthButton.name = expanded
 			? "arrow-collapse-horizontal"
 			: "arrow-expand-horizontal";
@@ -104,7 +124,7 @@ export function appendSidebarTools(
 	let active = -1;
 	const reveal = () => {
 		const match = matches[active];
-		const sidebar = tree.closest<HTMLElement>('[data-role="sidebar"]');
+		const sidebar = localNav ?? tree.closest<HTMLElement>('[data-role="sidebar"]');
 		if (!match || !sidebar) return;
 		// Scroll only the navigation panel and leave room for its sticky search controls.
 		const top =

@@ -1,3 +1,7 @@
+/**
+ * @module components/scheme-tracer/recorder
+ */
+
 import {compactSchemeSteps, schemeSourceRanges} from "./visible-steps.js";
 let lips;
 

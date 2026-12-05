@@ -1,3 +1,7 @@
+/**
+ * @module components/toolbar/multi-pages-controls
+ */
+
 /** Select document toolbar commands without rebuilding the current page. */
 export function updateMultiPagesToolbar(host: HTMLElement): void {
 	const toolbar = host.querySelector("tp-toolbar");
@@ -8,6 +12,7 @@ export function updateMultiPagesToolbar(host: HTMLElement): void {
 		: null;
 	const selectors: Record<string, string> = {
 		home: '[data-action="home"]',
+		search: '[data-action="search"]',
 		menu: '[data-action="menu"]',
 		code: '[data-action="code"]',
 		calc: '[data-action="calculator"]',

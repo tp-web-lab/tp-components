@@ -1,3 +1,8 @@
+/**
+ * @module utilities/components/field-name
+ * @summary Initialization of form field names from declarative content.
+ */
+
 const initializedFields = new WeakSet<HTMLElement>();
 
 /** Inline field content supplies a form name, never an initial value. */

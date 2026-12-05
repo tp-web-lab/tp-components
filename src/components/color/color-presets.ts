@@ -1,3 +1,7 @@
+/**
+ * @module components/color/color-presets
+ */
+
 /** Shared library color presets, usable without loading a component. */
 export const TP_COLOR_PRESETS = [
 	"tp-default",
@@ -24,6 +28,7 @@ export const TP_COLOR_PRESETS = [
 	"tp-stone",
 ] as const;
 
+/** Name of a built-in TP palette preset. */
 export type TpColorPreset = (typeof TP_COLOR_PRESETS)[number];
 
 /**

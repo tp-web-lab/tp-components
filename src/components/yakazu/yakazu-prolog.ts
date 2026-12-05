@@ -1,3 +1,7 @@
+/**
+ * @module components/yakazu/yakazu-prolog
+ */
+
 import { parseYakazu } from "@tp/tp-utilities/games/yakazu";
 import solver from "./yakazu.pl?raw";
 import type { YakazuTrace } from "./yakazu-playback.js";
@@ -46,11 +50,17 @@ function query(goal: string, failure: string) {
 
 /** A solved board in row order, with null for each black square. */
 export type YakazuGrid = (number | null)[][];
+/** Solution multiplicity, difficulty rating and logical solving progress for a puzzle. */
 export interface YakazuEvaluation {
+	/** Number of solutions found, capped at two to distinguish multiple solutions. */
 	solutionCount: 0 | 1 | 2;
+	/** Completed grid when the solver identifies a unique solution. */
 	solution: YakazuGrid | null;
+	/** Computed difficulty, or null when no level is available. */
 	level: YakazuLevel | null;
+	/** Ordered pairs of difficulty level and solving technique. */
 	steps: [YakazuLevel, string][];
+	/** Number of cells left unresolved by the logical evaluation, when available. */
 	remaining: number | null;
 }
 
@@ -79,6 +89,7 @@ function encodeBoard(
 		.join("\n");
 }
 
+/** Generates a puzzle at the requested difficulty, optionally targeting a clue count. */
 export async function generateYakazu(
 	level: YakazuLevel | "any",
 	target?: number,
@@ -103,6 +114,7 @@ export async function generateYakazu(
 		),
 	};
 }
+/** Analyzes the puzzle's solutions and the techniques needed to complete it. */
 export async function evaluateYakazu(
 	puzzle: string,
 ): Promise<YakazuEvaluation> {
@@ -120,6 +132,7 @@ export async function evaluateYakazu(
 		remaining: answer.Count === 1 ? Number(answer.Remaining) : null,
 	};
 }
+/** Returns the completed grid, encoded puzzle and solution digits satisfying the authored clues. */
 export async function solveYakazu(puzzle: string) {
 	const { layout, clues, authored } = readBoard(puzzle);
 	// Hidden author digits constrain the chosen completion, but never its difficulty rating.
@@ -134,6 +147,7 @@ export async function solveYakazu(puzzle: string) {
 		digits,
 	};
 }
+/** Builds a playback trace from the clues, optionally replaying a supplied completion. */
 export async function traceYakazu(puzzle: string, completion?: number[]) {
 	const { layout, clues, labels } = readBoard(puzzle);
 	const args = `${JSON.stringify(layout)},${JSON.stringify(clues)}`;

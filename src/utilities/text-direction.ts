@@ -1,5 +1,5 @@
 /**
- * @module utilities/text-direction
+ * @module utilities/components/text-direction
  * @summary Text-direction helpers shared by documentation and UI components.
  */
 

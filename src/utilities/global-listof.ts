@@ -1,3 +1,8 @@
+/**
+ * @module utilities/references/global-listof
+ * @summary Page discovery, reference resolution and caching for global lists.
+ */
+
 import {
 	referenceContent,
 	referenceElements,
@@ -6,19 +11,27 @@ import {
 } from "./references.js";
 import { rebaseSourceContent } from "./source-url.js";
 
+/** Selector matching document readers that provide a cross-page list. */
 export const globalListHostSelector =
 	"tp-markup-multi-pages,tp-html-multi-pages,tp-markdown-multi-pages,tp-asciidoc-multi-pages,tp-latex-multi-pages,tp-restructuredtext-multi-pages";
+/** Identifies a page included in a cross-page listing. */
 export interface GlobalListPage {
+	/** Route of the source page. */
 	href: string;
+	/** Display title of the source page. */
 	title: string;
 }
+/** Document reader that enumerates pages and resolves their links. */
 export interface GlobalListHost extends HTMLElement {
+	/** Returns the pages in the reader's global list. */
 	getGlobalListPages(): GlobalListPage[];
+	/** Resolves a page reference for navigation within the reader. */
 	globalListHref(href: string): string;
 }
 const prefix = "tp-global-target-";
 const excluded =
 	"[data-tp-reference-output],tp-tooltip,tp-global-listof,script,style,template";
+/** Finds matching reference elements in the specified document scope. */
 export function globalListElements(
 	root: ParentNode,
 	selector: string,
@@ -115,9 +128,11 @@ export function globalListTarget(
 	}
 }
 const snapshots = new WeakMap<HTMLElement, Map<string, Promise<Document>>>();
+/** Discards cached page documents for the reader. */
 export function clearGlobalListCache(host: HTMLElement): void {
 	snapshots.delete(host);
 }
+/** Loads a page for cross-page indexing, reusing the reader's cached document. */
 export function globalListDocument(
 	host: HTMLElement,
 	href: string,

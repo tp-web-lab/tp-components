@@ -1,3 +1,9 @@
+/**
+ * @module utilities/testing/markup-native-metadata-fixtures
+ * @summary Metadata and heading examples for native markup output checks.
+ */
+
+/** Document metadata examples used to check native serialization. */
 export const nativeMetadataCases = [
 	...[1, 2, 3, 4, 5, 6].map((level) => ({
 		name: `heading-${level}`,

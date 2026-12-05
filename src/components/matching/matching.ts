@@ -1,3 +1,8 @@
+/**
+ * @module components/matching
+ * @summary Groups related items from two or more lists.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

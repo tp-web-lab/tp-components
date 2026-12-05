@@ -1,5 +1,11 @@
+/**
+ * @module utilities/references/index-references
+ * @summary Collection and linking of index terms and cross-references.
+ */
+
 import { navigateDocumentAnchor } from "./document-history.js";
 import { referenceId, referenceLabel } from "./references.js";
+/** Reads the index name used to group entries from the same index. */
 export const indexName = (element: Element): string =>
 	element.getAttribute("index") || "default";
 /** A single ID remains supported; JSON arrays preserve multiple labelled cross-references. */

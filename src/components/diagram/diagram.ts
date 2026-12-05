@@ -1,9 +1,9 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
 /**
  * @module components/diagram
  * @summary Accessible Mermaid diagram renderer.
  */
 
+import { reportToolLoaded } from "@tp/tp-utilities";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

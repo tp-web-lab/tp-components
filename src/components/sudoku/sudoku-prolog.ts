@@ -1,10 +1,16 @@
+/**
+ * @module components/sudoku/sudoku-prolog
+ */
+
 import solver from "./sudoku.pl?raw";
 import { readSudokuClues, type SudokuGrid } from "./sudoku-board.js";
 import { sudokuExamples } from "./sudoku-examples.js";
 import ratings from "./sudoku-levels.pl?raw";
 import techniques from "./sudoku-steps.pl?raw";
 
+/** Difficulty names accepted by the puzzle generator, in ascending order. */
 export const levels = ["basic", "intermediate", "advanced", "expert"] as const;
+/** Difficulty rating recognized by the puzzle solver and generator. */
 export type SudokuLevel = (typeof levels)[number];
 
 async function loadRules() {
@@ -36,19 +42,27 @@ function query(goal: string, failure = "No solution satisfies this Sudoku.") {
 	return result;
 }
 
+/** Solves the supplied Sudoku clues using the Prolog solver. */
 export async function solveGrid(clues: SudokuGrid): Promise<SudokuGrid> {
 	const result = await query(`solve(${JSON.stringify(clues)}, Solution)`);
 	return result.Solution as SudokuGrid;
 }
 
+/** Solution multiplicity, difficulty rating and logical solving progress for a puzzle. */
 export interface SudokuEvaluation {
+	/** Number of solutions found, capped at two to distinguish multiple solutions. */
 	solutionCount: 0 | 1 | 2;
+	/** Completed grid when the solver identifies a unique solution. */
 	solution: SudokuGrid | null;
+	/** Computed difficulty, or null when no level is available. */
 	level: SudokuLevel | null;
+	/** Ordered pairs of difficulty level and solving technique. */
 	steps: [SudokuLevel, string][];
+	/** Number of cells left unresolved by the logical evaluation, when available. */
 	remaining: number | null;
 }
 
+/** Analyzes the puzzle's solutions and the techniques needed to complete it. */
 export async function evaluateGrid(
 	clues: SudokuGrid,
 ): Promise<SudokuEvaluation> {
@@ -64,6 +78,7 @@ export async function evaluateGrid(
 	};
 }
 
+/** Generates a puzzle at the requested difficulty, optionally targeting a clue count. */
 export async function generateGrid(
 	level: SudokuLevel | "any",
 	target?: number,
@@ -90,7 +105,9 @@ export async function generateGrid(
 	};
 }
 
+/** Technique, operation and affected cells for one Sudoku replay step. */
 export type SudokuMove = [string, "place" | "remove", [number, number][]];
+/** Reconstructs the ordered Prolog moves leading from the clues to a supplied solution. */
 export async function replaySteps(
 	clues: SudokuGrid,
 	solution: SudokuGrid,

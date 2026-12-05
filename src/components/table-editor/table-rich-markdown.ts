@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-rich-markdown
+ */
+
 import { nativeImageOptions } from "../../utilities/markup-native-presentation.js";
 import { nativeMarkup } from "../../utilities/native-markup.js";
 

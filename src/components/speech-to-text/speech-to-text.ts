@@ -1,8 +1,9 @@
-import { isSafariBrowser } from "../../utilities/safari-browser.js";
 /**
  * @module components/speech-to-text
  * @summary Transcribes microphone speech using browser speech recognition.
  */
+
+import { isSafariBrowser } from "../../utilities/safari-browser.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-audio-recorder

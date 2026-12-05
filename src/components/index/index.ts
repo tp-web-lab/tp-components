@@ -1,3 +1,8 @@
+/**
+ * @module components/index
+ * @summary Defines an alphabetical index entry with optional descriptive content and links to its occurrences.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

@@ -1,3 +1,7 @@
+/**
+ * @module components/interpreter/traceable-interpreter
+ */
+
 import { TpInterpreter } from "./interpreter.js";
 import { InterpreterTraceController } from "./interpreter-trace-controller.js";
 
@@ -13,31 +17,38 @@ export abstract class TpTraceableInterpreter extends TpInterpreter {
 		});
 		return this.traceController;
 	}
+	/** Loads the trace component for this interpreter's language. */
 	protected abstract loadTracer(): Promise<void>;
 
 	/** Enables the trace command; absent by default. */
 	get tracer(): boolean {
 		return this.hasAttribute("tracer");
 	}
+	/** Reflects whether the trace command is enabled. */
 	set tracer(value: boolean) {
 		this.toggleAttribute("tracer", value);
 	}
+	/** Includes tracer configuration in the inherited interpreter attributes. */
 	static override get observedAttributes(): string[] {
 		return [...TpInterpreter.observedAttributes, "tracer"];
 	}
+	/** Updates the trace command when tracer availability or interpreter mode changes. */
 	protected override attributeChangedCallback(name: string): void {
 		super.attributeChangedCallback(name);
 		if (name === "tracer" || name === "mode")
 			this.controller.updateTraceCommand();
 	}
+	/** Initializes the trace command after the interpreter connects. */
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		this.controller.updateTraceCommand();
 	}
+	/** Cancels pending trace work when the interpreter disconnects. */
 	protected override disconnectedCallback(): void {
 		this.traceController?.cancelTrace();
 		super.disconnectedCallback();
 	}
+	/** Appends the query to the program, separating nonempty parts by a blank line. */
 	protected composeTraceSource(source: string, query: string): string {
 		return [source.trimEnd(), query.trim()].filter(Boolean).join("\n\n");
 	}

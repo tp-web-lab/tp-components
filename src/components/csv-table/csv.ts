@@ -1,3 +1,7 @@
+/**
+ * @module components/csv-table/csv
+ */
+
 /** Parses delimited text without interpreting cell contents as HTML. */
 export function parseCsv(source: string, separator: string): string[][] {
 	if (separator.length !== 1 || /["\r\n]/.test(separator))

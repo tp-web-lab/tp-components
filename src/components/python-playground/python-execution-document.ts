@@ -1,9 +1,9 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
 /**
  * @module components/python-playground/python-execution-document
  * @summary Python execution document builder.
  */
 
+import { reportToolLoaded } from "@tp/tp-utilities";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import {
 	createCommonRuntimeScript,
@@ -16,8 +16,11 @@ import { createPyodideRuntimeScript } from "./python-runtime-script.js";
 
 /** Options for building a Python execution document. */
 export interface BuildPythonExecutionDocumentOptions {
+	/** Project file to use as the entry point. */
 	entry?: string;
+	/** Additional libraries requested by the preview. */
 	libs?: string[];
+	/** Identifier used to share execution state within a notebook. */
 	scope?: string;
 }
 
@@ -273,7 +276,7 @@ plt.show = tp_show_matplotlib
       });
     }
 
-    void main();
+    void main().catch(error => console.error(error?.message ?? error));
   </script>
 </body>
 </html>

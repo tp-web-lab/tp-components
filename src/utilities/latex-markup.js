@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/latex-markup
+ * @summary Serialization of HTML fragments to LaTeX.
+ */
+
 /** Shared browser-safe HTML-to-LaTeX conversion for demos and documentation examples. */
 import { parseFragment, serializeOuter } from "parse5";
 
@@ -27,7 +32,11 @@ const escapeText = (text) =>
 			})[char] ?? `\\${char}`,
 	);
 
-/** Delimited literal bodies avoid imposing brace balancing on embedded languages. */
+/**
+ * Encodes a literal body without requiring balanced braces in embedded source.
+ * @param {string} text Literal source to embed.
+ * @returns {string} The delimited LaTeX argument.
+ */
 export function rawBody(text) {
 	for (const delimiter of [
 		"|",
@@ -78,6 +87,11 @@ function latexText(text) {
 		.join("");
 }
 
+/**
+ * Serializes an HTML fragment as LaTeX source.
+ * @param {string} html Fragment containing native markup or TP components.
+ * @returns {string} LaTeX source for the fragment.
+ */
 export function latexMarkup(html) {
 	function convert(node, inlineContext = false, depth = 0) {
 		const pad = "  ".repeat(depth);

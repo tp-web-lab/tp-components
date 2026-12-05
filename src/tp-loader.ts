@@ -7,6 +7,7 @@ import { ensureTpBaseStyles } from "./components/base/base-styles.js";
 import {
 	collectTpComponentTags,
 	importTpComponent,
+	isElementNode,
 } from "./utilities/component-imports.js";
 
 // Replaced from the production bundle graph; development keeps normal imports.
@@ -51,7 +52,7 @@ export async function loadUsedTpComponents(
 	const tagNames = collectTpComponentTags(root);
 	// The document URL already identifies its renderer; load it alongside the page shell.
 	const pages = Array.from(root.querySelectorAll("tp-markup-single-page[src]"));
-	if (root instanceof Element && root.matches("tp-markup-single-page[src]"))
+	if (isElementNode(root) && root.matches("tp-markup-single-page[src]"))
 		pages.push(root);
 	for (const page of pages) {
 		const path = (page.getAttribute("src") ?? "")
@@ -77,7 +78,7 @@ export function observeUsedTpComponents(
 	const observer = new MutationObserver((mutations) => {
 		for (const mutation of mutations) {
 			for (const node of mutation.addedNodes) {
-				if (node instanceof Element) {
+				if (isElementNode(node)) {
 					void loadUsedTpComponents(node);
 				}
 			}

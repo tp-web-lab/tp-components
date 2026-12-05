@@ -1,3 +1,7 @@
+/**
+ * @module components/playground/test-results
+ */
+
 import baseStyle from "../base/base.css?inline";
 import resetStyle from "../base/tp-reset.css?inline";
 import tokenStyle from "../base/tp-tokens.css?inline";
@@ -62,9 +66,13 @@ function syncTestAppearance(): void {
 
 /** A framework-independent test result, rendered as text rather than HTML. */
 export interface PlaygroundTestResult {
+	/** Name of the suite containing this test case. */
 	suite: string;
+	/** Display name of the test case. */
 	name: string;
+	/** Outcome reported by the test runner. */
 	status: "passed" | "failed" | "skipped" | "expected-failure";
+	/** Optional diagnostic text accompanying the outcome. */
 	details?: string;
 }
 

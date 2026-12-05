@@ -10,14 +10,14 @@ type TpDropdownAction = 'show' | 'hide' | 'toggle';
 const initializedRoots = new WeakMap<ParentNode, EventListener>();
 
 /**
- * Vérifie si une valeur correspond à une action valide.
+ * Checks whether the value is a supported trigger action.
  */
 function isTpDropdownAction(value: string): value is TpDropdownAction {
   return value === 'show' || value === 'hide' || value === 'toggle';
 }
 
 /**
- * Retourne le dropdown cible à partir d'un sélecteur CSS.
+ * Finds the target dropdown using a CSS selector.
  */
 function getTargetDropdown(
   trigger: HTMLElement,
@@ -53,7 +53,7 @@ function getTargetDropdown(
 }
 
 /**
- * Retourne tous les dropdowns du scope courant.
+ * Returns the dropdowns in the current scope.
  */
 function getScopedDropdowns(root: ParentNode = document): TpDropdown[] {
   const elements =
@@ -67,7 +67,7 @@ function getScopedDropdowns(root: ParentNode = document): TpDropdown[] {
 }
 
 /**
- * Ferme tous les autres dropdowns ouverts du scope courant.
+ * Closes other open dropdowns in the current scope.
  */
 function closeOtherDropdowns(
   current: TpDropdown,
@@ -83,7 +83,7 @@ function closeOtherDropdowns(
 }
 
 /**
- * Exécute l'action demandée sur le dropdown cible.
+ * Runs the requested action on the target dropdown.
  */
 function handleAction(
   trigger: HTMLElement,
@@ -124,13 +124,13 @@ function handleAction(
 }
 
 /**
- * Initialise les triggers externes de tp-dropdown sur un root donné.
+ * Installs delegated dropdown triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-dropdown-action="show|hide|toggle"`
- * - `data-tp-dropdown-target="<sélecteur CSS>"`
+ * - `data-tp-dropdown-target="<CSS selector>"`
  *
- * Attribut optionnel :
+ * Optional attribute:
  * - `data-tp-dropdown-exclusive`
  */
 export function setupTpDropdownTriggers(root: ParentNode = document): void {
@@ -158,7 +158,7 @@ export function setupTpDropdownTriggers(root: ParentNode = document): void {
 }
 
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export function teardownTpDropdownTriggers(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);

@@ -1,8 +1,9 @@
-import "../toolbar/toolbar.js";
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/puzzle
  * @summary Image puzzle with draggable square, interlocking, triangular or hexagonal pieces.
  */
+
+import "../toolbar/toolbar.js";
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

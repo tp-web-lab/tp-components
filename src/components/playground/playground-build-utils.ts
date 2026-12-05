@@ -1,9 +1,9 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
 /**
  * @module components/playground/playground-build-utils
  * @summary Shared utilities for building playground execution documents.
  */
 
+import { reportToolLoaded } from "@tp/tp-utilities";
 import { init, parse } from "es-module-lexer";
 import { resolveSpecifier } from "../../utilities/importmap/importmap-resolver.js";
 import type { ImportMap } from "../../utilities/importmap/importmap-types.js";

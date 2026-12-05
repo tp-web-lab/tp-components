@@ -1,18 +1,18 @@
 /**
  * @module components/icon/vite
- * @summary Intégration Vite pour charger automatiquement des icônes SVG.
+ * @summary Loads SVG icon libraries from Vite glob imports.
  */
 
 import { registerTpIconLibrary } from './icon-registry.js';
 
 /**
- * Forme attendue du résultat d’un
+ * Shape of the result returned by
  * `import.meta.glob(..., { query: '?raw', import: 'default', eager: true })`.
  *
- * La clé est le chemin du fichier.
- * La valeur est le contenu brut du SVG.
+ * Each key is a file path.
+ * Each value is the raw SVG source for that file.
  *
- * Exemple :
+ * Example:
  *
  * ```ts
  * {
@@ -21,60 +21,60 @@ import { registerTpIconLibrary } from './icon-registry.js';
  * }
  * ```
  *
- * @summary Objet retourné par Vite pour un glob SVG chargé en brut.
+ * @summary Maps the matched SVG paths to their source strings.
  */
 export type TpIconGlobModules = Record<string, string>;
 
 /**
- * Modes de normalisation du nom final d’une icône.
+ * Naming conventions for imported icons.
  *
- * - `none` : conserve le nom tel quel
- * - `kebab` : produit un nom en kebab-case
- * - `camel` : produit un nom en camelCase
+ * - `none` keeps the supplied name.
+ * - `kebab` produces a kebab-case name.
+ * - `camel` produces a camelCase name.
  *
- * @summary Stratégie de normalisation des noms d’icônes importées.
+ * @summary Controls normalization of imported icon names.
  */
 export type TpIconNameNormalization = 'none' | 'kebab' | 'camel';
 
 /**
- * Options de transformation utilisées par `registerTpIconLibraryFromGlob()`.
+ * Path transformations used by `registerTpIconLibraryFromGlob()`.
  *
- * @summary Options de conversion chemin → nom d’icône pour un glob Vite.
+ * @summary Defines how a Vite glob path becomes a registry name.
  */
 export type RegisterTpIconLibraryFromGlobOptions = {
   /**
-   * Préfixe à retirer du chemin complet avant toute autre transformation.
+   * Prefix to strip from the full path before applying other transformations.
    *
-   * Exemple :
-   * - chemin : `/src/icons/mdi/home.svg`
+   * Example:
+   * - Input path: `/src/icons/mdi/home.svg`
    * - `stripPrefix: '/src/icons/mdi/'`
-   * - résultat intermédiaire : `home.svg`
+   * - Intermediate name: `home.svg`
    */
   stripPrefix?: string;
 
   /**
-   * Suffixe à retirer du nom intermédiaire.
+   * Suffix to strip from the intermediate name.
    *
-   * Le cas le plus courant est `.svg`.
+   * A common suffix is `.svg`.
    *
-   * Exemple :
+   * Example:
    * - `home.svg` → `home`
    */
   stripSuffix?: string;
 
   /**
-   * Préfixe à retirer du nom de fichier métier.
+   * Prefix to strip from the resulting filename.
    *
-   * Exemples :
+   * Examples:
    * - `cif-fr` → `fr`
    * - `file_type_html` → `html`
    */
   namePrefix?: string;
 
   /**
-   * Normalisation appliquée au nom final.
+   * Normalization applied to the final name.
    *
-   * - `none` : ne change rien
+   * - `none` preserves the name.
    * - `kebab` : `alert_circle` → `alert-circle`
    * - `camel` : `alert-circle` → `alertCircle`
    *
@@ -83,33 +83,33 @@ export type RegisterTpIconLibraryFromGlobOptions = {
   normalize?: TpIconNameNormalization;
 
   /**
-   * Fonction personnalisée de transformation chemin → nom d’icône.
+   * Custom mapping from file path to registry name.
    *
-   * Si cette fonction est fournie, elle est prioritaire et remplace
-   * la chaîne de transformations automatique (`stripPrefix`, `stripSuffix`,
+   * If supplied, this callback takes precedence over
+   * the built-in transformations (`stripPrefix`, `stripSuffix`,
    * `namePrefix`, `normalize`).
    *
-   * @param path Chemin original du fichier issu du glob.
-   * @returns Le nom d’icône final.
+   * @param path Original path matched by the glob.
+   * @returns The final icon name.
    */
   fileNameToIconName?: (path: string) => string;
 };
 
 /**
- * Extrait un nom de fichier par défaut à partir d’un chemin.
+ * Derives a default icon name from the file path.
  *
- * Transformations appliquées :
- * - normalisation des séparateurs Windows `\` en `/`
- * - extraction du dernier segment
- * - suppression de l’extension `.svg`
+ * Transformations:
+ * - Convert Windows path separators to forward slashes.
+ * - Extract the final path segment.
+ * - Remove the SVG extension.
  *
- * Exemples :
+ * Examples:
  * - `/src/icons/mdi/home.svg` → `home`
  * - `C:\icons\alert-circle.svg` → `alert-circle`
  *
- * @summary Convertit un chemin de fichier en nom d’icône par défaut.
- * @param path Chemin brut du fichier.
- * @returns Le nom de fichier sans extension `.svg`.
+ * @summary Derives an icon name from its file path.
+ * @param path Original file path.
+ * @returns The filename without its SVG extension.
  * @internal
  */
 function defaultFileNameToIconName(path: string): string {
@@ -119,24 +119,24 @@ function defaultFileNameToIconName(path: string): string {
 }
 
 /**
- * Découpe une chaîne en mots normalisés en minuscules.
+ * Splits a name into lowercase words.
  *
- * Cette fonction sert de base à la normalisation `kebab` et `camel`.
+ * The kebab-case and camelCase converters share this tokenizer.
  *
- * Transformations appliquées :
- * - séparation des transitions `camelCase` / `PascalCase`
- * - remplacement des séparateurs `_`, `-` et espaces
- * - trim
- * - passage en minuscules
+ * Transformations:
+ * - Split at camelCase and PascalCase boundaries.
+ * - Treat underscores, hyphens and whitespace as separators.
+ * - Trim surrounding whitespace.
+ * - Convert words to lowercase.
  *
- * Exemples :
+ * Examples:
  * - `AlertCircle` → `['alert', 'circle']`
  * - `alert_circle` → `['alert', 'circle']`
  * - `alert-circle` → `['alert', 'circle']`
  *
- * @summary Découpe un nom brut en mots normalisés.
- * @param value Chaîne source.
- * @returns Tableau de mots normalisés.
+ * @summary Tokenizes a name for normalization.
+ * @param value Source name.
+ * @returns The normalized words in input order.
  * @internal
  */
 function splitWords(value: string): string[] {
@@ -150,21 +150,21 @@ function splitWords(value: string): string[] {
 }
 
 /**
- * Normalise un nom d’icône selon le mode demandé.
+ * Normalizes an icon name using the selected convention.
  *
- * Modes :
- * - `none` : conserve la valeur telle quelle
- * - `kebab` : joint les mots avec `-`
- * - `camel` : premier mot en minuscule, suivants en PascalCase
+ * Naming conventions:
+ * - `none` preserves the input.
+ * - `kebab` joins the words with hyphens.
+ * - `camel` lowercases the first word and capitalizes subsequent words.
  *
- * Exemples :
+ * Examples:
  * - `file_type_html` + `kebab` → `file-type-html`
  * - `alert-circle` + `camel` → `alertCircle`
  *
- * @summary Normalise un nom d’icône.
- * @param value Nom source à normaliser.
- * @param mode Mode de normalisation.
- * @returns Le nom normalisé.
+ * @summary Applies the selected naming convention to an icon.
+ * @param value Original icon name.
+ * @param mode Naming convention.
+ * @returns The normalized name.
  * @internal
  */
 function normalizeIconName(
@@ -197,9 +197,9 @@ function normalizeIconName(
 }
 
 /**
- * Enregistre une bibliothèque d'icônes SVG à partir d'un `import.meta.glob` Vite.
+ * Registers an SVG library from a Vite `import.meta.glob` result.
  *
- * Compatible avec :
+ * Use an eager raw import:
  *
  * ```ts
  * import.meta.glob('...', {
@@ -209,17 +209,17 @@ function normalizeIconName(
  * })
  * ```
  *
- * ## Pipeline de transformation par défaut
+ * ## Default name conversion
  *
- * Si `fileNameToIconName` n’est pas fourni, les étapes suivantes sont appliquées :
+ * When no `fileNameToIconName` callback is supplied, names are derived in this order:
  *
- * 1. retrait éventuel de `stripPrefix`
- * 2. retrait éventuel de `stripSuffix`
- * 3. fallback sur le nom de fichier sans extension si rien n’a changé
- * 4. retrait éventuel de `namePrefix`
- * 5. normalisation éventuelle via `normalize`
+ * 1. Strip the configured path prefix.
+ * 2. Strip the configured suffix.
+ * 3. If neither operation changed the path, use the filename without its extension.
+ * 4. Strip the configured name prefix.
+ * 5. Apply the selected normalization.
  *
- * ## Exemple
+ * ## Example
  *
  * ```ts
  * const flags = import.meta.glob('/src/icons/flags/*.svg', {
@@ -236,14 +236,14 @@ function normalizeIconName(
  * });
  * ```
  *
- * Résultat :
+ * Resulting registry names:
  * - `cif-fr.svg` → `fr`
  * - `cif-de.svg` → `de`
  *
- * @summary Enregistre une bibliothèque d’icônes à partir d’un glob Vite.
- * @param libraryName Nom de la bibliothèque à enregistrer.
- * @param modules Objet issu de `import.meta.glob` avec contenu SVG brut.
- * @param options Options de transformation des noms.
+ * @summary Registers a library of SVG files imported with a Vite glob.
+ * @param libraryName Name under which to register the library.
+ * @param modules Glob result mapping file paths to raw SVG strings.
+ * @param options Options for deriving icon names.
  */
 export function registerTpIconLibraryFromGlob(
   libraryName: string,

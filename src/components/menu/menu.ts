@@ -1,3 +1,8 @@
+/**
+ * @module components/menu
+ * @summary Accessible menu component.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -7,11 +12,6 @@
 
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./menu.css?inline";
-
-/**
- * @module components/menu
- * @summary Accessible menu component.
- */
 
 type TpMenuOrientation = "horizontal" | "vertical";
 

@@ -1,3 +1,5 @@
+/** @module components/python */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -45,7 +47,6 @@
  */
 // tp-docgen:dependencies:end
 
-/** @module components/python */
 import { TpTraceableInterpreter } from "../interpreter/traceable-interpreter.js";
 import { createPythonEngine } from "./python-engine.js";
 /**

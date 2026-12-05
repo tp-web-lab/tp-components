@@ -1,3 +1,8 @@
+/**
+ * @module components/slider
+ * @summary Arranges content in a horizontally or vertically scrollable strip.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

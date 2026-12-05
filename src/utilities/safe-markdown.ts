@@ -1,8 +1,14 @@
+/**
+ * @module utilities/markup/safe-markdown
+ * @summary Restricted Markdown rendering for generated explanations.
+ */
+
 /** Restricted Markdown for generated explanations: no includes, scripts or interactive components. */
 import DOMPurify from "dompurify";
 import markdownMathJaxExtension from "../languages/markdown/extensions/mathjax/index.js";
 import { createTpMarkdownParser } from "./markdown-source.js";
 
+/** Renders restricted Markdown to a sanitized document fragment. */
 export function safeMarkdownContent(source: string): DocumentFragment {
 	const parser = createTpMarkdownParser();
 	parser.md.set({ html: false });

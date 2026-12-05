@@ -1,3 +1,8 @@
+/**
+ * @module components/video-player
+ * @summary Plays video files and YouTube videos.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

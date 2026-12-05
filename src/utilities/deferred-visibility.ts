@@ -1,3 +1,8 @@
+/**
+ * @module utilities/components/deferred-visibility
+ * @summary Visibility-aware rendering for components in tabs and offscreen panels.
+ */
+
 /** Defers expensive rendering until its panel is exposed and near the viewport. */
 export class DeferredVisibility {
 	private observer: MutationObserver | null = null;
@@ -5,11 +10,13 @@ export class DeferredVisibility {
 	private intersection: IntersectionObserver | null = null;
 	private approached = false;
 
+	/** Associates a host with the callback that resumes deferred rendering. */
 	constructor(
 		private readonly host: HTMLElement,
 		private readonly resume: () => void,
 	) {}
 
+	/** Returns true when rendering has been postponed and arranges to resume it. */
 	defer(): boolean {
 		this.disconnect();
 		// Component documentation needs live controls before its Demo panel is opened.
@@ -54,6 +61,7 @@ export class DeferredVisibility {
 		return true;
 	}
 
+	/** Cancels pending visibility notifications and disconnects the observers. */
 	disconnect(): void {
 		this.revision++;
 		this.intersection?.disconnect();

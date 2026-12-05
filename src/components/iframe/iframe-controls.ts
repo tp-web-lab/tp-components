@@ -1,10 +1,14 @@
+/**
+ * @module components/iframe/iframe-controls
+ */
+
 import { TpIframe } from './iframe.js';
 
 type TpIframeAction = 'zoom-in' | 'zoom-out' | 'zoom-reset';
 
 /**
- * Map des roots déjà initialisés.
- * Permet d’éviter les doubles listeners.
+ * Maps initialized roots to their event listeners.
+ * Repeated setup calls reuse the existing listener.
  */
 const initializedRoots = new WeakMap<ParentNode, EventListener>();
 
@@ -51,10 +55,10 @@ function handleAction(trigger: HTMLElement, root: ParentNode): boolean {
 }
 
 /**
- * Initialise les contrôles tp-iframe sur un root donné.
+ * Installs iframe controls on the supplied root.
  *
- * - idempotent : plusieurs appels sur le même root n’ajoutent qu’un seul listener
- * - supporte document, shadowRoot, ou n’importe quel conteneur
+ * - Repeated calls on the same root install a single listener.
+ * - Accepts a document, shadow root or element containing controls.
  */
 export function setupTpIframeControls(root: ParentNode = document): void {
   if (initializedRoots.has(root)) {
@@ -85,9 +89,9 @@ export function setupTpIframeControls(root: ParentNode = document): void {
 }
 
 /**
- * Nettoie les contrôles pour un root donné.
+ * Removes the iframe controls installed on the supplied root.
  *
- * Utile pour tests ou teardown d’app.
+ * Use during application teardown or between tests.
  */
 export function teardownTpIframeControls(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);

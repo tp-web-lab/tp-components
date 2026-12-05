@@ -1,3 +1,8 @@
+/**
+ * @module components/sql-notebook
+ * @summary Combines written explanations and executable SQL code in an interactive notebook.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-notebook

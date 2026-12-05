@@ -1,3 +1,7 @@
+/**
+ * @module components/markup-viewer/shared-example
+ */
+
 /** Last selected example per tab group and identical set of example labels. */
 const selections = new WeakMap<Element, Map<string, string>>();
 

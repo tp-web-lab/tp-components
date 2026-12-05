@@ -1,8 +1,9 @@
-import "../toolbar/toolbar.js";
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/kakuro
  * @summary Interactive cross-sum puzzle with notes, history and assistance.
  */
+
+import "../toolbar/toolbar.js";
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

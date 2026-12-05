@@ -1,3 +1,8 @@
+/**
+ * @module components/prolog-notebook
+ * @summary Combines written explanations and executable Prolog code in an interactive notebook.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-notebook

@@ -1,3 +1,7 @@
+/**
+ * @module components/interpreter
+ */
+
 import { getCodeFromScript } from "../../utilities/code.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { claimInterpreterEngineNotice } from "../../utilities/interpreter-engine-notice.js";

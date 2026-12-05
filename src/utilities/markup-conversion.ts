@@ -1,3 +1,8 @@
+/**
+ * @module utilities/markup/markup-conversion
+ * @summary Conversion between the supported document markup languages.
+ */
+
 import {
 	applyDocumentNumbering,
 	clearNumbering,
@@ -50,12 +55,14 @@ import { markupNativeTable } from "./markup-native-table.js";
 import { normalizeMarkupHtml } from "./markup-normalize.js";
 import { nativeMarkup } from "./native-markup.js";
 
+/** Source and target languages supported by the markup converter. */
 export type MarkupLanguage =
 	| "html"
 	| "asciidoc"
 	| "latex"
 	| "markdown"
 	| "restructuredtext";
+/** Supported formats with their identifiers and filename extensions. */
 export const markupFormats = [
 	{
 		language: "html",
@@ -94,6 +101,7 @@ export const markupFormats = [
 	},
 ] as const;
 
+/** Resolves a format identifier or alias to its canonical markup language. */
 export function normalizeMarkupLanguage(value: string): MarkupLanguage {
 	const name = value.toLowerCase().replace(/^tp[/-]/, "");
 	const format = markupFormats.find(
@@ -104,6 +112,7 @@ export function normalizeMarkupLanguage(value: string): MarkupLanguage {
 	return format.language;
 }
 
+/** Infers the markup language from the final filename extension. */
 export function markupLanguageFromPath(path: string): MarkupLanguage {
 	const filename = new URL(path, "https://tp.invalid/").pathname;
 	return normalizeMarkupLanguage(filename.split(".").pop() ?? "");
@@ -189,6 +198,7 @@ function nativeAttributes(
 		.join(target === "adoc" ? "," : " ");
 }
 
+/** Serializes an HTML fragment in the requested markup language. */
 export function htmlToMarkup(
 	html: string,
 	language: MarkupLanguage,

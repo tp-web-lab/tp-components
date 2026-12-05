@@ -1,3 +1,7 @@
+/**
+ * @module components/splitter/splitter-triggers
+ */
+
 import { TpSplitter } from './splitter.js';
 
 type TpSplitterAction = 'reset';
@@ -43,11 +47,11 @@ function handleAction(trigger: HTMLElement): void {
 }
 
 /**
- * Initialise les triggers externes de tp-splitter sur un root donné.
+ * Installs delegated splitter triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-splitter-action="reset"`
- * - `data-tp-splitter-target="<sélecteur CSS>"`
+ * - `data-tp-splitter-target="<CSS selector>"`
  */
 export function setupTpSplitterTriggers(root: ParentNode = document): void {
   if (initializedRoots.has(root)) {
@@ -74,7 +78,7 @@ export function setupTpSplitterTriggers(root: ParentNode = document): void {
 }
 
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export function teardownTpSplitterTriggers(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);

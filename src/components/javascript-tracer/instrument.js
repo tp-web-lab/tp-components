@@ -1,8 +1,13 @@
+/**
+ * @module components/javascript-tracer/instrument
+ */
+
 /** Instrument synchronous JavaScript using the already bundled TypeScript parser.
  * Keep expressions in their original lexical context: no eval, proxies or getter evaluation.
  */
 import ts from "typescript";
 
+/** Transforms JavaScript or TypeScript source for execution with trace instrumentation. */
 export function instrumentJavaScript(code, { language = "javascript" } = {}) {
 	const typescript = language === "typescript";
 	const file = ts.createSourceFile(

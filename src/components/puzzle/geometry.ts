@@ -1,23 +1,45 @@
+/**
+ * @module components/puzzle/geometry
+ */
+
 /** Image-puzzle geometry in square-cell units. */
 export type PuzzleShape = "square" | "puzzle" | "triangle" | "hexagon";
+/** Position and rotation of an identified image-puzzle piece. */
 export interface PuzzlePlacement {
+	/** Index identifying the piece in the layout. */
 	id: number;
+	/** Horizontal coordinate in drawing units. */
 	x: number;
+	/** Vertical coordinate in drawing units. */
 	y: number;
+	/** Piece rotation in degrees. */
 	angle: number;
 }
+/** Piece geometry, board dimensions and target position for an image puzzle. */
 export interface PuzzleLayout {
+	/** Width-to-height ratio of the source image. */
 	aspect: number;
+	/** Number of pieces in the layout. */
 	count: number;
+	/** Shape used to partition the source image. */
 	shape: PuzzleShape;
+	/** Extent of the assembled puzzle along this axis, in layout units. */
 	boardWidth: number;
+	/** Extent of the assembled puzzle along this axis, in layout units. */
 	boardHeight: number;
+	/** Piece centers and outline vertices in board coordinates. */
 	cells: { x: number; y: number; vertices: number[][] }[];
+	/** Number of columns in the board. */
 	columns: number;
+	/** Number of rows in the board. */
 	rows: number;
+	/** Extent of the full play area along this axis, in layout units. */
 	width: number;
+	/** Extent of the full play area along this axis, in layout units. */
 	height: number;
+	/** Offset of the assembly target along this axis. */
 	targetX: number;
+	/** Offset of the assembly target along this axis. */
 	targetY: number;
 }
 /** Chooses an exact factorization closest to the image's aspect ratio. */

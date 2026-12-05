@@ -1,3 +1,7 @@
+/**
+ * @module components/typescript-tracer/typescript-tracer-worker
+ */
+
 import { recordTypeScript } from "./recorder.js";
 self.onmessage = ({ data }) => {
 	self.postMessage({ type: "ready" });

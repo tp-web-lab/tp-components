@@ -1,3 +1,8 @@
+/**
+ * @module components/cover
+ * @summary Cover layout component.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -7,11 +12,6 @@
 
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./cover.css?inline";
-
-/**
- * @module components/cover
- * @summary Cover layout component.
- */
 
 /**
  * Compteur interne utilisé pour générer un identifiant unique par instance.

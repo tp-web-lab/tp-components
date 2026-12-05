@@ -1,10 +1,10 @@
-import "../button/button.js";
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/loto
  * @summary French loto game with a random ticket and number draw.
  */
 
+import "../button/button.js";
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

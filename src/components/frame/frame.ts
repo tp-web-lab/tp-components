@@ -1,3 +1,8 @@
+/**
+ * @module components/frame
+ * @summary Displays content in a fixed-aspect-ratio frame.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

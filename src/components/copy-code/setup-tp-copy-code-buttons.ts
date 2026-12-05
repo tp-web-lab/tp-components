@@ -1,66 +1,62 @@
 /**
  * @module components/copy-code/setup
- * @summary Utilitaires d’installation et de suppression automatique de boutons `<tp-copy-code>`.
+ * @summary Installs and removes generated copy-code buttons.
  */
 
 import './copy-code.js';
 import type { TpCopyCode } from './copy-code.js';
 
 /**
- * Options de configuration de `setupTpCopyCodeButtons()`.
+ * Configuration for `setupTpCopyCodeButtons()`.
  *
- * @summary Options d’installation des boutons de copie.
+ * @summary Options for installing copy buttons.
  */
 export type SetupTpCopyCodeButtonsOptions = {
   /**
-   * Sélecteur des cibles auxquelles ajouter un bouton.
+   * Selector matching elements that should receive a copy button.
    *
    * @default 'tp-code-editor, tp-html'
    */
   selector?: string;
 
   /**
-   * Nom de l’icône affichée à l’état normal.
+   * Icon displayed before a copy attempt.
    *
    * @default 'copy'
    */
   icon?: string;
 
   /**
-   * Nom de l’icône affichée après une copie réussie.
+   * Icon displayed after a successful copy.
    *
    * @default 'check'
    */
   successIcon?: string;
 
   /**
-   * Nom de l’icône affichée après une erreur.
+   * Icon displayed after a failed copy.
    *
    * @default 'warning'
    */
   errorIcon?: string;
 
   /**
-   * Texte affiché dans le tooltip après une copie réussie.
+   * Tooltip displayed after a successful copy.
    *
    * @default 'Copied!'
    */
   copiedText?: string;
 
-  /**
-   *
-   * @default false
-   */
 };
 
 /**
- * Options de configuration de `teardownTpCopyCodeButtons()`.
+ * Configuration for `teardownTpCopyCodeButtons()`.
  *
- * @summary Options de suppression des boutons de copie.
+ * @summary Options for removing generated copy buttons.
  */
 export type TeardownTpCopyCodeButtonsOptions = {
   /**
-   * Sélecteur des conteneurs à nettoyer.
+   * Selector matching containers to clean up.
    *
    * @default 'tp-code-editor, tp-html'
    */
@@ -68,14 +64,14 @@ export type TeardownTpCopyCodeButtonsOptions = {
 };
 
 /**
- * Vérifie si une cible possède déjà un bouton de copie généré automatiquement.
+ * Checks whether a target already contains a generated copy button.
  *
- * Seuls les boutons marqués avec `data-tp-copy-code-generated`
- * sont considérés comme générés par ces helpers.
+ * Only buttons marked with `data-tp-copy-code-generated`
+ * count as buttons installed by these helpers.
  *
- * @summary Détecte la présence d’un bouton généré.
- * @param target Élément cible.
- * @returns `true` si un bouton généré est déjà présent.
+ * @summary Detects an existing generated button.
+ * @param target Target element.
+ * @returns True if the target already contains a generated button.
  * @internal
  */
 function hasGeneratedCopyButton(target: HTMLElement): boolean {
@@ -87,17 +83,17 @@ function hasGeneratedCopyButton(target: HTMLElement): boolean {
 }
 
 /**
- * Attache dynamiquement un bouton `<tp-copy-code>` à une cible donnée.
+ * Attaches a copy button to the target.
  *
- * Le bouton est inséré comme enfant direct de la cible,
- * afin de pouvoir être positionné relativement à celle-ci.
+ * Inserts the button as a direct child so it can be
+ * positioned relative to the target.
  *
- * Si un bouton généré existe déjà, aucun nouveau bouton n’est créé.
+ * If a generated button already exists, the function skips the target.
  *
- * @summary Attache un bouton de copie à une cible.
- * @param target Élément cible.
- * @param options Options de configuration du bouton.
- * @returns Le bouton créé, ou `null` si un bouton généré existait déjà.
+ * @summary Attaches a copy button to one target.
+ * @param target Target element.
+ * @param options Button configuration.
+ * @returns The new button, or null if the target already had a generated button.
  */
 export function attachTpCopyCodeButton(
   target: HTMLElement,
@@ -133,14 +129,14 @@ export function attachTpCopyCodeButton(
 }
 
 /**
- * Installe automatiquement un bouton `<tp-copy-code>` sur toutes les cibles
- * correspondant au sélecteur fourni.
+ * Installs a copy button on each target
+ * matching the configured selector.
  *
- * Le bouton est généré une seule fois par cible.
+ * Each target receives at most one generated button.
  *
- * @summary Installe automatiquement des boutons de copie sur un ensemble de cibles.
- * @param options Options d’installation.
- * @returns Tableau des boutons créés.
+ * @summary Installs copy buttons on matching elements.
+ * @param options Installation options.
+ * @returns The buttons created by this call.
  */
 export function setupTpCopyCodeButtons(
   options: SetupTpCopyCodeButtonsOptions = {},
@@ -162,14 +158,14 @@ export function setupTpCopyCodeButtons(
 }
 
 /**
- * Supprime les boutons `<tp-copy-code>` générés automatiquement.
+ * Removes automatically generated copy buttons.
  *
- * Seuls les boutons marqués avec `data-tp-copy-code-generated`
- * sont supprimés. Les boutons déclarés manuellement dans le HTML
- * ne sont pas affectés.
+ * Only buttons marked with `data-tp-copy-code-generated`
+ * are removed. Copy buttons authored directly in HTML
+ * remain in the document.
  *
- * @summary Supprime les boutons ajoutés par `setupTpCopyCodeButtons()`.
- * @param options Options de suppression.
+ * @summary Removes buttons installed by `setupTpCopyCodeButtons()`.
+ * @param options Removal options.
  */
 export function teardownTpCopyCodeButtons(
   options: TeardownTpCopyCodeButtonsOptions = {},

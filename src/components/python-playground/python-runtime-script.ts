@@ -1,9 +1,9 @@
-import { reportToolLoaded, toolLoadedScript } from "@tp/tp-utilities";
-
 /**
  * @module components/python-playground/python-runtime-script
  * @summary Shared Pyodide runtime script for Python playground documents.
  */
+
+import { reportToolLoaded, toolLoadedScript } from "@tp/tp-utilities";
 
 const PYODIDE_VERSION = "v0.29.3";
 const PYODIDE_INDEX_URL = `https://cdn.jsdelivr.net/pyodide/${PYODIDE_VERSION}/full/`;
@@ -155,8 +155,12 @@ export function createPyodideRuntimeScript(
   const runtime = runtimeOwner[runtimeKey];
 
   window.tpLoadPyodide = function tpLoadPyodide() {
-    if (runtime.pyodidePromise === null) console.info('Loading Pyodide...');
-    return runtime.load();
+    if (runtime.pyodidePromise !== null) return runtime.load();
+    console.info('Loading Pyodide...');
+    return runtime.load().then(pyodide => {
+      console.info('Pyodide ready.');
+      return pyodide;
+    });
   };
 
   window.tpLoadPyodidePackages = function tpLoadPyodidePackages(pyodide, packages) {

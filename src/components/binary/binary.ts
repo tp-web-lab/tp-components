@@ -1,4 +1,3 @@
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/binary
  * @summary Binary puzzle web component.
@@ -26,6 +25,7 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * </tp-binary>
  */
 
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

@@ -1,3 +1,8 @@
+/**
+ * @module components/ocaml-notebook
+ * @summary Combines written explanations and executable OCaml code in an interactive notebook.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-notebook

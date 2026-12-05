@@ -1,3 +1,8 @@
+/**
+ * @module utilities/references/index-markup
+ * @summary Translation of index markup into declarative reference elements.
+ */
+
 /** Convert the semantic imakeidx pivot into declarative reference components. */
 export function indexComponents(root: HTMLElement): void {
 	const document = root.ownerDocument;

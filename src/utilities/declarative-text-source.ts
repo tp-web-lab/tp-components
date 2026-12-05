@@ -1,3 +1,8 @@
+/**
+ * @module utilities/components/declarative-text-source
+ * @summary Capture and loading of component text from attributes, files and inline content.
+ */
+
 import { fetchSourceFile } from "./source-file.js";
 import {
 	componentScriptTypes,
@@ -6,8 +11,11 @@ import {
 import { dedent } from "./code.js";
 import { resolveComponentSourceUrl } from "./source-url.js";
 
+/** Controls which inline content a component can use as its source. */
 export type TpDeclarativeTextSourceOptions = {
+	/** Additional accepted script MIME types, each beginning with `tp/`. */
 	scriptTypes: readonly string[];
+	/** Whether to read author text when an accepted script is absent. */
 	textContentFallback?: boolean;
 	/** Generated UI subtrees that must never become author content. */
 	ignoreSelector?: string;
@@ -27,6 +35,7 @@ export class TpDeclarativeTextSource {
 		this.onInlineSource?.();
 	});
 
+	/** Associates a host with its inline source policy and validates the script types. */
 	public constructor(
 		private readonly host: HTMLElement,
 		private readonly options: TpDeclarativeTextSourceOptions,
@@ -110,6 +119,7 @@ export class TpDeclarativeTextSource {
 		return await response.text();
 	}
 
+	/** Stops observing inline content and releases the change callback. */
 	public disconnect(): void {
 		this.observer.disconnect();
 		this.onInlineSource = null;

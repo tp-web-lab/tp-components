@@ -1,9 +1,9 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
 /**
  * @module components/python-playground/python-test-document
  * @summary Python test document builder.
  */
 
+import { reportToolLoaded } from "@tp/tp-utilities";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import {
 	createCommonRuntimeScript,
@@ -20,7 +20,9 @@ import { createPyodideRuntimeScript } from "./python-runtime-script.js";
 
 /** Options for building a Python test document. */
 export interface BuildPythonTestDocumentOptions {
+	/** Fallback test file used when resolving the project test entry. */
 	defaultTest?: string;
+	/** Additional libraries requested by the preview. */
 	libs?: string[];
 }
 

@@ -1,13 +1,13 @@
-import { escapeAttributeWhitespace } from "@tp/tp-utilities";
-import { componentScriptSelector } from "../../utilities/component-script.js";
-import { prepareAsciidocPivot } from "../../utilities/markup-asciidoc-pivot.js";
-import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/asciidoc
  * @summary Semantic AsciiDoc rendering component.
  */
 
+import { escapeAttributeWhitespace } from "@tp/tp-utilities";
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { prepareAsciidocPivot } from "../../utilities/markup-asciidoc-pivot.js";
+import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

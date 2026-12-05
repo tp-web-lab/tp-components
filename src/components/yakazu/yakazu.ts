@@ -1,4 +1,3 @@
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/yakazu
  * @summary Yakazu puzzle web component.
@@ -31,6 +30,7 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * </tp-yakazu>
  */
 
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

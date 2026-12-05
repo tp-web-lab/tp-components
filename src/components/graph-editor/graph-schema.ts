@@ -61,6 +61,7 @@ const GraphEdgeSchema = z.object({
   }
 });
 
+/** Validates the version and contents of a serialized graph editor document. */
 export const TpGraphDocumentSchema = z.object({
   version: z.literal(1),
   title: z.string().optional(),
@@ -89,6 +90,7 @@ export const TpGraphDocumentSchema = z.object({
   }
 });
 
+/** Formats schema validation issues with the paths of the invalid graph fields. */
 export function formatGraphSchemaError(error: z.ZodError): string {
   return error.issues.map((issue) => {
     const path = issue.path.length === 0 ? 'graph' : issue.path.join('.');

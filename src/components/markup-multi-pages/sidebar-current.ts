@@ -1,3 +1,7 @@
+/**
+ * @module components/markup-multi-pages/sidebar-current
+ */
+
 import type { TpTree } from "../tree/tree.js";
 
 /** Reveal the current page without changing other branches or the reading pane. */
@@ -64,11 +68,21 @@ export function observeCurrentSidebarPage(
 	const view = host.ownerDocument.defaultView;
 	if (!view) return () => {};
 	let frame: number | null = null;
+	let keepInitialLevel = host.hasAttribute("data-tp-sidebar-keep-initial-level");
+	let firstLink: HTMLAnchorElement | null = null;
 	const schedule = () => {
 		if (frame !== null) return;
 		frame = view.requestAnimationFrame(() => {
 			frame = null;
-			if (host.isConnected) revealCurrentSidebarPage(sidebar);
+			if (!host.isConnected) return;
+			if (keepInitialLevel) {
+				const current = sidebar.querySelector<HTMLAnchorElement>('tp-tree a[aria-current="page"]');
+				if (!current) return;
+				firstLink ??= current;
+				if (current === firstLink) return;
+				keepInitialLevel = false;
+			}
+			revealCurrentSidebarPage(sidebar);
 		});
 	};
 	const selection = new MutationObserver(schedule);

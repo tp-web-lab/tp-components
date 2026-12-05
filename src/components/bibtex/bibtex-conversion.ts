@@ -1,7 +1,13 @@
+/**
+ * @module components/bibtex/bibtex-conversion
+ */
+
 import { type BibtexEntry, parseBibtex } from "@tp/tp-latex";
 
 export { type BibtexEntry, parseBibtex } from "@tp/tp-latex";
+/** Input representation accepted by the bibliography converter. */
 export type BibtexInput = "bibtex" | "clsjson";
+/** Output representation generated from bibliography entries. */
 export type BibtexFormat = "tp-biblio" | "latex";
 
 const escapeHtml = (value: string) =>

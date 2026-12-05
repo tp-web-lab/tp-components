@@ -1,5 +1,5 @@
 /**
- * @module tp-components/components/filesystem/filesystem.types
+ * @module components/filesystem/types
  * @summary Shared filesystem types used by playground components.
  */
 

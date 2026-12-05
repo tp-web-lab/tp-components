@@ -1,5 +1,10 @@
+/**
+ * @module components/graph-geometry/geometry-actions
+ */
+
 import { registerTpIconLibrary } from "../icon/icon-registry.js";
 
+/** Maps geometry tool names to their keyboard shortcuts. */
 export const GEOMETRY_SHORTCUTS: Record<string, string> = {
 	move: "v",
 	pan: "h",

@@ -1,3 +1,8 @@
+/**
+ * @module components/control
+ * @summary Selects which interface controllers appear in a compact toolbar.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

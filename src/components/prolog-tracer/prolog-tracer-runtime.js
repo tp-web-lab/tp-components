@@ -1,9 +1,14 @@
+/**
+ * @module components/prolog-tracer/prolog-tracer-runtime
+ */
+
 import TraceWorker from "./prolog-tracer-worker.js?worker";
 import { resolutionTree, parseResolutionTrace } from "./resolution-tree.js";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 let nextId = 0;
+/** Connects the tracer host and source reader to the execution recorder and playback controls. */
 export function createTraceRuntime(host, readSource) {
 	const root = document.createElement("div");
 	root.className = "tp-interpreter-panel";

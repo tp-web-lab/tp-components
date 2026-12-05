@@ -1,8 +1,9 @@
-import "../toolbar/toolbar.js";
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /** @module components/wari
  * @summary Interactive Oware Abapa positions, sowing and endgames.
  */
+
+import "../toolbar/toolbar.js";
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

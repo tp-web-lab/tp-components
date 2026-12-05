@@ -1,3 +1,8 @@
+/**
+ * @module components/biblio
+ * @summary Defines a hidden bibliography entry for reference tooltips and generated lists.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

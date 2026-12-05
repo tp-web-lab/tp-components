@@ -1,3 +1,7 @@
+/**
+ * @module components/notebook/notebook-export
+ */
+
 import { renderLatexToFragment } from "@tp/tp-latex";
 import { renderMarkdownToHtml } from "../../utilities/markdown-source.js";
 import asciidocStyle from "../asciidoc/asciidoc.css?inline";
@@ -10,6 +14,7 @@ import rstStyle from "../restructuredtext/restructuredtext.css?inline";
 import documentLabelStyle from "../toolbar/document-label.css?inline";
 import documentLogoStyle from "../toolbar/document-logo.css?inline";
 
+/** Styles embedded in standalone notebook exports. */
 export const notebookExportStyle = [
 	tokenStyle,
 	documentLabelStyle,

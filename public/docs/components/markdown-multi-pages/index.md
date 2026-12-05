@@ -79,13 +79,13 @@ Javascript API
 
 The language selector appears only when `langs` declares at least two distinct comma-separated language codes (for example, `langs="fr,en"`). Without `langs`, or with a single language, it stays hidden. Changes to `langs` update the selector immediately; translation-file availability does not control its visibility.
 
-The default toolbar places Clock, Language (only when multiple languages are declared), Color, Theme and Fullscreen on the right, and Home, Menu, Code, Calculator and Personal annotations on the left, in that order. The document title stays between these groups.
+The default toolbar places Search, Clock, Language (only when multiple languages are declared), Color, Theme and Fullscreen on the right, and Home, Menu, Code, Calculator and Personal annotations on the left, in that order. The document title stays between these groups.
 
 Set `logo="/docs/medias/logos/logo-tp.svg"` to display a `tp-icon` at the start of the toolbar, at the default icon-button size (`2em`). Changing the attribute updates the logo; removing it or setting it to an empty value hides it. The logo is decorative and has no click action. Single-page documents also require the `toolbar` attribute.
 
 ### Toolbar selection
 
-Set `toolbar="home,menu,code,theme,fullscreen"` to select the visible commands. Supported names are `home`, `menu`, `code`, `calc`, `postit`, `clock`, `lang`, `color`, `theme`, `screen` and `fullscreen`. Names are comma-separated and case-insensitive; duplicates and unknown names are ignored. Controls keep their standard order.
+Set `toolbar="home,menu,code,theme,fullscreen"` to select the visible commands. Supported names are `home`, `menu`, `search`, `code`, `calc`, `postit`, `clock`, `lang`, `color`, `theme`, `screen` and `fullscreen`. Names are comma-separated and case-insensitive; duplicates and unknown names are ignored. Controls keep their standard order.
 
 Unlike single-page documents, omitting `toolbar` keeps the complete multi-page toolbar for backward compatibility. An empty value also enables every command; `toolbar="none"` hides all commands. The title, logo and repository link remain available. The language selector additionally requires at least two configured languages. Changing the attribute updates visibility without reloading the current page or resetting the sidebar.
 
@@ -129,6 +129,12 @@ For an embedded guide, the current local page and fragment are also restored aft
 ### Keeping the current page visible
 
 The navigation tree automatically opens the branches leading to the current page and scrolls the sidebar just enough to keep its selected link visible. This also applies to direct links, browser history, reopening the menu and resizing the sidebar. Other branches opened by the reader stay open, and the reading pane is not scrolled by this adjustment.
+
+### Search across pages
+
+Open **Search documentation** in the toolbar or press **Ctrl+K** (**Cmd+K** on macOS). Type a page or section title, use **Alt+↓** or **Alt+↑** to select a result and press **Enter** to navigate. Use **↑** and **↓** to recall earlier searches in this tab. The clear button erases the field. **Escape** closes the search. The sidebar has its own title filter.
+
+The toolbar reads `search-index.json` beside the sidebar on first use. Page titles remain searchable when the index is absent. The `tp-components` development and build commands generate these files automatically. For a separate publication, run `node scripts/generate-document-search.mjs <publication-directory>` from the package checkout before deploying the documents.
 
 ### From a programming language
 

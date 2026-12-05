@@ -58,11 +58,11 @@ function handleAction(trigger: HTMLElement): void {
 }
 
 /**
- * Initialise les triggers externes de tp-modal sur un root donné.
+ * Installs delegated modal triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-modal-action="show|hide|toggle"`
- * - `data-tp-modal-target="<sélecteur CSS>"`
+ * - `data-tp-modal-target="<CSS selector>"`
  */
 export function setupTpModalTriggers(root: ParentNode = document): void {
   if (initializedRoots.has(root)) {
@@ -89,7 +89,7 @@ export function setupTpModalTriggers(root: ParentNode = document): void {
 }
 
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export function teardownTpModalTriggers(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);

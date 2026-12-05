@@ -1,3 +1,7 @@
+/**
+ * @module components/prolog-playground/prolog-runtime
+ */
+
 import { toolLoadedScript } from "@tp/tp-utilities";
 
 /** Engine version verified from current_prolog_flag(version_data) in the pinned distribution. */

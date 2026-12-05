@@ -1,9 +1,9 @@
-import { reportToolLoaded } from "@tp/tp-utilities";
 /**
  * @module components/mathfield
  * @summary Mathematical expression field with live LaTeX or AsciiMath rendering.
  */
 
+import { reportToolLoaded } from "@tp/tp-utilities";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

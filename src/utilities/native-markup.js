@@ -1,15 +1,6 @@
-/** @module utilities/native-markup */
-
 /**
- * Converts HTML example fragments to native Markdown, AsciiDoc or reStructuredText with
- * component directives and inline roles.
- *
- * Shared by the live component viewer and documentation generation. Use html to
- * preserve HTML; an optional svgSource callback supplies an SVG asset URL.
- *
- * @example
- * import { nativeMarkup } from "./scripts/native-markup.mjs";
- * const markdown = nativeMarkup("md", "<tp-button>Continue</tp-button>");
+ * @module utilities/markup/native-markup
+ * @summary Native serialization of document structures in supported markup languages.
  */
 
 import { imageOptionNames, imageOptionStyles, mediaOptionNames, nativeMediaHtml } from "@tp/tp-utilities";
@@ -50,8 +41,20 @@ const fence = (char, body, min = 3) => {
 	return char.repeat(length);
 };
 
-/** Convert authored HTML to native prose, lists, roles and component directives.
- * Script/code payloads are data, not document markup, and remain untouched.
+/**
+ * Converts authored HTML to native prose, lists, roles and component directives.
+ * Preserves the contents of source examples and inline scripts.
+ *
+ * @param {string} language Target syntax: `md`, `adoc`, `rst` or `html`.
+ * @param {string} html HTML fragment to serialize.
+ * @param {{ svgSource?: (source: string) => string, inlineOnly?: boolean }} [options]
+ * Asset URL resolver for embedded SVGs and optional inline-only rendering.
+ * @returns {string} Source in the requested syntax.
+ * @example
+ * ```js
+ * nativeMarkup("md", "<p><strong>Hello</strong></p>");
+ * // "**Hello**"
+ * ```
  */
 export function nativeMarkup(
 	language,

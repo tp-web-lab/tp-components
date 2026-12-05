@@ -1,3 +1,7 @@
+/**
+ * @module components/prolog/prolog-engine
+ */
+
 import { interpreterConsole } from "../interpreter/interpreter-console.js";
 import {
 	resultFormatter,
@@ -6,6 +10,7 @@ import {
 
 /** Minimal asynchronous API of the pinned SWI-Prolog WASM distribution. */
 export interface PrologEngine {
+	/** Prolog runtime interface used to enumerate solutions to a goal. */
 	prolog: {
 		forEach(
 			goal: string,

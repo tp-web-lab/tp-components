@@ -1,3 +1,8 @@
+/**
+ * @module components/python-notebook
+ * @summary Combines written explanations and executable Python code in an interactive notebook.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-notebook

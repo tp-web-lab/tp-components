@@ -1,13 +1,13 @@
+/**
+ * @module utilities/code-and-viewers/code
+ * @summary Utilities for loading, normalizing, and detecting source code blocks.
+ */
+
 import { fetchSourceFile } from "./source-file.js";
 import {
 	componentScriptLanguage,
 	componentScriptSelector,
 } from "./component-script.js";
-/**
- * @module utilities/code
- * @summary Utilities for loading, normalizing, and detecting source code blocks.
- */
-
 /**
  * Represents a resolved code block.
  *

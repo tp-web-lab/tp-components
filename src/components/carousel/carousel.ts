@@ -1,3 +1,8 @@
+/**
+ * @module components/carousel
+ * @summary Displays images one at a time in a horizontal or vertical carousel.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

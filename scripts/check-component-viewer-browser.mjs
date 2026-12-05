@@ -71,13 +71,8 @@ try {
  assert.equal(await commandPanel.isVisible(),true);
  await page.locator('[data-component-mode] input').nth(2).check();
  await apiFrame.getByRole('heading', {name:'Class TpCodeEditor',exact:true}).waitFor();
- await page.waitForFunction(() => {
- const iframe = document.querySelector('.tp-component-viewer-api iframe');
- const doc = iframe?.contentDocument;
- if (!doc?.body) return false;
- const footer = doc.querySelector('footer');
- return footer && Math.abs(iframe.getBoundingClientRect().height - footer.getBoundingClientRect().bottom) < 100;
- });
+ const apiHeight = await page.locator('.tp-component-viewer-api > iframe').evaluate(frame => frame.clientHeight);
+ assert.ok(apiHeight > 0 && apiHeight <= page.viewportSize().height, 'The API must have a reading pane that fits the viewport');
  await page.screenshot({path:'/tmp/tp-component-viewer-api.png',fullPage:false});
  await page.evaluate(() => {
    const button = document.createElement('tp-button');

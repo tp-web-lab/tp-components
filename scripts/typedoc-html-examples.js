@@ -12,121 +12,26 @@
  */
 
 function tpTypeDocLoadComponents() {
-  document.documentElement.setAttribute('data-tp-preserve-document-styles', '');
-
   const root = new URL('../../', document.currentScript.src);
   const productionLoader = new URL('tp-loader.js', root).href;
   const developmentLoader = new URL('src/tp-loader.ts', root).href;
 
-  import(developmentLoader)
-    .catch(() => import(productionLoader));
+  // The language examples also load this module in their preview iframe.
+  function loadModule(src, fallback) {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = src;
+    if (fallback) script.onerror = () => {
+      script.remove();
+      loadModule(fallback);
+    };
+    document.head.append(script);
+  }
+  loadModule(developmentLoader, productionLoader);
 }
 
-function tpTypeDocAddToolbarControls() {
-  const search = document.getElementById('tsd-search-trigger');
-  if (!search) return;
-
-  const guide = document.createElement('a');
-  guide.className = 'tp-typedoc-home';
-  guide.href = 'https://tp-web-lab.github.io/tp-docs/';
-  guide.target = '_blank';
-  guide.rel = 'noopener noreferrer';
-  guide.setAttribute('aria-label', 'TP documentation home');
-  const logo = document.createElement('tp-icon');
-  logo.setAttribute('name', 'logo-tp');
-  logo.setAttribute('title', 'TP documentation home');
-  logo.setAttribute('size', '2em');
-  logo.setAttribute('aria-hidden', 'true');
-  guide.append(logo);
-
-  const source = document.createElement('tp-source');
-  source.setAttribute('url', 'https://github.com/tp-web-lab/tp-components');
-  const color = document.createElement('tp-color');
-  const theme = document.createElement('tp-theme');
-  const fullscreen = document.createElement('tp-fullscreen');
-  for (const control of [color, theme, fullscreen]) control.setAttribute('anchor', 'html');
-
-  // Share the TypeDoc theme preference with its Settings selector.
-  const settings = document.getElementById('tsd-theme');
-  if (settings) {
-    const syncTheme = () => theme.setAttribute('mode', settings.value === 'os' ? 'auto' : settings.value);
-    syncTheme();
-    settings.addEventListener('change', syncTheme);
-    theme.addEventListener('tp-theme-change', event => {
-      const mode = event.detail.mode === 'auto' ? 'os' : event.detail.mode;
-      if (settings.value === mode) return;
-      settings.value = mode;
-      settings.dispatchEvent(new Event('change'));
-    });
-  }
-
-  search.after(guide, source, color, theme, fullscreen);
-}
-
-function tpTypeDocMoveSearchToToolbar() {
-  const trigger = document.getElementById('tsd-search-trigger');
-  const dialog = document.getElementById('tsd-search');
-  const field = document.getElementById('tsd-search-input');
-  const results = document.getElementById('tsd-search-results');
-  const status = document.getElementById('tsd-search-status');
-  if (!trigger || !dialog || !field || !results || !status) return;
-
-  const search = document.createElement('div');
-  search.className = 'tp-typedoc-search';
-  search.setAttribute('role', 'search');
-  const toggle = document.createElement('tp-icon-button');
-  const label = trigger.getAttribute('aria-label') || 'Search';
-  toggle.setAttribute('name', 'search');
-  toggle.setAttribute('label', label);
-  field.setAttribute('aria-label', label);
-  field.hidden = true;
-
-  // Move the existing nodes to retain TypeDoc's index, result links and keyboard navigation.
-  const list = document.createElement('div');
-  list.className = 'tp-typedoc-search-list';
-  list.append(results, status);
-  search.append(toggle, field, list);
-  trigger.replaceWith(search);
-  dialog.remove();
-
-  function openSearch() {
-    field.hidden = false;
-    field.setAttribute('aria-expanded', 'true');
-    field.focus();
-    field.select();
-  }
-
-  function closeSearch() {
-    field.hidden = true;
-    field.setAttribute('aria-expanded', 'false');
-  }
-
-  toggle.addEventListener('click', () => field.hidden ? openSearch() : closeSearch());
-  search.addEventListener('focusout', event => {
-    if (!search.contains(event.relatedTarget)) closeSearch();
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!search.contains(event.target)) closeSearch();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.isComposing || event.altKey || event.shiftKey) return;
-    if (event.key === 'Escape' && !field.hidden) {
-      closeSearch();
-      toggle.focus();
-    } else {
-      const editing = event.target.isContentEditable || event.target.closest?.('input, textarea, select');
-      const shortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
-      if (!shortcut && (editing || event.key !== '/' || event.ctrlKey || event.metaKey)) return;
-      openSearch();
-    }
-    // The original TypeDoc shortcut would reopen its modal dialog.
-    event.preventDefault();
-    event.stopPropagation();
-  }, true);
-}
-
-function tpTypeDocEnhanceHtmlExamples() {
-  const examples = document.querySelectorAll('.tsd-tag-example > pre > code');
+function tpTypeDocEnhanceHtmlExamples(page) {
+  const examples = page.querySelectorAll('.tsd-tag-example > pre > code');
 
   for (const code of examples) {
     const pre = code.parentElement;
@@ -153,25 +58,81 @@ function tpTypeDocEnhanceHtmlExamples() {
   }
 }
 
-tpTypeDocLoadComponents();
+if (location.hash && !location.hash.startsWith('#/')) {
+  history.replaceState(history.state, '', '#/cover.html' + location.hash);
+}
+const api = document.querySelector('tp-markup-multi-pages');
+api.addEventListener('tp-markup-multi-pages-page-list-change', () => {
+  const toolbar = api.querySelector('tp-toolbar');
+  const search = toolbar.querySelector('[data-action="search"]');
+  const title = toolbar.querySelector('.tp-markup-multi-pages-toolbar-label');
+  const cover = document.createElement('a');
+  cover.href = '#/cover.html';
+  cover.textContent = title.textContent;
+  title.replaceChildren(cover);
+  const trigger = document.createElement('tp-icon-button');
+  trigger.id = 'tp-api-visibility-trigger';
+  trigger.setAttribute('library', 'tp');
+  trigger.setAttribute('name', 'eye-outline');
+  trigger.setAttribute('label', 'Member Visibility');
+  const dropdown = document.createElement('tp-dropdown');
+  dropdown.setAttribute('anchor', '#' + trigger.id);
+  dropdown.setAttribute('outside-click', '');
+  const choices = document.createElement('tp-checkbox-list');
+  choices.setAttribute('aria-label', 'Member Visibility');
+  const list = document.createElement('ul');
+  const kinds = ['protected', 'inherited'];
+  const content = api.querySelector('[data-role="content"]');
+  const syncTocVisibility = () => {
+    for (const member of content.querySelectorAll('.tp-api-page :is(.tsd-is-protected, .tsd-is-inherited)')) {
+      const excluded = kinds.some(kind => member.classList.contains('tsd-is-' + kind) &&
+        api.classList.contains('tp-api-hide-' + kind));
+      member.toggleAttribute('data-tp-toc-exclude', excluded);
+    }
+  };
+  for (const kind of kinds) {
+    let visible = kind === 'inherited';
+    try {
+      const stored = localStorage.getItem('filter-' + kind);
+      if (stored !== null) visible = stored === 'true';
+    } catch { /* Storage is optional. */ }
+    const item = document.createElement('li');
+    item.textContent = kind[0].toUpperCase() + kind.slice(1);
+    item.toggleAttribute('checked', visible);
+    list.append(item);
+    api.classList.toggle('tp-api-hide-' + kind, !visible);
+  }
+  choices.append(list);
+  choices.addEventListener('tp-checkbox-list-change', event => {
+    const selected = event.detail.value.split(',');
+    for (const [index, kind] of kinds.entries()) {
+      const visible = selected.includes(String(index + 1));
+      api.classList.toggle('tp-api-hide-' + kind, !visible);
+      try { localStorage.setItem('filter-' + kind, String(visible)); } catch { /* Session only. */ }
+    }
+    syncTocVisibility();
+  });
+  dropdown.append(choices);
+  trigger.onclick = async () => {
+    await customElements.whenDefined('tp-dropdown');
+    dropdown.toggle();
+  };
+  search.after(trigger, dropdown);
 
-function tpTypeDocEnhancePage() {
-  tpTypeDocAddToolbarControls();
-  tpTypeDocMoveSearchToToolbar();
-  tpTypeDocEnhanceHtmlExamples();
-  customElements.whenDefined('tp-copy-code').then(() => {
-    for (const button of document.querySelectorAll('pre > code + button')) {
-      // TypeDoc uses <br> between lines, while tp-copy-code reads textContent.
-      for (const br of button.previousElementSibling.querySelectorAll('br')) {
-        br.replaceWith('\n');
-      }
+  const enhance = () => {
+    const page = content.querySelector('.tp-api-page');
+    if (!page) return;
+    syncTocVisibility();
+    tpTypeDocEnhanceHtmlExamples(page);
+    for (const button of page.querySelectorAll('pre > code + button')) {
+      for (const br of button.previousElementSibling.querySelectorAll('br')) br.replaceWith('\n');
       button.remove();
     }
-  });
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', tpTypeDocEnhancePage, { once: true });
-} else {
-  tpTypeDocEnhancePage();
-}
+  };
+  new MutationObserver(enhance).observe(content, { childList: true });
+  enhance();
+}, { once: true });
+api.addEventListener('tp-theme-change', event => {
+  document.documentElement.dataset.theme = event.detail.theme;
+});
+tpTypeDocLoadComponents();

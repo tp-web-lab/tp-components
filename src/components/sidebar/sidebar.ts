@@ -1,3 +1,8 @@
+/**
+ * @module components/sidebar
+ * @summary Sidebar layout component.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -8,11 +13,6 @@
 import { TpRenderable } from "../base/base";
 import type { TpComponentStyle } from "../base/base.js";
 import style from "./sidebar.css?inline";
-
-/**
- * @module components/sidebar
- * @summary Sidebar layout component.
- */
 
 /**
  * Vérifie si une valeur correspond à un pourcentage CSS valide.

@@ -83,3 +83,24 @@ it("tracks selection and menu reopening and stops after disconnect", async () =>
 	await new Promise((resolve) => setTimeout(resolve, 40));
 	expect(parent.getAttribute("data-expanded")).toBe("false");
 });
+
+it("keeps the initial depth on a direct visit and reveals subsequent destinations", async () => {
+	const { host, sidebar, parent, link } = fixture();
+	host.setAttribute("data-tp-sidebar-keep-initial-level", "");
+	const next = link.cloneNode(true) as HTMLAnchorElement;
+	next.href = "#next";
+	link.after(next);
+	link.setAttribute("aria-current", "page");
+	const stop = observeCurrentSidebarPage(host, sidebar);
+	try {
+		await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+		expect(parent.getAttribute("data-expanded")).toBe("false");
+		link.removeAttribute("aria-current");
+		next.setAttribute("aria-current", "page");
+		await vi.waitFor(() =>
+			expect(parent.getAttribute("data-expanded")).toBe("true"),
+		);
+	} finally {
+		stop();
+	}
+});

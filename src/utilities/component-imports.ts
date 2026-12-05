@@ -1,3 +1,8 @@
+/**
+ * @module utilities/components/component-imports
+ * @summary On-demand discovery and loading of TP custom elements.
+ */
+
 /** Targeted component imports, without document observers or startup side effects. */
 const TP_TAG_PREFIX = "tp-";
 const loadedModules = new Set<string>();
@@ -14,6 +19,7 @@ function getComponentBaseName(tagName: string): string | null {
 	return normalizedTagName.slice(TP_TAG_PREFIX.length);
 }
 
+/** Resolves the component entry point relative to the loader, using the matching source or distribution extension. */
 export function getTpComponentModuleUrl(
 	baseName: string,
 	moduleUrl = import.meta.url,
@@ -33,6 +39,7 @@ function isInternalTpTag(baseName: string): boolean {
 	return baseName === "loader" || baseName.endsWith("-backdrop");
 }
 
+/** Loads the module for a TP tag, sharing pending requests for the same component. */
 export async function importTpComponent(tagName: string): Promise<void> {
 	const normalizedTagName = tagName.toLowerCase();
 	const baseName = getComponentBaseName(normalizedTagName);
@@ -80,6 +87,12 @@ export async function importTpComponent(tagName: string): Promise<void> {
 	await loadPromise;
 }
 
+/** Elements inserted by a program running in another window have different constructors. */
+export function isElementNode(node: Node): node is Element {
+	return node.nodeType === Node.ELEMENT_NODE;
+}
+
+/** Collects distinct importable TP tag names from the root and its descendants. */
 export function collectTpComponentTags(root: ParentNode): Set<string> {
 	const isImportable = (element: Element): boolean => {
 		const baseName = getComponentBaseName(element.localName);
@@ -91,7 +104,7 @@ export function collectTpComponentTags(root: ParentNode): Set<string> {
 	};
 	const tagNames = new Set<string>();
 
-	if (root instanceof Element && isImportable(root)) {
+	if (isElementNode(root) && isImportable(root)) {
 		tagNames.add(root.localName);
 	}
 

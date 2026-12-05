@@ -9,14 +9,14 @@ type TpTooltipAction = 'show' | 'hide' | 'toggle';
 const initializedRoots = new WeakMap<ParentNode, EventListener>();
 
 /**
- * Vérifie si une valeur correspond à une action valide.
+ * Checks whether the value is a supported trigger action.
  */
 function isTpTooltipAction(value: string): value is TpTooltipAction {
   return value === 'show' || value === 'hide' || value === 'toggle';
 }
 
 /**
- * Retourne le tooltip cible à partir d'un sélecteur CSS.
+ * Finds the target tooltip using a CSS selector.
  */
 function getTargetTooltip(
   trigger: HTMLElement,
@@ -52,7 +52,7 @@ function getTargetTooltip(
 }
 
 /**
- * Exécute l'action demandée sur le tooltip cible.
+ * Runs the requested action on the target tooltip.
  */
 function handleAction(
   trigger: HTMLElement,
@@ -88,11 +88,11 @@ function handleAction(
 }
 
 /**
- * Initialise les triggers externes de tp-tooltip sur un root donné.
+ * Installs delegated tooltip triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-tooltip-action="show|hide|toggle"`
- * - `data-tp-tooltip-target="<sélecteur CSS>"`
+ * - `data-tp-tooltip-target="<CSS selector>"`
  */
 export function setupTpTooltipTriggers(root: ParentNode = document): void {
   if (initializedRoots.has(root)) {
@@ -119,7 +119,7 @@ export function setupTpTooltipTriggers(root: ParentNode = document): void {
 }
 
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export function teardownTpTooltipTriggers(root: ParentNode = document): void {
   const listener = initializedRoots.get(root);

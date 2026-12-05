@@ -1,9 +1,9 @@
-import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 /**
  * @module components/solitaire
  * @summary Klondike solitaire with a 32-card or 52-card deck.
  */
 
+import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base

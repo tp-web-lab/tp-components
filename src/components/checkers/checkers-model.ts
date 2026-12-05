@@ -1,38 +1,63 @@
 /** @module components/checkers/model
  * International 10×10 draughts: mandatory majority captures, flying kings and terminal promotion.
  */
+/** Player controlling the white or black pieces. */
 export type CheckersSide = "white" | "black";
+/** Selects human versus random play or automatic play by both sides. */
 export type CheckersPlayMode = "user/random" | "random/random";
+/** Encodes the color and rank of a draughts piece. */
 export type CheckersPiece = `${"w" | "b"}${"M" | "K"}`;
+/** Maps occupied squares to encoded pieces. */
 export type CheckersPosition = Record<string, CheckersPiece>;
+/** Playable draughts square numbered from 1 to 50. */
 export type Square = string;
+/** Color and rank of the piece occupying a draughts square. */
 export interface Piece {
+	/** Side owning the moving piece, encoded as w or b. */
 	color: "w" | "b";
+	/** Rank of the piece, encoded as man (m) or king (k). */
 	type: "m" | "k";
 }
+/** Records a move, its capture sequence and the positions before and after play. */
 export interface CheckersMove {
+	/** Square occupied before the move. */
 	from: Square;
+	/** Final landing square. */
 	to: Square;
+	/** Ordered squares traversed during the move. */
 	path: Square[];
+	/** Captured pieces and the squares from which they were removed. */
 	captures: (Piece & { square: Square })[];
+	/** Side owning the moving piece, encoded as w or b. */
 	color: "w" | "b";
+	/** Rank of the piece, encoded as man (m) or king (k). */
 	piece: "m" | "k";
+	/** Whether the move crowned a man as a king. */
 	promotion: boolean;
+	/** Move number recorded by the game. */
 	number: number;
+	/** Printable draughts notation for this move. */
 	notation: string;
+	/** Encoded board position before the move. */
 	before: string;
+	/** Encoded board position after the move. */
 	after: string;
 }
+/** Encoded starting position for a new game. */
 export const DEFAULT_POSITION = "W:W31-50:B1-20";
+/** Encoded empty board with the starting side to move. */
 export const EMPTY_FEN = "W:W:B";
+/** Checks whether the supplied string is a valid square identifier. */
 export function isSquare(value: string): boolean {
 	return /^(?:[1-9]|[1-4][0-9]|50)$/.test(value);
 }
+/** Converts a numbered draughts square to its zero-based row and column. */
 export function coordinates(square: Square): [number, number] {
 	const n = Number(square) - 1,
 		r = Math.floor(n / 5);
 	return [r, (n % 5) * 2 + (r % 2 === 0 ? 1 : 0)];
 }
+/** Returns the numbered square at a row and column, or undefined for an unplayable cell. */
 export function squareAt(row: number, column: number): Square | undefined {
 	if (
 		row < 0 ||
@@ -146,22 +171,28 @@ function fen(state: State): string {
 export class CheckersGame {
 	private state: State;
 	private past: { state: State; move: CheckersMove }[] = [];
+	/** Initializes game state from an encoded position or a position object. */
 	constructor(value: string | CheckersPosition = DEFAULT_POSITION) {
 		this.state = parse(value);
 	}
+	/** Serializes the board and side to move in draughts position notation. */
 	fen(): string {
 		return fen(this.state);
 	}
+	/** Returns the side whose turn it is to play. */
 	turn(): "w" | "b" {
 		return this.state.side;
 	}
+	/** Returns a copy of the piece at the square, or undefined for an empty square. */
 	get(square: Square): Piece | undefined {
 		const p = this.state.pieces[square];
 		return p ? { ...p } : undefined;
 	}
+	/** Returns copies of the pieces remaining on the board. */
 	board(): Piece[] {
 		return Object.values(this.state.pieces).map((p) => ({ ...p }));
 	}
+	/** Returns copies of the moves played in chronological order. */
 	history(): CheckersMove[] {
 		return this.past.map((entry) => copy(entry.move));
 	}
@@ -313,6 +344,7 @@ export class CheckersGame {
 		this.past.push({ state: before, move: copy(move) });
 		return copy(move);
 	}
+	/** Restores the preceding position and returns the move undone, or null if history is empty. */
 	undo(): CheckersMove | null {
 		const entry = this.past.pop();
 		if (!entry) return null;
@@ -337,10 +369,12 @@ export class CheckersGame {
 			return "Draw by the limited-material endgame rule.";
 		return `${this.state.side === "w" ? "White" : "Black"} to move.`;
 	}
+	/** Reports whether play has reached a terminal position. */
 	isGameOver(): boolean {
 		return !this.result().endsWith("to move.");
 	}
 }
+/** Creates a draughts game from a position string or a map of occupied squares. */
 export function createPosition(value: string | CheckersPosition): CheckersGame {
 	return new CheckersGame(value);
 }

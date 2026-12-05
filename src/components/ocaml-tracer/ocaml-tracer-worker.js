@@ -1,3 +1,7 @@
+/**
+ * @module components/ocaml-tracer/ocaml-tracer-worker
+ */
+
 import { compactTraceSteps } from "../trace/visible-steps.js";
 self.onmessage = async ({ data }) => {
 	const code = data.code;

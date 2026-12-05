@@ -1,7 +1,16 @@
+/**
+ * @module utilities/games/grid-outline
+ * @summary Grid coordinates, row labels and polygon containment.
+ */
+
+/** Vertex expressed in grid coordinates. */
 export interface Point {
+	/** Row coordinate of the vertex. */
 	row: number;
+	/** Column coordinate of the vertex. */
 	col: number;
 }
+/** Converts a zero-based row index to a lowercase alphabetic label. */
 export function rowLabel(row: number): string {
 	let label = "";
 	for (let n = row + 1; n > 0; n = Math.floor((n - 1) / 26))
@@ -9,6 +18,7 @@ export function rowLabel(row: number): string {
 	return label;
 }
 
+/** Tests whether the grid point lies inside the polygon or on its boundary. */
 export function contains(vertices: Point[], row: number, col: number): boolean {
 	let inside = false;
 	let a = vertices[vertices.length - 1];

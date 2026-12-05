@@ -1,3 +1,8 @@
+/**
+ * @module utilities/components/question-context
+ * @summary Detection of enclosing question components across DOM boundaries.
+ */
+
 /** Finds a question, including subclasses, through wrappers and shadow hosts. */
 export function isInQuestion(element: Element): boolean {
 	let parent: Element | null = element.parentElement;

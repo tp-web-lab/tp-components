@@ -1,3 +1,7 @@
+/**
+ * @module components/fill-blank-question/closed-answers
+ */
+
 import "../button/button.js";
 import { preserveRenderedMath } from "./answer-reading.js";
 import "../button-group/button-group.js";

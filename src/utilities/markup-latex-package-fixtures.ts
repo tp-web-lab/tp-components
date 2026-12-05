@@ -1,4 +1,10 @@
+/**
+ * @module utilities/testing/markup-latex-package-fixtures
+ * @summary LaTeX package examples for cross-format conversion checks.
+ */
+
 import { textEnvironmentExamples } from "./markup-text-environment-fixtures.js";
+/** LaTeX examples grouped by package feature for conversion checks. */
 export const packageExamples = {
 	textEnvironments: Object.values(textEnvironmentExamples).join("\n\n"),
 	arrayTabularx: String.raw`\usepackage{array,tabularx}

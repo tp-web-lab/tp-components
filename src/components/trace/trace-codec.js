@@ -1,3 +1,7 @@
+/**
+ * @module components/trace/trace-codec
+ */
+
 /** Lossless JSON tree interning: shared values are stored once, never evaluated. */
 export function packTrace(data) {
  const nodes=[], pool=new Map(), seen=new WeakMap();
@@ -13,6 +17,7 @@ export function packTrace(data) {
  const root=encode(data);
  return {version:2,encoding:'tp-trace-pool-v1',nodes,root};
 }
+/** Expands a pooled trace representation and passes through traces that do not use it. */
 export function unpackTrace(data) {
  if(data?.version!==2)return data;
  if(data.encoding!=='tp-trace-pool-v1'||!Array.isArray(data.nodes)||data.nodes.length>300000)throw Error('Invalid compact trace.');
@@ -42,6 +47,7 @@ export function unpackTrace(data) {
  }
  return value(data.root,decoded.length);
 }
+/** Serializes trace data to JSON, pooling large Scheme traces. */
 export function serializeTrace(data) {
  return JSON.stringify(data.language==='scheme'&&data.trace.length>1000?packTrace(data):data,null,data.language==='scheme'&&data.trace.length>1000?undefined:2)+'\n';
 }

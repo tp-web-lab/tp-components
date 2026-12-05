@@ -1,3 +1,8 @@
+/**
+ * @module components/scheme-notebook
+ * @summary Combines written explanations and executable Scheme code in an interactive notebook.
+ */
+
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-notebook

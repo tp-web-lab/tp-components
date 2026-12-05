@@ -468,7 +468,7 @@ it("distinguishes no commands from missing command documentation", async () => {
 });
 
 it("loads the full API lazily and preserves it when changing panels", async () => {
-	const fetch = mockFetch();
+	mockFetch();
 	const viewer = await mount();
 	expect(
 		viewer.querySelector(".tp-component-viewer-api")?.childElementCount,
@@ -488,7 +488,7 @@ it("loads the full API lazily and preserves it when changing panels", async () =
 	).toBe(true);
 	const apiViewer = await vi.waitFor(() => {
 		const element = viewer.querySelector(
-			".tp-component-viewer-api tp-html-viewer",
+			".tp-component-viewer-api > iframe",
 		);
 		expect(element).not.toBeNull();
 		return element;
@@ -496,16 +496,9 @@ it("loads the full API lazily and preserves it when changing panels", async () =
 	expect(apiViewer?.getAttribute("src")).toMatch(
 		/api\/classes\/components_button\.TpButton\.html$/,
 	);
-	await vi.waitFor(() =>
-		expect(
-			fetch.mock.calls.some(([url]) =>
-				String(url).endsWith("/api/classes/components_button.TpButton.html"),
-			),
-		).toBe(true),
-	);
 	choices[0]?.click();
 	choices[2]?.click();
-	expect(viewer.querySelector(".tp-component-viewer-api tp-html-viewer")).toBe(
+	expect(viewer.querySelector(".tp-component-viewer-api > iframe")).toBe(
 		apiViewer,
 	);
 });
@@ -544,7 +537,7 @@ it("opens the interpreter class listed in the configured TypeDoc directory", asy
 	meta.content = "/reference/api/";
 	document.head.append(meta);
 	try {
-		const page = "classes/components_prolog_prolog.TpProlog.html";
+		const page = "classes/components_prolog.TpProlog.html";
 		vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
 			const url = String(input);
 			if (url.endsWith("/reference/api/component-pages.json"))
@@ -566,7 +559,7 @@ it("opens the interpreter class listed in the configured TypeDoc directory", asy
 		await vi.waitFor(() =>
 			expect(
 				viewer
-					.querySelector(".tp-component-viewer-api tp-html-viewer")
+					.querySelector(".tp-component-viewer-api > iframe")
 					?.getAttribute("src"),
 			).toBe(new URL("/reference/api/" + page, document.baseURI).href),
 		);

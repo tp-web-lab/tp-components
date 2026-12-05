@@ -1,3 +1,7 @@
+/**
+ * @module components/scheme-playground/scheme-execution-document
+ */
+
 import type { TpExecutionDocument } from "../playground/playground.js";
 import {
 	createCommonRuntimeScript,

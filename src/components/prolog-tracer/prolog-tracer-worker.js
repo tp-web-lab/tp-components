@@ -1,3 +1,7 @@
+/**
+ * @module components/prolog-tracer/prolog-tracer-worker
+ */
+
 import recorder from "./recorder.pl?raw";
 import { SWIPL_BASE_URL } from "../prolog-playground/prolog-runtime.js";
 self.onmessage = async ({ data }) => {

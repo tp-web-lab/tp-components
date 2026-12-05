@@ -1,6 +1,33 @@
+@import url('./highlight.css') layer(typedoc);
 @import url('./component-viewer.css');
 
-tp-component-viewer[data-typedoc-doc] {
+:root,
+body,
+body > tp-markup-multi-pages > .tp-markup-multi-pages-root {
+  --tp-font-size: 16px;
+}
+
+body > tp-markup-multi-pages {
+  --tp-markup-multi-pages-sidebar-level: 1;
+}
+
+body > tp-markup-multi-pages > .tp-markup-multi-pages-root {
+  --tp-paper-color: light-dark(var(--tp-neutral-50), var(--tp-neutral-fill-soft));
+}
+
+/* The multi-pages theme is local, but its inline gutters expose the document. */
+:root:has(> body > tp-markup-multi-pages > .tp-markup-multi-pages-root.tp-dark) {
+  &, > body {
+    background-color: var(--tp-neutral-800);
+  }
+}
+
+.tp-api-page {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tp-api-page tp-component-viewer[data-typedoc-doc] {
   box-sizing: border-box;
   font: var(--tp-font-weight-normal) var(--tp-font-size) / var(--tp-line-height) var(--tp-font-family);
   color: var(--tp-text-body);
@@ -12,65 +39,62 @@ tp-component-viewer[data-typedoc-doc] {
   margin-block: 0.75rem;
 }
 
-.tsd-page-toolbar .tsd-toolbar-contents > a.title {
-  color: var(--tp-brand-text-colorful, var(--color-link));
-}
-
-.tsd-toolbar-contents > .tp-typedoc-home {
-  display: inline-flex;
-  flex: none;
-}
-
-.tsd-toolbar-contents > :is(tp-source, tp-color, tp-theme, tp-fullscreen) {
-  margin-inline-start: 0.5rem;
-}
-
-.tp-typedoc-search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-inline-size: 0;
-  margin-inline-end: 0.5rem;
-}
-
-.tp-typedoc-search #tsd-search-input {
-  width: min(18rem, 26vw);
-  min-width: 0;
-  height: 2rem;
-  margin-inline-start: 0.25rem;
-}
-
-.tp-typedoc-search-list {
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline-end: 0;
-  width: min(32rem, 65vw);
-  max-height: 60vh;
-  overflow-y: auto;
-  background: var(--color-background);
-  color: var(--color-text);
-  box-shadow: 0 2px 6px var(--color-accent);
-}
-
-.tp-typedoc-search input[hidden] ~ .tp-typedoc-search-list {
+.tp-api-hide-protected .tp-api-page .tsd-is-protected,
+.tp-api-hide-inherited .tp-api-page .tsd-is-inherited {
   display: none;
 }
 
-@media (max-width: 48rem) {
-  .tsd-toolbar-contents:has(.tp-typedoc-search input:not([hidden])) > .title {
-    display: none;
-  }
+tp-dropdown[anchor="#tp-api-visibility-trigger"] {
+  --tp-dropdown-padding: 0.5rem 0.75rem;
+}
 
-  .tp-typedoc-search:has(input:not([hidden])) {
-    flex: 1;
-  }
+.tp-markup-multi-pages-toolbar-label > a {
+  color: var(--tp-brand-text-colorful);
+}
 
-  .tp-typedoc-search #tsd-search-input {
-    flex: 1;
+/* Leave document headings and code to the shared TP styles. */
+@layer typedoc {
+  .tp-markup-multi-pages-content .tp-api-page :is(h1, h2, h3, h4, h5, h6),
+  .tp-api-page pre,
+  .tp-api-page code:not(.tsd-tag) {
+    all: revert-layer;
   }
+}
 
-  .tp-typedoc-search-list {
-    inset-inline: 0 auto;
-    width: min(32rem, 92vw);
-  }
+.tp-api-member-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375em;
+  margin-block-end: 0.5em;
+}
+
+.tp-api-page ul.tsd-index-list,
+.tp-api-page ul.tsd-index-list > li {
+  list-style: none;
+}
+
+.tsd-page-title h1 > .tsd-kind-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  min-width: 0;
+  min-height: 0;
+  vertical-align: calc((1cap - 1em) / 2);
+  margin-inline-end: 0.25em;
+}
+
+/* The sprite uses a 24-unit viewBox. Scale its letter with the frame. */
+.tsd-page-title h1 > .tsd-kind-icon > use {
+  font: normal 16px sans-serif;
+}
+
+.tsd-page-title .tsd-kind-icon,
+.tsd-index-panel .tsd-kind-icon,
+.tsd-full-hierarchy .tsd-kind-icon {
+  --color-icon-background: var(--light-color-icon-background);
+  --color-icon-text: var(--light-color-icon-text);
+}
+
+.tp-api-page .tsd-signatures > li + li:has(> .tsd-signature > .tsd-kind-set-signature) {
+  margin-block-start: 1rem;
 }

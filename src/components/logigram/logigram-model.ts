@@ -1,19 +1,34 @@
+/**
+ * @module components/logigram/logigram-model
+ */
+
 /** Data and reversible state for one-to-one category matching puzzles. */
 export interface LogigramPuzzle {
+	/** Title displayed above the puzzle. */
 	title: string;
+	/** Optional introductory prompt for the puzzle. */
 	description?: string;
+	/** Named groups of items to associate. */
 	categories: { name: string; items: string[] }[];
+	/** Statements supplied to the player to infer the associations. */
 	clues: string[];
 	/** One row per entity, one item per category, in category order. */
 	solution: string[][];
 }
+/** State of an association: unknown (0), excluded (−1) or confirmed (1). */
 export type LogigramMark = 0 | -1 | 1;
+/** Identifies one pair of items from two categories in the association grid. */
 export interface LogigramCell {
+	/** Index of the category supplying the row items. */
 	a: number;
+	/** Index of the category supplying the column items. */
 	b: number;
+	/** Zero-based row index. */
 	row: number;
+	/** Zero-based column index. */
 	col: number;
 }
+/** Parses and validates a JSON logic puzzle, throwing for invalid categories or solutions. */
 export function parseLogigram(source: string): LogigramPuzzle {
 	const data = JSON.parse(source) as LogigramPuzzle;
 	const text = (v: unknown): v is string =>
@@ -73,11 +88,14 @@ export function parseLogigram(source: string): LogigramPuzzle {
 	}
 	return data;
 }
+/** Tracks editable association marks with undo, redo and solution checking. */
 export class LogigramModel {
+	/** Association cells in the same order as the mark array. */
 	public readonly cells: LogigramCell[] = [];
 	private marks: LogigramMark[] = [];
 	private past: LogigramMark[][] = [];
 	private future: LogigramMark[][] = [];
+	/** Creates one initially unmarked cell for each pair of items from different categories. */
 	public constructor(public readonly puzzle: LogigramPuzzle) {
 		for (let a = 0; a < puzzle.categories.length; a++)
 			for (let b = a + 1; b < puzzle.categories.length; b++)
@@ -94,15 +112,19 @@ export class LogigramModel {
 						this.cells.push({ a, b, row, col });
 		this.marks = this.cells.map(() => 0);
 	}
+	/** Returns a copy of the current association marks. */
 	public get value(): LogigramMark[] {
 		return [...this.marks];
 	}
+	/** Whether an earlier edit is available to restore. */
 	public get canUndo(): boolean {
 		return this.past.length > 0;
 	}
+	/** Whether an undone edit is available to reapply. */
 	public get canRedo(): boolean {
 		return this.future.length > 0;
 	}
+	/** Returns the association mark implied by the authored solution at the given cell index. */
 	public expected(index: number): LogigramMark {
 		const c = this.cells[index];
 		if (!c) throw new RangeError("Unknown cell.");
@@ -112,6 +134,7 @@ export class LogigramModel {
 			? 1
 			: -1;
 	}
+	/** Changes a cell's mark and optionally excludes competing associations. */
 	public set(index: number, mark: LogigramMark, autoExclude = false): void {
 		const cell = this.cells[index];
 		if (!cell || ![0, -1, 1].includes(mark))
@@ -160,6 +183,7 @@ export class LogigramModel {
 		this.future = [];
 		this.marks = next;
 	}
+	/** Restores the marks preceding the last edit. */
 	public undo(): void {
 		const previous = this.past.pop();
 		if (previous) {
@@ -167,6 +191,7 @@ export class LogigramModel {
 			this.marks = previous;
 		}
 	}
+	/** Reapplies the most recently undone edit. */
 	public redo(): void {
 		const next = this.future.pop();
 		if (next) {
@@ -174,6 +199,7 @@ export class LogigramModel {
 			this.marks = next;
 		}
 	}
+	/** Clears all marks and records the change for undo. */
 	public reset(): void {
 		if (this.marks.some(Boolean)) {
 			this.past.push(this.marks);
@@ -181,6 +207,7 @@ export class LogigramModel {
 			this.future = [];
 		}
 	}
+	/** Compares marks with the solution and reports completion and incorrect cell indices. */
 	public check(): {
 		correct: number;
 		total: number;

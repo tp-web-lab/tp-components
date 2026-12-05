@@ -1,3 +1,8 @@
+/**
+ * @module utilities/documents/restore-element-scroll
+ * @summary Restoration of element scroll positions at fractional zoom levels.
+ */
+
 /** Restore an observed position without accumulating fractional-zoom rounding. */
 export function restoreElementScroll(
 	element: Element,

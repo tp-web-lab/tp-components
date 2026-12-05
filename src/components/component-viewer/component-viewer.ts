@@ -674,27 +674,10 @@ export class TpComponentViewer extends TpRenderable {
 			panel.removeAttribute("aria-busy");
 		}
 		if (!this.contains(panel)) return;
-		const viewer = document.createElement("tp-html-viewer");
-		viewer.setAttribute("lite", "");
-		viewer.setAttribute("no-loader", "");
-		viewer.setAttribute("preserve-source", "");
-		viewer.setAttribute("src", page.href);
-		viewer.classList.add("tp-component-viewer-preview");
-		viewer.addEventListener(
-			"load",
-			(event) => {
-				if (!(event.target instanceof HTMLIFrameElement)) return;
-				const documentNode = event.target.contentDocument;
-				if (!documentNode) return;
-				// TypeDoc's viewport minimum would feed the iframe's own measured height
-				// back into its document when the panel is hidden and shown again.
-				const sizing = documentNode.createElement("style");
-				sizing.textContent = "html body .container-main { min-height: 0; }";
-				documentNode.head.append(sizing);
-			},
-			true,
-		);
-		panel.replaceChildren(viewer);
+		const frame = document.createElement("iframe");
+		frame.title = `API · ${this.api.classname}`;
+		frame.src = page.href;
+		panel.replaceChildren(frame);
 	}
 
 	private apply(name: string, value: string | null): void {

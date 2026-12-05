@@ -1,3 +1,7 @@
+/**
+ * @module components/icon/icon-library-flags
+ */
+
 import { registerTpIconLibraryFromGlob } from "./icon-vite.js";
 
 const flagIcons = import.meta.glob("/src/components/icon/icons/flags/*.svg", {

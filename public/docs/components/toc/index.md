@@ -79,6 +79,8 @@ This component has no dedicated keyboard shortcuts.
 
 The custom `<tp-toc>` element generates a table of contents from the headings in the current document and renders its hierarchy with `<tp-tree>`.
 
+Above the tree, use **Search** to find headings, **Expand all** or **Collapse all** to change the outline, and **Widen table of contents** to fit the widest entry, including headings in collapsed branches. Select the width button again to restore the previous layout. In the search field, press Enter to move to the next match or Escape to close the search.
+
 Place the component in a document containing headings. It assigns missing heading IDs and updates when the document structure changes.
 
 Heading links create browser history entries. Use the browser’s Back and Forward commands to return to the previous reading position. Inside a `tp-*-multi-pages` guide, navigation belongs to that guide, including when it is embedded in another document.
@@ -179,11 +181,21 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
+<!--
+@tp-dependency tp-textfield
+@summary Single-line and automatically growing multiline text field.
+-->
+<!--
 @tp-dependency tp-tree
 @summary Generic tree component for interactive hierarchical editing.
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
+- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-tree>`](#/components/tree/index.md) : Generic tree component for interactive hierarchical editing.
 
 | Loaded on demand | Role |

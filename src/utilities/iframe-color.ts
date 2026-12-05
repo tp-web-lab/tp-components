@@ -1,3 +1,8 @@
+/**
+ * @module utilities/browser-and-media/iframe-color
+ * @summary Propagation of color settings into embedded documents.
+ */
+
 import { TP_COLOR_PRESETS } from "../components/color/color-presets.js";
 
 const inheritedRoots = new WeakSet<Element>();

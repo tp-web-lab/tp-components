@@ -1,3 +1,7 @@
+/**
+ * @module components/icon/icon-library-numbers
+ */
+
 import { registerTpIconLibraryFromGlob } from "./icon-vite.js";
 
 const numberIcons = import.meta.glob(

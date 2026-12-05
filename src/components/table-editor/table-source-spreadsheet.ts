@@ -1,3 +1,7 @@
+/**
+ * @module components/table-editor/table-source-spreadsheet
+ */
+
 import { xlsxTableLayout } from "./table-source-xlsx-layout.js";
 /** Converts spreadsheet files to the same inert HTML table used by markup imports. */
 export async function spreadsheetTable(

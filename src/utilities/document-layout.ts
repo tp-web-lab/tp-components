@@ -1,3 +1,8 @@
+/**
+ * @module utilities/documents/document-layout
+ * @summary Document preview layout and presentation controls.
+ */
+
 import iconStyle from "../components/icon/icon.css?inline";
 import { getCodeFromScript } from "./code.js";
 import previewStyle from "./document-layout.css?inline";

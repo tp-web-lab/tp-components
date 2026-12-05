@@ -1,13 +1,13 @@
-import { componentScriptSelector } from "../../utilities/component-script.js";
-import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
-import { resolveMarkdownIncludes } from "../../utilities/markdown-includes.js";
-import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @module components/markdown
  * @summary Markdown rendering component.
  */
 
+import { componentScriptSelector } from "../../utilities/component-script.js";
+import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
+import { resolveMarkdownIncludes } from "../../utilities/markdown-includes.js";
+import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
+import { fetchSourceFile } from "../../utilities/source-file.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
