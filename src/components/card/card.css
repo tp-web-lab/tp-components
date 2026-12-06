@@ -1,4 +1,5 @@
 .tp-card {
+  --tp-card-section-background: var(--tp-brand-fill-softer);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -6,6 +7,26 @@
   border-radius: var(--tp-card-border-radius, var(--tp-border-radius-lg, 0.5625rem));
   background: var(--tp-card-background, var(--tp-paper-color, #fff));
   color: var(--tp-text-body, inherit);
+}
+
+.tp-card[variant='neutral'] {
+  --tp-card-section-background: var(--tp-neutral-fill-softer);
+}
+
+.tp-card[variant='info'] {
+  --tp-card-section-background: var(--tp-info-fill-softer);
+}
+
+.tp-card[variant='success'] {
+  --tp-card-section-background: var(--tp-success-fill-softer);
+}
+
+.tp-card[variant='warning'] {
+  --tp-card-section-background: var(--tp-warning-fill-softer);
+}
+
+.tp-card[variant='danger'] {
+  --tp-card-section-background: var(--tp-danger-fill-softer);
 }
 
 .tp-card *,
@@ -23,7 +44,7 @@
 .tp-card-header {
   flex: none;
   border-bottom: 1px solid var(--tp-card-border-color, var(--tp-neutral-stroke-soft, #d6d9df));
-  background: var(--tp-card-header-background, var(--tp-neutral-fill-softer, #f5f6f8));
+  background: var(--tp-card-header-background, var(--tp-card-section-background));
   font-weight: var(--tp-font-weight-bold, 700);
 }
 
@@ -55,7 +76,7 @@
 .tp-card-footer {
   flex: none;
   border-top: 1px solid var(--tp-card-border-color, var(--tp-neutral-stroke-soft, #d6d9df));
-  background: var(--tp-card-footer-background, var(--tp-neutral-fill-softer, #f5f6f8));
+  background: var(--tp-card-footer-background, var(--tp-card-section-background));
   color: var(--tp-text-body, inherit);
 }
 

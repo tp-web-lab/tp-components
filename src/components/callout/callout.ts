@@ -37,10 +37,10 @@ import "../icon-button/icon-button.js";
  * @attr {boolean} outlined = false - Removes the filled background.
  * @attr {string} title = "" - Native title text observed for authored callouts.
  * @method toast Displays the callout as a temporary toast notification in the top-right corner of the viewport.
- * @cssprop [--tp-callout-accent=var(--tp-neutral-text-colorful)] Color of the leading emphasis border; depends on variant.
+ * @cssprop [--tp-callout-accent=var(--tp-neutral-text-colorful)] Variant-dependent color of both inline borders.
  * @cssprop [--tp-callout-background=var(--tp-neutral-fill-softer)] Background color of the callout; depends on variant and appearance.
- * @cssprop [--tp-callout-border-color=var(--tp-neutral-stroke-soft)] Color of the thin outer border, excluding the leading emphasis border.
- * @cssprop [--tp-callout-border-width=4px] Thickness of the leading emphasis border.
+ * @cssprop [--tp-callout-border-color=var(--tp-neutral-stroke-soft)] Color of the thin block-start and block-end borders.
+ * @cssprop [--tp-callout-border-width=4px] Thickness of both inline borders.
  * @cssprop [--tp-callout-foreground=var(--tp-text-body)] Text color of the heading and body.
  * @cssprop [--tp-callout-heading-font-size=1rem] Font size of the callout heading.
  * @cssprop [--tp-callout-heading-gap=0.625rem] Space between the heading and body.

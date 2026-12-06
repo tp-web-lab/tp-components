@@ -103,6 +103,11 @@
   ],
   "methods": [
     {
+      "name": "exportSvg(): string",
+      "inherited": false,
+      "description": "Export the full engraved score with its intrinsic dimensions."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -121,6 +126,21 @@
       "name": "rewind(): void",
       "inherited": false,
       "description": "Returns to the beginning and waits for Play."
+    },
+    {
+      "name": "saveAudio(format: TpSaveAudioFormat = \"wav\", filename = this.exportName): Promise<boolean>",
+      "inherited": false,
+      "description": "Save the full selected tune as WAV, without starting playback."
+    },
+    {
+      "name": "saveImage(format: TpSaveImageFormat = \"svg\"): Promise<void>",
+      "inherited": false,
+      "description": "Save the currently displayed partition as SVG, PNG or WebP."
+    },
+    {
+      "name": "saveMidi(): Promise<void>",
+      "inherited": false,
+      "description": "Save the selected tune as a Standard MIDI File."
     },
     {
       "name": "seek(seconds: number): void",
@@ -149,6 +169,11 @@
       "name": "--tp-abc-music-accent",
       "default": "var(--tp-brand-text-colorful, #2563eb)",
       "description": "Controls the accent."
+    },
+    {
+      "name": "--tp-abc-music-control-height",
+      "default": "max(2rem, 2em)",
+      "description": "Controls the control height."
     },
     {
       "name": "--tp-abc-music-position",
@@ -186,7 +211,7 @@
   "userHelp": {
     "displayName": "ABC music",
     "introduction": "The custom `<tp-abc-music>` element displays a tune in ABC notation as scalable sheet music with optional playback.",
-    "interactions": "#### Buttons\n\n| Button | Result |\n| --- | --- |\n| Return to start | Stop and reset the position. |\n| Play / Resume | Start or resume playback. |\n| Pause | Hold the current position. |\n\n#### Keyboard shortcuts\n\nPress Enter or Space to activate the focused button.",
+    "interactions": "#### Buttons\n\n| Button | Result |\n| --- | --- |\n| Return to start | Stop and reset the position. |\n| Play / Resume | Start or resume playback. |\n| Pause | Hold the current position. |\n| Save image | Export the selected score as SVG, PNG or WebP. |\n| Save audio | Export the selected tune as WAV. |\n| :tp-icon:{name=\"midi\" library=\"languages\" size=\"1.25em\"} Save MIDI | Download the selected tune as a MIDI file. |\n\n#### Keyboard shortcuts\n\nPress Enter or Space to activate the focused button.",
     "keyboard": []
   }
 }

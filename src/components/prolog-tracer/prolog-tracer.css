@@ -30,7 +30,7 @@ tp-prolog-tracer .resolution-source-line.current {background:var(--tp-brand-fill
 tp-prolog-tracer .tp-interpreter-title {font-size:1.125rem}
 tp-prolog-tracer > .tp-interpreter-panel > .tp-interpreter-toolbar > tp-divider,
 tp-prolog-tracer > .tp-interpreter-panel > .tp-interpreter-toolbar > [data-toolbar-end] > tp-divider,
-tp-prolog-tracer > .tp-interpreter-panel > .resolution-controls > tp-divider {--tp-divider-color:var(--tp-brand-stroke-soft)}
+tp-prolog-tracer .resolution-controls > tp-divider {--tp-divider-color:var(--tp-brand-stroke-soft)}
 tp-prolog-tracer .resolution-details {align-items:start;margin-block-start:1rem}
 tp-prolog-tracer .resolution-details > .resolution-column {margin:0;min-inline-size:0}
 tp-prolog-tracer .resolution-details > .resolution-column > h2:first-child {margin-block-start:0}

@@ -57,6 +57,8 @@ JavaScript API
 
 A non-empty `src` takes precedence over `value`, followed by an internal script.
 
+The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and **MIDI** (.mid). Each saves the selected tune. WAV and MIDI include the selected instrument and transposition. The compact player hides the export controls.
+
 ### Initial configuration
 
 
@@ -181,6 +183,8 @@ All tp-components and external tools used by this component are loaded automatic
 - [tp-icon-button](../icon-button/index.md)
 
 - [tp-numberfield](../numberfield/index.md)
+- [tp-save-audio](../save-audio/index.md)
+- [tp-save-image](../save-image/index.md)
 
 ### External
 

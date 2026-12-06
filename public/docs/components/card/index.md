@@ -82,6 +82,7 @@ Javascript API
 
 ### Initial configuration
 
+- To choose the header and footer background color, set `variant` to `brand` (default), `neutral`, `info`, `success`, `warning` or `danger`.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.

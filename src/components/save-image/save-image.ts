@@ -72,6 +72,9 @@ export class TpSaveImage extends TpRenderable {
 		cssText: style,
 	};
 
+	/** Direct image target when a CSS selector is unnecessary. */
+	public target: SvgExportTarget | null = null;
+
 	private static nextId = 0;
 	private dropdownEl: TpDropdown | null = null;
 	private currentFormat: TpSaveImageFormat = "svg";
@@ -134,7 +137,7 @@ export class TpSaveImage extends TpRenderable {
 	public async save(format: TpSaveImageFormat): Promise<void> {
 		if (!isSaveImageFormat(format))
 			throw new TypeError(`Unsupported image format: ${format}`);
-		const target = this.resolveTarget();
+		const target = this.target ?? this.resolveTarget();
 		if (!target)
 			throw new TypeError(`No image matches the anchor "${this.anchor}".`);
 		try {

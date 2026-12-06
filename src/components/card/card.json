@@ -9,7 +9,17 @@
       "code": "<tp-card>\n        <dl>\n          <dt>header</dt><dd>content header</dd>\n          <dt>footer</dt><dd>content footer</dd>\n          <dt>main</dt><dd>content body</dd>\n        </dl>\n      </tp-card>"
     }
   ],
-  "attributes": [],
+  "attributes": [
+    {
+      "name": "variant",
+      "description": "Color variant for the header and footer backgrounds.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "TpVariantType",
+      "default": "\"brand\""
+    }
+  ],
   "methods": [
     {
       "name": "help(): Promise<void>",
@@ -51,18 +61,23 @@
     },
     {
       "name": "--tp-card-footer-background",
-      "default": "var(--tp-neutral-fill-softer, #f5f6f8)",
+      "default": "var(--tp-card-section-background)",
       "description": "Footer background."
     },
     {
       "name": "--tp-card-header-background",
-      "default": "var(--tp-neutral-fill-softer, #f5f6f8)",
+      "default": "var(--tp-card-section-background)",
       "description": "Header background."
     },
     {
       "name": "--tp-card-padding",
       "default": "1rem",
       "description": "Section padding."
+    },
+    {
+      "name": "--tp-card-section-background",
+      "default": "var(--tp-brand-fill-softer)",
+      "description": "Header and footer background selected by the variant."
     }
   ],
   "dependencies": [

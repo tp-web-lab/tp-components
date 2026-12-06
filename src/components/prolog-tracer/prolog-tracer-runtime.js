@@ -35,6 +35,8 @@ export function createTraceRuntime(host, readSource) {
  </tp-toolbar>
  <div data-role="source-panel" hidden><tp-code-editor data-role="source" language="prolog" toolbar line-numbers></tp-code-editor></div>
  <tp-textfield data-role="query" label="Query" label-position="start" clearable copy-code></tp-textfield>
+ <p data-role="event" aria-live="polite"></p><div class="resolution-scroll" tabindex="0" aria-label="Explored resolution tree"><svg data-role="tree" role="img" aria-label="Explored Prolog resolution tree"></svg></div>
+ <div class="resolution-details"><div class="resolution-column"><h2>Source</h2><pre data-role="recorded"></pre>
  <div class="resolution-controls">${buttons([
 		["run", "play", "Record resolution"],
 		["stop", "stop", "Stop recording"],
@@ -44,8 +46,7 @@ export function createTraceRuntime(host, readSource) {
 		["next", "chevron-right", "Next step"],
 		["last", "chevron-right-last", "Last step"],
  ])}<output data-role="status" aria-live="polite"></output></div>
- <p data-role="event" aria-live="polite"></p><div class="resolution-scroll" tabindex="0" aria-label="Explored resolution tree"><svg data-role="tree" role="img" aria-label="Explored Prolog resolution tree"></svg></div>
- <div class="resolution-details"><div class="resolution-column"><h2>Source</h2><pre data-role="recorded"></pre></div><div class="resolution-column"><h2>Solutions</h2><ol data-role="solutions"></ol><h2>Output</h2><pre data-role="stdout"></pre></div></div><details class="resolution-json"><summary>Trace JSON</summary><pre><code data-role="json" class="language-json"></code></pre></details><input data-role="file" type="file" accept=".json,application/json" hidden>`;
+</div><div class="resolution-column"><h2>Solutions</h2><ol data-role="solutions"></ol><h2>Output</h2><pre data-role="stdout"></pre></div></div><details class="resolution-json"><summary>Trace JSON</summary><pre><code data-role="json" class="language-json"></code></pre></details><input data-role="file" type="file" accept=".json,application/json" hidden>`;
 	if (!host.id) host.id = `prolog-tracer-${++nextId}`;
 	for (const controller of root.querySelectorAll(
 		"tp-color,tp-theme,tp-fullscreen",

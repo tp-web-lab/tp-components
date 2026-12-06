@@ -77,16 +77,18 @@ tp-abc-music [data-tp-abc-player] input[type="range"]::-moz-range-thumb {
   box-shadow: 0 0 0 1px var(--tp-abc-music-accent);
 }
 
-tp-abc-music [data-tp-abc-settings]:not([hidden]) {
+tp-abc-music [data-tp-abc-settings-row]:not([hidden]) {
  display: flex;
  flex-wrap: wrap;
- align-items: end;
+ align-items: flex-end;
+ --tp-abc-music-control-height: max(2rem, 2em);
  gap: .5rem 1rem;
  margin-block-start: .5rem;
 }
+tp-abc-music [data-tp-abc-settings]:not([hidden]) { display: contents; }
 tp-abc-music [data-tp-abc-settings] > tp-numberfield { flex: 0 1 11rem; min-inline-size: 0; }
 tp-abc-music [data-tp-abc-settings] > label { display: grid; flex: 1 1 14rem; gap: .25rem; min-inline-size: 0; }
-tp-abc-music [data-tp-abc-settings] select { inline-size: 100%; min-inline-size: 0; }
+tp-abc-music [data-tp-abc-settings] select { box-sizing: border-box; block-size: var(--tp-abc-music-control-height); inline-size: 100%; min-inline-size: 0; }
 
 tp-abc-music [data-tp-abc-book]:not([hidden]) {
  display: flex;
@@ -102,3 +104,7 @@ tp-abc-music[play][lite] [data-tp-abc-player]:not([hidden]) {
   padding: 0;
   background: transparent;
 }
+
+tp-abc-music [data-tp-abc-exports]:not([hidden]) { display: flex; min-block-size: var(--tp-abc-music-control-height); align-items: center; gap: .5rem; }
+
+tp-abc-music [data-tp-abc-exports] > tp-icon-button[name="midi"] { --tp-icon-button-size: 2rem; --tp-icon-button-icon-size: 1.15rem; }

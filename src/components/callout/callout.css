@@ -13,7 +13,7 @@ tp-callout {
 
   background: var(--tp-callout-background);
   border: 1px solid var(--tp-callout-border-color);
-  border-inline-start: var(--tp-callout-border-width) solid var(--tp-callout-accent);
+  border-inline: var(--tp-callout-border-width) solid var(--tp-callout-accent);
   border-radius: var(--tp-callout-radius);
   color: var(--tp-callout-foreground);
   display: flow-root;

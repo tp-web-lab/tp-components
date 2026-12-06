@@ -15,6 +15,9 @@
 | :tp-icon:{name="keyboard-f1" size="2em"} Toggle editor toolbar | Toggle editor toolbar. |
 | :tp-icon:{name="language-html" library="tp" size="2em"} Rendered HTML | Rendered HTML. |
 | :tp-icon:{name="code" library="tp" size="2em"} Generated HTML | Generated HTML. |
+| Save image | Export the selected score as SVG, PNG or WebP. |
+| Save audio | Export the selected tune as WAV. |
+| :tp-icon:{name="midi" library="languages" size="1.25em"} Save MIDI | Download the selected tune as a MIDI file. |
 
 #### Keyboard interactions
 

@@ -531,3 +531,56 @@ it.each([false, true])(
 		expect(web).toHaveBeenCalledTimes(online ? 1 : 0);
 	},
 );
+
+it("exports the selected score as SVG, WAV and MIDI without starting playback", async () => {
+	const el = create();
+	el.value = "X:1\nT:First\nK:C\nC|\n\nX:2\nT:Second\nK:C\nD|";
+	el.selectTune(2);
+	el.instrument = 73;
+	connection(false);
+	const files: Blob[] = [];
+	const write = async (blob: Blob) => {
+		files.push(blob);
+	};
+	vi.stubGlobal(
+		"showSaveFilePicker",
+		vi.fn(async ({ suggestedName }) => ({
+			name: suggestedName,
+			createWritable: async () => ({ write, close: async () => {} }),
+		})),
+	);
+	const { LocalSynth } = await import("./local-synth.js");
+	const render = vi.spyOn(LocalSynth, "renderBuffer").mockResolvedValue({
+		numberOfChannels: 1,
+		length: 3,
+		sampleRate: 22050,
+		duration: 3 / 22050,
+		copyFromChannel: vi.fn(),
+		copyToChannel: vi.fn(),
+		getChannelData: () => Float32Array.of(0, 0.5, -0.5),
+	} as AudioBuffer);
+	await el.saveImage();
+	await el.querySelector("tp-save-audio")!.save("wav");
+	await el.saveMidi();
+	expect(files.map((f) => f.type)).toEqual([
+		"image/svg+xml",
+		"audio/wav",
+		"audio/midi",
+	]);
+	const bytes = async (file: Blob) => {
+		const reader = new FileReader();
+		const result = new Promise<ArrayBuffer>((resolve) => {
+			reader.onload = () => resolve(reader.result as ArrayBuffer);
+		});
+		reader.readAsArrayBuffer(file);
+		return new Uint8Array(await result);
+	};
+	expect(new TextDecoder().decode(await bytes(files[0]!))).toContain("Second");
+	const wav = await bytes(files[1]!);
+	expect(new TextDecoder().decode(wav.subarray(8, 12))).toBe("WAVE");
+	expect(wav.length).toBe(50);
+	expect(render.mock.calls[0]?.[1]?.program).toBe(73);
+	const midi = await bytes(files[2]!);
+	expect(new TextDecoder().decode(midi.subarray(0, 4))).toBe("MThd");
+	expect(midi).toContain(73);
+});

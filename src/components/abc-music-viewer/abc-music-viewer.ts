@@ -36,6 +36,7 @@
  */
 // tp-docgen:dependencies:end
 
+import type { TpSaveImageFormat } from "../save-image/save-image.js";
 import { dedent } from "../../utilities/code.js";
 import { TpMarkupViewer } from "../markup-viewer/markup-viewer.js";
 import "../abc-music/abc-music.js";
@@ -142,6 +143,27 @@ export class TpAbcMusicViewer extends TpMarkupViewer<Output> {
 	}
 	set tuneId(v: string) {
 		this.setAttribute("tune-id", String(v));
+	}
+
+	/** Save the currently rendered score as SVG, PNG or WebP. */
+	async saveImage(format: TpSaveImageFormat = "svg"): Promise<void> {
+		await this.preview?.container
+			.querySelector("tp-abc-music")
+			?.saveImage(format);
+	}
+
+	/** Save the currently rendered tune as a WAV recording. */
+	async saveAudio(): Promise<boolean> {
+		return (
+			(await this.preview?.container
+				.querySelector("tp-abc-music")
+				?.saveAudio()) ?? false
+		);
+	}
+
+	/** Save the currently rendered tune as a Standard MIDI File. */
+	async saveMidi(): Promise<void> {
+		await this.preview?.container.querySelector("tp-abc-music")?.saveMidi();
 	}
 
 	protected override attributeChangedCallback(name: string) {

@@ -111,7 +111,7 @@
     {
       "name": "--tp-callout-accent",
       "default": "var(--tp-neutral-text-colorful)",
-      "description": "Color of the leading emphasis border; depends on variant."
+      "description": "Variant-dependent color of both inline borders."
     },
     {
       "name": "--tp-callout-background",
@@ -121,12 +121,12 @@
     {
       "name": "--tp-callout-border-color",
       "default": "var(--tp-neutral-stroke-soft)",
-      "description": "Color of the thin outer border, excluding the leading emphasis border."
+      "description": "Color of the thin block-start and block-end borders."
     },
     {
       "name": "--tp-callout-border-width",
       "default": "4px",
-      "description": "Thickness of the leading emphasis border."
+      "description": "Thickness of both inline borders."
     },
     {
       "name": "--tp-callout-foreground",

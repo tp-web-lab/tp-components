@@ -56,6 +56,21 @@ export class LocalSynth {
 			throw new Error("Missing audio context or tune");
 		this.context = audioContext;
 		this.onEnded = () => options?.onEnded?.(audioContext);
+		this.buffer = await LocalSynth.renderBuffer(
+			visualObj,
+			options,
+			millisecondsPerMeasure,
+		);
+
+		return { cached: [], loaded: [], error: [] };
+	}
+
+	/** Render a complete tune without starting playback or opening a live audio context. */
+	static async renderBuffer(
+		visualObj: abcjs.TuneObject,
+		options: abcjs.MidiBufferOptions["options"],
+		millisecondsPerMeasure?: number,
+	) {
 		const sequence = visualObj.setUpAudio(options ?? {});
 		const meter = visualObj.getMeterFraction();
 		const wholeNote =
@@ -110,10 +125,8 @@ export class LocalSynth {
 				oscillator.stop(start + duration);
 			}
 		}
-		this.buffer = await offline.startRendering();
-		return { cached: [], loaded: [], error: [] };
+		return offline.startRendering();
 	}
-
 	/** Current rendered audio, used for duration and seeking. */
 	getAudioBuffer() {
 		return this.buffer;

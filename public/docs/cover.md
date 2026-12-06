@@ -6,12 +6,44 @@ Welcome to the `tp-components` documentation
 :::::: tp-callout { variant=brand style="font-size:1.2em;" }
 ::: tp-center {intrinsic center-text}
 **tp-components** is an open-source library of **web components** written in standard HTML, designed for creating **interactive technical documents for educational purposes**.
+
+{style=margin-bottom:1rem;}
 :::
+::::: center
+:::: tp-badge {variant=brand outlined}
+Components <tp-divider orientation="vertical"></tp-divider> 250
+::::
+:::: tp-badge {variant=brand outlined}
+Examples <tp-divider orientation="vertical"></tp-divider> 1043
+::::
+:::: tp-badge {variant=brand outlined}
+Tests <tp-divider orientation="vertical"></tp-divider> 5136
+::::
+:::::
+
 :::::: 
 
-::: center { intrinsic }
-:tp-icon:{ name=logo-tp size=10em }
+:::: center
+::: tp-badge {variant=brand size=xxl}
+Documenting <tp-divider orientation="vertical"></tp-divider> 
+<tp-icon name="file_type_html" library="languages"></tp-icon>
+<tp-icon name="file_type_asciidoc" library="languages"></tp-icon>
+<tp-icon name="file_type_latex" library="languages"></tp-icon>
+<tp-icon name="file_type_markdown" library="languages"></tp-icon>
+<tp-icon name="file_type_restructuredtext" library="languages"></tp-icon>
 :::
+:tp-icon:{ name=logo-tp size=10em }
+::: tp-badge {variant=brand size=xxl}
+Programming <tp-divider orientation="vertical"></tp-divider> 
+<tp-icon name="file_type_javascript" library="languages"></tp-icon>
+<tp-icon name="file_type_ocaml" library="languages"></tp-icon>
+<tp-icon name="file_type_prolog" library="languages"></tp-icon>
+<tp-icon name="file_type_python" library="languages"></tp-icon>
+<tp-icon name="file_type_scheme" library="languages"></tp-icon>
+<tp-icon name="file_type_sql" library="languages"></tp-icon>
+<tp-icon name="file_type_typescript" library="languages"></tp-icon>
+:::
+::::
 
 ::::::: tp-switcher {max-horizontal=3}
 :::: tp-card
@@ -57,65 +89,14 @@ footer
 ::::
 :::::::
 
-::::::: tp-switcher {max-horizontal=3}
-:::: tp-card
-header
-: AsciiDoc writer?
 
-main
-: Would you like to use **tp-components with AsciiDoc** in a simple way...
 
-footer
-: 
-  ::: center
-  :tp-button:Visit tp-asciidoc{size=xxl variant=brand href="https://tp-web-lab.github.io/tp-asciidoc/"}
-  :::
-::::
-
-:::: tp-card
-header
-: Markdown writer?
-
-main
-: Would you like to use **tp-components with Markdown** in a simple way...
-
-footer
-: 
-  ::: center
-  :tp-button:Discover tp-markdown{size=xxl variant=brand href="https://tp-web-lab.github.io/tp-markdown/"}
-  :::
-::::
-
-:::: tp-card
-header
-: reStructuredText writer?
-
-main
-: Would you like to use **tp-components with reStructuredText** in a simple way...
-
-footer
-: 
-  ::: center
-  :tp-button:See tp-reStructuredText{size=xxl variant=brand href="https://tp-web-lab.github.io/tp-reStructuredText/"}
-  :::
-::::
-
-:::::::
 
 ::::: center { intrinsic }
-:::: tp-badge {variant=brand}
-Components <tp-divider orientation="vertical"></tp-divider> 250
-::::
-:::: tp-badge {variant=brand}
-Examples <tp-divider orientation="vertical"></tp-divider> 1043
-::::
-:::: tp-badge {variant=brand}
-Tests <tp-divider orientation="vertical"></tp-divider> 5136
-::::
+Jacques Tisseau with Github Copilot and openAI GPT-6.2
 
 Update 2026/12/05
 
+[European Union Public Licence v. 1.2](https://eupl.eu/1.2/en/)
 :::::
 :::::::::
-
-

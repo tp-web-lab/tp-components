@@ -57,6 +57,8 @@ JavaScript API
 
 A non-empty `src` takes precedence over `value`, followed by an internal script.
 
+The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and **MIDI** (.mid). Each saves the selected tune. WAV and MIDI include the selected instrument and transposition. The compact player hides the export controls.
+
 ### Initial configuration
 
 

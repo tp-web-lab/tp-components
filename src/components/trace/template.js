@@ -16,6 +16,9 @@ export const traceTemplate = (
  <tp-color section="end"></tp-color><tp-theme section="end"></tp-theme><tp-fullscreen section="end"></tp-fullscreen>
 </tp-toolbar>
 <div class="tp-interpreter-source" id="source-panel" hidden><tp-code-editor id="source" language="${language}" toolbar line-numbers></tp-code-editor></div>
+<p id="event" aria-live="polite"></p>
+<div class="panels">
+<section class="source-output"><h2>Source</h2><p>The highlight follows the evaluated expression. Next moves to the next visible change.</p><pre id="recorded"></pre>
 <div class="controls" aria-label="Trace controls">
 <input id="file" type="file" accept=".json,application/json" hidden>
 <div class="trace-actions" role="group" aria-label="Execution and navigation">
@@ -32,9 +35,7 @@ export const traceTemplate = (
 </div>
 <output id="status" aria-live="polite">Load ${title} source, then record execution.</output>
 </div>
-<p id="event" aria-live="polite"></p>
-<div class="panels">
-<section class="source-output"><h2>Source</h2><p>The highlight follows the evaluated expression. Next moves to the next visible change.</p><pre id="recorded"></pre><div id="expression" hidden></div><h2>Output</h2><pre id="stdout"></pre></section>
+<div id="expression" hidden></div><h2>Output</h2><pre id="stdout"></pre></section>
 <div class="memory-scroll"><div id="memory"><div class="trace-column" id="frames"><h2>Variables</h2><div id="variables"></div><h2 class="call-stack-heading">Call stack</h2><div id="call-stack"></div></div>
 <div class="trace-column"><h2>Objects</h2><p>Arrows point to objects. Shared references converge on the same object. Hover or focus a dot to highlight its connection.</p><div id="heap"></div></div></div></div>
 </div>

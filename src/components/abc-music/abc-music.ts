@@ -3,6 +3,12 @@
  * @summary Sheet music from ABC notation with optional playback.
  */
 import "../numberfield/numberfield.js";
+import "../save-image/save-image.js";
+import "../save-audio/save-audio.js";
+import type { TpSaveAudioFormat } from "../save-audio/save-audio.js";
+import type { TpSaveImageFormat } from "../save-image/save-image.js";
+import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
+import { encodeWav } from "./wav.js";
 import abcjs from "abcjs";
 import { isOnline, withNetworkTimeout } from "../../utilities/web-access.js";
 import { LocalSynth, localWave, localPrograms } from "./local-synth.js";
@@ -151,6 +157,7 @@ export class TpAbcMusic extends TpRenderable {
 	}
 
 	private tabSelect = document.createElement("select");
+	private settingsRow = document.createElement("div");
 	private settings = document.createElement("div");
 	private shift = document.createElement("tp-numberfield");
 	private programs = document.createElement("select");
@@ -189,6 +196,104 @@ export class TpAbcMusic extends TpRenderable {
 		this.settings.append(this.shift, label, tabLabel);
 	}
 	private score = document.createElement("div");
+	private exports = document.createElement("div");
+	private imageSave = document.createElement("tp-save-image");
+	private audioSave = document.createElement("tp-save-audio");
+	private midiSave = document.createElement("tp-icon-button");
+	/** Synthesized audio is available as PCM WAV. */
+	readonly audioFormats = ["wav"] as const;
+
+	/** Export the full engraved score with its intrinsic dimensions. */
+	exportSvg(): string {
+		const svg = this.score.querySelector("svg")?.cloneNode(true) as
+			| SVGSVGElement
+			| undefined;
+		if (!svg) throw new Error("No score to export.");
+		svg.querySelector("[data-tp-abc-music-cursor]")?.remove();
+		svg.removeAttribute("style");
+		const [, , width, height] = (svg.getAttribute("viewBox") ?? "").split(
+			/\s+/,
+		);
+		if (width && height) {
+			svg.setAttribute("width", width);
+			svg.setAttribute("height", height);
+		}
+		return new XMLSerializer().serializeToString(svg);
+	}
+
+	/** Save the currently displayed partition as SVG, PNG or WebP. */
+	async saveImage(format: TpSaveImageFormat = "svg"): Promise<void> {
+		if (this.tune) await this.imageSave.save(format);
+	}
+
+	private get exportName() {
+		return this.selectedTune?.title?.replace(/[\\/:*?"<>|]/g, "-") || "score";
+	}
+
+	/** Save the full selected tune as WAV, without starting playback. */
+	async saveAudio(
+		format: TpSaveAudioFormat = "wav",
+		filename = this.exportName,
+	): Promise<boolean> {
+		const tune = this.tune;
+		if (!tune) return false;
+		if (format !== "wav") throw new Error("The score can be exported as WAV.");
+		const options = { program: this.instrument, midiTranspose: this.transpose };
+		const ready = this.player?.getAudioBuffer();
+		const target = await chooseSaveTarget({
+			suggestedName: filename + ".wav",
+			description: "Wave audio",
+			mimeType: "audio/wav",
+			extension: ".wav",
+		});
+		if (!target) return false;
+		let buffer = ready;
+		if (!buffer && this.useSamples) {
+			try {
+				abcjs.synth.registerAudioContext();
+				const synth = new abcjs.synth.CreateSynth();
+				const loaded = await withNetworkTimeout(
+					synth.init({
+						audioContext: abcjs.synth.activeAudioContext(),
+						visualObj: tune,
+						options,
+						millisecondsPerMeasure: tune.millisecondsPerMeasure(),
+					}),
+				);
+				if (!loaded.error.length) {
+					await synth.prime();
+					buffer = synth.getAudioBuffer();
+				}
+			} catch {
+				// Fall back to the same sample-free synthesis as offline playback.
+			}
+		}
+		buffer ??= await LocalSynth.renderBuffer(tune, options);
+		await saveBlob(encodeWav(buffer), target);
+		return true;
+	}
+
+	/** Save the selected tune as a Standard MIDI File. */
+	async saveMidi(): Promise<void> {
+		if (!this.tune) return;
+		const file = abcjs.synth.getMidiFile(this.tune, {
+			midiOutputType: "binary",
+			program: this.instrument,
+			midiTranspose: this.transpose,
+		});
+		const target = await chooseSaveTarget({
+			suggestedName: this.exportName + ".mid",
+			description: "MIDI sequence",
+			mimeType: "audio/midi",
+			extension: ".mid",
+		});
+		if (target)
+			await saveBlob(new Blob([file], { type: "audio/midi" }), target);
+	}
+
+	private showExportError = () => {
+		this.message.textContent = "Unable to save the selected tune.";
+	};
 	private message = document.createElement("div");
 	private control = document.createElement("div");
 	private back = document.createElement("tp-icon-button");
@@ -354,6 +459,22 @@ export class TpAbcMusic extends TpRenderable {
 			this.clock,
 		);
 		this.setupSettings();
+		this.exports.dataset.tpAbcExports = "";
+		this.imageSave.target = this;
+		this.audioSave.target = this;
+		this.audioSave.format = "wav";
+		this.midiSave.name = "midi";
+		this.midiSave.library = "languages";
+		this.midiSave.setAttribute("title", "Save MIDI");
+		this.midiSave.label = "Save MIDI";
+		this.midiSave.onclick = () => {
+			void this.saveMidi().catch(this.showExportError);
+		};
+		this.exports.addEventListener("tp-save-image-error", this.showExportError);
+		this.exports.addEventListener("tp-save-audio-error", this.showExportError);
+		this.exports.replaceChildren(this.imageSave, this.audioSave, this.midiSave);
+		this.settingsRow.dataset.tpAbcSettingsRow = "";
+		this.settingsRow.replaceChildren(this.settings, this.exports);
 		this.picker.dataset.tpAbcBook = "";
 		this.picker.replaceChildren("Tune", this.tuneSelect);
 		this.tuneSelect.onchange = () => this.selectTune(this.tuneSelect.value);
@@ -361,7 +482,7 @@ export class TpAbcMusic extends TpRenderable {
 			this.picker,
 			this.score,
 			this.control,
-			this.settings,
+			this.settingsRow,
 			this.message,
 		);
 		this.scriptObserver.observe(this, {
@@ -408,6 +529,8 @@ export class TpAbcMusic extends TpRenderable {
 		this.clock.hidden = compact;
 		this.picker.hidden = compact || this.book.length < 2;
 		this.control.hidden = !this.play || !this.tune;
+		this.settingsRow.hidden = compact || !this.tune;
+		this.exports.hidden = this.settingsRow.hidden;
 		this.settings.hidden = compact || this.control.hidden;
 	}
 	private webPrograms?: boolean;
@@ -560,6 +683,8 @@ export class TpAbcMusic extends TpRenderable {
 			this.events = new abcjs.TimingCallbacks(tune).noteTimings;
 			this.duration = (this.events.at(-1)?.milliseconds ?? 0) / 1000;
 			this.tune = tune;
+			this.imageSave.filename = this.exportName;
+			this.audioSave.filename = this.exportName;
 			this.updateControl();
 		} catch (e) {
 			if (!request.signal.aborted) {

@@ -11,6 +11,7 @@
 // tp-docgen:dependencies:end
 
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import { isTpVariantType, type TpVariantType } from "../base/base.types.js";
 import style from "./card.css?inline";
 
 type CardSection = "header" | "main" | "footer";
@@ -26,6 +27,8 @@ const CARD_SECTIONS: CardSection[] = ["header", "main", "footer"];
  * @summary Displays a structured card.
  * @tagname tp-card
  *
+ * @attr {TpVariantType} variant = "brand" - Color variant for the header and footer backgrounds.
+ * @cssprop --tp-card-section-background Header and footer background selected by the variant.
  * @cssprop --tp-card-background Card background.
  * @cssprop --tp-card-border-color Card border color.
  * @cssprop --tp-card-border-radius Card border radius.
@@ -46,6 +49,16 @@ export class TpCard extends TpRenderable {
 		id: "tp-card-styles",
 		cssText: style,
 	};
+
+	/** Color variant for the header and footer backgrounds. */
+	public get variant(): TpVariantType {
+		const value = this.getAttribute("variant");
+		return value !== null && isTpVariantType(value) ? value : "brand";
+	}
+
+	public set variant(value: TpVariantType) {
+		this.setStringAttribute("variant", value);
+	}
 
 	protected override connectedCallback(): void {
 		super.connectedCallback();

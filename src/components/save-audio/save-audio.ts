@@ -39,6 +39,8 @@ import "../icon/icon.js";
 export type TpSaveAudioFormat = "mp3" | "ogg" | "wav";
 
 export interface AudioSaveTarget {
+	/** Formats this target can encode. Omit to offer all formats. */
+	readonly audioFormats?: readonly TpSaveAudioFormat[];
 	saveAudio(format: TpSaveAudioFormat, filename: string): Promise<boolean>;
 }
 
@@ -332,9 +334,13 @@ export class TpSaveAudio extends TpRenderable {
 		for (const item of this.querySelectorAll<HTMLElement>("[data-format]")) {
 			const format = item.dataset.format ?? "";
 			const unavailable =
-				target instanceof HTMLAudioElement &&
 				isSaveAudioFormat(format) &&
-				!this.audioSource(target, format);
+				(target instanceof HTMLAudioElement
+					? !this.audioSource(target, format)
+					: !!target &&
+						"audioFormats" in target &&
+						!!target.audioFormats &&
+						!target.audioFormats.includes(format));
 			item.hidden = unavailable;
 			item.setAttribute("aria-disabled", String(unavailable));
 			item.tabIndex = unavailable ? -1 : 0;

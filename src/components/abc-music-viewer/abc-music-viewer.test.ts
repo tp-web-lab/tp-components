@@ -56,6 +56,29 @@ it("loads external ABC before value and preserves tune books", async () => {
 	expect(v.getValue()).toBe(book);
 	expect(v.querySelector("tp-abc-music")?.tuneId).toBe("32");
 });
+it("routes score exports to the visible tune in the viewer", async () => {
+	const viewer = setup();
+	const score = await vi.waitFor(() => {
+		const score = viewer.querySelector("tp-abc-music");
+		expect(score?.querySelector("tp-save-image")).toBeTruthy();
+		expect(score?.querySelector("tp-save-audio")).toBeTruthy();
+		return score!;
+	});
+	const saveMidi = vi.spyOn(score, "saveMidi").mockResolvedValue();
+	const saveImage = vi.spyOn(score, "saveImage").mockResolvedValue();
+	const saveAudio = vi.spyOn(score, "saveAudio").mockResolvedValue(true);
+	const midiButton = score.querySelector('tp-icon-button[name="midi"][library="languages"]');
+	expect(midiButton?.getAttribute("label")).toBe("Save MIDI");
+	(midiButton as HTMLElement).click();
+	expect(saveMidi).toHaveBeenCalledOnce();
+	saveMidi.mockClear();
+	await viewer.saveImage("png");
+	await viewer.saveMidi();
+	expect(await viewer.saveAudio()).toBe(true);
+	expect(saveImage).toHaveBeenCalledWith("png");
+	expect(saveMidi).toHaveBeenCalledOnce();
+	expect(saveAudio).toHaveBeenCalledOnce();
+});
 it("runs edited ABC and switches between score and generated HTML", async () => {
 	const v = setup();
 	await vi.waitFor(() => expect(v.querySelector("tp-abc-music")).toBeTruthy());
