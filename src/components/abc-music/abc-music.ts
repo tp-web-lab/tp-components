@@ -506,13 +506,22 @@ export class TpAbcMusic extends TpRenderable {
 			if (cached === undefined) {
 				this.book = new abcjs.TuneBook(source).tunes;
 				this.updatePresentation();
-				for (const entry of this.book)
-					this.tuneSelect.append(
-						new Option(
-							entry.id + (entry.title ? " · " + entry.title : ""),
-							entry.id,
-						),
-					);
+				const groups = new Map<string, HTMLOptGroupElement>();
+				for (const entry of this.book) {
+					const header = entry.pure.split(/^K:/m, 1)[0] ?? "";
+					const groupName = (header.match(/^G:(.+)$/m) ??
+						header.match(/^R:(.+)$/m) ??
+						header.match(/^C:(.+)$/m))?.[1]?.trim();
+					let group = groupName ? groups.get(groupName) : undefined;
+					if (groupName && !group) {
+						group = document.createElement("optgroup");
+						group.label = groupName;
+						groups.set(groupName, group);
+						this.tuneSelect.append(group);
+					}
+					const label = entry.title ? `${entry.id} · ${entry.title}` : entry.id;
+					(group ?? this.tuneSelect).append(new Option(label, entry.id));
+				}
 			}
 			const ref = this.getAttribute("tune-id")?.trim();
 			this.selectedTune =
