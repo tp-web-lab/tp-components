@@ -103,7 +103,9 @@ Javascript API
 - To dismiss search or the open toolbar menu and return to editing, press <kbd>Escape</kbd>.
 - To start another definition pair after its description or split the current list item, press <kbd>Enter</kbd> in the editor.
 
-### Configuration
+### Authoring
+
+#### Configuration
 
 Importing `tp-prose-editor` does not start the global autoloader. Its toolbar dependencies are imported directly; components embedded in the editor or its HTML preview are imported individually when needed. This loading is scoped to the editor content.
 
@@ -113,7 +115,9 @@ The **Types → Markup block** submenu inserts an AsciiDoc, HTML, LaTeX, Markdow
 
 JavaScript callers can use `await editor.getMarkup("latex")` (or `"html"`, `"asciidoc"`, `"markdown"`, `"restructuredtext"`) to obtain the exported source.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-prose-editor`. Select **Code** to see or edit the program.
 
@@ -156,7 +160,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

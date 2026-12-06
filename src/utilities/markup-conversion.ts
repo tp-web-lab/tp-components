@@ -426,7 +426,8 @@ export function htmlToMarkup(
 						(/[\r\n\t]/.test(a.value) &&
 							!(
 								a.name === "value" &&
-								["tp-code-editor", "tp-math"].includes(element.localName)
+								(["tp-code-editor", "tp-math"].includes(element.localName) ||
+									(language === "latex" && element.localName.includes("-")))
 							)) ||
 						(["audio", "video"].includes(element.localName) &&
 							!mediaOptionNames.includes(a.name)),

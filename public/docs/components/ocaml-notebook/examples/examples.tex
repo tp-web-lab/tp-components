@@ -5,13 +5,13 @@
   \wcScript[type=tp/markdown]|# OCaml functions
 
 Run all cells in order. The second cell uses the function defined by the first.|
-  \wcScript[type=tp/ocaml,filename=functions.ml,query=square 3;;]|
+  \wcScript[type=tp/ocaml,filename=functions.ml,query={square 3;;}]|
     let square x = x * x;;
   |
   \wcScript[type=tp/markdown]|## Use the function
 
 This cell uses the definition from the preceding cell.|
-  \wcScript[type=tp/ocaml,filename=example.ml,query=square 7;;]|
+  \wcScript[type=tp/ocaml,filename=example.ml,query={square 7;;}]|
   |
 }
 \end{document}
@@ -68,18 +68,18 @@ document.body.append(example);
   \wcScript[type=tp/markdown]|# A shared counter
 
 Run all cells, then rerun the last cell.|
-  \wcScript[type=tp/ocaml,query=!count;;]|let count = ref 0;;|
+  \wcScript[type=tp/ocaml,query={!count;;}]|let count = ref 0;;|
   \wcScript[type=tp/markdown]|## Increment
 
 Export HTML and repeat the same actions.|
-  \wcScript[type=tp/ocaml,query=incr count; !count;;]||
+  \wcScript[type=tp/ocaml,query={incr count; !count;;}]||
 }
 \end{document}
 
 % !tp-example Messages, errors and HTML export
 \documentclass{article}
 \begin{document}
-\wcTpOcamlNotebook[label=Messages and errors]{
+\wcTpOcamlNotebook[label={Messages and errors}]{
   \wcScript[type=tp/markdown]|
     # Messages and errors
 
@@ -94,7 +94,7 @@ Export HTML and repeat the same actions.|
     The exported cells use the same simple interpreter presentation and unified output.
     Internet access is required to load the components and their execution engines.
   |
-  \wcScript[type=tp/ocaml,query=run_cell_1 ();;]|
+  \wcScript[type=tp/ocaml,query={run\_cell\_1 ();;}]|
     let run_cell_1 () =
       print_endline "Message from the first cell.";
       ignore (Js_of_ocaml.Js.Unsafe.eval_string "console.log('JavaScript message.')");;
@@ -104,7 +104,7 @@ Export HTML and repeat the same actions.|
 
     Run the following cell separately to display its error.
   |
-  \wcScript[type=tp/ocaml,query=run_cell_2 ();;]|
+  \wcScript[type=tp/ocaml,query={run\_cell\_2 ();;}]|
     let run_cell_2 () = failwith "Intentional error from the second cell.";;
   |
 }
@@ -123,7 +123,7 @@ Export HTML and repeat the same actions.|
     Run again without editing: there is no new reload message.
     Export HTML and try changing 20 to 30. Clear the query: execution requires a nonempty query.
   |
-  \wcScript[type=tp/ocaml,filename=answer.ml,query=answer ();;]|
+  \wcScript[type=tp/ocaml,filename=answer.ml,query={answer ();;}]|
     let answer () = 10;;
   |
 }

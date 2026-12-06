@@ -162,16 +162,6 @@ Javascript API
 
 - To execute the current programming cell or render the current markup cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Programs and queries
-
-Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
-
-Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
-
-### Configuration
-
-The markup language menu includes LaTeX (`latex`), rendered by `tp-latex-viewer`. Inline LaTeX cells use `<script type="tp/latex">`; both document fragments and complete documents are supported. This option is also available in the specialized programming notebooks.
-
 ### Authoring
 
 The generic `<tp-notebook>` accepts JavaScript, Prolog, Python, SQL, and TypeScript cells in the same notebook and detects each language from its script type. Cells may come from direct `script` children, a JSON `src`, or a `repository` directory. Specialized notebook elements restrict code cells to their own language.
@@ -183,13 +173,25 @@ The exported HTML toolbar stays at the top of the window while scrolling. The cl
 
 Set `logo="logo-tp"` to display a logo in a borderless `tp-button` at the left of the exported HTML toolbar. Its height is fixed at `2em`, and its width preserves the logo’s proportions. The value is a TP icon name or an SVG URL. By default, the icon of this notebook type is displayed. Set `logo=""` to hide it.
 
-### Cell presentation and execution
+#### Programs and queries
+
+Set `query` on a programming script to prefill its interpreter prompt, or use a code cell's `query` property in a JSON notebook. Existing `query.*` and `*.query.*` files supply the prompt separately from the program. An empty query leaves the program unexecuted, including with Run all. Several source files in a cell are presented as one editable program; after editing this combined program, it is saved as a single source file.
+
+Run or Return reloads a changed program before evaluating its query; unchanged source retains the current session. Successful reloads display “> Program reloaded.”. Source errors prevent query execution. Reset all restores the initially loaded source and query. Definitions remain available to following executed cells of the same language; a source reload in a shared notebook session does not clear definitions belonging to other cells.
+
+#### Configuration
+
+The markup language menu includes LaTeX (`latex`), rendered by `tp-latex-viewer`. Inline LaTeX cells use `<script type="tp/latex">`; both document fragments and complete documents are supported. This option is also available in the specialized programming notebooks.
+
+#### Cell presentation and execution
 
 Programming cells use the corresponding interpreter in `mode="simple"`: the source editor, transcript and query field remain visible, without an interpreter header. Prolog retains its query buttons and Libraries dropdown so that Next solution, All solutions and Accept remain accessible; the other interpreters hide their query buttons. A nonempty query is required; a program alone is not executed. Press <kbd>Return</kbd> in the query field or <kbd>Shift</kbd>+<kbd>Return</kbd> in the cell to reload changed source and execute the query. Run all processes cells in document order. SQL retains its specialized viewer.
 
 The HTML export uses the same simple interpreters, mandatory queries and automatic source reloading. Edited source and query text are preserved when saving or exporting. Markup cells remain rendered document content.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-notebook`. Select **Code** to see or edit the program.
 
@@ -232,7 +234,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

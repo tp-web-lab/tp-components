@@ -97,11 +97,13 @@ Cards adapt their width and height to their content. Images and SVGs retain thei
 
 The default card back is the blue OpenDecks SVG. Use `back="blue"` or `back="red"` for the two bundled playing-card backs, or provide an image URL such as a `logo-tp-*` SVG. Use `mismatch-delay` to change the 1000 ms delay.
 
-### History
+#### History
 
 Undo and Redo revisit completed pair attempts without reshuffling the cards. They are unavailable during the unmatched-pair animation. Reset begins a new shuffled game and clears the recorded attempts.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-memory`. Select **Code** to see or edit the program.
 
@@ -144,7 +146,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

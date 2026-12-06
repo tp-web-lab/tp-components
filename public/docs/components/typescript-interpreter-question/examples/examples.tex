@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpTypescriptInterpreterQuestion[query=double(3),open,src=/docs/components/typescript-interpreter-question/examples/double.ts]{
+\wcTpTypescriptInterpreterQuestion[query={double(3)},open,src=/docs/components/typescript-interpreter-question/examples/double.ts]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -75,7 +75,7 @@ document.body.append(example);
 % !tp-example Passing solution
 \documentclass{article}
 \begin{document}
-\wcTpTypescriptInterpreterQuestion[query=double(3),open,src=/docs/components/typescript-interpreter-question/examples/double-solved.ts,test=/docs/components/typescript-interpreter-question/examples/double.test.ts]{
+\wcTpTypescriptInterpreterQuestion[query={double(3)},open,src=/docs/components/typescript-interpreter-question/examples/double-solved.ts,test=/docs/components/typescript-interpreter-question/examples/double.test.ts]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -87,7 +87,7 @@ document.body.append(example);
 % !tp-example Explicit Feedback file
 \documentclass{article}
 \begin{document}
-\wcTpTypescriptInterpreterQuestion[query=double(3),open]{
+\wcTpTypescriptInterpreterQuestion[query={double(3)},open]{
   \wcScript[type=tp/typescript]|
     function double(value: number): number {
     	return value + 1;

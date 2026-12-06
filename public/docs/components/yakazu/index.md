@@ -143,7 +143,9 @@ Use `<tp-yakazu>` as shown below.
 </tp-yakazu>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program creates a `tp-yakazu` element, adds the ordered list of rows from **Basic usage**, then displays it with `replaceChildren`. A `#` marks a black square and a digit followed by `!` is a starting clue. Select **Code** to see the program.
 
@@ -185,7 +187,7 @@ TypeScript
   :::
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

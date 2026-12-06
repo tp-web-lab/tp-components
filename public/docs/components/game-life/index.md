@@ -103,7 +103,9 @@ Start with `glider`, `blinker`, `toad`, `beacon`, or `gosper-gun`, or provide a 
 <tp-game-life preset="glider" label="Glider" cell-size="14"></tp-game-life>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-game-life`. Select **Code** to see or edit the program.
 
@@ -146,7 +148,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

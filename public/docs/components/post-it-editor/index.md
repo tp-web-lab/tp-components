@@ -79,16 +79,6 @@ Javascript API
 - To choose the focused language, press <kbd>Enter</kbd>/<kbd>Space</kbd> in the language menu.
 - To move focus between available annotation targets, press <kbd>Tab</kbd> during target selection.
 
-### Markup language
-
-Use `markup="html|markdown|asciidoc|restructuredtext|none"` to choose the language for new notes. The default, `none`, displays literal text. Unknown values also fall back to `none`. For example, `markup="markdown"` renders `**Important**` as bold text after saving.
-
-The header’s language icon opens a `tp-dropdown` containing the five languages, with a check beside the current choice. Choosing a language updates `markup` and the active draft; changing the attribute also updates the dropdown without discarding typed text. Each saved note retains its own language. Opening an older note restores that language; notes without stored language remain plain text. Rendering occurs on Save, while the editor always keeps the original source.
-
-### Mathematical formulas
-
-Choose Markdown in the language menu and write, for example, ``:tp-math:`x^2`{}``. After Save, the note renders the formula with MathJax. HTML notes can use `<tp-math value="x^2"></tp-math>`; add `displaystyle` for a centered block or `mode="asciimath"` for AsciiMath. Parser-generated LaTeX and AsciiMath placeholders are also rendered. Plain text (`markup="none"`) keeps the source literal.
-
 ### Authoring
 
 Set `for` to a CSS selector identifying the document container. Alternatively, call `setTarget(element)` after creating the editor. `page` provides a stable storage identifier; without it, the current URL without its fragment is used. The single-page and multi-page components use this editor automatically and switch its storage scope when navigating.
@@ -101,7 +91,19 @@ In the Attributes example, enter `#post-it-editor-example` in the `for` field to
 
 Notes are stored only in this browser's localStorage, not on a server. Clearing browser data removes them. The original source and chosen language are retained when editing. Existing annotations without a language remain plain text (`txt`). The editor uses the library's Markdown, AsciiDoc and reStructuredText parsers; HTML and parser output are sanitized before display. Scripts, event handlers, embedded frames and custom elements other than `tp-math` are not executed. Formula source URLs are not loaded. If conversion fails, the source remains visible with an error message.
 
-### From a programming language
+#### Markup language
+
+Use `markup="html|markdown|asciidoc|restructuredtext|none"` to choose the language for new notes. The default, `none`, displays literal text. Unknown values also fall back to `none`. For example, `markup="markdown"` renders `**Important**` as bold text after saving.
+
+The header’s language icon opens a `tp-dropdown` containing the five languages, with a check beside the current choice. Choosing a language updates `markup` and the active draft; changing the attribute also updates the dropdown without discarding typed text. Each saved note retains its own language. Opening an older note restores that language; notes without stored language remain plain text. Rendering occurs on Save, while the editor always keeps the original source.
+
+#### Mathematical formulas
+
+Choose Markdown in the language menu and write, for example, ``:tp-math:`x^2`{}``. After Save, the note renders the formula with MathJax. HTML notes can use `<tp-math value="x^2"></tp-math>`; add `displaystyle` for a centered block or `mode="asciimath"` for AsciiMath. Parser-generated LaTeX and AsciiMath placeholders are also rendered. Plain text (`markup="none"`) keeps the source literal.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-post-it-editor`. Select **Code** to see or edit the program.
 
@@ -144,7 +146,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

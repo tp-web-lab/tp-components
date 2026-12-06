@@ -128,3 +128,38 @@ it("scrolls the sidebar to the first result below the sticky search controls", (
 	field.dispatchEvent(new Event("input", { bubbles: true }));
 	expect(sidebar.scrollTop).toBe(618);
 });
+
+it("cycles through matching titles in both directions without following links", () => {
+	const { tree, controls } = fixture();
+	const field = controls.querySelector("tp-textfield")!;
+	const actions = controls.querySelector<HTMLElement>(
+		"[data-tp-sidebar-actions]",
+	)!;
+	const before = location.href;
+	const search = (value: string) => {
+		field.value = value;
+		field.dispatchEvent(new Event("input"));
+	};
+	search("e");
+	const rows = tree.querySelectorAll("[data-tp-sidebar-match]");
+	const check = (index: number) => {
+		expect(tree.querySelectorAll("[data-tp-sidebar-current]")).toHaveLength(1);
+		expect(tree.querySelector("[data-tp-sidebar-current]")).toBe(rows[index]);
+		expect(controls.querySelector("[role=status]")?.textContent).toBe(
+			`Result ${index + 1} of ${rows.length}`,
+		);
+	};
+	expect(actions.hidden).toBe(false);
+	check(0);
+	actions.querySelector<HTMLElement>("[name=arrow-up]")!.click();
+	check(rows.length - 1);
+	actions.querySelector<HTMLElement>("[name=arrow-down]")!.click();
+	check(0);
+	field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+	check(1);
+	search("elephant");
+	expect(actions.hidden).toBe(true);
+	search("");
+	expect(tree.querySelector("[data-tp-sidebar-current]")).toBeNull();
+	expect(location.href).toBe(before);
+});

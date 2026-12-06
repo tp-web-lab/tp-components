@@ -72,21 +72,23 @@ Javascript API
 
 - To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Output
+### Authoring
+
+#### Output
 
 Results, printed messages, JavaScript console calls (including `console.log`, warnings and errors), DOM event messages and asynchronous errors appear directly in the rendered output. There is no separate console.
 
-### Projects and sources
+#### Projects and sources
 
 Set `src` to a project JSON or `.ml` file, or `repository` to a project directory. Projects can contain `/index.html`, an OCaml entry file and a test file. Select the entry with the standard project controls. The viewer additionally accepts inline `<script type="tp/ocaml" filename="main.ml">` content.
 
 Use the native `#use "helpers.ml";;` directive to evaluate a project file in the current session, or `#mod_use "helpers.ml";;` to load it as a module. Project files are registered in the virtual filesystem before execution.
 
-### Tests
+#### Tests
 
 Use **Test** to execute an isolated Alcotest suite. The corresponding question component uses the same runner on submission.
 
-### OCaml execution
+#### OCaml execution
 
 The engine is an OCaml 5.5.2 toplevel compiled with [Js_of_ocaml 6.5.0](https://ocsigen.org/js_of_ocaml/). The runtime and standard library are distributed with tp-components and loaded on demand; a CDN is not required. Sessions are independent, except for cells in the same notebook. When rebundling the library into an application, copy the distributed `runtimes/ocaml` directory into the application’s public assets at the deployment root. Keep its license and source files alongside the runtime.
 
@@ -94,13 +96,15 @@ Expressions display their value and inferred type. `print_endline` and `Printf.p
 
 Browser bindings are available through `Js_of_ocaml`. Use `Tp_dom.document ()` and `Tp_dom.window ()` to access the containing interpreter page or the active project/cell preview. Standard OCaml calls such as `Dom.appendChild` and `Dom_html.addEventListener` work without preprocessing. PPX syntax such as `##` is not enabled. This browser runtime does not install arbitrary opam packages or provide operating-system processes. Run trusted code: browser bindings can modify the page, and a synchronous infinite loop can block it.
 
-### Alcotest tests
+#### Alcotest tests
 
 Tests use [Alcotest 1.10.2](https://github.com/mirage/alcotest), compiled with Js_of_ocaml and loaded only for **Test**. Set the project's `test` path to a `.test.ml` file. The isolated session loads the entry first, then the tests. Define cases with `Alcotest.test_case`, use its typed `check` functions and `check_raises`, and call `Alcotest.run "Suite" groups`.
 
 TP wraps the real Alcotest runner to prevent process exit and report each case in the shared table: suite, test, status and failure details. `Alcotest.skip ()` marks a case as skipped. Empty suites and unhandled errors are failures. Engine output is available in a closed disclosure below the table. The browser wrapper supports the two positional arguments of `run`; command-line options, native system operations and asynchronous Lwt/Async suites are outside this integration. Existing `test_equal`/`test_assert` examples remain supported for compatibility.
 
-### Programmatic toolbar actions
+### Programming
+
+#### Programmatic toolbar actions
 
 Toolbar and menu actions are also available as named methods. The API tab includes methods inherited from the shared playground.
 
@@ -118,7 +122,7 @@ Toolbar and menu actions are also available as named methods. The API tab includ
 
 File choosers may require a user gesture. Await asynchronous methods to wait for completion. Browser memory stores one project per playground language.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-ocaml-playground`. Select **Code** to see or edit the program.
 
@@ -161,7 +165,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

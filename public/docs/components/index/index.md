@@ -77,10 +77,6 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Reference scope
-
-See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
-
 ### Authoring
 
 Define a term with `ref` and its displayed `title`. Use `sort-key` for an alternative sorting key, and `parent` to identify a parent entry. Descriptive HTML is optional: it is hidden here and available from a visible reference's tooltip.
@@ -93,11 +89,17 @@ For multiple cross-references, `see` and `see-also` also accept a JSON array of 
 
 Use the same `index="people"` on definitions, references and the list to select a named index. The default name is `default`. References and lists use the nearest reference scope, rendered markup document, article or main. Duplicate entry identifiers use the first definition in a group; missing parents and cyclic parent chains are displayed at the root. Unresolved references remain disabled, and missing see targets are omitted. Edits to attributes, definitions and references update the list automatically.
 
-### Markup conversion
+#### Reference scope
+
+See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
+
+#### Markup conversion
 
 The converter maps index occurrences to native imakeidx commands: makeindex, index and printindex. Visible reference labels and rich descriptions require additional TP wc commands because imakeidx does not describe interactive references or HTML definitions. Silent occurrences remain native index commands. Independent reference scopes use TP commands instead of merging their document-local indexes. Markdown, AsciiDoc and reStructuredText use their TP custom-element notation. No raw HTML is needed. The imakeidx subset limits entries to three levels and plain sorting/display terms; invalid native terms or cyclic parents cannot be exported as imakeidx.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-index`. Select **Code** to see or edit the program.
 
@@ -140,7 +142,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -188,15 +190,15 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 
+#### See also
+
+- [`<tp-listof>`](#/components/listof/index.md) : Builds the alphabetical index with links to occurrences.
+- [`<tp-ref>`](#/components/ref/index.md) : Marks visible or silent occurrences of this entry.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-listof>`](#/components/listof/index.md) : Builds the alphabetical index with links to occurrences.
-- [`<tp-ref>`](#/components/ref/index.md) : Marks visible or silent occurrences of this entry.
 <!-- tp-docgen:dependencies:end -->

@@ -79,23 +79,21 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 This component has no dedicated keyboard shortcuts.
 
-### Recording and navigation
+### Authoring
+
+#### Recording and navigation
 
 Record execution runs the program in an isolated Worker using the real OCaml compiler and Js_of_ocaml runtime. Next and Previous move between visible states; the Source panel highlights the original subexpression. Consecutive unchanged source/state snapshots are grouped. Global bindings, local variables, call frames, output and shared objects use the common tracer visualizer.
 
 Save trace saves the complete JSON recording; Load trace and `trace` replay it without executing OCaml. Edit source opens the initially hidden editor. Stop recording terminates the Worker.
 
-### Supported code and limits
+#### Supported code and limits
 
 The initial recorder supports synchronous expressions, let bindings, recursive functions, anonymous functions, conditionals, loops, pattern matching, lists, tuples, arrays, references and exceptions. Arrays and references retain their identity through mutations. Record and variant values are displayed as generic tagged blocks; their original field or constructor names are not yet reconstructed. Values with unresolved polymorphic types use their runtime representation.
 
 Modules, classes, local modules, local exceptions, effect handlers, extensions and toplevel directives are rejected explicitly. DOM access and asynchronous callbacks are outside this isolated recording environment. Instrumentation adds observation calls, so it does not preserve tail-call optimization or provide performance measurements. Source is limited to 20,000 characters and recording to 1,000 internal events before grouping, with the common Worker timeout.
 
-### JavaScript API
-
-`refresh()` reloads the declared source or trace. `record()` starts recording; `stop()` terminates it. `goTo(index)` selects a zero-based step, `toggleSource()` shows or hides the editor, `getCode()` returns the recording as a JSON string and `saveAs()` saves it. Wait for recording to finish before reading the complete JSON.
-
-### Semantic navigation
+#### Semantic navigation
 
 **Step over** skips the internal steps of an invocation. On a Call step, it advances past that call; before a call, it stays in the current invocation until the called function returns. **Step out** advances until the current invocation returns to its caller. Recursive calls are identified separately, even when their names are identical. Retained closure environments are not active calls. A jump stops at an exception or recording-limit notification rather than silently hiding it.
 
@@ -107,7 +105,7 @@ Saved recordings with a query contain `source`, `query` and their combined `code
 
 The corresponding public methods are `stepOver()`, `stepOut()` and `startQuery()`. They perform the same actions as the buttons and leave the recording unchanged.
 
-### Expression values
+#### Expression values
 
 After an observed expression finishes, Source highlights its original text and shows its **Expression value** below. Temporary objects remain inspectable through the same reference links as variables. Values are recorded once from the real evaluation: operands, calls and side effects are not repeated, and short-circuit branches stay unevaluated.
 
@@ -115,7 +113,13 @@ Previous revisits intermediate values. Save trace and Load trace retain them wit
 
 The recorder uses the typed result supplied by the OCaml evaluator. Follow the engine order shown in the trace, rather than assuming left-to-right evaluation: in the constant-expression example the arithmetic results are 3, 9, 8, 8, 16, 48 and 57.
 
-### From a programming language
+### Programming
+
+#### JavaScript API
+
+`refresh()` reloads the declared source or trace. `record()` starts recording; `stop()` terminates it. `goTo(index)` selects a zero-based step, `toggleSource()` shows or hides the editor, `getCode()` returns the recording as a JSON string and `saveAs()` saves it. Wait for recording to finish before reading the complete JSON.
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-ocaml-tracer`. Select **Code** to see or edit the program.
 
@@ -158,7 +162,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -1,4 +1,4 @@
-/** Refresh the documentation cover inventory without executing test cases.
+/** Refresh the documentation cover and API README inventory without executing test cases.
  * Components: documented component pages with API metadata.
  * Examples: distinct selectable HTML examples (language variants counted once).
  * Tests: cases collected by the normal Vitest configuration, not passing results.
@@ -42,10 +42,19 @@ if (!check) {
  const value = type => parts.find(part => part.type === type).value;
  updated = updated.replace(datePattern, `Update ${value('year')}/${value('month')}/${value('day')}`);
 }
-if (check && (updated !== original || original.includes('Update yyyy/mm/dd'))) {
- console.error('Cover badges are outdated. Run pnpm docs:sync-cover.');
+const readmePath = join(root, 'README.md');
+const readme = readFileSync(readmePath, 'utf8');
+let updatedReadme = readme;
+for (const [label, count] of Object.entries({'web components': components.length, 'selectable examples': examples, 'test cases': tests})) {
+ const pattern = new RegExp(`\\*\\*[\\d,]+ ${label}\\*\\*`, 'g');
+ if ([...updatedReadme.matchAll(pattern)].length !== 1) throw new Error(`Expected one README inventory count for ${label}`);
+ updatedReadme = updatedReadme.replace(pattern, `**${count.toLocaleString('en-US')} ${label}**`);
+}
+if (check && (updatedReadme !== readme || updated !== original || original.includes('Update yyyy/mm/dd'))) {
+ console.error('Cover or API README counts are outdated. Run pnpm docs:sync-cover.');
  process.exitCode = 1;
 } else {
+ if (!check && updatedReadme !== readme) writeFileSync(readmePath, updatedReadme);
  if (!check && updated !== original) writeFileSync(path, updated);
- console.log(`${check ? 'Checked' : 'Updated'} cover: ${components.length} components, ${examples} examples, ${tests} collected tests; ${updated.match(/^Update .*$/m)[0]}.`);
+ console.log(`${check ? 'Checked' : 'Updated'} cover and API README: ${components.length} components, ${examples} examples, ${tests} collected tests; ${updated.match(/^Update .*$/m)[0]}.`);
 }

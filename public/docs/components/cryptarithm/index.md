@@ -81,7 +81,9 @@ Set `equation` to an addition written with letters and `solution` to the matchin
 </tp-cryptarithm>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-cryptarithm`. Select **Code** to see or edit the program.
 
@@ -124,7 +126,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

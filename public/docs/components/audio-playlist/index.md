@@ -115,7 +115,9 @@ Changing `random` keeps the current track: enabling it puts that track first and
 
 Playback never starts merely because the component is loaded. Browser restrictions and network errors are reported in the status area; a failed track is not silently skipped. Select another track or use the Resume control to retry.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-audio-playlist`. Select **Code** to see or edit the program.
 
@@ -158,7 +160,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

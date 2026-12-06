@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpSchemeInterpreterQuestion[query=(double 3),open,src=/docs/components/scheme-interpreter-question/examples/double.scm]{
+\wcTpSchemeInterpreterQuestion[query={(double 3)},open,src=/docs/components/scheme-interpreter-question/examples/double.scm]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -75,7 +75,7 @@ document.body.append(example);
 % !tp-example Passing solution
 \documentclass{article}
 \begin{document}
-\wcTpSchemeInterpreterQuestion[query=(double 3),open,src=/docs/components/scheme-interpreter-question/examples/double-solved.scm,test=/docs/components/scheme-interpreter-question/examples/double.test.scm]{
+\wcTpSchemeInterpreterQuestion[query={(double 3)},open,src=/docs/components/scheme-interpreter-question/examples/double-solved.scm,test=/docs/components/scheme-interpreter-question/examples/double.test.scm]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -87,7 +87,7 @@ document.body.append(example);
 % !tp-example Explicit Feedback file
 \documentclass{article}
 \begin{document}
-\wcTpSchemeInterpreterQuestion[query=(double 3),open]{
+\wcTpSchemeInterpreterQuestion[query={(double 3)},open]{
   \wcScript[type=tp/scheme]|
     (define (double x) (+ x 1))
   |

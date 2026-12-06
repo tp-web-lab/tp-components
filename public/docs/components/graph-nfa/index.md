@@ -102,7 +102,9 @@ Use `<tp-graph-nfa>` as shown below.
 <tp-graph-nfa id="nfa-regex-example" grid grid-size="20"></tp-graph-nfa>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-nfa`. Select **Code** to see or edit the program.
 
@@ -145,7 +147,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

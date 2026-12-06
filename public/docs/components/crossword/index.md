@@ -171,7 +171,9 @@ Use `<tp-crossword>` as shown below.
 </tp-crossword>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-crossword`. Select **Code** to see or edit the program.
 
@@ -214,7 +216,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

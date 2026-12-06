@@ -99,7 +99,9 @@ Javascript API
 - To undo a move, press <kbd>Mod</kbd>+<kbd>Z</kbd> on a cell.
 - To redo a move, press <kbd>Mod</kbd>+<kbd>Y</kbd>/<kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> on a cell.
 
-### Puzzle notation
+### Authoring
+
+#### Puzzle notation
 
 Separate cells with whitespace and rows with newlines. All rows must have the same width. Grids can range from 3 × 3 to 30 × 30 cells, including clue cells.
 
@@ -114,7 +116,7 @@ For example, `23/0` gives a downward sum of 23, `0/16` gives an across sum of 16
 
 Each white cell must belong to an across run and a down run. Each run contains 2 to 9 digits, from 1 to 9 without repetition, summing to its clue. Invalid shapes, missing clues, impossible sums and contradictory fixed digits display an error.
 
-### Rules and assistance
+#### Rules and assistance
 
 Fill every white cell so both crossing sums are correct. Notes are pencil marks and do not count as entered digits. Check highlights all cells in a run whose entered digits cannot be completed to the required sum without repetition; it does not compare the grid against a hidden answer.
 
@@ -122,17 +124,19 @@ Reveal cell fills the selected editable cell, or the first empty cell when none 
 
 Undo and Redo include notes, reveal actions and Reset. Reset restores the original fixed digits and removes all notes. Changing `puzzle` starts a new game and clears its history. Removing that attribute restores the initial list, if one was supplied.
 
-### JavaScript and events
+#### Example source
+
+The introductory puzzle is transcribed from the grid illustrated in [Wikipedia's Kakuro article](https://fr.wikipedia.org/wiki/Kakuro). The [original diagram](https://commons.wikimedia.org/wiki/File:Kakuro_black_box.svg) and [solution](https://commons.wikimedia.org/wiki/File:Kakuro_black_box_solution.svg) are by Octahedron80, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This interactive transcription preserves the clues and changes the presentation. The transcribed example data is distributed under the same license.
+
+### Programming
+
+#### JavaScript and events
 
 Assign `element.puzzle` to replace the puzzle. Listen for `tp-kakuro-change` after edits and history actions, and `tp-kakuro-complete` when a move completes the grid. Their `detail` contains `values` (a row-by-row array, with zero for empty and blocked cells) and `complete`. Events bubble; editing the event data does not change the game.
 
 Set `--tp-kakuro-cell-size` to adjust the maximum square width (3rem by default). The grid shrinks to fit its container and the controls wrap. Colors follow the inherited TP brand and theme.
 
-### Example source
-
-The introductory puzzle is transcribed from the grid illustrated in [Wikipedia's Kakuro article](https://fr.wikipedia.org/wiki/Kakuro). The [original diagram](https://commons.wikimedia.org/wiki/File:Kakuro_black_box.svg) and [solution](https://commons.wikimedia.org/wiki/File:Kakuro_black_box_solution.svg) are by Octahedron80, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This interactive transcription preserves the clues and changes the presentation. The transcribed example data is distributed under the same license.
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-kakuro`. Select **Code** to see or edit the program.
 
@@ -175,7 +179,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -278,15 +282,15 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
+#### See also
+
+- [`<tp-crossword>`](#/components/crossword/index.md) : A word-based across and down puzzle.
+- [`<tp-sudoku>`](#/components/sudoku/index.md) : Another numeric grid puzzle with pencil marks.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-crossword>`](#/components/crossword/index.md) : A word-based across and down puzzle.
-- [`<tp-sudoku>`](#/components/sudoku/index.md) : Another numeric grid puzzle with pencil marks.
 <!-- tp-docgen:dependencies:end -->

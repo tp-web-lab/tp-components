@@ -2,16 +2,16 @@
 \documentclass{article}
 \begin{document}
 \wcDiv[data-tp-reference-scope]{
-  A \wcTpRef*[href=!matrix]{matrix} represents a linear map.
+  A \wcTpRef*[href={!matrix}]{matrix} represents a linear map.
 
-  A square matrix\wcTpRef*[href=!square,silent]{} has equal dimensions.
+  A square matrix\wcTpRef*[href={!square},silent]{} has equal dimensions.
 
   \wcTpIndex[ref=matrix,title=Matrix]{
     A rectangular array of numbers.
 
   }
-  \wcTpIndex[ref=square,title=Square matrix,parent=matrix]{}
-  \wcTpListof[selector=tp-index,title=Subject index]{}
+  \wcTpIndex[ref=square,title={Square matrix},parent=matrix]{}
+  \wcTpListof[selector=tp-index,title={Subject index}]{}
 }
 \end{document}
 
@@ -83,14 +83,14 @@ document.body.append(example);
 \documentclass{article}
 \begin{document}
 \wcDiv[data-tp-reference-scope]{
-  \wcTpRef*[href=!matrix]{Matrices} and \wcTpRef*[href=!vector]{vectors} are useful in algebra.
+  \wcTpRef*[href={!matrix}]{Matrices} and \wcTpRef*[href={!vector}]{vectors} are useful in algebra.
 
-  \wcTpRef*[href=!euler,index=people]{Leonhard Euler} studied matrices.
+  \wcTpRef*[href={!euler},index=people]{Leonhard Euler} studied matrices.
 
   \wcTpIndex[ref=matrix,title=Matrix]{}
   \wcTpIndex[ref=vector,title=Vector,see-also=matrix]{}
   \wcTpIndex[ref=array,title=Array,see=matrix]{}
-  \wcTpIndex[ref=euler,index=people,title=Leonhard Euler,sort-key=Euler]{
+  \wcTpIndex[ref=euler,index=people,title={Leonhard Euler},sort-key=Euler]{
     Mathematician.
 
   }

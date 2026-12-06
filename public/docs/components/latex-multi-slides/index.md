@@ -79,17 +79,23 @@ Javascript API
 - To select the first slide, press <kbd>Home</kbd> on the slide slider.
 - To select the last slide, press <kbd>End</kbd> on the slide slider.
 
-### LaTeX documents
+### Authoring
+
+```html
+<tp-latex-multi-slides repository="/slides"></tp-latex-multi-slides>
+```
+
+#### LaTeX documents
 
 Set `repository` to the directory containing your `.tex` documents. `cover.tex` is the first page; `sidebar.tex` supplies the ordered navigation links. Declare `\usepackage{hyperref}` at the start of the source, then use native lists and `\href{chapter.tex}{Chapter title}` for links between documents. Each linked file supplies one slide.
 
 The rendering uses `tp-latex`; this component does not compile a Beamer document. Mathematical content and supported packages follow the same rules as `tp-latex`.
 
-### Configuration
+#### Configuration
 
 The presentation always includes a horizontal **Manual / Timing / Narration / Note** menu, including in fullscreen. The selected mode follows the `auto` attribute: Manual removes it, Timing sets `auto="timing"`, and Narration sets `auto="notes"`. The URL parameter `mode=manual`, `mode=timing` or `mode=notes` restores the selected mode on loading; changing it through the menu updates this parameter without reloading. Other URL parameters and the slide route are preserved. Automatic playback still starts with Play. Note toggles only the current slide's `tp-slide-note` and is disabled when that slide has no note. Notes remain hidden until opened.
 
-### Automatic playback
+#### Automatic playback
 
 Leave `auto` absent for ordinary manual navigation. `auto="notes"` and `auto="timing"` add Play/Pause and Stop buttons. Playback starts only after Play; enabling the attribute alone does not start sound or a clock. These attributes and the `playAuto()`, `pauseAuto()`, `stopAuto()` methods are inherited by all markup variants.
 
@@ -114,13 +120,7 @@ A slide declares its own notes, for example in HTML:
 
 Use the equivalent native component syntax in Markdown, LaTeX and reStructuredText; the examples below supply each format.
 
-### Authoring
-
-```html
-<tp-latex-multi-slides repository="/slides"></tp-latex-multi-slides>
-```
-
-### Shared document attributes
+#### Shared document attributes
 
 This component accepts the same attributes as [`tp-latex-multi-pages`](../latex-multi-pages/index.md): `repository`, `toolbar`, `menu`, `label`, `git`, `langs`, `logo`, `logo-href`, `brand` and `theme`. They are also available in the Component viewer's Attributes tab and Demo controls. `brand` and `theme` retain their legacy behavior; use the toolbar controls to change the appearance.
 
@@ -128,7 +128,9 @@ The toolbar logo uses a borderless `tp-button`, with a fixed height of `2em` and
 
 The additional `auto` and `timing` attributes configure automatic slide playback.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-latex-multi-slides`. Select **Code** to see or edit the program.
 
@@ -171,7 +173,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

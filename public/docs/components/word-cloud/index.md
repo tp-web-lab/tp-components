@@ -98,11 +98,13 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Ranked words
+### Authoring
+
+#### Ranked words
 
 Supply an ordered list directly inside the component. Separate words or phrases with commas. All words in the same item share one size; subsequent items have progressively smaller sizes. Empty comma-separated entries produce no words. Empty list items still count as size ranks: insert an empty item before a group to make that group and all following groups smaller; remove it to make them larger. A blank source line alone is not an item: use `<li></li>` in HTML or an empty list marker in native markup. Changing the list or any attribute redraws the cloud automatically.
 
-### Icons and images
+#### Icons and images
 
 Place a `tp-icon` inside a list item to use it as a cloud item, for example `<li><tp-icon name="logo-tp" aria-label="tp logo"></tp-icon>, quizzes, viewers</li>`. Each icon is independent of neighboring words and uses its group's size and the cloud rotation. Empty items still consume a size rank. Supply an accessible label for meaningful icons.
 
@@ -110,7 +112,7 @@ Place an image in the same ranked list with `<li><img src="diagram.png" alt="Dia
 
 Icons reuse `tp-icon` inside an SVG `foreignObject`, including its asynchronous source loading and fallback. The cloud controls their size and rotation; icon `size`, `scale`, `rotate` and `spin` settings are not used. Explicit icon colors are preserved; otherwise icons inherit the word palette. Export consumers must support SVG `foreignObject` and custom elements.
 
-### Appearance
+#### Appearance
 
 - `shape`: `circle` (default), `triangle`, `square`, `pentagon`, `hexagon`, `cloud`, `heart` or `puzzle`. Only English names are supported.
 - `color`: a built-in brand palette such as `teal`, `blue` or `purple`; default: `glaz` (the default brand). Words alternate among palette levels 500, 600, 700 and 800.
@@ -120,7 +122,9 @@ Icons reuse `tp-icon` inside an SVG `foreignObject`, including its asynchronous 
 
 Invalid values use their defaults; finite numeric values are clamped to the documented ranges. The silhouette constrains the complete bounds of each word, icon and image, including the concave edges of the cloud, heart and puzzle piece. Placement is deterministic and avoids overlaps. Short lists may not fill the silhouette. The SVG adapts to the available width. The original list remains available to screen readers. Above 500 words, or if placement cannot complete, the original list is displayed instead.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-word-cloud`. Select **Code** to see or edit the program.
 
@@ -163,7 +167,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

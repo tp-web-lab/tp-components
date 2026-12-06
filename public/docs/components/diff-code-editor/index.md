@@ -141,11 +141,15 @@ Javascript API
 - To select all text, press <kbd>Mod</kbd>+<kbd>A</kbd> in the focused pane.
 - To copy the selected source, press <kbd>Mod</kbd>+<kbd>C</kbd> in the focused pane.
 
-### Height and shared scrolling
+### Authoring
+
+#### Height and shared scrolling
 
 Set `style="--tp-diff-code-editor-max-height:65vh"` on the component to limit the comparison viewport. Both sources share its vertical scrollbar, so corresponding lines remain aligned, including around additions and deletions. The common comparison toolbar stays above the viewport. Without this CSS property, the editor grows with its content.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-diff-code-editor`. Select **Code** to see or edit the program.
 
@@ -188,7 +192,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -276,6 +280,10 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
+#### See also
+
+- [`<tp-code-editor>`](#/components/code-editor/index.md) : Edits a single source document.
+
 ### External
 
 <!--
@@ -289,8 +297,4 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [CodeMirror](https://codemirror.net/) : Code editing and language support.
 - [Lezer](https://lezer.codemirror.net/) : Syntax tree highlighting.
-
-### See also
-
-- [`<tp-code-editor>`](#/components/code-editor/index.md) : Edits a single source document.
 <!-- tp-docgen:dependencies:end -->

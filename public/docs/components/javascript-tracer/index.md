@@ -81,7 +81,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 This component has no dedicated keyboard shortcuts.
 
-### Expression-level stepping
+### Authoring
+
+#### Expression-level stepping
 
 The Source panel highlights the evaluated subexpression, including expressions sharing a line. Next and Previous skip consecutive snapshots when the highlighted source, variables, call stack, objects and output are unchanged. Calls, mutations, results and errors remain visible; errors and the execution limit are never merged away.
 
@@ -89,7 +91,7 @@ Expression values are recorded without evaluating them twice. Short-circuit bran
 
 Saved traces retain these positions and grouped-step counts. Loading a trace applies the same grouping without running the program again. Older recordings without expression positions keep line highlighting. The recording limit counts internal events, before grouping.
 
-### Recording and navigation
+#### Recording and navigation
 
 Record execution runs the current editor source in a fresh Worker. Statement and expression events follow the evaluation order; function calls, returns and exceptions have separate events. Source and Output share the first column. Variables and Call stack are stacked in the second column; Objects occupy the third.
 
@@ -99,7 +101,7 @@ Each array or object has a stable identifier during a recording. Shared referenc
 
 Edit source opens the initially hidden editor. The toolbar shows the source filename; `filename` overrides it. First, Previous, Next and Last browse snapshots without executing the program again. Stop recording terminates the Worker.
 
-### Functions, classes and closures
+#### Functions, classes and closures
 
 Calls show parameters, local variables, `this` when applicable and return values. Class instances show their own enumerable attributes. Two variables referencing one instance point to one object box. Property getters are not evaluated merely to draw a snapshot.
 
@@ -109,21 +111,17 @@ Functions retain their lexical environment. The Independent closures example sho
 
 A single base class is displayed as `super: Counter`; click the class name to scroll to its object box. Hovering or focusing the link highlights that box. Multiple Python bases are listed under `Bases`. If a saved trace omits the base class, or contains several classes with the same name, its name remains plain text rather than linking to an uncertain target.
 
-### Exceptions
+#### Exceptions
 
 An exception event displays its type and message in the danger color. A `catch` handler can continue execution, including a `finally` block. An uncaught exception ends the recording; its earlier steps remain available for inspection.
 
-### Saving and reloading
+#### Saving and reloading
 
 Save trace opens the common Save as interface and saves the entire recording, including its original source. Load trace or the `trace` attribute replays JSON without creating an execution Worker. Unexecuted editor changes do not replace the recorded source.
 
 The JSON contains `version: 1`, `language: "javascript"`, `code` and `trace`. Python recordings belong in `tp-python-tracer`; incompatible or invalid files leave the current recording available. [Download the sample recording](examples/nested-arrays.trace.json).
 
-### JavaScript API
-
-`refresh()` reloads source or trace. `record()` records the current editor contents; `stop()` terminates recording. `toggleSource()` shows or hides the editor. `goTo(index)` selects a zero-based step. `getCode()` returns the complete recording as a JSON string, and `saveAs()` saves it. Wait for recording to finish before retrieving its complete JSON.
-
-### Supported scope and limits
+#### Supported scope and limits
 
 The recorder instruments synchronous scripts with the TypeScript syntax parser and runs them in the browser's JavaScript engine. Scripts run in strict mode. It supports declarations, ordinary functions and arrow functions, branches, loops, recursion, plain objects, arrays, public classes, closures and exceptions. Built-in operations execute normally, but their internal implementation is not stepped through. Console messages appear in Output.
 
@@ -133,7 +131,7 @@ Object inspection shows own enumerable properties; accessors are marked without 
 
 Limits are 20,000 source characters, 1,000 events plus a final limit notification, 300 objects per snapshot and 200 entries per object or array. Oversized collections are truncated in the diagram. Execution times out after 10 seconds; loading source or JSON after 30 seconds. Imported JSON is limited to 10 MB. Recordings can be saved and replayed without loading the JavaScript recorder.
 
-### Semantic navigation
+#### Semantic navigation
 
 **Step over** skips the internal steps of an invocation. On a Call step, it advances past that call; before a call, it stays in the current invocation until the called function returns. **Step out** advances until the current invocation returns to its caller. Recursive calls are identified separately, even when their names are identical. Retained closure environments are not active calls. A jump stops at an exception or recording-limit notification rather than silently hiding it.
 
@@ -145,7 +143,7 @@ Saved recordings with a query contain `source`, `query` and their combined `code
 
 The corresponding public methods are `stepOver()`, `stepOut()` and `startQuery()`. They perform the same actions as the buttons and leave the recording unchanged.
 
-### Expression values
+#### Expression values
 
 After an observed expression finishes, Source highlights its original text and shows its **Expression value** below. Temporary objects remain inspectable through the same reference links as variables. Values are recorded once from the real evaluation: operands, calls and side effects are not repeated, and short-circuit branches stay unevaluated.
 
@@ -153,7 +151,13 @@ Previous revisits intermediate values. Save trace and Load trace retain them wit
 
 Arithmetic, comparisons, logical and conditional expressions, updates and synchronous calls expose their results. Optional-chain results do not have a separate expression-value step.
 
-### From a programming language
+### Programming
+
+#### JavaScript API
+
+`refresh()` reloads source or trace. `record()` records the current editor contents; `stop()` terminates recording. `toggleSource()` shows or hides the editor. `goTo(index)` selects a zero-based step. `getCode()` returns the complete recording as a JSON string, and `saveAs()` saves it. Wait for recording to finish before retrieving its complete JSON.
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-javascript-tracer`. Select **Code** to see or edit the program.
 
@@ -196,7 +200,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

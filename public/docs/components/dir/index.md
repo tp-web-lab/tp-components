@@ -93,7 +93,9 @@ Use `anchor` to target a specific element:
 <tp-dir anchor="#direction-preview"></tp-dir>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-dir`. Select **Code** to see or edit the program.
 
@@ -136,7 +138,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

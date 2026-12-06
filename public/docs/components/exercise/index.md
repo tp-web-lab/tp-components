@@ -140,7 +140,9 @@ Set `timing="00:05:00"` for a five-minute limit. As with questions, hours use tw
 
 The exercise timer controls access to the whole activity. A verified correct answer gives access to that question’s solution immediately, including when the question has its own timer. All other questions keep their solutions locked until the exercise expires and Continue is selected. This shared restriction adds no timer to question headers. For nested exercises or questions with their own timer, all applicable deadlines must be released unless that question has a verified correct answer. Countdowns continue. Questions retain their optional timers; omit individual question timers when only a shared deadline is wanted. Removing and reconnecting the exercise starts a new waiting session.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-exercise`. Select **Code** to see or edit the program.
 
@@ -183,7 +185,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

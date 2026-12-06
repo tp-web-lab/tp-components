@@ -125,7 +125,9 @@ Use `top` or `bottom` with a horizontal toolbar, and `start` or `end` with a ver
 </tp-toolbar>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-toolbar`. Select **Code** to see or edit the program.
 
@@ -168,7 +170,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

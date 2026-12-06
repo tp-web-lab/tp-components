@@ -118,7 +118,9 @@ Javascript API
 - To request navigation after the document when the caret is at the end, press <kbd>ArrowDown</kbd>/<kbd>Delete</kbd>.
 - To close the open code comment tooltip, press <kbd>Escape</kbd>.
 
-### Line numbering and additional languages
+### Authoring
+
+#### Line numbering and additional languages
 
 Add `line-numbers` to show the gutter. Set `line-number-start="100"` to display
 100, 101, 102, and so on. Its default is 1; invalid, fractional or nonpositive
@@ -144,11 +146,13 @@ extensions are accepted as language identifiers. Additional file types such as
 remain available. An unknown language remains plain text; the component does
 not download arbitrary grammar URLs. Syntax highlighting does not execute code.
 
-### Saving the source
+#### Saving the source
 
 Save As suggests a filename and extension based on `src` or the detected language. When available, the filename appears after the toolbar’s language badge. Save As is also the first command in the keyboard menu. With the editor focused, press <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>Cmd</kbd>+<kbd>S</kbd> on macOS), including when the toolbar is hidden or the source is read-only. Browsers without a native save dialog prompt for a filename before downloading.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-code-editor`. Select **Code** to see or edit the program.
 
@@ -191,7 +195,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

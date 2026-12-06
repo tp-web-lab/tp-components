@@ -1,14 +1,14 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-prolog-interpreter-question query="double(3, Result)." open="" src="/docs/components/prolog-interpreter-question/examples/double.pl">
-  <dl>
-    <dt>Title</dt><dd>Double a number</dd>
-    <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
-    <dt>Feedback</dt><dd>/docs/components/prolog-interpreter-question/examples/double.test.pl</dd>
-    <dt>Solution</dt><dd>Use Result is Value * 2.</dd>
-  </dl>
-</tp-prolog-interpreter-question>|
+\wcTpPrologInterpreterQuestion[query={double(3, Result).},open,src=/docs/components/prolog-interpreter-question/examples/double.pl]{
+  \begin{description}
+    \item[{Title}] Double a number
+    \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
+    \item[{Feedback}] /docs/components/prolog-interpreter-question/examples/double.test.pl
+    \item[{Solution}] Use Result is Value * 2.
+  \end{description}
+}
 \end{document}
 
 % !tp-example Javascript API
@@ -75,27 +75,27 @@ document.body.append(example);
 % !tp-example Passing solution
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-prolog-interpreter-question query="double(3, Result)." open="" src="/docs/components/prolog-interpreter-question/examples/double-solved.pl" test="/docs/components/prolog-interpreter-question/examples/double.test.pl">
-  <dl>
-    <dt>Title</dt><dd>Double a number</dd>
-    <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
-    <dt>Solution</dt><dd>Use Result is Value * 2.</dd>
-  </dl>
-</tp-prolog-interpreter-question>|
+\wcTpPrologInterpreterQuestion[query={double(3, Result).},open,src=/docs/components/prolog-interpreter-question/examples/double-solved.pl,test=/docs/components/prolog-interpreter-question/examples/double.test.pl]{
+  \begin{description}
+    \item[{Title}] Double a number
+    \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
+    \item[{Solution}] Use Result is Value * 2.
+  \end{description}
+}
 \end{document}
 
 % !tp-example Explicit Feedback file
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-prolog-interpreter-question query="double(3, Result)." open="">
-  <script type="tp/prolog">
+\wcTpPrologInterpreterQuestion[query={double(3, Result).},open]{
+  \wcScript[type=tp/prolog]|
     double(Value, Result) :- Result is Value + 1.
-  </script>
-  <dl>
-    <dt>Title</dt><dd>Double a number</dd>
-    <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
-    <dt>Feedback</dt><dd>/docs/components/prolog-interpreter-question/examples/double.test.pl</dd>
-    <dt>Solution</dt><dd>Use Result is Value * 2.</dd>
-  </dl>
-</tp-prolog-interpreter-question>|
+  |
+  \begin{description}
+    \item[{Title}] Double a number
+    \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
+    \item[{Feedback}] /docs/components/prolog-interpreter-question/examples/double.test.pl
+    \item[{Solution}] Use Result is Value * 2.
+  \end{description}
+}
 \end{document}

@@ -10,7 +10,7 @@
     {
       "path": "/main.pl",
       "language": "prolog",
-      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<section>\n      <tp-color></tp-color>\n      <p>The selected brand color is scoped to this section.</p>\n      <code>Inline code uses the selected brand colour.</code>\n    </section>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<p>Before the <code>tp-box</code>.</p>\n<tp-box>\n  <tp-color></tp-color>\n  <p>The selected brand color is scoped to this <code>tp-box</code>.</p>\n  <code>Inline code uses the selected brand colour.</code>\n</tp-box>\n<p>After the <code>tp-box</code>.</p>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
     },
     {
       "path": "/query.pl",

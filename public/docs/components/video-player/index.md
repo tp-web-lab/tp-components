@@ -80,7 +80,7 @@ Autoplay and scripted playback can require an additional user gesture. Native `p
 
 Use public or unlisted YouTube videos with embedding enabled. The page requires network access to YouTube and a normal HTTP(S) origin/referrer. Local files must be served by a web server or supplied as blob URLs; a file-system path is not a public media URL. The Open video / Watch on YouTube link remains available if embedding fails. Provide captions or an accompanying transcript appropriate to your source.
 
-### React to the end of a video
+#### React to the end of a video
 
 Keep application-specific navigation outside the player. Change the source and request playback from a click handler; show your own menu after the ended event.
 
@@ -100,11 +100,13 @@ nextButton.addEventListener('click', async () => {
 
 `currentTime`, `duration`, `paused` and `provider` expose the active provider's state. `seekTo(seconds)` queues a seek if metadata or the YouTube player is not ready. Unsupported or unavailable sources emit `tp-video-player-error` with a message and, when available, a provider error code. Playback events bubble and include the configured `src` and inferred `provider`.
 
-### Credits
+#### Credits
 
 The two three-second MP4 fixtures were generated for this library from simple moving shapes. The YouTube example is the author's French introduction to virtual reality. YouTube is an external service.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-video-player`. Select **Code** to see or edit the program.
 
@@ -147,7 +149,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

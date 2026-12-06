@@ -3,9 +3,14 @@
 \begin{document}
 \wcTpBox[data-intro-action=contextmenu,data-allow-script]{
   \wcTpButton[id=intro-contextmenu-trigger,data-demo-trigger]{Right-click this button}
-  \rawhtml|<tp-contextmenu anchor="#intro-contextmenu-trigger" outside-click=""><ul><li><a href="/#/components/button/index.md">Buttons</a></li><li><a href="/#/components/tree/index.md">Trees</a></li></ul></tp-contextmenu>|
+  \wcTpContextmenu[anchor={\#intro-contextmenu-trigger},outside-click]{
+    \begin{itemize}
+      \item \wcA*[href={/\#/components/button/index.md}]{Buttons}
+      \item \wcA*[href={/\#/components/tree/index.md}]{Trees}
+    \end{itemize}
+  }
   \wcP[data-demo-status,role=status]{Try the contextmenu using its trigger.}
-  \wcScript[src=/docs/components/_shared/introduction-actions.js]||
+  \wcScript[src={/docs/components/\_shared/introduction-actions.js}]||
 }
 \end{document}
 

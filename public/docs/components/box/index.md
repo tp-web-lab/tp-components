@@ -82,7 +82,9 @@ To border a fragment of HTML, simply wrap it in the `<tp-box>` element.
 </tp-box>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-box`. Select **Code** to see or edit the program.
 
@@ -125,7 +127,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

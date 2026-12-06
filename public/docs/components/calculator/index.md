@@ -66,7 +66,7 @@ Use the icon button at the top right to switch orientation without clearing the 
 
 The calculator starts in degree mode. Use Deg/Rad to switch the angle unit for sin, cos and tan. Hyperbolic functions always use their numeric argument directly. Horizontal orientation places scientific and numeric keys side by side when space permits; vertical orientation stacks them. Narrow horizontal panels also stack automatically.
 
-### Expressions and functions
+#### Expressions and functions
 
 Use parentheses and explicit multiplication (`2*pi`, not `2pi`). Powers are right-associative: `2^3^2` means `2^(3^2)`. Unary minus follows powers: `-2^2` is `-4`. Decimal numbers use a dot; the comma separates function arguments. Scientific notation such as `1e-3` is accepted.
 
@@ -89,7 +89,9 @@ A function key wraps the selected text, or the whole expression when no text is 
 
 Results use JavaScript floating-point arithmetic. Undefined real results, division by zero and overflow produce a message while preserving the expression for correction.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-calculator`. Select **Code** to see or edit the program.
 
@@ -132,7 +134,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -123,13 +123,15 @@ A typed script preserves literal source without HTML parsing:
 </tp-code-comment>
 ```
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 `htmlFor` reflects the `for` attribute. The component registers its list numbers and author items with the editor through `setCodeCommentNumbers(owner, numbers, comments)`; passing an empty array releases that owner's decorations. Number decorations use CodeMirror rather than modifying its managed DOM or the author's source. Syntax-tree changes and document edits update the icons automatically, while reconfiguration preserves editing history and selection.
 
 The numbered code markers reuse `tp-tooltip` on hover and focus. Tooltips clone the current explanation, omit generated numbering, and update when the author item changes. Formatting and SVG references are preserved without duplicating IDs; interactive content remains usable in the original list. Tooltips and observers are removed when markers disappear or the component is disconnected. When several lists explain the same number, the last registered list supplies the tooltip.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-code-comment`. Select **Code** to see or edit the program.
 
@@ -172,7 +174,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

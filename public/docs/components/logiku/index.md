@@ -196,13 +196,15 @@ Mod means <kbd>Ctrl</kbd> on Windows and Linux or <kbd>Cmd</kbd> on macOS.
 - To toggle a candidate, switch the notes grid to **Note** and press the character’s letter on an available cell.
 - To erase a placement or clear the candidates in Note mode, press <kbd>Backspace</kbd>/<kbd>Delete</kbd> on its tile.
 
-### Taking notes
+### Authoring
+
+#### Taking notes
 
 Open **Notes grid** to work on the floor plan without furniture icons. Neutral shading marks cells where an object blocks placement. The selected cell highlights its row and column. In **Game**, typing a new letter on an occupied cell replaces its occupant in one move. The Reset, Undo and Redo buttons in the notes toolbar share the game header’s history. Placing a person updates both grids and crosses out every other cell in that row and column on the notes grid. Use the arrow keys or click to select a cell on either grid, then type the character’s letter. The notes toolbar sits just above the grid, with Game / Note on the left and Reset, Undo and Redo on the right. In **Note**, type each candidate’s letter to add or remove it. The cell shows three rows of four icons. If all twelve suspects and V are marked, scroll inside the cell to see the thirteenth icon. Moving or erasing a person recalculates the crosses and reveals any earlier candidates in newly available cells. Reset clears both grids and returns to Game.
 
 Check a witness statement or assertion after verifying it against your placements. Click again to uncheck it. Reset clears all checkmarks.
 
-### Defining an investigation
+#### Defining an investigation
 
 Use one outer `dl`. Each section name is a `dt` and its content goes inside the matching `dd`.
 
@@ -227,7 +229,9 @@ Rows start at `a` at the top and columns at `1` on the left. Use one row and one
 
 A solution must use available tiles in distinct rows and columns. Exactly one suspect must share V’s zone. Only the entries in Assertions supply additional clues. Include “No room was empty.” there to require an occupant in every zone. Without a solution, players check the written statements themselves. Existing investigations using separate room, object and witness lists are also supported.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-logiku`. Select **Code** to see or edit the program.
 
@@ -270,7 +274,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

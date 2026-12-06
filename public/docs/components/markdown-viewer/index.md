@@ -121,11 +121,13 @@ Javascript API
 
 - To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### External source (`src`)
+### Authoring
+
+#### External source (`src`)
 
 `src` accepts the URL of an external source file, or comma-separated URLs of example files. The viewer loads these examples into its source editor and renders them with its markup parser. The default is an empty string.
 
-### Lite viewer
+#### Lite viewer
 
 Add `lite` for a compact viewer that processes only the first example and initially displays
 only its rendered HTML. Its single toolbar toggles the code and output panes independently and
@@ -145,7 +147,7 @@ provides Reset and Run commands.
   </script>
 </tp-markdown-viewer>
 
-### Presentation mode
+#### Presentation mode
 
 Set `mode="default"` for the standard viewer, `mode="lite"` for the compact presentation, or `mode="simple"` for only the source editor and rendered output. Simple mode always shows both panes, hides the viewer toolbar and uses <kbd>Shift</kbd>+<kbd>Enter</kbd> to run the edited source. The panes adapt to the available width.
 
@@ -153,7 +155,9 @@ The historical boolean `lite` attribute remains an alias for `mode="lite"` when 
 
 Lite and simple modes display one example and its rendered output, without generated-HTML or structure controls.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markdown-viewer`. Select **Code** to see or edit the program.
 
@@ -196,7 +200,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

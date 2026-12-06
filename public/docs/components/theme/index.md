@@ -114,7 +114,9 @@ selected theme. `ui-anchor="#theme-position"` positions the dropdown next to
 the label. The `style` attribute only moves the theme button itself in the
 page layout.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-theme`. Select **Code** to see or edit the program.
 
@@ -157,7 +159,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

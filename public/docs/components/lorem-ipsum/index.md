@@ -72,11 +72,13 @@ Counts accept a fixed integer or an inclusive range such as `2-4`; reversed boun
 
 The dictionary and generation functions are copied from the `lorem-ipsum` extension of `@tp/tp-markdown`. The component does not invoke a Markdown parser: it generates the native HTML directly and reuses the library's paragraph and list styles. Tests compare seeded results with the extension for all six output types. Placeholder text is pseudo-Latin regardless of `lang`; replace it with meaningful content before publishing. Child content is replaced by the generated output.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 Set `type`, `length`, `wordsPerSentence`, `sentencesPerParagraph` or `seed` to update the content. Consecutive attribute changes are grouped into one render. Call `regenerate()` for an immediate refresh; with a fixed seed, the same output is reproduced.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-lorem-ipsum`. Select **Code** to see or edit the program.
 
@@ -119,7 +121,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -98,7 +98,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 This component has no dedicated keyboard shortcuts.
 
-### Turtle language and grammar
+### Authoring
+
+#### Turtle language and grammar
 
 A turtle has a position and a heading. It starts at `(0, 0)` facing along the positive x-axis. Each instruction acts on the current turtle. For example, the introductory square can be written as a loop. Each iteration draws one side and turns through a quarter turn.
 
@@ -109,7 +111,7 @@ repeat(4) {
 }
 ```
 
-#### Drawing commands
+##### Drawing commands
 
 | Instruction | Effect |
 | --- | --- |
@@ -134,13 +136,13 @@ Separate settings with spaces and write each as a single `key=value` token. A de
 | `speed` | `turtle`, `style`, `set` | Replay speed from 1 (slowest) to 10 (fastest). The default is 6. |
 | `duration`, `begin` | `turtle`, `style`, `set` | Base duration and start offset in milliseconds for the underlying animated SVG renderer. The component’s Replay button uses `speed` for timing. |
 
-#### Grid and drawing order
+##### Grid and drawing order
 
 The optional grid covers the viewport at a fixed `z-index` of `-1`, with lines every 24 SVG units. Its default background is transparent and its default line color is `lightgray`. A second `grid` declaration replaces the first. The component’s `background` attribute supplies the backdrop beneath all layers.
 
 Higher layers appear in front of lower ones. A turtle at `-2` draws beneath the grid. At `-1` it draws over the grid lines. Turtles on the same layer paint their strokes in program order. In **Olympic flag**, the white turtle uses layer `0` and the ring turtles use layer `1`, so the fabric can be painted while the rings are being drawn.
 
-#### Syntax and control flow
+##### Syntax and control flow
 
 Write one instruction per line. Blank lines and indentation are ignored. A `#` starts a comment that runs to the end of the line. Command names and setting keys are case-insensitive. Numeric arguments accept decimal numbers, parentheses, unary signs and the four arithmetic operators with their usual precedence.
 
@@ -187,11 +189,13 @@ style color=teal
 call polygon(4, 40)
 ```
 
-#### Recursion
+##### Recursion
 
 A macro can call itself directly or through another macro. Use an integer counter and an `if` branch that ends the chain. In **Recursive square spiral**, the last call draws the eighth side, then chooses `move 0` instead of calling itself again. In **Recursive tree**, depth zero draws one final segment. At greater depths, `fork` calls `tree` twice at the next smaller depth. Each `push` / `pop` pair brings the turtle back to the fork.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-turtle`. Select **Code** to see or edit the program.
 
@@ -234,7 +238,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

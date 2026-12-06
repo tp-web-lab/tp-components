@@ -1,0 +1,192 @@
+{
+  "tagname": "tp-abc-music",
+  "classname": "TpAbcMusic",
+  "superclass": "TpRenderable",
+  "description": "Displays a tune in ABC notation as scalable sheet music.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-abc-music play cursor value=\"X:1&#10;K:C&#10;C D E F G A B c|B A G F E D C2|&#10;w: c d e f g a b c b a g f e d c\"></tp-abc-music>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "cursor",
+      "description": "Show a vertical cursor and highlight the sounding notes and their lyrics in the brand color during playback.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "hide-measure",
+      "description": "Hide the most recently completed measure during playback.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "instrument",
+      "description": "General MIDI program (0–127) used when the tune does not specify its own instrument.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
+    },
+    {
+      "name": "lite",
+      "description": "With play enabled, show only the score and the return-to-start and play/pause buttons.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "play",
+      "description": "Enable user-initiated playback.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "URL of an ABC file, taking precedence over inline sources.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "tablature",
+      "description": "Show tablature for guitar, mandolin, violin, fiddle or string-quartet (four staves). Omit the attribute for notation only.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"none\""
+    },
+    {
+      "name": "transpose",
+      "description": "Transpose the score and playback by a signed number of semitones (−48 to 48).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
+    },
+    {
+      "name": "tune-id",
+      "description": "Select a tune by its ABC X: reference. Defaults to the first tune.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "ABC notation, taking precedence over an internal script.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "pause(): void",
+      "inherited": false,
+      "description": "Pauses the audio and holds the current score position."
+    },
+    {
+      "name": "rewind(): void",
+      "inherited": false,
+      "description": "Returns to the beginning and waits for Play."
+    },
+    {
+      "name": "seek(seconds: number): void",
+      "inherited": false,
+      "description": "Moves the playback position in seconds, preserving the playing or paused state."
+    },
+    {
+      "name": "selectTune(id: string | number): void",
+      "inherited": false,
+      "description": "Selects a tune by its X: reference. Unknown references select the first tune."
+    },
+    {
+      "name": "start(): Promise<void>",
+      "inherited": false,
+      "description": "Starts the current tune or resumes it after a pause. Call from a user gesture with play enabled."
+    },
+    {
+      "name": "stop(): void",
+      "inherited": false,
+      "description": "Stops playback or cancels a pending start."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-abc-music-accent",
+      "default": "var(--tp-brand-text-colorful, #2563eb)",
+      "description": "Controls the accent."
+    },
+    {
+      "name": "--tp-abc-music-position",
+      "default": "0%",
+      "description": "Controls the position."
+    },
+    {
+      "name": "--tp-abc-music-thumb-size",
+      "default": "1rem",
+      "description": "Controls the thumb size."
+    },
+    {
+      "name": "--tp-abc-music-track-fill",
+      "default": "linear-gradient(to right, var(--tp-abc-music-accent) var(--tp-abc-music-position, 0%), color-mix(in srgb, currentColor 35%, transparent) 0)",
+      "description": "Controls the track fill."
+    },
+    {
+      "name": "--tp-abc-music-track-height",
+      "default": ".375rem",
+      "description": "Controls the track height."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [],
+  "credits": [],
+  "userHelp": {
+    "displayName": "ABC music",
+    "introduction": "The custom `<tp-abc-music>` element displays a tune in ABC notation as scalable sheet music with optional playback.",
+    "interactions": "#### Buttons\n\n| Button | Result |\n| --- | --- |\n| Return to start | Stop and reset the position. |\n| Play / Resume | Start or resume playback. |\n| Pause | Hold the current position. |\n\n#### Keyboard shortcuts\n\nPress Enter or Space to activate the focused button.",
+    "keyboard": []
+  }
+}

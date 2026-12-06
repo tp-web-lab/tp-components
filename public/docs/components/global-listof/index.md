@@ -72,7 +72,9 @@ Javascript API
 - To focus the first section heading, press <kbd>Home</kbd>.
 - To focus the last section heading, press <kbd>End</kbd>.
 
-### Lists across chapters
+### Authoring
+
+#### Lists across chapters
 
 To collect entries across chapters, place the component in a page loaded by a `tp-*-multi-pages` shell. To choose the entries, set `selector` to match elements such as `figure`, `table`, `tp-biblio`, `tp-note`, `tp-glossary`, `tp-index`, `tp-theorem` or `tp-equanum`. The introductory guide groups ten pages under **Appendices** in its navigation: **List of figures**, **List of tables**, **List of equations**, **List of codes**, **List of theorems**, **List of definitions**, **List of notes**, **Glossary**, **Bibliography** and **Index**. Both chapters define terms, bibliography entries and index subjects; their local references and lists make the definitions readable. Each appendix contains its own global list:
 
@@ -100,7 +102,7 @@ To collect entries across chapters, place the component in a page loaded by a `t
 <tp-global-listof merge selector="tp-index" title="Index"></tp-global-listof>
 ```
 
-### Pages, labels and navigation
+#### Pages, labels and navigation
 
 Source links create browser history entries. Back returns to the previous page and reading position, restoring the list’s expanded sections; Forward returns to the linked object. Embedded guides keep the parent document’s address unchanged.
 
@@ -116,7 +118,7 @@ Definition copies retain text, emphasis and HTML content. Bibliographies and glo
 
 Note numbering is computed from all notes and citations in each source scope before applying the selector. Repeated citations share a number; uncited notes follow cited notes. Notes are ordered by local number within their source scope, while page order follows navigation. Filtering the list does not renumber its entries. Different pages or nested scopes can therefore both display note 1: their source links identify the corresponding definitions.
 
-### Separate sections or a merged list
+#### Separate sections or a merged list
 
 By default, all matching elements are grouped in a `tp-accordion`, with one panel per source page, using its chapter title from the navigation as the summary. All matching entries from that page share the same panel, even when they belong to different subsections. Sections are initially collapsed and may be expanded independently. Thumbnails, tables with their captions, formulas, code blocks, theorem statements, note contents, local numbers and source links remain inside their section. This default also applies to bibliographies, glossaries, indexes and arbitrary selectors such as `h1`.
 
@@ -137,15 +139,15 @@ The **Compare merge modes** example below provides a single-option `tp-checkbox-
 
 `merge` is a presence attribute: omit it for false, include it for true. Set `element.merge = true` or `false` to switch dynamically. The introductory Bibliography, Glossary and Index appendices explicitly use `merge`; the other appendices retain closed sections. Mixed selectors retain the appropriate native list structure for each entry kind.
 
-### List of tables
+#### List of tables
 
 The introductory **List of tables** appendix displays four native tables, including their captions, column headings and row headings. Each chapter contains an **Activities** section with an authored table ID and a **Schedule** section with a generated locator. The two chapter panels start closed; each contains both tables. Expand them to compare the tables, then follow the source links back to their chapters. Copied tables retain cell formatting and relative resource links without duplicating source IDs.
 
-### List of codes
+#### List of codes
 
 The introductory **List of codes** appendix selects `pre[label]` blocks. Each chapter has a **Greeting** example with an authored ID and a **Total duration** example with a generated locator. One closed panel per chapter contains both blocks. Links display only their labels. The copied native `pre`/`code` preserves source indentation, line breaks and the language class, and uses the shared code-block styling. Following a label opens the original block in its chapter.
 
-### List of theorems
+#### List of theorems
 
 The introductory **List of theorems** appendix shows two theorems per chapter, numbered locally 1 and 2. The separate **List of definitions** appendix collects only definitions. Lemmas and proofs remain in the chapter text without their own appendix. The first chapter contains **Lemma 1** and **Definition 1**; the second contains an unnumbered **Proof** ending with □. Each list includes only chapters with matching statements, in closed panels. Each link displays the type, original number and complementary heading, without repeating the chapter name. The first theorem has an authored ID; the second uses a generated locator.
 
@@ -160,11 +162,11 @@ Use attribute selectors to choose the statement type. The theorem selector also 
 
 Numbers are resolved from every theorem in the source document before applying the selector, using the same counters as `tp-theorem`. Explicit numbers, suppressed numbers and section-based counters are retained. Copies receive a fixed number so the appendix does not renumber them. Type, heading, variant and QED symbol are preserved; source IDs are not duplicated.
 
-### List of equations
+#### List of equations
 
 The introductory **List of equations** appendix collects two equations per chapter. Both chapters use the same local keys, `law` and `relation`, and the same numbers, (1) and (2). Each entry displays the formula below a link containing the equation's explicit `number`, without assigning a new global number. The copy does not introduce another equation definition or change local reference scopes. The first equation has an authored ID; the second uses a generated locator. Follow all four links to compare their formulas and local references. Equations without an explicit number use the usual label fallback.
 
-### Global bibliography and citation links
+#### Global bibliography and citation links
 
 With `merge`, all selected `tp-biblio` definitions form one `dl`, including when other element kinds are selected. Each term uses its label attribute or reference key, as in `tp-listof`; terms are sorted alphabetically. Definitions merge only when both the nonempty `ref` and the normalized HTML content match. Formatting is retained, attribute order and insignificant indentation are normalized, and whitespace in literal code is preserved. Relative URLs are resolved before comparison, so two relative images pointing to different files are not treated as identical. Different definitions under the same key remain separate; the first definition's display label is used when identical copies have different labels.
 
@@ -174,7 +176,7 @@ Citation lookup follows the original reference scopes: a citation is associated 
 
 The introductory bibliography demonstrates one handbook merged across both chapters (two citations per chapter), different regional guides under the same key, and an uncited entry. Follow every Sources link to compare the distinct citation locations.
 
-### Global glossary and index occurrence links
+#### Global glossary and index occurrence links
 
 With `merge`, all selected glossary definitions form one `dl`; index definitions form another. As with the bibliography, a nonempty reference key and identical normalized content are required for fusion. Different keys or conflicting definitions remain separate. The first copy supplies the displayed term. Index groups, parents, `see` and `see-also` values must also match.
 
@@ -182,7 +184,7 @@ With `merge`, all selected glossary definitions form one `dl`; index definitions
 
 The introductory glossary and index each show a common definition with two occurrences per chapter, two different local definitions under the same key, and an unused definition. Follow the numbered links to compare all locations. These return-link numbers do not change local labels or numbering.
 
-### Hierarchical global index
+#### Hierarchical global index
 
 The introductory **Index** appendix demonstrates `parent`, `see` and `see-also`. **Shared subject** contains **Water cycle** and **Food chain**, defined in different chapters. **Local term** points to Shared subject with **see**; **Further term** uses **see also**. These links focus the destination inside the global index; Sources links still open the original pages.
 
@@ -205,21 +207,23 @@ Children use nested description lists and retain their contents and occurrence l
 
 For an alphabetical subject index, combine `selector="tp-index"`, `merge` and `group-by="letter"`. Each letter has its own initially closed `tp-accordion`; non-letter sorting keys appear under “Symbols”. Subentries stay with their parent, and a cross-reference opens the destination letter before scrolling to its entry.
 
-### Independent reference scopes
+#### Independent reference scopes
 
 Source definitions remain independent even when their ref or id values match. Definition copies with identical content are grouped only in the global display. This does not renumber notes/equations, change tp-ref lookup, or create cross-page reference tooltips. Local numbering starts and behaves exactly as before. Nested reference scopes are not merged; this component only lists navigation targets across them.
 
-### Bibliographies, glossaries and indexes across pages
+#### Bibliographies, glossaries and indexes across pages
 
 The three reference guides below each contain an overview and two chapter pages. Follow all four global links: one definition per chapter has an authored ID, and the other uses a generated anchor. Each chapter includes local references and a local list so its hidden definitions can be read without changing their visibility.
 
 The same reference key is deliberately defined on both pages. Local tooltips resolve only that page's definition. Different bibliography definitions sharing a key remain separate in the global list, with source links that distinguish their pages. The index guide uses `index="topics"` and excludes definitions from the `other` group.
 
-### Loading and refresh
+#### Loading and refresh
 
 Indexing starts when a global list is connected. It parses page sources into detached documents without executing authored script elements or connecting interactive components. Generated lists and tooltips are excluded. Lists in the same shell share cached page snapshots. Call `await element.refresh()` after source files change to clear that shell's cache and rebuild this list; refresh other already displayed lists when needed. Reloading the sidebar clears the cache and updates connected lists.
 
 Missing pages produce a status message while available entries remain usable. Invalid selectors report an error without throwing. Outside a multi-page shell, the component explains where it must be placed. Content created only by runtime scripts is not indexed. A snapshot does not track subsequent edits inside another page's interactive components.
+
+### Programming
 
 <!-- tp-docgen:api TpGlobalListof -->
 ::: tp-tabs
@@ -241,6 +245,7 @@ Methods
 : | Method | Signature | Description |
   | --- | --- | --- |
   | <code>help</code> | <code>help(): Promise&lt;void&gt;</code> | Opens generated component help. |
+  | <code>openHelpHierarchy</code> | <code>openHelpHierarchy(): Promise&lt;void&gt;</code> | Opens the contextual help chooser for this component and its containing components. |
   | <code>refresh</code> | <code>refresh(): Promise&lt;void&gt;</code> | Reloads the document index after files have changed. |
   [Public methods of `TpGlobalListof`]
 
@@ -263,46 +268,7 @@ CSS properties
 [More details…](/api/classes/components_global-listof.TpGlobalListof.html)
 <!-- tp-docgen:typedoc:end -->
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-global-listof`. Select **Code** to see or edit the program.
 
@@ -345,7 +311,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -408,15 +374,15 @@ All tp-components and external tools used by this component are loaded automatic
 | [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
+#### See also
+
+- [`<tp-listof>`](#/components/listof/index.md) : Lists elements in the current document scope.
+- [`<tp-markup-multi-pages>`](#/components/markup-multi-pages/index.md) : Provides pages and navigation for mixed markup documents.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-listof>`](#/components/listof/index.md) : Lists elements in the current document scope.
-- [`<tp-markup-multi-pages>`](#/components/markup-multi-pages/index.md) : Provides pages and navigation for mixed markup documents.
 <!-- tp-docgen:dependencies:end -->

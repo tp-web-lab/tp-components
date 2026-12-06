@@ -84,7 +84,9 @@ The `src` attribute accepts either a JSON project or a single html source file (
 
 Source contents are preserved. URL query parameters do not affect extension detection. Dependencies and companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files produce a console error. Existing JSON sources, including extensionless URLs, remain supported.
 
-### Programmatic toolbar actions
+### Programming
+
+#### Programmatic toolbar actions
 
 Toolbar and menu actions are also available as named methods. The API tab includes methods inherited from the shared playground.
 
@@ -104,7 +106,7 @@ File choosers may require a user gesture. Await asynchronous methods to wait for
 
 Use `setImportmap(map)` to replace the import map and rerun the project; pass `undefined` to remove it.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-html-playground`. Select **Code** to see or edit the program.
 
@@ -147,7 +149,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

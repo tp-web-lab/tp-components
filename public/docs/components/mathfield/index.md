@@ -81,14 +81,6 @@ Javascript API
 - To clear the expression using its focused clear button, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 - To open the notation menu from the focused field mark, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
-### Configuration
-
-Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically. For `tp-mathfield`, this controls both source and rendered SVG copy buttons.
-
-### Configuration
-
-Click the mathfield mark to choose `latexmath` or `asciimath`. A check marks the active notation. Changing notation updates `mode` and the preview without converting the expression source; the selector is disabled when the field is readonly or disabled.
-
 ### Authoring
 
 All fields use the same inline convention: ``:tp-mathfield:`identifier`{value="E = mc^2" placeholder="…"}``. The inline content initializes `name` only; it never sets `id`, `label` or `value`. An explicit `name` takes precedence. Use `value` for initial content and `placeholder` for a hint; omitting `value` keeps the component's normal default. The HTML equivalent is `<tp-mathfield name="identifier" value="E = mc^2" placeholder="…"></tp-mathfield>`.
@@ -105,7 +97,17 @@ Without `multiline`, the editor is single-line, the formula is rendered inline, 
 
 The field also supports `label`, `label-position`, `placeholder`, `required`, `readonly`, `disabled`, and `clearable` in the same way as `tp-textfield`.
 
-### Events and programmatic interactions
+#### Configuration
+
+Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically. For `tp-mathfield`, this controls both source and rendered SVG copy buttons.
+
+#### Configuration
+
+Click the mathfield mark to choose `latexmath` or `asciimath`. A check marks the active notation. Changing notation updates `mode` and the preview without converting the expression source; the selector is disabled when the field is readonly or disabled.
+
+### Programming
+
+#### Events and programmatic interactions
 
 | Interaction | Result |
 | --- | --- |
@@ -119,7 +121,7 @@ The field also supports `label`, `label-position`, `placeholder`, `required`, `r
 | Select the rendered copy button | Copies the generated MathJax SVG. |
 | MathJax finishes rendering | Emits `tp-mathfield-rendered`. |
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-mathfield`. Select **Code** to see or edit the program.
 
@@ -162,7 +164,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

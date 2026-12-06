@@ -650,3 +650,5 @@ export {
 } from "./components/wari/wari.js";
 export { TpWordCloud } from "./components/word-cloud/word-cloud.js";
 export type { MarkupConversionOptions } from "./utilities/markup-conversion.js";
+export { TpAbcMusic } from "./components/abc-music/abc-music.js";
+export { TpAbcMusicViewer } from "./components/abc-music-viewer/abc-music-viewer.js";

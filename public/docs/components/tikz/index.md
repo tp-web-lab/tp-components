@@ -80,7 +80,9 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Configuration
+### Authoring
+
+#### Configuration
 
 Set `scale="1.8"` to enlarge the complete SVG, including labels, strokes and animations. The default is `1`; positive values below `1` reduce the drawing. Invalid or nonpositive values use `1`. The drawing fits within the available width. Changing `scale` resizes the existing SVG without recompiling or restarting its animation.
 
@@ -88,7 +90,9 @@ Provide a literal source in a `script[type="tp/tikz"]`, set `value`, or load a f
 
 Use a tikzpicture environment, with definitions inside the source. The libraries attribute loads comma-separated TikZ libraries. Compilation takes place in an isolated frame. Initial compilation requires the remote TikZJax WebAssembly engine and TeX core; later updates compile again. Only south, north, east and west fading presets are supported by the patched renderer.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-tikz`. Select **Code** to see or edit the program.
 
@@ -131,7 +135,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -181,6 +185,10 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 
+#### See also
+
+- [`<tp-latex>`](#/components/latex/index.md) : Render a complete LaTeX document containing TikZ figures.
+
 ### External
 
 <!--
@@ -194,8 +202,4 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [TikZJax](https://tikzjax.com/) : WebAssembly TeX engine, core dump and SVG conversion.
 - [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
-
-### See also
-
-- [`<tp-latex>`](#/components/latex/index.md) : Render a complete LaTeX document containing TikZ figures.
 <!-- tp-docgen:dependencies:end -->

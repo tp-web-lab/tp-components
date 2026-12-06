@@ -102,7 +102,9 @@ Use `<tp-graph-logical-circuit>` as shown below.
 <tp-graph-logical-circuit id="logic-example" grid grid-size="20" src="/docs/components/graph-logical-circuit/examples/xor.json"></tp-graph-logical-circuit>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-logical-circuit`. Select **Code** to see or edit the program.
 
@@ -145,7 +147,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

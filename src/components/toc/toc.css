@@ -87,6 +87,11 @@ tp-toc a:hover {
   overflow-wrap: anywhere;
 }
 
+.tp-component-doc-viewer {
+  display: flow-root;
+  contain: inline-size;
+}
+
 .tp-component-doc-demonstration {
   display: flow-root;
   contain: inline-size;

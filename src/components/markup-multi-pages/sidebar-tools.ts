@@ -11,6 +11,10 @@ export interface SidebarTools {
 	toggleWidth(): void;
 	/** Shows the heading search field or clears and hides it. */
 	toggleSearch(): void;
+	/** Reveals the preceding matching title, wrapping to the last. */
+	previousResult(): void;
+	/** Reveals the following matching title, wrapping to the first. */
+	nextResult(): void;
 }
 
 function measureTreeWidth(tree: TpTree, container: HTMLElement): number {
@@ -20,8 +24,7 @@ function measureTreeWidth(tree: TpTree, container: HTMLElement): number {
 	clone.setAttribute("inert", "");
 	clone.style.cssText =
 		"position:fixed;inset-inline-start:-100000px;visibility:hidden;inline-size:max-content;max-inline-size:none;white-space:nowrap";
-	for (const node of clone.querySelectorAll("[id]"))
-		node.removeAttribute("id");
+	for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
 	for (const item of clone.querySelectorAll("li"))
 		item.setAttribute("data-expanded", "true");
 	container.append(clone);
@@ -38,19 +41,25 @@ export function appendSidebarTools(
 	localNav?: HTMLElement,
 ): SidebarTools {
 	controls.dataset.helpGroup = "Table of contents";
-	const button = (name: string, label: string) => {
+	const button = (
+		name: string,
+		label: string,
+		target: HTMLElement = controls,
+	) => {
 		const element = document.createElement("tp-icon-button");
 		element.name = name;
 		element.setAttribute("label", label);
 		element.setAttribute("title", label);
-		controls.append(element);
+		target.append(element);
 		return element;
 	};
 	const expandButton = button("arrow-expand-vertical", "Expand all");
-	expandButton.dataset.helpDescription = "Reveal every nested heading in the table of contents.";
+	expandButton.dataset.helpDescription =
+		"Reveal every nested heading in the table of contents.";
 	expandButton.addEventListener("click", () => tree.expandAll());
 	const collapseButton = button("arrow-collapse-vertical", "Collapse all");
-	collapseButton.dataset.helpDescription = "Fold every branch to show only the top-level entries.";
+	collapseButton.dataset.helpDescription =
+		"Fold every branch to show only the top-level entries.";
 	collapseButton.addEventListener("click", () => tree.collapseAll());
 	let originalPosition: string | null = null;
 	const widthButton = button(
@@ -84,14 +93,19 @@ export function appendSidebarTools(
 	const toggleLocalWidth = (nav: HTMLElement) => {
 		const wide = nav.toggleAttribute("data-tp-sidebar-wide");
 		if (wide) {
-			nav.style.setProperty("--tp-sidebar-expanded-width", `${measureTreeWidth(tree, nav)}px`);
+			nav.style.setProperty(
+				"--tp-sidebar-expanded-width",
+				`${measureTreeWidth(tree, nav)}px`,
+			);
 		} else {
 			nav.style.removeProperty("--tp-sidebar-expanded-width");
 		}
 		return wide;
 	};
 	const toggleWidth = () => {
-		const expanded = localNav ? toggleLocalWidth(localNav) : toggleSplitterWidth();
+		const expanded = localNav
+			? toggleLocalWidth(localNav)
+			: toggleSplitterWidth();
 		widthButton.name = expanded
 			? "arrow-collapse-horizontal"
 			: "arrow-expand-horizontal";
@@ -122,10 +136,31 @@ export function appendSidebarTools(
 		value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase().trim();
 	let matches: HTMLElement[] = [];
 	let active = -1;
+	const expandParents = (row: HTMLElement) => {
+		let parent = row.closest("li")?.parentElement?.closest("li");
+		while (parent && tree.contains(parent)) {
+			tree.expandNode(parent);
+			parent = parent.parentElement?.closest("li");
+		}
+	};
+	let current: HTMLElement | undefined;
+	const actions = document.createElement("span");
+	actions.dataset.tpSidebarActions = "";
+	actions.hidden = true;
 	const reveal = () => {
 		const match = matches[active];
-		const sidebar = localNav ?? tree.closest<HTMLElement>('[data-role="sidebar"]');
+		if (!localNav) {
+			current?.removeAttribute("data-tp-sidebar-current");
+			current = match;
+			current?.setAttribute("data-tp-sidebar-current", "");
+			actions.hidden = matches.length < 2;
+			if (matches.length > 1)
+				status.textContent = `Result ${active + 1} of ${matches.length}`;
+		}
+		const sidebar =
+			localNav ?? tree.closest<HTMLElement>('[data-role="sidebar"]');
 		if (!match || !sidebar) return;
+		expandParents(match);
 		// Scroll only the navigation panel and leave room for its sticky search controls.
 		const top =
 			sidebar.scrollTop +
@@ -135,6 +170,27 @@ export function appendSidebarTools(
 			12;
 		sidebar.scrollTop = Math.max(0, top);
 	};
+	const move = (step: number) => {
+		if (!matches.length) return;
+		active = (active + step + matches.length) % matches.length;
+		reveal();
+	};
+	const previousResult = () => move(-1);
+	const nextResult = () => move(1);
+	if (!localNav) {
+		const results = document.createElement("div");
+		results.dataset.tpSidebarResults = "";
+		results.append(status, actions);
+		search.append(results);
+		button("arrow-up", "Previous result", actions).addEventListener(
+			"click",
+			previousResult,
+		);
+		button("arrow-down", "Next result", actions).addEventListener(
+			"click",
+			nextResult,
+		);
+	}
 	const update = () => {
 		const query = normalize(field.value);
 		matches = [];
@@ -148,11 +204,7 @@ export function appendSidebarTools(
 			row.toggleAttribute("data-tp-sidebar-match", matched);
 			if (!matched) continue;
 			matches.push(row);
-			let parent = row.closest("li")?.parentElement?.closest("li");
-			while (parent && tree.contains(parent)) {
-				tree.expandNode(parent);
-				parent = parent.parentElement?.closest("li");
-			}
+			expandParents(row);
 		}
 		active = matches.length ? 0 : -1;
 		status.textContent = query
@@ -184,9 +236,8 @@ export function appendSidebarTools(
 			searchButton.querySelector("button")?.focus();
 		} else if (event.key === "Enter" && matches.length) {
 			event.preventDefault();
-			active = (active + 1) % matches.length;
-			reveal();
+			nextResult();
 		}
 	});
-	return { toggleWidth, toggleSearch };
+	return { toggleWidth, toggleSearch, previousResult, nextResult };
 }

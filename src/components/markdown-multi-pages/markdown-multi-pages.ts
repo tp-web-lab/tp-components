@@ -1422,6 +1422,17 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		this.sidebarTools?.toggleSearch();
 	}
 
+	/** Reveals the previous title matching the sidebar search, wrapping to the last. */
+	public previousSidebarSearchResult(): void {
+		this.sidebarTools?.previousResult();
+	}
+
+	/** Reveals the next title matching the sidebar search, wrapping to the first. */
+	public nextSidebarSearchResult(): void {
+		this.sidebarTools?.nextResult();
+	}
+
+
 	/** Scrolls the current page to its beginning. */
 	public scrollToTop(): void {
 		this.contentElement?.scrollTo({ top: 0, behavior: "smooth" });

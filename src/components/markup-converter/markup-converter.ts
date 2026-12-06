@@ -69,6 +69,10 @@
  * @summary LaTeX.js conversion and patched TikZJax assets.
  */
 /**
+ * @credit tp-restructuredtext https://www.npmjs.com/package/@tp/tp-restructuredtext
+ * @summary reStructuredText parsing and rendering.
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */

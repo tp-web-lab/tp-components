@@ -102,7 +102,9 @@ Use `<tp-graph-geometric-optics>` as shown below.
 <tp-graph-geometric-optics id="optics-example" grid grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-geometric-optics`. Select **Code** to see or edit the program.
 
@@ -145,7 +147,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

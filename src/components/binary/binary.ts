@@ -32,6 +32,10 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  * @summary Shared base class for tp-* components.
  */
 /**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
  * @tp-dependency tp-chronometer
  * @summary Chronometer component with play, pause and stop controls.
  */

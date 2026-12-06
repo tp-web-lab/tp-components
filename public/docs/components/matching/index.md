@@ -93,18 +93,6 @@ Javascript API
 - To cancel a pending selection while focus is inside an item, press <kbd>Escape</kbd>.
 - To select the item for an association, press <kbd>Enter</kbd>/<kbd>Space</kbd> on its Select button.
 
-### Configuration
-
-With the boolean `heading` attribute (absent by default), the first list contains one title per following column. It is excluded from shuffling, associations and scoring; item ranks start at 1 in each remaining list. The title count must equal the number of columns, independently of their item count. Rich title content is preserved. Changing `heading` reinterprets the original lists and clears existing associations. A `dl` with named columns remains supported and already supplies its own headings.
-
-```html
-<tp-matching heading>
-<ul><li>English</li><li>French</li></ul>
-<ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
-<ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
-</tp-matching>
-```
-
 ### Authoring
 
 Provide two or more nonempty lists with equal numbers of items. Each list may independently be `ul` or `ol`. Items at the same original rank belong to the same expected group, independently of their shuffled positions.
@@ -119,7 +107,21 @@ Every list is independently shuffled on initialization and on `reset()`, without
 
 The component collects associations, not scores. Pair numbers are identifiers, not correctness indicators. Author pairings are present in the document and must not be treated as hidden examination answers. Lists are captured once when valid content is available; reconnecting preserves state. To replace the exercise, create a new component.
 
-### Programming notes
+#### Configuration
+
+With the boolean `heading` attribute (absent by default), the first list contains one title per following column. It is excluded from shuffling, associations and scoring; item ranks start at 1 in each remaining list. The title count must equal the number of columns, independently of their item count. Rich title content is preserved. Changing `heading` reinterprets the original lists and clears existing associations. A `dl` with named columns remains supported and already supplies its own headings.
+
+```html
+<tp-matching heading>
+<ul><li>English</li><li>French</li></ul>
+<ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
+<ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
+</tp-matching>
+```
+
+### Programming
+
+#### Programming notes
 
 Read or restore the `value` property as an array of `{ left, right }` pairs. Both ranks are one-based positions in the original author lists, not the shuffled display. Duplicate ranks, out-of-range ranks and noninteger ranks throw `RangeError` without changing the previous value. Assign values after initialization; programmatic assignment does not emit `tp-matching-change`.
 
@@ -136,7 +138,7 @@ matching.reset();
 
 `complete` means that every item is associated, not that the associations are correct. `reset()` clears all groups, independently reshuffles every list and emits `tp-matching-change` if any group was removed. A random shuffle can occasionally produce the same order. The component does not automatically participate in native form submission; serialize its `value` in the containing form.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-matching`. Select **Code** to see or edit the program.
 
@@ -179,7 +181,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpTypescript[query=square(7)]{
+\wcTpTypescript[query={square(7)}]{
   \wcScript[type=tp/typescript]|
     function square(x: number): number {
       return x * x;
@@ -36,7 +36,7 @@ document.body.append(example);
 % !tp-example Persistent session
 \documentclass{article}
 \begin{document}
-\wcTpTypescript[query=++count]{
+\wcTpTypescript[query={++count}]{
   \wcScript[type=tp/typescript]|
     let count: number = 0;
   |
@@ -46,7 +46,7 @@ document.body.append(example);
 % !tp-example Promises and console
 \documentclass{article}
 \begin{document}
-\wcTpTypescript[query=await answer()]{
+\wcTpTypescript[query={await answer()}]{
   \wcScript[type=tp/typescript]|
     async function answer(): Promise<number> {
       console.log("Computing the answer");
@@ -59,7 +59,7 @@ document.body.append(example);
 % !tp-example External TypeScript file
 \documentclass{article}
 \begin{document}
-\wcTpTypescript[src=/docs/components/typescript/examples/squares.ts,query=square(9)]{}
+\wcTpTypescript[src=/docs/components/typescript/examples/squares.ts,query={square(9)}]{}
 \end{document}
 
 % !tp-example DOM elements and click events
@@ -70,7 +70,7 @@ document.body.append(example);
   import "/components/typescript/typescript.js";
 |
 
-\wcTpTypescript[query=setupDom()]{
+\wcTpTypescript[query={setupDom()}]{
   \wcScript[type=tp/typescript,filename=dom-demo.ts]|
     function setupDom(): string {
       const host = parent.document.getElementById("typescript-dom-demo");
@@ -97,16 +97,16 @@ document.body.append(example);
 % !tp-example Errors and recovery
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-typescript query="divide(12, 0)">
-  <script type="tp/typescript" filename="errors.ts">
+\wcTpTypescript[query={divide(12, 0)}]{
+  \wcScript[type=tp/typescript,filename=errors.ts]|
     function divide(numerator: number, denominator: number): number {
       if (denominator === 0) {
         throw new Error("The denominator must not be zero.");
       }
       return numerator / denominator;
     }
-  </script>
-</tp-typescript>|
+  |
+}
 \end{document}
 
 % !tp-example Presentation modes and automatic reload
@@ -123,7 +123,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Default}
 
-\wcTpTypescript[mode=default,query=answer()]{
+\wcTpTypescript[mode=default,query={answer()}]{
   \wcScript[type=tp/typescript,filename=answer.ts]|
     function answer(): number {
       return 10;
@@ -133,7 +133,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Lite}
 
-\wcTpTypescript[mode=lite,query=answer()]{
+\wcTpTypescript[mode=lite,query={answer()}]{
   \wcScript[type=tp/typescript,filename=answer.ts]|
     function answer(): number {
       return 10;
@@ -143,7 +143,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Simple}
 
-\wcTpTypescript[mode=simple,query=answer()]{
+\wcTpTypescript[mode=simple,query={answer()}]{
   \wcScript[type=tp/typescript,filename=answer.ts]|
     function answer(): number {
       return 10;
@@ -155,7 +155,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 % !tp-example Execution trace drawer
 \documentclass{article}
 \begin{document}
-\wcTpTypescript[tracer,filename=factorial.ts,query=console.log(factorial(5))]{
+\wcTpTypescript[tracer,filename=factorial.ts,query={console.log(factorial(5))}]{
   \wcScript[type=tp/typescript]|
     function factorial(n: number): number {
       return n <= 1 ? 1 : n * factorial(n - 1);

@@ -101,7 +101,9 @@ The `value` attribute contains comma-separated, one-based item indexes. Listen f
 </tp-checkbox-list>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-checkbox-list`. Select **Code** to see or edit the program.
 
@@ -144,7 +146,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

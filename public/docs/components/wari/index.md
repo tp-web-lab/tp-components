@@ -62,7 +62,9 @@ Javascript API
 - To move focus to the adjacent pit without wrapping, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd>.
 - To sow the focused legal pit, press <kbd>Enter</kbd>/<kbd>Space</kbd> when human input is enabled.
 
-### Awalé and the selected rules
+### Authoring
+
+#### Awalé and the selected rules
 
 Wari, also known as awalé or oware, has many regional variants. This component uses **Abapa**, with twelve pits and forty-eight seeds. Each player owns six pits, initially containing four seeds each. South starts. See the [Abapa rules](https://oware.org/abapa.asp) for the traditional game.
 
@@ -72,7 +74,7 @@ If the last seed lands in an opposing pit containing two or three seeds, that pi
 
 When the opposing row is empty, only moves that feed it are legal. If no such move exists, the game ends and each player collects the seeds remaining on their own side. A player wins upon reaching twenty-five captured seeds; 24–24 is a draw. To make automated play finite, this component also ends on the third occurrence of the same pits, scores and active side, collecting each side's remaining seeds and comparing scores. This automatic repetition convention replaces a manual agreement to end a cycle.
 
-### Positions
+#### Positions
 
 `position` uses the component's compact notation: `S:4,4,4,4,4,4,4,4,4,4,4,4:0,0`. This is **not chess FEN**. The three fields are:
 
@@ -86,7 +88,7 @@ All counts must be nonnegative integers, and pits plus scores must total forty-e
 
 The `position` attribute reflects moves and navigation. Loading a new position resets history, repetition counts and move numbering to one. `setPosition({ pits: [4,4,4,4,4,4,4,4,4,4,4,4], scores: [0,0], turn: "south" })` accepts the same information as a JavaScript object. The read-only `scores` property returns an independent South/North pair; `turn` returns the active side.
 
-### Human input and orientation
+#### Human input and orientation
 
 `interactive` is a boolean attribute, absent by default. It enables clicking, tapping and keyboard moves. Omit it to lock human input; a value of `"false"` still enables it. API moves remain available when human input is locked. Moves sow a pit's entire contents; there is no piece dragging.
 
@@ -94,7 +96,23 @@ The `position` attribute reflects moves and navigation. Loading a new position r
 
 Legal pits are outlined when human input is available. Every pit displays its exact count; up to twelve decorative seed shapes are shown to keep crowded pits readable. The last source and destination have dashed and solid outlines respectively. The score labels show captured seeds, including any final collection.
 
-### JavaScript API
+#### Playback and history
+
+`user/random` enables human moves for the chosen side; `random/random` plays both sides and locks human input. Random play illustrates legal continuations without seeking the best move. The default interval is two seconds per complete turn. Sowing is applied as one turn, rather than as a draggable or seed-by-seed operation.
+
+The sidebar displays the last move and a numbered history, for example `1. South: 3 → 7` and `1… North: 7 → 12`. Captures add their seed count to the move description. The last move also reports the number of seeds sown, cancelled grand slams and any final collection. Scores retain captured seeds across turns and follow undo/replay.
+
+The five playback buttons sit under the board beside the status. Playing a different move after going back replaces the remaining continuation. Automatic play stops on a game result, a new position, Stop/Pause or disconnection. Reconnecting preserves the board without restarting playback.
+
+### Programming
+
+#### Events
+
+`tp-wari-change` supplies `{ position, pits, scores, turn }` after loading, playing or navigating. `tp-wari-move` supplies `{ number, side, from, to, seeds, path, captures, grandSlam, collected, before, after }` after a complete turn. Each capture contains `{ pit, seeds }`; `path` lists successive receiving pits, including repeated visits, and `collected` gives South/North final-collection amounts. `before` and `after` are serialized positions.
+
+`tp-wari-end` supplies `{ position, result }` when a move ends the game. `tp-wari-error` supplies `{ message }` for invalid positions or play parameters. Events bubble. Invalid moves return false without changing the board.
+
+#### JavaScript API
 
 Import the component before calling its methods. Pit arguments are numbers from 1 to 12, independently of orientation.
 
@@ -127,21 +145,7 @@ wari.previousMove();
 wari.play("user/random", "south");
 ~~~
 
-### Playback and history
-
-`user/random` enables human moves for the chosen side; `random/random` plays both sides and locks human input. Random play illustrates legal continuations without seeking the best move. The default interval is two seconds per complete turn. Sowing is applied as one turn, rather than as a draggable or seed-by-seed operation.
-
-The sidebar displays the last move and a numbered history, for example `1. South: 3 → 7` and `1… North: 7 → 12`. Captures add their seed count to the move description. The last move also reports the number of seeds sown, cancelled grand slams and any final collection. Scores retain captured seeds across turns and follow undo/replay.
-
-The five playback buttons sit under the board beside the status. Playing a different move after going back replaces the remaining continuation. Automatic play stops on a game result, a new position, Stop/Pause or disconnection. Reconnecting preserves the board without restarting playback.
-
-### Events
-
-`tp-wari-change` supplies `{ position, pits, scores, turn }` after loading, playing or navigating. `tp-wari-move` supplies `{ number, side, from, to, seeds, path, captures, grandSlam, collected, before, after }` after a complete turn. Each capture contains `{ pit, seeds }`; `path` lists successive receiving pits, including repeated visits, and `collected` gives South/North final-collection amounts. `before` and `after` are serialized positions.
-
-`tp-wari-end` supplies `{ position, result }` when a move ends the game. `tp-wari-error` supplies `{ message }` for invalid positions or play parameters. Events bubble. Invalid moves return false without changing the board.
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-wari`. Select **Code** to see or edit the program.
 
@@ -184,7 +188,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -287,15 +291,15 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
+#### See also
+
+- [`<tp-checkers>`](#/components/checkers/index.md) : Explore international draughts positions with the same playback controls.
+- [`<tp-chess>`](#/components/chess/index.md) : Explore chess positions with the same playback controls.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-checkers>`](#/components/checkers/index.md) : Explore international draughts positions with the same playback controls.
-- [`<tp-chess>`](#/components/chess/index.md) : Explore chess positions with the same playback controls.
 <!-- tp-docgen:dependencies:end -->

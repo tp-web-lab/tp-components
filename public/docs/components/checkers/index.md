@@ -66,7 +66,9 @@ Javascript API
 - To cancel a selection, drag or pending capture-path choice without playing a move, press <kbd>Escape</kbd>.
 - To select a piece or make the focused legal move, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the board.
 
-### International draughts
+### Authoring
+
+#### International draughts
 
 The component uses a 10 × 10 board with twenty men per side in its starting position. White moves first. The fifty playable dark squares are numbered 1–50 from Black's back row to White's back row; their numbers do not change when the board is flipped.
 
@@ -74,7 +76,7 @@ Men move one diagonal square forward and capture in either direction. Kings move
 
 A side loses when it has no pieces or no legal move. The component automatically stops on threefold repetition, twenty-five consecutive king-only moves by each side without a capture, or the limited-material endgame limits: five moves per side for one or two pieces including a king against a lone king, and sixteen for three pieces including a king against a lone king. A win on the final allowed move takes precedence. These rules follow the [FMJD international draughts rules](https://www.fmjd.org/docs/Annex_1.pdf).
 
-### Positions and draughts FEN
+#### Positions and draughts FEN
 
 `position` and `fen` accept draughts FEN, for example `W:W32,34,K46:B17,19,K5`. The first letter is the side to move; the next two fields list White and Black pieces. Prefix kings with `K`. Increasing ranges such as `31-50` are accepted. The default is `W:W31-50:B1-20`. This is draughts notation, rather than the six-field FEN used by chess.
 
@@ -82,7 +84,7 @@ On initial connection, `fen` takes precedence over `position`. Afterwards, chang
 
 `setPosition({ "32": "wM", "5": "bK" })` accepts a numbered piece map. Codes are `wM`, `wK`, `bM` and `bK`: white/black man/king. Object input starts with White to move. An empty map or `clear()` creates a non-playable empty board.
 
-### Orientation and human input
+#### Orientation and human input
 
 `orientation="white"` (default) puts White at the bottom; `orientation="black"` puts Black at the bottom. Flipping does not change the side to move.
 
@@ -90,7 +92,19 @@ On initial connection, `fen` takes precedence over `position`. Afterwards, chang
 
 A move includes the entire capture sequence. Highlights show its final destination. If several legal routes share that destination, a route chooser lets the player select the intermediate landings. Promotion is automatic.
 
-### JavaScript API
+#### Playback and history
+
+`user/random` enables human moves for the chosen side; `random/random` locks human input and plays both sides. Random play illustrates legal continuations; it does not search for the best move. Automatic play stops on a game result, a new position, Stop/Pause, or disconnection. Reconnection preserves the board without restarting playback.
+
+The sidebar shows the last move, captured pieces by color and a numbered history, such as `1. White man: 32 → 21 → 12`. Black's reply is numbered `1…`. Captures are recorded only from moves played in this component. Playback controls sit beneath the board, beside the status. Taking a different move after going back replaces the remaining recorded continuation.
+
+### Programming
+
+#### Events
+
+`tp-checkers-change` supplies `{ fen, position }` after loading, playing or navigating. `tp-checkers-move` supplies `{ from, to, path, captures, promotion, fen }` after a complete turn. Captures contain `square`, `color` (`w`/`b`) and `type` (`m`/`k`). `tp-checkers-end` supplies `{ fen, result }` when a played move ends the game. `tp-checkers-error` supplies `{ message }` for invalid positions or play parameters. Events bubble. Illegal or ambiguous API moves return false without changing the board.
+
+#### JavaScript API
 
 Import the component before calling its methods. Square arguments accept numbers or strings from 1 to 50, independently of orientation.
 
@@ -123,17 +137,7 @@ checkers.move(32, 12, [32, 21, 12]);
 checkers.previousMove();
 ~~~
 
-### Playback and history
-
-`user/random` enables human moves for the chosen side; `random/random` locks human input and plays both sides. Random play illustrates legal continuations; it does not search for the best move. Automatic play stops on a game result, a new position, Stop/Pause, or disconnection. Reconnection preserves the board without restarting playback.
-
-The sidebar shows the last move, captured pieces by color and a numbered history, such as `1. White man: 32 → 21 → 12`. Black's reply is numbered `1…`. Captures are recorded only from moves played in this component. Playback controls sit beneath the board, beside the status. Taking a different move after going back replaces the remaining recorded continuation.
-
-### Events
-
-`tp-checkers-change` supplies `{ fen, position }` after loading, playing or navigating. `tp-checkers-move` supplies `{ from, to, path, captures, promotion, fen }` after a complete turn. Captures contain `square`, `color` (`w`/`b`) and `type` (`m`/`k`). `tp-checkers-end` supplies `{ fen, result }` when a played move ends the game. `tp-checkers-error` supplies `{ message }` for invalid positions or play parameters. Events bubble. Illegal or ambiguous API moves return false without changing the board.
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-checkers`. Select **Code** to see or edit the program.
 
@@ -176,7 +180,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -279,14 +283,14 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
+#### See also
+
+- [`<tp-chess>`](#/components/chess/index.md) : Explore chess positions with the same playback controls.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-chess>`](#/components/chess/index.md) : Explore chess positions with the same playback controls.
 <!-- tp-docgen:dependencies:end -->

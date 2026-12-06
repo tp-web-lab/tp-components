@@ -101,7 +101,9 @@ Use `<tp-graph-analog-circuit>` as shown below.
 <tp-graph-analog-circuit grid grid-size="20" message="Run the transient analysis and inspect Vin and Vout." src="/docs/components/graph-analog-circuit/examples/rc-filter.json"></tp-graph-analog-circuit>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-analog-circuit`. Select **Code** to see or edit the program.
 
@@ -144,7 +146,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

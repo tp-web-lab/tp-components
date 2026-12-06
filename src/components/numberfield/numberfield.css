@@ -83,3 +83,17 @@ tp-numberfield [data-tp-numberfield-copy] {
  position: static; transform: none; margin: 0; grid-column: 4; grid-row: 1;
  min-inline-size: 1.75rem; min-block-size: 1.75rem;
 }
+
+/* The suffix and optional buttons occupy their own tracks. Only visible
+   controls create a column, with one gap after the native steppers. */
+tp-numberfield:not([range]):not([icon]) [data-tp-numberfield-control] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+}
+tp-numberfield:not([range]):not([icon]) [data-tp-numberfield-control] > [data-tp-numberfield-input] {
+  padding-inline-end: 0;
+}
+tp-numberfield:not([range]):not([icon]) :is([data-tp-numberfield-suffix], [data-tp-numberfield-copy]) {
+  grid-column: auto;
+}

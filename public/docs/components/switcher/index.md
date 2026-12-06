@@ -102,7 +102,9 @@ The default gap is `1rem`, and the default width threshold is `30rem`. Below thi
 <tp-switcher></tp-switcher>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-switcher`. Select **Code** to see or edit the program.
 
@@ -145,7 +147,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

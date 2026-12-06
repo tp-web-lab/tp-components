@@ -90,13 +90,15 @@ Javascript API
 - To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
 - To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 
-### Configuration
+### Authoring
+
+#### Configuration
 
 `mode="default"` (the default) and `mode="lite"` show the normal interface. `mode="simple"` opens the source editor and hides the interpreter header, welcome and engine information, and buttons below the query. The query and output remain available: use Return or Shift+Return to reload changed source before executing. Changing mode preserves the source, query and session.
 
 The Run button, <kbd>Return</kbd> and <kbd>Shift</kbd>+<kbd>Return</kbd> in the query field reload the program if its source has changed, then execute the current query. An unchanged program keeps its existing session. A changed program starts a fresh session, so previous runtime state is discarded; the query text is retained. A source-loading error is shown without executing the query. A successful reload displays “> Program reloaded.” before the query; unchanged source produces no reload message.
 
-### Source and commands
+#### Source and commands
 
 Use `src` for an external Python file, `value` for a program string, or an inline `<script type="tp/python">`. Source precedence is `src`, then `value`, then script. Inline sources are dedented while preserving Python indentation. `filename` sets the toolbar and editor filename; otherwise the external basename, script filename or `program.py` is used.
 
@@ -104,11 +106,11 @@ Python initializes when the component opens. Wait for the controls to become ava
 
 The final expression is displayed using Python's `repr`; a statement without a result displays `None`. `print` and error output appear in the transcript. Exceptions include a traceback and do not close the session. `await` expressions are supported by Pyodide.
 
-### Toolbar and session
+#### Toolbar and session
 
 Edit source opens a `tp-code-editor` configured for Python. Run reloads modified source in a fresh session before executing the query. Reset restores the originally loaded program and initial command. Clear removes the transcript while keeping variables and history. Color, theme and fullscreen apply to this interpreter.
 
-### Execution trace
+#### Execution trace
 
 The boolean `tracer` attribute enables Trace execution. It is absent by default: no trace button is shown and `openTrace()` does nothing. Add `tracer` to enable it, for example `<tp-python tracer>`. Removing the attribute stops any recording, closes its drawer and removes the button. It can also be changed with the `tracer` boolean property. The button appears in the toolbar in default and lite modes. In simple mode, it appears next to the query while the toolbar remains hidden.
 
@@ -116,13 +118,13 @@ Trace execution opens a resizable `tp-drawer` at an initial width of 75%, contai
 
 The recording runs in a fresh isolated Python Worker, without changing the interpreter's variables or transcript. Earlier commands and imports from its live session are not carried over: the source and query must be self-contained. The trace supports the same limits as [Python tracer](#/components/python-tracer/index.md). Closing the drawer stops an active recording; reopening it captures the latest source and query. The existing drawer width is retained after resizing. With `tracer` enabled, `openTrace()` also opens the trace programmatically.
 
-### Engine information
+#### Engine information
 
 The engine banner appears only on the first interpreter of this language opened in the page. It is not repeated after Reset, a source reload, or when another interpreter of the same language is opened. Reloading the page allows it to appear again.
 
 The Engine line initially shows `Python · Loading Pyodide…`. After loading, it displays `Python X.Y.Z · Pyodide A.B.C`, using `sys.version` and the loaded Pyodide version. Resetting or reloading the source does not repeat this information. Internet access is required for the initial Pyodide download; browser caching can reuse its files.
 
-### Execution model and DOM
+#### Execution model and DOM
 
 The interface uses light DOM and shares its toolbar, prompt, editor, history, source loading and lifecycle with the JavaScript and TypeScript interpreters. The Python adapter reuses the library's Pyodide loader in a separate execution context per session. Variables, imports, output and event callbacks are isolated from other interpreters.
 
@@ -130,11 +132,13 @@ Python runs in the browser through [Pyodide](https://pyodide.org/). The standard
 
 Use `from js import parent` and `parent.document` to access the page containing the interpreter. `js.document` alone refers to its hidden execution context. For event listeners, create and retain a proxy with `pyodide.ffi.create_proxy`; destroy it when no longer used. The DOM example demonstrates this with a `tp-button`. Reset starts a fresh Python session; author-created DOM elements and listeners in the containing page are not automatically removed. Run the setup command again to replace them.
 
-### JavaScript API
+### Programming
+
+#### JavaScript API
 
 `run(code?)` executes the supplied command or current prompt. `clear()`, `reset()` and `toggleSource()` expose the corresponding controls. `applySource()` remains available to reload the editor source without executing a query. Wait until the component's `aria-busy` attribute is `false` before calling methods during initial loading.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-python`. Select **Code** to see or edit the program.
 
@@ -177,7 +181,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

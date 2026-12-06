@@ -80,7 +80,9 @@ Javascript API
 - To rotate the focused piece forward by one step, press <kbd>R</kbd>.
 - To rotate the focused piece backward by one step, press <kbd>Shift</kbd>+<kbd>R</kbd>.
 
-### Image and piece count
+### Authoring
+
+#### Image and piece count
 
 `pieces` sets the exact number of pieces, from 1 to 144 (16 by default). For square and interlocking pieces, a rectangular factor grid is chosen to approximate the image's aspect ratio. For example, a landscape image with 12 pieces uses four columns and three rows. Prime counts produce a single row or column; composite counts are usually more convenient to play.
 
@@ -88,7 +90,7 @@ For these two shapes, every grid cell is square. The complete image is fitted in
 
 For triangles and hexagons, the board follows the outline of a compact tiling of whole regular polygons. The exact requested count is preserved, including prime counts; the last row can be shorter. The image fills the bounding rectangle and is cropped to the board silhouette without distortion. Show image uses this same silhouette.
 
-### Piece shapes and orientation
+#### Piece shapes and orientation
 
 - `shape="puzzle"` (default) creates interlocking pieces. Neighboring tabs and sockets are complementary, while the outer border stays straight.
 - `shape="square"` creates straight square tiles.
@@ -99,13 +101,15 @@ For triangles and hexagons, the board follows the outline of a compact tiling of
 
 Changing `src`, `pieces`, `shape` or `exact-orientation` starts a new game. Changing `alt` updates the image description without losing progress. Keep a useful description for players who cannot identify the image visually; provide an alternative activity when spatial manipulation is unsuitable.
 
-### Assembly and assistance
+#### Assembly and assistance
 
 Pieces begin in a shuffled tray below the target frame. A correctly oriented piece snaps to its own target when its center comes within 0.22 cell units. Correct placement requires both the original image position and an upright orientation, even when a piece looks visually symmetric. Pieces may overlap during assembly; selecting a piece for dragging brings it to the front. The play area keeps pieces within reach.
 
 Show image toggles a translucent reference inside the target frame without moving pieces. The controls and keyboard provide alternatives to the right-click rotation menu, including on touch devices. Undo and Redo track placements and rotations; Shuffle rearranges every piece and clears the history.
 
-### JavaScript API and events
+### Programming
+
+#### JavaScript API and events
 
 The `src`, `pieces`, `shape`, `alt` and `exactOrientation` properties reflect their attributes. Use `placements` to read independent copies of the current positions, and `isSolved`, `canUndo` and `canRedo` to inspect state.
 
@@ -115,7 +119,7 @@ The `src`, `pieces`, `shape`, `alt` and `exactOrientation` properties reflect th
 
 The introductory landscape is an original local SVG fixture; it needs no external image service.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-puzzle`. Select **Code** to see or edit the program.
 
@@ -158,7 +162,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -261,14 +265,14 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
+#### See also
+
+- [`<tp-tangram>`](#/components/tangram/index.md) : Assemble a silhouette from seven geometric pieces.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-tangram>`](#/components/tangram/index.md) : Assemble a silhouette from seven geometric pieces.
 <!-- tp-docgen:dependencies:end -->

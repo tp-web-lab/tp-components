@@ -75,7 +75,19 @@ Javascript API
 
 - To dismiss the callout, press <kbd>Enter</kbd>/<kbd>Space</kbd> on its close button.
 
-### From a programming language
+### Authoring
+
+Add the following markup to your document.
+
+```html
+<tp-callout variant="info" heading="Information">
+  The workshop starts at 9:00.
+</tp-callout>
+```
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-callout`. Select **Code** to see or edit the program.
 
@@ -118,7 +130,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

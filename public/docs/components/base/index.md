@@ -63,26 +63,6 @@ Javascript API
 - To open help for the component under the pointer or the focused component, press <kbd>Ctrl</kbd>+<kbd>?</kbd>, holding <kbd>Shift</kbd> if your layout requires it to type <kbd>?</kbd>.
 - To choose which component in the hierarchy to inspect, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd>, holding <kbd>Shift</kbd> if your layout requires it to type <kbd>?</kbd>.
 
-### Configuration
-
-`<tp-base>` installs the global reset, design tokens, and common tp-components styles once in the document. Every component that extends `TpBase` therefore starts from the same visual foundation without loading those styles again.
-
-It also provides the shared user help system. Press Ctrl+? on a hovered or focused component to open “User help” in a tp-component-viewer with Doc, Demo and API panels. The drawer opens in the outer page even when the target is inside an embedded preview. Its header provides color and theme selectors, Expand, Collapse and Close controls. The demo starts from an independent copy of the targeted instance, preserving its content and current attributes at the time help is requested.
-
-The help drawer header offers three buttons for the selected component:
-
-- **User help** shows its independent preview and interaction instructions.
-- **Author help** opens its component documentation in the drawer.
-- **Developer help** opens its generated TypeDoc class reference in the drawer.
-
-The drawer opens on User help. Switching views keeps the originally selected component.
-
-### Tables and code
-
-Tables use the same content-sized layout, cell spacing, neutral heading background and borders in all markup renderers. Explicit column widths and cell formatting take precedence.
-
-Native `pre`/`code` blocks remain native HTML. They share the syntax colors, font, line height and content padding of `tp-code-editor`, without an outer border. Both follow the surrounding light or dark theme; explicit code palettes remain available. Language-tagged blocks are highlighted lazily and retain their hover copy button.
-
 ### Authoring
 
 `<tp-base>` is primarily an extension point for component authors. Application interfaces should normally use one of its specialized subclasses.
@@ -110,7 +90,29 @@ A component only needs a `connectedCallback()` for additional setup. An override
 
 The host page can set `tp-components-docs-root` and `tp-components-api-root` meta elements to locate the author guides and TypeDoc output. Their defaults are `/docs/components/` and `/api/`. Generate the API with `pnpm docs:api` to include `component-pages.json`, which maps component tags to their actual TypeDoc class pages. In `tp-docs`, these locations are configured automatically; run the components documentation server alongside another guide when using Author help or Developer help in development.
 
-### Rendering with `TpRenderable`
+#### Configuration
+
+`<tp-base>` installs the global reset, design tokens, and common tp-components styles once in the document. Every component that extends `TpBase` therefore starts from the same visual foundation without loading those styles again.
+
+It also provides the shared user help system. Press Ctrl+? on a hovered or focused component to open “User help” in a tp-component-viewer with Doc, Demo and API panels. The drawer opens in the outer page even when the target is inside an embedded preview. Its header provides color and theme selectors, Expand, Collapse and Close controls. The demo starts from an independent copy of the targeted instance, preserving its content and current attributes at the time help is requested.
+
+The help drawer header offers three buttons for the selected component:
+
+- **User help** shows its independent preview and interaction instructions.
+- **Author help** opens its component documentation in the drawer.
+- **Developer help** opens its generated TypeDoc class reference in the drawer.
+
+The drawer opens on User help. Switching views keeps the originally selected component.
+
+#### Tables and code
+
+Tables use the same content-sized layout, cell spacing, neutral heading background and borders in all markup renderers. Explicit column widths and cell formatting take precedence.
+
+Native `pre`/`code` blocks remain native HTML. They share the syntax colors, font, line height and content padding of `tp-code-editor`, without an outer border. Both follow the surrounding light or dark theme; explicit code palettes remain available. Language-tagged blocks are highlighted lazily and retain their hover copy button.
+
+### Programming
+
+#### Rendering with `TpRenderable`
 
 To build a component that updates its own light DOM, extend `TpRenderable`. This abstract subclass of `TpBase` adds the following rendering contract:
 
@@ -138,7 +140,7 @@ protected override render(): void {
 
 Here `super.connectedCallback()` installs the shared and component styles. The explicit `this.render()` call then applies the current variant and synchronizes the heading. When an observed attribute such as `heading` changes, the callout calls `this.render()` again to update its presentation. Declarative components such as `tp-note` can extend `TpBase` directly because they leave presentation to the components that display their content.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-base`. Select **Code** to see or edit the program.
 
@@ -181,7 +183,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

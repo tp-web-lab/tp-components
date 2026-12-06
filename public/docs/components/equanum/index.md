@@ -72,13 +72,15 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Numbered equations
+### Authoring
+
+#### Numbered equations
 
 Put a display `tp-math` inside `tp-equanum`. Set `ref` to a document-local identifier and `number` to the explicit number, without parentheses. The component displays the number at the right edge. It does not invent a numbering sequence.
 
 Use `tp-ref href="=energy"` to display `(2.1)` and preview the equation on hover or keyboard focus. A `label` on the reference overrides that text. References use the same document boundaries as notes and bibliography entries; unresolved references remain disabled.
 
-### Reference scope
+#### Reference scope
 
 The Basic usage example wraps the equation and its reference in `div[data-tp-reference-scope]`. This attribute defines a local reference boundary: `tp-ref` resolves `energy` inside that boundary, allowing independent examples to reuse the same identifier. The empty attribute value is intentional; its presence defines the boundary.
 
@@ -86,15 +88,17 @@ The wrapper is optional when an enclosing document already provides the intended
 
 See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
 
-### Existing MathJax numbers
+#### Existing MathJax numbers
 
 Set `target="#formula-id"` to associate the definition with an existing equation. This form is hidden and adds no number. TP LaTeX uses it to preserve MathJax tags and aligned multi-row environments; references to align, alignat, flalign, gather and eqnarray rows preview only the labelled row and its number. A multline equation retains its complete-group preview. Multiple labels may target the same group.
 
-### Native LaTeX conversion
+#### Native LaTeX conversion
 
 Simple wrappers export as `equation` with `tag` and `label`; references export as `ref` or `eqref`. TP LaTeX's equation groups retain their native environment, row tags and labels. Markdown, AsciiDoc and reStructuredText retain the preview association through TP custom elements because their native mathematical notation does not describe this interaction. Unsupported rich wrappers, AsciiMath and unresolved targets retain their custom-element form.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-equanum`. Select **Code** to see or edit the program.
 
@@ -137,7 +141,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -185,15 +189,15 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 
+#### See also
+
+- [`<tp-math>`](#/components/math/index.md) : Renders the mathematical expression.
+- [`<tp-ref>`](#/components/ref/index.md) : Displays an equation preview for an equals-prefixed reference.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-math>`](#/components/math/index.md) : Renders the mathematical expression.
-- [`<tp-ref>`](#/components/ref/index.md) : Displays an equation preview for an equals-prefixed reference.
 <!-- tp-docgen:dependencies:end -->

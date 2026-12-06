@@ -131,7 +131,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 This component has no dedicated keyboard shortcuts.
 
-### Article structure
+### Authoring
+
+#### Article structure
 
 Start each article with a level-two heading, followed by a native definition list and the article body. Use these terms:
 
@@ -147,11 +149,13 @@ Start each article with a level-two heading, followed by a native definition lis
 
 In reStructuredText, begin the index with a document title, then use second-level article headings. Dates and identifiers are validated; an error is displayed rather than silently dropping invalid articles.
 
-### Selection and pagination
+#### Selection and pagination
 
 Use `page-size` to set the number of articles per page. `category` and `tag` apply together. `page` selects a list page and `article` opens an article by its identifier. Returning to the list preserves the current page and filters. No browser URL or history is changed, so multiple blogs can coexist.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markup-blog`. Select **Code** to see or edit the program.
 
@@ -194,7 +198,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -258,17 +262,17 @@ All tp-components and external tools used by this component are loaded automatic
 | [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
+#### See also
+
+- [`<tp-asciidoc-blog>`](#/components/asciidoc-blog/index.md) : Browse and read articles written in asciidoc.
+- [`<tp-html-blog>`](#/components/html-blog/index.md) : Browse and read articles written in html.
+- [`<tp-markdown-blog>`](#/components/markdown-blog/index.md) : Browse and read articles written in markdown.
+- [`<tp-restructuredtext-blog>`](#/components/restructuredtext-blog/index.md) : Browse and read articles written in restructuredtext.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-asciidoc-blog>`](#/components/asciidoc-blog/index.md) : Browse and read articles written in asciidoc.
-- [`<tp-html-blog>`](#/components/html-blog/index.md) : Browse and read articles written in html.
-- [`<tp-markdown-blog>`](#/components/markdown-blog/index.md) : Browse and read articles written in markdown.
-- [`<tp-restructuredtext-blog>`](#/components/restructuredtext-blog/index.md) : Browse and read articles written in restructuredtext.
 <!-- tp-docgen:dependencies:end -->

@@ -92,7 +92,9 @@ For an `<audio>` element, the component downloads an existing source in the chos
 
 The default trigger uses the `save-audio` icon from the components library, with the same lower-right download arrow as `tp-save-image`. An explicit `name` selects an icon from the standard library.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-save-audio`. Select **Code** to see or edit the program.
 
@@ -135,7 +137,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

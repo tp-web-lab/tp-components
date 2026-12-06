@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpScheme[query=(square 7)]{
+\wcTpScheme[query={(square 7)}]{
   \wcScript[type=tp/scheme]|
     (define (square x)
       (* x x))
@@ -40,7 +40,7 @@ document.body.append(example);
   import "/components/scheme/scheme.js";
 |
 
-\wcTpScheme[query=(setup-dom)]{
+\wcTpScheme[query={(setup-dom)}]{
   \wcScript[type=tp/scheme]|
     (define (setup-dom)
       (let ((host (document.getElementById "scheme-dom-demo"))
@@ -64,7 +64,7 @@ document.body.append(example);
 % !tp-example Errors and recovery
 \documentclass{article}
 \begin{document}
-\wcTpScheme[query=(error "Expected error")]{
+\wcTpScheme[query={(error "Expected error")}]{
   \wcScript[type=tp/scheme]|(define (square x) (* x x))|
 }
 \end{document}
@@ -72,7 +72,7 @@ document.body.append(example);
 % !tp-example Exact numbers and lists
 \documentclass{article}
 \begin{document}
-\wcTpScheme[query=(map (lambda (x) (* x x)) (list 1/2 2/3 3/4))]{}
+\wcTpScheme[query={(map (lambda (x) (* x x)) (list 1/2 2/3 3/4))}]{}
 \end{document}
 
 % !tp-example Presentation modes and automatic reload
@@ -89,7 +89,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Default}
 
-\wcTpScheme[mode=default,query=(answer)]{
+\wcTpScheme[mode=default,query={(answer)}]{
   \wcScript[type=tp/scheme,filename=answer.scm]|
     (define (answer) 10)
   |
@@ -97,7 +97,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Lite}
 
-\wcTpScheme[mode=lite,query=(answer)]{
+\wcTpScheme[mode=lite,query={(answer)}]{
   \wcScript[type=tp/scheme,filename=answer.scm]|
     (define (answer) 10)
   |
@@ -105,7 +105,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Simple}
 
-\wcTpScheme[mode=simple,query=(answer)]{
+\wcTpScheme[mode=simple,query={(answer)}]{
   \wcScript[type=tp/scheme,filename=answer.scm]|
     (define (answer) 10)
   |
@@ -115,7 +115,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 % !tp-example Execution trace drawer
 \documentclass{article}
 \begin{document}
-\wcTpScheme[tracer,filename=factorial.scm,query=(factorial 5)]{
+\wcTpScheme[tracer,filename=factorial.scm,query={(factorial 5)}]{
   \wcScript[type=tp/scheme]|
     (define (factorial n)
       (if (<= n 1)

@@ -202,6 +202,8 @@ The components in the `tp-components` library are grouped by their primary purpo
 
 | Component | Description |
 | --- | --- |
+| <tp-icon name="abc-music" library="components" size="1.25em"></tp-icon> [`<tp-abc-music>`](abc-music/index.md) | Displays a tune in ABC notation as scalable sheet music with optional playback. |
+| <tp-icon name="abc-music-viewer" library="components" size="1.25em"></tp-icon> [`<tp-abc-music-viewer>`](abc-music-viewer/index.md) | Provides an interactive ABC notation editor with a sheet music preview and optional playback. |
 | <tp-icon name="audio-playlist" library="components" size="1.25em"></tp-icon> [`<tp-audio-playlist>`](audio-playlist/index.md) | Plays a list of audio tracks sequentially or in shuffled order. |
 | <tp-icon name="audio-recorder" library="components" size="1.25em"></tp-icon> [`<tp-audio-recorder>`](audio-recorder/index.md) | Records microphone audio locally for replay and download. |
 | <tp-icon name="carousel" library="components" size="1.25em"></tp-icon> [`<tp-carousel>`](carousel/index.md) | The custom `<tp-carousel>` element displays images one at a time in a horizontal or vertical carousel. |

@@ -2,8 +2,8 @@
 \documentclass{article}
 \begin{document}
 \wcTpBox[data-tp-color-scope]{
-  \rawhtml|<tp-control value="color,theme"></tp-control>|
-  Change the color or theme of this box. The inline code \rawhtml*|<code>hello(world)</code>| uses the selected brand color.
+  \wcTpControl[value={color,theme}]{}
+  Change the color or theme of this box. The inline code \verb|hello(world)| uses the selected brand color.
 
 }
 \end{document}
@@ -44,7 +44,7 @@ document.body.append(example);
 % !tp-example All controllers
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-control value="clock,lang,dir,color,theme,screen,fullscreen" langs="en,fr"></tp-control>|
+\wcTpControl[value={clock,lang,dir,color,theme,screen,fullscreen},langs={en,fr}]{}
 \end{document}
 
 % !tp-example Initially hidden

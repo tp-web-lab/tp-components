@@ -112,7 +112,9 @@ Javascript API
 
 - To expand or collapse the question, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
 
-### External source (`src`)
+### Authoring
+
+#### External source (`src`)
 
 `src` is the URL of a source file or a JSON project to edit. It is forwarded to the embedded playground or viewer. `test` is the separate test file used when submitting the current program.
 
@@ -120,7 +122,7 @@ The default is an empty string. Relative URLs are resolved from the containing d
 
 Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
 
-### Exercise and tests
+#### Exercise and tests
 
 Set `src` to the learner's `.ml` file or project JSON and add an optional Feedback filename to an external `.test.ml` file. Use a description list for Title, Prompt, an optional Feedback test filename and Solution. The initial example intentionally fails; replace its function body with `x * 2` and submit again.
 
@@ -132,7 +134,7 @@ test_equal "Zero" 0 (double 0);;
 test_assert "Negative number" (double (-2) = -4);;
 ```
 
-### OCaml execution
+#### OCaml execution
 
 The engine is an OCaml 5.5.2 toplevel compiled with [Js_of_ocaml 6.5.0](https://ocsigen.org/js_of_ocaml/). The runtime and standard library are distributed with tp-components and loaded on demand; a CDN is not required. Sessions are independent, except for cells in the same notebook. When rebundling the library into an application, copy the distributed `runtimes/ocaml` directory into the application’s public assets at the deployment root. Keep its license and source files alongside the runtime.
 
@@ -140,7 +142,7 @@ Expressions display their value and inferred type. `print_endline` and `Printf.p
 
 Browser bindings are available through `Js_of_ocaml`. Use `Tp_dom.document ()` and `Tp_dom.window ()` to access the containing interpreter page or the active project/cell preview. Standard OCaml calls such as `Dom.appendChild` and `Dom_html.addEventListener` work without preprocessing. PPX syntax such as `##` is not enabled. This browser runtime does not install arbitrary opam packages or provide operating-system processes. Run trusted code: browser bindings can modify the page, and a synchronous infinite loop can block it.
 
-### Optional test feedback
+#### Optional test feedback
 
 The Basic usage and Explicit Feedback file examples start with the same deliberate error in all six languages: `double(x)` computes `x + 1`. The tests check `double(3) = 6`, `double(0) = 0` and `double(-2) = -4`: all three initially fail, including zero. Change the calculation to `x * 2` and submit again; all three pass.
 
@@ -164,7 +166,9 @@ Links are also accepted for compatibility. Relative filenames and links resolve 
 
 Feedback displays the test results and final summary in the console, without an additional table. Scheme reports each test name and status, with failure details. Loading or execution errors are reported in Feedback. Without a test file, Submit displays “No tests provided.” and does not mark the answer as correct.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-ocaml-viewer-question`. Select **Code** to see or edit the program.
 
@@ -207,7 +211,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

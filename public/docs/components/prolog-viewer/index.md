@@ -164,12 +164,6 @@ Javascript API
 - To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 - To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Configuration
-
-Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
-
-Engine versions and documentation links are displayed only in the Prolog interpreter, once per page.
-
 ### Authoring
 
 Use **Run** to execute the current query in `query.pl` against the program in `program.pl`.
@@ -182,7 +176,13 @@ The `src` attribute accepts either a JSON project or a single prolog source file
 
 Source contents are preserved. URL query parameters do not affect extension detection. Dependencies and companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files display an error in the output. Existing JSON sources, including extensionless URLs, remain supported.
 
-### SWI-Prolog runtime
+#### Configuration
+
+Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
+
+Engine versions and documentation links are displayed only in the Prolog interpreter, once per page.
+
+#### SWI-Prolog runtime
 
 Prolog runs on demand with SWI-Prolog WASM (distribution `swipl-wasm` 8.3.1). Execution uses the same runtime in viewers, playgrounds, notebooks, questions and exported HTML notebooks. Prolog source files retain their modules and relative `use_module`/`include` paths.
 
@@ -192,7 +192,7 @@ Use `library(clpfd)` for integer constraints, including `ins`, `#=` and `labelin
 
 Tests can use [PlUnit](https://www.swi-prolog.org/pldoc/package/plunit.html): load `library(plunit)`, declare a suite with `begin_tests/1` and `end_tests/1`, and write `test/1` or `test/2` clauses. The test command runs `run_tests/0` and reports success or failure. Existing TP `:- test(Name, Goal[, Expected]).` directives remain supported in files without a PlUnit suite.
 
-### Presentation mode
+#### Presentation mode
 
 Set `mode="default"` for the standard viewer, `mode="lite"` for the compact presentation, or `mode="simple"` for only the source editor and rendered output. Simple mode always shows both panes, hides the viewer toolbar and uses <kbd>Shift</kbd>+<kbd>Enter</kbd> to run the edited source. The panes adapt to the available width.
 
@@ -200,7 +200,9 @@ The historical boolean `lite` attribute remains an alias for `mode="lite"` when 
 
 Programming viewers already use a compact toolbar, so `lite` retains their standard controls. In all three modes, messages and errors appear directly in the output.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-prolog-viewer`. Select **Code** to see or edit the program.
 
@@ -243,7 +245,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

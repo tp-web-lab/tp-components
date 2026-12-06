@@ -567,10 +567,17 @@ export class TpComponentViewer extends TpRenderable {
 		];
 		for (const item of ordered) {
 			const choices = this.choices(item);
+			const instrument =
+				(this.api?.tagname === "tp-abc-music" || this.api?.tagname === "tp-abc-music-viewer") && item.name === "instrument";
 			const control = document.createElement(
-				choices ? "tp-radio-list" : fieldTag(item),
+				instrument ? "select" : choices ? "tp-radio-list" : fieldTag(item),
 			) as ValueControl;
 			control.dataset.componentSetting = item.name;
+			if ((this.api?.tagname === "tp-abc-music" || this.api?.tagname === "tp-abc-music-viewer") && item.name === "value") {
+				control.setAttribute("multiline", "");
+				control.setAttribute("rows", "4");
+				control.style.flexBasis = "100%";
+			}
 			control.setAttribute("label", item.name);
 			control.setAttribute("label-position", "top");
 			if (choices) {
@@ -581,7 +588,28 @@ export class TpComponentViewer extends TpRenderable {
 				control.setAttribute("placeholder", defaultValue(item));
 			}
 			if (!choices && !fields.isConnected) container?.append(fields);
-			(choices ? container : fields)?.append(control);
+			if (instrument) {
+				const label = document.createElement("label");
+				label.textContent = item.name;
+				label.style.display = "grid";
+				label.append(control);
+				fields.append(label);
+				for (let i = 0; i < 128; i++)
+					control.append(new Option(String(i), String(i)));
+				void import("abcjs")
+					.then(({ default: abcjs }) => {
+						const names: readonly string[] = abcjs.synth.instrumentIndexToName;
+						for (const option of control.querySelectorAll("option")) {
+							const name = names[Number(option.value)];
+							if (name)
+								option.textContent =
+									option.value + " · " + name.replaceAll("_", " ");
+						}
+					})
+					.catch(() => {
+						/* Numeric programs remain usable if names cannot be loaded. */
+					});
+			} else (choices ? container : fields)?.append(control);
 			control.addEventListener("change", () => {
 				const value = choices
 					? (choices[Number(control.value) - 1]?.value ?? "")

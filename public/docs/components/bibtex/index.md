@@ -69,13 +69,15 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Input and output
+### Authoring
+
+#### Input and output
 
 Set `in="bibtex"` (default) or `in="clsjson"` for CSL-JSON records. Set `out="tp-biblio"` (default) or `out="latex"`. The component displays generated source in a readonly tp-code-editor; it does not insert bibliography entries into the document. All elements use Light DOM.
 
 A nonempty `src` takes priority over an inline script. Relative URLs resolve against the containing document. BibTeX scripts use `type="tp/bibtex"` or `application/x-bibtex`; CSL-JSON scripts use `type="tp/clsjson"`, `application/vnd.citationstyles.csl+json` or `application/json`. The `in` attribute selects the parser; the filename does not override it. Updating src, in, out or the script updates the result.
 
-### Retrieve the generated string
+#### Retrieve the generated string
 
 `getCode()` returns the latest generated source according to `out`, interpreted from the input according to `in`. Await `refresh()` when loading a remote source:
 
@@ -94,7 +96,7 @@ console.log(code);
 
 Listen for `tp-bibtex-load` to read `event.detail.code`, or `tp-bibtex-error` for the error message. Loading or errors clear stale output; getCode then returns an empty string. refresh reports failures through the error event and the visible message. An empty bibliography also produces an empty string.
 
-### Render the LaTeX output
+#### Render the LaTeX output
 
 The generated bibliography can be passed directly to tp-latex. This example uses the output of the BibTeX books example, with a citation added before it:
 
@@ -102,7 +104,7 @@ The generated bibliography can be passed directly to tp-latex. This example uses
 
 The bibliography title and labelled entries use semantic HTML and shared TP styles. The print-width argument (99) does not impose a web width. The bibliography is visible; unlike tp-biblio definitions, it does not require tp-listof.
 
-### Conversion rules and limits
+#### Conversion rules and limits
 
 Entries keep source order and citation keys. The default output contains one tp-biblio per entry, with ref, title and a paragraph. LaTeX output uses thebibliography, bibitem and emph, without a document wrapper or extra packages. The same output renders directly in tp-latex, including citation links. Paste the generated definitions into the destination document; tp-ref references use `@key` and LaTeX citations use `\cite{key}`.
 
@@ -112,7 +114,9 @@ CSL-JSON accepts an array of records or a single record with a unique id. Suppor
 
 This is a simple fixed-order bibliography, not a citation-style processor: no BST/CSL style files, locale-specific author formatting, bibliography sorting or automatic citation numbering are applied. The entry type does not select a different citation template.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-bibtex`. Select **Code** to see or edit the program.
 
@@ -155,7 +159,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

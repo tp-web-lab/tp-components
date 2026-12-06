@@ -82,7 +82,9 @@ Choose an icon with `name` and `library`, or load an SVG with `src`. Source prio
 
 The built-in libraries include `tp`, `chess`, `components`, `flags`, `languages`, `letters`, `numbers` and `screens`. Named libraries load automatically when used; for example, `<tp-icon library="chess" name="chess-king"></tp-icon>`.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-icon`. Select **Code** to see or edit the program.
 
@@ -125,7 +127,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpVideoPlayer[src=/docs/components/video-player/examples/clip-1.mp4,controls,label=Moving shapes]{}
+\wcTpVideoPlayer[src=/docs/components/video-player/examples/clip-1.mp4,controls,label={Moving shapes}]{}
 \end{document}
 
 % !tp-example Javascript API
@@ -25,5 +25,5 @@ document.body.append(example);
 % !tp-example YouTube video
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-video-player src="https://www.youtube.com/watch?v=4n0M4YRAVjc" controls="" label="Virtual reality introduction"></tp-video-player>|
+\wcTpVideoPlayer[src={https://www.youtube.com/watch?v=4n0M4YRAVjc},controls,label={Virtual reality introduction}]{}
 \end{document}

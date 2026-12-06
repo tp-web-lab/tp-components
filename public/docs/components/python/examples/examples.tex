@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpPython[query=square(7)]{
+\wcTpPython[query={square(7)}]{
   \wcScript[type=tp/python]|
     def square(x):
         return x * x
@@ -35,7 +35,7 @@ document.body.append(example);
 % !tp-example Persistent session
 \documentclass{article}
 \begin{document}
-\wcTpPython[query=next(counter)]{
+\wcTpPython[query={next(counter)}]{
   \wcScript[type=tp/python]|
     from itertools import count
 
@@ -47,7 +47,7 @@ document.body.append(example);
 % !tp-example Async functions and output
 \documentclass{article}
 \begin{document}
-\wcTpPython[query=await answer()]{
+\wcTpPython[query={await answer()}]{
   \wcScript[type=tp/python]|
     import asyncio
 
@@ -62,7 +62,7 @@ document.body.append(example);
 % !tp-example External Python file
 \documentclass{article}
 \begin{document}
-\wcTpPython[src=/docs/components/python/examples/squares.py,query=square(9)]{}
+\wcTpPython[src=/docs/components/python/examples/squares.py,query={square(9)}]{}
 \end{document}
 
 % !tp-example DOM elements and click events
@@ -73,7 +73,7 @@ document.body.append(example);
   import "/components/python/python.js";
 |
 
-\wcTpPython[query=setup_dom()]{
+\wcTpPython[query={setup\_dom()}]{
   \wcScript[type=tp/python,filename=dom-demo.py]|
     from js import parent
     from pyodide.ffi import create_proxy
@@ -112,12 +112,12 @@ document.body.append(example);
 % !tp-example Errors and recovery
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-python query="divide(12, 0)">
-  <script type="tp/python" filename="errors.py">
+\wcTpPython[query={divide(12, 0)}]{
+  \wcScript[type=tp/python,filename=errors.py]|
     def divide(numerator, denominator):
         return numerator / denominator
-  </script>
-</tp-python>|
+  |
+}
 \end{document}
 
 % !tp-example Presentation modes and automatic reload
@@ -134,7 +134,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Default}
 
-\wcTpPython[mode=default,query=answer()]{
+\wcTpPython[mode=default,query={answer()}]{
   \wcScript[type=tp/python,filename=answer.py]|
     def answer():
         return 10
@@ -143,7 +143,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Lite}
 
-\wcTpPython[mode=lite,query=answer()]{
+\wcTpPython[mode=lite,query={answer()}]{
   \wcScript[type=tp/python,filename=answer.py]|
     def answer():
         return 10
@@ -152,7 +152,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 
 \subsection*{Simple}
 
-\wcTpPython[mode=simple,query=answer()]{
+\wcTpPython[mode=simple,query={answer()}]{
   \wcScript[type=tp/python,filename=answer.py]|
     def answer():
         return 10
@@ -163,7 +163,7 @@ The result becomes 20 and “> Program reloaded.” appears before the query. Ru
 % !tp-example Execution trace drawer
 \documentclass{article}
 \begin{document}
-\wcTpPython[tracer,filename=factorial.py,query=print(factorial(5))]{
+\wcTpPython[tracer,filename=factorial.py,query={print(factorial(5))}]{
   \wcScript[type=tp/python]|
     def factorial(n):
         if n <= 1:

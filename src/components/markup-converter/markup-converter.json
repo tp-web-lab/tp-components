@@ -222,6 +222,11 @@
       "summary": "LaTeX.js conversion and patched TikZJax assets."
     },
     {
+      "name": "tp-restructuredtext",
+      "url": "https://www.npmjs.com/package/@tp/tp-restructuredtext",
+      "summary": "reStructuredText parsing and rendering."
+    },
+    {
       "name": "tp-utilities",
       "url": "https://www.npmjs.com/package/@tp/tp-utilities",
       "summary": "Shared parsers, games and rendering utilities."

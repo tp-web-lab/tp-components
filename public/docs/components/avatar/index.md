@@ -80,7 +80,9 @@ Use `shape="circle"` (default) or `shape="square"`. The shared sizes `xxs`, `xs`
 
 Provide `label` with the full name when the avatar conveys identity. Omit it when adjacent text already identifies the person: the avatar is then decorative. Initials are treated as plain text, not HTML. Content is configured through attributes; child nodes are reserved for the generated rendering.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-avatar`. Select **Code** to see or edit the program.
 
@@ -123,7 +125,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

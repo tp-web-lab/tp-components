@@ -71,7 +71,9 @@ Use `filter` to search symbol names, entities, groups, glyphs, or code points. U
 
 The picker exposes each symbol’s Unicode notation, hexadecimal and decimal HTML references, and canonical named HTML entity. Aliases are also searchable and shown beside the selected symbol.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-symbol-picker`. Select **Code** to see or edit the program.
 
@@ -114,7 +116,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -3,7 +3,7 @@
 \begin{document}
 \wcTpBox{
   \wcTpLoremIpsum[id=draft-preview,length=5,seed=42]{}
-  \rawhtml|<tp-draft for="draft-preview" rotate="-8" style="--tp-draft-width: 100%">DRAFT</tp-draft>|
+  \wcTpDraft[for=draft-preview,rotate=-8,style={--tp-draft-width: 100\%}]{DRAFT}
 }
 \end{document}
 
@@ -43,13 +43,13 @@ document.body.append(example);
 % !tp-example Full-width stamp and export
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-draft id="review-stamp" style="--tp-draft-width: 100%; --tp-draft-color: #853749; --tp-draft-border-width: 1px; --tp-draft-border-dasharray: 5 3">FOR REVIEW</tp-draft>|
+\wcTpDraft[id=review-stamp,style={--tp-draft-width: 100\%; --tp-draft-color: \#853749; --tp-draft-border-width: 1px; --tp-draft-border-dasharray: 5 3}]{FOR REVIEW}
 
-\rawhtml|<tp-save-image anchor="#review-stamp" filename="for-review"></tp-save-image>|
+\wcTpSaveImage[anchor={\#review-stamp},filename=for-review]{}
 \end{document}
 
 % !tp-example Scaled stamp
 \documentclass{article}
 \begin{document}
-\wcTpDraft[rotate=5,scale=1.5,style=--tp-draft-color: seagreen]{APPROVED}
+\wcTpDraft[rotate=5,scale=1.5,style={--tp-draft-color: seagreen}]{APPROVED}
 \end{document}

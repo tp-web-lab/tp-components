@@ -70,10 +70,6 @@ Javascript API
 
 - To copy the target source to the clipboard, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
-### Copy control
-
-The copy control uses a `tp-icon-button` in light DOM, with the shared button appearance and native keyboard activation. Its icon and accessible label reflect copying success or failure.
-
 ### Authoring
 
 All `pre > code` blocks automatically receive a copy button when the library foundations are initialized, including dynamically loaded content. It appears in the top-right corner on hover or keyboard focus, and remains visible on touch devices. Only the code text is copied. Existing copy controls are preserved; editable content is not enhanced. No additional author markup is required.
@@ -87,7 +83,13 @@ Successful copying temporarily replaces the copy icon with a check mark. No tool
 <tp-copy-code for="copy-example"></tp-copy-code>
 ```
 
-### From a programming language
+#### Copy control
+
+The copy control uses a `tp-icon-button` in light DOM, with the shared button appearance and native keyboard activation. Its icon and accessible label reflect copying success or failure.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-copy-code`. Select **Code** to see or edit the program.
 
@@ -130,7 +132,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

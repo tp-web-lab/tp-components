@@ -2,7 +2,7 @@
 \documentclass{article}
 \usepackage{graphicx}
 \begin{document}
-\wcTpCarousel[aria-label=Outdoor activities,height=18rem]{
+\wcTpCarousel[aria-label={Outdoor activities},height=18rem]{
   \includegraphics[alt=Canoe]{/docs/medias/images/canoe.svg}
   \includegraphics[alt=Basketball]{/docs/medias/images/basketball.svg}
   \includegraphics[alt=Walking shoe]{/docs/medias/images/walking-shoe.svg}
@@ -50,7 +50,7 @@ document.body.append(example);
 \documentclass{article}
 \usepackage{graphicx}
 \begin{document}
-\wcTpCarousel[orientation=vertical,aria-label=Outdoor activities,height=18rem]{
+\wcTpCarousel[orientation=vertical,aria-label={Outdoor activities},height=18rem]{
   \includegraphics[alt=Canoe]{/docs/medias/images/canoe.svg}
   \includegraphics[alt=Basketball]{/docs/medias/images/basketball.svg}
   \includegraphics[alt=Walking shoe]{/docs/medias/images/walking-shoe.svg}
@@ -61,7 +61,7 @@ document.body.append(example);
 \documentclass{article}
 \usepackage{graphicx}
 \begin{document}
-\wcTpCarousel[loop,index=2,aria-label=Outdoor activities,height=18rem]{
+\wcTpCarousel[loop,index=2,aria-label={Outdoor activities},height=18rem]{
   \includegraphics[alt=Canoe]{/docs/medias/images/canoe.svg}
   \includegraphics[alt=Basketball]{/docs/medias/images/basketball.svg}
   \includegraphics[alt=Walking shoe]{/docs/medias/images/walking-shoe.svg}
@@ -75,21 +75,21 @@ document.body.append(example);
 Hover over the carousel to pause the movement. Move the pointer away to resume from the same position.
 
 
-\wcTpCarousel[auto=3000,transition=start-to-end,hide-controls,aria-label=TP markup languages,height=3em]{
+\wcTpCarousel[auto=3000,transition=start-to-end,hide-controls,aria-label={TP markup languages},height=3em]{
   \wcFigure{
-    \wcTpIcon[name=tp-html-logo,library=tp,size=3em,role=img,aria-label=TP HTML]{}
+    \wcTpIcon*[name=tp-html-logo,library=tp,size=3em,role=img,aria-label={TP HTML}]{}
   }
   \wcFigure{
-    \wcTpIcon[name=tp-asciidoc-logo,library=tp,size=3em,role=img,aria-label=TP AsciiDoc]{}
+    \wcTpIcon*[name=tp-asciidoc-logo,library=tp,size=3em,role=img,aria-label={TP AsciiDoc}]{}
   }
   \wcFigure{
-    \wcTpIcon[name=tp-latex-logo,library=tp,size=3em,role=img,aria-label=TP LaTeX]{}
+    \wcTpIcon*[name=tp-latex-logo,library=tp,size=3em,role=img,aria-label={TP LaTeX}]{}
   }
   \wcFigure{
-    \wcTpIcon[name=tp-markdown-logo,library=tp,size=3em,role=img,aria-label=TP Markdown]{}
+    \wcTpIcon*[name=tp-markdown-logo,library=tp,size=3em,role=img,aria-label={TP Markdown}]{}
   }
   \wcFigure{
-    \wcTpIcon[name=tp-restructuredtext-logo,library=tp,size=3em,role=img,aria-label=TP reStructuredText]{}
+    \wcTpIcon*[name=tp-restructuredtext-logo,library=tp,size=3em,role=img,aria-label={TP reStructuredText}]{}
   }
 }
 \end{document}

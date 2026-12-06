@@ -103,7 +103,9 @@ Use `<tp-graph-sequential-circuit>` as shown below.
 <tp-graph-sequential-circuit id="sequential-counter" grid grid-size="20" message="Hubs distribute CLK, Q0, and Q1 along separate orthogonal lanes." src="/docs/components/graph-sequential-circuit/examples/two-bit-counter.json"></tp-graph-sequential-circuit>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-sequential-circuit`. Select **Code** to see or edit the program.
 
@@ -146,7 +148,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

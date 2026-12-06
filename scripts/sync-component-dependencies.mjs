@@ -362,7 +362,7 @@ function relatedComponents(tag) {
 
 function docsBlock(data, tag) {
   const related = relatedComponents(tag);
-  const seeAlso = related.length ? `\n\n### See also\n\n${related.join('\n')}` : '';
+  const seeAlso = related.length ? `\n\n#### See also\n\n${related.join('\n')}` : '';
   const componentEntries = data.dependencies.map(docsEntryForDependency);
   const creditEntries = [...data.credits].sort((a, b) => credits[a][0].localeCompare(credits[b][0])).map((key) => {
     const [name, url, summary] = credits[key];
@@ -380,7 +380,7 @@ function docsBlock(data, tag) {
     ? '\n\n| Loaded on demand | Role |\n| --- | --- |\n' + optionalRows.join('\n')
     : '';
   const internalDependencies = componentEntries.length === 0 ? (optional ? 'No eager internal dependency.' : noComponents) : docsList(componentEntries);
-  return `${docsStart}\n## Dependencies\n\nAll tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.\n\n### Internal\n\n${internalDependencies}${optional}\n\n### External\n\n${docsList(creditEntries) || noCredits}${seeAlso}\n${docsEnd}`;
+  return `${docsStart}\n## Dependencies\n\nAll tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.\n\n### Internal\n\n${internalDependencies}${optional}${seeAlso}\n\n### External\n\n${docsList(creditEntries) || noCredits}\n${docsEnd}`;
 }
 
 for (const doc of walk(docsRoot).filter((path) => path.endsWith('/index.md'))) {

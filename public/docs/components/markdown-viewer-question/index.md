@@ -98,12 +98,6 @@ Javascript API
 
 - To expand or collapse the question, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
 
-### External source (`src`)
-
-`src` is the URL of the markup file to edit. The component selects the markup language. `test` is a separate JavaScript test file that checks the rendered document.
-
-The default is an empty string. Relative URLs are resolved from the containing document. Changing `src` loads a new exercise source and cancels the previous test report. It does not load the question’s Title, Prompt or Solution: these remain in the question’s description list.
-
 ### Authoring
 
 The inherited `timing="hh:mm:ss"` attribute enables the [timed-question flow](../question/index.md). Start begins the countdown; Continue restores access after expiry without clearing the response.
@@ -114,11 +108,19 @@ Tests use Mocha/Chai through `@tp/test` and query `document` in an isolated rend
 
 The initial paragraph deliberately fails both tests. Give Hello strong emphasis and submit again. Reset restores the paragraph. Every submission rerenders a snapshot without changing the visible viewer. Changing src or test discards edits. Browser-side tests are formative, not secure grading, and have no timeout for infinite loops. Source scripts are not executed in the test document.
 
-### Programming notes
+#### External source (`src`)
+
+`src` is the URL of the markup file to edit. The component selects the markup language. `test` is a separate JavaScript test file that checks the rendered document.
+
+The default is an empty string. Relative URLs are resolved from the containing document. Changing `src` loads a new exercise source and cancels the previous test report. It does not load the question’s Title, Prompt or Solution: these remain in the question’s description list.
+
+### Programming
+
+#### Programming notes
 
 Extends `TpMarkupViewerQuestion<TpMarkdownViewer>`. The inherited `tp-question-submit` event carries the current markup string in `detail.value`. Test loading, cancellation, output isolation and repeated submissions are shared with programming questions.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markdown-viewer-question`. Select **Code** to see or edit the program.
 
@@ -161,7 +163,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -129,7 +129,9 @@ The card dimensions can also be set explicitly. The header and footer retain the
 </tp-card>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-card`. Select **Code** to see or edit the program.
 
@@ -172,7 +174,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

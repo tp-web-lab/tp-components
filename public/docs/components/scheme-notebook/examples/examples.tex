@@ -5,13 +5,13 @@
   \wcScript[type=tp/markdown]|# Scheme functions
 
 Run all cells in order. The second cell uses the function defined by the first.|
-  \wcScript[type=tp/scheme,filename=functions.scm,query=(square 3)]|
+  \wcScript[type=tp/scheme,filename=functions.scm,query={(square 3)}]|
     (define (square x) (* x x))
   |
   \wcScript[type=tp/markdown]|## Use the function
 
 This cell uses the definition from the preceding cell.|
-  \wcScript[type=tp/scheme,filename=example.scm,query=(square 7)]|
+  \wcScript[type=tp/scheme,filename=example.scm,query={(square 7)}]|
   |
 }
 \end{document}
@@ -72,14 +72,14 @@ Run all cells, then rerun the last cell to increase the counter.|
   \wcScript[type=tp/markdown]|## Increment
 
 Export this notebook as HTML and repeat the same actions.|
-  \wcScript[type=tp/scheme,query=(begin (set! count (+ count 1)) count)]||
+  \wcScript[type=tp/scheme,query={(begin (set! count (+ count 1)) count)}]||
 }
 \end{document}
 
 % !tp-example Messages, errors and HTML export
 \documentclass{article}
 \begin{document}
-\wcTpSchemeNotebook[label=Messages and errors]{
+\wcTpSchemeNotebook[label={Messages and errors}]{
   \wcScript[type=tp/markdown]|
     # Messages and errors
 
@@ -94,7 +94,7 @@ Export this notebook as HTML and repeat the same actions.|
     The exported cells use the same simple interpreter presentation and unified output.
     Internet access is required to load the components and their execution engines.
   |
-  \wcScript[type=tp/scheme,query=(run-cell-1)]|
+  \wcScript[type=tp/scheme,query={(run-cell-1)}]|
     (define (run-cell-1)
       (display "Message from the first cell.")
       (newline)
@@ -105,7 +105,7 @@ Export this notebook as HTML and repeat the same actions.|
 
     Run the following cell separately to display its error.
   |
-  \wcScript[type=tp/scheme,query=(run-cell-2)]|
+  \wcScript[type=tp/scheme,query={(run-cell-2)}]|
     (define (run-cell-2)
       (error "Intentional error from the second cell."))
   |
@@ -125,7 +125,7 @@ Export this notebook as HTML and repeat the same actions.|
     Run again without editing: there is no new reload message.
     Export HTML and try changing 20 to 30. Clear the query: execution requires a nonempty query.
   |
-  \wcScript[type=tp/scheme,filename=answer.scm,query=(answer)]|
+  \wcScript[type=tp/scheme,filename=answer.scm,query={(answer)}]|
     (define (answer) 10)
   |
 }

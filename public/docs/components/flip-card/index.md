@@ -147,7 +147,9 @@ Add the boolean `disabled` attribute to prevent the card from being flipped by t
 </tp-flip-card>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-flip-card`. Select **Code** to see or edit the program.
 
@@ -190,7 +192,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

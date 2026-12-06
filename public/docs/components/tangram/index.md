@@ -89,12 +89,6 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To rotate the piece by 45°, press <kbd>R</kbd> on the piece.
 - To rotate the piece by −45°, press <kbd>Shift</kbd>+<kbd>R</kbd> on the piece.
 
-### Programming notes
-
-Import `TpTangram` and `TangramPlacement` from the library. Call `setSolution(textOrPlacements)` to load a solution from JavaScript. Call `place(id, x, y, angle?, flipped?)` to attempt an absolute placement; it returns false if refused. Use `placements` for an independent snapshot, `isSolved` for completion, `canUndo` / `canRedo` for history availability, and `undo()`, `redo()`, `reset()`, `showSolution(boolean)` or `fullscreen()` for commands. Successful source replacement and Restart clear history.
-
-`tp-tangram-change` provides `{placements, solved}` after accepted changes and undo/redo. `tp-tangram-error` provides `{message}` on source-loading errors. The inline script uses `type="tp/tangram"` and may be added during HTML parsing.
-
 ### Authoring
 
 #### Author directives
@@ -169,7 +163,15 @@ The `src` file takes precedence over an inline script. Both use the same notatio
 
 For compatibility with programmatic data, JSON placement arrays and the previous `id x y angle [flip]` lines remain supported. These low-level formats are no longer needed for hand-authored figures.
 
-### From a programming language
+### Programming
+
+#### Programming notes
+
+Import `TpTangram` and `TangramPlacement` from the library. Call `setSolution(textOrPlacements)` to load a solution from JavaScript. Call `place(id, x, y, angle?, flipped?)` to attempt an absolute placement; it returns false if refused. Use `placements` for an independent snapshot, `isSolved` for completion, `canUndo` / `canRedo` for history availability, and `undo()`, `redo()`, `reset()`, `showSolution(boolean)` or `fullscreen()` for commands. Successful source replacement and Restart clear history.
+
+`tp-tangram-change` provides `{placements, solved}` after accepted changes and undo/redo. `tp-tangram-error` provides `{message}` on source-loading errors. The inline script uses `type="tp/tangram"` and may be added during HTML parsing.
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-tangram`. Select **Code** to see or edit the program.
 
@@ -212,7 +214,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

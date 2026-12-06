@@ -107,7 +107,9 @@ Provide two overlapping children marked with `slot="before"` and `slot="after"`.
 </tp-compare>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-compare`. Select **Code** to see or edit the program.
 
@@ -150,7 +152,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

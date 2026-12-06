@@ -100,7 +100,9 @@ Unlike `tp-grid`, `tp-cluster` uses a wrapping flex row: items normally keep the
 
 Use `justify` for the main-axis distribution, `align` for cross-axis alignment, and `gap` for the distance between children.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-cluster`. Select **Code** to see or edit the program.
 
@@ -143,7 +145,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

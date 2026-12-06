@@ -114,7 +114,7 @@ The left group contains `code`, `calc`, `postit`; the right group contains `cloc
 
 For translated external documents, provide `langs="en,fr,es"`. The first language uses the source directory (for example `guide.tex`); the others use subdirectories with the same filename (`fr/guide.tex`, `es/guide.tex`). With no `langs`, only `en` is assumed and no translation requests are made. The language control is shown only when `lang` is selected and at least two versions are available. It is hidden for inline documents. A static server must return 404 for missing translation files instead of serving a fallback page.
 
-### Local navigation bar
+#### Local navigation bar
 
 An optional `navbar` file supplies a list of links displayed directly as buttons on the right of the main toolbar, before the vertical `tp-divider` and global controls. Authored `tp-button` and `tp-icon-button` elements are preserved; ordinary links become `tp-button` elements. No menu or list wrapper is added to the toolbar. Use `navbar.tex`, `navbar.md`, `navbar.adoc`, `navbar.rst` or `navbar.html`, matching the document format. Both ordered and unordered lists are accepted. A missing file or a file without a list adds no controls.
 
@@ -129,11 +129,13 @@ For a LaTeX navbar:
 \end{itemize}
 ```
 
-### Linked toolbar logo
+#### Linked toolbar logo
 
 Use `logo="logo.svg"` with `logo-href="https://example.org/"` to display the logo as a borderless `tp-button`, with a fixed height of `2em` and a width that follows the logo’s proportions, that opens the associated website in the current tab. Relative destinations resolve against the page URL. When `logo-href` is omitted or empty, it defaults to `./` (the current directory). An invalid or non-HTTP(S) destination leaves the logo visible but inactive. Both attributes update immediately. Single-page documents also require `toolbar` to display the toolbar.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-latex-single-page`. Select **Code** to see or edit the program.
 
@@ -176,7 +178,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

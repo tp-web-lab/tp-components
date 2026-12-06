@@ -121,12 +121,6 @@ Javascript API
 - To clear its answer, press <kbd>Delete</kbd> on a blank.
 - To choose an answer, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd> in the answer bank.
 
-### Configuration
-
-`src` selects the source format from the URL extension: `.json`, `.html`/`.htm`, `.md`/`.markdown`, `.rst`/`.rest`, or `.adoc`/`.asciidoc`. Extension matching ignores case, query parameters and fragments. URLs without a file extension retain the JSON behavior.
-
-JSON uses this component's question schema. Other formats use the same definition list and native component syntax as an inline question, either as a bare definition list or inside the matching question component. For example, `src="/docs/exercises/general.md"` loads a Markdown definition. Attributes on the receiving question, such as `mode` and `partial`, remain authoritative. Changing `src` reloads the question; unsupported extensions and loading errors appear in the form.
-
 ### Authoring
 
 Add the inherited boolean `score` attribute to display the numerical grade. It is hidden by default; correction messages and explanations remain available.
@@ -170,7 +164,15 @@ When `case-sensitive` is present, the component automatically displays “Answer
 </tp-fill-blank-question>
 ```
 
-### From a programming language
+#### Configuration
+
+`src` selects the source format from the URL extension: `.json`, `.html`/`.htm`, `.md`/`.markdown`, `.rst`/`.rest`, or `.adoc`/`.asciidoc`. Extension matching ignores case, query parameters and fragments. URLs without a file extension retain the JSON behavior.
+
+JSON uses this component's question schema. Other formats use the same definition list and native component syntax as an inline question, either as a bare definition list or inside the matching question component. For example, `src="/docs/exercises/general.md"` loads a Markdown definition. Attributes on the receiving question, such as `mode` and `partial`, remain authoritative. Changing `src` reloads the question; unsupported extensions and loading errors appear in the form.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-fill-blank-question`. Select **Code** to see or edit the program.
 
@@ -213,7 +215,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

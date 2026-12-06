@@ -83,7 +83,11 @@ Javascript API
 
 - To close the Files menu, press <kbd>Escape</kbd>.
 
-### Named examples
+### Authoring
+
+When converting HTML to LaTeX, the converter prefers a native command or environment whenever it preserves the content and its meaning. For example, an unordered list becomes an `itemize` environment. For elements without a native equivalent, it uses the element command, such as `\wcScript` or `\wcTpAbcMusic`. A star marks an inline element, as in `Status \wcTpBadge*{Ready}`. Block commands have no star.
+
+#### Named examples
 
 Choose **Example** above the language tabs to switch all five conversions together. The selector appears when the source supplies several examples, including in `lite` mode. Switching examples opens the selected example from its original source and keeps the current language tab selected. Reset restores that example.
 
@@ -110,19 +114,19 @@ Use the same syntax as the source language’s viewer:
 
 With `src="intro.md,appendix.html"`, named blocks from both files appear in file order. A file without named blocks contributes one example labeled with its filename.
 
-### Numbered equations and previews
+#### Numbered equations and previews
 
 `tp-equanum` with a single LaTeX `tp-math` exports to native `equation`, `tag` and `label`; `tp-ref href="=…"` exports to `ref` or `eqref`. Native LaTeX equation labels become preview definitions in HTML, keeping MathJax tags intact. Aligned groups preserve all row labels and numbers; each align, alignat, flalign, gather or eqnarray reference previews only its labelled row. Markdown, AsciiDoc and reStructuredText retain the preview association in TP custom-element syntax. Complex wrappers, AsciiMath, duplicated scoped keys and targets without recoverable native source keep custom-element notation rather than losing their behavior.
 
-### Configuration
+#### Configuration
 
 Relative image candidates in `srcset` are resolved against the source document URL before conversion. Their descriptors and the `sizes` expression are preserved, so relocating an export does not redirect its images to the export folder.
 
-### Conversion
+#### Conversion
 
 Unknown formats and failed conversions display an error. A source change selects its language tab.
 
-#### HTML as the intermediate language
+##### HTML as the intermediate language
 
 Conversion uses semantic HTML as its common intermediate representation:
 
@@ -136,7 +140,7 @@ The converter therefore combines a shared HTML pivot with rules for each target 
 
 The original language keeps its source instead of being regenerated from HTML. The standalone `convert` function returns the original code when source and target languages are identical; the component removes trailing blank lines in its HTML and LaTeX code panes.
 
-#### Concrete example: Markdown to AsciiDoc
+##### Concrete example: Markdown to AsciiDoc
 
 This example converts a heading, a paragraph with emphasis and a link, and a two-item list. The three code blocks show the actual conversion stages; the intermediate HTML is formatted for readability.
 
@@ -180,7 +184,7 @@ The target writer translates `h2` to `==`, `strong` to `*…*`, `a` to `link:…
 
 Rendering the target preserves the heading level, emphasis, link destination and list items. It does not preserve the Markdown spelling: the emphasis and list markers have changed to their native AsciiDoc equivalents.
 
-#### Native syntax first
+##### Native syntax first
 
 Target writers choose the first suitable representation in this order:
 
@@ -201,7 +205,7 @@ RST conversions add escaped spaces around interpreted-text roles only when requi
 
 LaTeX output is a fragment: it omits `\documentclass` and the `document` environment, and declares only the packages required by its content.
 
-#### Comments
+##### Comments
 
 Conversions preserve source comments without displaying their text. The HTML pivot retains them as comment nodes. Each export uses the target language's native comment syntax:
 
@@ -219,7 +223,7 @@ LaTeX comments inside command arguments or the explicit preamble are retained at
 
 The **Native comments comparison** example includes comments before and after content, an inline comment and a commented-out component. Compare the Code panels: comments remain invisible in Render.
 
-#### Automatic numbering
+##### Automatic numbering
 
 Section, figure, table and code counters remain automatic after conversion. The HTML pivot retains their rules separately from generated labels, so the target source contains unnumbered title and caption text. Numbers typed by the author remain ordinary text. Existing IDs and links are retained.
 
@@ -243,7 +247,7 @@ Exercises and examples have independent automatic counters, with default labels 
 ::: tp-markup-converter {src="/docs/components/markup-converter/examples/exercises-examples-numbering.md"}
 :::
 
-#### HTML-to-markup mapping
+##### HTML-to-markup mapping
 
 Both tables describe the TP adaptations and are classified by their HTML/feature column. The first contains standard HTML elements and custom elements, which are part of the HTML standard, including those that require a TP directive in the target language. The second compares document features through their TP components and native target counterparts: inclusion, automatic tables of contents and TeX/AsciiMath formulas. This grouping does not classify custom elements as non-HTML. Native target syntax remains preferred wherever it preserves the requested information.
 
@@ -251,7 +255,7 @@ Block structures come first, followed by media and inline/phrasing elements. Ima
 
 Examples show the essential syntax, not byte-for-byte generated output. Simple list items are compacted without blank lines. Real spaces are preserved in code, particularly the structural indentation in RST; `␠` denotes a required Markdown space.
 
-##### Standard HTML elements
+###### Standard HTML elements
 
 The six RST heading styles below illustrate one continuous hierarchy, in their order of first appearance. An underline character does not itself define an absolute HTML heading level. For an isolated RST level, prefix the heading with the supported directive `.. heading-level:: N` and a blank line. The grouped example starts at level 1 and therefore needs no such directive. AsciiDoc's level-one heading is a document title; `:showtitle:` makes it visible in the fragment. LaTeX headings follow the converter's chapter-to-subparagraph mapping.
 
@@ -300,7 +304,7 @@ The paragraph-attributes row combines all four cases on one paragraph: `#part` i
 
 Standard LaTeX packages used here are `hyperref` (links/anchors), `csquotes` (quotations), `listings` (code), `graphicx` (images), `tabularray` (tables) and `multimedia` (audio/video). The writer declares only the packages needed by the document. Native syntax does not imply that every HTML attribute can be retained without additional options.
 
-##### TP components and document features
+###### TP components and document features
 
 This table compares document features rather than generic HTML element syntax. Block forms precede inline formulas. Native counterparts are used where the target adaptation provides them; TP notation is used otherwise.
 
@@ -343,7 +347,7 @@ This table compares document features rather than generic HTML element syntax. B
 
 Additional attributes and nested content can require a different representation. HTML output retains the formatted HTML pivot. See [Information preservation and limits](#information-preservation-and-limits) for the limits of each conversion.
 
-#### Cleaning the HTML pivot
+##### Cleaning the HTML pivot
 
 Normalization removes parser-generated presentation scaffolding before writing the target language: automatic heading `tabindex`, Markdown table decoration classes, AsciiDoc image/quotation wrappers and redundant code-language attributes, Docutils link/code classes, and LaTeX listing markers. Semantic elements replace wrappers where appropriate.
 
@@ -351,13 +355,13 @@ Author-provided attributes are identified before normalization and restored afte
 
 Meaningful information is kept: link targets, code languages, line numbering, mathematical notation, table spans and supported layout settings. Cleanup is not a blanket removal of classes, styles or `data-*` attributes. Preservation in the pivot does not guarantee that every target syntax can express every attribute.
 
-#### Theorems and proofs
+##### Theorems and proofs
 
 The HTML pivot uses [`tp-theorem`](#/components/theorem/index.md) for theorem, lemma, proposition, corollary, definition, example, remark and proof. LaTeX input uses native `amsthm` declarations and environments, including shared counters, section resets and forward references. The output preserves statement type, label, complementary title, resolved number, reference target, body, background `variant` and counter metadata.
 
 Conversion to LaTeX uses native theorem/proof environments. TP attribute metadata retains values that a newly declared counter would otherwise recalculate. Markdown, AsciiDoc and reStructuredText use their custom-element syntax because their base languages have no equivalent theorem semantics. The “LaTeX theorems and references comparison” example demonstrates the complete round trip. Generated headings and proof symbols are component presentation, not duplicated author content. Original macro definitions and custom counter expressions are not reconstructed.
 
-#### Information preservation and limits
+##### Information preservation and limits
 
 A conversion can preserve information only if the source parser carries it into the intermediate representation and the target writer knows how to express it. Standard HTML elements carry common semantics; attributes or dedicated markers retain supported details that HTML alone does not express. Information discarded during parsing cannot be reconstructed by a later conversion step.
 
@@ -369,13 +373,15 @@ Conversions use the features supported by the TP parsers; they do not reproduce 
 
 Inspect both the generated code and rendered output before saving. The [native syntax audit](native-syntax-audit.md) records the documented examples and remaining exceptions. JavaScript in HTML source is not executed by the converter.
 
-### Editing and previews
+#### Editing and previews
 
 Each language tab contains its matching `tp-*-viewer` in `lite` mode. Add the boolean `show-code` attribute to initially display code and rendered output together in every language tab. Show code and Show output display either pane or both together. Edit any format, then choose Run to use that code as the source and update all five formats. Reset restores the original loaded document and refreshes all previews immediately, even after conversions. Save as downloads the current edited code, including changes not yet converted. Viewers load on demand and grow with their content.
 
 The global toolbar provides Files on the left, the comparison source language in the center, and color, theme and fullscreen controls on the right. The source label updates after a conversion or import; Reset restores the original source language. Save source code using Save as in the code editor toolbar, or use the global Files → Export as menu.
 
-### JavaScript API
+### Programming
+
+#### JavaScript API
 
 The standalone asynchronous function converts text without mounting a component:
 
@@ -395,7 +401,7 @@ const markdown = await convert(html, "html", "markdown", {
 
 `convertFile(filename, from, to, options)` fetches the document and calls `convert` with its URL as the source base. Use `"auto"` as `from` to infer the language from the extension. Failed requests and unsupported languages reject the promise.
 
-#### Included documents
+##### Included documents
 
 Simple standalone inclusions retain the original file path in the target syntax: `include::fragment.adoc[]`, `::include{fragment.adoc}`, `\input{fragment.adoc}`, or `.. include:: fragment.adoc`. HTML uses `<tp-include src="fragment.adoc"></tp-include>` because it has no native document inclusion directive.
 
@@ -405,7 +411,7 @@ In the converter, markup viewers, and the direct `tp-markdown`, `tp-asciidoc`, `
 
 `tp-markup-converter-change` reports `{ language, value }` after loading and conversion; `tp-markup-converter-error` reports `{ message }` on failure.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markup-converter`. Select **Code** to see or edit the program.
 
@@ -448,7 +454,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -578,6 +584,11 @@ All tp-components and external tools used by this component are loaded automatic
 | [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
+#### See also
+
+- [`<tp-prose-editor>`](#/components/prose-editor/index.md) : Edit rich documents before converting them.
+- [`<tp-table-editor>`](#/components/table-editor/index.md) : Build and convert tables interactively.
+
 ### External
 
 <!--
@@ -585,15 +596,15 @@ All tp-components and external tools used by this component are loaded automatic
 @summary LaTeX.js conversion and patched TikZJax assets.
 -->
 <!--
+@credit tp-restructuredtext https://www.npmjs.com/package/@tp/tp-restructuredtext
+@summary reStructuredText parsing and rendering.
+-->
+<!--
 @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
 @summary Shared parsers, games and rendering utilities.
 -->
 
 - [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
+- [tp-restructuredtext](https://www.npmjs.com/package/@tp/tp-restructuredtext) : reStructuredText parsing and rendering.
 - [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
-
-### See also
-
-- [`<tp-prose-editor>`](#/components/prose-editor/index.md) : Edit rich documents before converting them.
-- [`<tp-table-editor>`](#/components/table-editor/index.md) : Build and convert tables interactively.
 <!-- tp-docgen:dependencies:end -->

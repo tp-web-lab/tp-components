@@ -85,10 +85,6 @@ Javascript API
 - To select the maximum value, press <kbd>End</kbd> on the slider.
 - To clear the field, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the clear button.
 
-### Configuration
-
-Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically.
-
 ### Authoring
 
 All fields use the same inline convention: `:tp-numberfield:\`identifier\`{value="12" placeholder="…"}`. The inline content initializes `name` only; it never sets `id`, `label` or `value`. An explicit `name` takes precedence. Use `value` for initial content and `placeholder` for a hint; omitting `value` keeps the component's normal default. The HTML equivalent is `<tp-numberfield name="identifier" value="12" placeholder="…"></tp-numberfield>`.
@@ -103,7 +99,13 @@ Set `label` or `aria-label` for an accessible name, and optionally `label-positi
 
 Edits update `value` and emit `input`; committing an edit emits `change`. Clearing/resetting emits `input`, `change` and `tp-numberfield-clear`. Programmatic assignments update the display without emitting user-edit events. The public `focus()` and `clear()` methods are also available.
 
-### From a programming language
+#### Configuration
+
+Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-numberfield`. Select **Code** to see or edit the program.
 
@@ -146,7 +148,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

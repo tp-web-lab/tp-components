@@ -82,7 +82,9 @@ Use named `<tp-textfield>` controls including `multiline` textfields (or other l
 
 The “Selected answer with tp-blank” example offers two SVG images, a triangle and a square, to assign an answer with `blank.setAnswer(value, content)`. Unlike a textfield, `tp-blank` is not editable: it displays the selected image and provides a clear button. The surrounding `tp-fill-blank` includes the selected identity (`triangle` or `square`) in its `FormData` under the name `shape`, independently of the displayed SVG image. This example connects `tp-dragdrop` to the answer choices and the blank. Click a shape or drag its image onto the blank; both interactions call `blank.setAnswer(value, content)` and emit the same change event.
 
-### Value property
+### Programming
+
+#### Value property
 
 `element.value` returns a new `FormData` snapshot, with one entry per named blank in document order. Duplicate names are preserved. Editing this snapshot does not change the fields until it is assigned back.
 
@@ -97,7 +99,7 @@ if (blanks) {
 
 Assignment uses the first string entry for each name, ignores file entries and clears fields missing from the supplied data. An unmatched select value leaves no selection. Assigning `value` or calling `reset()` does not emit change events. `reset()` restores the cleared initialization state, not authored prefilled values.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-fill-blank`. Select **Code** to see or edit the program.
 
@@ -140,7 +142,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

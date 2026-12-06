@@ -129,7 +129,9 @@ An open blank uses `type="text"` by default. The other types are `number`, `math
 
 Keep the expected answers in the question's ordered `Answers` list, including answers to open blanks. Only closed blanks contribute choices to the bank. Text is trimmed and compared, or matched against a full-answer `regexp`; mathematical answers use CortexJS; numbers use numerical equality; dates and times use the field's normalized value. Numeric `step` is an input constraint, not a grading tolerance.
 
-### Programmatic use
+### Programming
+
+#### Programmatic use
 
 ```ts
 const blank = document.querySelector('tp-blank');
@@ -142,7 +144,7 @@ if (blank) {
 
 `setAnswer()` clones the supplied node and emits a bubbling `input` event. `clear()` empties the blank and emits the same event. Assigning `value` programmatically is silent; a previously assigned value restores its associated visual content. Unknown values display as plain text. `tp-fill-blank` includes the value under `name` in its `FormData` and clears the display on reset.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-blank`. Select **Code** to see or edit the program.
 
@@ -185,7 +187,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

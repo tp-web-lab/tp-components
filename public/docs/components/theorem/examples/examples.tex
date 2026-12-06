@@ -70,7 +70,7 @@ document.body.append(example);
 
 }
 
-\wcTpTheorem[type=proof,qed=□]{
+\wcTpTheorem[type=proof,qed={□}]{
   A proof with its usual label.
 
 }
@@ -141,17 +141,17 @@ document.body.append(example);
 % !tp-example Ending symbols
 \documentclass{article}
 \begin{document}
-\wcTpTheorem[type=theorem,qed=◆]{
+\wcTpTheorem[type=theorem,qed={◆}]{
   A theorem with a diamond at its end.
 
 }
 
-\wcTpTheorem[type=definition,qed=∎]{
+\wcTpTheorem[type=definition,qed={∎}]{
   A definition with a filled square.
 
 }
 
-\wcTpTheorem[type=proof,qed=□]{
+\wcTpTheorem[type=proof,qed={□}]{
   A proof with an explicit closing square.
 
 }
@@ -167,11 +167,14 @@ document.body.append(example);
 \begin{document}
 \wcDiv[data-tp-reference-scope]{
   \wcTpTheorem[type=proposition,number=2.1]{
-    \wcSpan*[slot=heading]{Companion input, \wcTpRef*[href=@guide]{}}
+    \wcSpan*[slot=heading]{Companion input, \wcTpRef*[href={@guide}]{}}
     The conclusion follows from the cited result.
 
   }
-  \rawhtml|<tp-biblio ref="guide" label="[1]"><p>Alex Example. <em>A guide to reconstruction</em>. 2026.</p></tp-biblio>|
+  \wcTpBiblio[ref=guide,label={[1]}]{
+    Alex Example. \emph{A guide to reconstruction}. 2026.
+
+  }
   \wcTpListof[selector=tp-biblio]{}
 }
 \end{document}

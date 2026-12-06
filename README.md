@@ -1,6 +1,8 @@
 # TP Components
 
-`@tp/tp-components` provides **249 web components** for interactive technical and educational documents. Write a puzzle, a programming exercise or a complete course using standard HTML elements that render in the light DOM. The component loader also detects elements added by a running program.
+`@tp/tp-components` provides **250 web components** for interactive technical and educational documents. The documentation includes **1,043 selectable examples**, and Vitest collects **5,136 test cases**.
+
+Write a puzzle, a programming exercise or a complete course using standard HTML elements that render in the light DOM. The component loader also detects elements added by a running program.
 
 [Browse the documentation](https://tp-web-lab.github.io/tp-components/) · [Explore the API](https://tp-web-lab.github.io/tp-components/api/)
 
@@ -32,6 +34,11 @@ Component guides include live examples, initial content and configuration option
 ## Development
 
 The project uses TypeScript, pnpm and Vite. Biome checks the source, Vitest runs unit tests and measures coverage, and Playwright runs browser tests and axe-core accessibility checks across Chromium, Firefox and WebKit.
+
+### Browse the API locally
+
+Run `pnpm dev:api` from the package directory to open the standalone TypeDoc API at `/api/index.html`. It uses the same Vite server setup as `pnpm dev` and refreshes the generated API at startup if needed.
+
 
 ### Build from source
 

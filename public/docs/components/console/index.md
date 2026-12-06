@@ -82,7 +82,7 @@ Use `<tp-console>` when you need a visual console. You can write entries directl
 
 The component can also redirect global `console.log`, `console.info`, `console.warn`, `console.error`, and `console.clear` calls to itself while keeping the native browser console behavior.
 
-### Presentation modes
+#### Presentation modes
 
 | Mode | Toolbar | Level labels and timestamps |
 | --- | --- | --- |
@@ -92,7 +92,9 @@ The component can also redirect global `console.log`, `console.info`, `console.w
 
 Changing `mode` preserves messages, groups and expanded objects. In `simple` mode, strings are displayed without added quotation marks; quotes and line breaks contained in the original message are preserved. Missing or invalid values use `default`. The console starts with a light theme only in `simple` mode; `default` and `lite` start with a dark theme. Changing modes applies the corresponding initial theme. The Theme control in default mode can change it. A programming viewer automatically applies its own presentation mode to its console, including notebook cells and exported notebooks. Automatic opening on a message or error is unchanged.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-console`. Select **Code** to see or edit the program.
 
@@ -135,7 +137,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

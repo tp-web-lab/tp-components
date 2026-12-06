@@ -132,11 +132,13 @@ Use `<tp-tree>` as shown below.
 <tp-tree></tp-tree>
 ```
 
-### Long item labels
+#### Long item labels
 
 Items stay on a single line. When a label or a nested branch exceeds the available width, scroll horizontally inside the tree to read the remaining content. The tree stays within its container.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-tree`. Select **Code** to see or edit the program.
 
@@ -179,7 +181,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

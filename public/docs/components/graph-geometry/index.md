@@ -129,21 +129,6 @@ Javascript API
 - To navigate the open action palette, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd>.
 - To choose the focused action in the palette, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
-### Shared points, vectors and title
-
-Both plot components accept this exact source:
-
-```text
-label = "Points and vectors"
-point O = (0, 0)
-point A = (3, 4)
-vector u = vector(O, A)
-```
-
-Use `label = "..."` (or `title = "..."`) for the figure title. Applying a source title updates the figure label, as with other Geometry constructions. Points use `point NAME = (x, y)`; vectors use `vector NAME = vector(START, END)`. Each name must be unique. Editing an endpoint and applying the source recomputes its vectors. This first shared subset covers free points and vectors between points; attached points and geometric constructions remain specific to Geometry.
-
-Set `style="--tp-plot-height:440px"` to give the normal plot a fixed height, including its top and bottom controls. Both plot components support this property, so figures in cards can share the same height. Settings and other authoring panels remain outside this area; the enlarged view keeps its own dimensions. The code view scrolls within the available area. Omit the property to keep automatic sizing.
-
 ### Authoring
 
 An empty component initially shows a perpendicular bisector. Use New construction for a blank drawing. Supply plain text content or a `script` with type `tp/geometry` to author a different construction; set the JavaScript `value` property to an empty string for an initially empty construction.
@@ -198,7 +183,22 @@ Append `hidden` to keep an object as a support without drawing it. Use one comma
 
 Undefined constructions and their dependents are hidden and listed with a diagnostic. They reappear when their supports permit the construction again. Arcs and sectors have distinct start/end angles and span less than a full turn. Arc endpoints defined by named points and equation plotting are not part of this initial version.
 
-### Object names and free comments
+#### Shared points, vectors and title
+
+Both plot components accept this exact source:
+
+```text
+label = "Points and vectors"
+point O = (0, 0)
+point A = (3, 4)
+vector u = vector(O, A)
+```
+
+Use `label = "..."` (or `title = "..."`) for the figure title. Applying a source title updates the figure label, as with other Geometry constructions. Points use `point NAME = (x, y)`; vectors use `vector NAME = vector(START, END)`. Each name must be unique. Editing an endpoint and applying the source recomputes its vectors. This first shared subset covers free points and vectors between points; attached points and geometric constructions remain specific to Geometry.
+
+Set `style="--tp-plot-height:440px"` to give the normal plot a fixed height, including its top and bottom controls. Both plot components support this property, so figures in cards can share the same height. Settings and other authoring panels remain outside this area; the enlarged view keeps its own dimensions. The code view scrolls within the available area. Omit the property to keep automatic sizing.
+
+#### Object names and free comments
 
 Select an object and activate **Hide name** in Construction objects to hide its name without hiding its geometry. Activate it again to restore the name at its saved position. The object list keeps the identifier and marks it as **name hidden**. This is saved with the `label-hidden` suffix (for example, `point A = (0, 0) label-hidden`), supports Undo/Redo and image export, and is disabled in readonly mode. Comment contents and measurement values remain visible; use the object’s hidden style to hide those annotations entirely.
 
@@ -214,7 +214,7 @@ comment attached = comment(A, "Follows A", dx=1, dy=0.5)
 comment free = comment((3, 2), "Independent annotation")
 ```
 
-### Step-by-step animation
+#### Step-by-step animation
 
 An animation is a named control object in Construction objects. Its list contains object identifiers without quotes; an inner list groups objects that appear simultaneously:
 
@@ -246,7 +246,7 @@ Lists may span multiple lines and contain source comments. Object names must exi
 
 Renaming an object updates animation references. Deleting objects removes their references and empty groups from every animation; Undo restores them. Deleting an animation keeps its objects. Applying or loading a construction, or Undo/Redo of construction edits, restarts at step zero. Stepping only changes the view: it does not modify source or create undo entries. Saved source retains animation declarations, while image export captures the current visible step.
 
-### Appearance and image export
+#### Appearance and image export
 
 In Move mode, select an object in the drawing or the object list. Its Style and Color menus edit that object. New objects start with a solid stroke and their normal automatic color. Hidden objects are still selectable in the list: choose solid, dotted or dashed to show them again. Changes are undoable, update the source and survive loading from `src`.
 
@@ -263,7 +263,7 @@ comment note = comment(A, "Reference point") color=green
 
 Save image uses `tp-save-image` and its `tp-dropdown`, with SVG offered first as the default, followed by PNG and WebP. It saves the current view at a width of 900 drawing units and its dynamically calculated height, including its background and optional grid, with colors resolved independently of the page stylesheet. Pan, zoom or Fit before saving to choose the framing. Selection highlights, invisible hit areas, menus and editing controls are excluded. Image export remains available in readonly mode; appearance editing does not. These files are images. Use Load, Save and Save as inside Construction source for editable UTF-8 `.txt` descriptions, including styles and measurement offsets. The file menu is opened with the file icon. F1 toggles the editor toolbar; Reset discards draft edits and restores the displayed construction source; Play applies the editor text. The suggested filename is the slugified figure label (for example, `Médiatrice de AB` becomes `mediatrice-de-ab.txt`), or `construction.txt` without a label. Save keeps reusing an existing destination; Save as proposes the current label, and Save as adds `.txt` when omitted. Save records the editor text without applying it; Play updates the drawing. Browsers with direct file access reuse the chosen save destination. Other browsers ask for a filename and download the file; they cannot overwrite a local file directly. After Load, the next Save asks for a destination because opening a file does not grant write access. New construction, the built-in example and changes to src reset the save destination. Save and Save as remain available in readonly mode.
 
-### Direct construction tools
+#### Direct construction tools
 
 Add the boolean `built-in` attribute to offer the direct construction and transformation tools in the toolbar. Adding or removing it updates the toolbar immediately and preserves the construction. Its absence keeps the ruler-and-compass tools available. As with other boolean attributes, `built-in="false"` still enables it; remove the attribute to disable it. `readonly` prevents the use of these tools as well.
 
@@ -286,7 +286,7 @@ All these constructions follow their supports. Tangent branch 0 touches the circ
 
 A sector is a filled annotation of part of a circle: attach points and construct intersections on its supporting circle or a matching arc. A comment is plain text, never HTML. It can follow an anchor point or be placed freely at coordinates. Drag it in Move mode to change its position without moving the anchor. Lengths and radii are numbers (or transferred distances for circles); there are no symbolic equations.
 
-### Polygons
+#### Polygons
 
 With `built-in`, Polygon creates an irregular polygon from successive clicks. Click empty space to create a vertex or select an existing point. A dashed preview shows the pending edges. Click the first vertex to close it, or use Finish polygon (Enter on the drawing). At least three distinct vertices are required. Escape, changing tools or removing `built-in` discards the unfinished polygon and its new points. Completion records the new points and polygon as one undoable change.
 
@@ -302,7 +302,7 @@ polygon pentagon = regularPolygon(A, B, sides=5) color=green
 
 Both polygon types have a closed outline and a light fill in the same color (15% opacity). The Color and Style menus, hidden state and image exports apply to the whole polygon. Irregular polygons follow their named vertices in order; concave and crossing outlines are allowed. Coincident consecutive vertices leave a polygon undefined until moved apart. Polygon edges are not individual segment objects or supports for attached points and intersections; create a segment between named vertices for those operations. Polygon commands load from source or `src` even without `built-in`; that attribute controls the tools offered in the interface.
 
-### Transformations
+#### Transformations
 
 With `built-in`, select a transformation tool, then the object to copy, then its reference (axis, centre or vector). Selection works in the drawing and in the object list, including hidden reference objects. Choose Create a copy (default) to add a new dependent image, or Transform the object to replace the selected object while preserving its name, appearance and visibility. Both modes record one undoable change. Move the source points or the transformation reference to update the image. Images can themselves be transformed or used as construction supports of their resulting kind. To move a transformed point, move its defining objects.
 
@@ -328,11 +328,11 @@ Applying another transformation nests another recipe. Source reload and Undo/Red
 
 The source object must have the declared result type. Axial symmetry uses the infinite supporting line of a line, segment, ray or vector. Translation requires a vector and follows its direction and length. Ratio and angle are fixed finite numbers recorded when the construction is created. Adjust them in Construction source to change an existing image. Source commands can be loaded with or without `built-in`, including through `src`. Deleting a source or reference removes dependent images; Undo restores them. Undefined supports temporarily hide their images. Exports include the visible transformed figures with their styles and fills.
 
-### Perpendicular bisector
+#### Perpendicular bisector
 
 The default example constructs four arcs with radius AB: two around A and two around B. Their intersections C and D define the bisector. All arc angles are relative to the oriented segment AB, so the construction also follows rotation. If A and B coincide, the dependent objects become undefined until the points separate.
 
-### Measurements
+#### Measurements
 
 The three measurement tools are standard: they do not require `built-in`. Their labels follow the supports and update when the construction changes. Lengths use construction units (`u`), areas use square units (`u²`), and angles use degrees. Displayed values are rounded to two decimal places; calculations retain full precision. Panning and zooming do not change measurements.
 
@@ -352,13 +352,15 @@ comment angleABC = angle(A, B, C)
 
 `length` accepts two points, or one segment, vector, circle, arc, polygon or sector. For a sector, the perimeter includes both radii. `area` accepts a circle, simple polygon (including concave polygons) or sector. `angle` accepts two linear sides (segments, lines, rays or vectors), or three points with the vertex second; a zero-length arm makes the measurement undefined. Crossing polygon edges make the area undefined until the polygon becomes simple again. Infinite lines and rays have no finite length and cannot be measured. Measurement labels support the same color, visibility, deletion and undo controls as comments and appear in image exports.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 The component extends `TpBase`. It has its own geometric dependency model rather than storing figures as generic graph edges. The module is exported by the library and discoverable by `tp-loader`.
 
 Set `value` or call `setConstruction(source)` to replace a construction atomically. Call `analyze()` for a detached snapshot containing `values` and `errors` maps. The pure `parseGeometry`, `evaluateGeometry`, and `serializeGeometry` functions are also exported. Programmatic source replacement is allowed in readonly mode; readonly blocks user editing, undo/redo and deletion.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-geometry`. Select **Code** to see or edit the program.
 
@@ -401,7 +403,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

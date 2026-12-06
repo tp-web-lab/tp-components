@@ -16,7 +16,6 @@ The custom `<tp-color>` element changes the color scheme of the surrounding cont
 <p>After the <code>tp-box</code>.</p>
 <!-- tp-docgen:introduction:end -->
 
-
 <!-- -->
 ## Component viewer
 
@@ -116,7 +115,9 @@ brand preset. `ui-anchor="#palette-position"` positions the dropdown next to
 the label. The `style` attribute only moves the palette button itself in the
 page layout.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-color`. Select **Code** to see or edit the program.
 
@@ -159,7 +160,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

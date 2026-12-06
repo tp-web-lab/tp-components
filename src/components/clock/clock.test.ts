@@ -27,6 +27,36 @@ describe('<tp-clock>', () => {
     expect(tooltip?.textContent).toBe(new Date('2026-01-01T10:15:30').toLocaleDateString());
   });
 
+  it('closes the date after a hover ends just before a clock tick', () => {
+    const clock = document.createElement('tp-clock');
+    document.body.append(clock);
+    const time = clock.querySelector('time');
+    const tooltip = clock.querySelector('tp-tooltip');
+    if (!time || !tooltip) throw new Error('Missing clock elements');
+
+    vi.advanceTimersByTime(1900);
+    expect(tooltip.hasAttribute('open')).toBe(false);
+    time.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(tooltip.hasAttribute('open')).toBe(true);
+    time.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(249);
+    expect(tooltip.hasAttribute('open')).toBe(true);
+    vi.advanceTimersByTime(1);
+    expect(tooltip.hasAttribute('open')).toBe(false);
+    vi.advanceTimersByTime(2000);
+    expect(tooltip.hasAttribute('open')).toBe(false);
+  });
+
+  it('updates the date at midnight without opening the tooltip', () => {
+    vi.setSystemTime(new Date('2026-01-01T23:59:59'));
+    const clock = document.createElement('tp-clock');
+    document.body.append(clock);
+    vi.advanceTimersByTime(1000);
+    const tooltip = clock.querySelector('tp-tooltip');
+    expect(tooltip?.textContent).toBe(new Date('2026-01-02T00:00:00').toLocaleDateString());
+    expect(tooltip?.hasAttribute('open')).toBe(false);
+  });
+
   it('updates clock hands and displayed time every second in analogic mode', () => {
     const element = document.createElement('tp-clock');
     element.setAttribute('type', 'analogic');

@@ -112,7 +112,9 @@ Javascript API
 
 - To expand or collapse the question, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
 
-### External source (`src`)
+### Authoring
+
+#### External source (`src`)
 
 `src` is the URL of a source file or a JSON project to edit. It is forwarded to the embedded playground or viewer. `test` is the separate test file used when submitting the current program.
 
@@ -120,7 +122,7 @@ The default is an empty string. Relative URLs are resolved from the containing d
 
 Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
 
-### Exercise and tests
+#### Exercise and tests
 
 Set `src` to the learner's `.scm` file or project JSON and add an optional Feedback filename to an external `.test.scm` file. Use a description list for Title, Prompt, an optional Feedback test filename and Solution. The initial example intentionally fails; replace its function body with `(* x 2)` and submit again.
 
@@ -132,7 +134,7 @@ Tests execute after the current learner source in an isolated session. `test-equ
 (test-assert "Negative number" (= -4 (double -2)))
 ```
 
-### LIPS execution
+#### LIPS execution
 
 Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.23.1`, including its standard library. The first execution downloads the runtime and standard library. Run trusted code only: Scheme can access JavaScript and the DOM. A synchronous infinite loop can block the page.
 
@@ -140,7 +142,7 @@ Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.2
 
 Use `document` to access the containing interpreter page or the current project preview. JavaScript methods can be called with dot notation, and a Scheme `lambda` can handle a DOM event. The interface uses light DOM and shared TP components.
 
-### Optional test feedback
+#### Optional test feedback
 
 The Basic usage and Explicit Feedback file examples start with the same deliberate error in all six languages: `double(x)` computes `x + 1`. The tests check `double(3) = 6`, `double(0) = 0` and `double(-2) = -4`: all three initially fail, including zero. Change the calculation to `x * 2` and submit again; all three pass.
 
@@ -164,7 +166,9 @@ Links are also accepted for compatibility. Relative filenames and links resolve 
 
 Feedback displays the test results and final summary in the console, without an additional table. Scheme reports each test name and status, with failure details. Loading or execution errors are reported in Feedback. Without a test file, Submit displays “No tests provided.” and does not mark the answer as correct.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-scheme-viewer-question`. Select **Code** to see or edit the program.
 
@@ -207,7 +211,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

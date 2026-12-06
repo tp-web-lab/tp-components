@@ -131,26 +131,6 @@ Javascript API
 
 - To cancel the pending selection without removing existing pairs, press <kbd>Escape</kbd> inside an item.
 
-### Configuration
-
-`src` selects the source format from the URL extension: `.json`, `.html`/`.htm`, `.md`/`.markdown`, `.rst`/`.rest`, or `.adoc`/`.asciidoc`. Extension matching ignores case, query parameters and fragments. URLs without a file extension retain the JSON behavior.
-
-JSON uses this component's question schema. Other formats use the same definition list and native component syntax as an inline question, either as a bare definition list or inside the matching question component. For example, `src="/docs/exercises/general.md"` loads a Markdown definition. Attributes on the receiving question, such as `mode` and `partial`, remain authoritative. Changing `src` reloads the question; unsupported extensions and loading errors appear in the form.
-
-With the boolean `heading` attribute (absent by default), the first list contains one title per following column. It is excluded from shuffling, associations and scoring; item ranks start at 1 in each remaining list. The title count must equal the number of columns, independently of their item count. Rich title content is preserved. Changing `heading` reinterprets the original lists and clears existing associations. A `dl` with named columns remains supported and already supplies its own headings.
-
-The question passes `heading` to its internal `tp-matching`. With a JSON source, the first `form` array supplies titles when `heading` is present and no separate `headers` array is supplied.
-
-```html
-<tp-matching-question heading>
-<dl><dt>Prompt</dt><dd>Match each expression with its translation.</dd><dt>Form</dt><dd>
-<ul><li>English</li><li>French</li></ul>
-<ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
-<ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
-</dd><dt>Solution</dt><dd>Hello — Bonjour; Thank you — Merci; Goodbye — Au revoir.</dd></dl>
-</tp-matching-question>
-```
-
 ### Authoring
 
 Add the inherited boolean `score` attribute to display the numerical grade. It is hidden by default; correction messages and explanations remain available.
@@ -176,11 +156,33 @@ The inherited `src` attribute can load a reviewed JSON definition at initializat
 }
 ```
 
-### Programming notes
+#### Configuration
+
+`src` selects the source format from the URL extension: `.json`, `.html`/`.htm`, `.md`/`.markdown`, `.rst`/`.rest`, or `.adoc`/`.asciidoc`. Extension matching ignores case, query parameters and fragments. URLs without a file extension retain the JSON behavior.
+
+JSON uses this component's question schema. Other formats use the same definition list and native component syntax as an inline question, either as a bare definition list or inside the matching question component. For example, `src="/docs/exercises/general.md"` loads a Markdown definition. Attributes on the receiving question, such as `mode` and `partial`, remain authoritative. Changing `src` reloads the question; unsupported extensions and loading errors appear in the form.
+
+With the boolean `heading` attribute (absent by default), the first list contains one title per following column. It is excluded from shuffling, associations and scoring; item ranks start at 1 in each remaining list. The title count must equal the number of columns, independently of their item count. Rich title content is preserved. Changing `heading` reinterprets the original lists and clears existing associations. A `dl` with named columns remains supported and already supplies its own headings.
+
+The question passes `heading` to its internal `tp-matching`. With a JSON source, the first `form` array supplies titles when `heading` is present and no separate `headers` array is supplied.
+
+```html
+<tp-matching-question heading>
+<dl><dt>Prompt</dt><dd>Match each expression with its translation.</dd><dt>Form</dt><dd>
+<ul><li>English</li><li>French</li></ul>
+<ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
+<ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
+</dd><dt>Solution</dt><dd>Hello — Bonjour; Thank you — Merci; Goodbye — Au revoir.</dd></dl>
+</tp-matching-question>
+```
+
+### Programming
+
+#### Programming notes
 
 The inherited `tp-question-submit` event exposes `event.detail.value` as an array of `{ left, right }` objects. Both ranks refer to the original author lists and are one-based. Only complete, changed responses emit this event, whether correct or incorrect. Read or restore the embedded `tp-matching.value` when needed; assigning it does not submit the question.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-matching-question`. Select **Code** to see or edit the program.
 
@@ -223,7 +225,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

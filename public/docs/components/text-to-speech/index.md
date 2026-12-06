@@ -100,83 +100,6 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 - To activate the focused speech control, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
-### Voices in a dialogue
-
-Insert `[voice=Name]` anywhere in the source to use a named browser voice for the following text. Names may contain spaces and are matched without regard to case; surrounding spaces are ignored. The selected voice remains active across pauses until the next voice command. `[voice=default]` restores the component voice selected through the settings menu or the `voice` attribute. Each new reading starts with that component voice.
-
-Voice names depend on the browser and operating system. Open Speech voice settings to see names available for the current language. An unknown name falls back to the component voice, or to the browser default if none is selected. An explicitly named voice uses its own language. The command does not change the component's `voice` or `lang` attributes.
-
-Voice commands are neither spoken nor shown with `show-text`. Empty, whitespace-only or unclosed commands remain literal text. Combine them with `[pause=…]` and `pause-between-lines`; a voice change itself does not add a timed pause. If the voice catalogue is initially empty, playback waits up to one second before falling back to the available browser voice.
-
-### Showing selected passages
-
-With the `show-text` attribute, `[hide-text]` hides the following transcript text until `[show-text]` restores its visibility. Text before the first command is visible. Repeated commands simply keep the requested state; an unmatched `[hide-text]` hides the rest of the transcript. These commands affect the displayed transcript immediately, independently of playback progress.
-
-Unless disabled by `[speech-off]`, all passages are still read aloud, including hidden ones. The commands themselves are neither displayed nor spoken. Voice changes and pauses still apply inside hidden passages. Without the `show-text` attribute, the entire transcript remains hidden, even when it contains `[show-text]`. These commands only affect the component's own transcript, not a linked source element. Start/end events contain the enabled spoken text.
-
-```html
-<tp-text-to-speech lang="en-GB" show-text>
-  <script type="tp/txt">
-    Listen and answer the question.
-    [hide-text]The workshop starts at nine.[pause=500]
-    [show-text]What time does the workshop start?
-  </script>
-</tp-text-to-speech>
-```
-
-### Selecting spoken passages
-
-`[speech-off]` excludes the following text from speech until `[speech-on]` re-enables it. Speech starts enabled on every reading. Repeated commands keep the requested state; an unmatched `[speech-off]` excludes the remainder. These commands are neither shown nor pronounced, and do not change transcript visibility: use `[hide-text]` and `[show-text]` independently for that.
-
-Pauses and line breaks inside a speech-disabled passage do not add silence. Voice commands still select the voice to use when speech resumes. An explicit pause outside the disabled passage is retained. Source offsets are preserved for linked typewriting. If all text is disabled, no utterance or start/end event is produced. Malformed commands remain literal text.
-
-```html
-<tp-text-to-speech lang="en-GB" show-text>
-  <script type="tp/txt">
-    [speech-off]Instructions: listen, then select your answer.
-    [speech-on][hide-text]The workshop starts at nine.
-    [speech-off][show-text]What time does the workshop start?
-  </script>
-</tp-text-to-speech>
-```
-
-### Automatic punctuation and blank-line pauses
-
-Punctuation and blank-line pauses apply automatically without attributes or commands in the source. Defaults are 200 ms after commas, 400 ms after semicolons and colons, 600 ms after sentence punctuation and 1,000 ms per blank line. Override any duration when needed:
-
-```html
-<tp-text-to-speech
-  pause-after-comma="200"
-  pause-after-semicolon="400"
-  pause-after-colon="400"
-  pause-after-sentence="600"
-  pause-per-blank-line="1000"
-  lang="en-GB" show-text
->
-  <script type="tp/txt">
-    First, listen to this idea; then consider the next one: punctuation sets the pace.
-
-    A new paragraph follows one blank line.
-  </script>
-</tp-text-to-speech>
-```
-
-Set an attribute to `0` to disable its additional pause. Removing it restores its default duration. Durations are integer milliseconds from 0 to 2,147,483,647; invalid values use zero. These are additional silences after the browser finishes the preceding utterance, not an exact total duration including the voice's own natural prosody. Changing a pause setting cancels the current reading.
-
-`pause-after-sentence` applies to `.`, `!`, `?`, `…` and runs such as `...` or `?!`. A punctuation cluster produces one pause using its largest configured duration. Closing quotation marks and brackets stay with the preceding utterance. Boundaries require following whitespace or the end of the spoken passage, so punctuation inside decimals, clock times and ordinary URL tokens is not split. This is punctuation matching, not grammatical sentence analysis: abbreviations followed by whitespace also count as boundaries. An explicit `[pause=0]` can suppress a particular automatic pause.
-
-`pause-per-blank-line` counts each blank or whitespace-only line **between spoken passages**. One blank line adds its configured duration; two consecutive blank lines add twice that duration, capped at the maximum timer value. Leading and trailing blank lines add no delay. A normal line wrap does not count as a blank line; the existing `pause-between-lines` setting remains available for that.
-
-When punctuation, line and blank-line pauses coincide, the longest automatic duration is used instead of adding them together. An adjacent explicit `[pause=…]`, including zero, replaces that automatic pause. A configured final punctuation pause completes before the reader emits its end event. Pauses do not change the source, transcript, voice selection or linked word offsets. `speech-off` passages add no automatic pauses. A following `[trigger=clic]` is emitted only after the preceding silence has completed; Pause/Resume and Stop work during these silences just as they do for explicit pauses.
-
-### Named playback triggers
-
-Insert `[trigger=clic]` to emit a `tp-text-to-speech-trigger` event exactly at that point in the reading, after preceding speech and pauses and before following text. `event.detail` contains `name` and the zero-based `offset` of the command in the source. The command is neither spoken nor shown in the transcript. Names begin with an ASCII letter followed by letters, digits, underscores, dots, colons or hyphens; malformed commands remain literal. Leading, trailing, consecutive and trigger-only sources are supported. Commands in `speech-off` passages are suppressed; hiding a transcript passage does not suppress them.
-
-Pause postpones pending triggers, Resume continues from the same position, and Stop, source replacement or disconnection cancels remaining triggers. A listener may stop or pause playback synchronously at a trigger. `tp-*-multi-slides auto="notes"` uses the name `clic` to reveal the next step or navigate to the next slide. Other applications may use other names.
-
-The reader also emits `tp-text-to-speech-ready` after its source loads, `tp-text-to-speech-pause`, `tp-text-to-speech-resume` and `tp-text-to-speech-stop` for playback controls. `tp-text-to-speech-end` denotes natural completion of the entire reading.
-
 ### Authoring
 
 The source can be supplied through `value`, a `tp/txt` or `tp/text-to-speech` script, direct text, or an external file.
@@ -231,7 +154,86 @@ Without `for`, the source order is imposed by the library: `src`, then `value`, 
 
 `for` accepts an element ID, without `#`, whether the target is a paragraph, article, list, container or web component. Put the target in the same document before the speech component. Ordinary elements are read without modifying their DOM or animating their contents; only `tp-typewriting` enables synchronized revealing. Paragraphs, list items, table cells and line breaks retain text separators. Scripts, styles, templates, hidden content and form controls are excluded. Images are not described, and closed shadow roots or iframe documents are not traversed. A reference to the speech component itself is rejected; a container containing it is supported, with the speech controls excluded. Editing the target stops playback and refreshes the text for the next reading.
 
-### From a programming language
+#### Voices in a dialogue
+
+Insert `[voice=Name]` anywhere in the source to use a named browser voice for the following text. Names may contain spaces and are matched without regard to case; surrounding spaces are ignored. The selected voice remains active across pauses until the next voice command. `[voice=default]` restores the component voice selected through the settings menu or the `voice` attribute. Each new reading starts with that component voice.
+
+Voice names depend on the browser and operating system. Open Speech voice settings to see names available for the current language. An unknown name falls back to the component voice, or to the browser default if none is selected. An explicitly named voice uses its own language. The command does not change the component's `voice` or `lang` attributes.
+
+Voice commands are neither spoken nor shown with `show-text`. Empty, whitespace-only or unclosed commands remain literal text. Combine them with `[pause=…]` and `pause-between-lines`; a voice change itself does not add a timed pause. If the voice catalogue is initially empty, playback waits up to one second before falling back to the available browser voice.
+
+#### Showing selected passages
+
+With the `show-text` attribute, `[hide-text]` hides the following transcript text until `[show-text]` restores its visibility. Text before the first command is visible. Repeated commands simply keep the requested state; an unmatched `[hide-text]` hides the rest of the transcript. These commands affect the displayed transcript immediately, independently of playback progress.
+
+Unless disabled by `[speech-off]`, all passages are still read aloud, including hidden ones. The commands themselves are neither displayed nor spoken. Voice changes and pauses still apply inside hidden passages. Without the `show-text` attribute, the entire transcript remains hidden, even when it contains `[show-text]`. These commands only affect the component's own transcript, not a linked source element. Start/end events contain the enabled spoken text.
+
+```html
+<tp-text-to-speech lang="en-GB" show-text>
+  <script type="tp/txt">
+    Listen and answer the question.
+    [hide-text]The workshop starts at nine.[pause=500]
+    [show-text]What time does the workshop start?
+  </script>
+</tp-text-to-speech>
+```
+
+#### Selecting spoken passages
+
+`[speech-off]` excludes the following text from speech until `[speech-on]` re-enables it. Speech starts enabled on every reading. Repeated commands keep the requested state; an unmatched `[speech-off]` excludes the remainder. These commands are neither shown nor pronounced, and do not change transcript visibility: use `[hide-text]` and `[show-text]` independently for that.
+
+Pauses and line breaks inside a speech-disabled passage do not add silence. Voice commands still select the voice to use when speech resumes. An explicit pause outside the disabled passage is retained. Source offsets are preserved for linked typewriting. If all text is disabled, no utterance or start/end event is produced. Malformed commands remain literal text.
+
+```html
+<tp-text-to-speech lang="en-GB" show-text>
+  <script type="tp/txt">
+    [speech-off]Instructions: listen, then select your answer.
+    [speech-on][hide-text]The workshop starts at nine.
+    [speech-off][show-text]What time does the workshop start?
+  </script>
+</tp-text-to-speech>
+```
+
+#### Automatic punctuation and blank-line pauses
+
+Punctuation and blank-line pauses apply automatically without attributes or commands in the source. Defaults are 200 ms after commas, 400 ms after semicolons and colons, 600 ms after sentence punctuation and 1,000 ms per blank line. Override any duration when needed:
+
+```html
+<tp-text-to-speech
+  pause-after-comma="200"
+  pause-after-semicolon="400"
+  pause-after-colon="400"
+  pause-after-sentence="600"
+  pause-per-blank-line="1000"
+  lang="en-GB" show-text
+>
+  <script type="tp/txt">
+    First, listen to this idea; then consider the next one: punctuation sets the pace.
+
+    A new paragraph follows one blank line.
+  </script>
+</tp-text-to-speech>
+```
+
+Set an attribute to `0` to disable its additional pause. Removing it restores its default duration. Durations are integer milliseconds from 0 to 2,147,483,647; invalid values use zero. These are additional silences after the browser finishes the preceding utterance, not an exact total duration including the voice's own natural prosody. Changing a pause setting cancels the current reading.
+
+`pause-after-sentence` applies to `.`, `!`, `?`, `…` and runs such as `...` or `?!`. A punctuation cluster produces one pause using its largest configured duration. Closing quotation marks and brackets stay with the preceding utterance. Boundaries require following whitespace or the end of the spoken passage, so punctuation inside decimals, clock times and ordinary URL tokens is not split. This is punctuation matching, not grammatical sentence analysis: abbreviations followed by whitespace also count as boundaries. An explicit `[pause=0]` can suppress a particular automatic pause.
+
+`pause-per-blank-line` counts each blank or whitespace-only line **between spoken passages**. One blank line adds its configured duration; two consecutive blank lines add twice that duration, capped at the maximum timer value. Leading and trailing blank lines add no delay. A normal line wrap does not count as a blank line; the existing `pause-between-lines` setting remains available for that.
+
+When punctuation, line and blank-line pauses coincide, the longest automatic duration is used instead of adding them together. An adjacent explicit `[pause=…]`, including zero, replaces that automatic pause. A configured final punctuation pause completes before the reader emits its end event. Pauses do not change the source, transcript, voice selection or linked word offsets. `speech-off` passages add no automatic pauses. A following `[trigger=clic]` is emitted only after the preceding silence has completed; Pause/Resume and Stop work during these silences just as they do for explicit pauses.
+
+#### Named playback triggers
+
+Insert `[trigger=clic]` to emit a `tp-text-to-speech-trigger` event exactly at that point in the reading, after preceding speech and pauses and before following text. `event.detail` contains `name` and the zero-based `offset` of the command in the source. The command is neither spoken nor shown in the transcript. Names begin with an ASCII letter followed by letters, digits, underscores, dots, colons or hyphens; malformed commands remain literal. Leading, trailing, consecutive and trigger-only sources are supported. Commands in `speech-off` passages are suppressed; hiding a transcript passage does not suppress them.
+
+Pause postpones pending triggers, Resume continues from the same position, and Stop, source replacement or disconnection cancels remaining triggers. A listener may stop or pause playback synchronously at a trigger. `tp-*-multi-slides auto="notes"` uses the name `clic` to reveal the next step or navigate to the next slide. Other applications may use other names.
+
+The reader also emits `tp-text-to-speech-ready` after its source loads, `tp-text-to-speech-pause`, `tp-text-to-speech-resume` and `tp-text-to-speech-stop` for playback controls. `tp-text-to-speech-end` denotes natural completion of the entire reading.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-text-to-speech`. Select **Code** to see or edit the program.
 
@@ -274,7 +276,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

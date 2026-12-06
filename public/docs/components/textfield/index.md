@@ -80,10 +80,6 @@ Javascript API
 - To copy the current text to the clipboard, press <kbd>Enter</kbd>/<kbd>Space</kbd> on Copy code.
 - To clear the field, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the clear button.
 
-### Configuration
-
-Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically.
-
 ### Authoring
 
 All fields use the same inline convention: ``:tp-textfield:`identifier`{value="Ada" placeholder="…"}``. The inline content initializes `name` only; it never sets `id`, `label` or `value`. An explicit `name` takes precedence. Use `value` for initial content and `placeholder` for a hint; omitting `value` keeps the component's normal default. The HTML equivalent is `<tp-textfield name="identifier" value="Ada" placeholder="…"></tp-textfield>`.
@@ -102,7 +98,17 @@ Set `label` to display a visible label natively associated with the input or tex
 
 A required field displays a colored `*` after its label. Without a label, the marker appears inside the start corner of the control. Native form validation remains active in both cases.
 
-### Events and programmatic interactions
+#### Configuration
+
+Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically.
+
+#### Answer matching in open questions
+
+Set `regexp="colou?r"` on a field in an open `tp-fill-blank-question` to accept either “color” or “colour”. Supply the expression without slash delimiters or flags. The question matches the whole trimmed response and applies its `case-sensitive` setting. Keep the expected solution in the question's Answers list for correction display. Without `regexp`, the question compares the trimmed response with that solution. An accepted wording variant receives a comment and the expected answer; differences only in ignored case or outer spaces do not add that comment. An invalid expression reports an author configuration error without grading the response. This attribute does not set native HTML `pattern` validation outside a question.
+
+### Programming
+
+#### Events and programmatic interactions
 
 | Interaction | Result |
 | --- | --- |
@@ -114,11 +120,7 @@ A required field displays a colored `*` after its label. Without a label, the ma
 | Call `focus()` | Focuses the native input or textarea. |
 | Call `select()` | Selects the complete value. |
 
-### Answer matching in open questions
-
-Set `regexp="colou?r"` on a field in an open `tp-fill-blank-question` to accept either “color” or “colour”. Supply the expression without slash delimiters or flags. The question matches the whole trimmed response and applies its `case-sensitive` setting. Keep the expected solution in the question's Answers list for correction display. Without `regexp`, the question compares the trimmed response with that solution. An accepted wording variant receives a comment and the expected answer; differences only in ignored case or outer spaces do not add that comment. An invalid expression reports an author configuration error without grading the response. This attribute does not set native HTML `pattern` validation outside a question.
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-textfield`. Select **Code** to see or edit the program.
 
@@ -161,7 +163,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

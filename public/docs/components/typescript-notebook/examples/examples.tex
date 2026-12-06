@@ -43,7 +43,7 @@ document.body.append(example);
 % !tp-example Messages, errors and HTML export
 \documentclass{article}
 \begin{document}
-\wcTpTypescriptNotebook[label=Messages and errors]{
+\wcTpTypescriptNotebook[label={Messages and errors}]{
   \wcScript[type=tp/markdown]|
     # Messages and errors
 
@@ -58,7 +58,7 @@ document.body.append(example);
     The exported cells use the same simple interpreter presentation and mandatory queries and unified output.
     Internet access is required to load the components and their execution engines.
   |
-  \wcScript[type=tp/typescript,query=run_cell_1()]|
+  \wcScript[type=tp/typescript,query={run\_cell\_1()}]|
     function run_cell_1() {
       const message: string = "Message from the first cell.";
       console.log(message);
@@ -69,7 +69,7 @@ document.body.append(example);
 
     Run the following cell separately to display its error.
   |
-  \wcScript[type=tp/typescript,query=run_cell_2()]|
+  \wcScript[type=tp/typescript,query={run\_cell\_2()}]|
     function run_cell_2() {
       throw new Error("Intentional error from the second cell.");
     }
@@ -90,7 +90,7 @@ document.body.append(example);
     Run again without editing: there is no new reload message.
     Export HTML and try changing 20 to 30. Clear the query: execution requires a nonempty query.
   |
-  \wcScript[type=tp/typescript,filename=answer.ts,query=answer()]|
+  \wcScript[type=tp/typescript,filename=answer.ts,query={answer()}]|
     function answer(): number { return 10; }
   |
 }

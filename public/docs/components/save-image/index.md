@@ -79,7 +79,9 @@ Javascript API
 
 The component emits `tp-save-image-save` after preparing a download and `tp-save-image-error` when conversion fails.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-save-image`. Select **Code** to see or edit the program.
 
@@ -122,7 +124,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

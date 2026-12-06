@@ -77,7 +77,9 @@ Select colors to fill the current guess, then choose **Play** on the right of th
 
 The chronometer starts with the first peg and pauses when the code is cracked or the final attempt is used. Its controls are hidden. Undo and redo use icon buttons. Reset keeps the current secret code. The Help dropdown offers **Show next peg**, **Show the solution**, and **Start with another code**, which generates a new code of the same length.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-mastermind`. Select **Code** to see or edit the program.
 
@@ -120,7 +122,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

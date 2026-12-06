@@ -82,7 +82,9 @@ Set `aspect-ratio` with the `width:height` syntax. Direct image and video childr
 </tp-frame>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-frame`. Select **Code** to see or edit the program.
 
@@ -125,7 +127,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -91,7 +91,9 @@ Unlike `tp-grid`, `tp-cluster` arranges items in a wrapping flex row: items norm
 <tp-grid></tp-grid>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-grid`. Select **Code** to see or edit the program.
 
@@ -134,7 +136,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

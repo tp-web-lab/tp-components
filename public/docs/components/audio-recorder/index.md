@@ -82,7 +82,9 @@ When embedding the component in an iframe, its containing page must permit micro
 
 Listen for `tp-audio-recorder-recorded` to obtain the completed recording as `event.detail.blob`. The component does not upload this data. Its recording controls are user-facing; `start`, `stop` and `clear` are not public JavaScript methods.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-audio-recorder`. Select **Code** to see or edit the program.
 
@@ -125,7 +127,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

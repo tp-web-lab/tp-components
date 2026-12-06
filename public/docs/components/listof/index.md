@@ -83,12 +83,6 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Reference scope
-
-See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
-
-For a list covering the pages declared in a multi-page guide, use [tp-global-listof](#/components/global-listof/index.md). It provides page and anchor links without changing local reference scopes or numbering.
-
 ### Authoring
 
 Set `selector` to any valid CSS selector, for example `tp-note`, `tp-biblio`, `tp-glossary`, `figure`, `table`, or `.illustration`. Elements must have at least one nonempty `ref`, `title`, `label`, `caption` or `figcaption` attribute, or a direct `caption` or `figcaption` child.
@@ -105,13 +99,21 @@ An empty selector produces no entries. An invalid selector empties the list and 
 
 References and lists use the nearest `data-tp-reference-scope`, rendered markup document, `article` or `main`, falling back to the page body. Nested document scopes are independent. Identifiers should be unique within each reference kind and scope; the first matching definition is used for duplicates. Changes to definitions, labels and selected elements update existing tooltips and lists automatically.
 
-### Index references
+#### Reference scope
+
+See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
+
+For a list covering the pages declared in a multi-page guide, use [tp-global-listof](#/components/global-listof/index.md). It provides page and anchor links without changing local reference scopes or numbering.
+
+#### Index references
 
 Use `tp-index` to define a term and `tp-ref href="!term"` to mark each occurrence. The visible label is the reference content, or the entry title when omitted. `silent` marks a location without visible text or a keyboard stop. Use the same `index="name"` on the definition, reference and list to select a named group. Default group: `default`.
 
 `tp-listof selector="tp-index"` produces an alphabetical hierarchy with occurrence links and see/see also cross-references. The optional `title` names the index. See the [Index examples](#/components/index/index.md) for visible references, silent occurrences and multiple indexes.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-listof`. Select **Code** to see or edit the program.
 
@@ -154,7 +156,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

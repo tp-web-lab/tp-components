@@ -80,6 +80,16 @@ export function documentHelpButtons(host: HTMLElement): HTMLElement {
 				"search",
 			],
 			[
+				"Previous result",
+				"Reveal the previous matching title in the global table of contents, wrapping to the last.",
+				"arrow-up",
+			],
+			[
+				"Next result",
+				"Reveal the next matching title in the global table of contents, wrapping to the first.",
+				"arrow-down",
+			],
+			[
 				"Expand all",
 				"Reveal every nested heading in the table of contents.",
 				"arrow-expand-vertical",

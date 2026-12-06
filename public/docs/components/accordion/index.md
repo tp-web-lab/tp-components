@@ -114,7 +114,9 @@ Use `multiple` to keep several sections open and `open-indexes` with space-separ
 </tp-accordion>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-accordion`. Select **Code** to see or edit the program.
 
@@ -157,7 +159,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -92,17 +92,19 @@ Javascript API
 
 - To execute the current programming cell or render the current markup cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Output
+### Authoring
+
+#### Output
 
 Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
 
-### Cells and exported notebooks
+#### Cells and exported notebooks
 
 Combine `<script type="tp/markdown">` explanation cells and `<script type="tp/scheme">` code cells, optionally with `filename`. Run all cells in order: definitions persist across Scheme cells within this notebook, while separate notebooks use separate sessions. Reset notebook starts a fresh scope and restores initial code.
 
 The exported HTML preserves the Scheme cells and their shared execution scope, with the usual fixed toolbar, logo, label, Reset all, Run all and controllers. LIPS and the component modules are loaded online. Run all after opening the exported document to execute the examples again.
 
-### LIPS execution
+#### LIPS execution
 
 Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.23.1`, including its standard library. The first execution downloads the runtime and standard library. Run trusted code only: Scheme can access JavaScript and the DOM. A synchronous infinite loop can block the page.
 
@@ -110,13 +112,15 @@ Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.2
 
 Use `document` to access the containing interpreter page or the current project preview. JavaScript methods can be called with dot notation, and a Scheme `lambda` can handle a DOM event. The interface uses light DOM and shared TP components.
 
-### Cell presentation and execution
+#### Cell presentation and execution
 
 Programming cells use the corresponding interpreter in `mode="simple"`: the source editor, transcript and query field remain visible, without an interpreter header or query buttons. A nonempty query is required; a program alone is not executed. Press <kbd>Return</kbd> in the query field or <kbd>Shift</kbd>+<kbd>Return</kbd> in the cell to reload changed source and execute the query. Run all processes cells in document order. SQL retains its specialized viewer.
 
 The HTML export uses the same simple interpreters, mandatory queries and automatic source reloading. Edited source and query text are preserved when saving or exporting. Markup cells remain rendered document content.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-scheme-notebook`. Select **Code** to see or edit the program.
 
@@ -159,7 +163,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

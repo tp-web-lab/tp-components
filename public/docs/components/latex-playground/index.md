@@ -71,13 +71,17 @@ Javascript API
 
 - To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Working with project files
+### Authoring
+
+#### Working with project files
 
 Each `.tex` file can be selected as the entry document. File imports, project loading, reset, editor controls and console use the shared playground infrastructure.
 
 LaTeX renders as HTML with MathJax formulas, interactive components and TikZ figures. This uses the packages and commands supported by `@tp/tp-latex`; it does not run a general-purpose PDF compiler. Use `\input{sections/introduction}` to assemble project files into one document. Paths are relative to the entry document directory, and the `.tex` extension may be omitted. Nested inputs are supported; missing files and circular inputs are reported in the console. Inputs use only files already loaded in the project. Filenames must be literal; macro-generated paths and `\include` are not supported. Commands inside comments, verbatim regions, `\wcScript` and `\rawhtml` remain literal.
 
-### Programmatic toolbar actions
+### Programming
+
+#### Programmatic toolbar actions
 
 Toolbar and menu actions are also available as named methods. The API tab includes methods inherited from the shared playground.
 
@@ -95,7 +99,7 @@ Toolbar and menu actions are also available as named methods. The API tab includ
 
 File choosers may require a user gesture. Await asynchronous methods to wait for completion. Browser memory stores one project per playground language.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-latex-playground`. Select **Code** to see or edit the program.
 
@@ -138,7 +142,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -266,6 +270,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-tabs>`](#/components/tabs/index.md) : Accessible tabs component with keyboard and reorder support.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
+#### See also
+
+- [`<tp-latex>`](#/components/latex/index.md) : Render LaTeX directly in a page.
+- [`<tp-latex-viewer>`](#/components/latex-viewer/index.md) : Present editable examples with rendered and generated HTML views.
+
 ### External
 
 <!--
@@ -289,9 +298,4 @@ All tp-components and external tools used by this component are loaded automatic
 - [Lit](https://lit.dev/) : Web-component examples and import maps.
 - [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 - [Zod](https://zod.dev/) : Runtime schema validation.
-
-### See also
-
-- [`<tp-latex>`](#/components/latex/index.md) : Render LaTeX directly in a page.
-- [`<tp-latex-viewer>`](#/components/latex-viewer/index.md) : Present editable examples with rendered and generated HTML views.
 <!-- tp-docgen:dependencies:end -->

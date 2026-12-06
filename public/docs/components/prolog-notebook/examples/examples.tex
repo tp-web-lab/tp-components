@@ -59,7 +59,7 @@ document.body.append(example);
 % !tp-example Constraints and PlUnit
 \documentclass{article}
 \begin{document}
-\wcTpPrologNotebook[label=Constraints and PlUnit]{
+\wcTpPrologNotebook[label={Constraints and PlUnit}]{
   \wcScript[type=tp/markdown]|
     # Integer constraints
 
@@ -112,7 +112,7 @@ document.body.append(example);
 % !tp-example Messages, errors and HTML export
 \documentclass{article}
 \begin{document}
-\wcTpPrologNotebook[label=Messages and errors]{
+\wcTpPrologNotebook[label={Messages and errors}]{
   \wcScript[type=tp/markdown]|
     # Messages and errors
 
@@ -154,7 +154,7 @@ document.body.append(example);
     Run again without editing: there is no new reload message.
     Export HTML and try changing 20 to 30. Clear the query: execution requires a nonempty query.
   |
-  \wcScript[type=tp/prolog,filename=answer.pl,query=answer(X).]|
+  \wcScript[type=tp/prolog,filename=answer.pl,query={answer(X).}]|
     answer(10).
   |
 }
@@ -163,7 +163,7 @@ document.body.append(example);
 % !tp-example Multiple solutions and HTML export
 \documentclass{article}
 \begin{document}
-\wcTpPrologNotebook[label=Multiple Prolog solutions]{
+\wcTpPrologNotebook[label={Multiple Prolog solutions}]{
   \wcScript[type=tp/markdown]|
     # Multiple solutions
 
@@ -188,7 +188,7 @@ document.body.append(example);
     If you edited the source before exporting, the exported first answer is **X = 100**.
     Internet access is required to load the components and SWI-Prolog WASM.
   |
-  \wcScript[type=tp/prolog,filename=answers.pl,query=answer(X).]|
+  \wcScript[type=tp/prolog,filename=answers.pl,query={answer(X).}]|
     answer(10).
     answer(20).
     answer(30).

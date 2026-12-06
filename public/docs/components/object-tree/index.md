@@ -102,11 +102,15 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Tree operations
+### Authoring
+
+#### Tree operations
 
 Use `expandAll()`, `collapseAll()` and `sortAll()` to expand, collapse or sort the tree.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-object-tree`. Select **Code** to see or edit the program.
 
@@ -149,7 +153,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -75,7 +75,7 @@ Use `src` to load a markup document into the current page. The introductory exam
 <tp-include src="/docs/components/include/examples/welcome.html" loading="Loading the shared notice…"></tp-include>
 ```
 
-### Automatic markup conversion
+#### Automatic markup conversion
 
 In the default `mode="auto"`, the file extension selects the source language: `.md`/`.markdown`, `.adoc`/`.asciidoc`, `.tex`/`.latex`, or `.rst`. The included content is converted to HTML before insertion, using the shared `convert` API. HTML files and URLs with other or no extensions retain the existing HTML inclusion behavior.
 
@@ -90,7 +90,9 @@ Simple nested document inclusions are resolved relative to their source files an
 
 `mode="raw"` skips markup conversion. The existing `sanitize`, `allow-scripts` and `allow-styles` controls also apply to converted HTML.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-include`. Select **Code** to see or edit the program.
 
@@ -133,7 +135,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

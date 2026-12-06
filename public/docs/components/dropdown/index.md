@@ -108,7 +108,9 @@ Use `<tp-dropdown>` as shown below.
 <tp-dropdown></tp-dropdown>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-dropdown`. Select **Code** to see or edit the program.
 
@@ -151,7 +153,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

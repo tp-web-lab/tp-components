@@ -90,23 +90,25 @@ Javascript API
 - To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
 - To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 
-### Configuration
+### Authoring
+
+#### Configuration
 
 `mode="default"` (the default) and `mode="lite"` show the normal interface. `mode="simple"` opens the source editor and hides the interpreter header, welcome and engine information, and buttons below the query. The query and output remain available: use Return or Shift+Return to reload changed source before executing. Changing mode preserves the source, query and session.
 
 The Run button, <kbd>Return</kbd> and <kbd>Shift</kbd>+<kbd>Return</kbd> in the query field reload the program if its source has changed, then execute the current query. An unchanged program keeps its existing session. A changed program starts a fresh session, so previous runtime state is discarded; the query text is retained. A source-loading error is shown without executing the query. A successful reload displays “> Program reloaded.” before the query; unchanged source produces no reload message.
 
-### Source and commands
+#### Source and commands
 
 Use `src` for an external JavaScript file, `value` for a program string, or an inline `<script type="tp/javascript">`. Source precedence is `src`, then `value`, then script. Inline sources are dedented. The source runs once before the first command. `filename` sets the toolbar and editor filename; otherwise the external basename or `program.js` is used.
 
 Set `query` to prefill the prompt. Select Run or press <kbd>Enter</kbd> to execute it. The command remains available for editing, copying or clearing. <kbd>ArrowUp</kbd> and <kbd>ArrowDown</kbd> recall commands. Variables, functions, classes and objects persist until Reset or a source reload. The value of the last expression is displayed; statements without a final expression display `undefined`. Console messages appear in the transcript.
 
-### Toolbar and session
+#### Toolbar and session
 
 Edit source opens a `tp-code-editor`. Run reloads modified source in a fresh session before executing the query. Reset restores the originally loaded program and initial command. Clear removes the transcript while keeping variables and history. Color, theme and fullscreen apply to this interpreter.
 
-### Execution trace
+#### Execution trace
 
 The boolean `tracer` attribute enables Trace execution. It is absent by default: no trace button is shown and `openTrace()` does nothing. Add `tracer` to enable it, for example `<tp-javascript tracer>`. Removing the attribute stops any recording, closes its drawer and removes the button. It can also be changed with the `tracer` boolean property. The button appears in the toolbar in default and lite modes. In simple mode, it appears next to the query while the toolbar remains hidden.
 
@@ -114,23 +116,25 @@ Trace execution opens a drawer at an initial width of 75%, with the current edit
 
 The tracer supports synchronous JavaScript; DOM access, promises and asynchronous operations are not supported. Use `console.log(...)` in the query to display its result in the trace Output panel. Variables, calls and object references can be inspected step by step.
 
-### Engine information
+#### Engine information
 
 The engine banner appears only on the first interpreter of this language opened in the page. It is not repeated after Reset, a source reload, or when another interpreter of the same language is opened. Reloading the page allows it to appear again.
 
 The Engine line identifies JavaScript through the browser name and version reported by its user-agent string. This information is shown only by the first interpreter of this language opened in the page; Reset and a source reload do not repeat it. The browser version is informational: it is not an ECMAScript edition or an exact JavaScript engine version, and browser identification may be reduced or overridden. See [Navigator.userAgent](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/userAgent).
 
-### Execution model
+#### Execution model
 
 Each interpreter uses a separate browser JavaScript realm. The component and its controls use light DOM. Source code is trusted browser code, not a security sandbox. It can access the containing page through `parent.document`; its own `document` belongs to the execution realm. Reset removes that realm and its timers; author-created changes in the containing page remain.
 
 Promise results and `await` expressions are supported. Static module imports/exports and top-level `await` declarations are not supported in this script session; use dynamic `import()` in an expression. A synchronous infinite loop blocks the page, as with ordinary browser JavaScript. Declaring the same `let` or `const` twice follows normal script semantics and reports an error; assign to a variable or Reset instead.
 
-### JavaScript API
+### Programming
+
+#### JavaScript API
 
 `run(code?)` executes the supplied command or current prompt. `clear()`, `reset()` and `toggleSource()` expose the corresponding controls. `applySource()` remains available to reload the editor source without executing a query. The shared interpreter interface handles source loading, the toolbar, the source editor, prompt history and session lifecycle; each language supplies an execution engine. Prolog shares the source loader and presentation styles while retaining its solution-specific commands.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-javascript`. Select **Code** to see or edit the program.
 
@@ -173,7 +177,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -156,6 +156,11 @@
       "description": "Opens the following page in the navigation order."
     },
     {
+      "name": "nextSidebarSearchResult(): void",
+      "inherited": true,
+      "description": "Reveals the next title matching the sidebar search, wrapping to the first."
+    },
+    {
       "name": "openHelpHierarchy(): Promise<void>",
       "inherited": true,
       "description": "Opens the contextual help chooser for this component and its containing components."
@@ -174,6 +179,11 @@
       "name": "previousPage(): void",
       "inherited": true,
       "description": "Opens the preceding page in the navigation order."
+    },
+    {
+      "name": "previousSidebarSearchResult(): void",
+      "inherited": true,
+      "description": "Reveals the previous title matching the sidebar search, wrapping to the last."
     },
     {
       "name": "rewindProgress(): boolean",

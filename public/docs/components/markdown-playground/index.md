@@ -84,7 +84,9 @@ The `src` attribute accepts either a JSON project or a single markdown source fi
 
 Source contents are preserved. URL query parameters do not affect extension detection. Dependencies and companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files produce a console error. Existing JSON sources, including extensionless URLs, remain supported.
 
-### Programmatic toolbar actions
+### Programming
+
+#### Programmatic toolbar actions
 
 Toolbar and menu actions are also available as named methods. The API tab includes methods inherited from the shared playground.
 
@@ -104,7 +106,7 @@ File choosers may require a user gesture. Await asynchronous methods to wait for
 
 Use `setExtensions(extensions)` to replace the selected extensions and rerun the project; see the API signature for the language-specific collection type.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markdown-playground`. Select **Code** to see or edit the program.
 
@@ -147,7 +149,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

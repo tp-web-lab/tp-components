@@ -124,7 +124,9 @@ The same puzzle can also be provided as an ordered or unordered list:
 
 Click an editable square, then enter `0` or `1`. The controls let you undo or redo moves and request assistance.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-binary`. Select **Code** to see or edit the program.
 
@@ -167,7 +169,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -213,6 +215,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
+@tp-dependency tp-button
+@summary Button component that supports native button and link rendering.
+-->
+<!--
 @tp-dependency tp-chronometer
 @summary Chronometer component with play, pause and stop controls.
 -->
@@ -254,6 +260,7 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-chronometer>`](#/components/chronometer/index.md) : Chronometer component with play, pause and stop controls.
 - [`<tp-color>`](#/components/color/index.md) : Brand color preset controller scoped to the containing element.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.

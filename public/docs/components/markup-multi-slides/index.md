@@ -79,11 +79,19 @@ Javascript API
 - To select the first slide, press <kbd>Home</kbd> on the slide slider.
 - To select the last slide, press <kbd>End</kbd> on the slide slider.
 
-### Configuration
+### Authoring
+
+`<tp-markup-multi-slides>` specializes `<tp-markup-multi-pages>`. It uses the same toolbar, splitter, sidebar, parsers, source display, fallback page, attributes, and full-window layout. Each linked document is one slide and can contain any markup supported by its format. The sidebar is hidden by default; add `menu` to show it initially.
+
+Its only visual differences are the responsive font size and the bottom navigation made of a [`tp-numberfield`](../numberfield/index.md) in `range` mode without `clearable`, a slide counter, and previous/next arrow buttons. The HTML, Markdown, AsciiDoc and reStructuredText multi-slides variants inherit this navigation. The slider displays the current slide number after its # marker.
+
+The slider has one native tick mark per slide, supplied by a `datalist` through the numberfield's `list` attribute. Marks update when the slide count changes; their appearance depends on the browser.
+
+#### Configuration
 
 The presentation always includes a horizontal **Manual / Timing / Narration / Note** menu, including in fullscreen. The selected mode follows the `auto` attribute: Manual removes it, Timing sets `auto="timing"`, and Narration sets `auto="notes"`. The URL parameter `mode=manual`, `mode=timing` or `mode=notes` restores the selected mode on loading; changing it through the menu updates this parameter without reloading. Other URL parameters and the slide route are preserved. Automatic playback still starts with Play. Note toggles only the current slide's `tp-slide-note` and is disabled when that slide has no note. Notes remain hidden until opened.
 
-### Automatic playback
+#### Automatic playback
 
 Leave `auto` absent for ordinary manual navigation. `auto="notes"` and `auto="timing"` add Play/Pause and Stop buttons. Playback starts only after Play; enabling the attribute alone does not start sound or a clock. These attributes and the `playAuto()`, `pauseAuto()`, `stopAuto()` methods are inherited by all four markup variants.
 
@@ -108,7 +116,7 @@ A slide declares its own notes, for example in HTML:
 
 Use the equivalent native component syntax in Markdown, AsciiDoc and reStructuredText; the examples below supply each format.
 
-### Content sizing
+#### Content sizing
 
 All slide variants share content width and padding, paragraph spacing, brand-colored titles and emphasis, and responsive limits for images and included SVGs. These rules are scoped to slide content; toolbar and note controls retain their own sizing. Content-specific compositions (logo galleries, comparisons, positioned diagrams) stay in the presentation stylesheet.
 
@@ -118,15 +126,7 @@ Slide content uses relative `em` dimensions for headings, code, tables, content 
 
 For custom slide layouts, use `em` for image sizes, gaps and padding that should grow with the text, and `%` or viewport limits to keep content within the slide. Explicit author dimensions and component-specific sizes remain in effect; entering fullscreen does not replace them automatically. Global reset and design-token defaults remain unchanged outside slides.
 
-### Authoring
-
-`<tp-markup-multi-slides>` specializes `<tp-markup-multi-pages>`. It uses the same toolbar, splitter, sidebar, parsers, source display, fallback page, attributes, and full-window layout. Each linked document is one slide and can contain any markup supported by its format. The sidebar is hidden by default; add `menu` to show it initially.
-
-Its only visual differences are the responsive font size and the bottom navigation made of a [`tp-numberfield`](../numberfield/index.md) in `range` mode without `clearable`, a slide counter, and previous/next arrow buttons. The HTML, Markdown, AsciiDoc and reStructuredText multi-slides variants inherit this navigation. The slider displays the current slide number after its # marker.
-
-The slider has one native tick mark per slide, supplied by a `datalist` through the numberfield's `list` attribute. Marks update when the slide count changes; their appearance depends on the browser.
-
-### Responsive content size
+#### Responsive content size
 
 The content font size adapts continuously to the width of the presentation viewport:
 
@@ -144,7 +144,7 @@ The size is therefore limited to a minimum of `1rem` and a maximum of `2.5rem`. 
 
 CSS recalculates this value automatically whenever the presentation viewport changes size; no reload or JavaScript calculation is required. In an embedded example, `vw` follows the iframe viewport. In fullscreen mode, it follows the fullscreen viewport.
 
-### Progressive content
+#### Progressive content
 
 Add `data-slide-step` to content that must be revealed progressively. Elements without this attribute remain visible from the beginning. Step numbers determine the reveal order, and elements with the same number are revealed together.
 
@@ -165,7 +165,7 @@ A click in the slide content, the `Enter` key, the `Space` key, the right arrow 
 ></tp-markup-multi-slides>
 ```
 
-### Shared document attributes
+#### Shared document attributes
 
 This component accepts the same attributes as [`tp-markup-multi-pages`](../markup-multi-pages/index.md): `repository`, `toolbar`, `menu`, `label`, `git`, `langs`, `logo`, `logo-href`, `brand` and `theme`. They are also available in the Component viewer's Attributes tab and Demo controls. `brand` and `theme` retain their legacy behavior; use the toolbar controls to change the appearance.
 
@@ -173,7 +173,9 @@ The toolbar logo uses a borderless `tp-button`, with a fixed height of `2em` and
 
 The additional `auto` and `timing` attributes configure automatic slide playback.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markup-multi-slides`. Select **Code** to see or edit the program.
 
@@ -216,7 +218,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

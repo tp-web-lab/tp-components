@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpJavascriptInterpreterQuestion[query=double(3),open,src=/docs/components/javascript-interpreter-question/examples/double.js]{
+\wcTpJavascriptInterpreterQuestion[query={double(3)},open,src=/docs/components/javascript-interpreter-question/examples/double.js]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -75,7 +75,7 @@ document.body.append(example);
 % !tp-example Passing solution
 \documentclass{article}
 \begin{document}
-\wcTpJavascriptInterpreterQuestion[query=double(3),open,src=/docs/components/javascript-interpreter-question/examples/double-solved.js,test=/docs/components/javascript-interpreter-question/examples/double.test.js]{
+\wcTpJavascriptInterpreterQuestion[query={double(3)},open,src=/docs/components/javascript-interpreter-question/examples/double-solved.js,test=/docs/components/javascript-interpreter-question/examples/double.test.js]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -87,7 +87,7 @@ document.body.append(example);
 % !tp-example Explicit Feedback file
 \documentclass{article}
 \begin{document}
-\wcTpJavascriptInterpreterQuestion[query=double(3),open]{
+\wcTpJavascriptInterpreterQuestion[query={double(3)},open]{
   \wcScript[type=tp/javascript]|
     function double(value) {
       return value + 1;

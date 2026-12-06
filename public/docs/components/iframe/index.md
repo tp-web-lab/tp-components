@@ -84,7 +84,9 @@ Unlike `tp-frame`, which sizes and clips children within the current document to
 </tp-iframe>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-iframe`. Select **Code** to see or edit the program.
 
@@ -127,7 +129,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

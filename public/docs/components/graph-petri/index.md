@@ -102,7 +102,9 @@ Use `<tp-graph-petri>` as shown below.
 <tp-graph-petri id="petri-intro" grid grid-size="20" src="/docs/components/graph-petri/examples/petri-intro.json"></tp-graph-petri>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-petri`. Select **Code** to see or edit the program.
 
@@ -145,7 +147,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

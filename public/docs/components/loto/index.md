@@ -72,11 +72,13 @@ Set `cards` to an integer from 1 to 4 to display several independently generated
 
 The chronometer starts with the first draw and pauses when the ticket is complete. Its controls are hidden. The refresh button resets the chronometer and generates both a new ticket and a new draw.
 
-### History
+#### History
 
 Undo returns the last drawn number to the draw pile. Redo draws that same number again. Reset generates new tickets and clears the recorded draw.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-loto`. Select **Code** to see or edit the program.
 
@@ -119,7 +121,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

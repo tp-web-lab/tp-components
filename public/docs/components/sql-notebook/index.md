@@ -107,13 +107,15 @@ The exported HTML toolbar stays at the top of the window while scrolling. The cl
 
 Set `logo="logo-tp"` to display a logo in a borderless `tp-button` at the left of the exported HTML toolbar. Its height is fixed at `2em`, and its width preserves the logo’s proportions. The value is a TP icon name or an SVG URL. By default, the icon of this notebook type is displayed. Set `logo=""` to hide it.
 
-### Cell presentation and execution
+#### Cell presentation and execution
 
 Cell viewers use `mode="simple"`: the source editor and rendered output remain visible without a viewer toolbar. Place the cursor in a cell and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) to execute or render only that cell. The notebook's Run all command still executes all programming cells.
 
 Each programming cell's console is initially hidden and opens automatically for a message or error. Clearing it hides it again. Exported HTML notebooks use the same simple viewers for their executable cells, with the same keyboard shortcut and console behaviour; markup cells remain rendered document content.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-sql-notebook`. Select **Code** to see or edit the program.
 
@@ -156,7 +158,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

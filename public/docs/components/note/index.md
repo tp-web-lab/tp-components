@@ -74,10 +74,6 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Reference scope
-
-See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
-
 ### Authoring
 
 Use `ref="identifier"` to identify this entry. Its HTML blocks remain hidden at their original location. A `tp-ref` shows them in a tooltip, and `tp-listof` displays their full content where the list is placed. Note numbers follow the first occurrence of each note in the text; repeated references reuse that number. Bibliography and glossary terms use their `ref` identifier.
@@ -88,7 +84,13 @@ The identifier does not include the prefix: use `^identifier` for `tp-note`, `@i
 
 References and lists use the nearest `data-tp-reference-scope`, rendered markup document, `article` or `main`, falling back to the page body. Nested document scopes are independent. Identifiers should be unique within each reference kind and scope; the first matching definition is used for duplicates. Changes to definitions, labels and selected elements update existing tooltips and lists automatically.
 
-### From a programming language
+#### Reference scope
+
+See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-note`. Select **Code** to see or edit the program.
 
@@ -131,7 +133,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

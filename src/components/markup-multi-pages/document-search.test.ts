@@ -93,3 +93,51 @@ it("opens a section on an unvisited page using a single index request", async ()
 		vi.unstubAllGlobals();
 	}
 });
+
+it("lists every matching section and resets scrolling on a new query", async () => {
+	const host = document.createElement("main");
+	const control = document.createElement("span");
+	host.append(control);
+	document.body.append(host);
+	const sections = Array.from({ length: 32 }, (_, i) => ({
+		title: "Match " + i,
+		fragment: "match-" + i,
+	}));
+	vi.stubGlobal("fetch", async () =>
+		Response.json({ version: 1, pages: { "page.md": sections } }),
+	);
+	const navigate = vi.fn();
+	const search = new DocumentSearch(
+		host,
+		control,
+		() => "/many/",
+		() => [{ title: "Page", href: "/many/page.md", level: 1 }],
+		navigate,
+	);
+	try {
+		search.toggle();
+		const input = control.querySelector("input")!;
+		const panel = control.querySelector<HTMLElement>("[role=listbox]")!;
+		const query = (value: string) => {
+			input.value = value;
+			input.dispatchEvent(new Event("input"));
+		};
+		query("match");
+		await vi.waitFor(() =>
+			expect(panel.querySelectorAll("a")).toHaveLength(32),
+		);
+		panel.scrollTop = 100;
+		query("match 2");
+		expect(panel.scrollTop).toBe(0);
+		query("match");
+		input.dispatchEvent(
+			new KeyboardEvent("keydown", { key: "ArrowUp", altKey: true }),
+		);
+		input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+		expect(navigate).toHaveBeenCalledWith("/many/page.md#match-31");
+	} finally {
+		search.dispose();
+		host.remove();
+		vi.unstubAllGlobals();
+	}
+});

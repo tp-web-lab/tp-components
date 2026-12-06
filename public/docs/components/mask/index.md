@@ -84,7 +84,9 @@ Deactivation, changing the anchor or removing the mask restores the target’s p
 
 An empty, invalid or missing selector displays nothing and changes no target. A target inserted later is detected automatically. A resolved target remains bound until it is removed, the anchor changes or the mask is deactivated. Self, ancestor and descendant targets are ignored to avoid hiding the mask itself. Multiple active masks keep their shared target hidden until the last one is released.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-mask`. Select **Code** to see or edit the program.
 
@@ -127,7 +129,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

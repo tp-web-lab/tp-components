@@ -119,3 +119,29 @@ it.each(["html", "markdown", "latex"] as const)(
 		expect(html).not.toContain("data-tp-pivot-authored");
 	},
 );
+
+it("uses the native ABC command in the live LaTeX tab", async () => {
+	const { htmlToMarkup } = await import("./markup-conversion.js");
+	const value = "X:1\nK:C\nC D|\nw: do d";
+	const source = htmlToMarkup(
+		'<tp-abc-music cursor play value="' + value + '"></tp-abc-music>',
+		"latex",
+	);
+	expect(source).toContain("\\wcTpAbcMusic");
+	expect(source).not.toContain("\\rawhtml");
+	expect(source).toContain(value);
+});
+
+it("prefers native lists and uses starred aliases within running text", async () => {
+	const { htmlToMarkup } = await import("./markup-conversion.js");
+	const source = htmlToMarkup(
+		'<ul><li>Status <tp-badge>Ready</tp-badge></li></ul><tp-callout>Block</tp-callout><script id="data" type="tp/test">a | b</script>',
+		"latex",
+	);
+	expect(source).toContain("\\begin{itemize}");
+	expect(source).toContain("\\wcTpBadge*");
+	expect(source).toContain("\\wcTpCallout{");
+	expect(source).toContain("\\wcScript[");
+	expect(source).toContain("a | b");
+	expect(source).not.toContain("\\rawhtml");
+});

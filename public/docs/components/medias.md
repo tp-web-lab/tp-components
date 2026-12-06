@@ -7,6 +7,18 @@ Media components play, record and save audio or video, browse and compare images
 :::::: tp-grid { min-width="10rem" gap="1.5rem" }
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="abc-music" library="components" size="4em" aria-hidden="true"}
+
+[tp-abc-music](abc-music/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="abc-music-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-abc-music-viewer](abc-music-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="audio-playlist" library="components" size="4em" aria-hidden="true"}
 
 [tp-audio-playlist](audio-playlist/index.md)

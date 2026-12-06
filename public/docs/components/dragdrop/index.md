@@ -114,7 +114,9 @@ The documentation marks this trusted example with `data-allow-script` so its ext
 
 This minimal declaration only enables drag events; add a drop handler to actually reorder the list, as in Basic usage.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-dragdrop`. Select **Code** to see or edit the program.
 
@@ -157,7 +159,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

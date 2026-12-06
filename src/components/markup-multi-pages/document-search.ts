@@ -330,11 +330,12 @@ export class DocumentSearch {
 				});
 			}
 		}
-		for (const hit of hits.sort((a, b) => b.score - a.score).slice(0, 10)) {
+		const list = document.createDocumentFragment();
+		for (const [i, hit] of hits.sort((a, b) => b.score - a.score).entries()) {
 			const link = document.createElement("a");
 			link.textContent = hit.title;
 			link.href = "#/" + hit.href.slice(this.base().length);
-			link.id = this.results.id + "-" + this.results.childElementCount;
+			link.id = this.results.id + "-" + i;
 			link.setAttribute("role", "option");
 			link.onclick = (event) => {
 				if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
@@ -346,12 +347,14 @@ export class DocumentSearch {
 			const li = document.createElement("li");
 			li.setAttribute("role", "none");
 			li.append(link);
-			this.results.append(li);
+			list.append(li);
 		}
 		if (!hits.length) {
 			const li = document.createElement("li");
 			li.textContent = "No results";
-			this.results.append(li);
+			list.append(li);
 		}
+		this.results.append(list);
+		this.results.scrollTop = 0;
 	}
 }

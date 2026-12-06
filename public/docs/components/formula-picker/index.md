@@ -80,7 +80,9 @@ For example, selecting `ABS(number)` produces `=ABS(number)` and selects `number
 
 The picker is integrated into `<tp-spreadsheet-editor>`, where the selected signature is inserted into the formula bar.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-formula-picker`. Select **Code** to see or edit the program.
 
@@ -123,7 +125,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

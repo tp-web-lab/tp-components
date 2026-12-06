@@ -10,7 +10,7 @@
     {
       "path": "/main.ml",
       "language": "ocaml",
-      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<section>\n      <tp-color></tp-color>\n      <p>The selected brand color is scoped to this section.</p>\n      <code>Inline code uses the selected brand colour.</code>\n    </section>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<p>Before the <code>tp-box</code>.</p>\n<tp-box>\n  <tp-color></tp-color>\n  <p>The selected brand color is scoped to this <code>tp-box</code>.</p>\n  <code>Inline code uses the selected brand colour.</code>\n</tp-box>\n<p>After the <code>tp-box</code>.</p>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
     }
   ]
 }

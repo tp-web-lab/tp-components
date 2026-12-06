@@ -101,7 +101,9 @@ Without `right-sidebar`, place the sidebar first and the main content second. Wi
 <tp-sidebar></tp-sidebar>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-sidebar`. Select **Code** to see or edit the program.
 
@@ -144,7 +146,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

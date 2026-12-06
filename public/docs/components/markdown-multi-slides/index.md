@@ -78,11 +78,17 @@ Javascript API
 - To select the first slide, press <kbd>Home</kbd> on the slide slider.
 - To select the last slide, press <kbd>End</kbd> on the slide slider.
 
-### Configuration
+### Authoring
+
+```html
+<tp-markdown-multi-slides repository="/slides"></tp-markdown-multi-slides>
+```
+
+#### Configuration
 
 The presentation always includes a horizontal **Manual / Timing / Narration / Note** menu, including in fullscreen. The selected mode follows the `auto` attribute: Manual removes it, Timing sets `auto="timing"`, and Narration sets `auto="notes"`. The URL parameter `mode=manual`, `mode=timing` or `mode=notes` restores the selected mode on loading; changing it through the menu updates this parameter without reloading. Other URL parameters and the slide route are preserved. Automatic playback still starts with Play. Note toggles only the current slide's `tp-slide-note` and is disabled when that slide has no note. Notes remain hidden until opened.
 
-### Automatic playback
+#### Automatic playback
 
 Leave `auto` absent for ordinary manual navigation. `auto="notes"` and `auto="timing"` add Play/Pause and Stop buttons. Playback starts only after Play; enabling the attribute alone does not start sound or a clock. These attributes and the `playAuto()`, `pauseAuto()`, `stopAuto()` methods are inherited by all four markup variants.
 
@@ -107,13 +113,7 @@ A slide declares its own notes, for example in HTML:
 
 Use the equivalent native component syntax in Markdown, AsciiDoc and reStructuredText; the examples below supply each format.
 
-### Authoring
-
-```html
-<tp-markdown-multi-slides repository="/slides"></tp-markdown-multi-slides>
-```
-
-### Shared document attributes
+#### Shared document attributes
 
 This component accepts the same attributes as [`tp-markdown-multi-pages`](../markdown-multi-pages/index.md): `repository`, `toolbar`, `menu`, `label`, `git`, `langs`, `logo`, `logo-href`, `brand` and `theme`. They are also available in the Component viewer's Attributes tab and Demo controls. `brand` and `theme` retain their legacy behavior; use the toolbar controls to change the appearance.
 
@@ -121,7 +121,9 @@ The toolbar logo uses a borderless `tp-button`, with a fixed height of `2em` and
 
 The additional `auto` and `timing` attributes configure automatic slide playback.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markdown-multi-slides`. Select **Code** to see or edit the program.
 
@@ -164,7 +166,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

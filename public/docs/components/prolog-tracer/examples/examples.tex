@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-prolog-tracer src="/docs/components/prolog-tracer/examples/family.pl" query="ancestor(ann, Who)."></tp-prolog-tracer>|
+\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/family.pl,query={ancestor(ann, Who).}]{}
 \end{document}
 
 % !tp-example Javascript API
@@ -25,25 +25,25 @@ document.body.append(example);
 % !tp-example Recursion
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-prolog-tracer src="/docs/components/prolog-tracer/examples/recursion.pl" query="factorial(4, F)."></tp-prolog-tracer>|
+\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/recursion.pl,query={factorial(4, F).}]{}
 \end{document}
 
 % !tp-example Failure
 \documentclass{article}
 \begin{document}
-\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/failure.pl,query=share(Drink).]{}
+\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/failure.pl,query={share(Drink).}]{}
 \end{document}
 
 % !tp-example Cut
 \documentclass{article}
 \begin{document}
-\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/cut.pl,query=choose(Color).]{}
+\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/cut.pl,query={choose(Color).}]{}
 \end{document}
 
 % !tp-example Exception
 \documentclass{article}
 \begin{document}
-\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/exception.pl,query=divide(X).]{}
+\wcTpPrologTracer[src=/docs/components/prolog-tracer/examples/exception.pl,query={divide(X).}]{}
 \end{document}
 
 % !tp-example Replay a saved trace

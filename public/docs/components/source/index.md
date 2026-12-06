@@ -70,7 +70,9 @@ This component has no dedicated keyboard shortcuts.
 
 If `url` is empty or missing, the component is not displayed.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-source`. Select **Code** to see or edit the program.
 
@@ -113,7 +115,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -487,9 +487,7 @@ it("loads the full API lazily and preserves it when changing panels", async () =
 		viewer.querySelector<HTMLElement>(".tp-component-viewer-demo")?.hidden,
 	).toBe(true);
 	const apiViewer = await vi.waitFor(() => {
-		const element = viewer.querySelector(
-			".tp-component-viewer-api > iframe",
-		);
+		const element = viewer.querySelector(".tp-component-viewer-api > iframe");
 		expect(element).not.toBeNull();
 		return element;
 	});
@@ -1164,3 +1162,47 @@ it.each(playgroundApis)(
 		}
 	},
 );
+
+it("keeps the ABC headers and melody when a lyric is edited in Demo", async () => {
+	const { default: manifest } = await import("../abc-music/abc-music.json");
+	await import("../abc-music/abc-music.js");
+	vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+		Response.json(manifest),
+	);
+	const viewer = await mount(
+		'<tp-component-viewer tag="tp-abc-music"></tp-component-viewer>',
+		"tp-abc-music",
+	);
+	const frame = viewer.querySelector("iframe");
+	const holder = document.createElement("div");
+	holder.innerHTML = manifest.examples[0]?.code ?? "";
+	const score = holder.querySelector("tp-abc-music");
+	if (!frame?.contentDocument || !score)
+		throw new Error("Missing score preview");
+	frame.contentDocument.body.replaceChildren(score);
+	frame.dispatchEvent(new Event("load"));
+	const input = viewer.querySelector<HTMLTextAreaElement>(
+		'[data-component-setting="value"] textarea',
+	);
+	if (!input) throw new Error("Missing multiline ABC editor");
+	const select = viewer.querySelector<HTMLSelectElement>(
+		'select[data-component-setting="instrument"]',
+	);
+	if (!select) throw new Error("Missing instrument selector");
+	expect(select.options.length).toBe(128);
+	await vi.waitFor(() =>
+		expect(select.options[40]?.textContent).toContain("violin"),
+	);
+	select.value = "40";
+	select.dispatchEvent(new Event("change"));
+	expect(score.instrument).toBe(40);
+	const original = score.value;
+	expect(input.value).toBe(original);
+	expect(original.split("\n")).toHaveLength(4);
+	const changed = original.replace("w: c ", "w: do ");
+	input.value = changed;
+	input.dispatchEvent(new Event("input", { bubbles: true }));
+	input.dispatchEvent(new Event("change", { bubbles: true }));
+	expect(score.value).toBe(changed);
+	expect(score.querySelector("svg text")?.textContent?.trim()).toBe("do");
+});

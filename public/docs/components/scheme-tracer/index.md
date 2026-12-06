@@ -81,7 +81,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 This component has no dedicated keyboard shortcuts.
 
-### Recording and navigation
+### Authoring
+
+#### Recording and navigation
 
 Record execution runs the current editor source in a fresh Worker. The editor is initially hidden; Edit source opens it. Source and Output share the first column, Variables and Call stack the second, and Objects the third. First, Previous, Next and Last navigate recorded snapshots without executing Scheme again. Stop recording terminates the Worker.
 
@@ -91,7 +93,7 @@ Consecutive steps with the same highlighted expression, variables, objects, call
 
 The budget accommodates numerical fixed-point iterations and the extra intermediate-value snapshots. Grouping changes presentation, not Scheme execution or safety limits: the recorder still counts up to 12,000 raw events before grouping and 20,000,000 internal operations. It does not skip repeated loop iterations when their state or evaluated expression changes.
 
-### Program and query
+#### Program and query
 
 The optional `query` attribute separates program loading from query evaluation. With `query` present, the program is still executed and recorded, but its returned values are not echoed. Explicit `display`, `write` and `newline` output remains visible. The query's results are then displayed. An empty query loads the program without echoing its returned values. Without this attribute, each top-level result is displayed as before.
 
@@ -99,17 +101,17 @@ For example, `<tp-scheme-tracer value="(+ 1 2) (define x 40)" query="(+ x 2)"></
 
 Reader primitives such as `read` may be stored in a primitive table or passed as values. Calling them remains unsupported, including calls through aliases, `apply` or callbacks. User-defined procedures named `read` are ordinary Scheme procedures. The recorder distinguishes the event-count limit from its 20,000,000 internal-operation limit; exceeding either yields an incomplete trace.
 
-### Procedures and environments
+#### Procedures and environments
 
 Ordinary recursive calls show their parameters and return values. Proper tail calls replace the current frame instead of growing the active stack; the earlier calls remain accessible in the recorded steps. Local bindings are visible in their lexical scope. A closure retains its defining environment after the creating procedure returns. Captured bindings remain live: `set!` changes the original binding rather than copying its value.
 
-### Pairs, vectors and mutation
+#### Pairs, vectors and mutation
 
 Each pair has its own object box with `car` and `cdr` references. Shared tails and cycles point to the same object, including after `set-car!` and `set-cdr!`. Vectors show indexed elements; `vector-set!` preserves object identity. The empty list is shown as `()`, booleans as `#t` and `#f`, and symbols without string quotes. Exact numbers retain their Scheme representation, including fractions and large integers.
 
 Hover a reference to highlight its arrow. Pair fields use horizontal arrow departures; vector elements use vertical departures with space below the box. Rows use alternating soft brand backgrounds.
 
-### Saving and reloading
+#### Saving and reloading
 
 Save trace opens Save as and stores every snapshot with the original Scheme source. Load trace and the `trace` attribute replay that JSON without loading the evaluator. Unexecuted editor changes do not replace the recorded source. Short recordings use version 1 with `language: "scheme"`, `code` and `trace`. Recordings exceeding 1,000 displayed steps use compact version 2 (`encoding: "tp-trace-pool-v1"`): repeated JSON values are stored once and referenced by index. This is lossless storage, not step filtering. Both versions are accepted on replay. `getCode()` and Save trace use the same format. The JSON panel still shows the complete current snapshot.
 
@@ -117,11 +119,7 @@ When a separate query is supplied, `setup_stdout` and `query_stdout` preserve it
 
 [Download the example recording](examples/recursion.trace.json).
 
-### JavaScript API
-
-`refresh()` reloads the source or saved trace. `record()` records the editor contents; `stop()` terminates recording. `toggleSource()` opens or closes the editor. `goTo(index)` selects a zero-based snapshot, `getCode()` returns the complete JSON recording, and `saveAs()` saves it. Wait for recording to finish before retrieving the complete JSON.
-
-### Supported scope and limits
+#### Supported scope and limits
 
 The tracer uses a local copy of [LIPS 1.0.0-beta.23.1](https://github.com/jcubic/lips), the version used by `tp-scheme`. Small observation hooks inspect its existing evaluator; user expressions are not rewritten. The engine and standard library load only when recording, without a connection to a third-party execution service.
 
@@ -131,7 +129,7 @@ User-defined macros, continuations, multiple values, dynamic evaluation, externa
 
 Limits are 20,000 source characters, 12,000 snapshots plus a limit notification, 300 objects per snapshot, 200 vector elements and 100,000 output characters. Collections beyond these limits are truncated in the diagram. Execution stops after 30 seconds; source or trace loading after 30 seconds. Imported JSON is limited to 10 MB.
 
-### Semantic navigation
+#### Semantic navigation
 
 **Step over** skips the internal steps of an invocation. On a Call step, it advances past that call; before a call, it stays in the current invocation until the called function returns. **Step out** advances until the current invocation returns to its caller. Recursive calls are identified separately, even when their names are identical. Retained closure environments are not active calls. A jump stops at an exception or recording-limit notification rather than silently hiding it.
 
@@ -143,7 +141,7 @@ Saved recordings with a query contain `source`, `query` and their combined `code
 
 The corresponding public methods are `stepOver()`, `stepOut()` and `startQuery()`. They perform the same actions as the buttons and leave the recording unchanged.
 
-### Expression values
+#### Expression values
 
 After an observed expression finishes, Source highlights its original text and shows its **Expression value** below. Temporary objects remain inspectable through the same reference links as variables. Values are recorded once from the real evaluation: operands, calls and side effects are not repeated, and short-circuit branches stay unevaluated.
 
@@ -151,7 +149,13 @@ Previous revisits intermediate values. Save trace and Load trace retain them wit
 
 The recorder observes completed source expressions through LIPS continuations, including evaluated branches of special forms. It does not rewrite the program or evaluate quoted data. The supported synchronous Scheme subset is unchanged.
 
-### From a programming language
+### Programming
+
+#### JavaScript API
+
+`refresh()` reloads the source or saved trace. `record()` records the editor contents; `stop()` terminates recording. `toggleSource()` opens or closes the editor. `goTo(index)` selects a zero-based snapshot, `getCode()` returns the complete JSON recording, and `saveAs()` saves it. Wait for recording to finish before retrieving the complete JSON.
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-scheme-tracer`. Select **Code** to see or edit the program.
 
@@ -194,7 +198,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

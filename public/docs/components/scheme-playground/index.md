@@ -72,21 +72,23 @@ Javascript API
 
 - To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Output
+### Authoring
+
+#### Output
 
 Results, printed messages, JavaScript console calls (including `console.log`, warnings and errors), DOM event messages and asynchronous errors appear directly in the rendered output. There is no separate console.
 
-### Projects and sources
+#### Projects and sources
 
 Set `src` to a project JSON or `.scm`, `.ss` or `.sld` file, or `repository` to a project directory. Projects can contain `/index.html`, a Scheme entry file and a test file. Select the entry with the standard project controls. The viewer additionally accepts inline `<script type="tp/scheme" filename="main.scm">` content.
 
 Run executes the entry in a fresh session. The optional `execution-scope` shares a queued session, as used by notebooks. Local helper files can be evaluated with `(load-project "helpers.scm")`; this helper resolves paths from the project root. Standard LIPS `load` remains available for URLs.
 
-### Tests
+#### Tests
 
 Use **Test** to execute an isolated SRFI-64 suite. The corresponding question component uses the same runner on submission.
 
-### LIPS execution
+#### LIPS execution
 
 Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.23.1`, including its standard library. The first execution downloads the runtime and standard library. Run trusted code only: Scheme can access JavaScript and the DOM. A synchronous infinite loop can block the page.
 
@@ -94,13 +96,19 @@ Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.2
 
 Use `document` to access the containing interpreter page or the current project preview. JavaScript methods can be called with dot notation, and a Scheme `lambda` can handle a DOM event. The interface uses light DOM and shared TP components.
 
-### SRFI-64 tests
+#### SRFI-64 tests
 
 Tests use the [SRFI-64 reference implementation](https://srfi.schemers.org/srfi-64/srfi-64.html), loaded only for **Test**. Set the project's `test` path to a `.test.scm` file. The isolated session loads the entry first, then the tests. Use `test-begin`/`test-end`, `test-equal`, `test-assert`, `test-approximate`, `test-error`, `test-skip` and `test-expect-fail`. The existing named `test-equal` and `test-assert` calls remain valid.
 
 TP installs a browser test runner instead of writing log files. LIPS uses the reference implementation's R7RS error handling; use `#t` to accept any expected exception. A small adapter preserves test names in LIPS macro expansion. The result table shows suite, test, status and failure details; skipped tests and expected failures are counted separately. Empty suites and unhandled errors are failures. Engine output is available in a closed disclosure below the table.
 
-### Programmatic toolbar actions
+#### Program output in tests
+
+In a test file, `tp-test-program-output` contains the initial program’s printed output followed by its final value, as a trimmed string. It is captured before the tests run. Use it for integration tests of a program that runs at load time, without executing a stateful or expensive program twice. Ordinary procedure tests should call the procedures directly with `test-equal` or `test-assert`.
+
+### Programming
+
+#### Programmatic toolbar actions
 
 Toolbar and menu actions are also available as named methods. The API tab includes methods inherited from the shared playground.
 
@@ -118,11 +126,7 @@ Toolbar and menu actions are also available as named methods. The API tab includ
 
 File choosers may require a user gesture. Await asynchronous methods to wait for completion. Browser memory stores one project per playground language.
 
-### Program output in tests
-
-In a test file, `tp-test-program-output` contains the initial program’s printed output followed by its final value, as a trimmed string. It is captured before the tests run. Use it for integration tests of a program that runs at load time, without executing a stateful or expensive program twice. Ordinary procedure tests should call the procedures directly with `test-equal` or `test-assert`.
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-scheme-playground`. Select **Code** to see or edit the program.
 
@@ -165,7 +169,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

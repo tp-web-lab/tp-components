@@ -35,13 +35,13 @@ document.body.append(example);
 % !tp-example Integer constraints
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-prolog query="digit(X), labeling([], [X]).">
-  <script type="tp/prolog">
+\wcTpProlog[query={digit(X), labeling([], [X]).}]{
+  \wcScript[type=tp/prolog]|
     :- use_module(library(clpfd)).
 
     digit(X) :- X in 1..3.
-  </script>
-</tp-prolog>|
+  |
+}
 \end{document}
 
 % !tp-example External Prolog file
@@ -53,17 +53,17 @@ document.body.append(example);
 % !tp-example DOM elements and click events
 \documentclass{article}
 \begin{document}
-Click Run to execute the prefilled \rawhtml*|<code>setup_dom.</code>| query, then click the generated button. SWI-Prolog automatically loads \rawhtml*|<code>dom</code>| when append\_html/2 or bind/4 is first used. Open the SWI-Prolog libraries menu afterward to see its check; loading dom there beforehand is optional.
+Click Run to execute the prefilled \verb|setup_dom.| query, then click the generated button. SWI-Prolog automatically loads \verb|dom| when append\_html/2 or bind/4 is first used. Open the SWI-Prolog libraries menu afterward to see its check; loading dom there beforehand is optional.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="setup_dom."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={setup\_dom.}]{}
 
 \wcScript[type=module]|
   import "/components/button/button.js";
   import "/components/prolog/prolog.js";
 |
 
-\wcTpProlog[query=setup_dom.]{
+\wcTpProlog[query={setup\_dom.}]{
   \wcScript[type=tp/prolog,filename=dom-demo.pl]|
     :- use_module(library(wasm)).
 
@@ -91,17 +91,17 @@ Click Run to execute the prefilled \rawhtml*|<code>setup_dom.</code>| query, the
 Click Run directly. SWI-Prolog loads aggregate automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="aggregate_all(sum(Amount), salary(_, Amount), Total)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={aggregate\_all(sum(Amount), salary(\_, Amount), Total).}]{}
 
-Expected: \rawhtml*|<code>Total = 100</code>|. Totals the two salaries.
+Expected: \verb|Total = 100|. Totals the two salaries.
 
 
-\rawhtml|<tp-prolog query="aggregate_all(sum(Amount), salary(_, Amount), Total).">
-  <script type="tp/prolog" filename="aggregate-demo.pl">
+\wcTpProlog[query={aggregate\_all(sum(Amount), salary(\_, Amount), Total).}]{
+  \wcScript[type=tp/prolog,filename=aggregate-demo.pl]|
     salary(ada, 40).
     salary(byron, 60).
-  </script>
-</tp-prolog>|
+  |
+}
 \end{document}
 
 % !tp-example Library apply: Map a predicate
@@ -110,16 +110,16 @@ Expected: \rawhtml*|<code>Total = 100</code>|. Totals the two salaries.
 Click Run directly. SWI-Prolog loads apply automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="maplist(double, [1, 2, 3], Doubles)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={maplist(double, [1, 2, 3], Doubles).}]{}
 
-Expected: \rawhtml*|<code>Doubles = [2,4,6]</code>|. Applies double/2 to every list item.
+Expected: \verb|Doubles = [2,4,6]|. Applies double/2 to every list item.
 
 
-\rawhtml|<tp-prolog query="maplist(double, [1, 2, 3], Doubles).">
-  <script type="tp/prolog" filename="apply-demo.pl">
+\wcTpProlog[query={maplist(double, [1, 2, 3], Doubles).}]{
+  \wcScript[type=tp/prolog,filename=apply-demo.pl]|
     double(X, Y) :- Y is 2 * X.
-  </script>
-</tp-prolog>|
+  |
+}
 \end{document}
 
 % !tp-example Library assoc: Key-value associations
@@ -128,12 +128,12 @@ Expected: \rawhtml*|<code>Doubles = [2,4,6]</code>|. Applies double/2 to every l
 Click Run directly. SWI-Prolog loads assoc automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="lookup_score(Score)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={lookup\_score(Score).}]{}
 
-Expected: \rawhtml*|<code>Score = 42</code>|. Builds an association tree and retrieves a value by key.
+Expected: \verb|Score = 42|. Builds an association tree and retrieves a value by key.
 
 
-\wcTpProlog[query=lookup_score(Score).]{
+\wcTpProlog[query={lookup\_score(Score).}]{
   \wcScript[type=tp/prolog,filename=assoc-demo.pl]|
     lookup_score(Score) :-
         empty_assoc(A0),
@@ -149,12 +149,12 @@ Expected: \rawhtml*|<code>Score = 42</code>|. Builds an association tree and ret
 This example requires clpfd: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="[A, B] ins 1..3, A #< B, all_distinct([A, B]), labeling([], [A, B])."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={[A, B] ins 1..3, A \#< B, all\_distinct([A, B]), labeling([], [A, B]).}]{}
 
-Expected: \rawhtml*|<code>A = 1, B = 2</code>|. Use Next solution to obtain A = 1, B = 3, then A = 2, B = 3.
+Expected: \verb|A = 1, B = 2|. Use Next solution to obtain A = 1, B = 3, then A = 2, B = 3.
 
 
-\rawhtml|<tp-prolog query="[A, B] ins 1..3, A #< B, all_distinct([A, B]), labeling([], [A, B])."></tp-prolog>|
+\wcTpProlog[query={[A, B] ins 1..3, A \#< B, all\_distinct([A, B]), labeling([], [A, B]).}]{}
 \end{document}
 
 % !tp-example Library clpq: Exact rational constraints
@@ -163,12 +163,12 @@ Expected: \rawhtml*|<code>A = 1, B = 2</code>|. Use Next solution to obtain A = 
 This example requires clpq: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="{X = 1/3 + 1/6}."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={\{X = 1/3 + 1/6\}.}]{}
 
-Expected: \rawhtml*|<code>X = 1r2</code>|. Solves an exact rational equation; 1r2 means one half. Use this independent interpreter rather than loading clpr in the same session.
+Expected: \verb|X = 1r2|. Solves an exact rational equation; 1r2 means one half. Use this independent interpreter rather than loading clpr in the same session.
 
 
-\rawhtml|<tp-prolog query="{X = 1/3 + 1/6}."></tp-prolog>|
+\wcTpProlog[query={\{X = 1/3 + 1/6\}.}]{}
 \end{document}
 
 % !tp-example Library clpr: Real-number constraints
@@ -177,12 +177,12 @@ Expected: \rawhtml*|<code>X = 1r2</code>|. Solves an exact rational equation; 1r
 This example requires clpr: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="{2 * X = 3}."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={\{2 * X = 3\}.}]{}
 
-Expected: \rawhtml*|<code>X = 1.5</code>|. Solves a real-number equation. Use this independent interpreter rather than loading clpq in the same session.
+Expected: \verb|X = 1.5|. Solves a real-number equation. Use this independent interpreter rather than loading clpq in the same session.
 
 
-\rawhtml|<tp-prolog query="{2 * X = 3}."></tp-prolog>|
+\wcTpProlog[query={\{2 * X = 3\}.}]{}
 \end{document}
 
 % !tp-example Library dcg/basics: Parse an integer
@@ -191,18 +191,18 @@ Expected: \rawhtml*|<code>X = 1.5</code>|. Solves a real-number equation. Use th
 This example requires dcg/basics: select it in the SWI-Prolog libraries dropdown, then click Run. The query is prefilled.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="parse_number(&quot;42&quot;, Number)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={parse\_number("42", Number).}]{}
 
-Expected: \rawhtml*|<code>Number = 42</code>|. Parses text with the integer//1 grammar rule.
+Expected: \verb|Number = 42|. Parses text with the integer//1 grammar rule.
 
 
-\rawhtml|<tp-prolog query="parse_number(&quot;42&quot;, Number).">
-  <script type="tp/prolog" filename="dcg-basics-demo.pl">
+\wcTpProlog[query={parse\_number("42", Number).}]{
+  \wcScript[type=tp/prolog,filename=dcg-basics-demo.pl]|
     parse_number(Text, Number) :-
         string_codes(Text, Codes),
         phrase(integer(Number), Codes).
-  </script>
-</tp-prolog>|
+  |
+}
 \end{document}
 
 % !tp-example Library dif: Disequality constraints
@@ -211,12 +211,12 @@ Expected: \rawhtml*|<code>Number = 42</code>|. Parses text with the integer//1 g
 Click Run directly. SWI-Prolog loads dif automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="dif(X, red), member(X, [red, green, blue])."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={dif(X, red), member(X, [red, green, blue]).}]{}
 
-Expected: \rawhtml*|<code>X = green</code>|. Excludes red before X is known. Next solution produces X = blue.
+Expected: \verb|X = green|. Excludes red before X is known. Next solution produces X = blue.
 
 
-\rawhtml|<tp-prolog query="dif(X, red), member(X, [red, green, blue])."></tp-prolog>|
+\wcTpProlog[query={dif(X, red), member(X, [red, green, blue]).}]{}
 \end{document}
 
 % !tp-example Library lists: Reverse a list
@@ -225,16 +225,16 @@ Expected: \rawhtml*|<code>X = green</code>|. Excludes red before X is known. Nex
 Click Run directly. SWI-Prolog loads lists automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="route(Cities), reverse(Cities, Return)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={route(Cities), reverse(Cities, Return).}]{}
 
-Expected: \rawhtml*|<code>Cities = [paris,lyon,nice], Return = [nice,lyon,paris]</code>|. Reverses the route using reverse/2.
+Expected: \verb|Cities = [paris,lyon,nice], Return = [nice,lyon,paris]|. Reverses the route using reverse/2.
 
 
-\rawhtml|<tp-prolog query="route(Cities), reverse(Cities, Return).">
-  <script type="tp/prolog" filename="lists-demo.pl">
+\wcTpProlog[query={route(Cities), reverse(Cities, Return).}]{
+  \wcScript[type=tp/prolog,filename=lists-demo.pl]|
     route([paris, lyon, nice]).
-  </script>
-</tp-prolog>|
+  |
+}
 \end{document}
 
 % !tp-example Library ordsets: Union of ordered sets
@@ -243,12 +243,12 @@ Expected: \rawhtml*|<code>Cities = [paris,lyon,nice], Return = [nice,lyon,paris]
 Click Run directly. SWI-Prolog loads ordsets automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="ord_union([blue, red], [green, red], Colors)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={ord\_union([blue, red], [green, red], Colors).}]{}
 
-Expected: \rawhtml*|<code>Colors = [blue,green,red]</code>|. Combines sorted sets without duplicating red.
+Expected: \verb|Colors = [blue,green,red]|. Combines sorted sets without duplicating red.
 
 
-\rawhtml|<tp-prolog query="ord_union([blue, red], [green, red], Colors)."></tp-prolog>|
+\wcTpProlog[query={ord\_union([blue, red], [green, red], Colors).}]{}
 \end{document}
 
 % !tp-example Library pairs: Group values by key
@@ -257,12 +257,12 @@ Expected: \rawhtml*|<code>Colors = [blue,green,red]</code>|. Combines sorted set
 Click Run directly. SWI-Prolog loads pairs automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="group_pairs_by_key([fruit-apple, fruit-pear, vegetable-carrot], Groups)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={group\_pairs\_by\_key([fruit-apple, fruit-pear, vegetable-carrot], Groups).}]{}
 
-Expected: \rawhtml*|<code>Groups = [fruit-[apple,pear],vegetable-[carrot]]</code>|. Groups consecutive pairs with the same key.
+Expected: \verb|Groups = [fruit-[apple,pear],vegetable-[carrot]]|. Groups consecutive pairs with the same key.
 
 
-\rawhtml|<tp-prolog query="group_pairs_by_key([fruit-apple, fruit-pear, vegetable-carrot], Groups)."></tp-prolog>|
+\wcTpProlog[query={group\_pairs\_by\_key([fruit-apple, fruit-pear, vegetable-carrot], Groups).}]{}
 \end{document}
 
 % !tp-example Library plunit: Unit tests
@@ -271,12 +271,12 @@ Expected: \rawhtml*|<code>Groups = [fruit-[apple,pear],vegetable-[carrot]]</code
 Click Run directly. The source imports plunit before declaring the tests; no dropdown action is needed. Its check appears in the libraries menu after execution.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="run_tests(arithmetic)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={run\_tests(arithmetic).}]{}
 
-Expected: \rawhtml*|<code>true.</code>|. Both tests pass. Change the expected 4 to 5 in the source, click Run to see a failing test.
+Expected: \verb|true.|. Both tests pass. Change the expected 4 to 5 in the source, click Run to see a failing test.
 
 
-\wcTpProlog[query=run_tests(arithmetic).]{
+\wcTpProlog[query={run\_tests(arithmetic).}]{
   \wcScript[type=tp/prolog,filename=plunit-demo.pl]|
     :- use_module(library(plunit)).
 
@@ -301,12 +301,12 @@ Expected: \rawhtml*|<code>true.</code>|. Both tests pass. Change the expected 4 
 Click Run directly. SWI-Prolog loads random automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="random_between(1, 6, Die)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={random\_between(1, 6, Die).}]{}
 
-Expected: \rawhtml*|<code>Die = an integer from 1 to 6</code>|. Run the query several times; results may repeat.
+Expected: \verb|Die = an integer from 1 to 6|. Run the query several times; results may repeat.
 
 
-\rawhtml|<tp-prolog query="random_between(1, 6, Die)."></tp-prolog>|
+\wcTpProlog[query={random\_between(1, 6, Die).}]{}
 \end{document}
 
 % !tp-example Library wasm: Call JavaScript
@@ -315,12 +315,12 @@ Expected: \rawhtml*|<code>Die = an integer from 1 to 6</code>|. Run the query se
 Click Run directly. The runtime provides wasm at initialization; no dropdown action is needed.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="Maximum := 'Math'.max(3, 7)."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={Maximum := 'Math'.max(3, 7).}]{}
 
-Expected: \rawhtml*|<code>Maximum = 7</code>|. Calls JavaScript Math.max through the := operator. The runtime already loads wasm; its check appears after initialization.
+Expected: \verb|Maximum = 7|. Calls JavaScript Math.max through the := operator. The runtime already loads wasm; its check appears after initialization.
 
 
-\rawhtml|<tp-prolog query="Maximum := 'Math'.max(3, 7)."></tp-prolog>|
+\wcTpProlog[query={Maximum := 'Math'.max(3, 7).}]{}
 \end{document}
 
 % !tp-example Library when: Delay a goal
@@ -329,12 +329,12 @@ Expected: \rawhtml*|<code>Maximum = 7</code>|. Calls JavaScript Math.max through
 Click Run directly. SWI-Prolog loads when automatically when needed, unless it has already been loaded by a dependency. Inspect its check in the libraries menu after execution; no manual loading is required for this example.
 
 
-\rawhtml|<tp-textfield label="Query" label-position="start" style="--tp-textfield-inline-size:100%" readonly="" copy-code="" value="when(nonvar(X), Y is X * 2), X = 21."></tp-textfield>|
+\wcTpTextfield[label=Query,label-position=start,style={--tp-textfield-inline-size:100\%},readonly,copy-code,value={when(nonvar(X), Y is X * 2), X = 21.}]{}
 
-Expected: \rawhtml*|<code>X = 21, Y = 42</code>|. Delays the multiplication until X has a value.
+Expected: \verb|X = 21, Y = 42|. Delays the multiplication until X has a value.
 
 
-\rawhtml|<tp-prolog query="when(nonvar(X), Y is X * 2), X = 21."></tp-prolog>|
+\wcTpProlog[query={when(nonvar(X), Y is X * 2), X = 21.}]{}
 \end{document}
 
 % !tp-example Presentation modes and automatic reload
@@ -351,7 +351,7 @@ In default and lite, open Edit source; simple already shows it. Change answer(10
 
 \subsection*{Default}
 
-\wcTpProlog[mode=default,query=answer(X).]{
+\wcTpProlog[mode=default,query={answer(X).}]{
   \wcScript[type=tp/prolog,filename=answer.pl]|
     answer(10).
     answer(20).
@@ -361,7 +361,7 @@ In default and lite, open Edit source; simple already shows it. Change answer(10
 
 \subsection*{Lite}
 
-\wcTpProlog[mode=lite,query=answer(X).]{
+\wcTpProlog[mode=lite,query={answer(X).}]{
   \wcScript[type=tp/prolog,filename=answer.pl]|
     answer(10).
     answer(20).
@@ -371,7 +371,7 @@ In default and lite, open Edit source; simple already shows it. Change answer(10
 
 \subsection*{Simple}
 
-\wcTpProlog[mode=simple,query=answer(X).]{
+\wcTpProlog[mode=simple,query={answer(X).}]{
   \wcScript[type=tp/prolog,filename=answer.pl]|
     answer(10).
     answer(20).
@@ -383,5 +383,5 @@ In default and lite, open Edit source; simple already shows it. Change answer(10
 % !tp-example Execution trace drawer
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-prolog tracer="" src="/docs/components/prolog-tracer/examples/family.pl" query="ancestor(ann, Who)."></tp-prolog>|
+\wcTpProlog[tracer,src=/docs/components/prolog-tracer/examples/family.pl,query={ancestor(ann, Who).}]{}
 \end{document}

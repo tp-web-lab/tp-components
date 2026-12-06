@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpTurtle[width=420,height=220,label=A square]{
+\wcTpTurtle[width=420,height=220,label={A square}]{
   \wcScript[type=tp/turtle]|
       turtle x=0 y=0 heading=0 speed=6
       forward 80
@@ -43,7 +43,7 @@ document.body.append(example);
 % !tp-example Dashed line
 \documentclass{article}
 \begin{document}
-\wcTpTurtle[width=420,height=220,label=Dashed line]{
+\wcTpTurtle[width=420,height=220,label={Dashed line}]{
   \wcScript[type=tp/turtle]|
     turtle color=navy shape=none
     repeat(6) {
@@ -57,7 +57,7 @@ document.body.append(example);
 % !tp-example Olympic flag
 \documentclass{article}
 \begin{document}
-\wcTpTurtle[width=480,height=280,label=Olympic flag]{
+\wcTpTurtle[width=480,height=280,label={Olympic flag}]{
   \wcScript[type=tp/turtle]|
     grid background=var(--tp-neutral-100) color=var(--tp-neutral-200)
     # One white pen for the fabric and five pens in Olympic ring order.
@@ -96,7 +96,7 @@ document.body.append(example);
 % !tp-example Polygon rosette
 \documentclass{article}
 \begin{document}
-\wcTpTurtle[width=420,height=220,label=Polygon rosette]{
+\wcTpTurtle[width=420,height=220,label={Polygon rosette}]{
   \wcScript[type=tp/turtle]|
     define polygon(sides, length) {
       repeat(sides) {
@@ -116,7 +116,7 @@ document.body.append(example);
 % !tp-example Recursive square spiral
 \documentclass{article}
 \begin{document}
-\wcTpTurtle[width=420,height=220,label=Recursive square spiral]{
+\wcTpTurtle[width=420,height=220,label={Recursive square spiral}]{
   \wcScript[type=tp/turtle]|
     define spiral(count, length) {
       forward length
@@ -132,7 +132,7 @@ document.body.append(example);
 % !tp-example Recursive tree
 \documentclass{article}
 \begin{document}
-\wcTpTurtle[width=420,height=220,label=Recursive tree]{
+\wcTpTurtle[width=420,height=220,label={Recursive tree}]{
   \wcScript[type=tp/turtle]|
     define tree(depth, length) {
       forward length

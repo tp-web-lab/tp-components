@@ -11,15 +11,6 @@ const inline = new Set(
 		" ",
 	),
 );
-const literal = new Set([
-	"style",
-	"template",
-	"pre",
-	"code",
-	"textarea",
-	"svg",
-	"math",
-]);
 const children = (node) => node.content?.childNodes ?? node.childNodes ?? [];
 const escapeText = (text) =>
 	text.replace(
@@ -58,19 +49,25 @@ export function rawBody(text) {
 	throw new Error("No unused literal delimiter");
 }
 
+/** Whether a fallback command participates in the surrounding text. */
+export function inlineLatexElement(tag, inText) {
+	return (
+		inline.has(tag) ||
+		["tp-icon", "source", "track"].includes(tag) ||
+		(tag.includes("-") && inText)
+	);
+}
+
 function attributes(node) {
-	if (
-		node.attrs.some(
-			({ name, value }) =>
-				/[\s=,{}\[\]\\%]/.test(name) ||
-				/[,={}\[\]\\%#^$\n\r]/.test(value) ||
-				value.trim() !== value,
-		)
-	)
-		return null;
-	return node.attrs.length
-		? `[${node.attrs.map(({ name, value }) => (value ? `${name}=${value}` : name)).join(",")}]`
-		: "";
+	const options = node.attrs.map(({ name, value }) => {
+		if (!value) return name;
+		return (
+			name +
+			"=" +
+			(/^[a-zA-Z0-9./:-]+$/.test(value) ? value : "{" + escapeText(value) + "}")
+		);
+	});
+	return options.length ? "[" + options.join(",") + "]" : "";
 }
 
 // Keep authored MathJax delimiters as native LaTeX mathematics.
@@ -103,18 +100,42 @@ export function latexMarkup(html) {
 		);
 		if (!tag) return significant.map((child) => convert(child)).join("\n\n");
 		const attrs = attributes(node);
-		if (
-			attrs === null ||
-			literal.has(tag) ||
-			node.namespaceURI !== "http://www.w3.org/1999/xhtml"
-		) {
+		if (node.namespaceURI !== "http://www.w3.org/1999/xhtml") {
 			return `${pad}\\rawhtml${inline.has(tag) || inlineContext ? "*" : ""}${rawBody(serializeOuter(node))}`;
 		}
-		if (tag === "img" && node.parentNode?.tagName === "tp-carousel" &&
-			node.attrs.every(({name}) => ["src", "alt"].includes(name))) {
-			const src = node.attrs.find(({name}) => name === "src")?.value;
-			const alt = node.attrs.find(({name}) => name === "alt")?.value;
-			if (src) return `${pad}\\includegraphics${alt ? `[alt=${alt}]` : ""}{${src}}`;
+		if (
+			tag === "img" &&
+			node.parentNode?.tagName === "tp-carousel" &&
+			node.attrs.every(({ name }) => ["src", "alt"].includes(name))
+		) {
+			const src = node.attrs.find(({ name }) => name === "src")?.value;
+			const alt = node.attrs.find(({ name }) => name === "alt")?.value;
+			if (src)
+				return `${pad}\\includegraphics${alt ? `[alt=${alt}]` : ""}{${src}}`;
+		}
+		if (
+			["code", "pre", "style", "textarea"].includes(tag) &&
+			children(node).every((child) => child.nodeName === "#text")
+		) {
+			const text = children(node)
+				.map((n) => n.value)
+				.join("");
+			if (
+				tag === "code" &&
+				node.parentNode?.tagName !== "pre" &&
+				!attrs &&
+				!/[\r\n]/.test(text)
+			)
+				return pad + "\\verb" + rawBody(text);
+			return (
+				pad +
+				"\\wc" +
+				tag[0].toUpperCase() +
+				tag.slice(1) +
+				(inline.has(tag) ? "*" : "") +
+				attrs +
+				rawBody(text)
+			);
 		}
 		if (tag === "script")
 			return `${pad}\\wcScript${attrs}${rawBody(
@@ -151,7 +172,15 @@ export function latexMarkup(html) {
 			const env = tag === "ul" ? "itemize" : "enumerate";
 			const items = significant.map((item) => {
 				const body = children(item)
-					.map((child) => convert(child, false, depth + 1))
+					.map((child) =>
+						convert(
+							child,
+							children(item).some(
+								(n) => n.nodeName === "#text" && n.value.trim(),
+							),
+							depth + 1,
+						),
+					)
 					.join("")
 					.trim();
 				return `${pad}  \\item ${body}`;
@@ -182,6 +211,7 @@ export function latexMarkup(html) {
 		}
 		const mixed =
 			inline.has(tag) ||
+			tag === "pre" ||
 			tag === "p" ||
 			/^h[1-6]$/.test(tag) ||
 			children(node).some(
@@ -192,7 +222,7 @@ export function latexMarkup(html) {
 					.map((child) => convert(child, true))
 					.join("")
 			: significant.map((child) => convert(child, false, depth + 1)).join("\n");
-		const isInline = inline.has(tag) || (tag.includes("-") && inlineContext);
+		const isInline = inlineLatexElement(tag, inlineContext);
 		const name = tag
 			.split("-")
 			.map((part) => part[0].toUpperCase() + part.slice(1))
@@ -206,4 +236,3 @@ export function latexMarkup(html) {
 	}
 	return convert(parseFragment(html)).trim();
 }
-

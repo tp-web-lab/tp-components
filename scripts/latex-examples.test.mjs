@@ -27,7 +27,12 @@ function signatures(root) {
 			const attrs = Array.from(node.attributes, (a) => [a.name, a.value])
 				.filter(
 					([name]) =>
-						!(node.localName === "span" && tag !== "span" && name === "class"),
+						!(
+							node.localName === "span" &&
+							tag !== "span" &&
+							name === "class"
+						) &&
+						!(tag === "code" && name === "class" && node.className === "tt"),
 				)
 				.sort(([a], [b]) => a.localeCompare(b));
 			const literal = [
@@ -148,5 +153,33 @@ test("preserves authored attributes instead of converting functional elements in
 	assert.equal(
 		fragment.querySelector("ul.choices > li").getAttribute("data-value"),
 		"one",
+	);
+});
+
+test("ABC music uses its native command and preserves the multiline value", () => {
+	const folder = "public/docs/components/abc-music/examples/";
+	const source = latexMarkup(
+		readFileSync(folder + "introduction.html", "utf8"),
+	);
+	assert.match(source, /^\\wcTpAbcMusic\[/);
+	assert.doesNotMatch(source, /\\rawhtml/);
+	const score = renderLatexToFragment(source).querySelector("tp-abc-music");
+	assert.equal(
+		score.getAttribute("value"),
+		readFileSync(folder + "scale.abc", "utf8").trim(),
+	);
+	assert.ok(score.hasAttribute("play") && score.hasAttribute("cursor"));
+});
+test("ABC punctuation survives in a grouped attribute", () => {
+	const abc = "X:1\nK:C\n[CE] ^F | % chord";
+	const source = latexMarkup(
+		'<tp-abc-music hide-measure value="' + abc + '"></tp-abc-music>',
+	);
+	assert.match(source, /^\\wcTpAbcMusic\[hide-measure,/);
+	assert.equal(
+		renderLatexToFragment(source)
+			.querySelector("tp-abc-music")
+			.getAttribute("value"),
+		abc,
 	);
 });

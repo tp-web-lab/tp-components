@@ -66,7 +66,9 @@ Javascript API
 - To cancel a selection, drag or pending promotion without playing a move, press <kbd>Escape</kbd>.
 - To select a piece or make the focused legal move, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the board.
 
-### Positions and FEN
+### Authoring
+
+#### Positions and FEN
 
 `position` accepts a piece-placement string, such as `r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R`, or a complete FEN. A placement-only string assumes White to move, no castling rights, no en-passant target, a halfmove clock of zero and move number one. Supply a complete FEN when these fields matter to the exercise.
 
@@ -74,7 +76,7 @@ Javascript API
 
 With neither attribute, the board starts in the classical position with all castling rights. Invalid input emits `tp-chess-error` and preserves the previous position. Nonempty positions require one king of each color and valid FEN syntax; this is not a proof that a position can arise in a historical game. Empty maps and `clear()` create a non-playable empty board.
 
-### Orientation and human moves
+#### Orientation and human moves
 
 `orientation="white"` (default) places White at the bottom; `orientation="black"` places Black at the bottom. Orientation changes neither the side to move nor the human side of an existing game.
 
@@ -82,7 +84,27 @@ With neither attribute, the board starts in the classical position with all cast
 
 Only legal moves for the active side are accepted. This includes castling, en passant and promotion; kings cannot move into check. A human pawn promotion presents queen, rook, bishop and knight choices. API moves promote to a queen unless another piece is specified. The status identifies check, checkmate, stalemate, insufficient material, threefold repetition and the fifty-move rule. The last two conditions automatically stop play in this educational component. Loading a FEN starts new history: earlier repetitions cannot be inferred from FEN alone.
 
-### JavaScript API
+#### Playing an endgame
+
+`user/random` enables human moves and chooses random legal replies for the other side. The method's human side defaults to White; the Play vs random toolbar button uses the side currently displayed at the bottom. `random/random` plays both sides automatically and locks human board input while it runs. Random play is an illustration of legal continuations, not a chess engine that seeks the best move.
+
+Automatic play stops at the end of the game, on Stop, when a new position is loaded, or when the element is disconnected. Reconnecting preserves the board but does not restart autoplay. Reset position returns to the loaded exercise; Start switches to classical chess. SVG pieces come from the local chess icon collection, including a queen added for this component. Piece colors stay recognizably white and black while the board follows the surrounding brand colors.
+
+The last move and displayed history entries use the same concise format `12… Black king: d6 → c7`, with the fullmove number from FEN (`12.` for White, `12…` for Black), without algebraic move notation or capture commentary. The last move’s two squares are marked on the board. The full recorded moves remain available for replay. Captured pieces are grouped by color beside the move history; on narrow screens this panel moves below the board. Only captures played since the position was loaded are shown: a FEN cannot reveal previously captured pieces. Loading or resetting a position clears this history; Stop and Flip preserve it.
+
+#### Playback controls
+
+The icon-button row provides Back to beginning, Previous move, Play one move, Play to end and Pause. Each step is a single move by one side. Returning to the beginning preserves the recorded sequence; Reset position discards it. Going backward restores the board, captured pieces, last-move markers and visible history. Play one move replays a recorded move or generates one random legal move when no recorded move remains. Play to end replays the sequence, then continues randomly until a terminal position; Pause can interrupt it at any time. A different move played after going backward replaces the remaining recorded continuation.
+
+The corresponding methods are `rewind()`, `previousMove()`, `nextMove()`, `playToEnd()` and `pause()`. The three move/play methods return a boolean indicating whether the action was possible. Navigation emits `tp-chess-change`; replayed moves also emit `tp-chess-move`.
+
+### Programming
+
+#### Events
+
+`tp-chess-change` supplies `{ fen, position }` after a load or legal move. `tp-chess-move` adds `{ from, to, san, promotion, fen }` for played moves. `tp-chess-end` supplies `{ fen, result }` when a move ends the game. `tp-chess-error` supplies `{ message }` for invalid input. Events bubble. Invalid moves return false and leave the board unchanged.
+
+#### JavaScript API
 
 Use the element after it has been defined, for example after an explicit component import. All coordinates use algebraic square names, independently of orientation.
 
@@ -112,25 +134,7 @@ if (chess.legalMove("d4", "d5")) chess.move("d4", "d5");
 chess.play("user/random", "white");
 ~~~
 
-### Playing an endgame
-
-`user/random` enables human moves and chooses random legal replies for the other side. The method's human side defaults to White; the Play vs random toolbar button uses the side currently displayed at the bottom. `random/random` plays both sides automatically and locks human board input while it runs. Random play is an illustration of legal continuations, not a chess engine that seeks the best move.
-
-Automatic play stops at the end of the game, on Stop, when a new position is loaded, or when the element is disconnected. Reconnecting preserves the board but does not restart autoplay. Reset position returns to the loaded exercise; Start switches to classical chess. SVG pieces come from the local chess icon collection, including a queen added for this component. Piece colors stay recognizably white and black while the board follows the surrounding brand colors.
-
-The last move and displayed history entries use the same concise format `12… Black king: d6 → c7`, with the fullmove number from FEN (`12.` for White, `12…` for Black), without algebraic move notation or capture commentary. The last move’s two squares are marked on the board. The full recorded moves remain available for replay. Captured pieces are grouped by color beside the move history; on narrow screens this panel moves below the board. Only captures played since the position was loaded are shown: a FEN cannot reveal previously captured pieces. Loading or resetting a position clears this history; Stop and Flip preserve it.
-
-### Playback controls
-
-The icon-button row provides Back to beginning, Previous move, Play one move, Play to end and Pause. Each step is a single move by one side. Returning to the beginning preserves the recorded sequence; Reset position discards it. Going backward restores the board, captured pieces, last-move markers and visible history. Play one move replays a recorded move or generates one random legal move when no recorded move remains. Play to end replays the sequence, then continues randomly until a terminal position; Pause can interrupt it at any time. A different move played after going backward replaces the remaining recorded continuation.
-
-The corresponding methods are `rewind()`, `previousMove()`, `nextMove()`, `playToEnd()` and `pause()`. The three move/play methods return a boolean indicating whether the action was possible. Navigation emits `tp-chess-change`; replayed moves also emit `tp-chess-move`.
-
-### Events
-
-`tp-chess-change` supplies `{ fen, position }` after a load or legal move. `tp-chess-move` adds `{ from, to, san, promotion, fen }` for played moves. `tp-chess-end` supplies `{ fen, result }` when a move ends the game. `tp-chess-error` supplies `{ message }` for invalid input. Events bubble. Invalid moves return false and leave the board unchanged.
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-chess`. Select **Code** to see or edit the program.
 
@@ -173,7 +177,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

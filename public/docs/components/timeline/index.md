@@ -173,7 +173,9 @@ In native markup, consecutive definition lists may be merged by the parser. You 
 
 Set `orientation="horizontal"` for a horizontal timeline; the default is `vertical`. Invalid orientation values fall back to vertical. In right-to-left documents, the layout follows the reading direction.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-timeline`. Select **Code** to see or edit the program.
 
@@ -216,7 +218,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

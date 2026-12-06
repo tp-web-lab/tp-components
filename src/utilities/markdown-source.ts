@@ -83,8 +83,13 @@ export async function renderProtectedMarkdown(
 	// Keep the source examples wrapper-free and group only generated component pages.
 	if (!pivot && source.startsWith("<!-- tp-docgen:page-layout:v2 -->")) {
 		source = source.replace(
-			/^(<tp-toc position="end" expand-all><\/tp-toc>\n[\s\S]*?^<!-- tp-docgen:introduction:start -->)\n([\s\S]*?^<!-- tp-docgen:introduction:end -->)/m,
-			'<section class="tp-component-doc-introduction">\n$1\n\n<div class="tp-component-doc-demonstration">\n\n$2\n\n</div>\n</section>',
+			/^(<tp-toc position="end" expand-all><\/tp-toc>\n[\s\S]*?^<!-- tp-docgen:introduction:start -->)\n([\s\S]*?^<!-- tp-docgen:introduction:end -->)(\s*(?:<!-- -->\s*)?^## Component viewer\s+<tp-component-viewer\b[^>]*>\s*<\/tp-component-viewer>)?/m,
+			(_match, intro: string, demo: string, viewer?: string) => {
+				const panel = viewer
+					? `\n\n<div class="tp-component-doc-viewer">\n\n${viewer.trim()}\n\n</div>`
+					: "";
+				return `<section class="tp-component-doc-introduction">\n${intro}\n\n<div class="tp-component-doc-demonstration">\n\n${demo}\n\n</div>${panel}\n</section>`;
+			},
 		);
 	}
 	const protectedSource = protectMarkdownRawTextElements(source, pivot);

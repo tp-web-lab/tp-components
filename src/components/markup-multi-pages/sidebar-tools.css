@@ -45,7 +45,26 @@
 .tp-document-search[hidden], .tp-document-search [hidden] { display: none; }
 .tp-document-search tp-textfield { width: min(14rem, 26vw); font: inherit; }
 .tp-document-search ul { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 20;
-  width: min(27rem, 85vw); max-height: 45vh; overflow: auto; margin: 0; padding: .3rem;
+  width: min(27rem, 85vw); box-sizing: border-box; block-size: min(20rem, 45dvh); overflow-y: auto; overscroll-behavior-y: contain; margin: 0; padding: .3rem;
   list-style: none; background: Canvas; color: CanvasText; border: 1px solid; border-radius: .3rem; }
-.tp-document-search a { display: block; padding: .3rem .5rem; color: inherit; }
+.tp-document-search a { display: block; white-space: normal; overflow-wrap: anywhere; padding: .3rem .5rem; color: inherit; }
 .tp-document-search a:is(:hover, [aria-selected="true"]) { background: var(--tp-brand-fill-softer); }
+
+[data-tp-sidebar-results], [data-tp-sidebar-actions]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+[data-tp-sidebar-results]:has([role="status"]:not(:empty)) {
+  margin-block-start: .375rem;
+}
+[data-role="sidebar"] tp-tree [data-tp-tree-row][data-tp-sidebar-current] {
+  background: var(--tp-brand-fill-loud);
+  color: var(--tp-brand-text-on-loud);
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+[data-role="sidebar"] tp-tree [data-tp-tree-row][data-tp-sidebar-current] a {
+  background: transparent;
+  color: inherit;
+}

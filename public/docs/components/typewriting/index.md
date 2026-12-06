@@ -91,11 +91,13 @@ When the component is inside an initially hidden tab or panel, the reveal starts
 
 Readers requesting reduced motion see the complete content immediately, even with `loop`. Assistive technology receives the full text from the start without repeated live announcements. Use this effect for short decorative passages, not to withhold essential instructions. Clicking or focusing the component stops the current animation; changing its settings can start it again once focus has left.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 Set `speed`, `delay`, `loop` or `word` through attributes or their corresponding JavaScript properties. Changes restart the animation asynchronously. No custom events are emitted.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-typewriting`. Select **Code** to see or edit the program.
 
@@ -138,7 +140,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

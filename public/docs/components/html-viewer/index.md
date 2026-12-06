@@ -105,17 +105,19 @@ Javascript API
 
 - To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### External source (`src`)
+### Authoring
+
+#### External source (`src`)
 
 `src` is the URL of the HTML source file to load, edit and render in the viewer. The default is an empty string.
 
-### Source comments
+#### Source comments
 
 HTML comments are preserved by default in the editable source, including commented-out elements and comments inside templates. They remain comments in the rendered document. This applies to inline sources, external files and named examples; `preserve-source` is not required.
 
 Use `preserve-source` only when the example needs to retain its source formatting and bypass the usual runtime-markup cleanup. Without it, generated controls are still removed while authored comments are kept.
 
-### Lite viewer
+#### Lite viewer
 
 Add `lite` for a compact viewer that processes only the first example and initially displays
 only its rendered HTML. Its single toolbar toggles the code and output panes independently and
@@ -131,7 +133,7 @@ provides Reset and Run commands.
   <script type="tp/html"><p>Hello <strong>HTML</strong>.</p></script>
 </tp-html-viewer>
 
-### Manually imported components
+#### Manually imported components
 
 Add `no-loader` when an executable example imports every dependency itself or defines a tutorial-only `tp-*` element in its script. This prevents the viewer from asking `tp-loader` to locate a production component module for that local tag.
 
@@ -141,7 +143,7 @@ Add `no-loader` when an executable example imports every dependency itself or de
 </tp-html-viewer>
 ```
 
-### Presentation mode
+#### Presentation mode
 
 Set `mode="default"` for the standard viewer, `mode="lite"` for the compact presentation, or `mode="simple"` for only the source editor and rendered output. Simple mode always shows both panes, hides the viewer toolbar and uses <kbd>Shift</kbd>+<kbd>Enter</kbd> to run the edited source. The panes adapt to the available width.
 
@@ -149,7 +151,9 @@ The historical boolean `lite` attribute remains an alias for `mode="lite"` when 
 
 Lite and simple modes display one example and its rendered output, without generated-HTML or structure controls.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-html-viewer`. Select **Code** to see or edit the program.
 
@@ -192,7 +196,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

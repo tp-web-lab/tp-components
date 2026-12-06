@@ -94,25 +94,11 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Rendering from JavaScript
-
-The module also exports helpers for rendering into an existing element or obtaining HTML directly.
-
-```js
-import {
-  renderAsciidocInto,
-  renderAsciidocToHtml,
-} from '@tp/tp-components/components/asciidoc/asciidoc.js';
-
-const html = await renderAsciidocToHtml('Hello, *Asciidoctor*!');
-await renderAsciidocInto('== A section', document.querySelector('#output'));
-```
-
 ### Authoring
 
 TeX and AsciiMath formulas use MathJax 4 with SVG output, matching the Markdown and reStructuredText components. The component initializes MathJax for dynamically inserted content and reuses an already loaded instance.
 
-### Extensions to Asciidoctor.js
+#### Extensions to Asciidoctor.js
 
 `tp-asciidoc` uses Asciidoctor.js with a semantic HTML converter and TP extensions. Ordinary AsciiDoc headings, lists, links, attributes and formatting remain available. The component syntax below is provided by the adapter and should not be assumed to work with an unextended Asciidoctor.js instance.
 
@@ -123,7 +109,7 @@ The converter removes presentational wrappers or replaces them with semantic ele
 A paragraph with *AsciiDoc* formatting.
 ```
 
-### Components and attributes
+#### Components and attributes
 
 Name an element in the block attribute list, followed by a delimited body parsed as AsciiDoc:
 
@@ -147,7 +133,7 @@ Inline syntax requires content between the `#` delimiters. For `tp-icon`, use a 
 
 Creating component markup does not import its JavaScript definition. Load the components with the autoloader or explicit imports.
 
-### Nested components and literal source
+#### Nested components and literal source
 
 Use distinct delimiters for nested blocks. A `script` element preserves source literally instead of applying AsciiDoc substitutions:
 
@@ -167,7 +153,7 @@ The same literal handling applies to block `style`, `textarea` and `template` el
 
 Standard AsciiDoc passthrough blocks (`++++`) remain useful for authored HTML; prefer native component blocks when their bodies should be parsed as AsciiDoc. Preserving a script does not itself grant permission to execute it in a viewer; executable examples use the viewer's `allow-script` option.
 
-### Mathematics and source viewers
+#### Mathematics and source viewers
 
 AsciiDoc STEM syntax is retained, with rendering supplied by the shared MathJax runtime. Explicit `latexmath` and `asciimath` forms select the notation:
 
@@ -191,7 +177,7 @@ A paragraph with *strong text*.
 
 Its viewer and math behavior require the browser runtime that `tp-asciidoc` initializes. They are not produced by the default Asciidoctor.js converter alone. For a component viewer with the usual TP controls, use [`tp-asciidoc-viewer`](#/components/asciidoc-viewer/index.md).
 
-### Generated placeholder text
+#### Generated placeholder text
 
 The added `lorem` block macro generates placeholder text or lists. Its target selects `sentence`, `title`, `p`, `dl`, `ol` or `ul`; `length` controls the amount and `seed` makes repeated generation reproducible.
 
@@ -201,11 +187,11 @@ lorem::p[length=2,seed=42]
 
 This macro is registered by the TP adapter, not by standard Asciidoctor.js.
 
-### Browser rendering limits
+#### Browser rendering limits
 
 The component renders an HTML fragment in the current page. It does not run a local Asciidoctor command, generate a PDF or provide access to the user's filesystem. Source files and linked resources must be available to the browser. Document navigation is provided separately by [`tp-asciidoc-multi-pages`](#/components/asciidoc-multi-pages/index.md).
 
-### Included documents in another markup language
+#### Included documents in another markup language
 
 The component resolves simple standalone inclusion directives before parsing. It detects the included file's language from its extension and converts its content to the containing language. This also works without a viewer or converter.
 
@@ -217,7 +203,23 @@ Relative paths are resolved against the document loaded with `src`, or the compo
 
 See the [programmatic conversion API](../markup-converter/index.md#javascript-api) for `convert(code, from, to)` and `convertFile(filename, from, to)`.
 
-### From a programming language
+### Programming
+
+#### Rendering from JavaScript
+
+The module also exports helpers for rendering into an existing element or obtaining HTML directly.
+
+```js
+import {
+  renderAsciidocInto,
+  renderAsciidocToHtml,
+} from '@tp/tp-components/components/asciidoc/asciidoc.js';
+
+const html = await renderAsciidocToHtml('Hello, *Asciidoctor*!');
+await renderAsciidocInto('== A section', document.querySelector('#output'));
+```
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-asciidoc`. Select **Code** to see or edit the program.
 
@@ -260,7 +262,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

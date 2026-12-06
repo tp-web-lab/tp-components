@@ -145,7 +145,9 @@ The same puzzle can also be provided as an ordered or unordered list:
 
 Click an editable square, then enter a digit. The controls let you change entry mode, undo or redo moves, and request assistance.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 The Sudoku module exports the four documented starting grids (Basic, Intermediate, Advanced and Expert) as `sudokuExamples`. Use `readSudokuClues` to turn nine lines of digits, dots or zeros into a matrix. Pass that matrix to `showSudokuBoard` to preview the puzzle. When a solver returns a completed matrix, pass it as the third argument and use `true` as the fourth argument to reveal the solution.
 
@@ -196,7 +198,7 @@ TypeScript
   :::
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

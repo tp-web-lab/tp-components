@@ -3,9 +3,13 @@
 \begin{document}
 \wcTpBox[data-intro-action=popover,data-allow-script]{
   \wcTpButton[id=intro-popover-trigger,data-demo-trigger]{Show more information}
-  \rawhtml|<tp-popover anchor="#intro-popover-trigger" outside-click=""><p>This panel contains additional information.</p><tp-button data-demo-close="">Close</tp-button></tp-popover>|
+  \wcTpPopover[anchor={\#intro-popover-trigger},outside-click]{
+    This panel contains additional information.
+
+    \wcTpButton[data-demo-close]{Close}
+  }
   \wcP[data-demo-status,role=status]{Try the popover using its trigger.}
-  \wcScript[src=/docs/components/_shared/introduction-actions.js]||
+  \wcScript[src={/docs/components/\_shared/introduction-actions.js}]||
 }
 \end{document}
 

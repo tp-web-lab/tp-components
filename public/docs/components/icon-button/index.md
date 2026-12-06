@@ -107,7 +107,9 @@ Always provide `label` for an accessible name. Icon attributes such as `library`
 <tp-icon-button name="delete" label="Delete" color="crimson"></tp-icon-button>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-icon-button`. Select **Code** to see or edit the program.
 
@@ -150,7 +152,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

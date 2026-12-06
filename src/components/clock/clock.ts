@@ -329,15 +329,19 @@ export class TpClock extends TpRenderable {
 
 		this.timeEl.textContent = timeText;
 		this.timeEl.dateTime = now.toISOString();
-		this.tooltipEl.textContent = dateText;
+		if (this.tooltipEl.textContent !== dateText) {
+			this.tooltipEl.textContent = dateText;
+		}
 		this.style.setProperty("--tp-clock-size", this.size);
 		this.setAttribute("data-type", this.type);
-		this.tooltipEl.setAttribute(
-			"anchor",
+		// Rebinding the tooltip anchor cancels its pending close timer.
+		const anchor =
 			this.type === "analogic"
 				? `#${this.analogicAnchorId}`
-				: `#${this.digitalAnchorId}`,
-		);
+				: `#${this.digitalAnchorId}`;
+		if (this.tooltipEl.getAttribute("anchor") !== anchor) {
+			this.tooltipEl.setAttribute("anchor", anchor);
+		}
 
 		const hourAngle = (now.getHours() % 12) * 30 + now.getMinutes() * 0.5;
 		const minuteAngle = now.getMinutes() * 6 + now.getSeconds() * 0.1;

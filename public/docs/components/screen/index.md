@@ -67,11 +67,13 @@ Javascript API
 - To cancel the chooser, or restore the original window from an applied view, press <kbd>Escape</kbd>.
 - To move between device options, press <kbd>ArrowLeft</kbd>/<kbd>ArrowRight</kbd> in the chooser.
 
-### Configuration
+### Authoring
+
+#### Configuration
 
 Use `srcdoc` to preview a complete HTML document supplied as a string. It inherits the enclosing brand color and theme. When both are set, `src` selects the external page.
 
-### Configuration
+#### Configuration
 
 | Format | Viewport |
 | --- | --- |
@@ -88,7 +90,9 @@ Use `srcdoc` to preview a complete HTML document supplied as a string. It inheri
 
 Absolute presets preserve their CSS pixel dimensions and scale down visually if needed. Relative presets resize with the available area. Media queries and viewport units respond to the actual iframe size. This is viewport sizing, not hardware emulation: browser engine, touch input, device pixel ratio and user agent remain unchanged. A remote page can refuse embedding. Use a served page URL rather than an inline `srcdoc` document for current-page preview.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-screen`. Select **Code** to see or edit the program.
 
@@ -131,7 +135,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

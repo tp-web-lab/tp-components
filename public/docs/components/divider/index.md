@@ -89,7 +89,9 @@ Use `orientation="vertical"` between inline controls:
 
 The divider exposes CSS properties for its color, thickness, and margins.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-divider`. Select **Code** to see or edit the program.
 
@@ -132,7 +134,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

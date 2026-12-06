@@ -89,7 +89,9 @@ Javascript API
 - To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
 - To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 
-### Configuration
+### Authoring
+
+#### Configuration
 
 `mode="default"` (the default) and `mode="lite"` show the normal interface. `mode="simple"` opens the source editor and hides the interpreter header, welcome and engine information, and buttons below the query. The query and output remain available: use Return or Shift+Return to reload changed source before executing. Changing mode preserves the source, query and session.
 
@@ -97,13 +99,13 @@ The Run button, <kbd>Return</kbd> and <kbd>Shift</kbd>+<kbd>Return</kbd> in the 
 
 The engine banner appears only on the first interpreter of this language opened in the page. Reset, a source reload and other instances do not repeat it. Reloading the page allows it to appear again.
 
-### Session and source editor
+#### Session and source editor
 
 Source precedence is `src`, `value`, then an inline script; inline source is dedented. Wait for loading to finish, then Run the prefilled command. Variables and definitions persist. Clear removes output; Reset restores the authored program and command. Edit source opens a code editor; a source reload creates a fresh session from its contents. Run keeps the command for editing, copying or clearing. Arrow keys recall command history.
 
 The `run(code?)`, `clear()`, `reset()`, `toggleSource()` and `applySource()` methods mirror the controls. Wait until `aria-busy="false"` before calling them during loading.
 
-### LIPS execution
+#### LIPS execution
 
 Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.23.1`, including its standard library. The Engine line displays the loaded LIPS version. The first execution downloads the runtime and standard library. Run trusted code only: Scheme can access JavaScript and the DOM. A synchronous infinite loop can block the page.
 
@@ -111,7 +113,7 @@ Scheme runs with [LIPS](https://lips.js.org/docs/intro), pinned to `1.0.0-beta.2
 
 Use `document` to access the containing interpreter page or the current project preview. JavaScript methods can be called with dot notation, and a Scheme `lambda` can handle a DOM event. The interface uses light DOM and shared TP components.
 
-### Execution trace
+#### Execution trace
 
 The boolean `tracer` attribute enables Trace execution. It is absent by default: no trace button is shown and `openTrace()` does nothing. Add `tracer` to enable it, for example `<tp-scheme tracer>`. Removing the attribute stops any recording, closes its drawer and removes the button. It can also be changed with the `tracer` boolean property. The button appears in the toolbar in default and lite modes. In simple mode, it appears next to the query while the toolbar remains hidden.
 
@@ -119,7 +121,9 @@ Trace execution opens a drawer initially 75% wide containing `tp-scheme-tracer`.
 
 `openTrace()` provides the same action when `tracer` is present. The tracer supports synchronous programs; see [Scheme tracer](#/components/scheme-tracer/index.md) for its scope and limits.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-scheme`. Select **Code** to see or edit the program.
 
@@ -162,7 +166,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

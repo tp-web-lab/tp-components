@@ -59,7 +59,15 @@ Javascript API
 
 ### Authoring
 
-### From a programming language
+Add the following markup to your document.
+
+```html
+<tp-color-picker></tp-color-picker>
+```
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-color-picker`. Select **Code** to see or edit the program.
 
@@ -102,7 +110,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

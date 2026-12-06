@@ -100,11 +100,13 @@ Javascript API
 - To move to the previous focusable cell or control, press <kbd>Shift</kbd>+<kbd>Tab</kbd> in the grid.
 - To open the table size picker, press <kbd>ArrowRight</kbd> on Insert table when the table is empty and editable.
 
-### Column headings
+### Authoring
+
+#### Column headings
 
 To use the first row as column headings, add the boolean `heading` attribute. It follows the **Heading** checkbox and imported table headings. Without an explicit setting, headings are detected from the initial table; newly created tables have headings by default. The inverse `no-header` attribute remains supported.
 
-### Importing a table
+#### Importing a table
 
 Set `src` to load a table file, or open **Import table** (`file-import`) in the toolbar. Its menu lists HTML, tp-asciidoc, tp-latex, tp-markdown and tp-restructuredtext, followed by a divider and CSV, JSON and XLSX. Each choice shows its native language or file icon and opens a file picker filtered for that format. A check marks the selected format (HTML initially). The extension determines the format, independently of the selected export tab:
 
@@ -131,7 +133,7 @@ Imports retain explicit column widths and horizontal/vertical alignment, includi
 
 An accepted import replaces the current table and becomes the **Reset** baseline. Its caption, headings, merges and supported cell attributes are retained. On failure the current table remains unchanged and the status line explains the error. `tp-table-editor-load` reports `{ src, data }`; `tp-table-editor-error` reports `{ src, message }`. The local import button is disabled in read-only mode.
 
-### Table structure
+#### Table structure
 
 The toolbar keeps the title on the left and the editing commands on the right: Reset, Undo, Redo, then the **Insert or delete** dropdown (`plus-minus`), **Column alignment**, **Vertical alignment**, **Cell type** and **Save image**. Its entries insert a row or column before or after the selection, or delete the selected row or column. A vertical divider separates these commands from Color, Theme and Fullscreen.
 
@@ -149,7 +151,7 @@ Text and math cells use multiline fields with an initial height of one line. The
 
 The **Vertical alignment** dropdown positions the selected text, number, date, time or math field at the **Top** (default), **Middle** or **Bottom** of its cell. The same choices are available in the cell context menu. The trigger displays the current alignment icon and supports all cell types. This editor setting is retained through structural edits, merging, splitting and Undo/Redo; `getData().cellVerticalAlignments` contains the per-cell values. HTML and LaTeX preserve vertical alignment through cell styles. Markdown keeps pipe tables and prefixes cells with `[^]` (top), `[=]` (middle) or `[v]` (bottom), using the built-in `markdown-it-multimd-table-ext` plugin. AsciiDoc uses native cell alignment specifiers (`.<`, `.^`, `.>`). For styled or multiline tables, reStructuredText uses `html-table`, `tr`, `th` and `td` directives with per-cell styles and line blocks.
 
-### Merged cells
+#### Merged cells
 
 Click the first cell, then <kbd>Shift</kbd>+click the opposite corner to select a rectangle. Choose **Merge cells** in the **+/−** dropdown or the cell context menu. **Split cell** separates the merged cell under the pointer or the selected merged cell. The selection expands to include any existing merged cells it intersects. A merge cannot cross the heading/body boundary. With a cell focused, <kbd>Alt</kbd>+<kbd>Shift</kbd>+an arrow key extends the selection without editing its text.
 
@@ -163,7 +165,7 @@ editor.mergeCells(1, 0, 2, 1); // Two rows and two columns below the heading.
 editor.splitCell(1, 0);       // Reveal the covered values and field types again.
 ```
 
-### Cell types and context menu
+#### Cell types and context menu
 
 Right-click any cell, or use <kbd>Shift</kbd>+<kbd>F10</kbd> while its field has focus. The context menu inserts a row or column **before** or **after** that cell, deletes its row or column, offers **Align left**, **Align center** and **Align right**, and provides a **Cell type** submenu. Dividers separate insertion, deletion, alignment and field types:
 
@@ -186,7 +188,7 @@ HTML preserves rich cell content. AsciiDoc uses native tables with `a|` rich cel
 
 Math cells export as formulas: `tp-math` in HTML and Markdown, `latexmath:[...]` or `asciimath:[...]` in AsciiDoc, and the `:math:` or `:asciimath:` role in reStructuredText. LaTeX expressions use `\( ... \)` (or `\[ ... \]` when the source already uses display delimiters). AsciiMath in a LaTeX export uses `\wcTpMath` with its literal source. The notation selected in the math field is preserved through structural edits, undo and redo; authored math cells can set `data-math-mode="asciimath"`. Spreadsheet exports retain mathematical source text; image exports render formulas.
 
-### Export formats
+#### Export formats
 
 | Format | Table syntax | Notes |
 | --- | --- | --- |
@@ -214,7 +216,7 @@ Markup exports preserve the visible table. Complex LaTeX tables use the supporte
 
 Embedded Markdown, AsciiDoc, HTML, reStructuredText and LaTeX blocks are rendered before their content is converted. The Code/Render panels and downloads wait for this conversion. `await getMarkupAsync("latex")` provides the same complete conversion to JavaScript callers. `getMarkup(format)` returns the source synchronously, reusing prepared blocks when available and preserving unprepared blocks through `wc` commands; `getData()` returns a copy of the cells, field types, mathematical notations, caption, header flag and alignments. `setData(cells)` replaces the grid and pads shorter rows. The `tp-table-editor-change` event supplies `{ data, markup }` after edits, undo, redo and reset.
 
-### Spreadsheet and image exports
+#### Spreadsheet and image exports
 
 Image exports use the HTML table rendering, preserving line breaks, merged cells, alignment, the caption, rendered formulas and computed theme colors. `exportSvg()` is asynchronous and returns a `Promise<string>`. The standalone SVG embeds the styled table in a `foreignObject`; it requires an SVG viewer with HTML embedding support.
 
@@ -238,7 +240,9 @@ CSV, JSON and XLSX contain all cell strings, including the heading row. JSON is 
 
 Images include the caption below the table, column alignment and the current colors. Column widths follow the rendered HTML table; exports contain the complete table, including columns outside the scrollable area. `exportSvg()` asynchronously returns the standalone SVG source. Raster formats use the same drawing through `tp-save-image`. PNG was verified in Chrome, Firefox and Safari; native WebP encoding was verified in Chrome and Firefox. Safari may return PNG when asked for WebP: this unsupported encoding is reported as an error instead of saving a PNG with a `.webp` extension.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-table-editor`. Select **Code** to see or edit the program.
 
@@ -281,7 +285,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -440,6 +444,11 @@ All tp-components and external tools used by this component are loaded automatic
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 | [`<tp-spreadsheet-editor>`](#/components/spreadsheet-editor/index.md) | Editable spreadsheet with Excel-style formulas powered by Formula.js. |
 
+#### See also
+
+- [`<tp-prose-editor>`](#/components/prose-editor/index.md) : Edits tables as part of rich-text documents.
+- [`<tp-spreadsheet-editor>`](#/components/spreadsheet-editor/index.md) : Edits spreadsheet data and formulas.
+
 ### External
 
 <!--
@@ -453,9 +462,4 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [SheetJS](https://sheetjs.com/) : XLSX workbook import and export.
 - [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
-
-### See also
-
-- [`<tp-prose-editor>`](#/components/prose-editor/index.md) : Edits tables as part of rich-text documents.
-- [`<tp-spreadsheet-editor>`](#/components/spreadsheet-editor/index.md) : Edits spreadsheet data and formulas.
 <!-- tp-docgen:dependencies:end -->

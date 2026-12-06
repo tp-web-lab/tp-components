@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpTableEditor[caption=Workshop schedule]{
+\wcTpTableEditor[caption={Workshop schedule}]{
   \wcTable{
     \wcThead{
       \wcTr{
@@ -147,7 +147,7 @@ document.body.append(example);
 % !tp-example Typed cells
 \documentclass{article}
 \begin{document}
-\wcTpTableEditor[caption=Workshop details]{
+\wcTpTableEditor[caption={Workshop details}]{
   \wcTable{
     \wcThead{
       \wcTr{
@@ -174,7 +174,7 @@ document.body.append(example);
 % !tp-example Rich content
 \documentclass{article}
 \begin{document}
-\wcTpTableEditor[caption=Rich content export comparison]{
+\wcTpTableEditor[caption={Rich content export comparison}]{
   \wcTable{
     \wcThead{
       \wcTr{
@@ -199,13 +199,13 @@ document.body.append(example);
       \wcTr{
         \wcTd{Video}
         \wcTd[data-type=rich]{
-          \wcVideo[src=/medias/video/chute-eau.mp4,controls,preload=metadata,width=240,aria-label=Waterfall video]{}
+          \wcVideo[src=/medias/video/chute-eau.mp4,controls,preload=metadata,width=240,aria-label={Waterfall video}]{}
         }
       }
       \wcTr{
         \wcTd{Audio}
         \wcTd[data-type=rich]{
-          \wcAudio[src=/medias/audio/glass-break.mp3,controls,preload=metadata,aria-label=Glass breaking sound]{}
+          \wcAudio[src=/medias/audio/glass-break.mp3,controls,preload=metadata,aria-label={Glass breaking sound}]{}
         }
       }
     }
@@ -216,7 +216,7 @@ document.body.append(example);
 % !tp-example Empty table
 \documentclass{article}
 \begin{document}
-\wcTpTableEditor[rows=4,columns=3,caption=My comparison]{}
+\wcTpTableEditor[rows=4,columns=3,caption={My comparison}]{}
 \end{document}
 
 % !tp-example Headerless table
@@ -241,7 +241,7 @@ document.body.append(example);
 % !tp-example Read-only exports
 \documentclass{article}
 \begin{document}
-\wcTpTableEditor[readonly,format=latex,caption=Workshop schedule]{
+\wcTpTableEditor[readonly,format=latex,caption={Workshop schedule}]{
   \wcTable{
     \wcThead{
       \wcTr{

@@ -10,9 +10,31 @@ All tp-components and external tools used by this component are loaded automatic
 ### Internal
 
 <!--
-@summary This component has no tp-components dependencies.
+@tp-dependency tp-base
+@summary Shared base class for tp-* components.
 -->
-No internal dependency
+<!--
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
+<!--
+@tp-dependency tp-textfield
+@summary Single-line and automatically growing multiline text field.
+-->
+<!--
+@tp-dependency tp-tree
+@summary Generic tree component for interactive hierarchical editing.
+-->
+
+- [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
+- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
+- [`<tp-tree>`](#/components/tree/index.md) : Generic tree component for interactive hierarchical editing.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

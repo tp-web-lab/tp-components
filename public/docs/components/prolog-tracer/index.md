@@ -81,7 +81,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To record the current query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 - To return to the creation of a particular attempt, press <kbd>Enter</kbd>/<kbd>Space</kbd> on its tree node.
 
-### Resolution tree
+### Authoring
+
+#### Resolution tree
 
 Edit source opens the program editor. The editable Query field supplies the goal used when recording.
 
@@ -99,23 +101,25 @@ Record resolution runs the query in an isolated SWI-Prolog Worker, requesting al
 
 This is the explored **goal/clause-attempt tree**, derived from the debugger's call frames. It is not the complete abstract SLD tree of every possible resolvent. It retains visited alternatives, including failed attempts, but does not invent clauses skipped by indexing or branches pruned by a cut. Built-in goals appear when SWI exposes their ports; their internal implementation is not expanded. Goal text displays bindings at the selected event. Solutions appear as their events are reached. Program output is displayed at the end of the recording.
 
-### Source lines
+#### Source lines
 
 Source displays line numbers and highlights the location associated with the current event. Unification highlights the selected clause head; calls, exits and failures use the calling subgoal's source position when SWI-Prolog provides it. Next and Previous update the highlight, including when replaying a saved trace. The source panel scrolls to keep the active line visible.
 
 The query root, solution events and events without a location in the loaded program have no highlighted line. Older recordings without subgoal positions use their recorded clause line.
 
-### Saving and replaying
+#### Saving and replaying
 
 The toolbar shows the source filename in its center and starts in light theme; Theme switches between light and dark.
 
 Open the closed **Trace JSON** section below Source and Solutions/Output to inspect the complete recording directly. Save trace opens Save as for that same JSON recording. Load trace or `trace="recording.json"` replays it without starting Prolog; `trace` takes precedence over source attributes. `getCode()` returns the recording JSON string. `goTo(index)` selects a zero-based event; `goTo(-1)` returns to the query root. `record()`, `stop()`, `refresh()` and `toggleSource()` mirror the controls.
 
-### Limits
+#### Limits
 
 Recording is limited to 2,000 debugger events (plus a possible terminal exception) and 30 seconds including engine loading. Reaching the event limit retains the partial tree for inspection. Stop recording terminates its Worker. The recorder disables last-call optimization to retain parent frames and therefore does not measure normal execution performance. Interactive input and DOM access are not supported in the isolated Worker. Programs that replace debugger hooks or change tracing settings can disrupt recording. Infinite searches require a bound or may reach the recording limit. A JSON recording is a Prolog event stream, not the variables/heap format of the other tracers.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-prolog-tracer`. Select **Code** to see or edit the program.
 
@@ -158,7 +162,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

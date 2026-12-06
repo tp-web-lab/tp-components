@@ -103,7 +103,9 @@ Use `<tp-drawer>` as shown below.
 <tp-drawer></tp-drawer>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-drawer`. Select **Code** to see or edit the program.
 
@@ -146,7 +148,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

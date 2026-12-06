@@ -98,7 +98,9 @@ Use `<tp-modal>` as shown below.
 <tp-modal></tp-modal>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-modal`. Select **Code** to see or edit the program.
 
@@ -141,7 +143,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

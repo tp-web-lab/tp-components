@@ -84,7 +84,9 @@ Wrap intrinsically sized content in `<tp-center intrinsic>` to center it within 
 
 Use `max-inline-size` to constrain and center a wider region. Use `center-text` to center inline text inside that region.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-center`. Select **Code** to see or edit the program.
 
@@ -127,7 +129,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

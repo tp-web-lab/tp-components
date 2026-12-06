@@ -98,7 +98,9 @@ Use `orientation="vertical"` for a column, `attached` to join adjacent controls,
 </tp-button-group>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-button-group`. Select **Code** to see or edit the program.
 
@@ -141,7 +143,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -89,7 +89,9 @@ Use `gap`, `justify`, and `align` with CSS values. Add `stretch` when every dire
 </tp-inline>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-inline`. Select **Code** to see or edit the program.
 
@@ -132,7 +134,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

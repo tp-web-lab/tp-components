@@ -76,10 +76,6 @@ Javascript API
 
 - To clear the field, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the clear button.
 
-### Configuration
-
-Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. It is hidden by default. The JavaScript property `copyCode` enables or disables it dynamically.
-
 ### Authoring
 
 All fields use the same inline convention: `:tp-timefield:\`identifier\`{value="14:30" placeholder="…"}`. The inline content initializes `name` only; it never sets `id`, `label` or `value`. An explicit `name` takes precedence. Use `value` for initial content and `placeholder` for a hint; omitting `value` keeps the component's normal default. The HTML equivalent is `<tp-timefield name="identifier" value="14:30" placeholder="…"></tp-timefield>`.
@@ -90,7 +86,13 @@ Use `value`, `min`, and `max` with the native `HH:mm` or `HH:mm:ss` format. The 
 
 Set `label` to associate a visible label with the time input. `label-position` accepts `top`, `bottom`, `start`, and `end`. Add `clearable` to let the user remove the selected time. A required field displays a colored `*` after its label, or inside the start corner of the control when no label is present. Native form validation remains active in both cases.
 
-### Events and programmatic interactions
+#### Configuration
+
+Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. It is hidden by default. The JavaScript property `copyCode` enables or disables it dynamically.
+
+### Programming
+
+#### Events and programmatic interactions
 
 | Interaction | Result |
 | --- | --- |
@@ -99,7 +101,7 @@ Set `label` to associate a visible label with the time input. `label-position` a
 | Select the clock button | Opens the browser's native time picker. |
 | Select the clear button | Clears `value` and emits `input`, `change`, and `tp-timefield-clear`. |
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-timefield`. Select **Code** to see or edit the program.
 
@@ -142,7 +144,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

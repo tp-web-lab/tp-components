@@ -87,13 +87,15 @@ JavaScript
 
 Unlike `tp-text-to-speech`, this component acquires input from the microphone, not from a script or `src` file. `value` can supply initial editable text. The public methods are `start()`, `stop()`, `abort()` and `clear()`. Call `start()` from a user action. `abort()` discards provisional results but retains committed text; removing the component also releases its microphone session.
 
-### Browser support and privacy
+#### Browser support and privacy
 
 Recognition depends on the browser, operating system, language and service availability. The component detects `SpeechRecognition` and the prefixed `webkitSpeechRecognition`; if neither is present, it disables Start and retains keyboard input. An exposed API does not guarantee that its recognition service is usable. Permission denial, unavailable microphones and service/network failures are reported in the status and the error event.
 
 Use HTTPS or localhost and allow microphone access. Embedded examples may also need permission in their containing iframe. Depending on the browser, audio can be sent to a remote recognition service and an internet connection may be required. Without `record`, the component does not store an audio file. Recognition is not guaranteed to work offline. Inform users before they dictate sensitive content. See [SpeechRecognition compatibility and privacy notes](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition).
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-speech-to-text`. Select **Code** to see or edit the program.
 
@@ -136,7 +138,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -75,7 +75,9 @@ Javascript API
 - To decrease column width by 8 pixels, press <kbd>ArrowLeft</kbd> on the column resize handle.
 - To increase column width by 8 pixels, press <kbd>ArrowRight</kbd> on the column resize handle.
 
-### Grid dimensions
+### Authoring
+
+#### Grid dimensions
 
 To set the initial grid size, use `rows` and `columns`.
 
@@ -83,7 +85,7 @@ To set the initial grid size, use `rows` and `columns`.
 <tp-spreadsheet-editor rows="20" columns="10" value='[[1,2,"=SUM(A1:B1)"]]'></tp-spreadsheet-editor>
 ```
 
-### Formulas and exports
+#### Formulas and exports
 
 Cell values beginning with `=` are formulas. Cell references support relative (`B2`), absolute (`$B$2`) and mixed (`$B2`, `B$2`) notation, including ranges such as `=SUM($B$2:B$4)`. Dollar signs are preserved when importing or exporting formulas. Copying a cell with the toolbar or Ctrl/Cmd+C and pasting with the toolbar or Ctrl/Cmd+V shifts relative references by the source-to-destination offset. Absolute row or column markers remain fixed. Cutting moves the formula without shifting references. Clipboard text without a matching cell copied in the current page is pasted unchanged. A shifted reference before the first row or column becomes `#REF!`. References, ranges, arithmetic, comparisons, text concatenation and Formula.js functions are supported.
 
@@ -93,7 +95,7 @@ Formula.js implements most, but not every, Microsoft Excel function. Date functi
 
 Use `editor.exportFile("xlsx", "report", "values")` to export calculated values programmatically. The third argument defaults to `"formulas"`. JSON retains numbers and booleans; dates use ISO strings in CSV/JSON and date cells in XLSX. Exported values retain formula error messages.
 
-### Configuration
+#### Configuration
 
 Use **File → Import** to load another CSV, JSON or XLSX document.
 
@@ -103,7 +105,9 @@ Set `src` to a CSV, JSON or XLSX URL to load initial data. Relative URLs resolve
 <tp-spreadsheet-editor src="data/budget.xlsx"></tp-spreadsheet-editor>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-spreadsheet-editor`. Select **Code** to see or edit the program.
 
@@ -146,7 +150,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

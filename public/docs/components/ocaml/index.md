@@ -88,7 +88,9 @@ Javascript API
 - To recall a newer command or restore the draft, press <kbd>ArrowDown</kbd> in the query field.
 - To reload modified source and execute the query, press <kbd>Enter</kbd>/<kbd>Shift</kbd>+<kbd>Enter</kbd> in the query field.
 
-### Configuration
+### Authoring
+
+#### Configuration
 
 `mode="default"` (the default) and `mode="lite"` show the normal interface. `mode="simple"` opens the source editor and hides the interpreter header, welcome and engine information, and buttons below the query. The query and output remain available: use Return or Shift+Return to reload changed source before executing. Changing mode preserves the source, query and session.
 
@@ -96,13 +98,13 @@ The Run button, <kbd>Return</kbd> and <kbd>Shift</kbd>+<kbd>Return</kbd> in the 
 
 The engine banner appears only on the first interpreter of this language opened in the page. Reset, a source reload and other instances do not repeat it. Reloading the page allows it to appear again.
 
-### Session and source editor
+#### Session and source editor
 
 Source precedence is `src`, `value`, then an inline script; inline source is dedented. Wait for loading to finish, then Run the prefilled command. Variables and definitions persist. Clear removes output; Reset restores the authored program and command. Edit source opens a code editor; a source reload creates a fresh session from its contents. Run keeps the command for editing, copying or clearing. Arrow keys recall command history.
 
 The `run(code?)`, `clear()`, `reset()`, `toggleSource()` and `applySource()` methods mirror the controls. Wait until `aria-busy="false"` before calling them during loading.
 
-### OCaml execution
+#### OCaml execution
 
 The engine is an OCaml 5.5.2 toplevel compiled with [Js_of_ocaml 6.5.0](https://ocsigen.org/js_of_ocaml/). Its version is displayed in the Engine line. The runtime and standard library are distributed with tp-components and loaded on demand; a CDN is not required. Sessions are independent, except for cells in the same notebook. When rebundling the library into an application, copy the distributed `runtimes/ocaml` directory into the application’s public assets at the deployment root. Keep its license and source files alongside the runtime.
 
@@ -110,13 +112,15 @@ Expressions display their value and inferred type. `print_endline` and `Printf.p
 
 Browser bindings are available through `Js_of_ocaml`. Use `Tp_dom.document ()` and `Tp_dom.window ()` to access the containing interpreter page or the active project/cell preview. Standard OCaml calls such as `Dom.appendChild` and `Dom_html.addEventListener` work without preprocessing. PPX syntax such as `##` is not enabled. This browser runtime does not install arbitrary opam packages or provide operating-system processes. Run trusted code: browser bindings can modify the page, and a synchronous infinite loop can block it.
 
-### Execution tracing
+#### Execution tracing
 
 Add the boolean `tracer` attribute to show Trace execution. The button opens `tp-ocaml-tracer` in a drawer initially 75% wide and records the current editor source followed by the current query, without changing the interpreter session. The recorder is loaded only when requested. Closing the drawer stops recording; removing `tracer` also removes the command and drawer.
 
 The button remains beside the query in `mode="simple"`. Reopen it after editing the source or query to record the new version. The [OCaml tracer](components/ocaml-tracer/index.md) documents the supported synchronous subset and its limits.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-ocaml`. Select **Code** to see or edit the program.
 
@@ -159,7 +163,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

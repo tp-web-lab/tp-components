@@ -93,7 +93,9 @@ Place `tp-avatar` elements directly inside the group. Each avatar keeps its own 
 
 In a right-to-left document, the horizontal row follows the inherited text direction. The `order` attribute still describes stacking relative to author order, independently of text direction. The group does not wrap.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-avatar-group`. Select **Code** to see or edit the program.
 
@@ -136,7 +138,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -120,11 +120,13 @@ The options follow the map extension of `@tp/tp-markdown`, but this component do
 
 Leaflet is loaded on demand. Map tiles are requested from OpenStreetMap's public tile service, which receives the visitor's network information and the requested map area. Keep the visible attribution and comply with the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/): no bulk downloading or offline prefetching. The service is best-effort; failed tile requests produce a warning. Account for these external requests in your site's privacy information. Do not disable the browser's Referer header for this service.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 Set `lat`, `lon`, `zoom`, `title` or `marker` to update the map. Consecutive attribute changes are grouped. `locate()` requests the visitor's position; obsolete responses are ignored after removal or a change of coordinates. Removing the component releases the map and its observers; reconnecting it creates a fresh map.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-map`. Select **Code** to see or edit the program.
 
@@ -167,7 +169,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

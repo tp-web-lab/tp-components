@@ -74,6 +74,15 @@ function normalizeUsage(text) {
   // Remove the generic authoring container while keeping its specific headings.
   let result = sections(`## Usage\n${text}`, 3).map(section => {
     if (/^Import(?:s|ing)$/.test(section.title) || section.title === 'User interactions') return '';
+    if (section.title === 'Programming') {
+      // The shared import tabs are regenerated at the end of Programming.
+      const importing = sections(section.text, 4).find(part => part.title === 'Importing');
+      if (importing) {
+        const lines = section.text.split('\n');
+        lines.splice(importing.start, 1 + importing.text.split('\n').length);
+        section.text = lines.join('\n');
+      }
+    }
     if (section.title === 'Author directives') {
       const body = clean(section.text).replace(/^#### /gm, '### ');
       return body.startsWith('### ') ? body : `### Authoring\n\n${body}`;
@@ -95,6 +104,36 @@ function normalizeUsage(text) {
   return [...initial.map(part => ({ ...part, title: 'Initial content' })), ...configuration, shortcuts, ...rest]
     .map(part => `### ${part.title}\n\n${clean(part.text)}`).join('\n\n');
 }
+// Demote only actual Markdown headings. Example sources can contain heading syntax.
+function nestedSection(part) {
+  const lines = clean(part.text).split('\n');
+  for (const token of parser.parse(lines.join('\n'), {})) {
+    if (token.type === 'heading_open' && /^#{4,5}$/.test(token.markup)) {
+      lines[token.map[0]] = lines[token.map[0]].replace(/^( *)#/, '$1##');
+    }
+  }
+  return `#### ${part.title}\n\n${lines.join('\n')}`;
+}
+
+function usageSections(source, basic) {
+  const parts = sections(source, 3);
+  const headings = ['Initial content', 'Initial configuration', 'Keyboard shortcuts', 'Authoring', 'Programming'];
+  const bodies = new Map(headings.map(title => [title, []]));
+  for (const part of parts) {
+    if (bodies.has(part.title) && clean(part.text)) bodies.get(part.title).push(clean(part.text));
+  }
+  for (const part of parts) {
+    if (bodies.has(part.title)) continue;
+    const programming = /programmatic|programming|javascript|\bAPI\b|public methods|event handlers|rendering with `TpRenderable`/i.test(part.title);
+    bodies.get(programming ? 'Programming' : 'Authoring').push(nestedSection(part));
+  }
+  if (!bodies.get('Authoring').length) {
+    const fence = '`'.repeat(Math.max(3, ...[...basic.matchAll(/`+/g)].map(match => match[0].length + 1)));
+    bodies.get('Authoring').push(`Add the following markup to your document.\n\n${fence}html\n${basic.trim()}\n${fence}`);
+  }
+  return headings.map(title => `### ${title}\n\n${bodies.get(title).join('\n\n')}`).join('\n\n');
+}
+
 export function transformPage(name, markdown, basic) {
   const existingSections = sections(markdown, 2);
   const get = title => existingSections.find(section => section.title === title)?.text ?? '';
@@ -127,6 +166,7 @@ export function transformPage(name, markdown, basic) {
     if (['Component viewer', 'Usage', 'Examples', 'Programming', 'API', 'Dependencies'].includes(section.title)) continue;
     usage += `\n\n### ${section.title}\n\n${clean(section.text).replace(/^### /gm, '#### ')}`;
   }
+  usage = usageSections(usage, basic);
   let dependencies = clean(get('Dependencies')).replace(/^### Internal\s*\n/, '');
   // Remove the old per-component preamble (or the new shared one on subsequent runs).
   dependencies = dependencies.replace(/^All tp-components[^\n]*\n*/gm, '')
@@ -136,7 +176,7 @@ export function transformPage(name, markdown, basic) {
   const viewerExample = existsSync(join(root, `public/docs/components/${name}/examples/component-viewer.html`))
     ? 'component-viewer.html'
     : 'introduction.html';
-  const next = `<!-- tp-docgen:page-layout:v2 -->\n<!-- -->\n# <tp-icon name="${name}" library="components" size="1.25em"></tp-icon> ${h1}\n\n<tp-toc position="end" expand-all></tp-toc>\n\n${summary(name, preamble)}\n\n<!-- tp-docgen:introduction:start -->\n${liveIntroduction(live)}\n<!-- tp-docgen:introduction:end -->\n\n<!-- -->\n## Component viewer\n\n<tp-component-viewer tag="tp-${name}" src="/docs/components/${name}/examples/${viewerExample}"></tp-component-viewer>\n\n<!-- -->\n## Usage\n\n${clean(usage)}\n\n### Importing\n\n${imports(name)}\n\n<!-- -->\n## Examples\n\n${examples}\n\n<!-- -->\n<!-- tp-docgen:dependencies:start -->\n## Dependencies\n\n${dependencyIntroduction}\n\n### Internal\n\n${dependencies}\n<!-- tp-docgen:dependencies:end -->\n`;
+  const next = `<!-- tp-docgen:page-layout:v2 -->\n<!-- -->\n# <tp-icon name="${name}" library="components" size="1.25em"></tp-icon> ${h1}\n\n<tp-toc position="end" expand-all></tp-toc>\n\n${summary(name, preamble)}\n\n<!-- tp-docgen:introduction:start -->\n${liveIntroduction(live)}\n<!-- tp-docgen:introduction:end -->\n\n<!-- -->\n## Component viewer\n\n<tp-component-viewer tag="tp-${name}" src="/docs/components/${name}/examples/${viewerExample}"></tp-component-viewer>\n\n<!-- -->\n## Usage\n\n${clean(usage)}\n\n#### Importing\n\n${imports(name)}\n\n<!-- -->\n## Examples\n\n${examples}\n\n<!-- -->\n<!-- tp-docgen:dependencies:start -->\n## Dependencies\n\n${dependencyIntroduction}\n\n### Internal\n\n${dependencies}\n<!-- tp-docgen:dependencies:end -->\n`;
   return next.replace(/\n(?:[ \t]*\n){2,}/g, '\n\n');
 }
 export function syncComponentDocLayout({check = false, component} = {}) {

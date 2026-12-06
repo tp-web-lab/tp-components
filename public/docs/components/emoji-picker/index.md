@@ -73,7 +73,9 @@ Use `copy` to preselect the clipboard format; its default value is `emoji`.
 
 The component bundles the official Unicode Emoji 17.0 test data and uses its CLDR ordering. It includes all `fully-qualified` emoji sequences and standalone emoji `component` entries. Under the selected emoji, it displays the Unicode notation, hexadecimal HTML references, decimal HTML references, and a named HTML entity when one exists.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-emoji-picker`. Select **Code** to see or edit the program.
 
@@ -116,7 +118,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

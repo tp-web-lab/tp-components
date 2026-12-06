@@ -117,14 +117,16 @@ To postit a fragment of HTML, simply wrap it in the **`<tp-post-it>`** element.
 &lt;/tp-post-it&gt;
 </code></pre>
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 - `toggle()` folds or opens the note while retaining its content. It emits `tp-post-it-toggle` and moves focus to the pin if the focused content becomes hidden.
 - `moveTo(x, y)` moves the note to viewport coordinates in pixels and attaches its pin to the element underneath it. Invalid coordinates are ignored.
 - `attachTo(element, x, y, initial = false)` attaches the pin to an element, using pixel offsets from that element's top-left corner. The note follows the target when the page scrolls or its layout changes. By default, this changes only the current attachment. Passing `true` as the fourth argument (as in `note.attachTo(target, 20, 30, true)`) also makes this attachment the destination for later calls to `resetPosition()`.
 - `resetPosition()` restores the initial attachment without changing the note's content or folded state.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-post-it`. Select **Code** to see or edit the program.
 
@@ -167,7 +169,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -230,14 +232,14 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-color>`](#/components/color/index.md) : Brand color preset controller scoped to the containing element.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 
+#### See also
+
+- [`<tp-post-it-editor>`](#/components/post-it-editor/index.md) : Create a post-it interactively and save it.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-post-it-editor>`](#/components/post-it-editor/index.md) : Create a post-it interactively and save it.
 <!-- tp-docgen:dependencies:end -->

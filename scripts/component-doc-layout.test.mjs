@@ -9,6 +9,9 @@ test('component introductions contain only the title, TOC, description and marke
   for (const name of documentedComponents()) {
     const page = readFileSync(`public/docs/components/${name}/index.md`, 'utf8');
     assert.match(page, introduction, name);
+    const title = sections(page, 1)[0]?.title;
+    assert.ok(title?.startsWith(`<tp-icon name="${name}" library="components"`), name);
+    assert.match(title, /<\/tp-icon> \S/, name);
   }
 });
 
@@ -21,14 +24,20 @@ test('every component follows the requested layout and reuses its introductory e
     assert.match(page, /<tp-toc position="end" expand-all><\/tp-toc>/, name);
     assert.match(page, new RegExp('The custom `<tp-' + name + '>` element '), name);
     const usage = sections(parts[1].text, 3);
-    assert.equal(usage.at(-1).title, 'Importing', name);
-    const initial = usage.findIndex(s => s.title === 'Initial content');
-    assert.ok(initial === -1 || initial === 0, name);
+    assert.deepEqual(usage.map(s => s.title), [
+      'Initial content', 'Initial configuration', 'Keyboard shortcuts', 'Authoring', 'Programming',
+    ], name);
+    const programming = sections(usage.at(-1).text, 4).map(section => section.title);
+    assert.deepEqual(programming.slice(-2), ['From a programming language', 'Importing'], name);
+    assert.equal(programming.filter(title => title === 'Importing').length, 1, name);
+    for (const section of usage) assert.ok(section.text.trim(), `${name}/${section.title}`);
+    assert.match(parts[0].text, new RegExp(`<tp-component-viewer tag="tp-${name}"`), name);
     const dependencySections = sections(parts[3].text, 3).map(s => s.title);
-    assert.deepEqual(dependencySections, dependencySections.includes('See also') ? ['Internal', 'External', 'See also'] : ['Internal', 'External'], name);
+    assert.deepEqual(dependencySections, ['Internal', 'External'], name);
     assert.ok(parts[3].text.includes(dependencyIntroduction), name);
     assert.ok(parts[2].text.includes(`::: tp-markup-converter { lite src="/docs/components/${name}/examples/examples.html" }`), name);
     const examples = readExamples(name, 'html');
+    assert.deepEqual(examples.slice(0, 2).map(example => example.label), ['Basic usage', 'Javascript API'], name);
     const path = `public/docs/components/${name}/examples/introduction.html`;
     assert.ok(existsSync(path), name);
     assert.equal(readFileSync(path,'utf8').trim(), examples[0].source.trim(), name);

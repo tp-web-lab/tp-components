@@ -82,7 +82,9 @@ For example, the generated code can be:
 <tp-icon name="check" size="3em" color="tomato" scale="1.5" rotate="45deg" flip-h spin></tp-icon>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-icon-picker`. Select **Code** to see or edit the program.
 
@@ -125,7 +127,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

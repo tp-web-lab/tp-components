@@ -73,23 +73,25 @@ Javascript API
 - To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 - To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Output
+### Authoring
+
+#### Output
 
 Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
 
 Execution displays expression values without OCaml toplevel declarations or type prefixes: `square 7;;` displays `49`. Explicit printed messages and errors are preserved. This presentation also applies to executable cells in exported HTML notebooks. The OCaml interpreter and playground retain their typed toplevel output; the playground displays it directly in the output without a separate console.
 
-### Projects and sources
+#### Projects and sources
 
 Set `src` to a project JSON or `.ml` file, or `repository` to a project directory. Projects can contain `/index.html`, an OCaml entry file and a test file. Select the entry with the standard project controls. The viewer additionally accepts inline `<script type="tp/ocaml" filename="main.ml">` content.
 
 Use the native `#use "helpers.ml";;` directive to evaluate a project file in the current session, or `#mod_use "helpers.ml";;` to load it as a module. Project files are registered in the virtual filesystem before execution.
 
-### Tests
+#### Tests
 
 Set the project's `test` path to a `.test.ml` file. Test runs use an isolated session, execute the entry first and then provide `test_equal label expected actual;;` and `test_assert label condition;;`. Passed and failed checks appear in the output; an empty test file is reported as an error. The corresponding question component uses the same runner on submission.
 
-### OCaml execution
+#### OCaml execution
 
 The engine is an OCaml 5.5.2 toplevel compiled with [Js_of_ocaml 6.5.0](https://ocsigen.org/js_of_ocaml/). The runtime and standard library are distributed with tp-components and loaded on demand; a CDN is not required. Sessions are independent, except for cells in the same notebook. When rebundling the library into an application, copy the distributed `runtimes/ocaml` directory into the application’s public assets at the deployment root. Keep its license and source files alongside the runtime.
 
@@ -97,7 +99,7 @@ Expressions display their value and inferred type. `print_endline` and `Printf.p
 
 Browser bindings are available through `Js_of_ocaml`. Use `Tp_dom.document ()` and `Tp_dom.window ()` to access the containing interpreter page or the active project/cell preview. Standard OCaml calls such as `Dom.appendChild` and `Dom_html.addEventListener` work without preprocessing. PPX syntax such as `##` is not enabled. This browser runtime does not install arbitrary opam packages or provide operating-system processes. Run trusted code: browser bindings can modify the page, and a synchronous infinite loop can block it.
 
-### Presentation mode
+#### Presentation mode
 
 Set `mode="default"` for the standard viewer, `mode="lite"` for the compact presentation, or `mode="simple"` for only the source editor and rendered output. Simple mode always shows both panes, hides the viewer toolbar and uses <kbd>Shift</kbd>+<kbd>Enter</kbd> to run the edited source. The panes adapt to the available width.
 
@@ -105,7 +107,9 @@ The historical boolean `lite` attribute remains an alias for `mode="lite"` when 
 
 Programming viewers already use a compact toolbar, so `lite` retains their standard controls. In all three modes, messages and errors appear directly in the output.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-ocaml-viewer`. Select **Code** to see or edit the program.
 
@@ -148,7 +152,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

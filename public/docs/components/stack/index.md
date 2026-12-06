@@ -95,7 +95,9 @@ In Attributes, enable `recursive` to separate the three lines inside the first b
 </tp-stack>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-stack`. Select **Code** to see or edit the program.
 
@@ -138,7 +140,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

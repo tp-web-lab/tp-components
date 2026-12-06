@@ -54,14 +54,15 @@ for (const componentDirectory of readdirSync(componentsRoot)) {
     throw new Error(`No TypeDoc page found for ${manifest.tagname} (${manifest.classname})`);
   }
 
-  const markdown = readFileSync(documentationPath, 'utf8').replace(generatedBlock, '');
+  const original = readFileSync(documentationPath, 'utf8');
+  const markdown = original.replace(generatedBlock, '');
   const apiEnd = '<!-- /tp-docgen:api -->';
   const block = `${startMarker}\n[More details…](/api/classes/${classPage})\n${endMarker}`;
   const next = markdown.includes(apiEnd)
-    ? markdown.replace(apiEnd, `${apiEnd}\n\n${block}`)
+    ? markdown.replace(/<!-- \/tp-docgen:api -->\n*/, `${apiEnd}\n\n${block}\n\n`)
     : markdown.replace('\n### Imports', `\n${block}\n\n### Imports`);
 
-  if (next !== markdown) writeFileSync(documentationPath, next);
+  if (next !== original) writeFileSync(documentationPath, next);
   linked += 1;
 }
 

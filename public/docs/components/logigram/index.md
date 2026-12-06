@@ -101,7 +101,7 @@ Javascript API
 
 The panel heading is always **Logigram**, with the shared game controls grouped on its right. On narrow panels, the controls wrap below the heading. A custom `label` appears below the header as the puzzle title.
 
-### Rules
+#### Rules
 
 Each category contains the same number of distinct items. Every pair of categories has a matrix. The matrices form one triangular grid with shared category and item headers. With three categories, two matrices sit side by side above a third matrix on the left. Mark a cell × when the two items cannot belong together, ✓ when they do, or leave it unknown. Use the clues, one-to-one exclusion, elimination and transitivity to identify every matching pair.
 
@@ -109,11 +109,11 @@ Help → Show all incorrect boxes compares your marks with the authored solution
 
 With `auto-exclude`, marking yes also marks the competing cells in that matrix row and column as no. This does not infer transitive matches in other matrices. Undo reverses the entire move including these exclusions. Clearing a yes does not automatically erase earlier exclusions; use Undo to reverse them.
 
-### Results table
+#### Results table
 
 The Results table below the matching grid has one row for each item in the first category. It fills in associations established by yes marks, one-to-one elimination and transitive deductions from the current grid. Unknown associations remain **—**. The table does not consult the authored solution and does not change your marks. Contradictory marks show a warning instead of inferred results. Undo, Redo and Reset update the table immediately.
 
-### Authoring native lists
+#### Authoring native lists
 
 Inside the component, write one definition list (`dl`) with four terms (`dt`), each followed by its content (`dd`). Sections are identified by name, independently of their order; names are case-insensitive. Each section must appear exactly once.
 
@@ -190,15 +190,17 @@ Solution
 
 The same list structure works in HTML, AsciiDoc and reStructuredText. `src` loads a Markdown file containing the definition list with these four sections, without a surrounding `tp-logigram` directive. It overrides inline content; removing it restores the original inline puzzle. A changed source starts a fresh game. Labels and clues are displayed as text.
 
-### Programming notes
-
-`value` returns a copy of the cell states (0 unknown, -1 no, 1 yes), grouped by category pair, then row and column. `reset()`, `undo()` and `redo()` modify the grid; `check()` returns `{ correct, total, errors, complete }`, or null when disabled or not ready. Errors are cell indexes. `tp-logigram-change` carries `{ value }`; `tp-logigram-check` carries the check result. Both events bubble. Disconnecting and reconnecting preserves the loaded game.
-
-### References
+#### References
 
 Game principles: [integrammes.fr — help](https://integrammes.fr/?action=aide). The demonstration puzzles above are original examples.
 
-### From a programming language
+### Programming
+
+#### Programming notes
+
+`value` returns a copy of the cell states (0 unknown, -1 no, 1 yes), grouped by category pair, then row and column. `reset()`, `undo()` and `redo()` modify the grid; `check()` returns `{ correct, total, errors, complete }`, or null when disabled or not ready. Errors are cell indexes. `tp-logigram-change` carries `{ value }`; `tp-logigram-check` carries the check result. Both events bubble. Disconnecting and reconnecting preserves the loaded game.
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-logigram`. Select **Code** to see or edit the program.
 
@@ -241,7 +243,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

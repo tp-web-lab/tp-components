@@ -61,10 +61,6 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Configuration
-
-The timer starts with the theme’s green `success` background. As time elapses, the red `danger` color fills it from left to right while the green portion shrinks. At zero, the background is fully red. Stop or reset restores green; the numerical countdown remains visible throughout. This also applies to timers embedded in questions and exercises.
-
 ### Authoring
 
 By default, the countdown starts when connected. Add `manual` to wait for the Start timer button or the public `start()` method. `reset()` stops the countdown and restores the configured duration.
@@ -77,7 +73,13 @@ Use `<tp-timer>` as shown below.
 <tp-timer></tp-timer>
 ```
 
-### From a programming language
+#### Configuration
+
+The timer starts with the theme’s green `success` background. As time elapses, the red `danger` color fills it from left to right while the green portion shrinks. At zero, the background is fully red. Stop or reset restores green; the numerical countdown remains visible throughout. This also applies to timers embedded in questions and exercises.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-timer`. Select **Code** to see or edit the program.
 
@@ -120,7 +122,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

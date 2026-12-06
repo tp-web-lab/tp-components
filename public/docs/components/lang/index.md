@@ -78,7 +78,7 @@ The controller behaves like an icon button. Use `variant`, `size`, and
 <tp-lang langs="en,fr" disabled></tp-lang>
 ```
 
-### Fixed documentation repository
+#### Fixed documentation repository
 
 ```html
 <tp-lang langs="en,fr" repository="/docs"></tp-lang>
@@ -94,7 +94,7 @@ With `repository="/docs"` and `langs="en,fr"`:
 
 The component updates the `repository` attribute of the nearest `<tp-markup-multi-pages>`. If it is not inside one, it updates the first compatible multi-page documentation component found in the document.
 
-### Language modes
+#### Language modes
 
 The dropdown always exposes `auto` before the explicit languages. `auto` uses the browser language from `navigator.language`.
 
@@ -105,7 +105,7 @@ The dropdown always exposes `auto` before the explicit languages. `auto` uses th
 
 For example, with `langs="en,fr,es"` and `navigator.language` set to `fr-FR`, `auto` resolves to `fr`.
 
-### Inferred repository
+#### Inferred repository
 
 When `repository` is omitted, the base path is inferred from the directory that contains the current `index.html`.
 
@@ -116,7 +116,7 @@ When `repository` is omitted, the base path is inferred from the directory that 
 
 For a page served at `/guide/index.html`, French documentation is resolved as `/guide/fr`.
 
-### Directory layout
+#### Directory layout
 
 For `langs="en,fr"` and a default English documentation, a typical layout is:
 
@@ -138,7 +138,7 @@ docs/
 
 The translated tree should keep the same relative paths as the default documentation.
 
-### Current page
+#### Current page
 
 When `<tp-markup-multi-pages>` navigation uses hash URLs such as `#/components/callout/index.md`, changing the language keeps the current document path and only changes the repository.
 
@@ -147,7 +147,9 @@ When `<tp-markup-multi-pages>` navigation uses hash URLs such as `#/components/c
 /docs/fr + #/components/callout/index.md
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-lang`. Select **Code** to see or edit the program.
 
@@ -190,7 +192,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -84,7 +84,11 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Mathematics
+### Authoring
+
+TeX and AsciiMath formulas use MathJax 4 with SVG output, matching the AsciiDoc and reStructuredText components. The math runtime is loaded on demand and reused on the same page.
+
+#### Mathematics
 
 AsciiMath
 : Inline equation: :asciimath:`x=(-b +- sqrt(b^2 – 4ac))/(2a)`
@@ -108,17 +112,13 @@ Latex
   \end{eqnarray}
   ```
 
-### Authoring
-
-TeX and AsciiMath formulas use MathJax 4 with SVG output, matching the AsciiDoc and reStructuredText components. The math runtime is loaded on demand and reused on the same page.
-
-### Extensions to markdown-it
+#### Extensions to markdown-it
 
 `tp-markdown` uses markdown-it with additional plugins, TP syntax extensions and browser renderers. The syntax below is not part of unextended markdown-it or portable CommonMark. Ordinary headings, paragraphs, links and lists retain Markdown syntax.
 
 The default plugins add heading anchors, definition lists, attribute blocks and extended tables (including multiline cells, row spans and headerless tables). TP extensions also provide component containers, tabs, examples, references, section numbering, tables of contents, layout helpers and syntax highlighting. These features are configured by the adapter rather than by the document author installing markdown-it plugins.
 
-### Components and attributes
+#### Components and attributes
 
 Use a colon fence to create a component whose body is parsed as Markdown:
 
@@ -147,7 +147,7 @@ Choose :tp-icon:{name="check"} to confirm.
 
 The same extension accepts standard HTML elements and third-party custom elements. It creates their markup; load custom-element definitions through the autoloader or explicit imports. Use an inline-capable component inside a paragraph.
 
-### Literal source and raw HTML
+#### Literal source and raw HTML
 
 A `script` container preserves its body without Markdown conversion. Use it to pass another language to a component, or JavaScript with `type="module"`:
 
@@ -163,7 +163,7 @@ The block forms of `style`, `textarea` and `template` also preserve literal cont
 
 A code fence labelled `raw html` or `raw-html` inserts HTML instead of displaying source. An ordinary `html` code fence still displays code. Prefer native component containers when the body should be parsed as Markdown. Literal script preservation and script execution are separate: the receiving viewer's `allow-script` setting controls executable examples.
 
-### Front matter and optional extensions
+#### Front matter and optional extensions
 
 A YAML front matter block at the beginning of the document supplies metadata, expression variables and optional extension names. For example:
 
@@ -178,7 +178,7 @@ An inline formula: :latexmath:`E = mc^2`.
 
 Optional extensions include mathematical notation, diagrams, music, maps, handwriting, slides, speech and typewriting. Their parsing and browser runtimes are additional TP features; a generic markdown-it renderer will not reproduce them. The component runs the associated browser renderers after conversion. YAML front matter is configuration and is not displayed as document text.
 
-### Included documents and tabs
+#### Included documents and tabs
 
 `::include{chapter.md}` includes a source file. In `tp-markdown`, relative include URLs resolve from the containing source document; nested includes are supported with a depth limit. The files must be available through browser requests.
 
@@ -196,7 +196,7 @@ Second
 
 Includes, interactive tabs and document navigation require the TP rendering environment. The standalone component does not add the navigation shell of [`tp-markdown-multi-pages`](#/components/markdown-multi-pages/index.md).
 
-### Included documents in another markup language
+#### Included documents in another markup language
 
 The component resolves simple standalone inclusion directives before parsing. It detects the included file's language from its extension and converts its content to the containing language. This also works without a viewer or converter.
 
@@ -208,7 +208,9 @@ Relative paths are resolved against the document loaded with `src`, or the compo
 
 See the [programmatic conversion API](../markup-converter/index.md#javascript-api) for `convert(code, from, to)` and `convertFile(filename, from, to)`.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-markdown`. Select **Code** to see or edit the program.
 
@@ -251,7 +253,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -127,7 +127,9 @@ Use `previous()`, `next()` or `goTo(index)` to select an image from JavaScript. 
 
 Use [tp-slider](#/components/slider/index.md) for a freely scrolling strip of arbitrary content; use `tp-carousel` for an image gallery with one image per view and navigation controls.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-carousel`. Select **Code** to see or edit the program.
 
@@ -170,7 +172,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -228,14 +230,14 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-slider>`](#/components/slider/index.md) : Arranges content in a horizontally or vertically scrollable strip.
 
+#### See also
+
+- [`<tp-slider>`](#/components/slider/index.md) : Provides the scrollable strip used by the carousel.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-slider>`](#/components/slider/index.md) : Provides the scrollable strip used by the carousel.
 <!-- tp-docgen:dependencies:end -->

@@ -76,7 +76,9 @@ Use `<tp-dialog>` as shown below.
 <tp-dialog></tp-dialog>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-dialog`. Select **Code** to see or edit the program.
 
@@ -119,7 +121,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

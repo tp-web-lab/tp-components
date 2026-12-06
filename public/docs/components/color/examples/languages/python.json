@@ -10,7 +10,7 @@
     {
       "path": "/main.py",
       "language": "python",
-      "content": "from js import document\n\nmarkup = '''<section>\n      <tp-color></tp-color>\n      <p>The selected brand color is scoped to this section.</p>\n      <code>Inline code uses the selected brand colour.</code>\n    </section>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+      "content": "from js import document\n\nmarkup = '''<p>Before the <code>tp-box</code>.</p>\n<tp-box>\n  <tp-color></tp-color>\n  <p>The selected brand color is scoped to this <code>tp-box</code>.</p>\n  <code>Inline code uses the selected brand colour.</code>\n</tp-box>\n<p>After the <code>tp-box</code>.</p>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
     }
   ]
 }

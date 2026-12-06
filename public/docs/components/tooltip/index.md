@@ -87,13 +87,15 @@ Use `<tp-tooltip>` as shown below.
 <tp-tooltip></tp-tooltip>
 ```
 
-### Pointer and keyboard interaction
+#### Pointer and keyboard interaction
 
 Move the pointer from the anchor into the tooltip to follow links, select text or scroll its content. A short closing delay lets the pointer cross the gap. The tooltip stays open while the pointer or keyboard focus remains in either the anchor or the tooltip, and closes after both leave. Press <kbd>Escape</kbd> to close it immediately.
 
 For long content, constrain its height and enable scrolling on the content container, for example `max-height: 20rem; overflow: auto`. Keep links keyboard accessible and place the tooltip after its anchor in document order.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-tooltip`. Select **Code** to see or edit the program.
 
@@ -136,7 +138,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

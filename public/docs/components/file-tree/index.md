@@ -71,7 +71,9 @@ Use `<tp-file-tree>` as shown below.
 <tp-file-tree></tp-file-tree>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-file-tree`. Select **Code** to see or edit the program.
 
@@ -114,7 +116,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

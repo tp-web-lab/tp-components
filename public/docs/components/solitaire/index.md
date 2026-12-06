@@ -65,11 +65,13 @@ Choose `deck-size="32"` or `deck-size="52"`. The default is 52. Choose the bundl
 <tp-solitaire deck-size="52" back="blue"></tp-solitaire>
 ```
 
-### History
+#### History
 
 Undo and Redo restore complete card positions, including stock recycling, face-up cards and foundations. Reset deals a new game and clears the recorded continuation.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-solitaire`. Select **Code** to see or edit the program.
 
@@ -112,7 +114,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

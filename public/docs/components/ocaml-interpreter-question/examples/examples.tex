@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpOcamlInterpreterQuestion[query=double 3;;,open,src=/docs/components/ocaml-interpreter-question/examples/double.ml]{
+\wcTpOcamlInterpreterQuestion[query={double 3;;},open,src=/docs/components/ocaml-interpreter-question/examples/double.ml]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -75,7 +75,7 @@ document.body.append(example);
 % !tp-example Passing solution
 \documentclass{article}
 \begin{document}
-\wcTpOcamlInterpreterQuestion[query=double 3;;,open,src=/docs/components/ocaml-interpreter-question/examples/double-solved.ml,test=/docs/components/ocaml-interpreter-question/examples/double.test.ml]{
+\wcTpOcamlInterpreterQuestion[query={double 3;;},open,src=/docs/components/ocaml-interpreter-question/examples/double-solved.ml,test=/docs/components/ocaml-interpreter-question/examples/double.test.ml]{
   \begin{description}
     \item[{Title}] Double a number
     \item[{Prompt}] Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.
@@ -87,7 +87,7 @@ document.body.append(example);
 % !tp-example Explicit Feedback file
 \documentclass{article}
 \begin{document}
-\wcTpOcamlInterpreterQuestion[query=double 3;;,open]{
+\wcTpOcamlInterpreterQuestion[query={double 3;;},open]{
   \wcScript[type=tp/ocaml]|
     let double x = x + 1;;
   |

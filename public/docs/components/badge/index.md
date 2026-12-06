@@ -75,7 +75,9 @@ This component has no dedicated keyboard shortcuts.
 
 Use `<tp-badge>` for short metadata, statuses, counters, or labels that should stay visually compact.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-badge`. Select **Code** to see or edit the program.
 
@@ -118,7 +120,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

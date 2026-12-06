@@ -74,7 +74,9 @@ Javascript API
 
 - To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Presentation mode
+### Authoring
+
+#### Presentation mode
 
 The source editor, rendered output and generated HTML use the shared markup viewer controls. Each document is converted independently.
 
@@ -86,7 +88,9 @@ The historical boolean `lite` attribute remains an alias for `mode="lite"` when 
 
 Lite and simple modes display one example and its rendered output, without generated-HTML or structure controls.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-latex-viewer`. Select **Code** to see or edit the program.
 
@@ -129,7 +133,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -218,6 +222,11 @@ All tp-components and external tools used by this component are loaded automatic
 | [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
+#### See also
+
+- [`<tp-latex>`](#/components/latex/index.md) : Render LaTeX directly in a page.
+- [`<tp-latex-playground>`](#/components/latex-playground/index.md) : Edit file-based LaTeX projects with a console.
+
 ### External
 
 <!--
@@ -231,9 +240,4 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [highlight.js](https://highlightjs.org/) : Source-code syntax highlighting.
 - [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
-
-### See also
-
-- [`<tp-latex>`](#/components/latex/index.md) : Render LaTeX directly in a page.
-- [`<tp-latex-playground>`](#/components/latex-playground/index.md) : Edit file-based LaTeX projects with a console.
 <!-- tp-docgen:dependencies:end -->

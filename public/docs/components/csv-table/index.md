@@ -93,11 +93,13 @@ Supply CSV with `src`, an inert `tp/csv-table`, `tp/csv` or `tp/txt` script, or 
 
 Add the boolean `heading` attribute to use the first row as column headings (`th scope="col"` in `thead`). Without it, all rows contain data cells. Boolean attributes are true when present and false when absent. Missing cells in shorter rows are padded with empty cells. Both components reuse the library’s native table styles.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 Change `heading` to update the header row. Changing `src` or `separator` renders the preserved source again. Updates are asynchronous; obsolete requests are cancelled.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-csv-table`. Select **Code** to see or edit the program.
 
@@ -140,7 +142,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

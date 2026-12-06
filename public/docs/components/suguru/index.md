@@ -119,7 +119,9 @@ Mod means <kbd>Ctrl</kbd> on Windows and Linux or <kbd>Cmd</kbd> on macOS.
 - To add or remove a candidate in an empty cell, switch to **Note** and press its digit again to toggle it.
 - To clear the answer in Game mode or the candidates in Note mode, press <kbd>Backspace</kbd>/<kbd>Delete</kbd>.
 
-### Defining a puzzle
+### Authoring
+
+#### Defining a puzzle
 
 Suguru (also called Tectonic or Kemaru) uses two ordered lists. In the first, each item is a complete row of the solution. Append `!` to a given digit. All other digits start hidden. All rows must have the same number of cells.
 
@@ -129,7 +131,9 @@ Regions sharing an edge have different background colours. A bold digit is a fix
 
 Regions must partition the rectangle into edge-connected groups of one to five cells. A region of size *n* contains each digit from 1 through *n* once. Equal digits may never touch, including diagonally across region boundaries.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-suguru`. Select **Code** to see or edit the program.
 
@@ -172,7 +176,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

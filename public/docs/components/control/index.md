@@ -80,7 +80,9 @@ Set `langs` and `repository` to configure the embedded language controller. `lan
 
 Listen to `tp-control-change` for reader selections; `event.detail` contains the comma-separated `value` and the `controllers` array. Updating `value` from JavaScript also updates the toolbar and menu.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-control`. Select **Code** to see or edit the program.
 
@@ -123,7 +125,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

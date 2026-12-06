@@ -71,7 +71,9 @@ Javascript API
 
 This component has no dedicated keyboard shortcuts.
 
-### Styling and saving
+### Authoring
+
+#### Styling and saving
 
 The introductory stamp spans the full width of its target and follows the center of the Lorem ipsum text as the page scrolls or the text changes size. With `for`, a percentage stamp width is relative to the target. The underlying text and links remain interactive. A stamp with an unresolved target stays hidden until that element appears. Omit `for` to display the stamp inline.
 
@@ -79,7 +81,9 @@ Set `--tp-draft-width: 100%` to fit the stamp to the available width, preserving
 
 Give the stamp an ID and point a `tp-save-image` control at it with `anchor="#stamp"`. The **Full-width stamp and export** example saves the transparent drawing as SVG, PNG or WebP. JavaScript callers can obtain the standalone SVG string with `exportSvg()`.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-draft`. Select **Code** to see or edit the program.
 
@@ -122,7 +126,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
@@ -170,14 +174,14 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 
+#### See also
+
+- [`<tp-save-image>`](#/components/save-image/index.md) : Saves the stamp in SVG, PNG or WebP format.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-save-image>`](#/components/save-image/index.md) : Saves the stamp in SVG, PNG or WebP format.
 <!-- tp-docgen:dependencies:end -->

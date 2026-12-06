@@ -131,6 +131,8 @@
       - [Markup converter](components/markup-converter/index.md)
       - [RestructuredText](components/restructuredtext/index.md)
     - [Medias](components/medias.md)
+      - [ABC music](components/abc-music/index.md)
+      - [ABC music viewer](components/abc-music-viewer/index.md)
       - [Audio playlist](components/audio-playlist/index.md)
       - [Audio recorder](components/audio-recorder/index.md)
       - [Carousel](components/carousel/index.md)

@@ -98,7 +98,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 - To expand or collapse the panel, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the summary.
 
-### Sources and speech settings
+### Authoring
+
+#### Sources and speech settings
 
 Supply a `script` of type `tp/txt`, or a text file through `src`. Relative files resolve from the slide's source context. All attributes of `tp-text-to-speech` are inherited, including `lang`, `voice`, `rate`, `pitch`, `volume`, `show-text`, `lite`, `autoplay` and every pause setting. Its methods and `tp-text-to-speech-*` events retain their names. Set `legend` to name the disclosure and speech controls. The title appears only in the summary; the speech fieldset retains a visually hidden legend for assistive technology. The disclosure otherwise reads “Notes”.
 
@@ -108,7 +110,7 @@ Supply a `script` of type `tp/txt`, or a text file through `src`. Relative files
 --
 ```
 
-### Presentation placement
+#### Presentation placement
 
 Inside any `tp-*-multi-slides`, notes dock above the mode menu. Mark that menu with `data-slide-mode-menu`; its measured top edge determines the notes' position even when links wrap or the viewport changes. Without a marked mode menu, notes dock above the slide navigation. Outside a presentation, notes stay in the document flow.
 
@@ -119,7 +121,9 @@ Inside any `tp-*-multi-slides`, notes dock above the mode menu. Mark that menu w
 
 The component identifies itself as the slide's notes automatically: no `data-slide-notes` or `details` wrapper is required. In `auto="notes"`, `[trigger=clic]` advances the presentation. Interacting with notes does not advance slides; leaving a slide stops its speech. Keep one note per slide. For several presentations on a page, give each presentation and its menu their own shared container.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-slide-note`. Select **Code** to see or edit the program.
 
@@ -162,7 +166,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

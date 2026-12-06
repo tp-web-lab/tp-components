@@ -88,7 +88,21 @@ Javascript API
 
 - To start a click-triggered animation when its target is not a native control, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
-### Choosing an animation
+### Authoring
+
+The animate.css stylesheet is loaded automatically with the component, including when importing it individually.
+
+Add `autoplay` to start the entrance on load while retaining another trigger: `trigger="click" autoplay` starts automatically and lets readers click to replay.
+
+Choose an animate.css name with `in` or `out`, then select a `load`, `click`, `hover`, `manual`, or `intersection` trigger.
+
+```html
+<tp-animation in="fadeIn" trigger="load" duration="800ms">
+  <tp-box>Animated content</tp-box>
+</tp-animation>
+```
+
+#### Choosing an animation
 
 `tp-animation` uses [Animate.css](https://animate.style/). Visit its **interactive animation catalogue** to preview effects and choose their names. The stylesheet is included automatically with the component.
 
@@ -107,21 +121,9 @@ Pass the name directly, for example `in="bounceInLeft"` or `out="fadeOutRight"`,
 
 Set `duration="1200ms"` to control the duration, `delay="300ms"` for a delayed start, and `iterations="3"` to repeat an effect. `trigger="click"` and `trigger="hover"` make demonstrations easy to replay; `trigger="manual"` lets separate controls invoke `playIn()`, `playOut()` and `cancel()`. `pause()` freezes the current animation; `resume()` continues from the same playback time. Unlike `play()` or `restart()`, `resume()` does not start over. Setting `paused` and then removing it has the same pause/resume effect. Reduced-motion preferences display the final state immediately.
 
-### Authoring
+### Programming
 
-The animate.css stylesheet is loaded automatically with the component, including when importing it individually.
-
-Add `autoplay` to start the entrance on load while retaining another trigger: `trigger="click" autoplay` starts automatically and lets readers click to replay.
-
-Choose an animate.css name with `in` or `out`, then select a `load`, `click`, `hover`, `manual`, or `intersection` trigger.
-
-```html
-<tp-animation in="fadeIn" trigger="load" duration="800ms">
-  <tp-box>Animated content</tp-box>
-</tp-animation>
-```
-
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-animation`. Select **Code** to see or edit the program.
 
@@ -164,7 +166,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

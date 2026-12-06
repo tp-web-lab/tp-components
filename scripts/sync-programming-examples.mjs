@@ -6,7 +6,7 @@ import { namedExamples, viewerSource } from './component-basic-examples.mjs';
 const docs = resolve(import.meta.dirname, '../public/docs/components');
 const write = process.argv.includes('--write');
 const read = path => readFileSync(path, 'utf8');
-const heading = '### From a programming language';
+const heading = '#### From a programming language';
 const languages = { JavaScript: 'js', OCaml: 'ml', Prolog: 'pl', Python: 'py', Scheme: 'scm', TypeScript: 'ts' };
 const tabs = ['::::: tp-tabs', ...Object.keys(languages).map(name => {
   const language = name.toLowerCase();
@@ -87,7 +87,7 @@ for (const name of readdirSync(docs)) {
   if (!existsSync(examples)) continue;
   const page = join(folder, 'index.md');
   const source = read(page);
-  if (!source.includes('\n### Importing\n')) throw Error('Missing Importing section: ' + name);
+  if (!source.includes('\n#### Importing\n')) throw Error('Missing Importing section: ' + name);
   pages++;
   // These two authored examples demonstrate each game's dedicated grid input.
   if (name === 'sudoku' || name === 'yakazu') continue;
@@ -95,7 +95,7 @@ for (const name of readdirSync(docs)) {
   if (!basic?.source) throw Error('Missing Basic usage: ' + name);
   const section = `${heading}\n\nEach program displays the **Basic usage** example for \`tp-${name}\`. Select **Code** to see or edit the program.\n\n${tabs}\n\n`;
   const start = source.indexOf(heading + '\n');
-  const end = source.indexOf('### Importing\n');
+  const end = source.indexOf('#### Importing\n');
   sync(page, source.slice(0, start < 0 ? end : start).trimEnd() + '\n\n' + section + source.slice(end));
   for (const [label, ext] of Object.entries(languages)) {
     const language = label.toLowerCase();

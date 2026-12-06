@@ -87,7 +87,7 @@ The `src` attribute accepts either a JSON project or a single sql source file (`
 
 Source contents are preserved. URL query parameters do not affect extension detection. Dependencies and companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files produce a console error. Existing JSON sources, including extensionless URLs, remain supported.
 
-### Query tests
+#### Query tests
 
 Set the project's `test` path to a JSON file, for example `/query.test.json`. Without an explicit path, files ending in `.test.json`, `.tests.json` or `.spec.json` are detected. Use **Test** or the inherited `test()` method to run the suite.
 
@@ -131,7 +131,9 @@ Each case uses a new database. SQL projects replay the selected setup script for
 
 The shared results table displays suite, test, status and details, including expected and actual results on mismatch. Expand **Engine output** for the complete test log. An empty suite, malformed expectations, missing files and unexpected errors fail the suite. Numeric comparisons use sql.js JavaScript numbers without tolerance; use a SQL text cast when exact representation of large integers is required.
 
-### Programmatic toolbar actions
+### Programming
+
+#### Programmatic toolbar actions
 
 Toolbar and menu actions are also available as named methods. The API tab includes methods inherited from the shared playground.
 
@@ -151,7 +153,7 @@ File choosers may require a user gesture. Await asynchronous methods to wait for
 
 Use `resetActiveDatabase()` for **DB > Reset DB**.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-sql-playground`. Select **Code** to see or edit the program.
 
@@ -194,7 +196,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

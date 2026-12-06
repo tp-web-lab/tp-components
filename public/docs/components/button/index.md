@@ -91,7 +91,9 @@ Without `href`, the component creates a native button. With `href`, it creates a
 <tp-button href="#programming">Read the API</tp-button>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-button`. Select **Code** to see or edit the program.
 
@@ -134,7 +136,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

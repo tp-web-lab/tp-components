@@ -123,7 +123,7 @@ A nonempty `src` takes precedence over an internal script. The script uses the i
 
 `iterations`, `angle` and `step` optionally override the definition; leaving them empty retains its values. `interval` is the delay in milliseconds between iterations, not the drawing speed of individual segments. The initial view shows the final iteration, without autoplay; Reset shows the axiom. Attribute changes pause playback and reload the definition. The responsive SVG fits the available width.
 
-### Definition language
+#### Definition language
 
 | Directive | Meaning | Default when omitted |
 | --- | --- | --- |
@@ -141,11 +141,13 @@ A nonempty `src` takes precedence over an internal script. The script uses the i
 
 To keep interactive rendering bounded, the component accepts at most 20,000 source characters, 256 characters per rule replacement, and 12 iterations. The shared engine additionally rejects expansions exceeding 200,000 characters. Complex combinations may reach this limit before iteration 12. Provide a descriptive `label` and nearby explanatory text for meaningful fractals.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 Use `step()`, `play()`, `pause()` and `reset()` to control progression. `exportSvg()` returns the current SVG, or an empty string before rendering or after an error. Listen for `tp-lsystem-rendered` to read `detail.iteration` and `detail.iterations`. Source requests and timers are cancelled when the component disconnects; reconnection restores the author definition.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-lsystem`. Select **Code** to see or edit the program.
 
@@ -188,7 +190,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

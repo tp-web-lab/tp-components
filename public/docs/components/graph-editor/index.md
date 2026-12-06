@@ -88,16 +88,6 @@ Javascript API
 - To move the selected nodes down by 1 drawing unit, press <kbd>ArrowDown</kbd>.
 - To move the selected nodes down by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
 
-### Empty editor
-
-Add `grid` to display a dotted grid and snap node positions to it. `grid-size` is expressed in graph units.
-
-```html
-<tp-graph-editor grid grid-size="20"></tp-graph-editor>
-```
-
-The generic palette contains circular nodes and four link modes: no arrow, a forward arrow, a backward arrow, or arrows at both endpoints. `backward` reverses the visible arrow without exchanging `source` and `target`. Select a link mode before dragging from a node port. Parallel links are automatically rendered as separate Bézier curves. A link whose source and target are the same node is rendered as two circular arcs through an external apex, so the loop stays outside the node. Its endpoints always use two distinct ports, and additional self-links use progressively larger radii. Older self-links without ports are normalized automatically.
-
 ### Authoring
 
 The editor deliberately separates four concerns:
@@ -109,7 +99,19 @@ The editor deliberately separates four concerns:
 
 This separation allows the same editor to support Petri nets, logic circuits, query trees, geometric optics diagrams, state machines, and other domains without putting their semantics into the core component.
 
-### From a programming language
+#### Empty editor
+
+Add `grid` to display a dotted grid and snap node positions to it. `grid-size` is expressed in graph units.
+
+```html
+<tp-graph-editor grid grid-size="20"></tp-graph-editor>
+```
+
+The generic palette contains circular nodes and four link modes: no arrow, a forward arrow, a backward arrow, or arrows at both endpoints. `backward` reverses the visible arrow without exchanging `source` and `target`. Select a link mode before dragging from a node port. Parallel links are automatically rendered as separate Bézier curves. A link whose source and target are the same node is rendered as two circular arcs through an external apex, so the loop stays outside the node. Its endpoints always use two distinct ports, and additional self-links use progressively larger radii. Older self-links without ports are normalized automatically.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-graph-editor`. Select **Code** to see or edit the program.
 
@@ -152,7 +154,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

@@ -186,6 +186,10 @@
       "summary": "Shared base class for tp-* components."
     },
     {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
       "name": "tp-chronometer",
       "summary": "Chronometer component with play, pause and stop controls."
     },

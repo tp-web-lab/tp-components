@@ -85,12 +85,6 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 This component has no dedicated keyboard shortcuts.
 
-### Rendering engine
-
-Pele is the default renderer. Use `engine="mermaid"` to load Mermaid on demand, or `engine="pele"` to select Pele explicitly. Changing the attribute redraws the same source. Missing, empty or unsupported values use Pele and do not load Mermaid.
-
-Pele keeps Mermaid syntax but uses its own layout and CSS theme variables. Pele does not render arbitrary HTML labels or JavaScript callbacks; this component disables Pele links and images. Math labels require a typesetter and currently remain TeX source with Pele.
-
 ### Authoring
 
 ::: tp-tabs
@@ -118,7 +112,15 @@ external file
 
 Relative URLs are resolved from the containing documentation source, including documents loaded through `tp-include`, `tp-markup-single-page`, or `tp-markup-multi-pages`.
 
-### From a programming language
+#### Rendering engine
+
+Pele is the default renderer. Use `engine="mermaid"` to load Mermaid on demand, or `engine="pele"` to select Pele explicitly. Changing the attribute redraws the same source. Missing, empty or unsupported values use Pele and do not load Mermaid.
+
+Pele keeps Mermaid syntax but uses its own layout and CSS theme variables. Pele does not render arbitrary HTML labels or JavaScript callbacks; this component disables Pele links and images. Math labels require a typesetter and currently remain TeX source with Pele.
+
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-diagram`. Select **Code** to see or edit the program.
 
@@ -161,7 +163,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

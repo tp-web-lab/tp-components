@@ -219,7 +219,8 @@
     "docs:check-user-interactions": "node --test scripts/component-user-interactions.test.mjs",
     "docs:search": "node scripts/generate-document-search.mjs",
     "dev": "pnpm docs:sync-sidebar && pnpm docs:search && pnpm docs:api:dev && pnpm examples:manifest && vite dev --force",
-    "build": "pnpm docs:sync-sidebar && pnpm docs:search && pnpm viewer:sync-controls && pnpm docs:api && tsc --noEmit && pnpm docs:sync-cover && vite build && pnpm build:types && pnpm build:renderers",
+    "dev:api": "pnpm docs:api:dev && vite dev --open /api/index.html",
+    "build": "pnpm docs:sync-sidebar && pnpm docs:search && pnpm viewer:sync-controls && pnpm docs:sync-cover && pnpm docs:api && tsc --noEmit && vite build && pnpm build:types && pnpm build:renderers",
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser:icon-buttons": "node scripts/check-icon-button-geometry-browser.mjs",
@@ -355,6 +356,7 @@
   "author": "",
   "license": "EUPL-1.2",
   "dependencies": {
+    "abcjs": "^6.6.4",
     "@codemirror/autocomplete": "^6.20.3",
     "@codemirror/commands": "^6.10.4",
     "@codemirror/lang-css": "^6.3.1",

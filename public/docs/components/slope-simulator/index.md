@@ -76,7 +76,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To move the point right, press <kbd>ArrowRight</kbd> on the point.
 - To toggle the code editor toolbar, press <kbd>F1</kbd> in Profile code.
 
-### Effort and profiles
+### Authoring
+
+#### Effort and profiles
 
 The straight line uses equal horizontal and vertical scales: a 20% gradient rises 20 units per 100 horizontal units. Stage elevation is fitted vertically for readability, including long routes with small elevation-to-distance ratios; the displayed scale is stated above the stage. Effort always uses the underlying gradient. The profiles are illustrative, not actual Tour de France routes.
 
@@ -88,7 +90,7 @@ The internal slope control uses the library's `<tp-numberfield range clearable>`
 
 The Grid icon beside Cycling stage toggles distance (km) and height (m) axes. The grid starts hidden, retains its visibility when switching profiles, and recalculates its graduations after loading or editing a profile. Elevations use the original absolute values, including negative values; distances retain the source’s starting distance. Showing the grid does not change movement effort.
 
-### Editing a stage
+#### Editing a stage
 
 Expand **Profile code** below Cycling stage to reveal the point-unit and ±20% slope-limit legend, action buttons and JSON editor. The editor shows the selected profile, using `[distance in kilometres, altitude in metres]` points. With one profile, Play applies changes to the selected profile only. With multiple profiles, Play replaces the collection, selects the first profile and shows the profile selector. Refresh restores both its code and curve from the most recent initial load, `src` load or `setProfiles()` call. Other profiles are retained. Drafts survive profile switching; loading a new collection replaces all drafts and reset baselines. The editor grows and shrinks with its content.
 
@@ -96,13 +98,13 @@ The editor accepts the same `{ "profiles": [...] }` structure as external source
 
 The file menu follows Construction source: Load accepts the same profile-collection JSON as `src`, and establishes a new reset baseline. Save and Save as export the current editor text, including unapplied or invalid drafts; they do not apply it. Save destinations are remembered separately for each selected profile and cleared when loading another collection. F1, or the F1 icon button, toggles the code editor toolbar.
 
-### Base speed
+#### Base speed
 
 Set `speed-base="25"` on the component to use a fictional flat-ground speed of 25 km/h. Changes apply immediately to both badges and their explanatory notes. The value must be a finite positive number in km/h.
 
 The JSON document can provide an optional top-level numeric field: `{"speed-base": 25, "profiles": [...]}`. This works with `src`, inline JSON, `setProfiles()`, Load and the profile editor. A valid component attribute takes precedence; otherwise the selected profile’s document value is used, falling back to 30. Removing the attribute restores that fallback. An empty or invalid attribute is ignored; an invalid JSON value rejects the document without changing the current profiles. The editor preserves the field on save and restores its original value with Refresh. Applying a single edited profile changes its base speed; applying a collection assigns its base speed to every profile.
 
-### Profile format
+#### Profile format
 
 Provide a JSON object with a nonempty `profiles` array. Each profile has a unique nonempty `id`, a nonempty `name` and at least two `points`. A point is `[distance in kilometres, altitude in metres]`. Distances must increase strictly; all values must be finite numbers. The first distance need not be zero, and negative elevations are allowed.
 
@@ -120,7 +122,7 @@ Provide a JSON object with a nonempty `profiles` array. Each profile has a uniqu
 
 Every segment must satisfy `abs(slope) <= 20%`, with `slope = (altitude2 - altitude1) / (distance2 - distance1) / 10`. Exactly +20% and −20% are accepted (only floating-point roundoff is tolerated). One invalid segment rejects the entire document, without clipping the slope or partially replacing profiles. Errors identify the profile and segment, numbered from 1.
 
-### Loading profiles
+#### Loading profiles
 
 Load a file:
 
@@ -140,7 +142,7 @@ Or declare inert inline JSON:
 
 `src` takes precedence over the inline script. Changing `src` reloads the source; removing it restores inline profiles, or the defaults when there is no inline source. Inline data is captured at initialization, including parser-delayed insertion; use `setProfiles()` for subsequent updates. Supplied profiles replace the defaults and successful loading selects the first profile, resetting the stage point to 10%. The straight-slope control and point are unchanged.
 
-### Updating profiles and handling errors
+#### Updating profiles and handling errors
 
 ```js
 const simulator = document.querySelector("tp-slope-simulator");
@@ -154,7 +156,9 @@ const accepted = simulator.setProfiles({
 
 `setProfiles(data)` accepts an object or JSON string and returns a boolean. A valid call cancels pending loads and takes effect immediately; a later `src` change resumes declarative loading. The exported types `TpSlopeProfile` and `TpSlopeProfiles` describe the input. Network, JSON and validation errors display a warning and emit `tp-slope-simulator-error` with `{message}`, preserving the last valid profiles and position. An initial failure retains the defaults. Stale responses and loads cancelled on disconnection cannot replace the current data.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-slope-simulator`. Select **Code** to see or edit the program.
 
@@ -197,7 +201,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

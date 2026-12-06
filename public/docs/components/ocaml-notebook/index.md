@@ -92,19 +92,21 @@ Javascript API
 
 - To execute the current programming cell or render the current markup cell, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Output
+### Authoring
+
+#### Output
 
 Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
 
 Execution displays expression values without OCaml toplevel declarations or type prefixes: `square 7;;` displays `49`. Explicit printed messages and errors are preserved. This presentation also applies to executable cells in exported HTML notebooks. The OCaml interpreter and playground retain their typed toplevel output; the playground displays it directly in the output without a separate console.
 
-### Cells and exported notebooks
+#### Cells and exported notebooks
 
 Combine `<script type="tp/markdown">` explanation cells and `<script type="tp/ocaml">` code cells, optionally with `filename`. Run all cells in order: definitions persist across OCaml cells within this notebook, while separate notebooks use separate sessions. Reset notebook starts a fresh scope and restores initial code.
 
 The exported HTML preserves the OCaml cells and their shared execution scope, with the usual fixed toolbar, logo, label, Reset all, Run all and controllers. The exported file loads the component modules and the bundled OCaml runtime from the same library location; it does not embed them in the HTML. Run all after opening the exported document to execute the examples again.
 
-### OCaml execution
+#### OCaml execution
 
 The engine is an OCaml 5.5.2 toplevel compiled with [Js_of_ocaml 6.5.0](https://ocsigen.org/js_of_ocaml/). The runtime and standard library are distributed with tp-components and loaded on demand; a CDN is not required. Sessions are independent, except for cells in the same notebook. When rebundling the library into an application, copy the distributed `runtimes/ocaml` directory into the application’s public assets at the deployment root. Keep its license and source files alongside the runtime.
 
@@ -112,13 +114,15 @@ Expressions display their value and inferred type. `print_endline` and `Printf.p
 
 Browser bindings are available through `Js_of_ocaml`. Use `Tp_dom.document ()` and `Tp_dom.window ()` to access the containing interpreter page or the active project/cell preview. Standard OCaml calls such as `Dom.appendChild` and `Dom_html.addEventListener` work without preprocessing. PPX syntax such as `##` is not enabled. This browser runtime does not install arbitrary opam packages or provide operating-system processes. Run trusted code: browser bindings can modify the page, and a synchronous infinite loop can block it.
 
-### Cell presentation and execution
+#### Cell presentation and execution
 
 Programming cells use the corresponding interpreter in `mode="simple"`: the source editor, transcript and query field remain visible, without an interpreter header or query buttons. A nonempty query is required; a program alone is not executed. Press <kbd>Return</kbd> in the query field or <kbd>Shift</kbd>+<kbd>Return</kbd> in the cell to reload changed source and execute the query. Run all processes cells in document order. SQL retains its specialized viewer.
 
 The HTML export uses the same simple interpreters, mandatory queries and automatic source reloading. Edited source and query text are preserved when saving or exporting. Markup cells remain rendered document content.
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-ocaml-notebook`. Select **Code** to see or edit the program.
 
@@ -161,7 +165,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

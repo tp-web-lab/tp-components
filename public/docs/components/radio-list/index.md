@@ -103,7 +103,9 @@ The `value` attribute is the one-based index of the selected item. Listen for `t
 </tp-radio-list>
 ```
 
-### From a programming language
+### Programming
+
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-radio-list`. Select **Code** to see or edit the program.
 
@@ -146,7 +148,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script

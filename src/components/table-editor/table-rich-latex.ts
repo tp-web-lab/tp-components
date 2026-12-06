@@ -5,6 +5,7 @@
 import { babelLanguages, quotationMarks } from "@tp/tp-utilities";
 import { nativeImageOptions } from "../../utilities/markup-native-presentation.js";
 import { stripTheoremPresentation } from "../theorem/theorem-numbering.js";
+import { inlineLatexElement, rawBody } from "../../utilities/latex-markup.js";
 import { serializeTable, type TableData } from "./table-markup.js";
 /** Convert rich cell content to native LaTeX text and multimedia commands. */
 export function tableRichLatex(
@@ -24,25 +25,20 @@ export function tableRichLatex(
 			.filter((attr) => !attr.name.startsWith("data-tp-"))
 			.map((attr) => `${attr.name}={${escapeText(attr.value)}}`)
 			.join(",");
-		const inline =
-			[
-				"span",
-				"a",
-				"source",
-				"track",
-				"br",
-				"tp-icon",
-				"mark",
-				"ins",
-				"kbd",
-				"cite",
-				"label",
-				"input",
-				"sup",
-				"sub",
-			].includes(node.localName) ||
-			(node.localName.includes("-") &&
-				!!node.parentElement?.closest("p,span,strong,em,a,h1,h2,h3,h4,h5,h6"));
+		if (node.localName === "script")
+			return (
+				"\\wcScript" +
+				(attrs ? "[" + attrs + "]" : "") +
+				rawBody(node.textContent ?? "")
+			);
+		const parent = node.parentElement;
+		const inline = inlineLatexElement(
+			node.localName,
+			!!parent?.closest("p,span,strong,b,em,i,a,h1,h2,h3,h4,h5,h6") ||
+				Array.from(node.parentNode?.childNodes ?? []).some(
+					(n) => n.nodeType === 3 && n.textContent?.trim(),
+				),
+		);
 		if (!inline) content = content.trim();
 		if (/\d/.test(name))
 			return `\\webcomponent${attrs ? `[${attrs}]` : ""}{${node.localName}}{${content}}`;
@@ -1245,14 +1241,7 @@ export function tableRichLatex(
 		}
 
 		if (tag === "span" && !node.attributes.length) return body();
-		if (tag === "script") {
-			const text = node.textContent ?? "";
-			const delimiter = ["|", "!", "+", "/", ";", "~"].find(
-				(char) => !text.includes(char),
-			);
-			if (!delimiter) throw new Error("Cannot delimit embedded source");
-			return `\\wcScript[type={${escapeText(node.getAttribute("type") ?? "text/plain")}}]${delimiter}${text}${delimiter}`;
-		}
+		if (tag === "script") return wc(node, "");
 		return wc(node, body());
 	};
 	const rendered = Array.from(template.content.childNodes)

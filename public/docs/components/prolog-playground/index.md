@@ -74,12 +74,6 @@ Javascript API
 
 - To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
-### Configuration
-
-Results, printed messages, JavaScript console calls (including `console.log`, warnings and errors), DOM event messages and asynchronous errors appear directly in the rendered output. There is no separate console.
-
-Engine versions and documentation links are displayed only in the Prolog interpreter, once per page.
-
 ### Authoring
 
 The `src` attribute accepts either a JSON project or a single prolog source file (`.pl`). For a source file, the component creates a project using its filename as the entry point and adds an `index.html` containing `<main id="app"></main>`.
@@ -92,7 +86,13 @@ Source contents are preserved. URL query parameters do not affect extension dete
 
 The default program file is `/program.pl` and the default query file is `/query.pl`. The runtime is SWI-Prolog WASM.
 
-### SWI-Prolog runtime
+#### Configuration
+
+Results, printed messages, JavaScript console calls (including `console.log`, warnings and errors), DOM event messages and asynchronous errors appear directly in the rendered output. There is no separate console.
+
+Engine versions and documentation links are displayed only in the Prolog interpreter, once per page.
+
+#### SWI-Prolog runtime
 
 Prolog runs on demand with SWI-Prolog WASM (distribution `swipl-wasm` 8.3.1). Execution uses the same runtime in viewers, playgrounds, notebooks, questions and exported HTML notebooks. Prolog source files retain their modules and relative `use_module`/`include` paths.
 
@@ -102,13 +102,15 @@ Use `library(clpfd)` for integer constraints, including `ins`, `#=` and `labelin
 
 Tests can use [PlUnit](https://www.swi-prolog.org/pldoc/package/plunit.html): load `library(plunit)`, declare a suite with `begin_tests/1` and `end_tests/1`, and write `test/1` or `test/2` clauses. The test command runs PlUnit and displays each case in the shared results table. Existing TP `:- test(Name, Goal[, Expected]).` directives remain supported in files without a PlUnit suite.
 
-### PlUnit tests
+#### PlUnit tests
 
 Tests use [PlUnit](https://www.swi-prolog.org/pldoc/package/plunit) from the pinned SWI-Prolog WASM runtime. Set the project's `test` path, load `library(plunit)` and enclose test clauses between `begin_tests` and `end_tests`. PlUnit handles fixtures, expected failure (`fail`), expected exceptions (`throws`), all solutions (`all`/`set`) and blocked tests.
 
 The shared result table shows suite, test, status and failure details, followed by a closed Engine output disclosure. Empty suites and unhandled errors are failures. TP collects the pinned runtime's PlUnit results after the complete suite runs, preserving native fixture and enumeration semantics. Legacy `:- test(...)` directives remain supported; new suites should use PlUnit.
 
-### Programmatic toolbar actions
+### Programming
+
+#### Programmatic toolbar actions
 
 Toolbar and menu actions are also available as named methods. The API tab includes methods inherited from the shared playground.
 
@@ -126,7 +128,7 @@ Toolbar and menu actions are also available as named methods. The API tab includ
 
 File choosers may require a user gesture. Await asynchronous methods to wait for completion. Browser memory stores one project per playground language.
 
-### From a programming language
+#### From a programming language
 
 Each program displays the **Basic usage** example for `tp-prolog-playground`. Select **Code** to see or edit the program.
 
@@ -169,7 +171,7 @@ TypeScript
 
 :::::
 
-### Importing
+#### Importing
 
 ::: tp-tabs
 script
