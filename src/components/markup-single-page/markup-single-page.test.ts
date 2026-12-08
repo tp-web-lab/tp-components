@@ -71,6 +71,20 @@ describe("<tp-markup-single-page>", () => {
 		expect(element.querySelector("article h2")?.textContent).toBe("HTML title");
 	});
 
+	it("applies the HTML numbering declaration before displaying a page", async () => {
+		const page = document.createElement("tp-markup-single-page");
+		page.innerHTML = `<script type="tp/html">
+			<template data-tp-numbering>{"section":{"enabled":true,"start":5}}</template>
+			<h1>Optics</h1><h2>Reflection</h2>
+		</script>`;
+		document.body.append(page);
+		await waitFor(() =>
+			page.hasAttribute("data-tp-markup-single-page-rendered"),
+		);
+		expect(page.querySelector("h1")?.textContent).toBe("5 Optics");
+		expect(page.querySelector("h2")?.textContent).toBe("5.1 Reflection");
+	});
+
 	it("selects the AsciiDoc renderer from src extension", async () => {
 		const element = document.createElement("tp-markup-single-page");
 		element.setAttribute("src", "/guide/page.adoc");

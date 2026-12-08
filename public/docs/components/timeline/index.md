@@ -43,10 +43,10 @@ no content
   ```
 
 value attribute
-: This component does not use a `value` attribute for initial content.
+: Set `value` to TimelineJS JSON or TL3 CSV to activate the data player.
 
 internal script
-: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-timeline>`** element.
+: Use a script of type `tp/timeline` for data. For a static timeline, place the description list directly inside the **`<tp-timeline>`** element.
 
   ```html
   <tp-timeline>
@@ -69,7 +69,7 @@ internal script
   ```
 
 external file
-: This component does not load its initial content from an external file.
+: Set `src` to the URL of a TimelineJS JSON or TL3 CSV file. Relative image URLs resolve against the data file.
 
 Javascript API
 : ```js
@@ -143,7 +143,28 @@ Javascript API
   ```
 :::::
 
+#### Interactive chronology
+
+<tp-timeline interactive>
+  <dl>
+    <dt>Time</dt><dd><time datetime="1665">1665</time></dd>
+    <dt>Title</dt><dd>Grimaldi</dd>
+    <dt>Content</dt><dd><p>Diffraction of light.</p></dd>
+  </dl>
+  <dl>
+    <dt>Time</dt><dd><time datetime="1704">1704</time></dd>
+    <dt>Title</dt><dd>Newton</dd>
+    <dt>Content</dt><dd><p>Publication of <em>Opticks</em>.</p></dd>
+  </dl>
+</tp-timeline>
+
+Add `interactive` to browse the same events one at a time. Entries retain their authored order and HTML in both views. In the interactive view, the optional Icon appears immediately before the title text. To place the title inside a custom layout, put `<slot name="title"></slot>` in the Content field where the Title should appear. The date strip accepts any Time label. Recognizable chronological values in ascending order produce a proportional axis. Other labels use evenly spaced markers. An optional HTML time element can supply a machine-readable value independently of the visible label. Navigate with `selectEvent(index)`, `previousEvent()` and `nextEvent()`, and read `selectedIndex` for the current position. Indices start at zero.
+
 ### Initial configuration
+
+- To browse authored entries one at a time, add **`interactive`**.
+- To load a data file, set **`src`** to its URL.
+- To supply data directly, set **`value`** to a JSON or CSV string. Source priority is `src`, `value`, internal script, then description lists.
 
 - To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
@@ -155,6 +176,7 @@ Javascript API
 
 <kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
+- To select a date on the focused strip, use the arrow keys or Home/End.
 - To scroll the event list left, press <kbd>ArrowLeft</kbd> on the timeline.
 - To scroll the event list right, press <kbd>ArrowRight</kbd> on the timeline.
 
@@ -171,7 +193,7 @@ Field names are case-insensitive and their order inside an event does not matter
 
 In native markup, consecutive definition lists may be merged by the parser. You can therefore also use one list with repeated groups: start every event with `Time`, followed by its other fields.
 
-Set `orientation="horizontal"` for a horizontal timeline; the default is `vertical`. Invalid orientation values fall back to vertical. In right-to-left documents, the layout follows the reading direction.
+Timelines default to horizontal. Interactive timelines automatically switch to vertical when the viewport or the component is 768 px wide or narrower. In vertical mode the date buttons run down the right side of the event. The full-height axis separates the content from the buttons. Set `orientation="vertical"` or `orientation="horizontal"` to fix the axis. Use the up and down arrow keys on a vertical date strip, or left and right on a horizontal one. Invalid orientation values fall back to horizontal. In right-to-left documents, the layout follows the reading direction.
 
 ### Programming
 
@@ -264,6 +286,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
+@tp-dependency tp-button
+@summary Date selection buttons.
+-->
+<!--
 @tp-dependency tp-callout
 @summary Callout component for highlighted contextual content.
 -->
@@ -271,15 +297,28 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-icon
 @summary SVG icon component with inline, URL, and registry sources.
 -->
+<!--
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
+<!--
+@tp-dependency tp-slider
+@summary Arranges content in a horizontally or vertically scrollable strip.
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Date selection buttons.
 - [`<tp-callout>`](#/components/callout/index.md) : Callout component for highlighted contextual content.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
+- [`<tp-slider>`](#/components/slider/index.md) : Arranges content in a horizontally or vertically scrollable strip.
 
 ### External
 
 <!--
-@summary No external dependency.
+@credit DOMPurify https://github.com/cure53/DOMPurify
+@summary HTML sanitization.
 -->
-No external dependency
+
+- [DOMPurify](https://github.com/cure53/DOMPurify) : HTML sanitization.
 <!-- tp-docgen:dependencies:end -->

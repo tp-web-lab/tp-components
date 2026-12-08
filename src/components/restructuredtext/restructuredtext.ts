@@ -3,6 +3,7 @@
  * @summary reStructuredText rendering component.
  */
 
+import { numberPageHtml } from "../../utilities/book-numbering.js";
 import { reportToolLoaded } from "@tp/tp-utilities";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
@@ -303,7 +304,10 @@ export class TpRestructuredText extends TpRenderable {
 			this.setAttribute("data-tp-restructuredtext-source", currentUrl.pathname);
 			const parser = createTpRestructuredTextParser({ doctest: this.doctest });
 			const result = await parser.renderDocument(includedSource);
-			await mountRestructuredTextHtml(result.html, this.outputElement);
+			await mountRestructuredTextHtml(
+				numberPageHtml(this, result.html),
+				this.outputElement,
+			);
 			await renderRstViewers(this.outputElement, { parser });
 			await highlightRestructuredTextCode(this.outputElement);
 			if (result.doctest != null) {

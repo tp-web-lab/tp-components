@@ -3,6 +3,7 @@
  * @summary Multi-page Markdown documentation.
  */
 
+import { BookNumbering } from "../../utilities/book-numbering.js";
 import { DocumentHistory } from "../../utilities/document-history.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
@@ -174,6 +175,7 @@ function wrapAsMarkdownCodeBlock(source: string): string {
  * @attr {string} repository = "/docs" - Root path containing sidebar.md, cover.md and the linked Markdown pages.
  * @keyboard {Mod+K} Opens the documentation search.
  * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @attr {string} numbering - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
  * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
@@ -211,6 +213,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			"logo-href",
 			"toolbar",
 			"repository",
+			"numbering",
 			/*'theme', 'brand',*/ "label",
 			"git",
 			"menu",
@@ -225,6 +228,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	private annotations: TpPostItEditor | null = null;
 	private calculatorDrawer: TpDrawer | null = null;
 	private currentSource = "";
+	private readonly bookNumbering = new BookNumbering(this);
 	private navigatingHref = "";
 	private sourceMode = false;
 	private pageLinks: TpMarkdownMultiPagesPageLink[] = [];
@@ -309,6 +313,12 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			return;
 		}
 
+		if (name === "numbering") {
+			this.bookNumbering.reset();
+			clearGlobalListCache(this);
+			if (this.currentHref) void this.navigate(this.currentHref, true);
+			return;
+		}
 		if (name === "repository") {
 			void this.initialize();
 		}
@@ -631,6 +641,8 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	private async loadSidebar(): Promise<void> {
 		if (this.sidebarElement === null) return;
 
+		this.bookNumbering.reset();
+		clearGlobalListCache(this);
 		const source = await this.fetchText(this.sidebarHref);
 		if (source === null) {
 			this.sidebarElement.innerHTML = "<p>Sidebar not found.</p>";
@@ -752,11 +764,13 @@ export class TpMarkdownMultiPages extends TpRenderable {
 				return;
 			}
 
+			const viewer = await this.bookNumbering.prepare(this.createMarkdownViewer(documentHref), documentHref);
+			if (this.navigatingHref !== documentHref) return;
 			this.currentHref = documentHref;
 			this.currentSource = source;
 			this.sourceMode = false;
 
-			content.replaceChildren(this.createMarkdownViewer(documentHref));
+			content.replaceChildren(viewer);
 			this.annotations?.setPage(
 				new URL(documentHref, this.ownerDocument.baseURI).href,
 			);
@@ -813,11 +827,17 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			return;
 		}
 
-		content.replaceChildren(this.createMarkdownViewer(this.currentHref));
+		content.replaceChildren(await this.bookNumbering.prepare(this.createMarkdownViewer(this.currentHref), this.currentHref));
 		this.annotations?.setPage(
 			new URL(this.currentHref, this.ownerDocument.baseURI).href,
 		);
 		this.renderPageNavigation(this.currentHref);
+	}
+
+	/** Applies publication numbering before indexing a page's references. */
+	public async numberGlobalListPage(href: string, root: ParentNode): Promise<void> {
+		const apply = await this.bookNumbering.forPage(href);
+		apply?.(root);
 	}
 
 	private createMarkdownViewer(href: string): HTMLElement {

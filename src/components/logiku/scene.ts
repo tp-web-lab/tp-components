@@ -148,12 +148,7 @@ export function readScene(host: HTMLElement) {
 	if (![...clues.keys()].some((k) => k !== "V"))
 		throw Error("Supply at least one suspect.");
 	clues.delete("V");
-	clues.set(
-		"V",
-		host.lang.toLowerCase().startsWith("fr")
-			? "Elle était seule avec le meurtrier."
-			: "The victim was alone with the murderer.",
-	);
+	clues.set("V", "The victim was alone with the murderer.");
 	const polygons = Array.from(rooms, ([name, text]) => ({
 		name,
 		vertices: points(text),
@@ -242,12 +237,7 @@ export function readScene(host: HTMLElement) {
 				e.textContent.trim(),
 			);
 	const legacyAllRooms = !sections && host.hasAttribute("all-rooms");
-	if (legacyAllRooms)
-		extras.push(
-			host.lang.toLowerCase().startsWith("fr")
-				? "Il n’y avait pas de pièce vide."
-				: "No room was empty.",
-		);
+	if (legacyAllRooms) extras.push("No room was empty.");
 	const requireAllRooms =
 		legacyAllRooms ||
 		extras.some((assertion) =>

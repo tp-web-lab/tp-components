@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import "./markup-multi-slides.js";
 import "../menu/menu.js";
+import "../latex-multi-slides/latex-multi-slides.js";
 import "../html-multi-slides/html-multi-slides.js";
 import "../markdown-multi-slides/markdown-multi-slides.js";
 import "../asciidoc-multi-slides/asciidoc-multi-slides.js";
@@ -97,6 +98,90 @@ describe("<tp-markup-multi-slides>", () => {
 		deck.setAttribute("repository", "../slides");
 		expect(Reflect.get(deck, "repositoryBasePath")).toBe("/examples/slides/");
 	});
+
+	it.each([
+		[
+			"tp-html-multi-slides",
+			"html",
+			"<h1>Title</h1><figure><figcaption>Map</figcaption></figure>",
+		],
+		["tp-markdown-multi-slides", "md", "# Title"],
+		["tp-markup-multi-slides", "md", "# Title"],
+		["tp-asciidoc-multi-slides", "adoc", "[discrete]\n= Title"],
+		[
+			"tp-latex-multi-slides",
+			"tex",
+			"\\documentclass{report}\n\\begin{document}\n\\chapter*{Title}\n\\end{document}",
+		],
+		[
+			"tp-restructuredtext-multi-slides",
+			"rst",
+			".. heading-level:: 1\n\nTitle\n=====",
+		],
+	] as const)(
+		"continues numbering when entering and revisiting slides in %s",
+		async (tag, extension, source) => {
+			const first = `first.${extension}`;
+			const second = `second.${extension}`;
+			const files = new Map([
+				[
+					`sidebar.${extension}`,
+					{
+						html: '<ul><li><a href="first.html">First</a></li><li><a href="second.html">Second</a></li></ul>',
+						md: "- [First](first.md)\n- [Second](second.md)",
+						adoc: "* link:first.adoc[First]\n* link:second.adoc[Second]",
+						tex: "\\usepackage{hyperref}\n\\begin{itemize}\n\\item \\href{first.tex}{First}\n\\item \\href{second.tex}{Second}\n\\end{itemize}",
+						rst: "* `First <first.rst>`_\n* `Second <second.rst>`_",
+					}[extension],
+				],
+				[first, source.replace("Title", "First")],
+				[second, source.replace("Title", "Later")],
+			]);
+			vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+				const body = files.get(String(input).split("/").pop() ?? "");
+				return new Response(body, { status: body === undefined ? 404 : 200 });
+			});
+			window.history.replaceState(null, "", `/#/${second}`);
+			const deck = document.createElement(tag);
+			deck.setAttribute("repository", "/slides");
+			if (extension === "rst") {
+				// Published reStructuredText decks can use HTML generated at build time.
+				files.set(
+					"sidebar.html",
+					'<ul><li><a href="first.rst">First</a></li><li><a href="second.rst">Second</a></li></ul>',
+				);
+				files.set("first.html", "<h1>First</h1>");
+				files.set("second.html", "<h1>Later</h1>");
+				deck.setAttribute(
+					"data-tp-prerendered",
+					JSON.stringify({
+						"/slides/sidebar.rst": "/slides/sidebar.html",
+						"/slides/first.rst": "/slides/first.html",
+						"/slides/second.rst": "/slides/second.html",
+					}),
+				);
+			}
+			deck.setAttribute(
+				"numbering",
+				'{"section":{"start":5},"figure":{"within":false}}',
+			);
+			document.body.append(deck);
+			const heading = () => deck.querySelector("main h1")?.textContent;
+			await vi.waitFor(() => expect(heading()).toBe("6 Later"));
+			if (extension === "html")
+				expect(deck.querySelector("main figcaption")?.textContent).toBe(
+					"Figure 2. Map",
+				);
+			expect(deck.rewindProgress()).toBe(true);
+			await vi.waitFor(() => expect(heading()).toBe("5 First"));
+			expect(deck.advanceProgress()).toBe(true);
+			await vi.waitFor(() => expect(heading()).toBe("6 Later"));
+			if (extension === "html")
+				expect(deck.querySelector("main figcaption")?.textContent).toBe(
+					"Figure 2. Map",
+				);
+		},
+	);
 
 	it("reuses multi-pages loading and replaces page links with slide controls", async () => {
 		vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {

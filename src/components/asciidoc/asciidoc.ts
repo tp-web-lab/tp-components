@@ -3,6 +3,7 @@
  * @summary Semantic AsciiDoc rendering component.
  */
 
+import { numberPageHtml } from "../../utilities/book-numbering.js";
 import { escapeAttributeWhitespace } from "@tp/tp-utilities";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { prepareAsciidocPivot } from "../../utilities/markup-asciidoc-pivot.js";
@@ -437,9 +438,9 @@ export class TpAsciidoc extends TpRenderable {
 			const parser = await createTpAsciidocParser();
 			if (token !== this.renderToken || !this.isConnected) return;
 			parser.configure(getBrowserRenderOptions(currentUrl));
-			this.outputElement.innerHTML = await renderWithHtmlStyleAttributes(
-				parser,
-				includedSource,
+			this.outputElement.innerHTML = numberPageHtml(
+				this,
+				await renderWithHtmlStyleAttributes(parser, includedSource),
 			);
 			await renderAdocViewers(this.outputElement, { parser });
 			activateAsciidocBrowserAssets(this.outputElement);

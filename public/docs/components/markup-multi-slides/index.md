@@ -60,6 +60,7 @@ Javascript API
 - To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
 - To choose where the toolbar logo links, set `logo-href` to the destination URL.
 - To open the navigation sidebar, add the boolean `menu` attribute.
+- To continue numbering across slides in sidebar order, add `numbering` or set it to JSON rules for individual series. See [Continuous numbering across slides](../../appendices/automatic-numbering.md#continuous-numbering-across-slides).
 - To load the documentation, set `repository` to the directory path.
 - To retain a legacy theme setting, set `theme` to the legacy preset; use the toolbar to change the appearance.
 - To choose the time per progressive slide step, set `timing` to a positive duration in milliseconds.

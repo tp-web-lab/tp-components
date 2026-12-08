@@ -3,6 +3,7 @@
  * @summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
  */
 
+import { pageNumbering } from "../../utilities/book-numbering.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import {
 	expandMarkupIncludes,
@@ -193,6 +194,7 @@ export class TpLatex extends TpRenderable {
 				equations: "components",
 			});
 			const holder = document.createElement("div");
+			pageNumbering.get(this)?.(fragment);
 			holder.append(fragment);
 			const html = holder.innerHTML;
 			if (

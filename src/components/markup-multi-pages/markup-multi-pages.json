@@ -74,6 +74,15 @@
       "default": "false"
     },
     {
+      "name": "numbering",
+      "description": "Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "repository",
       "description": "Root path containing the sidebar, cover and linked documents. The component selects the corresponding HTML, Markdown, AsciiDoc or reStructuredText files.",
       "reflected": true,
@@ -113,6 +122,11 @@
       "description": "Creates a route to a page and its local fragment."
     },
     {
+      "name": "globalListSourceHref(href: string): string",
+      "inherited": false,
+      "description": "Returns the actual source used for a page in the global document index."
+    },
+    {
       "name": "goToCover(): Promise<void>",
       "inherited": false,
       "description": "Navigates to the introduction using the document history."
@@ -136,6 +150,11 @@
       "name": "nextSidebarSearchResult(): void",
       "inherited": false,
       "description": "Reveals the next title matching the sidebar search, wrapping to the first."
+    },
+    {
+      "name": "numberGlobalListPage(href: string, root: ParentNode): Promise<void>",
+      "inherited": false,
+      "description": "Applies the same publication counters to global references and the visible page."
     },
     {
       "name": "openHelpHierarchy(): Promise<void>",

@@ -34,7 +34,9 @@ export function referenceLabel(element: Element): string {
 		if (value) return value;
 	}
 	const caption = element
-		.querySelector(":scope > caption, :scope > figcaption")
+		.querySelector(
+			":scope > caption, :scope > figcaption, :scope > figure > figcaption",
+		)
 		?.textContent?.trim();
 	return caption || element.getAttribute("ref")?.trim() || "";
 }

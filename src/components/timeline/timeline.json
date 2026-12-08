@@ -11,13 +11,40 @@
   ],
   "attributes": [
     {
+      "name": "interactive",
+      "description": "Displays definition-list entries one at a time with a date navigator.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "orientation",
-      "description": "Timeline orientation (`vertical` or `horizontal`).",
+      "description": "Explicit axis. The player defaults to vertical when the viewport or component is 768 px wide or narrower.",
       "reflected": true,
       "static": false,
       "inherited": false,
       "type": "string",
-      "default": "\"vertical\""
+      "default": "\"horizontal\""
+    },
+    {
+      "name": "src",
+      "description": "URL of TimelineJS JSON or CSV data.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Inline TimelineJS JSON or CSV data.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
     }
   ],
   "methods": [
@@ -27,14 +54,29 @@
       "description": "Opens generated component help."
     },
     {
+      "name": "nextEvent(): void",
+      "inherited": false,
+      "description": "Selects the following slide when available."
+    },
+    {
       "name": "openHelpHierarchy(): Promise<void>",
       "inherited": true,
       "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
+      "name": "previousEvent(): void",
+      "inherited": false,
+      "description": "Selects the preceding slide when available."
+    },
+    {
       "name": "scrollPage(direction: 1 | -1): void",
       "inherited": false,
       "description": "Scrolls the horizontal timeline by one keyboard step."
+    },
+    {
+      "name": "selectEvent(index: number): void",
+      "inherited": false,
+      "description": "Selects a data slide by its chronological index."
     }
   ],
   "events": [],
@@ -48,6 +90,21 @@
       "name": "--tp-base-help-drawer-width",
       "default": "75%",
       "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-timeline-offset",
+      "default": "-.65rem",
+      "description": "Controls the offset."
+    },
+    {
+      "name": "--tp-timeline-position",
+      "default": "unset",
+      "description": "Controls the position."
+    },
+    {
+      "name": "--tp-timeline-tick",
+      "default": "unset",
+      "description": "Controls the tick."
     }
   ],
   "dependencies": [
@@ -56,20 +113,46 @@
       "summary": "Shared base class for tp-* components."
     },
     {
+      "name": "tp-button",
+      "summary": "Date selection buttons."
+    },
+    {
       "name": "tp-callout",
       "summary": "Callout component for highlighted contextual content."
     },
     {
       "name": "tp-icon",
       "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-slider",
+      "summary": "Arranges content in a horizontally or vertically scrollable strip."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "DOMPurify",
+      "url": "https://github.com/cure53/DOMPurify",
+      "summary": "HTML sanitization."
+    }
+  ],
   "userHelp": {
     "displayName": "Timeline",
     "introduction": "The custom `<tp-timeline>` element arranges chronological events on a vertical or horizontal timeline.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Events | Read events in order. Vertical layouts place time beside the title; horizontal layouts place time above it. |\n| Horizontal scrolling | Scroll to reach events outside the visible area. |\n| Links and controls | Use embedded event controls normally. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Focuses the horizontal event list and any interactive event content. |\n| <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Scrolls the focused horizontal event list left or right. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Previous / Next | Select the adjacent dated event. |\n| Date | Display the corresponding event and highlight its marker. |\n| Events | Read events in order. Vertical layouts place time beside the title; horizontal layouts place time above it. |\n| Horizontal scrolling | Scroll to reach events outside the visible area. |\n| Links and controls | Use embedded event controls normally. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Left / Right, Home / End on a date | Select the adjacent, first or last slide. |\n| <kbd>Tab</kbd> | Focuses the horizontal event list and any interactive event content. |\n| <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Scrolls the focused horizontal event list left or right. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": [
+      {
+        "key": "ArrowUp / ArrowDown",
+        "description": "Selects the previous or next date in a vertical player."
+      },
+      {
+        "key": "Home / End",
+        "description": "Selects the first or last slide on the date strip."
+      },
       {
         "key": "Tab",
         "description": "Focuses the horizontal event list and any interactive event content."

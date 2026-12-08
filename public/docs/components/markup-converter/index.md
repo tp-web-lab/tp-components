@@ -237,7 +237,7 @@ Section, figure, table and code counters remain automatic after conversion. The 
 
 The example starts at section 2.3 and figure 2.7. In any language, append a section and a captioned image, then run: they become 2.4 and 2.8. Convert back to Markdown: the YAML rules remain, rather than numbers being inserted in the source titles. Labels such as `Figure`, `Fig.` or an empty string, initial counters, object prefixes, heading depth and `.unnumbered` exclusions are retained.
 
-The supported model uses document-local decimal counters, hierarchical headings and fixed object prefixes. Arbitrary TeX counter programs, alphabetic/Roman automatic formats, chapter-dependent figure resets and independent nested numbering scopes are not translated. Existing equation and theorem counters retain their separately documented conversion behavior. HTML requires its generated script for automatic updates outside the TP converter; without scripts, the already rendered numbers remain visible.
+Object series restart at each h1 by default. In the numbering declaration, use `within: 2` to include the active h2 number, or `within: false` for one continuous series across the page. Each series has its own setting. Existing equation and theorem counters retain their separately documented conversion behavior. HTML requires its generated script for automatic updates outside the TP converter; without scripts, the already rendered numbers remain visible.
 
 ::: tp-markup-converter {src="/docs/components/markup-converter/examples/automatic-numbering.md"}
 :::

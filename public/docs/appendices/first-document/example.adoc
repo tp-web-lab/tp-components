@@ -1,0 +1,29 @@
+:tp-numbering: {"section":{"start":5,"maxLevel":2},"figure":{},"exercise":{"selector":".exercise","within":false}}
+
+[discrete]
+= On the water
+
+[tp-toc%expand-all,position="end"]
+====
+====
+
+[discrete]
+== The canoe
+
+.Canoe
+[caption=""]
+image::/docs/medias/images/canoe.svg[Canoe,100]
+
+[discrete]
+== Parts of the canoe
+
+[.exercise]#Name the parts of the canoe.#
+
+[discrete]
+= On the trail
+
+.Walking shoe
+[caption=""]
+image::/docs/medias/images/walking-shoe.svg[Walking shoe,100]
+
+[.exercise]#Identify the tread pattern.#

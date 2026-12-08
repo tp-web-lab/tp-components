@@ -305,6 +305,7 @@
     - [Design tokens](appendices/design-tokens/index.md)
     - [DOM](appendices/dom/index.md)
     - [Tests](appendices/tests.md)
+    - [Automatic document numbering](appendices/automatic-numbering.md)
     - [Multi-pages reading history](appendices/multi-pages-reading-history.md)
     - [Nested multi-pages history](appendices/multi-pages-nested-history.md)
       - [Accessibility](appendices/accessibility/index.md)

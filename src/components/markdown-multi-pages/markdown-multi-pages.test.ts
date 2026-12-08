@@ -79,6 +79,19 @@ describe("<tp-markdown-multi-pages>", () => {
 		);
 	});
 
+	it("numbers a directly opened Markdown chapter in sidebar order", async () => {
+		mockDocsFetch({
+			"/docs/sidebar.md": "- [One](one.md)\n- [Two](two.md)",
+			"/docs/one.md": "# One",
+			"/docs/two.md": "# Two",
+		});
+		history.replaceState(null, "", "#/two.md");
+		const page = new TpMarkdownMultiPages();
+		page.setAttribute("numbering", "");
+		document.body.append(page);
+		await waitFor(() => page.querySelector("main h1")?.textContent === "2 Two", 3000);
+		expect(page.querySelector("main h1")?.textContent).toBe("2 Two");
+	});
 	it("résout les liens relatifs du contenu depuis le document courant", async () => {
 		mockDocsFetch({
 			"/docs/sidebar.md": "- [Current](guide/current.md)",

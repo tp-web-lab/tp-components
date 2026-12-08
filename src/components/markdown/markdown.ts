@@ -3,6 +3,7 @@
  * @summary Markdown rendering component.
  */
 
+import { pageNumbering } from "../../utilities/book-numbering.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
 import { resolveMarkdownIncludes } from "../../utilities/markdown-includes.js";
@@ -228,6 +229,7 @@ export class TpMarkdown extends TpRenderable {
 			const parser = createTpMarkdownParser(this.src.trim() || "/index.md");
 			const content = await prepareMarkdownContent(parser, resolvedSource);
 			if (token !== this.renderToken) return;
+			pageNumbering.get(this)?.(content);
 			this.outputElement.replaceChildren(content);
 
 			void this.renderMarkdownRuntime(parser)

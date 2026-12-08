@@ -266,9 +266,7 @@ export class TpLogiku extends TpRenderable {
 		board.style.setProperty("--tp-logiku-columns", String(scene.width));
 		const notes = document.createElement("details");
 		const summary = document.createElement("summary");
-		summary.textContent = this.lang.startsWith("fr")
-			? "Grille de notes"
-			: "Notes grid";
+		summary.textContent = "Notes grid";
 		const notesGrid = board.cloneNode(false) as HTMLElement;
 		notesGrid.classList.add("tp-logiku-notes");
 		this.modeButton.append(this.modeText);
@@ -412,12 +410,7 @@ export class TpLogiku extends TpRenderable {
 			this.moveSelection(key, true, index),
 		);
 		this.checklist.className = "tp-logiku-clues";
-		this.checklist.setAttribute(
-			"label",
-			this.lang.toLowerCase().startsWith("fr")
-				? "Indices et affirmations"
-				: "Clues and assertions",
-		);
+		this.checklist.setAttribute("label", "Clues and assertions");
 		const itemsList = document.createElement("ol");
 		itemsList.type = "A";
 		for (const [id, text] of scene.clues) {

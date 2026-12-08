@@ -26,6 +26,7 @@
  */
 // tp-docgen:dependencies:end
 
+import { numberDocumentHtml } from "@tp/tp-utilities";
 import { dedent } from "../../utilities/code.js";
 import { componentScriptLanguage } from "../../utilities/component-script.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
@@ -614,7 +615,7 @@ export class TpMarkupSinglePage extends TpRenderable {
 			if (token !== this.renderToken) return;
 			const source = await response.text();
 			if (token !== this.renderToken) return;
-			this.outputElement.innerHTML = source;
+			this.outputElement.innerHTML = numberDocumentHtml(source);
 			this.finishRender(language, src);
 			return;
 		}
@@ -634,7 +635,7 @@ export class TpMarkupSinglePage extends TpRenderable {
 		this.removeAttribute("data-tp-markup-single-page-source");
 
 		if (inline.language === "html") {
-			this.outputElement.innerHTML = dedent(inline.source);
+			this.outputElement.innerHTML = numberDocumentHtml(dedent(inline.source));
 			this.finishRender(inline.language, "");
 			return;
 		}

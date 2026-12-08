@@ -12,8 +12,19 @@ import {
 import { rebaseSourceContent } from "./source-url.js";
 
 /** Selector matching document readers that provide a cross-page list. */
-export const globalListHostSelector =
-	"tp-markup-multi-pages,tp-html-multi-pages,tp-markdown-multi-pages,tp-asciidoc-multi-pages,tp-latex-multi-pages,tp-restructuredtext-multi-pages";
+export const globalListHostSelector = [
+	"markup",
+	"html",
+	"markdown",
+	"asciidoc",
+	"latex",
+	"restructuredtext",
+]
+	.flatMap((language) => [
+		`tp-${language}-multi-pages`,
+		`tp-${language}-multi-slides`,
+	])
+	.join(",");
 /** Identifies a page included in a cross-page listing. */
 export interface GlobalListPage {
 	/** Route of the source page. */
@@ -27,6 +38,10 @@ export interface GlobalListHost extends HTMLElement {
 	getGlobalListPages(): GlobalListPage[];
 	/** Resolves a page reference for navigation within the reader. */
 	globalListHref(href: string): string;
+	/** Applies publication-wide numbering to an inert page before indexing its references. */
+	numberGlobalListPage?(href: string, root: ParentNode): Promise<void>;
+	/** Resolves the resource used for a published page, including pre-rendered HTML. */
+	globalListSourceHref?(href: string): string;
 }
 const prefix = "tp-global-target-";
 const excluded =
@@ -146,16 +161,26 @@ export function globalListDocument(
 	let pending = cache.get(url);
 	if (!pending) {
 		pending = (async () => {
-			const response = await fetch(url);
+			const resource =
+				(host as GlobalListHost).globalListSourceHref?.(href) ?? url;
+			const response = await fetch(resource);
 			if (!response.ok)
 				throw new Error(`Unable to load ${url} (${response.status})`);
 			const source = await response.text();
 			const { markupToHtml, markupLanguageFromPath } = await import(
 				"./markup-conversion.js"
 			);
-			const html = await markupToHtml(source, markupLanguageFromPath(url), url);
+			const html = await markupToHtml(
+				source,
+				markupLanguageFromPath(resource),
+				url,
+			);
 			// DOMParser never connects custom elements or executes authored scripts.
 			const snapshot = new DOMParser().parseFromString(html, "text/html");
+			await (host as GlobalListHost).numberGlobalListPage?.(
+				href,
+				snapshot.body,
+			);
 			await expandQuestionPrompts(snapshot, url);
 			return snapshot;
 		})();

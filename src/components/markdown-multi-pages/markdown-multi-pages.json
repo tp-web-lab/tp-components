@@ -74,6 +74,15 @@
       "default": "false"
     },
     {
+      "name": "numbering",
+      "description": "Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "repository",
       "description": "Root path containing sidebar.md, cover.md and the linked Markdown pages.",
       "reflected": true,
@@ -136,6 +145,11 @@
       "name": "nextSidebarSearchResult(): void",
       "inherited": false,
       "description": "Reveals the next title matching the sidebar search, wrapping to the first."
+    },
+    {
+      "name": "numberGlobalListPage(href: string, root: ParentNode): Promise<void>",
+      "inherited": false,
+      "description": "Applies publication numbering before indexing a page's references."
     },
     {
       "name": "openHelpHierarchy(): Promise<void>",

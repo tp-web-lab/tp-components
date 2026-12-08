@@ -136,6 +136,58 @@ describe("<tp-markup-multi-pages>", () => {
 		expect(element.querySelector("main tp-markdown")).toBeNull();
 	});
 
+	it("numbers objects declared by an HTML page on navigation", async () => {
+		mockDocsFetch({
+			"/docs/sidebar.md": "- [Home](cover.html)",
+			"/docs/cover.html": `<template data-tp-numbering>{"score":{"enabled":true,"label":"Partition","selector":".score"}}</template>
+				<p class="score">Air</p><p class="score">Valse</p>`,
+		});
+		const page = document.createElement("tp-markup-multi-pages");
+		page.setAttribute("repository", "/docs");
+		document.body.append(page);
+		await waitFor(() => page.querySelector("main .score") !== null);
+		expect(
+			Array.from(page.querySelectorAll("main .score"), (el) => el.textContent),
+		).toEqual(["Partition 1. Air", "Partition 2. Valse"]);
+	});
+
+	it("continues chapter and object numbers on direct, repeated and backward navigation", async () => {
+		mockDocsFetch({
+			"/docs/sidebar.md":
+				"- [First](first.md)\n- [Continuation](next.html)\n- [Last](last.md)",
+			"/docs/first.md":
+				"# First\n\n<p class='exercise'>A</p><p class='score'>A</p>",
+			"/docs/next.html":
+				"<h2>Continuation</h2><p class='exercise'>B</p><p class='score'>B</p>",
+			"/docs/last.md":
+				"# Last\n\n<p class='exercise'>C</p><p class='score'>C</p>",
+		});
+		history.replaceState(null, "", "#/last.md");
+		const page = document.createElement("tp-markup-multi-pages");
+		page.setAttribute("repository", "/docs");
+		page.setAttribute(
+			"numbering",
+			JSON.stringify({
+				section: { start: 5 },
+				exercise: { selector: ".exercise" },
+				score: { selector: ".score", within: false },
+			}),
+		);
+		document.body.append(page);
+		const label = (selector: string) =>
+			page.querySelector("main " + selector)?.textContent;
+		await waitFor(() => label("h1") === "6 Last", 3000);
+		expect(label(".exercise")).toBe("Exercise 6.1. C");
+		expect(label(".score")).toBe("Score 3. C");
+		await invoke<Promise<void>>(page, "navigate", "/docs/next.html");
+		expect(label("h2")).toBe("5.1 Continuation");
+		expect(label(".exercise")).toBe("Exercise 5.2. B");
+		expect(label(".score")).toBe("Score 2. B");
+		await invoke<Promise<void>>(page, "navigate", "/docs/last.md");
+		await waitFor(() => label("h1") === "6 Last");
+		expect(label(".score")).toBe("Score 3. C");
+	});
+
 	it("restores the current link when the sidebar reloads around an unchanged page", async () => {
 		mockDocsFetch({
 			"/docs/sidebar.md": "- [Home](cover.html)",

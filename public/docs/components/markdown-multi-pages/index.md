@@ -51,6 +51,7 @@ Javascript API
 
 ### Initial configuration
 
+- To continue numbering across pages in sidebar order, add `numbering`. To select series and their scopes, supply a JSON mapping, for example `numbering='{"section":{},"figure":{},"exercise":{"within":false}}'`. A direct link uses the same numbers as sequential navigation.
 - To retain a legacy brand setting, set `brand` to the legacy preset; use the toolbar to change the appearance.
 - To link the toolbar to the source repository, set `git` to the repository URL.
 - To title the document toolbar, set `label` to the title text.
@@ -115,6 +116,20 @@ For a Markdown navbar:
 Use `logo="logo.svg"` with `logo-href="https://example.org/"` to display the logo as a borderless `tp-button`, with a fixed height of `2em` and a width that follows the logo’s proportions, that opens the associated website in the current tab. Relative destinations resolve against the page URL. When `logo-href` is omitted or empty, it defaults to `./` (the current directory). An invalid or non-HTTP(S) destination leaves the logo visible but inactive. Both attributes update immediately. Single-page documents also require `toolbar` to display the toolbar.
 
 The `logo` attribute accepts an icon name from the `tp` library, such as `logo="logo-tp"`, or an SVG URL. An empty value hides the logo.
+
+#### Continuous numbering across pages
+
+Set the reader’s `numbering` attribute to share counters in sidebar order. For example:
+
+```html
+<tp-markdown-multi-pages repository="./course"
+  numbering='{"section":{"start":5},"figure":{},"exercise":{"within":false}}'>
+</tp-markdown-multi-pages>
+```
+
+If chapter 5 ends with Figure 5.2, a continuation page starting at h2 receives Figure 5.3. The next h1 starts chapter 6 and Figure 6.1. Exercises marked with `data-numbering="exercise"` continue across both chapters. A bare `numbering` enables all built-in series. Opening a chapter directly loads preceding pages as needed and yields the same numbers.
+
+[Automatic document numbering](../../appendices/automatic-numbering.md#continuous-numbering-across-pages)
 
 #### Internal links and browser history
 

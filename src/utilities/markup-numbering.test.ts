@@ -258,3 +258,100 @@ exampleNumbering:
 		),
 	).toEqual(["Exercise 1. ", "4. ", "Exercise 2. ", "5. "]);
 });
+
+it.each(["html", "markdown", "asciidoc", "latex"] as const)(
+	"preserves author-defined series through %s",
+	async (language) => {
+		const input = `---
+numbering:
+  score: {label: Partition, selector: tp-abc-music, start: 3}
+  question: {label: Question}
+---
+<tp-abc-music id="song"></tp-abc-music>
+
+:strong:\`A?\`{data-numbering="question"}
+
+<tp-abc-music class="unnumbered"></tp-abc-music>
+
+<tp-abc-music id="ending"></tp-abc-music>`;
+		const html = await markupToHtml(input, "markdown", document.baseURI);
+		const markup = htmlToMarkup(html, language);
+		const rendered = await markupToHtml(markup, language, document.baseURI);
+		const doc = new DOMParser().parseFromString(rendered, "text/html");
+		expect(
+			Array.from(doc.querySelectorAll("[data-object-number]"), (el) =>
+				el.textContent?.trim(),
+			),
+			markup,
+		).toEqual(["Partition 3.", "Question 1.", "Partition 4."]);
+		expect(
+			doc.querySelector("#song")?.getAttribute("data-tp-numbering-title"),
+		).toBe("Partition 3");
+		expect(
+			doc.querySelector("#song")?.previousElementSibling?.textContent?.trim(),
+		).toBe("Partition 3.");
+	},
+);
+
+it.each(["html", "markdown", "asciidoc", "latex"] as const)(
+	"preserves chapter, subsection and continuous series through %s",
+	async (language) => {
+		const input = `---
+numbering:
+  section: {start: 5}
+  example: {}
+  exercise: {within: 2}
+  score: {within: false}
+---
+# First
+
+## Alpha
+
+:strong:\`A\`{data-numbering="example"} :strong:\`B\`{data-numbering="exercise"} :strong:\`C\`{data-numbering="score"}
+
+## Beta
+
+:strong:\`A\`{data-numbering="example"} :strong:\`B\`{data-numbering="exercise"}
+
+# Second
+
+## Gamma
+
+:strong:\`A\`{data-numbering="example"} :strong:\`C\`{data-numbering="score"}`;
+		const pivot = await markupToHtml(input, "markdown", document.baseURI);
+		const output = htmlToMarkup(pivot, language);
+		const html = await markupToHtml(output, language, document.baseURI);
+		const doc = new DOMParser().parseFromString(html, "text/html");
+		expect(
+			Array.from(doc.querySelectorAll("[data-object-number]"), (el) =>
+				el.textContent?.trim(),
+			),
+			output,
+		).toEqual([
+			"Example 5.1.",
+			"Exercise 5.1.1.",
+			"Score 1.",
+			"Example 5.2.",
+			"Exercise 5.2.1.",
+			"Example 6.1.",
+			"Score 2.",
+		]);
+	},
+);
+
+it("derives appendix equation, bibliography and figure reference labels in the HTML pivot", async () => {
+	const source = `<template data-tp-numbering>{"section":{"enabled":true},"figure":{"enabled":true},"formula":{"enabled":true,"selector":"tp-equanum"},"citation":{"enabled":true,"within":false,"prefix":"H","selector":"tp-biblio"}}</template>
+	<h1>Optics</h1><h1 data-appendix>Fermat</h1><h2>Principle</h2>
+	<a href="#path" data-numbering-ref="path">figure</a>
+	<figure id="path"><figcaption>Path</figcaption></figure><tp-equanum ref="e"></tp-equanum><tp-biblio ref="f"></tp-biblio>`;
+	for (const html of [
+		await markupToHtml(source, "html", document.baseURI),
+		htmlToMarkup(source, "html"),
+	]) {
+		const doc = new DOMParser().parseFromString(html, "text/html");
+		expect(doc.querySelector("h2")?.textContent).toBe("A.1 Principle");
+		expect(doc.querySelector("a")?.textContent?.trim()).toBe("figure A.1");
+		expect(doc.querySelector("tp-equanum")?.getAttribute("number")).toBe("A.1");
+		expect(doc.querySelector("tp-biblio")?.getAttribute("label")).toBe("[H1]");
+	}
+});

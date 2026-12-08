@@ -32,6 +32,10 @@ Use native constructs for formatting, links, lists, tables, images, video and au
 
 Preserve content and supported layout properties when selecting a fallback, and describe any unavoidable losses. Validate the generated content with the target renderer, rather than checking only its source syntax.
 
+# Component source language
+
+Write component TypeScript, comments, and built-in interface labels in English. Use locale-aware APIs for date and number formatting. Keep authored content in its original language.
+
 # Documentation language
 
 In every component's `public/docs/components/NAME/interactions.md`, provide exactly two tables under the headings Mouse interactions and Keyboard interactions. Describe each visible button, menu action or gesture and its result for end users, without authoring details. Explicitly state when there is no component-specific interaction. Include Ctrl+? in every keyboard table: help targets the component under the pointer, falling back to the focused component; Shift may be needed to type ?. Distinguish toolbar buttons from palette commands, and verify shortcuts against the implementation.

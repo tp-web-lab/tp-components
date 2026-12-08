@@ -299,7 +299,10 @@ export function htmlToMarkup(
 				declarations.push("\\usepackage{listings}");
 			const independent = declarations.some((line) => line.includes("{report}"))
 				? (["figure", "table", "code"] as const)
-						.filter((kind) => numbering[kind]?.enabled)
+						.filter(
+							(kind) =>
+								numbering[kind]?.enabled && numbering[kind]?.within === false,
+						)
 						.map(
 							(kind) =>
 								`\\counterwithout{${kind === "code" ? "lstlisting" : kind}}{chapter}`,
@@ -319,7 +322,12 @@ export function htmlToMarkup(
 				code
 			);
 		}
-		return numberingPreamble(numbering, language) + code;
+		const documentType =
+			language === "asciidoc" &&
+			numbered.content.querySelectorAll("h1").length > 1
+				? ":doctype: book\n"
+				: "";
+		return documentType + numberingPreamble(numbering, language) + code;
 	}
 
 	if (

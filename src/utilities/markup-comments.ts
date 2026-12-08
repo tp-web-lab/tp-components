@@ -155,6 +155,14 @@ export function protectConversionComments(
 			if (input[cursor] === "%") {
 				const newline = input.indexOf("\n", cursor);
 				const end = newline < 0 ? input.length : newline;
+				if (
+					(cursor === 0 || input[cursor - 1] === "\n") &&
+					/^%[ \t]*tp-numbering:/.test(rest)
+				) {
+					output += input.slice(cursor, end);
+					cursor = end;
+					continue;
+				}
 				const text = input.slice(cursor + 1, end).replace(/^ /, "");
 				// Preamble and command argument comments cannot safely contain an HTML macro.
 				if (!inDocument || depth > 0) leading.push(text);

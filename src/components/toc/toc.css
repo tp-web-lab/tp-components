@@ -55,6 +55,11 @@ tp-toc > details[data-tp-toc-panel][open] > summary {
   border-bottom-color: var(--tp-brand-stroke-mid);
 }
 
+tp-toc:has(> details[open]) {
+  min-inline-size: min-content;
+  overflow-wrap: anywhere;
+}
+
 tp-toc [data-tp-toc-panel][open] > nav {
   margin-block-start: 0.5rem;
 }
@@ -118,8 +123,8 @@ tp-toc > details > nav:has([data-tp-sidebar-search]:not([hidden])) {
 }
 
 .tp-toc-controls {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) repeat(3, max-content);
   align-items: center;
   gap: .25rem;
   margin-block-end: .375rem;
@@ -130,5 +135,9 @@ tp-toc > details > nav:has([data-tp-sidebar-search]:not([hidden])) {
 }
 
 .tp-toc-controls > tp-icon-button[name="search"] {
-  margin-inline-end: auto;
+  justify-self: start;
+}
+
+.tp-toc-controls > [data-tp-sidebar-search] {
+  grid-column: 1 / -1;
 }
