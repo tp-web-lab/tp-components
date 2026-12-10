@@ -244,7 +244,7 @@ export class TpTikz extends TpRenderable {
 		frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
 <link rel="stylesheet" href="${textFontsURL}">
-<style>html,body{margin:0;padding:0}body>div{display:block!important;max-width:100%;height:auto!important}svg{position:static!important;width:100%;max-width:100%;height:auto;display:block}</style>
+<style>html,body{margin:0;padding:0}body>div{display:block!important;margin-inline:auto;max-width:100%;height:auto!important}svg{position:static!important;width:100%;max-width:100%;height:auto;display:block}</style>
 <script>
 const send = data => parent.postMessage({type:'tp-tikz',...data}, '*');
 addEventListener('error', event => send({error:event.message || 'Unable to load TikZJax.'}));

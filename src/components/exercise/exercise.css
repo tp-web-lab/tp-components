@@ -5,8 +5,17 @@ tp-exercise > details > [data-tp-exercise-header] > [data-tp-exercise-title] { m
 tp-exercise > details > [data-tp-exercise-header] > tp-icon { font-size: 1.25em; margin-inline: .35em; vertical-align: middle; }
 tp-exercise > details > [data-tp-exercise-layout] { padding: 1rem; min-inline-size: 0; }
 tp-exercise > details > [data-tp-exercise-layout] > dl { margin: 0; }
-tp-exercise > details > [data-tp-exercise-layout] > dl > dt { font-weight: bold; margin-block: .75rem .5rem; }
-tp-exercise > details > [data-tp-exercise-layout] > dl > dt:first-child { margin-block-start: 0; }
+tp-exercise > details > [data-tp-exercise-layout] > dl > dt {
+  font-size: .75em;
+  font-weight: normal;
+  color: var(--tp-text-muted);
+  margin-block: .75rem 0;
+  padding: .25em .25em .5em;
+}
+tp-exercise > details > [data-tp-exercise-layout] > dl > dt:first-child {
+  margin-block-start: 0;
+  padding-block: 0 .25em;
+}
 tp-exercise > details > [data-tp-exercise-layout] > dl > dd { margin-inline: 0; }
 tp-exercise > details > [data-tp-exercise-layout] > dl > dd > ol { margin-block: 0; padding-inline-start: 1.75rem; }
 tp-exercise > details > [data-tp-exercise-layout] > dl > dd > ol > li + li { margin-block-start: 1rem; }

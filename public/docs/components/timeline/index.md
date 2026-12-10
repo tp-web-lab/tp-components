@@ -158,7 +158,7 @@ Javascript API
   </dl>
 </tp-timeline>
 
-Add `interactive` to browse the same events one at a time. Entries retain their authored order and HTML in both views. In the interactive view, the optional Icon appears immediately before the title text. To place the title inside a custom layout, put `<slot name="title"></slot>` in the Content field where the Title should appear. The date strip accepts any Time label. Recognizable chronological values in ascending order produce a proportional axis. Other labels use evenly spaced markers. An optional HTML time element can supply a machine-readable value independently of the visible label. Navigate with `selectEvent(index)`, `previousEvent()` and `nextEvent()`, and read `selectedIndex` for the current position. Indices start at zero.
+Add `interactive` to browse the same events one at a time. Entries retain their authored order and HTML in both views. In the interactive view, the optional Icon appears immediately before the title text. To place the title inside a custom layout, put `<slot name="title"></slot>` in the Content field where the Title should appear. The date strip accepts any Time label. Recognizable chronological values in ascending order produce a proportional axis. Other labels use evenly spaced markers. An optional HTML time element can supply a machine-readable value independently of the visible label. Click the axis or drag its circular cursor to select the nearest event. Navigate with `selectEvent(index)`, `previousEvent()` and `nextEvent()`, and read `selectedIndex` for the current position. Indices start at zero.
 
 ### Initial configuration
 
@@ -176,7 +176,7 @@ Add `interactive` to browse the same events one at a time. Entries retain their 
 
 <kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
-- To select a date on the focused strip, use the arrow keys or Home/End.
+- To select a date on the focused cursor or date strip, use the arrow keys or Home/End.
 - To scroll the event list left, press <kbd>ArrowLeft</kbd> on the timeline.
 - To scroll the event list right, press <kbd>ArrowRight</kbd> on the timeline.
 

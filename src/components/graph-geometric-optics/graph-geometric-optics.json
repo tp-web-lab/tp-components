@@ -37,6 +37,11 @@
       "description": "Applies node and edge patches to existing IDs, animates their appearance for transition.duration milliseconds (300 by default), then records the change. Resolves after that duration."
     },
     {
+      "name": "centerGraph(): void",
+      "inherited": true,
+      "description": "Centers the complete drawing in the current canvas and adjusts its zoom to fit."
+    },
+    {
       "name": "collapsePalette(): Promise<void>",
       "inherited": true,
       "description": "Collapses all shape palette sections."
@@ -50,6 +55,11 @@
       "name": "cut(): boolean",
       "inherited": true,
       "description": "Copies the selection into the editor-local clipboard, then removes it and connected edges as an undoable change. Returns false when readonly or nothing is selected."
+    },
+    {
+      "name": "defineImpactPoint(impact: string): string | undefined",
+      "inherited": false,
+      "description": "Defines a named point attached to a traced impact, returning its identifier."
     },
     {
       "name": "deleteSelection(): void",
@@ -152,14 +162,29 @@
       "description": "Restores magnification to 1 (100%) without changing graph data."
     },
     {
+      "name": "selectAngleImpact(key: string): void",
+      "inherited": false,
+      "description": "Selects a traced impact by its key from the impact selector."
+    },
+    {
       "name": "selectCommentColor(value: string | undefined): void",
       "inherited": true,
       "description": "Selects the color of subsequently inserted comments, closes the palette and refreshes it."
     },
     {
+      "name": "selectConstructionSupport(key: string): void",
+      "inherited": false,
+      "description": "Selects a traced segment or a construction point as an operand of the active tool. Close an area by selecting its first vertex again."
+    },
+    {
       "name": "selectMany(ids: readonly string[]): void",
       "inherited": true,
       "description": "Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection."
+    },
+    {
+      "name": "selectRay(key: string): void",
+      "inherited": false,
+      "description": "Highlights a traced ray segment. An empty key clears the selection."
     },
     {
       "name": "selectShapeType(type: string): void",
@@ -170,6 +195,16 @@
       "name": "setCommentColor(id: string, color: TpGraphCommentColor): void",
       "inherited": true,
       "description": "Changes the color of a comment node and records the change; throws for an unknown comment or unsupported color."
+    },
+    {
+      "name": "setConstructionPointLabel(id: string, label: string): void",
+      "inherited": false,
+      "description": "Renames a constructed point while preserving references from measurements."
+    },
+    {
+      "name": "setConstructionTool(tool: string): void",
+      "inherited": false,
+      "description": "Chooses a geometry tool and clears its unfinished selection."
     },
     {
       "name": "setEdgeDirection(edgeId: string, direction: TpGraphEdgeDirection): void",
@@ -197,6 +232,16 @@
       "description": "Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph."
     },
     {
+      "name": "setMeasureLabelOffset(key: string, x: number, y: number): void",
+      "inherited": false,
+      "description": "Sets the displayed measurement label's offset from its calculated position, in bench units."
+    },
+    {
+      "name": "setNodeLabelOffset(id: string, x: number, y: number): void",
+      "inherited": false,
+      "description": "Moves an optical element's label relative to the element in bench units."
+    },
+    {
       "name": "setTitle(title: string): void",
       "inherited": true,
       "description": "Trims and stores the graph title, then records an undoable change; an empty string removes visible title text."
@@ -217,6 +262,16 @@
       "description": "Applies edited graph JSON, or refreshes the JSON from the current graph when unchanged or read-only."
     },
     {
+      "name": "toggleAnalysis(): void",
+      "inherited": false,
+      "description": "Opens or closes the optical analysis panel beneath the bench."
+    },
+    {
+      "name": "toggleAngleMeasurement(): void",
+      "inherited": false,
+      "description": "Shows or hides the angle tool and its selectable ray impacts."
+    },
+    {
       "name": "toggleAreaSelection(): Promise<void>",
       "inherited": true,
       "description": "Enables or disables rectangular graph selection."
@@ -235,6 +290,11 @@
       "name": "toggleJson(): Promise<void>",
       "inherited": true,
       "description": "Shows or hides the graph JSON panel."
+    },
+    {
+      "name": "togglePalette(): void",
+      "inherited": true,
+      "description": "Shows or hides the shape palette."
     },
     {
       "name": "trace(): void",
@@ -340,13 +400,21 @@
     {
       "name": "tp-markdown",
       "summary": "Markdown rendering component."
+    },
+    {
+      "name": "tp-numberfield",
+      "summary": "Numeric field with an optional native range slider."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
     }
   ],
   "credits": [],
   "userHelp": {
     "displayName": "Geometric optics",
     "introduction": "The custom `<tp-graph-geometric-optics>` element edits and simulates a paraxial geometric-optics bench.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Drag | Drag optical components from the palette and move them along the bench. |\n| Select | Select the object to edit its height, a lens to edit its signed focal length, a homogeneous medium to edit its refractive index, or a plane interface to edit its left and right indices. |\n| Using the component | Rays are computed automatically and are not graph edges. |\n| Using the component | Each thin lens participates in the trace only while its center is on the optical axis. |\n| Using the component | Moving one lens vertically away from the axis hides only its own focal points and optical effect; aligned lenses and plane interfaces remain active. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Toggle editor toolbar. |\n| :tp-icon:{name=\"sync\" size=\"2em\"} Synchronize graph and JSON | Synchronize graph and JSON. |\n| :tp-icon:{name=\"arrow-expand-vertical\" size=\"2em\"} Expand all | Expand all. |\n| :tp-icon:{name=\"arrow-collapse-vertical\" size=\"2em\"} Collapse all | Collapse all. |\n| :tp-icon:{name=\"undo\" size=\"2em\"} Undo | Undo. |\n| :tp-icon:{name=\"redo\" size=\"2em\"} Redo | Redo. |\n| :tp-icon:{name=\"select\" size=\"2em\"} Select area | Select area. |\n| :tp-icon:{name=\"content-copy\" size=\"2em\"} Copy | Copy. |\n| :tp-icon:{name=\"content-cut\" size=\"2em\"} Cut | Cut. |\n| :tp-icon:{name=\"content-paste\" size=\"2em\"} Paste | Paste. |\n| :tp-icon:{name=\"text-short\" size=\"2em\"} Label | Label. |\n| :tp-icon:{name=\"format-title\" size=\"2em\"} Graph title | Graph title. |\n| :tp-icon:{name=\"magnify-minus-outline\" size=\"2em\"} Zoom out | Zoom out. |\n| :tp-icon:{name=\"magnify-plus-outline\" size=\"2em\"} Zoom in | Zoom in. |\n| :tp-icon:{name=\"grid\" size=\"2em\"} Show or hide grid | Show or hide grid. |\n| :tp-icon:{name=\"file-upload\" size=\"2em\"} Import JSON | Import JSON. |\n| :tp-icon:{name=\"file-download\" size=\"2em\"} Export JSON | Export JSON. |\n| :tp-icon:{name=\"language-json\" size=\"2em\"} Show or hide graph JSON | Show or hide graph JSON. |\n| :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color | Choose an accent color. |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose the light, dark or automatic theme. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Enter or leave fullscreen. |\n| :tp-icon:{name=\"image-download\" size=\"2em\"} Save image | Save the content as an image. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"center\" size=\"2em\"} Center graph | Fit the entire drawing below the title. A predefined graph is fitted on first display and again on entering fullscreen. Leaving fullscreen restores the previous view. |\n| Drag | Drag optical components from the palette and move them along the bench. |\n| Select | Select any optical element to edit its X and Y coordinates using the sliders. Positive Y is above the optical axis. Lenses, interfaces, mirrors and screens start at a height of 400 bench units. Select one to adjust its height from 100 to 500. Curved surfaces increase their radius or lens thickness if needed to accommodate the aperture. Select the object to edit its height, a lens to edit its signed focal length, a homogeneous medium to edit its refractive index, or a plane interface to edit its left and right indices. |\n| :tp-icon:{library=\"geometry\" name=\"ray\" size=\"2em\"} Select ray | Click a traced segment to highlight it. Click it again to clear the selection. |\n| :tp-icon:{library=\"geometry\" name=\"intersection\" size=\"2em\"} Intersection point | Select an impact or two crossing ray segments to define a named point. |\n| :tp-icon:{library=\"geometry\" name=\"length\" size=\"2em\"} Length | Measure a segment or the distance between two points. |\n| :tp-icon:{library=\"geometry\" name=\"area\" size=\"2em\"} Area | Select the vertices in order, then select the first vertex again to close the polygon. |\n| :tp-icon:{library=\"geometry\" name=\"angle\" size=\"2em\"} Angle | Measure the angle between two intersecting segments or through three points with the vertex second. |\n| :tp-icon:{library=\"geometry\" name=\"perpendicular\" size=\"2em\"} Measure optical angles | Choose a marked impact on the bench or in the Impact list to see the local normal and the angles of incidence, reflection and refraction for the traced branches. |\n| Support | Choose between overlapping rays or points. |\n| Drag a measurement value | Reposition an angle, length or area label relative to its measurement. Undo restores its previous position. |\n| Parameter slider | Drag to adjust the selected optical element and watch the rays move. Use the arrow keys to adjust by one step. |\n| :tp-icon:{name=\"table\" size=\"2em\"} Optical analysis | Open or close the analysis panel below the bench. It starts closed. |\n| Using the component | Rays are computed automatically and are not graph edges. |\n| Using the component | Each thin lens participates in the trace only while its center is on the optical axis. |\n| Using the component | Moving one lens vertically away from the axis hides only its own focal points and optical effect; aligned lenses and plane interfaces remain active. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Toggle editor toolbar. |\n| :tp-icon:{name=\"sync\" size=\"2em\"} Synchronize graph and JSON | Synchronize graph and JSON. |\n| :tp-icon:{name=\"arrow-expand-vertical\" size=\"2em\"} Expand all | Expand all. |\n| :tp-icon:{name=\"arrow-collapse-vertical\" size=\"2em\"} Collapse all | Collapse all. |\n| :tp-icon:{name=\"menu-close\" size=\"2em\"} Show palette / :tp-icon:{name=\"menu-open\" size=\"2em\"} Hide palette | Show or hide the optical shape palette. |\n| :tp-icon:{name=\"undo\" size=\"2em\"} Undo | Undo. |\n| :tp-icon:{name=\"redo\" size=\"2em\"} Redo | Redo. |\n| :tp-icon:{name=\"select\" size=\"2em\"} Select area | Select area. |\n| :tp-icon:{name=\"content-copy\" size=\"2em\"} Copy | Copy. |\n| :tp-icon:{name=\"content-cut\" size=\"2em\"} Cut | Cut. |\n| :tp-icon:{name=\"content-paste\" size=\"2em\"} Paste | Paste. |\n| :tp-icon:{name=\"text-short\" size=\"2em\"} Label | Label. |\n| :tp-icon:{name=\"format-title\" size=\"2em\"} Graph title | Graph title. |\n| :tp-icon:{name=\"magnify-minus-outline\" size=\"2em\"} Zoom out | Zoom out. |\n| :tp-icon:{name=\"magnify-plus-outline\" size=\"2em\"} Zoom in | Zoom in. |\n| :tp-icon:{name=\"grid\" size=\"2em\"} Show or hide grid | Show or hide grid. |\n| :tp-icon:{name=\"file-upload\" size=\"2em\"} Import JSON | Import JSON. |\n| :tp-icon:{name=\"file-download\" size=\"2em\"} Export JSON | Export JSON. |\n| :tp-icon:{name=\"language-json\" size=\"2em\"} Show or hide graph JSON | Show or hide graph JSON. |\n| :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color | Choose an accent color. |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose the light, dark or automatic theme. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Expand the optical bench and its tools to fill the screen. The figure scales to fit. Leave fullscreen to return to the paraxial analysis. |\n| :tp-icon:{name=\"image-download\" size=\"2em\"} Save image | Save the content as an image. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>←</kbd> / <kbd>→</kbd> | Adjust a focused parameter slider by one step. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

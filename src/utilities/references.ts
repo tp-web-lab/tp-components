@@ -33,6 +33,8 @@ export function referenceLabel(element: Element): string {
 		const value = element.getAttribute(name)?.trim();
 		if (value) return value;
 	}
+	if (element.matches("figcaption, caption"))
+		return element.textContent?.trim() ?? "";
 	const caption = element
 		.querySelector(
 			":scope > caption, :scope > figcaption, :scope > figure > figcaption",

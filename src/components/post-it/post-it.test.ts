@@ -171,10 +171,15 @@ it("toggles from the pin without losing focus, content or disclosure semantics",
 		note.querySelector("[data-post-it-content]")?.id,
 	);
 	expect(button?.getAttribute("aria-label")).toBe("Open note: Reminder");
+	expect(button?.title).toBe("Reminder");
 	expect(document.activeElement).toBe(button);
 	expect(listener).toHaveBeenCalledOnce();
 	button?.click();
 	expect(note.lite).toBe(false);
+	note.heading = "New title";
+	expect(button?.title).toBe("New title");
+	note.heading = "";
+	expect(button?.title).toBe("Fold note");
 	expect(button?.getAttribute("aria-expanded")).toBe("true");
 	expect(listener.mock.calls[0]?.[0].detail).toEqual({ lite: true });
 	expect(listener.mock.calls[1]?.[0].detail).toEqual({ lite: false });

@@ -41,7 +41,8 @@
   padding: var(--tp-card-padding, 1rem);
 }
 
-.tp-card-header {
+.tp-card-header.tp-h5 {
+  margin: 0;
   flex: none;
   border-bottom: 1px solid var(--tp-card-border-color, var(--tp-neutral-stroke-soft, #d6d9df));
   background: var(--tp-card-header-background, var(--tp-card-section-background));

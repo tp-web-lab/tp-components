@@ -111,6 +111,9 @@ export class TpCard extends TpRenderable {
 				section === "main" ? "div" : section,
 			);
 			element.className = `tp-card-${section}`;
+			if (section === "header") {
+				element.classList.add("tp-h5");
+			}
 			const media =
 				section === "main" && !content.has("header") && !content.has("footer")
 					? this.findOnlyMedia(nodes)

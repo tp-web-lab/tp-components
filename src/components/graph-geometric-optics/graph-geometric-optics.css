@@ -1,5 +1,8 @@
 tp-graph-geometric-optics { display: block; }
-tp-graph-geometric-optics .tp-graph-link-button-group { display: none; }
+/* Rays are traced automatically. Manual connection handles would cover the optical labels. */
+tp-graph-geometric-optics .tp-graph-link-button-group,
+tp-graph-geometric-optics .tp-graph-port,
+tp-graph-geometric-optics .tp-graph-port-layer { display: none; }
 tp-graph-geometric-optics [data-palette-id^="optics-"] .tp-graph-palette-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 tp-graph-geometric-optics [data-palette-id="optics-mirrors"] .tp-graph-palette-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 tp-graph-geometric-optics [data-palette-id="optics-interfaces"] .tp-graph-palette-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -22,7 +25,7 @@ tp-graph-geometric-optics .tp-graph-palette .tp-optics-mirror-backing.is-preview
 .tp-optics-curved-interface { fill: none; stroke-width: 2.5; }
 .tp-optics-mirror { fill: none; stroke-width: 2.5; stroke-linecap: round; }
 .tp-optics-mirror-backing { fill: none; stroke: var(--tp-text-body); stroke-width: 2; pointer-events: none; }
-.tp-optics-normal { stroke: var(--tp-neutral-stroke-strong); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.tp-optics-normal { stroke: var(--tp-neutral-stroke-mid, currentColor); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
 .tp-optics-axis-graduation { pointer-events: none; }
 .tp-optics-axis { stroke: var(--tp-neutral-stroke-strong, var(--tp-text-muted)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .tp-optics-axis-tick { stroke: var(--tp-neutral-stroke-strong, var(--tp-text-muted)); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -40,17 +43,32 @@ tp-graph-geometric-optics .tp-graph-palette .tp-optics-mirror-backing.is-preview
 .tp-optics-color-1 { color: var(--tp-info-stroke-mid); stroke: var(--tp-info-stroke-mid); stop-color: var(--tp-info-stroke-mid); }
 .tp-optics-color-2 { color: var(--tp-success-stroke-mid); stroke: var(--tp-success-stroke-mid); stop-color: var(--tp-success-stroke-mid); }
 .tp-optics-color-3 { color: var(--tp-warning-stroke-mid); stroke: var(--tp-warning-stroke-mid); stop-color: var(--tp-warning-stroke-mid); }
-.tp-optics-color-4 { color: var(--tp-neutral-stroke-strong); stroke: var(--tp-neutral-stroke-strong); stop-color: var(--tp-neutral-stroke-strong); }
-tp-graph-geometric-optics .tp-graph-specific-toolbar { block-size: 3rem; min-block-size: 3rem; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; }
+.tp-optics-color-4 { color: var(--tp-neutral-stroke-strong); stroke: var(--tp-neutral-stroke-mid, currentColor); stop-color: var(--tp-neutral-stroke-strong); }
+tp-graph-geometric-optics .tp-graph-specific-toolbar { min-block-size: 3rem; flex: 0 0 auto; flex-wrap: wrap; }
 tp-graph-geometric-optics .tp-graph-specific-toolbar .tp-graph-toolbar-message { flex: 0 0 auto; white-space: nowrap; }
+.tp-optics-measure-controls { display: inline-flex; align-items: center; flex: 0 1 auto; max-inline-size: 100%; gap: .35rem; }
+.tp-optics-measure-controls > .tp-optics-parameter { flex: 0 1 auto; min-inline-size: 0; }
+.tp-optics-measure-controls select[data-optics-impact-select] { width: auto; min-inline-size: 0; max-inline-size: 24ch; }
 .tp-optics-parameter { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .35rem; white-space: nowrap; font-size: .78rem; }
+.tp-optics-parameter > label { display: inline-flex; align-items: center; gap: .35rem; }
 .tp-optics-parameter[hidden] { display: none; }
-.tp-optics-parameter input, .tp-optics-parameter select { width: 4.75rem; min-height: 1.8rem; border: 1px solid var(--tp-neutral-stroke-soft); border-radius: .35rem; color: inherit; background: var(--tp-paper-color); }
-.tp-optics-parameter select[data-optics-curvature] { width: 6.5rem; }
+.tp-optics-parameter select { width: 4.75rem; min-height: 1.8rem; border: 1px solid var(--tp-neutral-stroke-soft); border-radius: .35rem; color: inherit; background: var(--tp-paper-color); }
+.tp-graph-specific-toolbar .tp-optics-parameter { max-inline-size: 100%; }
+.tp-optics-parameter tp-numberfield[range] { inline-size: max-content; }
+.tp-optics-parameter tp-numberfield[range] [data-tp-numberfield-label] {
+  grid-template-columns: max-content minmax(0, 11rem);
+}
+.tp-optics-parameter select[data-optics-curvature], .tp-optics-parameter select[data-optics-mirror-shape] { width: auto; min-width: 6.5rem; }
 .tp-optics-parameter select[data-optics-grin-profile] { width: 10rem; }
-.tp-optics-parameter input[data-optics-parameter="coefficient"] { width: 8rem; }
-.tp-optics-parameter.tp-optics-expression input { width: 13rem; }
-.tp-optics-parameter.tp-optics-expression input[aria-invalid="true"] { border-color: var(--tp-danger-stroke-mid); color: var(--tp-danger-text-colorful); background: var(--tp-danger-fill-softer); outline: 1px solid var(--tp-danger-stroke-soft); }
+tp-textfield.tp-optics-parameter { inline-size: max-content; }
+tp-textfield.tp-optics-parameter > [data-tp-textfield-label] {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 13rem);
+}
+.tp-optics-expression[aria-invalid="true"] [data-tp-textfield-control] { border-color: var(--tp-danger-stroke-mid); color: var(--tp-danger-text-colorful); background: var(--tp-danger-fill-softer); outline: 1px solid var(--tp-danger-stroke-soft); }
+/* Panel headings sit against the frame, including inside a document section. */
+tp-graph-geometric-optics > .tp-graph-results > .tp-graph-results-header,
+.tp-optics-results > section > h4:first-child { --tp-content-spacing: 0rem; }
 .tp-optics-results { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(24rem, 2fr); gap: 1rem; }.tp-optics-results h4 { margin: 0 0 .5rem; }
 .tp-optics-analysis-summary > h4:not(:first-child) { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--tp-neutral-stroke-soft); }
 .tp-optics-lens-details + .tp-optics-lens-details { margin-top: .75rem; }.tp-optics-lens-details h5 { margin: 0 0 .35rem; color: var(--tp-text-body); }
@@ -59,3 +77,26 @@ tp-graph-geometric-optics .tp-graph-specific-toolbar .tp-graph-toolbar-message {
 .tp-optics-results dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .75rem; margin: 0; }.tp-optics-results dt { font-weight: 600; }.tp-optics-results dd { margin: 0; text-transform: capitalize; }
 .tp-optics-results [data-mathjax-display="false"], .tp-optics-results mjx-container:not([display="true"]) { display: inline; }.tp-graph-results .tp-optics-results mjx-container svg { display: inline-block; min-width: 0; max-width: none; vertical-align: inherit; }
 @media (max-width: 48rem) { .tp-optics-results { grid-template-columns: minmax(0, 1fr); } }
+
+.tp-optics-drop { fill: var(--tp-info-fill-soft, lightblue); stroke: var(--tp-info-stroke-mid, steelblue); stroke-width: 2; }
+.tp-optics-impact-layer [data-impact] { fill: var(--tp-paper-color); stroke: var(--tp-brand-text-colorful); stroke-width: 2; cursor: pointer; pointer-events: all; }
+.tp-optics-impact-layer [data-impact]:hover { fill: var(--tp-brand-fill-mid); }
+.tp-optics-angle-reading { pointer-events: none; }
+.tp-optics-angle-reading .tp-optics-normal { stroke: var(--tp-text-body, currentColor); stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.tp-optics-angle-reading path { fill: none; stroke: var(--tp-brand-text-colorful); stroke-width: 2; }
+.tp-optics-angle-reading text { fill: var(--tp-text-body); stroke: var(--tp-paper-color); stroke-width: 3; paint-order: stroke; font: 12px system-ui, sans-serif; }
+.tp-optics-ray-target { stroke: transparent; stroke-width: 10; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; }
+.tp-optics-ray-target:is(:hover, .is-selected) { stroke: var(--tp-brand-text-colorful); stroke-opacity: .55; stroke-width: 5; }
+.tp-optics-construction-reading, .tp-optics-construction-point { pointer-events: none; }
+.tp-optics-construction-reading :is(path, polyline, polygon) { fill: none; stroke: var(--tp-brand-text-colorful); stroke-width: 1.5; stroke-dasharray: 4 2; }
+.tp-optics-construction-reading polygon { fill: var(--tp-brand-fill-soft); fill-opacity: .35; }
+.tp-optics-construction-point circle { fill: var(--tp-paper-color); stroke: var(--tp-brand-text-colorful); stroke-width: 2; }
+.tp-optics-construction-point.is-selected circle { fill: var(--tp-brand-text-colorful); }
+.tp-optics-construction-point[data-optics-support] { pointer-events: all; cursor: pointer; }
+.tp-optics-construction-reading text, .tp-optics-construction-point text { fill: var(--tp-text-body); stroke: var(--tp-paper-color); stroke-width: 3; paint-order: stroke; font: 12px system-ui, sans-serif; }
+.tp-optics-parameter select[data-optics-support-select] { width: auto; max-width: 26ch; }
+
+tp-graph-geometric-optics:not([readonly]) :is(text[data-measure-label], text[data-optics-node-label]) { pointer-events: all; cursor: grab; touch-action: none; user-select: none; }
+tp-graph-geometric-optics:not([readonly]) :is(text[data-measure-label], text[data-optics-node-label]):active { cursor: grabbing; }
+
+tp-graph-geometric-optics:not([readonly]) text[data-construction-label] { pointer-events: all; cursor: text; }

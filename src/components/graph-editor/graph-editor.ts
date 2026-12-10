@@ -424,6 +424,7 @@ const ANNOTATION_PALETTE: TpGraphPalette = {
  * @cssprop --tp-graph-editor-node-stroke Outline color of graph nodes.
  * @cssprop --tp-graph-editor-node-fill Fill color of graph nodes.
  * @cssprop --tp-graph-editor-edge-color Stroke color of graph edges.
+ * @attr {boolean} palette = false - Opens the shape palette beside the canvas.
  * @attr {string} src = "" - URL of a tp/graph JSON document loaded at initialization.
  * @attr {boolean} readonly = false - Prevents graph editing while keeping navigation available.
  * @attr {boolean} grid = false - Displays and uses the snapping grid.
@@ -461,8 +462,6 @@ export class TpGraphEditor extends TpRenderable {
 	private collapsePaletteAction: () => void | Promise<void> = () => {};
 
 	private toggleJsonAction: () => void | Promise<void> = () => {};
-
-	private toggleEditorToolbarAction: () => void | Promise<void> = () => {};
 
 	private toggleGridAction: () => void | Promise<void> = () => {};
 
@@ -514,12 +513,23 @@ export class TpGraphEditor extends TpRenderable {
 	} | null = null;
 	private idCounter = 0;
 	private initialized = false;
+	private initialFitPending = false;
 	private initializationScheduled = false;
 	private initializationObserver: MutationObserver | null = null;
 	private interactionBound = false;
 	private initialGraphSourceSnapshot: string | null = null;
 	private sourceFilename: string | null = null;
 	private zoomValue = 1;
+	private sceneScale = 1;
+	private fullscreenFrame: {
+		x: number;
+		y: number;
+		width: number;
+		height: number;
+	} | null = null;
+	private viewBeforeFullscreen: { pan: TpGraphPoint; zoom: number } | null =
+		null;
+	private fullscreenViewport: TpGraphPoint | null = null;
 	private commentPaletteColor: TpGraphCommentColor = "neutral";
 	protected activeEdgeDirection: TpGraphEdgeDirection = "forward";
 	private activeEdgeRouting: TpGraphEdgeRouting = "straight";
@@ -547,7 +557,45 @@ export class TpGraphEditor extends TpRenderable {
 	private static readonly zoomFactor = 1.2;
 
 	public static get observedAttributes(): string[] {
-		return ["readonly", "grid", "grid-size", "ports-visible", "message", "src"];
+		return [
+			"readonly",
+			"palette",
+			"grid",
+			"grid-size",
+			"ports-visible",
+			"message",
+			"src",
+		];
+	}
+
+	/** Whether the shape palette is visible. */
+	public get palette(): boolean {
+		return this.hasAttribute("palette");
+	}
+	public set palette(visible: boolean) {
+		this.toggleAttribute("palette", visible);
+	}
+
+	/** Shows or hides the shape palette. */
+	public togglePalette(): void {
+		this.palette = !this.palette;
+	}
+
+	private syncPaletteVisibility(): void {
+		const panel = this.querySelector<HTMLElement>(".tp-graph-palette");
+		const toggle = this.querySelector<HTMLElement>(
+			'[data-action="toggle-palette"]',
+		);
+		if (!panel || !toggle) return;
+		panel.hidden = !this.palette;
+		panel.id = `${this.id}-palette`;
+		toggle.setAttribute("name", this.palette ? "menu-open" : "menu-close");
+		const label = this.palette ? "Hide palette" : "Show palette";
+		toggle.setAttribute("label", label);
+		toggle.setAttribute("title", label);
+		const button = toggle.querySelector("button");
+		button?.setAttribute("aria-controls", panel.id);
+		button?.setAttribute("aria-expanded", String(this.palette));
 	}
 
 	public constructor() {
@@ -611,7 +659,11 @@ export class TpGraphEditor extends TpRenderable {
 		this.viewportResizeObserver = null;
 	}
 
-	protected attributeChangedCallback(): void {
+	protected attributeChangedCallback(name?: string): void {
+		if (name === "palette") {
+			this.syncPaletteVisibility();
+			return;
+		}
 		if (this.isConnected && this.initialized) this.render();
 	}
 
@@ -649,6 +701,7 @@ export class TpGraphEditor extends TpRenderable {
 		}
 		this.committedGraph = cloneGraph(this.graphValue);
 		this.initialized = true;
+		this.initialFitPending = this.graphValue.nodes.length > 0;
 		this.bindCanvasInteraction();
 		this.render();
 	}
@@ -660,6 +713,8 @@ export class TpGraphEditor extends TpRenderable {
 		this.validateGraph(graph);
 		const previous = cloneGraph(this.graphValue);
 		this.graphValue = { ...cloneGraph(graph), title: graph.title ?? "" };
+		if (graph.nodes.length === 0) this.initialFitPending = false;
+		else if (previous.nodes.length === 0) this.initialFitPending = true;
 		this.normalizeSelfLinks();
 		this.selectedId = null;
 		this.selectedIds.clear();
@@ -671,7 +726,7 @@ export class TpGraphEditor extends TpRenderable {
 			this.redoStack = [];
 		}
 		this.committedGraph = cloneGraph(this.graphValue);
-		if (this.isConnected) this.render();
+		if (this.isConnected && this.initialized) this.render();
 	}
 
 	/**
@@ -853,7 +908,43 @@ export class TpGraphEditor extends TpRenderable {
 	 * @summary Decreases magnification by the configured zoom factor, down to the supported minimum.
 	 */
 	public zoomOut(): void {
-		this.setZoom(this.zoomValue / TpGraphEditor.zoomFactor);
+		if (this.zoomValue > TpGraphEditor.minimumZoom)
+			this.setZoom(this.zoomValue / TpGraphEditor.zoomFactor);
+	}
+
+	private fittedScale(
+		frame: { width: number; height: number },
+		width: number,
+		height: number,
+	): number {
+		const margin = Math.min(16, width / 4, height / 4);
+		return Math.min(
+			TpGraphEditor.maximumZoom,
+			(width - 2 * margin) / frame.width,
+			(height - 2 * margin) / frame.height,
+		);
+	}
+
+	/** Centers the complete drawing in the current canvas and adjusts its zoom to fit. */
+	public centerGraph(): void {
+		const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
+		if (!canvas) return;
+		const rect = canvas.getBoundingClientRect();
+		const width = rect.width || this.viewportPixels.x;
+		const height = rect.height || this.viewportPixels.y;
+		const frame = this.framingBounds(canvas);
+		this.initialFitPending = false;
+		const fit = this.fittedScale(frame, width, height);
+		const baseScale = this.fullscreenFrame
+			? this.fittedScale(this.fullscreenFrame, width, height)
+			: 1;
+		this.zoomValue = Math.min(TpGraphEditor.maximumZoom, fit / baseScale);
+		const scale = this.zoomValue * baseScale;
+		this.pan = {
+			x: frame.x + (frame.width - width / scale) / 2,
+			y: frame.y + (frame.height - height / scale) / 2,
+		};
+		this.render();
 	}
 
 	/**
@@ -877,7 +968,7 @@ export class TpGraphEditor extends TpRenderable {
 		const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
 		if (!canvas) throw new Error("The graph canvas is not ready.");
 		const clone = canvas.cloneNode(true) as SVGSVGElement;
-		const contentBounds = this.exportContentBounds(canvas);
+		const contentBounds = this.contentBounds(canvas);
 		const padding = 24;
 		const titleHeight = this.graphValue.title ? 36 : 0;
 		const width = Math.max(1, Math.ceil(contentBounds.width + padding * 2));
@@ -966,7 +1057,17 @@ export class TpGraphEditor extends TpRenderable {
 		return new XMLSerializer().serializeToString(clone);
 	}
 
-	private exportContentBounds(canvas: SVGSVGElement): {
+	private framingBounds(canvas: SVGSVGElement) {
+		const bounds = this.contentBounds(canvas);
+		const world = this.graphWorldBounds();
+		const left = Math.min(bounds.x, world?.minX ?? bounds.x);
+		const top = Math.min(bounds.y, world?.minY ?? bounds.y);
+		const right = Math.max(bounds.x + bounds.width, world?.maxX ?? -Infinity);
+		const bottom = Math.max(bounds.y + bounds.height, world?.maxY ?? -Infinity);
+		return { x: left, y: top, width: right - left, height: bottom - top };
+	}
+
+	private contentBounds(canvas: SVGSVGElement): {
 		x: number;
 		y: number;
 		width: number;
@@ -1546,8 +1647,56 @@ export class TpGraphEditor extends TpRenderable {
 			interfaceElement = this.querySelector<HTMLElement>(
 				":scope > .tp-graph-interface",
 			);
+			interfaceElement?.addEventListener("fullscreenchange", () =>
+				this.render(),
+			);
 		}
 		if (!interfaceElement) return;
+		this.sceneScale = this.zoomValue;
+		if (
+			this.ownerDocument.fullscreenElement === interfaceElement &&
+			currentCanvas
+		) {
+			if (!this.fullscreenFrame) {
+				this.viewBeforeFullscreen = {
+					pan: { ...this.pan },
+					zoom: this.zoomValue,
+				};
+				this.fullscreenFrame = this.framingBounds(currentCanvas);
+				this.zoomValue = 1;
+			}
+			const frame = this.fullscreenFrame;
+			const fit = this.fittedScale(
+				frame,
+				this.viewportPixels.x,
+				this.viewportPixels.y,
+			);
+			this.sceneScale = this.zoomValue * fit;
+			const viewport = {
+				x: this.viewportPixels.x / fit,
+				y: this.viewportPixels.y / fit,
+			};
+			if (this.fullscreenViewport) {
+				// Fullscreen layout can settle after fullscreenchange (toolbar, palette or title wrapping).
+				this.pan.x +=
+					(this.fullscreenViewport.x - viewport.x) / (2 * this.zoomValue);
+				this.pan.y +=
+					(this.fullscreenViewport.y - viewport.y) / (2 * this.zoomValue);
+			} else {
+				this.pan = {
+					x: frame.x + (frame.width - viewport.x) / 2,
+					y: frame.y + (frame.height - viewport.y) / 2,
+				};
+			}
+			this.fullscreenViewport = viewport;
+		} else if (this.viewBeforeFullscreen) {
+			this.pan = this.viewBeforeFullscreen.pan;
+			this.zoomValue = this.viewBeforeFullscreen.zoom;
+			this.sceneScale = this.zoomValue;
+			this.viewBeforeFullscreen = null;
+			this.fullscreenFrame = null;
+			this.fullscreenViewport = null;
+		}
 		interfaceElement.innerHTML = `<div class="tp-graph-editor-shell">
       <aside class="tp-graph-palette" aria-label="Shape palette">
         <tp-toolbar class="tp-graph-palette-controls tp-toolbar-embedded" role="toolbar" aria-label="Palette sections">
@@ -1559,6 +1708,7 @@ export class TpGraphEditor extends TpRenderable {
       </aside>
       <div class="tp-graph-workspace">
         <tp-toolbar class="tp-graph-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Graph tools">
+          <tp-icon-button size="xs" data-action="toggle-palette"></tp-icon-button>
           <tp-icon-button size="xs" name="undo" label="Undo" data-action="undo" ${this.undoStack.length === 0 || this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="redo" label="Redo" data-action="redo" ${this.redoStack.length === 0 || this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="select" label="Select area" data-action="select-area" class="${this.selectionMode ? "is-active" : ""}" aria-pressed="${String(this.selectionMode)}"></tp-icon-button>
@@ -1570,6 +1720,7 @@ export class TpGraphEditor extends TpRenderable {
           <tp-icon-button size="xs" name="format-title" label="Graph title" data-action="title" ${this.readonly ? "disabled" : ""}></tp-icon-button>
           <tp-icon-button size="xs" name="magnify-minus-outline" label="Zoom out" data-action="zoom-out"></tp-icon-button>
           <tp-icon-button size="xs" name="magnify-plus-outline" label="Zoom in" data-action="zoom-in"></tp-icon-button>
+          <tp-icon-button size="xs" name="center" label="Center graph" title="Center graph" data-action="center-graph"></tp-icon-button>
           <tp-icon-button size="xs" name="grid" label="Show or hide grid" data-action="toggle-grid" aria-pressed="${String(this.hasAttribute("grid"))}"></tp-icon-button>
           <tp-divider orientation="vertical" inline></tp-divider>
           <tp-icon-button size="xs" name="file-upload" label="Import JSON" data-action="import" ${this.readonly ? "disabled" : ""}></tp-icon-button>
@@ -1579,15 +1730,16 @@ export class TpGraphEditor extends TpRenderable {
           <input class="tp-graph-import-input" data-role="import" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true" />
           <label class="tp-graph-comment-color-label" ${selectedCommentColor === null ? "hidden" : ""}>Color <select data-action="comment-color" ${this.readonly ? "disabled" : ""}>${GRAPH_COMMENT_COLORS.map((color) => `<option value="${color}" ${color === (selectedCommentColor ?? "neutral") ? "selected" : ""}>${color}</option>`).join("")}</select></label>
           <span class="tp-graph-toolbar-spacer"></span>
+          <tp-divider orientation="vertical" inline></tp-divider>
           <tp-color${controllerAnchor} preset="${escapeXml(currentColorPreset)}" size="xs"></tp-color>
           <tp-theme${controllerAnchor} mode="${themeMode}" size="xs"></tp-theme>
-          <tp-fullscreen${controllerAnchor} size="xs"></tp-fullscreen>
+          <tp-fullscreen anchor="#${escapeXml(CSS.escape(this.id))} > .tp-graph-interface" size="xs"></tp-fullscreen>
         </tp-toolbar>
         <div class="tp-graph-canvas-frame">
           ${this.graphValue.title ? `<h2 class="tp-graph-title">${escapeXml(this.graphValue.title)}</h2>` : ""}
-          <svg class="tp-graph-canvas" tabindex="0" role="application" aria-label="Graph editor">
+          <svg class="tp-graph-canvas" ${this.hasAttribute("grid") ? "data-grid" : ""} tabindex="0" role="application" aria-label="Graph editor">
             <defs><marker id="tp-graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
-            <g class="tp-graph-scene" transform="translate(${-this.pan.x * this.zoomValue} ${-this.pan.y * this.zoomValue}) scale(${this.zoomValue})">
+            <g class="tp-graph-scene" transform="translate(${-this.pan.x * this.sceneScale} ${-this.pan.y * this.sceneScale}) scale(${this.sceneScale})">
               <g class="tp-graph-edges">${this.graphValue.edges.map((edge) => this.renderEdge(edge)).join("")}</g>
               <g class="tp-graph-nodes">${this.graphValue.nodes.map((node) => this.renderNode(node)).join("")}</g>
               <g class="tp-graph-port-layer">${this.graphValue.nodes.map((node) => this.renderPortOverlay(node)).join("")}</g>
@@ -1619,6 +1771,11 @@ export class TpGraphEditor extends TpRenderable {
 		this.ensureGraphCodeEditor();
 		this.observeCanvasViewport();
 		this.bindEvents();
+		if (this.initialFitPending) {
+			const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
+			const size = canvas?.getBoundingClientRect();
+			if (size && size.width > 0 && size.height > 0) this.centerGraph();
+		}
 	}
 
 	private observeCanvasViewport(): void {
@@ -1630,6 +1787,7 @@ export class TpGraphEditor extends TpRenderable {
 			const bounds = entries[0]?.contentRect;
 			if (!bounds || bounds.width <= 0 || bounds.height <= 0) return;
 			if (
+				!this.initialFitPending &&
 				Math.abs(bounds.width - this.viewportPixels.x) < 0.5 &&
 				Math.abs(bounds.height - this.viewportPixels.y) < 0.5
 			)
@@ -1670,6 +1828,10 @@ export class TpGraphEditor extends TpRenderable {
 				this.pendingGraphCodeSource = source;
 				this.graphCodeEditor?.setAttribute("data-dirty", "");
 			});
+			this.querySelector('[data-action="editor-toolbar"]')?.addEventListener(
+				"click",
+				() => void this.toggleEditorToolbar(),
+			);
 			this.querySelector('[data-action="sync-json"]')?.addEventListener(
 				"click",
 				() => this.syncGraphCode(),
@@ -1733,6 +1895,34 @@ export class TpGraphEditor extends TpRenderable {
 		}
 	}
 
+	/** Updates a node during a continuous edit while keeping the active toolbar control mounted. */
+	protected applyNodeData(updated: TpGraphNode, startEdit: boolean): boolean {
+		const node = this.node(updated.id);
+		if (
+			!node ||
+			(node.x === updated.x &&
+				node.y === updated.y &&
+				node.type === updated.type &&
+				node.label === updated.label &&
+				JSON.stringify(node.data) === JSON.stringify(updated.data))
+		)
+			return false;
+		if (startEdit) {
+			this.undoStack.push(cloneGraph(this.graphValue));
+			this.redoStack = [];
+		}
+		node.x = updated.x;
+		node.y = updated.y;
+		node.type = updated.type;
+		node.label = updated.label;
+		node.data = updated.data;
+		this.committedGraph = cloneGraph(this.graphValue);
+		const element = this.querySelector(
+			`.tp-graph-node[data-node-id="${CSS.escape(node.id)}"]`,
+		);
+		if (element) element.outerHTML = this.renderNode(node);
+		return true;
+	}
 	private renderNode(node: TpGraphNode): string {
 		const shape = this.findShape(node.type);
 		const nodeWidth = shapeDimension(shape?.width, node, 64);
@@ -1798,8 +1988,8 @@ export class TpGraphEditor extends TpRenderable {
 	}
 
 	private renderMinimap(): string {
-		const viewportWidth = this.viewportPixels.x / this.zoomValue;
-		const viewportHeight = this.viewportPixels.y / this.zoomValue;
+		const viewportWidth = this.viewportPixels.x / this.sceneScale;
+		const viewportHeight = this.viewportPixels.y / this.sceneScale;
 		const extents = this.graphValue.nodes.map((node) => {
 			const shape = this.findShape(node.type);
 			const halfWidth = shapeDimension(shape?.width, node, 64) / 2;
@@ -1813,30 +2003,38 @@ export class TpGraphEditor extends TpRenderable {
 		});
 		const worldBounds = this.graphWorldBounds();
 		const padding = 40;
-		const minX =
+		const minX = Math.min(
 			Math.min(
 				...extents.map((extent) => extent.left),
 				worldBounds?.minX ?? 0,
 				0,
-			) - padding;
-		const minY =
+			) - padding,
+			this.pan.x,
+		);
+		const minY = Math.min(
 			Math.min(
 				...extents.map((extent) => extent.top),
 				worldBounds?.minY ?? 0,
 				0,
-			) - padding;
-		const maxX =
+			) - padding,
+			this.pan.y,
+		);
+		const maxX = Math.max(
 			Math.max(
 				...extents.map((extent) => extent.right),
 				worldBounds?.maxX ?? viewportWidth,
 				viewportWidth,
-			) + padding;
-		const maxY =
+			) + padding,
+			this.pan.x + viewportWidth,
+		);
+		const maxY = Math.max(
 			Math.max(
 				...extents.map((extent) => extent.bottom),
 				worldBounds?.maxY ?? viewportHeight,
 				viewportHeight,
-			) + padding;
+			) + padding,
+			this.pan.y + viewportHeight,
+		);
 		const width = Math.max(1, maxX - minX);
 		const height = Math.max(1, maxY - minY);
 		const edges = this.graphValue.edges
@@ -2574,6 +2772,10 @@ export class TpGraphEditor extends TpRenderable {
 			"click",
 			() => this.zoomOut(),
 		);
+		this.querySelector('[data-action="center-graph"]')?.addEventListener(
+			"click",
+			() => this.centerGraph(),
+		);
 		this.toggleGridAction = () => {
 			this.toggleAttribute("grid");
 		};
@@ -2646,20 +2848,6 @@ export class TpGraphEditor extends TpRenderable {
 				void this.toggleJson();
 			},
 		);
-		this.toggleEditorToolbarAction = () => {
-			if (this.graphCodeEditor === null) return;
-			this.graphCodeEditor.toolbar = !this.graphCodeEditor.toolbar;
-			this.querySelector('[data-action="editor-toolbar"]')?.setAttribute(
-				"aria-pressed",
-				String(this.graphCodeEditor.toolbar),
-			);
-		};
-		this.querySelector('[data-action="editor-toolbar"]')?.addEventListener(
-			"click",
-			() => {
-				void this.toggleEditorToolbar();
-			},
-		);
 		this.querySelector<HTMLSelectElement>(
 			'[data-action="comment-color"]',
 		)?.addEventListener("change", (event) => {
@@ -2707,8 +2895,8 @@ export class TpGraphEditor extends TpRenderable {
 					event.shiftKey && event.deltaX === 0 ? 0 : event.deltaY;
 				if (
 					this.setPan(
-						this.pan.x + (horizontal * scale) / this.zoomValue,
-						this.pan.y + (vertical * scale) / this.zoomValue,
+						this.pan.x + (horizontal * scale) / this.sceneScale,
+						this.pan.y + (vertical * scale) / this.sceneScale,
 					)
 				) {
 					event.preventDefault();
@@ -2737,6 +2925,11 @@ export class TpGraphEditor extends TpRenderable {
 				this.handlePaletteDrop(type, this.svgPoint(event, canvas), target);
 			}
 		});
+		this.querySelector('[data-action="toggle-palette"]')?.addEventListener(
+			"click",
+			() => this.togglePalette(),
+		);
+		this.syncPaletteVisibility();
 		this.bindExtensionEvents();
 	}
 
@@ -2835,6 +3028,7 @@ export class TpGraphEditor extends TpRenderable {
 		this.addEventListener("dblclick", (event) => {
 			if (this.readonly || this.querySelector(".tp-graph-label-editor")) return;
 			const target = event.target instanceof Element ? event.target : null;
+			if (target?.closest(".tp-graph-code")) return;
 			const graphElement = target?.closest<SVGGElement>(
 				"[data-node-id], [data-edge-id], [data-measurement-id]",
 			);
@@ -3084,8 +3278,8 @@ export class TpGraphEditor extends TpRenderable {
 			const minY = Number(minimap.dataset.minimapMinY);
 			const worldWidth = Number(minimap.dataset.minimapWidth);
 			const worldHeight = Number(minimap.dataset.minimapHeight);
-			const viewportWidth = this.viewportPixels.x / this.zoomValue;
-			const viewportHeight = this.viewportPixels.y / this.zoomValue;
+			const viewportWidth = this.viewportPixels.x / this.sceneScale;
+			const viewportHeight = this.viewportPixels.y / this.sceneScale;
 			const nextX =
 				this.minimapDrag.startPan.x +
 				((event.clientX - this.minimapDrag.startClient.x) * worldWidth) /
@@ -3218,8 +3412,8 @@ export class TpGraphEditor extends TpRenderable {
 	): TpGraphPoint {
 		const rect = svg.getBoundingClientRect();
 		return {
-			x: this.pan.x + (event.clientX - rect.left) / this.zoomValue,
-			y: this.pan.y + (event.clientY - rect.top) / this.zoomValue,
+			x: this.pan.x + (event.clientX - rect.left) / this.sceneScale,
+			y: this.pan.y + (event.clientY - rect.top) / this.sceneScale,
 		};
 	}
 
@@ -3228,13 +3422,13 @@ export class TpGraphEditor extends TpRenderable {
 		const minX = Number(minimap?.dataset.minimapMinX ?? 0);
 		const minY = Number(minimap?.dataset.minimapMinY ?? 0);
 		const worldWidth = Number(
-			minimap?.dataset.minimapWidth ?? this.viewportPixels.x / this.zoomValue,
+			minimap?.dataset.minimapWidth ?? this.viewportPixels.x / this.sceneScale,
 		);
 		const worldHeight = Number(
-			minimap?.dataset.minimapHeight ?? this.viewportPixels.y / this.zoomValue,
+			minimap?.dataset.minimapHeight ?? this.viewportPixels.y / this.sceneScale,
 		);
-		const viewportWidth = this.viewportPixels.x / this.zoomValue;
-		const viewportHeight = this.viewportPixels.y / this.zoomValue;
+		const viewportWidth = this.viewportPixels.x / this.sceneScale;
+		const viewportHeight = this.viewportPixels.y / this.sceneScale;
 		const next = {
 			x: Math.min(
 				Math.max(x, minX),
@@ -3251,7 +3445,7 @@ export class TpGraphEditor extends TpRenderable {
 		this.pan = next;
 		this.querySelector<SVGGElement>(".tp-graph-scene")?.setAttribute(
 			"transform",
-			`translate(${-this.pan.x * this.zoomValue} ${-this.pan.y * this.zoomValue}) scale(${this.zoomValue})`,
+			`translate(${-this.pan.x * this.sceneScale} ${-this.pan.y * this.sceneScale}) scale(${this.sceneScale})`,
 		);
 		const viewport = this.querySelector<SVGRectElement>(
 			"[data-minimap-viewport]",
@@ -3260,7 +3454,7 @@ export class TpGraphEditor extends TpRenderable {
 		viewport?.setAttribute("y", String(this.pan.y));
 		const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
 		if (canvas)
-			canvas.style.backgroundPosition = `${-this.pan.x * this.zoomValue}px ${-this.pan.y * this.zoomValue}px`;
+			canvas.style.backgroundPosition = `${-this.pan.x * this.sceneScale}px ${-this.pan.y * this.sceneScale}px`;
 		return changed;
 	}
 
@@ -3380,20 +3574,6 @@ export class TpGraphEditor extends TpRenderable {
 			this.graphValue.edges.find((edge) => edge.id === id);
 		if (!element) return;
 		this.select(id);
-		const workspace = this.querySelector<HTMLElement>(".tp-graph-workspace");
-		const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
-		if (!workspace || !canvas) return;
-		this.querySelector(".tp-graph-label-editor")?.remove();
-		const input =
-			this.node(id)?.type === TP_GRAPH_COMMENT
-				? document.createElement("textarea")
-				: document.createElement("input");
-		input.className = "tp-graph-label-editor";
-		if (input instanceof HTMLInputElement) input.type = "text";
-		input.value = element.label ?? "";
-		input.setAttribute("aria-label", "Element label");
-		input.dataset.elementId = id;
-		input.placeholder = "Label";
 		const node = this.node(id);
 		const edge = this.graphValue.edges.find((candidate) => candidate.id === id);
 		const points = edge ? this.edgePoints(edge) : null;
@@ -3408,15 +3588,45 @@ export class TpGraphEditor extends TpRenderable {
 						x: ((points?.start.x ?? 0) + (points?.end.x ?? 0)) / 2,
 						y: ((points?.start.y ?? 0) + (points?.end.y ?? 0)) / 2,
 					};
+		this.editLabelAt(
+			id,
+			element.label ?? "",
+			graphPoint,
+			this.node(id)?.type === TP_GRAPH_COMMENT,
+			(value) => this.setElementLabel(id, value),
+		);
+	}
+
+	/** Edits a label at a scene coordinate using the graph's inline editor. */
+	protected editLabelAt(
+		id: string,
+		label: string,
+		graphPoint: TpGraphPoint,
+		multiline: boolean,
+		saveLabel: (value: string) => void,
+	): void {
+		const workspace = this.querySelector<HTMLElement>(".tp-graph-workspace");
+		const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
+		if (!workspace || !canvas) return;
+		this.querySelector(".tp-graph-label-editor")?.remove();
+		const input = multiline
+			? document.createElement("textarea")
+			: document.createElement("input");
+		input.className = "tp-graph-label-editor";
+		if (input instanceof HTMLInputElement) input.type = "text";
+		input.value = label;
+		input.setAttribute("aria-label", "Element label");
+		input.dataset.elementId = id;
+		input.placeholder = "Label";
 		const canvasRect = canvas.getBoundingClientRect();
 		const workspaceRect = workspace.getBoundingClientRect();
-		input.style.left = `${canvasRect.left - workspaceRect.left + (graphPoint.x - this.pan.x) * this.zoomValue}px`;
-		input.style.top = `${canvasRect.top - workspaceRect.top + (graphPoint.y - this.pan.y) * this.zoomValue}px`;
+		input.style.left = `${canvasRect.left - workspaceRect.left + (graphPoint.x - this.pan.x) * this.sceneScale}px`;
+		input.style.top = `${canvasRect.top - workspaceRect.top + (graphPoint.y - this.pan.y) * this.sceneScale}px`;
 		let finished = false;
 		const finish = (save: boolean): void => {
 			if (finished) return;
 			finished = true;
-			if (save) this.setElementLabel(id, input.value);
+			if (save) saveLabel(input.value);
 			input.remove();
 		};
 		input.addEventListener("keydown", (event) => {
@@ -3737,7 +3947,12 @@ export class TpGraphEditor extends TpRenderable {
 
 	/** Shows or hides the JSON editor toolbar. */
 	async toggleEditorToolbar(): Promise<void> {
-		await this.toggleEditorToolbarAction();
+		if (!this.graphCodeEditor) return;
+		this.graphCodeEditor.toolbar = !this.graphCodeEditor.toolbar;
+		this.querySelector('[data-action="editor-toolbar"]')?.setAttribute(
+			"aria-pressed",
+			String(this.graphCodeEditor.toolbar),
+		);
 	}
 
 	/** Shows or hides the graph grid. */

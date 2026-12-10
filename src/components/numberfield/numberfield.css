@@ -2,6 +2,10 @@
   --tp-numberfield-type-icon-size: 1.25em;
 }
 
+tp-numberfield [data-tp-numberfield-control] {
+	padding-inline-start: 0.25em;
+}
+
 /* Reuse textfield appearance while reserving room for native number steppers. */
 tp-numberfield:not([icon]) [data-tp-numberfield-control] {
 	grid-template-columns: minmax(0, 1fr) max-content max-content;
@@ -36,13 +40,27 @@ tp-numberfield [data-tp-numberfield-suffix] {
 tp-numberfield[range] [data-tp-numberfield-input] {
 	appearance: auto;
 	accent-color: var(--tp-brand-text-colorful);
-	margin: 0.5em;
-	inline-size: calc(100% - 1em);
+	margin: 0;
+	inline-size: 100%;
+	min-inline-size: 0;
+	min-block-size: 1.5rem;
 	padding: 0;
+	padding-inline-end: 0;
 }
+tp-numberfield[range] [data-tp-numberfield-bounds] {
+	display: flex;
+	grid-column: 1;
+	grid-row: 2;
+	justify-content: space-between;
+	font-size: .8em;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+tp-numberfield [data-tp-numberfield-bounds][hidden] { display: none; }
 /* Keep the shared focus outline, without framing the slider in a border. */
 tp-numberfield[range] [data-tp-numberfield-control] {
 	border: 0;
+	row-gap: 0;
 }
 /* The field uses native range painting. Reset the global custom track/thumb
    skin as well: its negative thumb margin offsets the native thumb in WebKit.

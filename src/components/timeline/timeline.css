@@ -152,6 +152,17 @@ tp-timeline > ol[data-stage] > li > .tp-timeline-time { display:none; }
 tp-timeline [data-track] { flex:1; min-inline-size:0; }
 tp-timeline [data-dates]::before, tp-timeline [data-dates]::after { content:""; flex:0 0 100%; }
 
+tp-timeline[data-orientation="horizontal"] > [data-timeline-panel] > nav {
+  display:grid;
+  grid-template-columns:auto minmax(0, 1fr) auto;
+  row-gap:0;
+}
+tp-timeline[data-orientation="horizontal"] > [data-timeline-panel] > nav > [data-track] { display:contents; }
+tp-timeline[data-orientation="horizontal"] > [data-timeline-panel] > nav > tp-icon-button:first-child { grid-area:1 / 1; }
+tp-timeline[data-orientation="horizontal"] > [data-timeline-panel] > nav > tp-icon-button:last-child { grid-area:1 / 3; }
+tp-timeline[data-orientation="horizontal"] > [data-timeline-panel] > nav > [data-track] > [data-axis] { grid-area:1 / 2; margin:0; }
+tp-timeline[data-orientation="horizontal"] > [data-timeline-panel] > nav > [data-track] > [data-dates] { grid-area:2 / 2; }
+
 /* Authored entries and imported data share the same two-column player layout. */
 tp-timeline[data-orientation="vertical"]:has(> ol[data-stage]),
 tp-timeline[data-orientation="vertical"] > [data-timeline-panel]:has(> [data-stage]) {
@@ -190,3 +201,10 @@ tp-timeline[data-orientation="vertical"] [data-tick] { left:50%; top:var(--tp-ti
 tp-timeline[data-orientation="vertical"] [data-axis][data-positioned]::after { left:50%; top:var(--tp-timeline-position); transition-property:top; }
 tp-timeline [data-dates][orientation="vertical"] { grid-area:2 / 2; position:absolute; inset:0; padding:0 4px; overflow-x:hidden; overflow-y:auto; align-items:flex-start; }
 tp-timeline [data-dates][orientation="vertical"] > tp-button > button { white-space:normal; overflow-wrap:anywhere; }
+
+tp-timeline [data-axis][role="slider"] { cursor:pointer; touch-action:none; }
+tp-timeline [data-axis][role="slider"]::before { content:""; position:absolute; inset:-.65em 0; }
+tp-timeline[data-orientation="vertical"] [data-axis][role="slider"]::before { inset:0 -.65em; }
+tp-timeline [data-axis][role="slider"]::after { cursor:grab; }
+tp-timeline [data-axis][data-dragging]::after { cursor:grabbing; transition:none; }
+tp-timeline [data-axis]:focus-visible::after { outline:2px solid var(--tp-focus-color); outline-offset:2px; }

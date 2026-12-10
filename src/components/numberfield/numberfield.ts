@@ -95,6 +95,9 @@ export class TpNumberfield extends TpRenderable {
 	private readonly clearButton = document.createElement("tp-icon-button");
 	/** Visible current slider value, redundant with the slider's accessible value. */
 	private readonly readout = document.createElement("span");
+	private readonly bounds = document.createElement("span");
+	private readonly minimum = document.createElement("span");
+	private readonly maximum = document.createElement("span");
 	/** Submit readonly slider values without enabling the disabled native slider. */
 	private readonly submission = document.createElement("input");
 	/** Prevent recursive synchronization when native normalization changes value. */
@@ -324,7 +327,10 @@ export class TpNumberfield extends TpRenderable {
 		suffix.append(marker, this.readout);
 		this.submission.type = "hidden";
 		this.submission.setAttribute("data-tp-numberfield-submission", "");
-		wrapper.append(this.field, this.clearButton, suffix, this.submission);
+		this.bounds.setAttribute("data-tp-numberfield-bounds", "");
+		this.bounds.setAttribute("aria-hidden", "true");
+		this.bounds.replaceChildren(this.minimum, this.maximum);
+		wrapper.append(this.field, this.clearButton, suffix, this.submission, this.bounds);
 		if (this.copyCode) {
 			const copy = new TpCopyCode();
 			copy.setAttribute("data-tp-numberfield-copy", "");
@@ -368,6 +374,9 @@ export class TpNumberfield extends TpRenderable {
 			if (this.value !== this.field.value) this.value = this.field.value;
 			this.readout.textContent = this.field.value;
 			this.readout.hidden = !this.range;
+			this.bounds.hidden = !this.range;
+			this.minimum.textContent = this.min || "0";
+			this.maximum.textContent = this.max || "100";
 			this.clearButton.hidden = !this.clearable;
 			this.clearButton.disabled =
 				this.disabled || this.readOnly || (!this.range && this.value === "");

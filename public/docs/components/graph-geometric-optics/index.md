@@ -59,11 +59,16 @@ Javascript API
   ```
 :::::
 
+Interfaces and media can share a bench. For example, place an air–water plane interface (indices 1 and 1.33) before a glass slab (index 1.50). The ray then crosses air → water → glass → water. The interface table lists both faces of the slab with their surrounding indices.
+
+A water-drop experiment pairs a point source with a spherical water drop from the Media palette. Add a plane, convex or concave interface before or after the drop to refract the incident and emerging rays. Drag the drop across the beam or edit its radius. Five wavelengths show the directly transmitted rays and the rays emerging after one internal reflection. A centered beam emerges without angular dispersion.
+
 ### Initial configuration
 
 - To display the snapping grid and snap to it, add the boolean `grid` attribute.
 - To change the grid spacing, set `grid-size` to the distance in graph units.
 - To show a graph status message, set `message` to the message text.
+- To open the optical shape palette initially, add the boolean `palette` attribute. The toolbar button lets you show or hide it at any time.
 - To keep port attachment points visible, add the boolean `ports-visible` attribute.
 - To prevent graph editing while keeping navigation available, add the boolean `readonly` attribute.
 - To load a graph from JSON, set `src` to its URL.
@@ -71,6 +76,14 @@ Javascript API
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
 - To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+The optical analysis panel starts closed. Use the table icon beside **Graph JSON** to open or close it.
+
+New point sources start with a 10° opening angle and a 10° orientation. Select an optical element to change its **Label**, **X** and **Y** below the bench. Drag a slider for a live preview or use its arrow keys for fine adjustments. The axes meet at the left end of the optical axis. X increases to the right and Y upwards. Both axes have ticks every 25 bench units and labels every 50. For example, Y = 50 places the element 50 units above the optical axis. The JSON graph keeps the editor’s downward-positive canvas coordinates: bench Y equals `data.axisY - node.y`.
+
+To measure a ray angle, activate **Measure optical angles** (the perpendicular icon) in the upper toolbar, then click a marked impact or choose one from **Impact**. The dashed line is the local surface normal. The arcs show incidence (*i*), reflection (*i′*) and refraction (*r*) for the branches drawn at that surface. The reading follows the ray when the source or surface moves. For a thick lens, select either face. For a water drop, the list distinguishes wavelengths and internal reflections.
+
+The construction buttons in the upper toolbar use the measurement rules from Plot / Geometry. Click a traced segment to highlight it. Choose **Intersection point** and click an impact, or select two crossing ray segments, to define a named point. Choose **Length** for one segment or two points, **Angle** for two intersecting segments or three points (vertex second), and **Area** for an ordered polygon (select the first vertex again to close it). Use the **Support** list to distinguish overlapping segments. Impact points are initially named **I1**, **I2**, and so on. Double-click the point name, enter a label, and press **Enter** to save. Drag an optical element’s label to move its name independently of the element. Named points and measurements follow their supports and are saved with the graph. Lengths use bench units and areas use squared bench units. Drag a displayed value to move its label. Each label keeps its offset as the rays move, and Undo restores its previous position.
 
 ### Keyboard shortcuts
 
@@ -196,9 +209,19 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-markdown
 @summary Markdown rendering component.
 -->
+<!--
+@tp-dependency tp-numberfield
+@summary Numeric field with an optional native range slider.
+-->
+<!--
+@tp-dependency tp-textfield
+@summary Single-line and automatically growing multiline text field.
+-->
 
 - [`<tp-graph-editor>`](#/components/graph-editor/index.md) : Extensible interactive graph editor.
 - [`<tp-markdown>`](#/components/markdown/index.md) : Markdown rendering component.
+- [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
+- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 
 ### External
 

@@ -98,6 +98,12 @@ describe("tp-numberfield", () => {
 		const { field, input } = setup({ range: "" });
 		expect(input.type).toBe("range");
 		expect(field.value).toBe("50");
+		const bounds = field.querySelector<HTMLElement>(
+			"[data-tp-numberfield-bounds]",
+		)!;
+		const endpoints = () =>
+			Array.from(bounds.children, (item) => item.textContent);
+		expect(endpoints()).toEqual(["0", "100"]);
 		const suffix = field.querySelector("[data-tp-numberfield-suffix]");
 		expect(suffix?.firstElementChild?.localName).toBe("tp-icon");
 		expect(
@@ -106,6 +112,7 @@ describe("tp-numberfield", () => {
 		expect(suffix?.textContent).toBe("50");
 		field.min = "10";
 		field.max = "20";
+		expect(endpoints()).toEqual(["10", "20"]);
 		field.value = "99";
 		expect(field.value).toBe("20");
 		field.value = "0";
@@ -118,6 +125,7 @@ describe("tp-numberfield", () => {
 		field.required = true;
 		expect(input.required).toBe(false);
 		field.range = false;
+		expect(bounds.hidden).toBe(true);
 		expect(input.type).toBe("number");
 		expect(input.required).toBe(true);
 		expect(

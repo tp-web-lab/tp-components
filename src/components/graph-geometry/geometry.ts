@@ -1,5 +1,6 @@
 /** @module components/graph-geometry/geometry @summary Dependency-based ruler and compass constructions. */
 import { TP_COLOR_PRESETS } from "../color/color-presets.js";
+import { measureAngleArms } from "./angle-measure.js";
 /** Color names available when styling a construction object. */
 export const GEOMETRY_COLORS = TP_COLOR_PRESETS.map((color) => color.slice(3));
 /** Display choices for a construction stroke, including hidden lines. */
@@ -1016,13 +1017,13 @@ function measureGeometry(
 			throw new Error("The angle needs two nonzero arms.");
 		const u = subtract(a, vertex),
 			v = subtract(b, vertex);
-		const sweep = Math.atan2(cross(u, v), u.x * v.x + u.y * v.y);
-		amount = (Math.abs(sweep) * 180) / Math.PI;
+		const mark = measureAngleArms(u, v);
+		amount = mark.degrees;
 		angleMark = {
 			vertex,
-			start: Math.atan2(u.y, u.x),
-			sweep,
-			right: Math.abs(amount - 90) < 1e-7,
+			start: mark.start,
+			sweep: mark.sweep,
+			right: mark.right,
 		};
 		anchor = vertex;
 	} else if (d.operation === "angle" || values.length === 2) {

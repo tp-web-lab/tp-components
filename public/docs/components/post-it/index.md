@@ -83,7 +83,7 @@ Javascript API
 
 - To change the note color, set `color` to a palette name such as `yellow`.
 - To add a heading above the content, set `heading` to the heading text.
-- To fold the note into its pushpin, add the boolean `lite` attribute.
+- To fold the note into its pushpin, add the boolean `lite` attribute. The note opens toward the center of the reading area: rightward from the left half and leftward from the right half.
 - To adjust the opacity of the note and its pin, set `opacity` to a number from 0 to 1.
 - To tilt the note, set `rotation` to an angle from −12 to 12 degrees.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.

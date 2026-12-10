@@ -116,6 +116,8 @@ export class TpPostIt extends TpRenderable {
 	private anchor: { element: Element; x: number; y: number } | null = null;
 	/** Initial attachment used by Reset. */
 	private initialAnchor: typeof this.anchor = null;
+	/** Align the right side of the open paper with a folded pin near the right edge. */
+	private opensLeft = false;
 	/** Frame tracking also detects translations that do not resize the target. */
 	private layoutFrame: number | null = null;
 	/** Last cumulative scroll offset of the window and author containers. */
@@ -237,6 +239,21 @@ export class TpPostIt extends TpRenderable {
 	}
 	/** Refreshes only local presentation attributes. */
 	protected override attributeChangedCallback(name: string): void {
+		if (name === "lite" && this.isConnected) {
+			this.opensLeft = false;
+			if (!this.lite && this.anchor) {
+				const page =
+					this.anchor.element.closest("article, main, [role=main]") ??
+					this.ownerDocument.body;
+				const area = page.getBoundingClientRect();
+				const midpoint = area.width
+					? area.left + area.width / 2
+					: this.ownerDocument.documentElement.clientWidth / 2;
+				const pinX =
+					this.anchor.element.getBoundingClientRect().left + this.anchor.x;
+				this.opensLeft = pinX > midpoint;
+			}
+		}
 		if (
 			this.isConnected &&
 			["color", "heading", "lite", "opacity", "rotation"].includes(name)
@@ -301,6 +318,7 @@ export class TpPostIt extends TpRenderable {
 			"label",
 			`${this.lite ? "Open" : "Fold"} note${this.heading.trim() ? `: ${this.heading}` : ""}`,
 		);
+		if (pin) pin.title = this.heading.trim();
 		const button = pin?.querySelector("button");
 		for (const control of this.paper.querySelectorAll<HTMLElement>(
 			"[data-post-it-reset]",
@@ -324,6 +342,7 @@ export class TpPostIt extends TpRenderable {
 				button?.focus();
 			this.content.hidden = this.lite;
 		}
+		this.followAnchor();
 		this.keepVisible();
 	}
 	/** Promotes the note above stacking contexts without reparenting author nodes or blocking the page. */
@@ -381,6 +400,8 @@ export class TpPostIt extends TpRenderable {
 		if (!element) return;
 		const rect = element.getBoundingClientRect();
 		if (!rect.width || !rect.height) return;
+		// A fresh drop attaches the visible pin at its actual position.
+		this.opensLeft = false;
 		this.anchor = { element, x: x - rect.left, y: y - rect.top };
 	}
 	/** Aligns the pin with its target after scrolling, resizing, reflow or folding. */
@@ -397,11 +418,12 @@ export class TpPostIt extends TpRenderable {
 		const bounds = this.getBoundingClientRect();
 		const viewportWidth =
 			this.ownerDocument.defaultView?.innerWidth ?? bounds.right;
+		const pinCenter = pin.left + pin.width / 2;
+		const attachmentX = this.opensLeft
+			? bounds.right - (pinCenter - bounds.left)
+			: pinCenter;
 		const desiredLeft =
-			this.position.x +
-			target.left +
-			this.anchor.x -
-			(pin.left + pin.width / 2);
+			this.position.x + target.left + this.anchor.x - attachmentX;
 		// Retain the stored attachment while fitting the paper into a narrower viewport.
 		const fittedLeft = Math.max(
 			8,

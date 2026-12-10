@@ -60,6 +60,7 @@
 
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
+import { angleMarkPath } from "./angle-measure.js";
 import "../toolbar/toolbar.js";
 import "../button/button.js";
 import "../icon/icon.js";
@@ -2385,15 +2386,13 @@ export class TpGraphGeometry extends TpRenderable {
 						x: x(mark.vertex.x) + Math.cos(angle) * radius,
 						y: y(mark.vertex.y) - Math.sin(angle) * radius,
 					});
-					const a = at(mark.start, r),
-						b = at(mark.start + mark.sweep, r);
-					const corner = {
-						x: a.x + b.x - x(mark.vertex.x),
-						y: a.y + b.y - y(mark.vertex.y),
-					};
-					const path = mark.right
-						? `M ${a.x} ${a.y} L ${corner.x} ${corner.y} L ${b.x} ${b.y}`
-						: `M ${a.x} ${a.y} A ${r} ${r} 0 0 ${mark.sweep > 0 ? 0 : 1} ${b.x} ${b.y}`;
+					const path = angleMarkPath(
+						{ x: x(mark.vertex.x), y: y(mark.vertex.y) },
+						-mark.start,
+						-mark.sweep,
+						mark.right,
+						r,
+					);
 					const label = at(mark.start + mark.sweep / 2, 46);
 					points.push(
 						`<g ${attributes}><g class="shape-hit"><path d="${path}"/></g><g class="shape-ink"><path data-angle-mark="${mark.right ? "right" : "arc"}" d="${path}"/></g>${mark.right ? "" : `<text text-anchor="middle" dominant-baseline="middle" x="${label.x + (v.point.x - mark.vertex.x) * this.scale}" y="${label.y - (v.point.y - mark.vertex.y) * this.scale}">${escapeHtml(v.text)}</text>`}${object.labelOffset || (this.movingName && this.selected === object.id) ? nameLabel : ""}<title>${object.id}${mark.right ? " · Right angle" : ""}</title></g>`,

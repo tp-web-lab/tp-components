@@ -8,8 +8,21 @@
  * @tp-dependency tp-markdown
  * @summary Markdown rendering component.
  */
+/**
+ * @tp-dependency tp-numberfield
+ * @summary Numeric field with an optional native range slider.
+ */
+/**
+ * @tp-dependency tp-textfield
+ * @summary Single-line and automatically growing multiline text field.
+ */
 // tp-docgen:dependencies:end
 
+import {
+	angleMarkPath,
+	measureAngleArms,
+} from "../graph-geometry/angle-measure.js";
+import "../graph-geometry/geometry-actions.js";
 import type { TpComponentStyle } from "../base/base.js";
 import {
 	TP_GRAPH_COMMENT,
@@ -19,7 +32,22 @@ import {
 	type TpGraphNode,
 	type TpGraphPoint,
 } from "../graph-editor/graph-editor.js";
+import {
+	type GeometryValue,
+	intersections,
+} from "../graph-geometry/geometry.js";
+import {
+	evaluateOpticsMeasure,
+	nextConstructionId,
+	type OpticsConstruction,
+	type OpticsMeasure,
+	opticsConstructions,
+} from "./optics-constructions.js";
 import "../markdown/markdown.js";
+import "../numberfield/numberfield.js";
+import "../textfield/textfield.js";
+import type { TpNumberfield } from "../numberfield/numberfield.js";
+import type { TpTextfield } from "../textfield/textfield.js";
 import style from "./graph-geometric-optics.css?inline";
 
 export const TP_OPTICS_SOURCE = "optics-source";
@@ -29,6 +57,7 @@ export const TP_OPTICS_DIVERGING_LENS = "optics-diverging-lens";
 export const TP_OPTICS_BICONVEX_LENS = "optics-biconvex-lens";
 export const TP_OPTICS_BICONCAVE_LENS = "optics-biconcave-lens";
 export const TP_OPTICS_SCREEN = "optics-screen";
+export const TP_OPTICS_WATER_DROP = "optics-water-drop";
 export const TP_OPTICS_MEDIUM = "optics-medium";
 export const TP_OPTICS_GRIN_MEDIUM = "optics-grin-medium";
 export const TP_OPTICS_PLANE_INTERFACE = "optics-plane-interface";
@@ -63,6 +92,7 @@ const OPTICAL_TYPES = [
 	TP_OPTICS_BICONVEX_LENS,
 	TP_OPTICS_BICONCAVE_LENS,
 	TP_OPTICS_SCREEN,
+	TP_OPTICS_WATER_DROP,
 	TP_OPTICS_MEDIUM,
 	TP_OPTICS_GRIN_MEDIUM,
 	TP_OPTICS_PLANE_INTERFACE,
@@ -97,7 +127,42 @@ function isOpticsMirror(node: Readonly<TpGraphNode>): boolean {
 function objectDirection(node: Readonly<TpGraphNode>): "up" | "down" {
 	return node.data?.direction === "down" ? "down" : "up";
 }
+interface OpticalImpact {
+	surface: string;
+	point: TpGraphPoint;
+	normal: number;
+	incoming: number;
+	reflected?: number;
+	transmitted?: number;
+}
+type RecordImpact = (impact: OpticalImpact) => void;
+
+function angleMeasurementMarkup(hit: OpticalImpact, impactKey: string): string {
+	const unit = (a: number) => ({ x: Math.cos(a), y: Math.sin(a) });
+	const incidentArm = hit.incoming + Math.PI;
+	const normal =
+		hit.normal + (Math.cos(hit.normal - incidentArm) < 0 ? Math.PI : 0);
+	const n = unit(normal);
+	const { x, y } = hit.point;
+	const arc = (label: string, start: number, end: number, radius: number) => {
+		const mark = measureAngleArms(unit(start), unit(end));
+		const middle = unit(start + mark.sweep / 2);
+		const path = angleMarkPath(
+			hit.point,
+			mark.start,
+			mark.sweep,
+			mark.right,
+			radius,
+		);
+		const text = mark.degrees.toLocaleString(undefined, {
+			maximumFractionDigits: 1,
+		});
+		return `<path d="${path}"/><text data-measure-label="${escapeXml(JSON.stringify([impactKey, label]))}" x="${x + middle.x * (radius + 12)}" y="${y + middle.y * (radius + 12)}" text-anchor="middle">${label} = ${text}°</text>`;
+	};
+	return `<g class="tp-optics-angle-reading"><line class="tp-optics-normal" x1="${x - 70 * n.x}" y1="${y - 70 * n.y}" x2="${x + 70 * n.x}" y2="${y + 70 * n.y}"/>${arc("i", normal, incidentArm, 20)}${hit.reflected === undefined ? "" : arc("i′", normal, hit.reflected, 52)}${hit.transmitted === undefined ? "" : arc("r", normal + Math.PI, hit.transmitted, 32)}</g>`;
+}
 interface TpOpticsInterface {
+	id: string;
 	x: number;
 	y: number;
 	halfHeight: number;
@@ -257,28 +322,46 @@ function curvedInterfaceRadius(node: Readonly<TpGraphNode>): number {
 	if (curvature === "convex") return Math.abs(stored);
 	return stored;
 }
+const mirrorShapes = {
+	plane: { type: TP_OPTICS_MIRROR, label: "Plane mirror" },
+	convex: { type: TP_OPTICS_CONVEX_MIRROR, label: "Convex mirror" },
+	concave: { type: TP_OPTICS_CONCAVE_MIRROR, label: "Concave mirror" },
+} as const;
+
+function mirrorWidth(node: Readonly<TpGraphNode>): number {
+	if ((node.data?.shape ?? "plane") === "plane") return 45;
+	const radius = Math.abs(mirrorRadius(node));
+	const halfHeight = opticalHeight(node) / 2;
+	const sag = radius - Math.sqrt(Math.max(0, radius ** 2 - halfHeight ** 2));
+	return Math.max(90, 2 * (sag + 3));
+}
 function mirrorRadius(node: Readonly<TpGraphNode>): number {
 	const radius = Math.abs(dataNumber(node, "radius", 160));
 	return node.data?.shape === "concave" ? -radius : radius;
 }
-function opticalLensHalfHeight(
-	graph: Readonly<TpGraphDocument>,
-	node?: Readonly<TpGraphNode>,
-): number {
-	if (node?.id === "preview") return 80;
-	const object = graph.nodes.find(
-		(candidate) => candidate.type === TP_OPTICS_SOURCE,
-	);
-	return Math.max(
-		80,
-		Math.abs(object ? dataNumber(object, "height", 60) : 60) + 30,
+const DEFAULT_OPTICAL_HEIGHT = 400;
+
+function hasAdjustableAperture(node: Readonly<TpGraphNode>): boolean {
+	return (
+		node.type === TP_OPTICS_CONVERGING_LENS ||
+		node.type === TP_OPTICS_DIVERGING_LENS ||
+		node.type === TP_OPTICS_SCREEN ||
+		node.type === TP_OPTICS_PLANE_INTERFACE ||
+		isSphericalLens(node) ||
+		isCurvedInterface(node) ||
+		isOpticsMirror(node)
 	);
 }
-function opticalScreenHalfHeight(
-	graph: Readonly<TpGraphDocument>,
-	node?: Readonly<TpGraphNode>,
-): number {
-	return node?.id === "preview" ? 105 : opticalLensHalfHeight(graph) + 25;
+function opticalHeight(node: Readonly<TpGraphNode>): number {
+	// Older curved elements may only specify radii sized for the original aperture.
+	if (isSphericalLens(node)) return dataNumber(node, "height", 160);
+	if (
+		isCurvedInterface(node) ||
+		(isOpticsMirror(node) &&
+			(node.data?.shape === "concave" || node.data?.shape === "convex"))
+	)
+		return dataNumber(node, "height", 240);
+	return dataNumber(node, "height", DEFAULT_OPTICAL_HEIGHT);
 }
 function opticalInterfaces(
 	graph: Readonly<TpGraphDocument>,
@@ -287,9 +370,10 @@ function opticalInterfaces(
 	for (const node of graph.nodes) {
 		if (node.type === TP_OPTICS_PLANE_INTERFACE)
 			interfaces.push({
+				id: node.id,
 				x: node.x,
 				y: node.y,
-				halfHeight: dataNumber(node, "height", 240) / 2,
+				halfHeight: opticalHeight(node) / 2,
 				n1: dataNumber(node, "leftIndex", 1),
 				n2: dataNumber(node, "rightIndex", 1.5),
 				label: node.label ?? node.id,
@@ -297,22 +381,25 @@ function opticalInterfaces(
 		if (node.type === TP_OPTICS_MEDIUM) {
 			const width = dataNumber(node, "width", 160);
 			const index = dataNumber(node, "refractiveIndex", 1.5);
+			const ambient = surroundingIndex(graph, node);
 			const common = {
 				y: node.y,
 				halfHeight: dataNumber(node, "height", 240) / 2,
 			};
 			interfaces.push({
 				...common,
+				id: node.id + "-left",
 				x: node.x - width / 2,
-				n1: 1,
+				n1: ambient,
 				n2: index,
 				label: `${node.label ?? node.id} entry`,
 			});
 			interfaces.push({
 				...common,
+				id: node.id + "-right",
 				x: node.x + width / 2,
 				n1: index,
-				n2: 1,
+				n2: ambient,
 				label: `${node.label ?? node.id} exit`,
 			});
 		}
@@ -446,6 +533,29 @@ export function validateGeometricOpticsGraph(
 			node.data.direction !== "down"
 		)
 			throw new TypeError(`Object "${node.id}" has an invalid direction.`);
+		if (node.type === TP_OPTICS_WATER_DROP) {
+			if (dataNumber(node, "radius", 100) <= 0)
+				throw new TypeError("Water drop radius must be positive.");
+			if (
+				sources[0]?.type !== TP_OPTICS_POINT_SOURCE ||
+				graph.nodes.some(
+					(other) =>
+						other !== node &&
+						other !== sources[0] &&
+						other.type !== TP_OPTICS_PLANE_INTERFACE &&
+						!isCurvedInterface(other) &&
+						other.type !== TP_GRAPH_COMMENT,
+				)
+			)
+				throw new TypeError(
+					"Use one point source, one water drop and optional refracting interfaces.",
+				);
+			if (
+				Math.hypot(sources[0].x - node.x, sources[0].y - node.y) <
+				dataNumber(node, "radius", 100)
+			)
+				throw new TypeError("Place the light source outside the water drop.");
+		}
 		if (isSphericalLens(node)) {
 			const thickness = dataNumber(node, "thickness", 100);
 			const index = dataNumber(node, "refractiveIndex", 1.5);
@@ -494,14 +604,14 @@ export function validateGeometricOpticsGraph(
 			node.type === TP_OPTICS_PLANE_INTERFACE &&
 			(dataNumber(node, "leftIndex", 1) <= 0 ||
 				dataNumber(node, "rightIndex", 1.5) <= 0 ||
-				dataNumber(node, "height", 240) <= 0)
+				opticalHeight(node) <= 0)
 		)
 			throw new TypeError(
 				`Interface "${node.id}" has invalid optical properties.`,
 			);
 		if (isCurvedInterface(node)) {
 			const radius = curvedInterfaceRadius(node);
-			const height = dataNumber(node, "height", 240);
+			const height = opticalHeight(node);
 			if (
 				dataNumber(node, "leftIndex", 1) <= 0 ||
 				dataNumber(node, "rightIndex", 1.5) <= 0 ||
@@ -532,7 +642,7 @@ export function validateGeometricOpticsGraph(
 		}
 		if (isOpticsMirror(node)) {
 			const shape = node.data?.shape ?? "plane";
-			const height = dataNumber(node, "height", 240);
+			const height = opticalHeight(node);
 			const radius = Math.abs(dataNumber(node, "radius", 160));
 			if (
 				(shape !== "plane" && shape !== "convex" && shape !== "concave") ||
@@ -560,8 +670,7 @@ export function analyzeGeometricOptics(
 	validateGeometricOpticsGraph(graph);
 	const source = graph.nodes.find(isOpticsSource) as TpGraphNode;
 	const screen = graph.nodes.find((node) => node.type === TP_OPTICS_SCREEN);
-	const axisY =
-		typeof graph.data?.axisY === "number" ? graph.data.axisY : source.y;
+	const axisY = opticalAxisY(graph);
 	const lenses = graph.nodes
 		.filter(
 			(node) =>
@@ -705,6 +814,225 @@ function screenMarkup(
 	const width = node.id === "preview" ? 22 : 10;
 	return `<rect class="tp-graph-shape tp-optics-screen tp-optics-color-${colorIndex}${selected ? " is-selected" : ""}" x="${-width / 2}" y="${-halfHeight}" width="${width}" height="${halfHeight * 2}"/><text class="tp-graph-label" y="${halfHeight + 16}" text-anchor="middle">${escapeXml(node.label ?? "Screen")}</text>`;
 }
+/** Determine the surrounding index when a source starts on either side of an interface. */
+function surroundingIndex(
+	graph: Readonly<TpGraphDocument>,
+	point: TpGraphPoint,
+): number {
+	let index = 1;
+	let nearest = Infinity;
+	for (const node of graph.nodes) {
+		if (node.type !== TP_OPTICS_PLANE_INTERFACE && !isCurvedInterface(node))
+			continue;
+		const y = point.y - node.y;
+		if (Math.abs(y) > opticalHeight(node) / 2) continue;
+		let x = node.x;
+		if (isCurvedInterface(node)) {
+			const radius = curvedInterfaceRadius(node);
+			x += radius - Math.sign(radius) * Math.sqrt(radius ** 2 - y ** 2);
+		}
+		const distance = Math.abs(x - point.x);
+		if (distance < nearest) {
+			nearest = distance;
+			index =
+				point.x < x
+					? dataNumber(node, "leftIndex", 1)
+					: dataNumber(node, "rightIndex", 1.5);
+		}
+	}
+	return index;
+}
+
+/** March between finite refracting surfaces until the ray reaches the drop or the bench edge. */
+function traceDropExterior(
+	start: TpGraphPoint,
+	angle: number,
+	graph: TpGraphDocument,
+	axisY: number,
+	drop?: TpGraphNode,
+	record?: RecordImpact,
+) {
+	const points = [start];
+	let ambient = drop ? surroundingIndex(graph, start) : 1;
+	// Bound paths trapped by repeated total internal reflections.
+	for (let bounce = 0; bounce < 128; bounce++) {
+		const pos = points[points.length - 1] as TpGraphPoint;
+		const dir = { x: Math.cos(angle), y: Math.sin(angle) };
+		const advance = (t: number) => ({
+			x: pos.x + t * dir.x,
+			y: pos.y + t * dir.y,
+		});
+		const edgeX =
+			dir.x === 0 ? Infinity : ((dir.x > 0 ? 1000 : 0) - pos.x) / dir.x;
+		const edgeY =
+			dir.y === 0 ? Infinity : (axisY + Math.sign(dir.y) * 250 - pos.y) / dir.y;
+		let distance = Math.max(0, Math.min(edgeX, edgeY));
+		let nextAngle = angle;
+		let nextIndex = ambient;
+		let impactRecord: OpticalImpact | undefined;
+		let crosses = false;
+		for (const node of graph.nodes) {
+			if (node.type !== TP_OPTICS_PLANE_INTERFACE && !isCurvedInterface(node))
+				continue;
+			const t = (node.x - pos.x) / dir.x;
+			const hit = isCurvedInterface(node)
+				? curvedInterfaceHit(node, pos, dir)
+				: t > 1e-6 &&
+						Number.isFinite(t) &&
+						Math.abs(advance(t).y - node.y) <= opticalHeight(node) / 2
+					? { distance: t, normal: { x: 1, y: 0 } }
+					: null;
+			if (!hit || hit.distance >= distance) continue;
+			const forward = dir.x * hit.normal.x + dir.y * hit.normal.y > 0;
+			const left = dataNumber(node, "leftIndex", 1),
+				right = dataNumber(node, "rightIndex", 1.5);
+			const from = forward ? left : right,
+				to = forward ? right : left;
+			const normal =
+				Math.atan2(hit.normal.y, hit.normal.x) + (forward ? 0 : Math.PI);
+			const sin = (from / to) * Math.sin(angle - normal);
+			distance = hit.distance;
+			crosses = true;
+			ambient = from;
+			nextIndex = Math.abs(sin) > 1 ? from : to;
+			nextAngle =
+				Math.abs(sin) > 1
+					? 2 * normal + Math.PI - angle
+					: normal + Math.asin(sin);
+			impactRecord = {
+				surface: node.id,
+				point: advance(distance),
+				normal,
+				incoming: angle,
+				...(Math.abs(sin) > 1
+					? { reflected: nextAngle }
+					: { transmitted: nextAngle }),
+			};
+		}
+		if (drop) {
+			const radius = dataNumber(drop, "radius", 100);
+			const dx = drop.x - pos.x,
+				dy = drop.y - pos.y;
+			const impact = (dx * dir.y - dy * dir.x) / radius;
+			if (Math.abs(impact) < 1) {
+				const i = Math.asin(impact);
+				const t = dx * dir.x + dy * dir.y - radius * Math.cos(i);
+				if (t >= 0 && t < distance) {
+					const entry = advance(t);
+					points.push(entry);
+					return { points, hit: { entry, angle, i, impact, ambient } };
+				}
+			}
+		}
+		if (impactRecord) record?.(impactRecord);
+		points.push(advance(distance));
+		if (!crosses) break;
+		angle = nextAngle;
+		ambient = nextIndex;
+	}
+	return { points, hit: null };
+}
+
+/** Trace the direct and internally reflected branches in a dispersive water drop. */
+function waterDropRay(
+	source: TpGraphPoint,
+	drop: TpGraphNode,
+	angle: number,
+	axisY: number,
+	graph: TpGraphDocument,
+	ray: number,
+	record?: RecordImpact,
+): string {
+	const radius = dataNumber(drop, "radius", 100);
+	const advance = (p: TpGraphPoint, direction: number, distance: number) => ({
+		x: p.x + distance * Math.cos(direction),
+		y: p.y + distance * Math.sin(direction),
+	});
+	const line = (points: TpGraphPoint[], color: string, branch: string) =>
+		`<polyline data-ray-path="${ray + 1} ${branch}" class="tp-optics-ray" stroke="${color}" points="${points.map((p) => `${p.x},${p.y}`).join(" ")}"/>`;
+	const incoming = traceDropExterior(source, angle, graph, axisY, drop, record);
+	let rays = line(incoming.points, "currentColor", "incident");
+	if (!incoming.hit) return rays;
+	const { entry, i, impact, ambient } = incoming.hit;
+	angle = incoming.hit.angle;
+	for (const [nm, color] of [
+		[420, "#7947d5"],
+		[470, "#3479ea"],
+		[530, "#249d55"],
+		[585, "#dab800"],
+		[650, "#e94836"],
+	] as const) {
+		const branch = (part: string, hit: OpticalImpact) =>
+			record?.({
+				...hit,
+				surface: `${drop.id} ${nm} nm ${part} · ${hit.surface}`,
+			});
+		const exterior = (point: TpGraphPoint, direction: number, label: string) =>
+			traceDropExterior(point, direction, graph, axisY, undefined, (hit) =>
+				branch(label, hit),
+			).points;
+		const index = 1.32 + 10000 / nm ** 2;
+		const sine = (impact * ambient) / index;
+		if (Math.abs(sine) > 1) {
+			const reflected = angle + Math.PI - 2 * i;
+			branch("entry", {
+				surface: drop.id,
+				point: entry,
+				normal: angle - i,
+				incoming: angle,
+				reflected,
+			});
+			rays += line(
+				exterior(entry, reflected, "entry reflection"),
+				color,
+				`${nm} reflected`,
+			);
+			continue;
+		}
+		const r = Math.asin(sine);
+		const inside = angle - i + r;
+		const chord = 2 * radius * Math.cos(r);
+		const back = advance(entry, inside, chord);
+		const normal = inside + r;
+		const transmitted = normal - i;
+		const reflected = normal + Math.PI + r;
+		const exit = advance(back, reflected, chord);
+		branch("entry", {
+			surface: drop.id,
+			point: entry,
+			normal: angle - i,
+			incoming: angle,
+			transmitted: inside,
+		});
+		branch("back", {
+			surface: drop.id,
+			point: back,
+			normal,
+			incoming: inside,
+			reflected,
+			transmitted,
+		});
+		branch("exit", {
+			surface: drop.id,
+			point: exit,
+			normal: reflected + r,
+			incoming: reflected,
+			transmitted: reflected + r - i,
+		});
+		rays += line(
+			[entry, ...exterior(back, transmitted, "direct")],
+			color,
+			`${nm} direct`,
+		);
+		rays += line(
+			[back, ...exterior(exit, reflected + r - i, "secondary")],
+			color,
+			`${nm} secondary`,
+		);
+	}
+	return rays;
+}
+
 function mediumMarkup(
 	node: Readonly<TpGraphNode>,
 	selected: boolean,
@@ -752,7 +1080,7 @@ function planeInterfaceMarkup(
 	selected: boolean,
 	colorIndex: number,
 ): string {
-	const halfHeight = dataNumber(node, "height", 240) / 2;
+	const halfHeight = opticalHeight(node) / 2;
 	return `<path class="tp-graph-shape tp-optics-plane-interface tp-optics-color-${colorIndex}${selected ? " is-selected" : ""}" d="M0 ${-halfHeight}V${halfHeight}"/><line class="tp-optics-normal" x1="-30" y1="0" x2="30" y2="0"/><text class="tp-graph-label" y="${halfHeight + 18}" text-anchor="middle">${escapeXml(node.label ?? "Plane interface")}</text>`;
 }
 function curvedInterfaceMarkup(
@@ -761,7 +1089,7 @@ function curvedInterfaceMarkup(
 	colorIndex: number,
 ): string {
 	const radius = curvedInterfaceRadius(node);
-	const halfHeight = dataNumber(node, "height", 240) / 2;
+	const halfHeight = opticalHeight(node) / 2;
 	const points: string[] = [];
 	for (let index = 0; index <= 24; index += 1) {
 		const y = -halfHeight + (index * halfHeight * 2) / 24;
@@ -805,7 +1133,7 @@ function mirrorMarkup(
 	selected: boolean,
 	colorIndex: number,
 ): string {
-	const halfHeight = dataNumber(node, "height", 240) / 2;
+	const halfHeight = opticalHeight(node) / 2;
 	const shape = node.data?.shape ?? "plane";
 	const points: string[] = [];
 	if (shape === "plane") points.push(`0,${-halfHeight}`, `0,${halfHeight}`);
@@ -832,16 +1160,13 @@ function mirrorMarkup(
 		node.id === "preview" ? ' is-preview" style="stroke:#000' : "";
 	return `<polyline class="tp-optics-mirror-backing${previewBacking}" points="${backing}"/><polyline class="tp-graph-shape tp-optics-mirror tp-optics-color-${colorIndex}${selected ? " is-selected" : ""}" points="${points.join(" ")}"/><text class="tp-graph-label" y="${halfHeight + 18}" text-anchor="middle">${escapeXml(node.label ?? "Mirror")}</text>`;
 }
-function curvedRefraction(
+function curvedInterfaceHit(
 	node: Readonly<TpGraphNode>,
 	start: TpGraphPoint,
-	slope: number,
-	direction: number,
-): { point: TpGraphPoint; slope: number } | null {
+	incident: TpGraphPoint,
+) {
 	const radius = curvedInterfaceRadius(node);
 	const center = { x: node.x + radius, y: node.y };
-	const norm = Math.hypot(1, slope);
-	const incident = { x: direction / norm, y: (-slope * direction) / norm };
 	const offset = { x: start.x - center.x, y: start.y - center.y };
 	const b = 2 * (offset.x * incident.x + offset.y * incident.y);
 	const c = offset.x * offset.x + offset.y * offset.y - radius * radius;
@@ -853,7 +1178,7 @@ function curvedRefraction(
 	]
 		.filter((root) => root > 1e-6)
 		.sort((a, bValue) => a - bValue);
-	const halfHeight = dataNumber(node, "height", 240) / 2;
+	const halfHeight = opticalHeight(node) / 2;
 	for (const distance of roots) {
 		const point = {
 			x: start.x + incident.x * distance,
@@ -866,31 +1191,59 @@ function curvedRefraction(
 			Math.sign(radius) *
 				Math.sqrt(Math.max(0, radius * radius - relativeY * relativeY));
 		if (Math.abs(point.x - branchX) > 0.5) continue;
-		let normal = {
-			x: (point.x - center.x) / Math.abs(radius),
-			y: (point.y - center.y) / Math.abs(radius),
+		return {
+			point,
+			distance,
+			normal: {
+				x: (center.x - point.x) / radius,
+				y: (center.y - point.y) / radius,
+			},
 		};
-		if (incident.x * normal.x + incident.y * normal.y > 0)
-			normal = { x: -normal.x, y: -normal.y };
-		const n1 =
-			direction > 0
-				? dataNumber(node, "leftIndex", 1)
-				: dataNumber(node, "rightIndex", 1.5);
-		const n2 =
-			direction > 0
-				? dataNumber(node, "rightIndex", 1.5)
-				: dataNumber(node, "leftIndex", 1);
-		const ratio = n1 / n2;
-		const cosine = -(incident.x * normal.x + incident.y * normal.y);
-		const k = 1 - ratio * ratio * (1 - cosine * cosine);
-		if (k < 0) return null;
-		const refracted = {
-			x: ratio * incident.x + (ratio * cosine - Math.sqrt(k)) * normal.x,
-			y: ratio * incident.y + (ratio * cosine - Math.sqrt(k)) * normal.y,
-		};
-		return { point, slope: -refracted.y / refracted.x };
 	}
 	return null;
+}
+function curvedRefraction(
+	node: Readonly<TpGraphNode>,
+	start: TpGraphPoint,
+	slope: number,
+	direction: number,
+) {
+	const norm = Math.hypot(1, slope);
+	const incident = { x: direction / norm, y: (-slope * direction) / norm };
+	const hit = curvedInterfaceHit(node, start, incident);
+	if (!hit) return null;
+	const { point } = hit;
+	let normal = hit.normal;
+	if (incident.x * normal.x + incident.y * normal.y > 0)
+		normal = { x: -normal.x, y: -normal.y };
+	const n1 =
+		direction > 0
+			? dataNumber(node, "leftIndex", 1)
+			: dataNumber(node, "rightIndex", 1.5);
+	const n2 =
+		direction > 0
+			? dataNumber(node, "rightIndex", 1.5)
+			: dataNumber(node, "leftIndex", 1);
+	const ratio = n1 / n2;
+	const cosine = -(incident.x * normal.x + incident.y * normal.y);
+	const k = 1 - ratio * ratio * (1 - cosine * cosine);
+	const refracted =
+		k < 0
+			? {
+					x: incident.x + 2 * cosine * normal.x,
+					y: incident.y + 2 * cosine * normal.y,
+				}
+			: {
+					x: ratio * incident.x + (ratio * cosine - Math.sqrt(k)) * normal.x,
+					y: ratio * incident.y + (ratio * cosine - Math.sqrt(k)) * normal.y,
+				};
+	return {
+		point,
+		slope: -refracted.y / refracted.x,
+		normal: Math.atan2(normal.y, normal.x),
+		outgoing: Math.atan2(refracted.y, refracted.x),
+		reflected: k < 0,
+	};
 }
 function curvedReflection(
 	node: Readonly<TpGraphNode>,
@@ -913,7 +1266,7 @@ function curvedReflection(
 	]
 		.filter((root) => root > 1e-6)
 		.sort((a, bValue) => a - bValue);
-	const halfHeight = dataNumber(node, "height", 240) / 2;
+	const halfHeight = opticalHeight(node) / 2;
 	for (const distance of roots) {
 		const point = {
 			x: start.x + incident.x * distance,
@@ -1038,22 +1391,41 @@ function integrateGrinRay(
 	return { points, slope: -state.uy / state.ux, complete: false };
 }
 
-function graduatedAxis(start: number, end: number, axisY: number): string {
-	const minorStep = 25;
-	const majorStep = 50;
-	const firstTick = Math.ceil(start / minorStep) * minorStep;
-	const ticks: string[] = [];
-	for (let x = firstTick; x <= end; x += minorStep) {
-		const major = x % majorStep === 0;
-		ticks.push(
-			`<line class="tp-optics-axis-tick${major ? " is-major" : ""}" x1="${x}" y1="${axisY - (major ? 6 : 3)}" x2="${x}" y2="${axisY + (major ? 6 : 3)}"/>`,
-		);
-		if (major)
-			ticks.push(
-				`<text class="tp-optics-axis-label" x="${x}" y="${axisY + 19}" text-anchor="middle">${x}</text>`,
+function opticalAxisY(graph: Readonly<TpGraphDocument>): number {
+	return typeof graph.data?.axisY === "number"
+		? graph.data.axisY
+		: (graph.nodes.find(isOpticsSource)?.y ?? 240);
+}
+function graduatedAxes(axisY: number): string {
+	const axis = (vertical: boolean) => {
+		const start = vertical ? -250 : 0;
+		const end = vertical ? 250 : 1000;
+		const line = vertical
+			? `x1="0" x2="0" y1="${axisY - start}" y2="${axisY - end}"`
+			: `x1="${start}" x2="${end}" y1="${axisY}" y2="${axisY}"`;
+		const marks: string[] = [];
+		for (let value = start; value <= end; value += 25) {
+			const major = value % 50 === 0;
+			const size = major ? 6 : 3;
+			const y = axisY - value;
+			const tick = vertical
+				? `x1="0" x2="${size}" y1="${y}" y2="${y}"`
+				: `x1="${value}" x2="${value}" y1="${axisY - size}" y2="${axisY + size}"`;
+			marks.push(
+				`<line class="tp-optics-axis-tick${major ? " is-major" : ""}" ${tick}/>`,
 			);
-	}
-	return `<g class="tp-optics-axis-graduation"><line class="tp-optics-axis" x1="${start}" y1="${axisY}" x2="${end}" y2="${axisY}"/>${ticks.join("")}</g>`;
+			if (major && (!vertical || value !== 0)) {
+				const label = vertical
+					? `x="9" y="${y + 3}"`
+					: `x="${value === 0 ? 3 : value}" y="${axisY + 19}" text-anchor="${value === 0 ? "start" : "middle"}"`;
+				marks.push(
+					`<text class="tp-optics-axis-label" ${label}>${value}</text>`,
+				);
+			}
+		}
+		return `<g data-optics-axis="${vertical ? "y" : "x"}"><line class="tp-optics-axis" ${line}/>${marks.join("")}</g>`;
+	};
+	return `<g class="tp-optics-axis-graduation">${axis(false)}${axis(true)}</g>`;
 }
 function lineIntersection(
 	first: readonly [TpGraphPoint, TpGraphPoint],
@@ -1090,16 +1462,64 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 
 	private static instanceCounter = 0;
 	private readonly opticsInstanceId = ++TpGraphGeometricOptics.instanceCounter;
+	private constructionTool: OpticsMeasure | "intersection" | "select" =
+		"select";
+	private pendingOperands: string[] = [];
+	private selectedRayKey = "";
+	/** Key of the highlighted ray segment, or an empty string when none is selected. */
+	public get selectedRay(): string {
+		return this.selectedRayKey;
+	}
+	/** Available ray segment keys for use with selectRay or a geometry tool. */
+	public get raySegments(): string[] {
+		return [...this.supports.keys()].filter(
+			(key) => this.supports.get(key)?.kind === "segment",
+		);
+	}
+	/** Highlights a traced ray segment. An empty key clears the selection. */
+	public selectRay(key: string): void {
+		if (key !== "" && this.supports.get(key)?.kind !== "segment") return;
+		this.selectedRayKey = key;
+		this.selectedImpact = "";
+		this.redrawConstruction();
+	}
+
+	private supports = new Map<string, GeometryValue>();
+	private measuringAngles = false;
+	private analysisVisible = false;
+	private selectedImpact = "";
+	private impacts = new Map<string, OpticalImpact>();
 	private selectedOpticsId: string | null = null;
+	/** Opens or closes the optical analysis panel beneath the bench. */
+	public toggleAnalysis(): void {
+		this.analysisVisible = !this.analysisVisible;
+		this.syncAnalysisVisibility();
+	}
+
+	private syncAnalysisVisibility(): void {
+		const panel = this.querySelector<HTMLElement>(":scope > .tp-graph-results");
+		const toggle = this.querySelector<HTMLElement>(
+			'[data-action="toggle-analysis"]',
+		);
+		if (!panel || !toggle) return;
+		panel.hidden = !this.analysisVisible;
+		panel.id = `tp-optics-analysis-${this.opticsInstanceId}`;
+		const label = this.analysisVisible
+			? "Hide optical analysis"
+			: "Show optical analysis";
+		toggle.setAttribute("label", label);
+		toggle.setAttribute("title", label);
+		const button = toggle.querySelector("button");
+		button?.setAttribute("aria-controls", panel.id);
+		button?.setAttribute("aria-expanded", String(this.analysisVisible));
+	}
+
 	public constructor() {
 		super();
+		super.setGraph({ ...this.value, data: { axisY: 240 } });
 		this.unregisterPalette("generic");
-		const lensHalfHeight = (node: Readonly<TpGraphNode>): number =>
-			opticalLensHalfHeight(this.value, node);
 		const opticalColor = (node: Readonly<TpGraphNode>): number =>
 			this.opticalColorIndex(node);
-		const screenHalfHeight = (node: Readonly<TpGraphNode>): number =>
-			opticalScreenHalfHeight(this.value, node);
 		this.registerPalette({
 			id: "optics-sources",
 			label: "Sources",
@@ -1122,8 +1542,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					height: 55,
 					createData: () => ({
 						rayCount: 3,
-						openingAngle: 60,
-						orientationAngle: 0,
+						openingAngle: 10,
+						orientationAngle: 10,
 					}),
 					render: pointSourceMarkup,
 				},
@@ -1138,14 +1558,14 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					label: "Converging lens",
 					description: "Positive thin lens",
 					width: 34,
-					height: (node) => lensHalfHeight(node) * 2 + 30,
+					height: (node) => opticalHeight(node) + 30,
 					createData: () => ({ focalLength: 100 }),
 					render: (node, selected) =>
 						lensMarkup(
 							node,
 							selected,
 							true,
-							lensHalfHeight(node),
+							opticalHeight(node) / 2,
 							opticalColor(node),
 						),
 				},
@@ -1154,14 +1574,14 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					label: "Diverging lens",
 					description: "Negative thin lens",
 					width: 34,
-					height: (node) => lensHalfHeight(node) * 2 + 30,
+					height: (node) => opticalHeight(node) + 30,
 					createData: () => ({ focalLength: -100 }),
 					render: (node, selected) =>
 						lensMarkup(
 							node,
 							selected,
 							false,
-							lensHalfHeight(node),
+							opticalHeight(node) / 2,
 							opticalColor(node),
 						),
 				},
@@ -1174,9 +1594,9 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					createData: () => ({
 						refractiveIndex: 1.5,
 						thickness: 100,
-						radius1: 100,
-						radius2: -100,
-						height: 160,
+						radius1: 460,
+						radius2: -460,
+						height: DEFAULT_OPTICAL_HEIGHT,
 					}),
 					render: (node, selected) =>
 						sphericalLensMarkup(node, selected, opticalColor(node)),
@@ -1190,9 +1610,9 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					createData: () => ({
 						refractiveIndex: 1.5,
 						thickness: 100,
-						radius1: -100,
-						radius2: 100,
-						height: 160,
+						radius1: -460,
+						radius2: 460,
+						height: DEFAULT_OPTICAL_HEIGHT,
 					}),
 					render: (node, selected) =>
 						sphericalLensMarkup(node, selected, opticalColor(node)),
@@ -1208,8 +1628,12 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					label: "Plane interface",
 					description: "Plane boundary between two refractive indices",
 					width: 50,
-					height: (node) => dataNumber(node, "height", 240) + 30,
-					createData: () => ({ leftIndex: 1, rightIndex: 1.5, height: 240 }),
+					height: (node) => opticalHeight(node) + 30,
+					createData: () => ({
+						leftIndex: 1,
+						rightIndex: 1.5,
+						height: DEFAULT_OPTICAL_HEIGHT,
+					}),
 					render: (node, selected) =>
 						planeInterfaceMarkup(node, selected, opticalColor(node)),
 				},
@@ -1219,13 +1643,13 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					description:
 						"Convex spherical boundary between two refractive indices",
 					width: 90,
-					height: (node) => dataNumber(node, "height", 240) + 30,
+					height: (node) => opticalHeight(node) + 30,
 					createData: () => ({
 						leftIndex: 1,
 						rightIndex: 1.5,
-						radius: 160,
+						radius: 260,
 						curvature: "convex",
-						height: 240,
+						height: DEFAULT_OPTICAL_HEIGHT,
 					}),
 					render: (node, selected) =>
 						curvedInterfaceMarkup(node, selected, opticalColor(node)),
@@ -1236,13 +1660,13 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					description:
 						"Concave spherical boundary between two refractive indices",
 					width: 90,
-					height: (node) => dataNumber(node, "height", 240) + 30,
+					height: (node) => opticalHeight(node) + 30,
 					createData: () => ({
 						leftIndex: 1,
 						rightIndex: 1.5,
-						radius: 160,
+						radius: 260,
 						curvature: "concave",
-						height: 240,
+						height: DEFAULT_OPTICAL_HEIGHT,
 					}),
 					render: (node, selected) =>
 						curvedInterfaceMarkup(node, selected, opticalColor(node)),
@@ -1253,6 +1677,17 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			id: "optics-media",
 			label: "Media",
 			shapes: [
+				{
+					type: TP_OPTICS_WATER_DROP,
+					label: "Water drop",
+					description:
+						"Spectral dispersion and internal reflection of light from a point source",
+					width: (node) => 2 * dataNumber(node, "radius", 100),
+					height: (node) => 2 * dataNumber(node, "radius", 100),
+					createData: () => ({ radius: 100 }),
+					render: (node, selected) =>
+						`<circle class="tp-graph-shape tp-optics-drop${selected ? " is-selected" : ""}" r="${dataNumber(node, "radius", 100)}"/>`,
+				},
 				{
 					type: TP_OPTICS_MEDIUM,
 					label: "Homogeneous medium",
@@ -1289,32 +1724,41 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			label: "Mirrors",
 			shapes: [
 				{
-					type: TP_OPTICS_MIRROR,
-					label: "Plane mirror",
+					...mirrorShapes.plane,
 					description: "Plane reflecting surface",
-					width: 45,
-					height: (node) => dataNumber(node, "height", 240) + 30,
-					createData: () => ({ shape: "plane", radius: 160, height: 240 }),
+					width: mirrorWidth,
+					height: (node) => opticalHeight(node) + 30,
+					createData: () => ({
+						shape: "plane",
+						radius: 260,
+						height: DEFAULT_OPTICAL_HEIGHT,
+					}),
 					render: (node, selected) =>
 						mirrorMarkup(node, selected, opticalColor(node)),
 				},
 				{
-					type: TP_OPTICS_CONCAVE_MIRROR,
-					label: "Concave mirror",
+					...mirrorShapes.concave,
 					description: "Concave spherical reflecting surface",
-					width: 90,
-					height: (node) => dataNumber(node, "height", 240) + 30,
-					createData: () => ({ shape: "concave", radius: 160, height: 240 }),
+					width: mirrorWidth,
+					height: (node) => opticalHeight(node) + 30,
+					createData: () => ({
+						shape: "concave",
+						radius: 260,
+						height: DEFAULT_OPTICAL_HEIGHT,
+					}),
 					render: (node, selected) =>
 						mirrorMarkup(node, selected, opticalColor(node)),
 				},
 				{
-					type: TP_OPTICS_CONVEX_MIRROR,
-					label: "Convex mirror",
+					...mirrorShapes.convex,
 					description: "Convex spherical reflecting surface",
-					width: 90,
-					height: (node) => dataNumber(node, "height", 240) + 30,
-					createData: () => ({ shape: "convex", radius: 160, height: 240 }),
+					width: mirrorWidth,
+					height: (node) => opticalHeight(node) + 30,
+					createData: () => ({
+						shape: "convex",
+						radius: 260,
+						height: DEFAULT_OPTICAL_HEIGHT,
+					}),
 					render: (node, selected) =>
 						mirrorMarkup(node, selected, opticalColor(node)),
 				},
@@ -1329,12 +1773,12 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					label: "Screen",
 					description: "Image observation screen",
 					width: 24,
-					height: (node) => screenHalfHeight(node) * 2 + 28,
+					height: (node) => opticalHeight(node) + 28,
 					render: (node, selected) =>
 						screenMarkup(
 							node,
 							selected,
-							screenHalfHeight(node),
+							opticalHeight(node) / 2,
 							opticalColor(node),
 						),
 				},
@@ -1352,7 +1796,11 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 	 */
 	public override setGraph(graph: TpGraphDocument): void {
 		validateGeometricOpticsGraph(graph);
-		super.setGraph(graph);
+		super.setGraph(
+			typeof graph.data?.axisY === "number"
+				? graph
+				: { ...graph, data: { ...graph.data, axisY: opticalAxisY(graph) } },
+		);
 	}
 	/**
 	 * @summary Adds a supported optical component at graph coordinates point with the optional label; returns a detached node record. Unsupported types throw TypeError.
@@ -1394,8 +1842,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		maxX: number;
 		maxY: number;
 	}> {
-		const axisY =
-			typeof this.value.data?.axisY === "number" ? this.value.data.axisY : 240;
+		const axisY = opticalAxisY(this.value);
 		return { minX: 0, minY: axisY - 250, maxX: 1000, maxY: axisY + 250 };
 	}
 	/**
@@ -1417,7 +1864,30 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		);
 	}
 	protected override renderToolbarActions(): string {
-		return `<label class="tp-optics-parameter" hidden>Focal length <input type="number" step="10" data-optics-parameter="focalLength" disabled></label><label class="tp-optics-parameter" hidden>Object height <input type="number" min="10" step="10" data-optics-parameter="height" disabled></label><label class="tp-optics-parameter" hidden>Object direction <select data-optics-object-direction disabled><option value="up">Up</option><option value="down">Down</option></select></label><label class="tp-optics-parameter" hidden>Ray count <input type="number" min="1" max="10" step="1" data-optics-parameter="rayCount" disabled></label><label class="tp-optics-parameter" hidden>Opening angle <input type="number" min="0" max="360" step="5" data-optics-parameter="openingAngle" disabled></label><label class="tp-optics-parameter" hidden>Orientation <input type="number" min="-180" max="180" step="5" data-optics-parameter="orientationAngle" disabled></label><label class="tp-optics-parameter" hidden>Index <input type="number" min="0.01" step="0.01" data-optics-parameter="refractiveIndex" disabled></label><label class="tp-optics-parameter" hidden>Width <input type="number" min="10" step="10" data-optics-parameter="width" disabled></label><label class="tp-optics-parameter" hidden>GRIN profile <select data-optics-grin-profile disabled><option value="linear">Linear n(y)</option><option value="radial">Radial n(x,y)</option><option value="parabolic">Parabolic n(y)</option><option value="custom">Custom expression</option></select></label><label class="tp-optics-parameter" hidden>Base index <input type="number" min="0.01" step="0.01" data-optics-parameter="baseIndex" disabled></label><label class="tp-optics-parameter" hidden>Gradient <input type="number" step="0.0001" data-optics-parameter="gradient" disabled></label><label class="tp-optics-parameter" hidden>Coefficient <input type="number" min="0" step="0.00001" data-optics-parameter="coefficient" disabled></label><label class="tp-optics-parameter" hidden>Step <input type="number" min="0.1" max="20" step="0.5" data-optics-parameter="integrationStep" disabled></label><label class="tp-optics-parameter tp-optics-expression" hidden>n(x,y) <input type="text" data-optics-grin-expression disabled></label><label class="tp-optics-parameter" hidden>Thickness <input type="number" min="1" step="5" data-optics-parameter="thickness" disabled></label><label class="tp-optics-parameter" hidden>Front radius <input type="number" step="10" data-optics-parameter="radius1" disabled></label><label class="tp-optics-parameter" hidden>Back radius <input type="number" step="10" data-optics-parameter="radius2" disabled></label><label class="tp-optics-parameter" hidden>Left n <input type="number" min="0.01" step="0.01" data-optics-parameter="leftIndex" disabled></label><label class="tp-optics-parameter" hidden>Right n <input type="number" min="0.01" step="0.01" data-optics-parameter="rightIndex" disabled></label><label class="tp-optics-parameter" hidden>Curvature <select data-optics-curvature disabled><option value="convex">Convex</option><option value="concave">Concave</option></select></label><label class="tp-optics-parameter" hidden>Mirror shape <select data-optics-mirror-shape disabled><option value="plane">Plane</option><option value="convex">Convex</option><option value="concave">Concave</option></select></label><label class="tp-optics-parameter" hidden>Radius <input type="number" min="1" step="10" data-optics-parameter="radius" disabled></label>`;
+		const parameter = (
+			key: string,
+			label: string,
+			min: number,
+			max: number,
+			step: number,
+		) =>
+			`<span class="tp-optics-parameter" hidden><tp-numberfield label="${label}" label-position="start" range min="${min}" max="${max}" step="${step}" data-optics-parameter="${key}" disabled></tp-numberfield></span>`;
+		return `<tp-textfield class="tp-optics-parameter" data-optics-label label="Label" label-position="start" hidden disabled></tp-textfield>${parameter("x", "X", 0, 1000, 1)}
+${parameter("y", "Y", -250, 250, 1)}
+${parameter("focalLength", "Focal length", -500, 500, 1)}
+${parameter("height", "Height", 10, 400, 1)}<label class="tp-optics-parameter" hidden>Object direction <select data-optics-object-direction disabled><option value="up">Up</option><option value="down">Down</option></select></label>${parameter("rayCount", "Ray count", 1, 10, 1)}
+${parameter("openingAngle", "Opening angle (°)", 0, 360, 1)}
+${parameter("orientationAngle", "Orientation (°)", -180, 180, 1)}
+${parameter("refractiveIndex", "Index", 0.01, 3, 0.01)}
+${parameter("width", "Width", 10, 1000, 1)}<label class="tp-optics-parameter" hidden>GRIN profile <select data-optics-grin-profile disabled><option value="linear">Linear n(y)</option><option value="radial">Radial n(x,y)</option><option value="parabolic">Parabolic n(y)</option><option value="custom">Custom expression</option></select></label>${parameter("baseIndex", "Base index", 0.01, 3, 0.01)}
+${parameter("gradient", "Gradient", -0.01, 0.01, 0.0001)}
+${parameter("coefficient", "Coefficient", 0, 0.0001, 1e-6)}
+${parameter("integrationStep", "Step", 0.1, 20, 0.1)}<tp-textfield class="tp-optics-parameter tp-optics-expression" label="n(x,y)" label-position="start" data-optics-grin-expression hidden disabled></tp-textfield>${parameter("thickness", "Thickness", 1, 500, 1)}
+${parameter("radius1", "Front radius", -1000, 1000, 1)}
+${parameter("radius2", "Back radius", -1000, 1000, 1)}
+${parameter("leftIndex", "Left n", 0.01, 3, 0.01)}
+${parameter("rightIndex", "Right n", 0.01, 3, 0.01)}<label class="tp-optics-parameter" hidden>Curvature <select data-optics-curvature disabled><option value="convex">Convex</option><option value="concave">Concave</option></select></label>
+<label class="tp-optics-parameter" hidden>Mirror shape <select data-optics-mirror-shape disabled><option value="plane">Plane</option><option value="convex">Convex</option><option value="concave">Concave</option></select></label>${parameter("radius", "Radius", 1, 1000, 1)}`;
 	}
 	protected override renderResults(): string {
 		try {
@@ -1495,7 +1965,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 				.map((node) => ({
 					x: node.x,
 					y: node.y,
-					halfHeight: dataNumber(node, "height", 240) / 2,
+					halfHeight: opticalHeight(node) / 2,
 					n1: dataNumber(node, "leftIndex", 1),
 					n2: dataNumber(node, "rightIndex", 1.5),
 					label: `${node.label ?? node.id} (${curvedInterfaceRadius(node) > 0 ? "convex" : "concave"}, R=${Math.abs(curvedInterfaceRadius(node))})`,
@@ -1517,6 +1987,8 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 				interfaces.length === 0
 					? ""
 					: `<div class="tp-optics-snell"><h4>Snell–Descartes law</h4>${math("n_1\\sin(i)=n_2\\sin(r)")}<table><thead><tr><th>Interface</th><th>Position</th><th>n₁</th><th>n₂</th><th>Critical angle</th></tr></thead><tbody>${interfaceRows}</tbody></table></div>`;
+			if (this.value.nodes.some((node) => node.type === TP_OPTICS_WATER_DROP))
+				return `<h3 class="tp-graph-results-header">Dispersion in a water drop</h3><p>Move the drop across the beam to change the incidence. Each color follows Snell’s law at entry and exit. The returning rays undergo one internal reflection.</p>${snell}`;
 			const mirrors = this.value.nodes.filter(isOpticsMirror);
 			const reflection =
 				mirrors.length === 0
@@ -1527,23 +1999,113 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					? ""
 					: `<div class="tp-optics-snell"><h4>Gradient-index ray equation</h4>${math("\\frac{d}{ds}\\left(n\\frac{d\\mathbf r}{ds}\\right)=\\nabla n")}<p>Ray paths are integrated numerically with the step stored by each GRIN medium.</p></div>`;
 			const sourceDetails = pointSource
-				? `<h4>Point source</h4><dl><dt>Position x</dt><dd>${source.x.toFixed(2)}</dd><dt>Position y</dt><dd>${source.y.toFixed(2)}</dd><dt>Ray count</dt><dd>${dataNumber(source, "rayCount", 3)}</dd><dt>Opening angle</dt><dd>${dataNumber(source, "openingAngle", 60).toFixed(2)}°</dd><dt>Orientation</dt><dd>${dataNumber(source, "orientationAngle", 0).toFixed(2)}°</dd></dl>`
-				: `<h4>Object</h4><dl><dt>Position</dt><dd>${source.x.toFixed(2)}</dd><dt>Height</dt><dd>${objectHeight.toFixed(2)}</dd><dt>Direction</dt><dd>${objectDirection(source)}</dd></dl>`;
+				? `<h4>Point source</h4><dl><dt>Position x</dt><dd>${source.x.toFixed(2)}</dd><dt>Position y</dt><dd>${(result.axisY - source.y).toFixed(2)}</dd><dt>Ray count</dt><dd>${dataNumber(source, "rayCount", 3)}</dd><dt>Opening angle</dt><dd>${dataNumber(source, "openingAngle", 60).toFixed(2)}°</dd><dt>Orientation</dt><dd>${dataNumber(source, "orientationAngle", 0).toFixed(2)}°</dd></dl>`
+				: `<h4>Object</h4><dl><dt>Position x</dt><dd>${source.x.toFixed(2)}</dd><dt>Position y</dt><dd>${(result.axisY - source.y).toFixed(2)}</dd><dt>Height</dt><dd>${objectHeight.toFixed(2)}</dd><dt>Direction</dt><dd>${objectDirection(source)}</dd></dl>`;
 			return `<h3 class="tp-graph-results-header">Paraxial analysis</h3><div class="tp-graph-results-content tp-optics-results"><section class="tp-optics-analysis-summary">${sourceDetails}${imageDetails}<h4>Lenses</h4>${lensDetails || "<p>None</p>"}<h4>GRIN media</h4>${grinDetails || "<p>None</p>"}</section><section><h4>ABCD matrices</h4>${math(`M=${matrix(result.matrix)}`)}<table><thead><tr><th>Stage</th><th>Element</th><th>Cumulative</th></tr></thead><tbody>${rows}</tbody></table>${snell}${gradientLaw}${reflection}</section></div>`;
 		} catch (error) {
 			return `<h3 class="tp-graph-results-header">Paraxial analysis</h3><div class="tp-graph-results-content">${escapeXml(error instanceof Error ? error.message : "Analysis unavailable.")}</div>`;
 		}
 	}
 	protected override bindExtensionEvents(): void {
-		for (const input of this.querySelectorAll<HTMLInputElement>(
+		const codePanel = this.querySelector(":scope > .tp-graph-code");
+		const results = codePanel?.previousElementSibling;
+		if (results?.classList.contains("tp-graph-results"))
+			codePanel?.after(results);
+		const analysisToggle = document.createElement("tp-icon-button");
+		analysisToggle.setAttribute("size", "xs");
+		analysisToggle.setAttribute("name", "table");
+		analysisToggle.dataset.action = "toggle-analysis";
+		analysisToggle.addEventListener("click", () => this.toggleAnalysis());
+		this.querySelector('.tp-graph-toolbar [data-action="toggle-json"]')?.after(
+			analysisToggle,
+		);
+		this.syncAnalysisVisibility();
+		const toolButtons = (
+			[
+				["ray", "Select ray", "select"],
+				["intersection", "Intersection point", "intersection"],
+				["length", "Length", "length"],
+				["area", "Area", "area"],
+				["angle", "Angle", "angle"],
+				["perpendicular", "Measure optical angles", "perpendicular"],
+			] as const
+		)
+			.map(([icon, label, tool]) => {
+				const optical = tool === "perpendicular";
+				const pressed = optical
+					? this.measuringAngles
+					: !this.measuringAngles && this.constructionTool === tool;
+				const disabled = this.readonly && !optical && tool !== "select";
+				return `<tp-icon-button size="xs" library="geometry" name="${icon}" label="${label}" title="${label}" variant="${pressed ? "brand" : "neutral"}" aria-pressed="${pressed}" data-optics-tool="${tool}" ${disabled ? "disabled" : ""}></tp-icon-button>`;
+			})
+			.join("");
+		this.querySelector(
+			'.tp-graph-toolbar [data-action="toggle-grid"]',
+		)?.insertAdjacentHTML(
+			"afterend",
+			`<tp-divider orientation="vertical" inline></tp-divider>${toolButtons}
+			<label class="tp-optics-parameter" ${this.constructionTool === "select" && !this.selectedRay ? "hidden" : ""}>Support <select data-optics-support-select></select></label>
+			<span class="tp-optics-measure-controls"><label class="tp-optics-parameter" ${this.measuringAngles || this.constructionTool === "intersection" ? "" : "hidden"}>Impact <select data-optics-impact-select></select></label></span>`,
+		);
+		for (const button of this.querySelectorAll<HTMLElement>(
+			"[data-optics-tool]",
+		)) {
+			const tool = button.dataset.opticsTool ?? "";
+			button
+				.querySelector("button")
+				?.setAttribute(
+					"aria-pressed",
+					String(button.getAttribute("aria-pressed") === "true"),
+				);
+			button.addEventListener("click", () => {
+				if (tool === "perpendicular") this.toggleAngleMeasurement();
+				else this.setConstructionTool(tool);
+			});
+		}
+		const operand = this.querySelector<HTMLSelectElement>(
+			"[data-optics-support-select]",
+		);
+		operand?.addEventListener("change", () =>
+			this.selectConstructionSupport(operand.value),
+		);
+		const select = this.querySelector<HTMLSelectElement>(
+			"[data-optics-impact-select]",
+		);
+		select?.addEventListener("change", () => {
+			if (this.constructionTool === "intersection")
+				this.defineImpactPoint(select.value);
+			else this.selectAngleImpact(select.value);
+		});
+		for (const slider of this.querySelectorAll<TpNumberfield>(
 			"[data-optics-parameter]",
-		))
-			input.addEventListener("change", () =>
-				this.updateParameter(
-					input.dataset.opticsParameter ?? "",
-					Number(input.value),
-				),
-			);
+		)) {
+			const key = slider.dataset.opticsParameter ?? "";
+			let editing = false;
+			slider.addEventListener("input", () => {
+				if (slider.disabled) return;
+				let node: TpGraphNode | undefined;
+				try {
+					node = this.parameterNode(key, Number.parseFloat(slider.value));
+				} catch {
+					this.updateControls();
+					return;
+				}
+				if (!node) return;
+				editing = this.applyNodeData(node, !editing) || editing;
+				this.querySelector(".tp-optics-overlay")?.remove();
+				this.renderOverlay();
+				this.updateControls();
+			});
+			slider.addEventListener("change", () => {
+				if (slider.disabled) return;
+				if (!editing)
+					this.updateParameter(key, Number.parseFloat(slider.value));
+				else this.render();
+				this.querySelector<TpNumberfield>(
+					`[data-optics-parameter="${key}"]`,
+				)?.focus({ preventScroll: true });
+			});
+		}
 		this.querySelector<HTMLSelectElement>(
 			"[data-optics-curvature]",
 		)?.addEventListener("change", (event) =>
@@ -1566,7 +2128,12 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 				(event.currentTarget as HTMLSelectElement).value,
 			),
 		);
-		const grinExpressionInput = this.querySelector<HTMLInputElement>(
+		const label = this.querySelector<TpTextfield>("[data-optics-label]");
+		label?.addEventListener("change", () => {
+			if (this.selectedOpticsId && !this.readonly)
+				this.setElementLabel(this.selectedOpticsId, label.value);
+		});
+		const grinExpressionInput = this.querySelector<TpTextfield>(
 			"[data-optics-grin-expression]",
 		);
 		grinExpressionInput?.addEventListener("input", () =>
@@ -1581,18 +2148,48 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 	}
 	/** Sets a numeric optical parameter on the selected object. */
 	public updateParameter(key: string, value: number): void {
+		const node = this.parameterNode(key, value);
+		if (!node) return;
+		this.applyNodeData(node, true);
+		this.render();
+	}
+	private parameterNode(key: string, value: number): TpGraphNode | undefined {
 		if (!this.selectedOpticsId || !Number.isFinite(value)) return;
 		const graph = this.value;
 		const node = graph.nodes.find(
 			(candidate) => candidate.id === this.selectedOpticsId,
 		);
 		if (!node) return;
-		if (key === "height" && node.type === TP_OPTICS_SOURCE)
+		if (key === "x") node.x = value;
+		else if (key === "y") node.y = opticalAxisY(graph) - value;
+		else if (key === "height" && node.type === TP_OPTICS_SOURCE)
 			node.data = {
 				...(node.data ?? {}),
 				height: Math.max(10, Math.abs(value)),
 			};
-		else if (
+		else if (key === "height" && hasAdjustableAperture(node)) {
+			const height = Math.min(500, Math.max(100, value));
+			node.data = { ...node.data, height };
+			if (isSphericalLens(node)) {
+				const [front, back] = sphericalLensSurfaces(node);
+				for (const [key, face] of [
+					["radius1", front],
+					["radius2", back],
+				] as const) {
+					const radius = curvedInterfaceRadius(face);
+					node.data[key] =
+						Math.sign(radius) * Math.max(Math.abs(radius), height / 2);
+				}
+				node.data.thickness = Math.max(
+					dataNumber(node, "thickness", 100),
+					minimumSphericalLensThickness(node),
+				);
+			} else if (isCurvedInterface(node) || isOpticsMirror(node)) {
+				const radius = dataNumber(node, "radius", 160);
+				node.data.radius =
+					Math.sign(radius) * Math.max(Math.abs(radius), height / 2);
+			}
+		} else if (
 			key === "focalLength" &&
 			(node.type === TP_OPTICS_CONVERGING_LENS ||
 				node.type === TP_OPTICS_DIVERGING_LENS)
@@ -1669,17 +2266,24 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			isCurvedInterface(node)
 		)
 			node.data = { ...(node.data ?? {}), [key]: Math.max(0.01, value) };
+		else if (key === "radius" && node.type === TP_OPTICS_WATER_DROP)
+			node.data = { ...node.data, radius: Math.max(1, value) };
 		else if (
 			key === "radius" &&
 			(isCurvedInterface(node) || isOpticsMirror(node))
 		) {
-			const minimum = dataNumber(node, "height", 240) / 2;
+			const minimum = opticalHeight(node) / 2;
 			node.data = {
 				...(node.data ?? {}),
 				radius: Math.max(minimum, Math.abs(value)),
 			};
 		} else return;
-		this.setGraph(graph);
+		if (
+			(key !== "x" && key !== "y" && key !== "height") ||
+			graph.nodes.some(isOpticsSource)
+		)
+			validateGeometricOpticsGraph(graph);
+		return node;
 	}
 	/** Changes the curvature of the selected optical surface. */
 	public updateCurvature(curvature: string): void {
@@ -1712,12 +2316,23 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			(candidate) => candidate.id === this.selectedOpticsId,
 		);
 		if (!node || !isOpticsMirror(node)) return;
+		const height = opticalHeight(node);
+		const radius = Math.abs(mirrorRadius(node));
+		const descriptor = mirrorShapes[shape];
+		if (
+			node.label === undefined ||
+			Object.values(mirrorShapes).some((entry) => entry.label === node.label)
+		)
+			node.label = descriptor.label;
+		node.type = descriptor.type;
 		node.data = {
-			...(node.data ?? {}),
+			...node.data,
 			shape,
-			radius: Math.abs(dataNumber(node, "radius", 160)),
+			height,
+			radius: shape === "plane" ? radius : Math.max(radius, height / 2),
 		};
-		this.setGraph(graph);
+		this.applyNodeData(node, true);
+		this.render();
 	}
 	/** Chooses a gradient-index profile for the selected optical element. */
 	public updateGrinProfile(profile: string): void {
@@ -1761,7 +2376,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		node.data = { ...(node.data ?? {}), expression };
 		this.setGraph(graph);
 	}
-	private validateGrinExpressionField(input: HTMLInputElement): boolean {
+	private validateGrinExpressionField(input: TpTextfield): boolean {
 		const node = this.value.nodes.find(
 			(candidate) => candidate.id === this.selectedOpticsId,
 		);
@@ -1785,35 +2400,64 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		return valid;
 	}
 	private updateControls(): void {
-		const node = this.value.nodes.find(
+		const graph = this.value;
+		const node = graph.nodes.find(
 			(candidate) => candidate.id === this.selectedOpticsId,
 		);
-		const focal = this.querySelector<HTMLInputElement>(
-			'[data-optics-parameter="focalLength"]',
-		);
-		const height = this.querySelector<HTMLInputElement>(
-			'[data-optics-parameter="height"]',
-		);
-		if (focal) {
-			const enabled =
-				node?.type === TP_OPTICS_CONVERGING_LENS ||
-				node?.type === TP_OPTICS_DIVERGING_LENS;
-			focal.disabled = !enabled;
-			focal
-				.closest<HTMLElement>(".tp-optics-parameter")
-				?.toggleAttribute("hidden", !enabled);
-			focal.value =
-				enabled && node ? String(dataNumber(node, "focalLength", 100)) : "";
+		const label = this.querySelector<TpTextfield>("[data-optics-label]");
+		if (label) {
+			label.hidden = !node;
+			label.disabled = !node || this.readonly;
+			label.value = node?.label ?? "";
 		}
-		if (height) {
-			const enabled = node?.type === TP_OPTICS_SOURCE;
-			height.disabled = !enabled;
-			height
-				.closest<HTMLElement>(".tp-optics-parameter")
+		const parameter = (
+			key: string,
+			enabled: boolean,
+			value: number,
+			min?: number,
+			max?: number,
+		) => {
+			const field = this.querySelector<TpNumberfield>(
+				`[data-optics-parameter="${key}"]`,
+			);
+			if (!field) return;
+			field
+				.closest(".tp-optics-parameter")
 				?.toggleAttribute("hidden", !enabled);
-			height.value =
-				enabled && node ? String(dataNumber(node, "height", 60)) : "";
-		}
+			field.disabled = !enabled || this.readonly;
+			if (!enabled) return;
+			field.dataset.defaultMin ??= field.min;
+			field.dataset.defaultMax ??= field.max;
+			field.min = String(
+				Math.min(value, min ?? Number(field.dataset.defaultMin)),
+			);
+			field.max = String(
+				Math.max(value, max ?? Number(field.dataset.defaultMax)),
+			);
+			field.value = String(value);
+		};
+		parameter("x", !!node, node?.x ?? 0);
+		parameter("y", !!node, node ? opticalAxisY(graph) - node.y : 0);
+		const diverging = node?.type === TP_OPTICS_DIVERGING_LENS;
+		parameter(
+			"focalLength",
+			diverging || node?.type === TP_OPTICS_CONVERGING_LENS,
+			node ? dataNumber(node, "focalLength", diverging ? -100 : 100) : 0,
+			diverging ? -500 : 1,
+			diverging ? -1 : 500,
+		);
+		const aperture = !!node && hasAdjustableAperture(node);
+		parameter(
+			"height",
+			aperture || node?.type === TP_OPTICS_SOURCE,
+			node
+				? aperture
+					? opticalHeight(node)
+					: dataNumber(node, "height", 60)
+				: 0,
+			aperture ? 100 : 10,
+			aperture ? 500 : 400,
+		);
 		const direction = this.querySelector<HTMLSelectElement>(
 			"[data-optics-object-direction]",
 		);
@@ -1830,19 +2474,9 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			"openingAngle",
 			"orientationAngle",
 		] as const) {
-			const input = this.querySelector<HTMLInputElement>(
-				`[data-optics-parameter="${key}"]`,
-			);
 			const enabled = node?.type === TP_OPTICS_POINT_SOURCE;
 			const fallback = key === "rayCount" ? 3 : key === "openingAngle" ? 60 : 0;
-			if (input) {
-				input.disabled = !enabled;
-				input
-					.closest<HTMLElement>(".tp-optics-parameter")
-					?.toggleAttribute("hidden", !enabled);
-				input.value =
-					enabled && node ? String(dataNumber(node, key, fallback)) : "";
-			}
+			parameter(key, enabled, node ? dataNumber(node, key, fallback) : 0);
 		}
 		for (const key of [
 			"refractiveIndex",
@@ -1850,9 +2484,6 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			"leftIndex",
 			"rightIndex",
 		] as const) {
-			const input = this.querySelector<HTMLInputElement>(
-				`[data-optics-parameter="${key}"]`,
-			);
 			const enabled =
 				key === "refractiveIndex"
 					? node?.type === TP_OPTICS_MEDIUM ||
@@ -1863,39 +2494,26 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 						: node?.type === TP_OPTICS_PLANE_INTERFACE ||
 							(node !== undefined && isCurvedInterface(node));
 			const fallback = key === "width" ? 160 : key === "leftIndex" ? 1 : 1.5;
-			if (input) {
-				input.disabled = !enabled;
-				input
-					.closest<HTMLElement>(".tp-optics-parameter")
-					?.toggleAttribute("hidden", !enabled);
-				input.value =
-					enabled && node ? String(dataNumber(node, key, fallback)) : "";
-			}
+			parameter(key, enabled, node ? dataNumber(node, key, fallback) : 0);
 		}
 		for (const key of ["thickness", "radius1", "radius2"] as const) {
-			const input = this.querySelector<HTMLInputElement>(
-				`[data-optics-parameter="${key}"]`,
-			);
 			const enabled = node !== undefined && isSphericalLens(node);
 			const fallback =
 				key === "thickness" ? 100 : key === "radius1" ? 100 : -100;
-			if (input) {
-				input.disabled = !enabled;
-				input
-					.closest<HTMLElement>(".tp-optics-parameter")
-					?.toggleAttribute("hidden", !enabled);
-				input.value =
-					enabled && node ? String(dataNumber(node, key, fallback)) : "";
-				if (key === "thickness")
-					input.min =
-						enabled && node ? String(minimumSphericalLensThickness(node)) : "1";
-			}
+			parameter(
+				key,
+				enabled,
+				node ? dataNumber(node, key, fallback) : 0,
+				key === "thickness" && node
+					? minimumSphericalLensThickness(node)
+					: undefined,
+			);
 		}
 		const grinEnabled = node?.type === TP_OPTICS_GRIN_MEDIUM;
 		const profile = this.querySelector<HTMLSelectElement>(
 			"[data-optics-grin-profile]",
 		);
-		const expression = this.querySelector<HTMLInputElement>(
+		const expression = this.querySelector<TpTextfield>(
 			"[data-optics-grin-expression]",
 		);
 		if (profile) {
@@ -1911,9 +2529,6 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			"coefficient",
 			"integrationStep",
 		] as const) {
-			const input = this.querySelector<HTMLInputElement>(
-				`[data-optics-parameter="${key}"]`,
-			);
 			const visible =
 				grinEnabled &&
 				(key === "baseIndex" ||
@@ -1929,18 +2544,11 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 						: key === "coefficient"
 							? 0.00002
 							: 2;
-			if (input) {
-				input.disabled = !visible;
-				input
-					.closest<HTMLElement>(".tp-optics-parameter")
-					?.toggleAttribute("hidden", !visible);
-				input.value =
-					visible && node ? String(dataNumber(node, key, fallback)) : "";
-			}
+			parameter(key, visible, node ? dataNumber(node, key, fallback) : 0);
 		}
 		const expressionVisible = grinEnabled && profile?.value === "custom";
 		if (expression) {
-			expression.disabled = !expressionVisible;
+			expression.disabled = !expressionVisible || this.readonly;
 			expression
 				.closest<HTMLElement>(".tp-optics-parameter")
 				?.toggleAttribute("hidden", !expressionVisible);
@@ -1951,9 +2559,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			if (expressionVisible) this.validateGrinExpressionField(expression);
 			else expression.removeAttribute("aria-invalid");
 		}
-		const radius = this.querySelector<HTMLInputElement>(
-			'[data-optics-parameter="radius"]',
-		);
+
 		const curvature = this.querySelector<HTMLSelectElement>(
 			"[data-optics-curvature]",
 		);
@@ -1961,20 +2567,21 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			"[data-optics-mirror-shape]",
 		);
 		const radiusEnabled =
+			node?.type === TP_OPTICS_WATER_DROP ||
 			(node !== undefined && isCurvedInterface(node)) ||
 			(node !== undefined &&
 				isOpticsMirror(node) &&
 				node.data?.shape !== "plane");
-		if (radius) {
-			radius.disabled = !radiusEnabled;
-			radius
-				.closest<HTMLElement>(".tp-optics-parameter")
-				?.toggleAttribute("hidden", !radiusEnabled);
-			radius.value =
-				radiusEnabled && node
-					? String(Math.abs(curvedInterfaceRadius(node)))
-					: "";
-		}
+		parameter(
+			"radius",
+			radiusEnabled,
+			node
+				? node.type === TP_OPTICS_WATER_DROP
+					? dataNumber(node, "radius", 100)
+					: Math.abs(curvedInterfaceRadius(node))
+				: 0,
+			node && node.type !== TP_OPTICS_WATER_DROP ? opticalHeight(node) / 2 : 1,
+		);
 		const curvatureEnabled = node !== undefined && isCurvedInterface(node);
 		if (curvature) {
 			curvature.disabled = !curvatureEnabled;
@@ -2014,6 +2621,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		angle: number,
 		result: TpOpticsAnalysis,
 		direction = 1,
+		record?: RecordImpact,
 	): TpGraphPoint[] {
 		const graph = this.value;
 		const source = graph.nodes.find(
@@ -2101,7 +2709,10 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		let x = source.x;
 		let height = initialHeight;
 		const points: TpGraphPoint[] = [{ x, y: result.axisY - height }];
+		const bearing = (slope: number, dir: number) =>
+			Math.atan2(-dir * slope, dir);
 		for (const element of elements) {
+			const incoming = bearing(angle, direction);
 			if (element.grin) {
 				height += (element.x - x) * angle;
 				x = element.x;
@@ -2138,7 +2749,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					x = element.x;
 					if (
 						Math.abs(result.axisY - height - element.mirror.y) >
-						dataNumber(element.mirror, "height", 240) / 2
+						opticalHeight(element.mirror) / 2
 					)
 						continue;
 					points.push({ x, y: result.axisY - height });
@@ -2156,6 +2767,21 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					reflectedSlope = reflection.slope;
 					points.push(reflection.point);
 				}
+				const point = { x, y: result.axisY - height };
+				const normal =
+					shape === "plane"
+						? 0
+						: Math.atan2(
+								point.y - element.mirror.y,
+								point.x - element.mirror.x - mirrorRadius(element.mirror),
+							);
+				record?.({
+					surface: element.mirror.id,
+					point,
+					normal,
+					incoming,
+					reflected: bearing(reflectedSlope, reflectedDirection),
+				});
 				const reflectedEnd = reflectedDirection > 0 ? (screen?.x ?? 1000) : 0;
 				height += (reflectedEnd - x) * reflectedSlope;
 				points.push({ x: reflectedEnd, y: result.axisY - height });
@@ -2173,16 +2799,34 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 					height = result.axisY - refraction.point.y;
 					angle = refraction.slope;
 					points.push(refraction.point);
+					record?.({
+						surface: element.curved.id,
+						point: refraction.point,
+						normal: refraction.normal,
+						incoming,
+						...(refraction.reflected
+							? { reflected: refraction.outgoing }
+							: { transmitted: refraction.outgoing }),
+					});
+					if (
+						refraction.reflected ||
+						Math.cos(refraction.outgoing) * direction < 0
+					) {
+						const edge =
+							Math.cos(refraction.outgoing) > 0 ? (screen?.x ?? 1000) : 0;
+						points.push({
+							x: edge,
+							y: refraction.point.y - (edge - x) * angle,
+						});
+						return points;
+					}
 				}
 				continue;
 			}
 			height += (element.x - x) * angle;
 			x = element.x;
 			points.push({ x, y: result.axisY - height });
-			if (
-				element.lens &&
-				Math.abs(height) <= opticalLensHalfHeight(graph, element.lens)
-			)
+			if (element.lens && Math.abs(height) <= opticalHeight(element.lens) / 2)
 				angle -=
 					(direction * height) / dataNumber(element.lens, "focalLength", 100);
 			if (
@@ -2193,8 +2837,27 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 				const n1 = direction > 0 ? element.face.n1 : element.face.n2;
 				const n2 = direction > 0 ? element.face.n2 : element.face.n1;
 				const sine = (n1 * Math.sin(Math.atan(angle))) / n2;
-				if (Math.abs(sine) > 1) break;
+				const point = { x, y: result.axisY - height };
+				if (Math.abs(sine) > 1) {
+					const edge = direction > 0 ? 0 : (screen?.x ?? 1000);
+					record?.({
+						surface: element.face.id,
+						point,
+						normal: 0,
+						incoming,
+						reflected: bearing(-angle, -direction),
+					});
+					points.push({ x: edge, y: point.y + (edge - x) * angle });
+					return points;
+				}
 				angle = Math.tan(Math.asin(sine));
+				record?.({
+					surface: element.face.id,
+					point,
+					normal: 0,
+					incoming,
+					transmitted: bearing(angle, direction),
+				});
 			}
 		}
 		if ((direction > 0 && x < endX) || (direction < 0 && x > endX)) {
@@ -2203,22 +2866,549 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		}
 		return points;
 	}
+	/** Shows or hides the angle tool and its selectable ray impacts. */
+	public toggleAngleMeasurement(): void {
+		this.measuringAngles = !this.measuringAngles;
+		this.constructionTool = "select";
+		this.pendingOperands = [];
+		this.render();
+		this.querySelector<HTMLElement>(
+			'[data-optics-tool="perpendicular"]',
+		)?.focus();
+	}
+	/** Selects a traced impact by its key from the impact selector. */
+	public selectAngleImpact(key: string): void {
+		if (!this.measuringAngles || !this.impacts.has(key)) return;
+		this.selectedImpact = key;
+		this.updateAngleReading();
+	}
+	private impactOnSelectedRay(hit: OpticalImpact): boolean {
+		const key =
+			this.constructionTool === "intersection"
+				? this.pendingOperands[0]
+				: undefined;
+		if (!key) return true;
+		const ray = this.supports.get(key);
+		if (ray?.kind !== "segment") return false;
+		return [ray.first, ray.second].some(
+			(p) => Math.hypot(p.x - hit.point.x, p.y - hit.point.y) < 1e-6,
+		);
+	}
+	private updateAngleReading(): void {
+		const group = this.querySelector(".tp-optics-impact-layer");
+		if (!group) return;
+		group.querySelector(".tp-optics-angle-reading")?.remove();
+		const hit = this.impacts.get(this.selectedImpact);
+		if (hit && this.measuringAngles && this.impactOnSelectedRay(hit)) {
+			group.insertAdjacentHTML(
+				"beforeend",
+				angleMeasurementMarkup(
+					hit,
+					JSON.stringify([
+						this.value.nodes.find(isOpticsSource)?.id,
+						this.selectedImpact,
+					]),
+				),
+			);
+			this.bindMeasureLabels(group);
+		}
+		const select = this.querySelector<HTMLSelectElement>(
+			"[data-optics-impact-select]",
+		);
+		if (select) select.value = hit ? this.selectedImpact : "";
+	}
+	/** Sets the displayed measurement label's offset from its calculated position, in bench units. */
+	public setMeasureLabelOffset(key: string, x: number, y: number): void {
+		if (this.readonly || !Number.isFinite(x) || !Number.isFinite(y)) return;
+		const graph = this.value;
+		const offsets = graph.data?.measureLabelOffsets;
+		graph.data = {
+			...graph.data,
+			measureLabelOffsets: {
+				...(typeof offsets === "object" && offsets !== null ? offsets : {}),
+				[key]: { x, y },
+			},
+		};
+		this.setGraph(graph);
+	}
+	private bindMeasureLabels(group: Element): void {
+		const labels = group.querySelectorAll<SVGTextElement>(
+			"text[data-measure-label]",
+		);
+		if (!labels.length) return;
+		const offsets = this.value.data?.measureLabelOffsets;
+		for (const label of labels) {
+			const key = label.dataset.measureLabel ?? "";
+			const saved =
+				offsets && typeof offsets === "object"
+					? (offsets as Record<string, Partial<TpGraphPoint> | null>)[key]
+					: null;
+			this.bindDraggableLabel(label, saved, (x, y) =>
+				this.setMeasureLabelOffset(key, x, y),
+			);
+		}
+	}
+	private readonly boundLabels = new WeakSet<SVGTextElement>();
+
+	/** Moves an optical element's label relative to the element in bench units. */
+	public setNodeLabelOffset(id: string, x: number, y: number): void {
+		if (this.readonly || !Number.isFinite(x) || !Number.isFinite(y)) return;
+		const node = this.value.nodes.find((n) => n.id === id);
+		if (!node) return;
+		node.data = { ...node.data, labelOffset: { x, y } };
+		if (this.applyNodeData(node, true)) this.render();
+	}
+
+	private bindDraggableLabel(
+		label: SVGTextElement,
+		saved: Partial<TpGraphPoint> | null | undefined,
+		save: (x: number, y: number) => void,
+	): void {
+		const dx =
+			typeof saved?.x === "number" && Number.isFinite(saved.x) ? saved.x : 0;
+		const dy =
+			typeof saved?.y === "number" && Number.isFinite(saved.y) ? saved.y : 0;
+		const position = (x: number, y: number) =>
+			label.setAttribute("transform", `translate(${x} ${y})`);
+		position(dx, dy);
+		if (this.readonly || this.boundLabels.has(label)) return;
+		this.boundLabels.add(label);
+		label.addEventListener("pointerdown", (event) => {
+			if (event.button !== 0 || !event.isPrimary) return;
+			const scene = label.closest<SVGGraphicsElement>(".tp-graph-scene");
+			const matrix = scene?.getScreenCTM()?.inverse();
+			if (!matrix) return;
+			event.stopPropagation();
+			event.preventDefault();
+			const pointer = event.pointerId;
+			const offset = (e: PointerEvent) => {
+				const x = e.clientX - event.clientX;
+				const y = e.clientY - event.clientY;
+				return {
+					x: dx + matrix.a * x + matrix.c * y,
+					y: dy + matrix.b * x + matrix.d * y,
+				};
+			};
+			const listeners = new AbortController();
+			const options = { signal: listeners.signal };
+			label.setPointerCapture(pointer);
+			label.addEventListener(
+				"pointermove",
+				(e) => {
+					if (e.pointerId !== pointer) return;
+					e.stopPropagation();
+					const p = offset(e);
+					position(p.x, p.y);
+				},
+				options,
+			);
+			const finish = (e: PointerEvent) => {
+				if (e.pointerId !== pointer) return;
+				e.stopPropagation();
+				listeners.abort();
+				if (label.hasPointerCapture(pointer))
+					label.releasePointerCapture(pointer);
+				position(dx, dy);
+				if (e.type === "pointerup") {
+					const p = offset(e);
+					if (p.x !== dx || p.y !== dy) save(p.x, p.y);
+				}
+			};
+			for (const type of [
+				"pointerup",
+				"pointercancel",
+				"lostpointercapture",
+			] as const)
+				label.addEventListener(type, finish, options);
+		});
+	}
+	private impactRecorder(ray: number): RecordImpact {
+		const visits = new Map<string, number>();
+		return (hit) => {
+			const visit = (visits.get(hit.surface) ?? 0) + 1;
+			visits.set(hit.surface, visit);
+			const key = `Ray ${ray + 1} · ${hit.surface}${visit > 1 ? " (" + visit + ")" : ""}`;
+			this.impacts.set(key, hit);
+		};
+	}
+	/** Chooses a geometry tool and clears its unfinished selection. */
+	public setConstructionTool(tool: string): void {
+		if (
+			tool !== "select" &&
+			tool !== "intersection" &&
+			tool !== "angle" &&
+			tool !== "length" &&
+			tool !== "area"
+		)
+			return;
+		if (this.readonly && tool !== "select") return;
+		const prior = this.selectedRay;
+		this.constructionTool = tool;
+		this.measuringAngles = false;
+		this.pendingOperands = [];
+		this.selectedRayKey = "";
+		if (
+			prior &&
+			tool !== "select" &&
+			tool !== "area" &&
+			this.supports.has(prior)
+		)
+			this.selectConstructionSupport(prior);
+		this.render();
+		this.querySelector<HTMLElement>(`[data-optics-tool="${tool}"]`)?.focus();
+	}
+	private saveConstruction(construction: OpticsConstruction): void {
+		const graph = this.value;
+		graph.data = {
+			...graph.data,
+			constructions: [...opticsConstructions(graph), construction],
+		};
+		this.pendingOperands = [];
+		this.selectedRayKey = "";
+		this.setGraph(graph);
+	}
+	/** Defines a named point attached to a traced impact, returning its identifier. */
+	public defineImpactPoint(impact: string): string | undefined {
+		if (this.readonly || !this.impacts.has(impact)) return;
+		const graph = this.value;
+		const source = graph.nodes.find(isOpticsSource)?.id;
+		if (!source) return;
+		const existing = opticsConstructions(graph).find(
+			(c) => c.kind === "impact" && c.source === source && c.impact === impact,
+		);
+		if (existing) return existing.id;
+		const id = nextConstructionId(graph, "I");
+		this.saveConstruction({ kind: "impact", id, source, impact });
+		return id;
+	}
+	/** Renames a constructed point while preserving references from measurements. */
+	public setConstructionPointLabel(id: string, label: string): void {
+		if (this.readonly) return;
+		const graph = this.value;
+		const constructions = opticsConstructions(graph);
+		const point = constructions.find((c) => c.id === id);
+		if (!point || (point.kind !== "intersection" && point.kind !== "impact"))
+			return;
+		point.label = label.trim() || undefined;
+		graph.data = { ...graph.data, constructions };
+		this.setGraph(graph);
+	}
+	private redrawConstruction(): void {
+		this.querySelector(".tp-optics-overlay")?.remove();
+		this.renderOverlay();
+	}
+	/** Selects a traced segment or a construction point as an operand of the active tool. Close an area by selecting its first vertex again. */
+	public selectConstructionSupport(key: string): void {
+		const support = this.supports.get(key);
+		if (!support) return;
+		const kind = this.constructionTool;
+		if (kind === "select") {
+			if (support.kind === "segment")
+				this.selectRay(this.selectedRay === key ? "" : key);
+			return;
+		}
+		if (
+			this.readonly ||
+			(kind === "intersection" && support.kind !== "segment") ||
+			(kind === "area" && support.kind !== "point")
+		)
+			return;
+		const previous = this.pendingOperands;
+		if (
+			previous.length &&
+			this.supports.get(previous[0] ?? "")?.kind !== support.kind
+		)
+			return;
+		const closing =
+			kind === "area" && previous.length >= 3 && key === previous[0];
+		if (previous.includes(key) && !closing) return;
+		const operands = closing ? previous : [...previous, key];
+		if (kind === "intersection" && operands.length === 2) {
+			const first = this.supports.get(operands[0] ?? "");
+			if (first && intersections(first, support).some(Boolean))
+				this.saveConstruction({
+					id: nextConstructionId(this.value, "I"),
+					kind,
+					rays: operands,
+				});
+			return;
+		}
+		const size =
+			kind === "length"
+				? support.kind === "segment"
+					? 1
+					: 2
+				: kind === "angle"
+					? support.kind === "segment"
+						? 2
+						: 3
+					: Infinity;
+		if ((closing || operands.length === size) && kind !== "intersection") {
+			if (evaluateOpticsMeasure(kind, operands, this.supports))
+				this.saveConstruction({
+					kind,
+					id: nextConstructionId(this.value, "m"),
+					points: operands,
+				});
+			return;
+		}
+		this.pendingOperands = operands;
+		this.redrawConstruction();
+	}
+	private renderConstructions(group: SVGGElement, sourceId: string): void {
+		const graph = this.value;
+		const constructions = opticsConstructions(graph);
+		this.supports.clear();
+		const ink: string[] = [];
+		const handles: string[] = [];
+		const handlesByRay = new Map<string, string>();
+		const pointLabels = new Map<string, string>();
+		const impactKeys = new Map<string, string>();
+		const coordinateKey = (name: string, x: number, y: number) =>
+			JSON.stringify([name, x.toFixed(5), y.toFixed(5)]);
+		for (const [id, hit] of this.impacts) {
+			const ray = id.split(" · ")[0] ?? "";
+			const key = coordinateKey(ray, hit.point.x, hit.point.y);
+			if (!impactKeys.has(key)) impactKeys.set(key, id);
+		}
+		for (const ray of group.querySelectorAll<SVGPolylineElement>(
+			"polyline[data-ray-path]",
+		)) {
+			const vertices = (ray.getAttribute("points") ?? "")
+				.trim()
+				.split(/\s+/)
+				.map((pair) => pair.split(",").map(Number));
+			for (let i = 1; i < vertices.length; i++) {
+				const [x, y] = vertices[i - 1] ?? [],
+					[u, v] = vertices[i] ?? [];
+				if (
+					x === undefined ||
+					y === undefined ||
+					u === undefined ||
+					v === undefined ||
+					(x === u && y === v)
+				)
+					continue;
+				const path = ray.dataset.rayPath ?? "";
+				const rayName = "Ray " + path.split(" ")[0];
+				const from =
+					impactKeys.get(coordinateKey(rayName, x, y)) ??
+					(i === 1 ? "origin" : i - 1);
+				const to =
+					impactKeys.get(coordinateKey(rayName, u, v)) ??
+					(i === vertices.length - 1 ? "end" : i);
+				const key = `ray:${JSON.stringify([sourceId, path, from, to])}`;
+				handlesByRay.set(key, `Ray ${ray.dataset.rayPath}, segment ${i}`);
+				this.supports.set(key, {
+					kind: "segment",
+					first: { x, y },
+					second: { x: u, y: v },
+				});
+				handles.push(
+					`<line data-optics-support="${escapeXml(key)}" class="tp-optics-ray-target ${key === this.selectedRay || this.pendingOperands.includes(key) ? "is-selected" : ""}" x1="${x}" y1="${y}" x2="${u}" y2="${v}"><title>Ray ${escapeXml(ray.dataset.rayPath ?? "")}, segment ${i}</title></line>`,
+				);
+			}
+		}
+		const point = (
+			key: string,
+			label: string,
+			p: TpGraphPoint,
+			named: boolean,
+		) => {
+			pointLabels.set(key, label);
+			this.supports.set(key, { kind: "point", point: { x: p.x, y: p.y } });
+			const selectable =
+				this.constructionTool !== "select" &&
+				this.constructionTool !== "intersection";
+			if (named || selectable)
+				handles.push(
+					`<g transform="translate(${p.x} ${p.y})" class="tp-optics-construction-point ${this.pendingOperands.includes(key) ? "is-selected" : ""}" ${selectable ? `data-optics-support="${escapeXml(key)}"` : ""}><circle r="4"/><text ${named ? `data-construction-label="${escapeXml(key)}"` : ""} x="6" y="-6">${escapeXml(label)}</text></g>`,
+				);
+		};
+		for (const node of graph.nodes)
+			if (node.type !== TP_GRAPH_COMMENT)
+				point("node:" + node.id, node.label ?? node.id, node, false);
+		for (const c of constructions) {
+			if (c.kind === "impact" || c.kind === "intersection") {
+				let p: TpGraphPoint | undefined;
+				if (c.kind === "impact" && c.source === sourceId)
+					p = this.impacts.get(c.impact)?.point;
+				if (c.kind === "intersection") {
+					const first = this.supports.get(c.rays[0] ?? ""),
+						second = this.supports.get(c.rays[1] ?? "");
+					if (first && second)
+						p = intersections(first, second).find((v) => v !== null);
+				}
+				if (p)
+					point(
+						"point:" + c.id,
+						typeof c.label === "string" && c.label ? c.label : c.id,
+						p,
+						true,
+					);
+			}
+		}
+		for (const c of constructions) {
+			if (c.kind === "impact" || c.kind === "intersection") continue;
+			const result = evaluateOpticsMeasure(c.kind, c.points, this.supports);
+			if (!result) continue;
+			const vertices = result.points.map((p) => `${p.x},${p.y}`).join(" ");
+			const shape =
+				c.kind === "area"
+					? `<polygon points="${vertices}"/>`
+					: c.kind === "length"
+						? `<polyline points="${vertices}"/>`
+						: `<path d="${result.arc}"/>`;
+			ink.push(
+				`<g class="tp-optics-construction-reading">${shape}<text data-measure-label="${escapeXml(JSON.stringify([c.id]))}" x="${result.anchor.x + 6}" y="${result.anchor.y + 15}">${escapeXml(c.id + " = " + result.value)}</text></g>`,
+			);
+		}
+		const select = this.querySelector<HTMLSelectElement>(
+			"[data-optics-support-select]",
+		);
+		if (select) {
+			select
+				.closest("label")
+				?.toggleAttribute(
+					"hidden",
+					this.constructionTool === "select" && !this.selectedRay,
+				);
+			const prompt =
+				this.constructionTool === "area"
+					? "Select vertices; repeat first to finish"
+					: this.constructionTool === "angle"
+						? "Two rays or three points (vertex second)"
+						: this.constructionTool === "length"
+							? "One ray or two points"
+							: this.constructionTool === "intersection"
+								? "Two rays or one impact"
+								: "Select ray";
+			select.replaceChildren(new Option(prompt, ""));
+			for (const [id, value] of this.supports) {
+				if (value.kind === "segment" && this.constructionTool === "area")
+					continue;
+				if (
+					value.kind === "point" &&
+					(this.constructionTool === "intersection" ||
+						this.constructionTool === "select")
+				)
+					continue;
+				const label =
+					value.kind === "segment" ? handlesByRay.get(id) : pointLabels.get(id);
+				select.add(new Option(label ?? id, id));
+			}
+			select.value = this.pendingOperands.at(-1) ?? this.selectedRay;
+		}
+		const layer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+		layer.innerHTML = handles.join("") + ink.join("");
+		group.append(layer);
+		this.bindMeasureLabels(layer);
+		layer.addEventListener("dblclick", (event) => {
+			const key = (event.target as Element)
+				.closest("text[data-construction-label]")
+				?.getAttribute("data-construction-label");
+			const support = key && this.supports.get(key);
+			if (this.readonly || !key || !support || support.kind !== "point") return;
+			event.stopPropagation();
+			this.editLabelAt(
+				key,
+				pointLabels.get(key) ?? "",
+				support.point,
+				false,
+				(value) => this.setConstructionPointLabel(key.slice(6), value),
+			);
+		});
+		layer.addEventListener("pointerdown", (event) => {
+			if (
+				(event.target as Element).closest(
+					"[data-optics-support], [data-construction-label]",
+				)
+			)
+				event.stopPropagation();
+		});
+		layer.addEventListener("click", (event) => {
+			const key = (event.target as Element)
+				.closest("[data-optics-support]")
+				?.getAttribute("data-optics-support");
+			if (key) {
+				event.stopPropagation();
+				this.selectConstructionSupport(key);
+			}
+		});
+	}
 	private mountOpticsOverlay(group: SVGGElement, sourceId: string): void {
 		const nodesLayer = this.querySelector(".tp-graph-nodes");
 		nodesLayer?.after(group);
 		const sourceElement = this.querySelector<SVGGElement>(
 			`[data-node-id="${CSS.escape(sourceId)}"]`,
 		);
-		if (sourceElement && group.parentNode) group.after(sourceElement);
+		if (sourceElement && group.parentNode && this.constructionTool === "select")
+			group.after(sourceElement);
+		this.renderConstructions(group, sourceId);
+		if (!this.measuringAngles && this.constructionTool !== "intersection")
+			return;
+		const layer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+		layer.setAttribute("class", "tp-optics-impact-layer");
+		group.append(layer);
+		const select = this.querySelector<HTMLSelectElement>(
+			"[data-optics-impact-select]",
+		);
+		select?.replaceChildren(
+			new Option(this.impacts.size ? "Select an impact" : "No surface hit", ""),
+		);
+		for (const [key, hit] of this.impacts) {
+			if (!this.impactOnSelectedRay(hit)) continue;
+			select?.add(new Option(key, key));
+			const marker = document.createElementNS(
+				"http://www.w3.org/2000/svg",
+				"circle",
+			);
+			marker.setAttribute("cx", String(hit.point.x));
+			marker.setAttribute("cy", String(hit.point.y));
+			marker.setAttribute("r", "5");
+			marker.dataset.impact = key;
+			marker.addEventListener("pointerdown", (event) =>
+				event.stopPropagation(),
+			);
+			marker.addEventListener("click", (event) => {
+				event.stopPropagation();
+				if (this.constructionTool === "intersection")
+					this.defineImpactPoint(key);
+				else this.selectAngleImpact(key);
+			});
+			layer.append(marker);
+		}
+		this.updateAngleReading();
 	}
 	private renderOverlay(): void {
+		this.impacts.clear();
+		this.supports.clear();
+		const graph = this.value;
+		for (const node of graph.nodes) {
+			if (node.type === TP_GRAPH_COMMENT) continue;
+			const label = this.querySelector<SVGTextElement>(
+				`[data-node-id="${CSS.escape(node.id)}"] text.tp-graph-label`,
+			);
+			if (!label) continue;
+			label.dataset.opticsNodeLabel = "";
+			const saved = node.data?.labelOffset;
+			this.bindDraggableLabel(
+				label,
+				typeof saved === "object" ? (saved as Partial<TpGraphPoint>) : null,
+				(x, y) => this.setNodeLabelOffset(node.id, x, y),
+			);
+		}
+		const axis = graduatedAxes(opticalAxisY(graph));
 		let result: TpOpticsAnalysis;
 		try {
 			result = this.analyze();
 		} catch {
+			this.querySelector(".tp-graph-nodes")?.insertAdjacentHTML(
+				"beforebegin",
+				`<g class="tp-optics-overlay">${axis}</g>`,
+			);
 			return;
 		}
-		const graph = this.value;
 		const source = graph.nodes.find(
 			(node) => node.id === result.sourceId,
 		) as TpGraphNode;
@@ -2230,7 +3420,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		const pointSource = source.type === TP_OPTICS_POINT_SOURCE;
 		const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
 		group.setAttribute("class", "tp-optics-overlay");
-		const axis = graduatedAxis(0, 1000, result.axisY);
+
 		if (
 			!pointSource &&
 			lenses.length === 0 &&
@@ -2250,11 +3440,14 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			10,
 			Math.abs(dataNumber(source, "height", 60)),
 		);
-		const height = pointSource
-			? result.axisY - source.y
-			: objectDirection(source) === "up"
-				? objectHeight
-				: -objectHeight;
+		const baseHeight = result.axisY - source.y;
+		const height =
+			baseHeight +
+			(pointSource
+				? 0
+				: objectDirection(source) === "up"
+					? objectHeight
+					: -objectHeight);
 		const firstLens = lenses
 			.filter((node) => node.x > source.x && node.x < endX)
 			.sort((a, b) => a.x - b.x)[0];
@@ -2273,6 +3466,27 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 						: orientation - opening / 2 + (index * opening) / (rayCount - 1);
 				})
 			: [];
+		const drop = graph.nodes.find((node) => node.type === TP_OPTICS_WATER_DROP);
+		if (drop) {
+			group.innerHTML =
+				axis +
+				emissionAngles
+					.map((angle, index) =>
+						waterDropRay(
+							source,
+							drop,
+							-angle,
+							result.axisY,
+							graph,
+							index,
+							this.impactRecorder(index),
+						),
+					)
+					.join("");
+			group.setAttribute("pointer-events", "none");
+			this.mountOpticsOverlay(group, source.id);
+			return;
+		}
 		const focalRayAngle = !firstLens
 			? -0.1
 			: focalLength > 0 && focalRayDistance <= 0
@@ -2286,7 +3500,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 			focalRayAngle,
 		];
 		const rayPoints = pointSource
-			? emissionAngles.map((angle) =>
+			? emissionAngles.map((angle, index) =>
 					Math.abs(Math.cos(angle)) < 1e-6
 						? [
 								{ x: source.x, y: source.y },
@@ -2297,9 +3511,18 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 								Math.tan(angle),
 								result,
 								Math.sign(Math.cos(angle)),
+								this.impactRecorder(index),
 							),
 				)
-			: objectAngles.map((angle) => this.traceRayPoints(height, angle, result));
+			: objectAngles.map((angle, index) =>
+					this.traceRayPoints(
+						height,
+						angle,
+						result,
+						1,
+						this.impactRecorder(index),
+					),
+				);
 		const activeLenses = lenses
 			.filter((node) => node.x > source.x && node.x < endX)
 			.sort((a, b) => a.x - b.x);
@@ -2334,7 +3557,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 		const rays = rayPoints
 			.map(
 				(points, index) =>
-					`<polyline class="tp-optics-ray tp-optics-ray-${index + 1}" style="stroke:url(#tp-optics-ray-gradient-${this.opticsInstanceId}-${index})" points="${points.map((point) => `${point.x},${point.y}`).join(" ")}"/>`,
+					`<polyline data-ray-path="${index + 1}" class="tp-optics-ray tp-optics-ray-${index + 1}" style="stroke:url(#tp-optics-ray-gradient-${this.opticsInstanceId}-${index})" points="${points.map((point) => `${point.x},${point.y}`).join(" ")}"/>`,
 			)
 			.join("");
 		const foci = lenses
@@ -2422,7 +3645,7 @@ export class TpGraphGeometricOptics extends TpGraphEditor {
 				? ""
 				: pointSource
 					? `<circle class="tp-optics-image tp-optics-point-image" cx="${result.imageX}" cy="${result.axisY - imageHeight}" r="6"/><text class="tp-optics-image-label" x="${result.imageX}" y="${result.axisY - imageHeight - 12}" text-anchor="middle">Paraxial image</text>`
-					: `<path class="tp-optics-image" d="M${result.imageX} ${result.axisY}V${result.axisY - imageHeight}M${result.imageX - 7} ${result.axisY - imageHeight + Math.sign(imageHeight) * 10}L${result.imageX} ${result.axisY - imageHeight}L${result.imageX + 7} ${result.axisY - imageHeight + Math.sign(imageHeight) * 10}"/><text class="tp-optics-image-label" x="${result.imageX}" y="${result.axisY - imageHeight + (imageHeight < 0 ? 18 : -10)}" text-anchor="middle">Paraxial image</text>`;
+					: `<path class="tp-optics-image" d="M${result.imageX} ${result.axisY - baseHeight * (result.magnification ?? 0)}V${result.axisY - imageHeight}M${result.imageX - 7} ${result.axisY - imageHeight + Math.sign(imageHeight - baseHeight * (result.magnification ?? 0)) * 10}L${result.imageX} ${result.axisY - imageHeight}L${result.imageX + 7} ${result.axisY - imageHeight + Math.sign(imageHeight - baseHeight * (result.magnification ?? 0)) * 10}"/><text class="tp-optics-image-label" x="${result.imageX}" y="${result.axisY - imageHeight + (imageHeight < 0 ? 18 : -10)}" text-anchor="middle">Paraxial image</text>`;
 		group.innerHTML = `${axis}<defs>${rayGradients}</defs>${foci}${virtualExtensions}${rays}${intersectionSpread}${rayIntersections}${image}`;
 		this.mountOpticsOverlay(group, source.id);
 	}

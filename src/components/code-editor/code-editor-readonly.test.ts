@@ -167,8 +167,16 @@ it("offers only reading commands in readonly palettes and restores editing comma
 it("measures virtualized document lines and follows their reduced height", async () => {
 	const { host, view } = await mount();
 	const height = vi.spyOn(view, "contentHeight", "get");
+	const layoutChanges = new MutationObserver(() => {});
+	layoutChanges.observe(host, {
+		attributes: true,
+		attributeFilter: ["style"],
+		subtree: true,
+	});
 	height.mockReturnValue(2400);
 	expect(host.getContentHeight()).toBeGreaterThanOrEqual(2400);
 	height.mockReturnValue(120);
 	expect(host.getContentHeight()).toBeLessThan(2400);
+	expect(layoutChanges.takeRecords()).toHaveLength(0);
+	layoutChanges.disconnect();
 });

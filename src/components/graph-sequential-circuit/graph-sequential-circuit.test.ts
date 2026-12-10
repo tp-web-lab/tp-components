@@ -308,7 +308,7 @@ describe("<tp-graph-sequential-circuit>", () => {
 		editor.remove();
 	});
 
-	it("drives level-sensitive latches and the timing diagram with the existing clock controls", () => {
+	it("drives level-sensitive latches and the timing diagram with the existing clock controls", async () => {
 		const editor = new TpGraphSequentialCircuit();
 		editor.value = {
 			version: 1,
@@ -377,6 +377,9 @@ describe("<tp-graph-sequential-circuit>", () => {
 		expect(
 			editor.value.nodes.find((node) => node.id === "clock")?.state?.value,
 		).toBe(false);
+		await new Promise<void>((resolve) =>
+			window.requestAnimationFrame(() => resolve()),
+		);
 		expect(
 			editor.querySelectorAll(".tp-graph-results-wave")[1]?.getAttribute("d"),
 		).toContain(" V ");

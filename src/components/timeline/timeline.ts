@@ -67,10 +67,10 @@ export type TpTimelineOrientation = "vertical" | "horizontal";
  * @attr {string} src = "" - URL of TimelineJS JSON or CSV data.
  * @attr {string} value = "" - Inline TimelineJS JSON or CSV data.
  * @keyboard {ArrowUp / ArrowDown} Selects the previous or next date in a vertical player.
- * @keyboard {Home / End} Selects the first or last slide on the date strip.
+ * @keyboard {Home / End} Selects the first or last event on the date strip or the focused axis.
  * @accessibility Presents events as an ordered list in author order; decorative markers are hidden from assistive technology.
  * @keyboard {Tab} Focuses the horizontal event list and any interactive event content.
- * @keyboard {ArrowLeft / ArrowRight} Scrolls the focused horizontal event list left or right.
+ * @keyboard {ArrowLeft / ArrowRight} Selects an adjacent event on the horizontal player axis or scrolls the focused static horizontal list.
  * @example
  * <tp-timeline>
  *   <dl>
@@ -184,6 +184,9 @@ export class TpTimeline extends TpRenderable {
 		const slider = nav?.querySelector("tp-slider");
 		if (slider && slider.getAttribute("orientation") !== orientation) {
 			slider.setAttribute("orientation", orientation);
+			nav
+				?.querySelector("[data-axis]")
+				?.setAttribute("aria-orientation", orientation);
 			const vertical = orientation === "vertical";
 			const [previous, next] =
 				nav?.querySelectorAll(":scope > tp-icon-button") ?? [];
@@ -328,7 +331,7 @@ export class TpTimeline extends TpRenderable {
 				this.slides.some((slide) => Boolean(slide.media?.url)),
 			);
 			panel.innerHTML =
-				'<div data-stage aria-live="polite" aria-atomic="true"></div><nav><tp-icon-button name="chevron-left"></tp-icon-button><div data-track><div data-axis aria-hidden="true"></div><tp-slider data-dates></tp-slider></div><tp-icon-button name="chevron-right"></tp-icon-button></nav>';
+				'<div data-stage aria-live="polite" aria-atomic="true"></div><nav><tp-icon-button name="chevron-left"></tp-icon-button><div data-track><div data-axis></div><tp-slider data-dates></tp-slider></div><tp-icon-button name="chevron-right"></tp-icon-button></nav>';
 			panel.querySelector("nav")?.setAttribute("aria-label", "Chronology");
 			const [prev, next] = panel.querySelectorAll("tp-icon-button");
 			prev?.setAttribute("label", "Previous");
@@ -355,6 +358,8 @@ export class TpTimeline extends TpRenderable {
 				);
 				panel.querySelector("[data-axis]")?.append(tick);
 			}
+			const axis = panel.querySelector<HTMLElement>("[data-axis]");
+			if (axis?.childElementCount) this.enableCursor(axis);
 			const stage = panel.querySelector<HTMLElement>("[data-stage]");
 			this.stage = native ?? stage ?? undefined;
 			if (native) {
@@ -393,20 +398,7 @@ export class TpTimeline extends TpRenderable {
 				);
 				button.addEventListener("click", () => this.selectEvent(i));
 				button.addEventListener("keydown", (e) => {
-					if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-					const vertical = strip.getAttribute("orientation") === "vertical";
-					const idx = (
-						{
-							[vertical ? "ArrowUp" : "ArrowLeft"]: i - 1,
-							[vertical ? "ArrowDown" : "ArrowRight"]: i + 1,
-							Home: 0,
-							End: this.slides.length - 1,
-						} as Record<string, number>
-					)[e.key];
-					if (idx === undefined) return;
-					e.preventDefault();
-					e.stopPropagation();
-					this.selectEvent(idx);
+					if (!this.selectWithKey(e, i)) return;
 					strip
 						.querySelector<HTMLButtonElement>('[aria-current="step"]')
 						?.focus({ preventScroll: true });
@@ -485,6 +477,74 @@ export class TpTimeline extends TpRenderable {
 		return area;
 	}
 
+	private selectWithKey(event: KeyboardEvent, index: number): boolean {
+		if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+			return false;
+		const vertical = this.orientation === "vertical";
+		const target = (
+			{
+				[vertical ? "ArrowUp" : "ArrowLeft"]: index - 1,
+				[vertical ? "ArrowDown" : "ArrowRight"]: index + 1,
+				Home: 0,
+				End: this.slides.length - 1,
+			} as Record<string, number>
+		)[event.key];
+		if (target === undefined) return false;
+		event.preventDefault();
+		event.stopPropagation();
+		this.selectEvent(target);
+		return true;
+	}
+
+	private enableCursor(axis: HTMLElement): void {
+		axis.tabIndex = 0;
+		axis.setAttribute("role", "slider");
+		axis.setAttribute("aria-label", "Timeline event");
+		axis.setAttribute("aria-valuemin", "1");
+		axis.setAttribute("aria-valuemax", String(this.slides.length));
+		axis.addEventListener("keydown", (event) =>
+			this.selectWithKey(event, this.current),
+		);
+
+		const ticks = Array.from(
+			axis.querySelectorAll<HTMLElement>("[data-tick]"),
+			(tick) => ({
+				index: Number(tick.dataset.tick),
+				fraction:
+					Number.parseFloat(tick.style.getPropertyValue("--tp-timeline-tick")) /
+					100,
+			}),
+		);
+		const selectNearest = (event: PointerEvent) => {
+			const bounds = axis.getBoundingClientRect();
+			const vertical = this.orientation === "vertical";
+			const length = vertical ? bounds.height : bounds.width;
+			if (!length) return;
+			const fraction =
+				(vertical ? event.clientY - bounds.top : event.clientX - bounds.left) /
+				length;
+			const nearest = ticks.reduce((best, tick) =>
+				Math.abs(tick.fraction - fraction) < Math.abs(best.fraction - fraction)
+					? tick
+					: best,
+			);
+			if (nearest.index !== this.current) this.selectEvent(nearest.index);
+		};
+		axis.addEventListener("pointerdown", (event) => {
+			if (!event.isPrimary || event.button !== 0) return;
+			axis.focus({ preventScroll: true });
+			axis.setPointerCapture(event.pointerId);
+			axis.setAttribute("data-dragging", "");
+			selectNearest(event);
+		});
+		axis.addEventListener("pointermove", (event) => {
+			if (axis.hasPointerCapture(event.pointerId)) selectNearest(event);
+		});
+		axis.addEventListener("lostpointercapture", () =>
+			axis.removeAttribute("data-dragging"),
+		);
+	}
+
 	/** Selects a data slide by its chronological index. */
 	selectEvent(index: number): void {
 		const slide = this.slides[index];
@@ -519,6 +579,15 @@ export class TpTimeline extends TpRenderable {
 		const axis = this.panel.querySelector<HTMLElement>("[data-axis]");
 		const tick = axis?.querySelector<HTMLElement>("[data-active]");
 		axis?.toggleAttribute("data-positioned", !!tick);
+		if (axis?.hasAttribute("role")) {
+			axis.setAttribute("aria-valuenow", String(index + 1));
+			axis.setAttribute(
+				"aria-valuetext",
+				[slide.label, plain(slide.text?.headline)]
+					.filter(Boolean)
+					.join(" · ") || "Overview",
+			);
+		}
 		if (tick)
 			axis?.style.setProperty(
 				"--tp-timeline-position",

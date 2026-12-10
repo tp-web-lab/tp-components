@@ -520,7 +520,7 @@ export class TpIconButton extends TpRenderable {
 		const accessibleLabel =
 			this.label || this.title || this.name || "Icon button";
 		control.setAttribute("aria-label", accessibleLabel);
-		control.title = accessibleLabel;
+		control.title = this.title || accessibleLabel;
 
 		if (this.iconEl instanceof HTMLElement) {
 			if (this.name === "") {

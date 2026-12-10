@@ -26,6 +26,8 @@ The custom `<tp-card>` element displays a structured card.
 
 ### Initial content
 
+Place the card title directly in the header entry. The component applies the `tp-h5` style without adding a heading to the document outline.
+
 ::::: tp-tabs
 no content
 : ```html

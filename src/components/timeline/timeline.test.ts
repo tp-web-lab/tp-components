@@ -332,15 +332,18 @@ it("aligns the outer button edges and the middle button center with their ticks"
 	vi.spyOn(axis, "getBoundingClientRect").mockReturnValue(
 		new DOMRect(10, 0, 400, 2),
 	);
-	for (const [index, button] of Array.from(
-		strip.querySelectorAll("button"),
-	).entries()) {
+	const buttons = strip.querySelectorAll("button");
+	const expectedOffsets = [490, 430, 170];
+	expect(buttons).toHaveLength(expectedOffsets.length);
+	for (const button of buttons) {
 		vi.spyOn(button, "getBoundingClientRect").mockReturnValue(
 			new DOMRect(500, 0, 80, 24),
 		);
+	}
+	for (const [index, expectedOffset] of expectedOffsets.entries()) {
 		strip.scrollLeft = 0;
 		el.selectEvent(index);
-		expect(strip.scrollLeft).toBeCloseTo([490, 430, 170][index], 0);
+		expect(strip.scrollLeft).toBeCloseTo(expectedOffset, 0);
 	}
 });
 
@@ -509,3 +512,52 @@ it("moves the decorative marker into the authored title only in interactive mode
 		expect(el.querySelector("li > .tp-timeline-marker")).toBe(marker);
 	}
 });
+
+it.each(["horizontal", "vertical"] as const)(
+	"moves the %s cursor between proportional ticks by pointer and keyboard",
+	(orientation) => {
+		const el = mount();
+		el.orientation = orientation;
+		el.value = JSON.stringify({
+			events: [1600, 1610, 1700].map((year) => ({
+				start_date: { year },
+				text: { headline: String(year) },
+			})),
+		});
+		const axis = el.querySelector<HTMLElement>('[role="slider"][data-axis]');
+		if (!axis) throw Error("Missing timeline cursor");
+		vi.spyOn(axis, "getBoundingClientRect").mockReturnValue(
+			new DOMRect(10, 10, 100, 100),
+		);
+		let captured = -1;
+		Object.assign(axis, {
+			setPointerCapture: (id: number) => {
+				captured = id;
+			},
+			hasPointerCapture: (id: number) => captured === id,
+		});
+		const point = (type: string, coordinate: number) => {
+			const event = new MouseEvent(type, {
+				bubbles: true,
+				clientX: orientation === "horizontal" ? coordinate : 10,
+				clientY: orientation === "vertical" ? coordinate : 10,
+			});
+			Object.assign(event, { isPrimary: true, pointerId: 1 });
+			axis.dispatchEvent(event);
+		};
+		point("pointerdown", 24);
+		expect(el.selectedIndex).toBe(1);
+		point("pointermove", 150);
+		expect(el.selectedIndex).toBe(2);
+		expect(axis.getAttribute("aria-valuenow")).toBe("3");
+		for (const [key, index] of [
+			[orientation === "vertical" ? "ArrowUp" : "ArrowLeft", 1],
+			["Home", 0],
+			["End", 2],
+		] as const) {
+			axis.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+			expect(el.selectedIndex).toBe(index);
+			expect(document.activeElement).toBe(axis);
+		}
+	},
+);

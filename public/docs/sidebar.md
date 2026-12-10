@@ -219,7 +219,7 @@
         - [SQL](components/sql-viewer/index.md)
         - [TypeScript](components/typescript-viewer/index.md)
     - [Questions](components/questions.md)
-      - [Exercise](components/exercise/index.md)
+      - [Exercises](components/exercise/index.md)
       - [Interpreters](components/interpreter-questions.md)
         - [JavaScript](components/javascript-interpreter-question/index.md)
         - [OCaml](components/ocaml-interpreter-question/index.md)

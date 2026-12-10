@@ -23,6 +23,7 @@ describe("<tp-graph-editor>", () => {
 		await new Promise<void>((resolve) =>
 			window.requestAnimationFrame(() => resolve()),
 		);
+		graph.addNode("node", { x: 20, y: 30 });
 		graph.querySelector<HTMLElement>('[data-action="toggle-json"]')?.click();
 		const button = graph.querySelector<HTMLElement>(
 			'[data-action="editor-toolbar"]',
@@ -31,6 +32,24 @@ describe("<tp-graph-editor>", () => {
 		expect(button?.getAttribute("name")).toBe("keyboard-f1");
 		button?.click();
 		expect(codeEditor?.hasAttribute("toolbar")).toBe(true);
+		expect(button?.nextElementSibling?.getAttribute("data-action")).toBe(
+			"sync-json",
+		);
+		const panel = required(
+			codeEditor?.querySelector<HTMLElement>("[data-tp-code-editor]"),
+		);
+		const fold = required(
+			codeEditor?.querySelector<HTMLElement>(
+				'tp-icon-button[name="keyboard-f2"]',
+			),
+		);
+		fold.click();
+		expect(panel.hidden).toBe(true);
+		expect(codeEditor?.style.blockSize).toBe("auto");
+		fold.click();
+		expect(panel.hidden).toBe(false);
+		button?.click();
+		expect(codeEditor?.hasAttribute("toolbar")).toBe(false);
 	});
 	it("moves selected nodes with the arrow keys", async () => {
 		const editor = new TpGraphEditor();
@@ -84,7 +103,10 @@ describe("<tp-graph-editor>", () => {
 			editor.src = "/graphs/example.json";
 			document.body.append(editor);
 			await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
-			expect(fetchMock).toHaveBeenCalledWith(new URL("/graphs/example.json", document.baseURI).href, { cache: "no-store" });
+			expect(fetchMock).toHaveBeenCalledWith(
+				new URL("/graphs/example.json", document.baseURI).href,
+				{ cache: "no-store" },
+			);
 			expect(editor.value.title).toBe("Remote graph");
 			expect(editor.value.nodes[0]?.id).toBe("remote");
 			const prompt = vi.spyOn(window, "prompt").mockReturnValue(null);
@@ -279,6 +301,9 @@ describe("<tp-graph-editor>", () => {
 		editor.addNode("node", { x: 20, y: 30 }, "Before opening");
 		editor.querySelector<HTMLElement>('[data-action="toggle-json"]')?.click();
 		expect(codeSection?.hidden).toBe(false);
+		editor.selectMany([editor.value.nodes[0]!.id]);
+		codeEditor!.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+		expect(editor.querySelector(".tp-graph-label-editor")).toBeNull();
 		const sourceOnOpen =
 			typeof codeEditor?.getValue === "function"
 				? codeEditor.getValue()
@@ -455,6 +480,9 @@ describe("<tp-graph-editor>", () => {
 	});
 
 	it("keeps and loads a tp/graph source rendered through Markdown documentation", async () => {
+		vi.spyOn(SVGSVGElement.prototype, "getBoundingClientRect").mockReturnValue(
+			new DOMRect(0, 0, 900, 600),
+		);
 		const markdown = `<tp-graph-editor grid>
   <script type="tp/graph">
     { "version": 1, "nodes": [{ "id": "doc", "type": "node", "x": 120, "y": 100 }], "edges": [] }
@@ -471,6 +499,15 @@ describe("<tp-graph-editor>", () => {
 		const editor = root.querySelector<TpGraphEditor>("tp-graph-editor");
 		expect(editor?.value.nodes).toHaveLength(1);
 		expect(editor?.querySelectorAll("[data-node-id]")).toHaveLength(1);
+		const viewport = required(editor?.querySelector("[data-minimap-viewport]"));
+		expect(
+			Number(viewport.getAttribute("x")) +
+				Number(viewport.getAttribute("width")) / 2,
+		).toBeCloseTo(120);
+		expect(
+			Number(viewport.getAttribute("y")) +
+				Number(viewport.getAttribute("height")) / 2,
+		).toBeCloseTo(100);
 	});
 
 	it("keeps a node in place when selection redraws the canvas before dragging", async () => {
@@ -982,6 +1019,19 @@ describe("<tp-graph-editor>", () => {
 		expect(editor.zoom).toBeCloseTo(2 / 1.2);
 		editor.resetZoom();
 		expect(editor.zoom).toBe(1);
+		const canvas = required(
+			editor.querySelector<SVGSVGElement>(".tp-graph-canvas"),
+		);
+		const scene = required(
+			canvas.querySelector<SVGGElement>(".tp-graph-scene"),
+		);
+		canvas.getBoundingClientRect = () => new DOMRect(0, 0, 632, 432);
+		scene.getBBox = () => new DOMRect(-2000, -300, 6000, 1000);
+		editor.querySelector<HTMLElement>('tp-icon-button[name="center"]')?.click();
+		expect(editor.zoom).toBeCloseTo(0.1);
+		expect(
+			editor.querySelector(".tp-graph-scene")?.getAttribute("transform"),
+		).toBe("translate(216 196) scale(0.1)");
 	});
 
 	it("exports and imports a validated JSON graph", () => {
@@ -1063,6 +1113,20 @@ describe("<tp-graph-editor>", () => {
 			window.requestAnimationFrame(() => resolve()),
 		);
 		expect(editor.querySelector('[data-action="delete"]')).toBeNull();
+		const palette = editor.querySelector<HTMLElement>(".tp-graph-palette");
+		expect(palette?.hidden).toBe(true);
+		editor
+			.querySelector<HTMLElement>('[data-action="toggle-palette"]')
+			?.click();
+		expect(editor.palette).toBe(true);
+		expect(palette?.hidden).toBe(false);
+		editor.togglePalette();
+		expect(palette?.hidden).toBe(true);
+		expect(
+			editor.querySelector(
+				'.tp-graph-toolbar tp-divider[orientation="vertical"] + tp-color',
+			),
+		).not.toBeNull();
 		expect(editor.querySelector('[data-action="zoom-reset"]')).toBeNull();
 		expect(
 			editor.querySelector(
@@ -1100,6 +1164,67 @@ describe("<tp-graph-editor>", () => {
 		expect(
 			editor.querySelector("tp-toolbar.tp-graph-toolbar tp-fullscreen"),
 		).not.toBeNull();
+		const fullscreen = required(
+			editor.querySelector(".tp-graph-toolbar tp-fullscreen"),
+		);
+		const target = document.querySelector(
+			required(fullscreen.getAttribute("anchor")),
+		);
+		expect(target).toBe(editor.querySelector(".tp-graph-interface"));
+		const centeredNode = editor.addNode("node", { x: 300, y: 150 });
+		const canvas = required(
+			editor.querySelector<SVGSVGElement>(".tp-graph-canvas"),
+		);
+		canvas.getBoundingClientRect = () => new DOMRect(0, 0, 1200, 800);
+		editor.centerGraph();
+		const normalZoom = editor.zoom;
+		const expectCentered = () => {
+			const viewport = required(
+				editor.querySelector("[data-minimap-viewport]"),
+			);
+			expect(
+				Number(viewport.getAttribute("x")) +
+					Number(viewport.getAttribute("width")) / 2,
+			).toBeCloseTo(centeredNode.x);
+			expect(
+				Number(viewport.getAttribute("y")) +
+					Number(viewport.getAttribute("height")) / 2,
+			).toBeCloseTo(centeredNode.y);
+		};
+		expectCentered();
+		Object.defineProperty(document, "fullscreenElement", {
+			configurable: true,
+			value: target,
+		});
+		try {
+			target?.dispatchEvent(new Event("fullscreenchange"));
+			const sceneScale = () =>
+				Number(
+					editor
+						.querySelector(".tp-graph-scene")
+						?.getAttribute("transform")
+						?.match(/scale\(([^)]+)\)/)?.[1],
+				);
+			expectCentered();
+			const fullscreenCanvas = required(
+				editor.querySelector<SVGSVGElement>(".tp-graph-canvas"),
+			);
+			fullscreenCanvas.getBoundingClientRect = () =>
+				new DOMRect(0, 0, 1600, 650);
+			editor.resetZoom();
+			expectCentered();
+			const fitted = sceneScale();
+			expect(fitted).toBeGreaterThan(1);
+			editor.zoomIn();
+			expect(sceneScale()).toBeCloseTo(fitted * editor.zoom);
+		} finally {
+			Reflect.deleteProperty(document, "fullscreenElement");
+			target?.dispatchEvent(new Event("fullscreenchange"));
+		}
+		expect(editor.zoom).toBe(normalZoom);
+		expect(
+			editor.querySelector(".tp-graph-scene")?.getAttribute("transform"),
+		).toContain(`scale(${editor.zoom})`);
 		expect(editor.querySelector(".tp-graph-specific-toolbar")).not.toBeNull();
 		expect(editor.querySelector(".tp-graph-toolbar-message")).not.toBeNull();
 		expect(
@@ -1107,7 +1232,9 @@ describe("<tp-graph-editor>", () => {
 				(button) => button.getAttribute("size") === "xs",
 			),
 		).toBe(true);
-		color?.setAttribute("preset", "tp-red");
+		editor
+			.querySelector(".tp-graph-toolbar tp-color")
+			?.setAttribute("preset", "tp-red");
 		await Promise.resolve();
 		expect(editor.classList.contains("tp-red")).toBe(true);
 		expect(document.body.classList.contains("tp-red")).toBe(false);

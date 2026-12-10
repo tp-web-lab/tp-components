@@ -15,7 +15,7 @@ describe('<tp-card>', () => {
     document.body.append(element);
 
     expect(Array.from(element.children, (child) => child.className)).toEqual([
-      'tp-card-header',
+      'tp-card-header tp-h5',
       'tp-card-main',
       'tp-card-footer',
     ]);

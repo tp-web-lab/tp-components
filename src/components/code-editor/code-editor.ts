@@ -1581,78 +1581,50 @@ export class TpCodeEditor extends TpRenderable {
 			return 0;
 		}
 
-		const editorRoot = this.container.querySelector<HTMLElement>(".cm-editor");
-		const scroller = this.container.querySelector<HTMLElement>(".cm-scroller");
 		const content = this.container.querySelector(".cm-content");
 		const firstLine = this.container.querySelector(".cm-line");
-		const previousBlockSizes = {
-			host: this.style.blockSize,
-			container: this.container.style.blockSize,
-			editorRoot: editorRoot?.style.blockSize ?? "",
-			scroller: scroller?.style.blockSize ?? "",
-		};
 
-		this.style.blockSize = "auto";
-		this.container.style.blockSize = "auto";
-		if (editorRoot instanceof HTMLElement) {
-			editorRoot.style.blockSize = "auto";
+		const lineHeight =
+			firstLine instanceof HTMLElement
+				? Math.max(
+						Math.ceil(
+							Number.parseFloat(getComputedStyle(firstLine).lineHeight) || 20,
+						),
+						20,
+					)
+				: 20;
+
+		const lineCount = this.editor.state.doc.lines;
+
+		let paddingTop = 0;
+		let paddingBottom = 0;
+
+		if (content instanceof HTMLElement) {
+			const styles = getComputedStyle(content);
+			paddingTop = Number.parseFloat(styles.paddingTop) || 0;
+			paddingBottom = Number.parseFloat(styles.paddingBottom) || 0;
 		}
-		if (scroller instanceof HTMLElement) {
-			scroller.style.blockSize = "auto";
-		}
 
-		try {
-			const lineHeight =
-				firstLine instanceof HTMLElement
-					? Math.max(
-							Math.ceil(
-								Number.parseFloat(getComputedStyle(firstLine).lineHeight) || 20,
-							),
-							20,
-						)
-					: 20;
-
-			const lineCount = this.editor.state.doc.lines;
-
-			let paddingTop = 0;
-			let paddingBottom = 0;
-
-			if (content instanceof HTMLElement) {
-				const styles = getComputedStyle(content);
-				paddingTop = Number.parseFloat(styles.paddingTop) || 0;
-				paddingBottom = Number.parseFloat(styles.paddingBottom) || 0;
-			}
-
-			const logicalLinesHeight = Math.ceil(
-				lineCount * lineHeight + paddingTop + paddingBottom,
-			);
-			const renderedLinesHeight = Array.from(
-				this.container.querySelectorAll<HTMLElement>(".cm-line"),
-			).reduce(
-				(height, line) =>
-					height + Math.ceil(line.getBoundingClientRect().height),
-				0,
-			);
-			const measuredContentHeight = Math.ceil(
-				renderedLinesHeight + paddingTop + paddingBottom,
-			);
-			// CodeMirror virtualizes long documents: DOM lines alone omit the
-			// offscreen content and can shrink the host after line wrapping.
-			return Math.max(
-				logicalLinesHeight,
-				measuredContentHeight,
-				Math.ceil(this.editor.contentHeight),
-			);
-		} finally {
-			this.style.blockSize = previousBlockSizes.host;
-			this.container.style.blockSize = previousBlockSizes.container;
-			if (editorRoot instanceof HTMLElement) {
-				editorRoot.style.blockSize = previousBlockSizes.editorRoot;
-			}
-			if (scroller instanceof HTMLElement) {
-				scroller.style.blockSize = previousBlockSizes.scroller;
-			}
-		}
+		const logicalLinesHeight = Math.ceil(
+			lineCount * lineHeight + paddingTop + paddingBottom,
+		);
+		const renderedLinesHeight = Array.from(
+			this.container.querySelectorAll<HTMLElement>(".cm-line"),
+		).reduce(
+			(height, line) =>
+				height + Math.ceil(line.getBoundingClientRect().height),
+			0,
+		);
+		const measuredContentHeight = Math.ceil(
+			renderedLinesHeight + paddingTop + paddingBottom,
+		);
+		// CodeMirror virtualizes long documents: DOM lines alone omit the
+		// offscreen content and can shrink the host after line wrapping.
+		return Math.max(
+			logicalLinesHeight,
+			measuredContentHeight,
+			Math.ceil(this.editor.contentHeight),
+		);
 	}
 
 	/**

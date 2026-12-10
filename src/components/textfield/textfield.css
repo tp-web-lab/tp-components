@@ -202,7 +202,7 @@ tp-textfield [data-tp-textfield-control]:has(> [data-tp-textfield-copy]) [data-t
     inset-inline-end: calc(3.5rem + var(--tp-toolbar-section-gap, 0.25rem));
 }
 
-tp-textfield [data-tp-textfield-control]:has(> [data-tp-textfield-copy]) [data-tp-textfield-input] {
+tp-textfield [data-tp-textfield-control]:has(> [data-tp-textfield-copy]) [data-tp-textfield-input]:where(:not([type="range"])) {
     padding-inline-end: calc(var(--tp-textfield-padding-inline, 0.75em) + 5rem + var(--tp-toolbar-section-gap, 0.25rem));
 }
 
@@ -219,6 +219,6 @@ tp-textfield[data-disabled] [data-tp-textfield-control] {
 }
 
 tp-textfield:not([copy-code]):not([data-tp-mathfield-editor]) [data-tp-textfield-clear] { inset-inline-end: 1.75rem; }
-tp-textfield:not([copy-code]):not([data-tp-mathfield-editor]):not([clearable]) [data-tp-textfield-input] {
+tp-textfield:not([copy-code]):not([data-tp-mathfield-editor]):not([clearable]) [data-tp-textfield-input]:where(:not([type="range"])) {
  padding-inline-end: calc(var(--tp-textfield-padding-inline, .75em) + 1.75rem);
 }

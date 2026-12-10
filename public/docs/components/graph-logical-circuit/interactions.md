@@ -4,6 +4,8 @@
 
 | Control or gesture | Result |
 | --- | --- |
+| :tp-icon:{name="center" size="2em"} Center graph | Fit the entire drawing below the title. A predefined graph is fitted on first display and again on entering fullscreen. Leaving fullscreen restores the previous view. |
+| :tp-icon:{name="menu-close" size="2em"} Show palette / :tp-icon:{name="menu-open" size="2em"} Hide palette | Show or hide the shape palette beside the canvas. |
 | Click | Click an input to toggle it and immediately propagate the new signal through the circuit. |
 | Using the component | Inputs, outputs, and gates use `success` when their value is `true` and `danger` when it is `false`. |
 | Using the component | Outputs can also be clicked to inspect or override their displayed state; the next evaluation restores the value computed from their incoming wire. |
@@ -28,7 +30,7 @@
 | :tp-icon:{name="language-json" size="2em"} Show or hide graph JSON | Show or hide graph JSON. |
 | :tp-icon:{name="palette-swatch" size="2em"} Color | Choose an accent color. |
 | :tp-icon:{name="theme-light-dark" size="2em"} Theme | Choose the light, dark or automatic theme. |
-| :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen | Enter or leave fullscreen. |
+| :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen | Expand the drawing and its tools to fill the screen. The graph scales to fit, and the zoom controls adjust its magnification. |
 | :tp-icon:{name="image-download" size="2em"} Save image | Save the content as an image. |
 
 #### Keyboard interactions

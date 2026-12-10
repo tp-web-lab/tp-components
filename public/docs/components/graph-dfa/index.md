@@ -60,6 +60,8 @@ Javascript API
 
 ### Initial configuration
 
+- To open the shape palette initially, add the boolean `palette` attribute.
+
 - To display the snapping grid and snap to it, add the boolean `grid` attribute.
 - To change the grid spacing, set `grid-size` to the distance in graph units.
 - To show a graph status message, set `message` to the message text.
