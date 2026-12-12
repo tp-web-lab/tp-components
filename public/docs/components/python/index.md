@@ -106,6 +106,36 @@ Python initializes when the component opens. Wait for the controls to become ava
 
 The final expression is displayed using Python's `repr`; a statement without a result displays `None`. `print` and error output appear in the transcript. Exceptions include a traceback and do not close the session. `await` expressions are supported by Pyodide.
 
+#### Automatic module loading
+
+Before executing the initial program or a command, `tp-python` uses Pyodide’s `loadPackagesFromImports` to detect `import` and `from … import …` statements and load the required supported packages. This applies to inline programs, external `.py` files loaded through `src`, and commands entered in the prompt.
+
+```python
+import numpy as np
+
+print(np.mean([1, 2, 3]))  # 2.0
+```
+
+NumPy is loaded before this code runs. No `modules` attribute, `loadPackage` call or top-level `await` is needed. This keeps external `.py` files valid Python syntax; browser-specific imports such as `js` and `pyodide.ffi` still require Pyodide.
+
+The standard library is already available. Automatic loading covers packages included in the Pyodide distribution; it does not install arbitrary packages from PyPI or use packages installed in desktop Python. Loading may require a network connection. Download or import failures appear in the component’s output.
+
+Detection examines the submitted source, not dynamic imports such as `importlib.import_module(name)` or the contents of other imported files. For a required Pyodide package, add an explicit import to the submitted program. Local companion files are not fetched automatically from a `src` URL.
+
+#### Matplotlib figures
+
+Import `matplotlib.pyplot` and call `plt.show()` to display charts directly in the interpreter transcript. Matplotlib and its dependencies load automatically; no SVG export, DOM access or package list is needed in your program.
+
+```python
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2, 3], [1, 4, 9])
+plt.title("Squares")
+plt.show()
+```
+
+By default, each call displays all currently open figures, then closes them. New figures append charts to the transcript. To update the same chart, retain the figure and its artists, change their data (for example with `image.set_data(pixels)`), then call `plt.show(block=False)`. The figure stays open and its existing chart is refreshed instead of duplicated. Interactive mode (`plt.ion()`) also keeps figures open when `block` is omitted. After Clear, showing a retained figure restores its chart. Clear removes text and charts while retaining Python variables and functions; Reset clears the output and reruns the original program. Charts fit the available transcript width. In a shared notebook session, each chart appears in the cell executing `plt.show()`.
+
 #### Toolbar and session
 
 Edit source opens a `tp-code-editor` configured for Python. Run reloads modified source in a fresh session before executing the query. Reset restores the originally loaded program and initial command. Clear removes the transcript while keeping variables and history. Color, theme and fullscreen apply to this interpreter.

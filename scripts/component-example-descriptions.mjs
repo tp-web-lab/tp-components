@@ -448,6 +448,12 @@ const additional = {
 };
 
 export function describeExample(component, label) {
+ if (label === "Automatic Matplotlib loading" && component === "python") return "Load Matplotlib and NumPy automatically. Run plot(2), then plot(0.5): plt.show() displays each sine wave directly in the transcript. Clear removes the graphs while retaining the plot function.";
+ if (label === "Automatic Matplotlib loading" && ["python-playground", "python-viewer"].includes(component)) return "Load Matplotlib and NumPy automatically and display a sine wave with plt.show(). Edit the final call from plot(1) to plot(2) and rerun: the amplitude doubles on the same vertical scale.";
+
+ if (label === "Automatic NumPy loading" && component === "python") return "Load NumPy automatically from an external Python file. Run summarize([10, 20, 30]) to obtain mean 20, total 60 and maximum 30; change the numbers and run again.";
+ if (label === "Automatic NumPy loading" && ["python-playground", "python-viewer"].includes(component)) return "Load NumPy automatically from an external Python file. The console shows mean 5, total 20 and maximum 8. Edit samples to [10, 20, 30] and rerun to obtain 20, 60 and 30.";
+
  if (label === "Explicit Feedback file") return "Edit the program supplied in an inline script; the Feedback field explicitly names its test file, without src or a test attribute. Submit the initial program, correct double in the editor and submit again to compare failing and passing results.";
  if (component === "sql-playground" && label === "SQL query tests") return "Run tests to compare columns and rows, including empty results, duplicates, multiple statements and an expected error. Change query.sql to reverse the ordering and inspect the mismatch; the delete case shows that each following test starts with a fresh database.";
  if (["Mocha and Chai results", "unittest results"].includes(label)) return "Run tests to compare passing and skipped cases in the common results table, then change double to return its input and inspect the failures. Expand Engine output for messages; the Python example also shows subtests and an expected failure.";

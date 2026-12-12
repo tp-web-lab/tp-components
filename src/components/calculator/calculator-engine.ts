@@ -48,6 +48,12 @@ export function calculate(source: string, degrees = true): number {
 						? -((-x) ** (1 / y))
 						: x ** (1 / y),
 				);
+			case "ceil":
+				return Math.ceil(x);
+			case "floor":
+				return Math.floor(x);
+			case "round":
+				return Math.round(x);
 			case "ln":
 				return finite(Math.log(x));
 			case "log":
@@ -64,12 +70,37 @@ export function calculate(source: string, degrees = true): number {
 				if (Math.abs(Math.cos(angle)) < 1e-14)
 					throw new Error("Tangent is undefined at this angle.");
 				return Math.tan(angle);
+			case "asin":
+			case "acos": {
+				if (x < -1 || x > 1)
+					throw new Error(`${name} requires an argument between -1 and 1.`);
+				const result = name === "asin" ? Math.asin(x) : Math.acos(x);
+				return degrees ? (result * 180) / Math.PI : result;
+			}
+			case "atan": {
+				const result = Math.atan(x);
+				return degrees ? (result * 180) / Math.PI : result;
+			}
 			case "sinh":
 				return finite(Math.sinh(x));
 			case "cosh":
 				return finite(Math.cosh(x));
 			case "tanh":
 				return Math.tanh(x);
+			case "asinh":
+				return Math.asinh(x);
+			case "acosh":
+				if (x < 1)
+					throw new Error(
+						"acosh requires an argument greater than or equal to 1.",
+					);
+				return Math.acosh(x);
+			case "atanh":
+				if (x <= -1 || x >= 1)
+					throw new Error(
+						"atanh requires an argument strictly between -1 and 1.",
+					);
+				return Math.atanh(x);
 			default:
 				throw new Error(`Unknown function: ${name}.`);
 		}

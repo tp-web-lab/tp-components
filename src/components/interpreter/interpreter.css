@@ -94,3 +94,14 @@
 :is(tp-prolog, tp-javascript, tp-typescript, tp-python, tp-scheme, tp-ocaml, tp-python-tracer, tp-javascript-tracer, tp-typescript-tracer, tp-scheme-tracer, tp-ocaml-tracer, tp-prolog-tracer) > .tp-interpreter-panel > :is(.tp-interpreter-toolbar, .tp-interpreter-actions)[hidden] {
 	display: none;
 }
+
+/* Rich Python output belongs to the transcript and follows its Clear lifecycle. */
+tp-python .tp-interpreter-output [data-tp-python-plot] {
+  white-space: normal;
+  margin-block: 0.75rem;
+}
+tp-python .tp-interpreter-output [data-tp-python-plot] > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

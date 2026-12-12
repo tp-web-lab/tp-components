@@ -38,6 +38,26 @@
 
             document.body.append(example);
 
+      .. example:: Automatic NumPy loading
+
+         The external Python file imports NumPy directly. No package list or manual loading code is needed.
+
+         The initial output is mean 5, total 20 and maximum 8. Run the prefilled command, then change its numbers and run again.
+
+         .. tp-python::
+            :src: /docs/components/_shared/single-source/numpy-statistics.py
+            :query: summarize([10, 20, 30])
+
+      .. example:: Automatic Matplotlib loading
+
+         Matplotlib and NumPy load from the Python imports. Run ``plot(2)``, then ``plot(0.5)``: ``plt.show()`` displays each graph directly in the interpreter.
+
+         Compare the amplitudes on the same vertical scale. Clear removes the transcript and charts; you can then run ``plot(1)`` without reloading the program.
+
+         .. tp-python::
+            :src: /docs/components/_shared/single-source/matplotlib-sine.py
+            :query: plot(2)
+
       .. example:: Persistent session
 
          .. tp-python::

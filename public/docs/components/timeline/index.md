@@ -69,7 +69,7 @@ internal script
   ```
 
 external file
-: Set `src` to the URL of a TimelineJS JSON or TL3 CSV file. Relative image URLs resolve against the data file.
+: Set `src` to a TimelineJS JSON or TL3 CSV file, or to a timeline written in HTML (.html), AsciiDoc (.adoc), LaTeX (.tex), Markdown (.md) or reStructuredText (.rst). In markup files, provide definition lists with **Time** and **Title** for each event, and optional **Icon** and **Content** fields. The player retains their authored order. Relative image URLs resolve against the source file.
 
 Javascript API
 : ```js

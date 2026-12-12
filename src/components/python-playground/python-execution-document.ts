@@ -114,29 +114,45 @@ exec(compile(entry.read_text(), str(entry), "exec"), namespace, namespace)
 
 	const setupMatplotlib = `
 from io import StringIO
+from weakref import WeakKeyDictionary
 import matplotlib
 
 matplotlib.use("svg", force=True)
 import matplotlib.pyplot as plt
 
-def tp_show_matplotlib(*args, **kwargs):
-    container = tp_window.document.createElement("div")
-    container.setAttribute("data-tp-python-plots", "")
-    tp_window.document.body.appendChild(container)
+plots = WeakKeyDictionary()
 
+def tp_show_matplotlib(*args, **kwargs):
+    keep_open = kwargs.get("block") is False or (kwargs.get("block") is None and plt.isinteractive())
+    container = None
     for figure_number in plt.get_fignums():
         figure = plt.figure(figure_number)
         buffer = StringIO()
         figure.savefig(buffer, format="svg")
-        plot = tp_window.document.createElement("div")
-        plot.setAttribute("data-tp-python-plot", "")
+        plot = plots.get(figure)
+        if plot is None or not plot.isConnected:
+            if container is None:
+                container = tp_window.document.createElement("div")
+                container.setAttribute("data-tp-python-plots", "")
+                tp_window.document.body.appendChild(container)
+            plot = tp_window.document.createElement("div")
+            plot.setAttribute("data-tp-python-plot", "")
+            plot.setAttribute("role", "img")
+            container.append(plot)
+            plots[figure] = plot
+        label = next((ax.get_title() for ax in figure.axes if ax.get_title()), "Matplotlib figure")
+        plot.setAttribute("aria-label", label)
         plot.innerHTML = buffer.getvalue()
-        container.append(plot)
-
-    plt.close("all")
+        svg = plot.querySelector("svg")
+        svg.style.maxWidth = "100%"
+        svg.style.height = "auto"
+        if not keep_open:
+            plt.close(figure)
 
 plt.show = tp_show_matplotlib
 `;
+	// Capture this preview's window and figures independently of other runs.
+	const initializeMatplotlib = `exec(${JSON.stringify(setupMatplotlib)}, {"tp_window": tp_window})`;
 
 	return {
 		html: `
@@ -266,7 +282,7 @@ plt.show = tp_show_matplotlib
  }
 
           if (/(?:from|import)\\s+matplotlib(?:\\.|\\s|$)/m.test(source)) {
-            pyodide.runPython(${JSON.stringify(setupMatplotlib)});
+            pyodide.runPython(${JSON.stringify(initializeMatplotlib)});
           }
 
           await pyodide.runPythonAsync(${JSON.stringify(runPython)});

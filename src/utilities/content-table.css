@@ -6,6 +6,11 @@ tp-list-table {
 	overflow-x: auto;
 }
 
+tp-csv-table {
+	inline-size: fit-content;
+	box-sizing: border-box;
+}
+
 /* CSV line breaks are data, not HTML markup. */
 tp-csv-table :is(th, td) {
 	white-space: pre-wrap;

@@ -33,6 +33,7 @@ const textFontsURL = new URL(fontsAsset, import.meta.url).href;
  *
  * @summary Renders TikZ drawings.
  * @tagname tp-tikz
+ * @attr {boolean} eager = false - Loads and compiles immediately instead of waiting until the drawing enters the viewport.
  * @attr {string} src = "" - URL of a TikZ source file; takes precedence over value and inline source.
  * @attr {string} value = "" - TikZ source; takes precedence over inline source when present.
  * @attr {string} libraries = "" - Comma-separated TikZ libraries to load before the drawing.
@@ -63,9 +64,11 @@ export class TpTikz extends TpRenderable {
 	};
 
 	public static get observedAttributes(): string[] {
-		return ["src", "value", "libraries", "label", "scale"];
+		return ["src", "value", "libraries", "label", "scale", "eager"];
 	}
 	private revision = 0;
+	private activated = false;
+	private visibility?: IntersectionObserver;
 	private request?: AbortController;
 	private snapshot: string | undefined;
 	private frame?: HTMLIFrameElement;
@@ -96,6 +99,13 @@ export class TpTikz extends TpRenderable {
 		}
 	};
 
+	/** Loads immediately, including when outside the viewport. @attr eager */
+	public get eager(): boolean {
+		return this.hasAttribute("eager");
+	}
+	public set eager(value: boolean) {
+		this.toggleAttribute("eager", value);
+	}
 	public get src(): string {
 		return this.getAttribute("src") ?? "";
 	}
@@ -150,6 +160,10 @@ export class TpTikz extends TpRenderable {
 		void this.render();
 	}
 	protected disconnectedCallback(): void {
+		this.visibility?.disconnect();
+		this.visibility = undefined;
+		this.activated = false;
+		this.removeAttribute("aria-busy");
 		this.revision++;
 		this.request?.abort();
 		window.removeEventListener("message", this.receive);
@@ -158,6 +172,7 @@ export class TpTikz extends TpRenderable {
 		this.frame = undefined;
 	}
 	protected attributeChangedCallback(name: string): void {
+		if (name === "eager" && this.activated) return;
 		if (name === "scale") {
 			this.frame?.contentWindow?.postMessage(
 				{ type: "tp-tikz-scale", scale: this.scale },
@@ -167,6 +182,7 @@ export class TpTikz extends TpRenderable {
 		}
 		if (name === "label") {
 			if (this.frame) this.frame.title = this.label;
+			else if (this.visibility) this.output.textContent = this.label;
 			return;
 		}
 		if (this.isConnected) void this.render();
@@ -186,6 +202,28 @@ export class TpTikz extends TpRenderable {
 	}
 
 	protected override async render(): Promise<void> {
+		if (!this.isConnected) return;
+		if (!this.activated) {
+			if (!this.eager && typeof IntersectionObserver !== "undefined") {
+				if (!this.visibility) {
+					this.output.textContent = this.label;
+					const observer = new IntersectionObserver((entries) => {
+						if (this.visibility !== observer || !this.isConnected) return;
+						if (!entries.some((entry) => entry.isIntersecting)) return;
+						observer.disconnect();
+						this.visibility = undefined;
+						this.activated = true;
+						void this.render();
+					});
+					this.visibility = observer;
+					observer.observe(this);
+				}
+				return;
+			}
+			this.visibility?.disconnect();
+			this.visibility = undefined;
+			this.activated = true;
+		}
 		const revision = ++this.revision;
 		this.request?.abort();
 		this.request = new AbortController();

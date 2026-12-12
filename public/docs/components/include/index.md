@@ -52,6 +52,7 @@ Javascript API
 
 - To allow included scripts to run, add the boolean `allow-scripts` attribute.
 - To keep included `<style>` and stylesheet links, add the boolean `allow-styles` attribute.
+- To load content immediately, even offscreen or inside a hidden panel, add the boolean `eager` attribute (default: absent).
 - To show alternative content if loading fails, set `fallback` to a CSS selector for the fallback element.
 - To control how the source is fetched, set `fetch-mode` to `cors`, `no-cors` or `same-origin`.
 - To display a message while loading, set `loading` to the message text.
@@ -74,6 +75,16 @@ Use `src` to load a markup document into the current page. The introductory exam
 ```html
 <tp-include src="/docs/components/include/examples/welcome.html" loading="Loading the shared notice…"></tp-include>
 ```
+
+#### Immediate loading
+
+By default, inclusion waits until the component is near the viewport and its panel is visible. Add `eager` when content must be available as soon as the component is connected, for example bibliography entries referenced earlier in a document.
+
+```html
+<tp-include src="shared/bibliography.html" eager></tp-include>
+```
+
+In JavaScript, set `component.eager = true` to start a deferred inclusion immediately. Setting it to `false` removes the attribute and restores visibility-based loading for subsequent requests; content already displayed is retained. Like every boolean HTML attribute, `eager="false"` still enables the option: remove the attribute to disable it.
 
 #### Automatic markup conversion
 
@@ -196,4 +207,9 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 
 - [DOMPurify](https://github.com/cure53/DOMPurify) : HTML sanitization.
+
+| Library loaded on demand | Role |
+| --- | --- |
+| [`@tp/tp-latex`](https://www.npmjs.com/package/@tp/tp-latex) | LaTeX-to-HTML conversion for included .tex and .latex files. |
+| [`@tp/tp-markdown`](https://www.npmjs.com/package/@tp/tp-markdown) | Markdown-to-HTML conversion for included .md and .markdown files. |
 <!-- tp-docgen:dependencies:end -->

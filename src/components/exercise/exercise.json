@@ -20,6 +20,15 @@
       "default": "false"
     },
     {
+      "name": "src",
+      "description": "External HTML, Markdown, LaTeX, reStructuredText or AsciiDoc exercise definition.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "timing",
       "description": "Optional nonzero time limit in strict hh:mm:ss format.",
       "reflected": true,

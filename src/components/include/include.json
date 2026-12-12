@@ -29,6 +29,15 @@
       "default": "false"
     },
     {
+      "name": "eager",
+      "description": "Loads content immediately, even offscreen or inside a hidden panel.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "fallback",
       "description": "CSS selector for fallback content displayed on error.",
       "reflected": true,

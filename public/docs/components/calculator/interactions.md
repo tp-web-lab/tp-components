@@ -8,6 +8,8 @@
 | Expression field | Edit the expression or select a part to transform. |
 | <!-- button --> Digits, dot, comma, parentheses and operators | Insert at the caret or replace the selection. |
 | <!-- button --> Scientific function | Wrap the selection or expression in the chosen function. |
+| <!-- button --> ceil / floor / round | Round the selection or expression upward, downward, or to the nearest integer (ties toward positive infinity). |
+| <!-- button --> Inv | Arm the inverse of the next sin, cos, tan, sinh, cosh or tanh function. The highlighted key returns to normal after use. Press Inv again or AC to cancel. |
 | <!-- button --> e / π / Rand | Insert a constant or a random number. |
 | <!-- button --> Deg / Rad | Toggle the trigonometric angle unit. |
 | <!-- button --> = | Evaluate and display the result, or explain an error. |

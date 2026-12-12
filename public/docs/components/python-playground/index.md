@@ -82,7 +82,42 @@ The `src` attribute accepts either a JSON project or a single python source file
 <tp-python-playground src="/docs/components/_shared/single-source/example.py"></tp-python-playground>
 ```
 
-Source contents are preserved. URL query parameters do not affect extension detection. Dependencies and companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files produce a console error. Existing JSON sources, including extensionless URLs, remain supported.
+Source contents are preserved. URL query parameters do not affect extension detection. Local companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Pyodide packages are loaded as described below. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files produce a console error. Existing JSON sources, including extensionless URLs, remain supported.
+
+#### Automatic module loading
+
+Before running the project, `<tp-python-playground>` uses Pyodide’s `loadPackagesFromImports` to detect `import` and `from … import …` statements in the entry file and load the required supported packages. This also applies when `src` points directly to a `.py` file. Test runs perform the same detection on the test entry file.
+
+```python
+import numpy as np
+
+print(np.mean([1, 2, 3]))  # 2.0
+```
+
+NumPy is loaded before this code runs. No `modules` attribute, `loadPackage` call or top-level `await` is needed. Browser-specific imports such as `js` and `pyodide.ffi` still require Pyodide.
+
+The standard library is already available. Automatic loading covers packages included in the Pyodide distribution; it does not install arbitrary packages from PyPI or use packages installed in desktop Python. Loading may require a network connection. Download or import failures appear in the component’s output.
+
+Detection examines the entry file, not dynamic imports such as `importlib.import_module(name)` or the contents of other project modules. For those cases, declare the required Pyodide packages in the JSON project’s top-level `libs` array, for example `"libs": ["numpy"]`. These packages are loaded before execution and before tests. Include local companion files in the project; `libs` does not fetch Python source files.
+
+You can also call `await component.setLibraries(["numpy"])` to replace the explicit package list and rerun the project while preserving current file edits. An empty list removes explicit preloads but does not disable automatic import detection. The playground’s **Python libs** menu provides presets for NumPy, Pandas and Matplotlib.
+
+#### Updating a Matplotlib figure
+
+Use `plt.show(block=False)` to keep figures open. Retain the figure and its artists, change their data, then call `plt.show(block=False)` again: the existing chart is updated instead of duplicated.
+
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+line, = ax.plot([0, 1, 2], [0, 1, 0])
+plt.show(block=False)
+
+line.set_ydata([1, 0, 1])
+plt.show(block=False)  # One chart, with the updated values.
+```
+
+This works for multiple open figures and for image updates using `image.set_data(pixels)`. Interactive mode (`plt.ion()`) also keeps figures open when `block` is omitted. By default, `plt.show()` displays and closes the open figures; creating a new figure produces a separate chart, even if Matplotlib reuses its number. Running the whole project again creates a fresh preview and runs the program from the entry file.
 
 #### Test results
 

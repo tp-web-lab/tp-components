@@ -25,7 +25,8 @@ import { readInterpreterSource } from "./interpreter-source.js";
 
 export interface InterpreterEngine {
 	readonly description?: string;
-	execute(code: string): Promise<string>;
+	/** Optional output owner for rich results from a shared notebook session. */
+	execute(code: string, outputHost?: HTMLElement): Promise<string>;
 	dispose(): void;
 }
 let sequence = 0;
@@ -58,13 +59,20 @@ export abstract class TpInterpreter extends TpRenderable {
 	private cursor = 0;
 	private draft = "";
 	/** Recalls the preceding command, saving the unfinished prompt on first use. */
-	public previousHistoryEntry(): void { this.moveInHistory(-1); }
+	public previousHistoryEntry(): void {
+		this.moveInHistory(-1);
+	}
 	/** Recalls the following command, restoring the unfinished prompt after the last entry. */
-	public nextHistoryEntry(): void { this.moveInHistory(1); }
+	public nextHistoryEntry(): void {
+		this.moveInHistory(1);
+	}
 	private moveInHistory(delta: number): void {
 		if (!this.input || this.busy) return;
 		if (this.cursor === this.history.length) this.draft = this.input.value;
-		this.cursor = Math.max(0, Math.min(this.history.length, this.cursor + delta));
+		this.cursor = Math.max(
+			0,
+			Math.min(this.history.length, this.cursor + delta),
+		);
 		this.input.value = this.history[this.cursor] ?? this.draft;
 	}
 
@@ -313,7 +321,9 @@ export abstract class TpInterpreter extends TpRenderable {
 	}
 	private async perform(action: () => Promise<void>): Promise<void> {
 		if (this.busy) return;
-		const promptHadFocus = this.input?.contains(this.ownerDocument.activeElement);
+		const promptHadFocus = this.input?.contains(
+			this.ownerDocument.activeElement,
+		);
 		this.busy = true;
 		this.setAttribute("aria-busy", "true");
 		this.updateBusyControls();
@@ -327,7 +337,10 @@ export abstract class TpInterpreter extends TpRenderable {
 			this.busy = false;
 			this.setAttribute("aria-busy", "false");
 			this.updateBusyControls();
-			if (promptHadFocus && this.ownerDocument.activeElement === this.ownerDocument.body)
+			if (
+				promptHadFocus &&
+				this.ownerDocument.activeElement === this.ownerDocument.body
+			)
 				this.input?.focus({ preventScroll: true });
 			if (this.modePending) {
 				this.modePending = false;

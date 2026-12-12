@@ -14,8 +14,10 @@ it("shares definitions while routing output and releasing the last owner", async
 	}
 	const dispose = vi.fn();
 	let value = "";
+	const outputHosts: (HTMLElement | undefined)[] = [];
 	const create = vi.fn(async (write: (text: string) => void) => ({
-		execute: async (code: string) => {
+		execute: async (code: string, outputHost?: HTMLElement) => {
+			outputHosts.push(outputHost);
 			if (code !== "read") value = code;
 			write(value);
 			return value;
@@ -29,6 +31,7 @@ it("shares definitions while routing output and releasing the last owner", async
 	await one.execute("42");
 	expect(await two.execute("read")).toBe("42");
 	expect(create).toHaveBeenCalledOnce();
+	expect(outputHosts).toEqual([a, b]);
 	expect(first).toHaveBeenCalledExactlyOnceWith("42");
 	expect(second).toHaveBeenCalledExactlyOnceWith("42");
 	one.dispose();

@@ -21,6 +21,7 @@ tp-graph-geometric-optics .tp-graph-palette .tp-optics-mirror-backing.is-preview
 .tp-optics-grin-cell { fill: currentColor; stroke: none; pointer-events: none; }
 .tp-optics-grin-legend rect { fill: currentColor; opacity: .35; }
 .tp-optics-grin-legend text { fill: var(--tp-text-body); font: 10px system-ui, sans-serif; }
+.tp-optics-interface-background polygon { fill: var(--tp-brand-fill-softer); stroke: none; opacity: .65; }
 .tp-optics-plane-interface { fill: none; stroke-width: 2.5; }
 .tp-optics-curved-interface { fill: none; stroke-width: 2.5; }
 .tp-optics-mirror { fill: none; stroke-width: 2.5; stroke-linecap: round; }

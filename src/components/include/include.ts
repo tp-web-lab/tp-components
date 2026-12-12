@@ -43,6 +43,7 @@ function isFullHtmlDocument(html: string): boolean {
  * @summary Loads remote markup content and displays it as HTML.
  * @tagname tp-include
  * @attr {string} src = "" - Source URL; the extension determines its markup language.
+ * @attr {boolean} eager = false - Loads content immediately, even offscreen or inside a hidden panel.
  * @attr {string} mode = "auto" - Inclusion mode (`auto` or `raw`).
  * @attr {string} fetch-mode = "cors" - Fetch mode (`cors`, `no-cors`, or `same-origin`).
  * @attr {boolean} allow-scripts = false - Allows included scripts to run.
@@ -77,6 +78,7 @@ export class TpInclude extends TpRenderable {
 	public static get observedAttributes(): string[] {
 		return [
 			"src",
+			"eager",
 			"mode",
 			"fetch-mode",
 			"allow-scripts",
@@ -101,6 +103,15 @@ export class TpInclude extends TpRenderable {
 		}
 
 		this.setAttribute("src", value);
+	}
+
+	/** Loads immediately instead of waiting for visibility. @attr eager */
+	public get eager(): boolean {
+		return this.hasAttribute("eager");
+	}
+
+	public set eager(value: boolean) {
+		this.toggleAttribute("eager", value);
 	}
 
 	/** Whether the response is interpreted as HTML or displayed as raw text. */
@@ -241,7 +252,8 @@ export class TpInclude extends TpRenderable {
 	protected override async render(): Promise<void> {
 		const currentRequestId = ++this.requestId;
 		if (!this.isConnected) return;
-		if (this.pendingVisibility.defer()) return;
+		if (this.eager) this.pendingVisibility.disconnect();
+		else if (this.pendingVisibility.defer()) return;
 
 		this.inlineHtml ??=
 			this.querySelector(componentScriptSelector(this))?.textContent ?? null;
@@ -254,7 +266,11 @@ export class TpInclude extends TpRenderable {
 
 		try {
 			const src = this.src.trim();
-			const sourceUrl = resolveComponentSourceUrl(this, src);
+			// This element stores the fetched URL for its children, not as the base of its own next request.
+			const sourceUrl = resolveComponentSourceUrl(
+				this.parentElement ?? this,
+				src,
+			);
 			let html = this.inlineHtml ?? "";
 			if (src) {
 				this.setAttribute("data-tp-source", sourceUrl.href);

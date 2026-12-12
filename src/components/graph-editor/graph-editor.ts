@@ -171,6 +171,13 @@ export type TpGraphSimulator = (
 	graph: Readonly<TpGraphDocument>,
 ) => TpGraphTransition | Promise<TpGraphTransition>;
 
+type GraphBounds = Readonly<{
+	minX: number;
+	minY: number;
+	maxX: number;
+	maxY: number;
+}>;
+
 const DEFAULT_GRAPH: TpGraphDocument = {
 	version: 1,
 	title: "",
@@ -474,6 +481,7 @@ export class TpGraphEditor extends TpRenderable {
 	private selectedId: string | null = null;
 	private selectedIds = new Set<string>();
 	private selectionMode = false;
+	private selectedArea: GraphBounds | null = null;
 	private selectionDraft: {
 		start: TpGraphPoint;
 		current: TpGraphPoint;
@@ -718,6 +726,7 @@ export class TpGraphEditor extends TpRenderable {
 		this.normalizeSelfLinks();
 		this.selectedId = null;
 		this.selectedIds.clear();
+		this.selectedArea = null;
 		if (
 			this.initialized &&
 			JSON.stringify(previous) !== JSON.stringify(this.graphValue)
@@ -962,24 +971,40 @@ export class TpGraphEditor extends TpRenderable {
 	}
 
 	/**
-	 * @summary Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready.
+	 * @summary Returns a standalone SVG of the graph with resolved styles, cropped to the selected area or the graph bounds; throws when the canvas is not ready.
 	 */
 	public exportSvg(): string {
 		const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
 		if (!canvas) throw new Error("The graph canvas is not ready.");
 		const clone = canvas.cloneNode(true) as SVGSVGElement;
-		const contentBounds = this.contentBounds(canvas);
-		const padding = 24;
-		const titleHeight = this.graphValue.title ? 36 : 0;
-		const width = Math.max(1, Math.ceil(contentBounds.width + padding * 2));
-		const height = Math.max(
-			1,
-			Math.ceil(contentBounds.height + padding * 2 + titleHeight),
-		);
-		clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+		const world = this.graphWorldBounds();
+		const region = this.selectedArea ?? world;
+		let bounds;
+		if (region) {
+			const x = Math.max(region.minX, world?.minX ?? region.minX);
+			const y = Math.max(region.minY, world?.minY ?? region.minY);
+			const width = Math.min(region.maxX, world?.maxX ?? region.maxX) - x;
+			const height = Math.min(region.maxY, world?.maxY ?? region.maxY) - y;
+			if (width <= 0 || height <= 0)
+				throw new RangeError("The selected area is outside the graph bounds.");
+			bounds = { x, y, width, height };
+		} else {
+			const content = this.contentBounds(canvas);
+			const padding = 24;
+			bounds = {
+				x: content.x - padding,
+				y: content.y - padding,
+				width: Math.max(1, Math.ceil(content.width + 2 * padding)),
+				height: Math.max(1, Math.ceil(content.height + 2 * padding)),
+			};
+		}
+		const titleHeight = this.graphValue.title && !this.selectedArea ? 36 : 0;
+		const width = bounds.width;
+		const height = bounds.height + titleHeight;
 		clone.setAttribute("width", String(width));
 		clone.setAttribute("height", String(height));
 		clone.setAttribute("viewBox", `0 0 ${width} ${height}`);
+		clone.setAttribute("overflow", "hidden");
 		const originals = [canvas, ...canvas.querySelectorAll<SVGElement>("*")];
 		const copies = [clone, ...clone.querySelectorAll<SVGElement>("*")];
 		for (const [index, original] of originals.entries()) {
@@ -1017,8 +1042,20 @@ export class TpGraphEditor extends TpRenderable {
 		const cloneScene = clone.querySelector<SVGGElement>(".tp-graph-scene");
 		cloneScene?.setAttribute(
 			"transform",
-			`translate(${padding - contentBounds.x} ${padding + titleHeight - contentBounds.y})`,
+			`translate(${-bounds.x} ${-bounds.y})`,
 		);
+		if (titleHeight && cloneScene) {
+			const viewport = document.createElementNS(
+				"http://www.w3.org/2000/svg",
+				"svg",
+			);
+			viewport.setAttribute("y", String(titleHeight));
+			viewport.setAttribute("width", String(width));
+			viewport.setAttribute("height", String(bounds.height));
+			viewport.setAttribute("overflow", "hidden");
+			cloneScene.replaceWith(viewport);
+			viewport.append(cloneScene);
+		}
 		for (const element of clone.querySelectorAll(
 			".tp-graph-port, .tp-graph-port-layer, .tp-graph-edge-handle, .tp-graph-edge-hit-area, .tp-petri-fire-control, .tp-graph-connection-draft, .tp-graph-selection-area, .tp-graph-selection-indicator",
 		)) {
@@ -1042,7 +1079,7 @@ export class TpGraphEditor extends TpRenderable {
 		styleElement.textContent =
 			".tp-graph-shape{fill:#fff;stroke:#5268d8;stroke-width:2}.tp-graph-edge-line{fill:none;stroke:#657084;stroke-width:2}.tp-graph-label,.tp-graph-edge text{fill:#172033;font:13px system-ui,sans-serif}.tp-graph-comment-neutral{fill:#f3f4f6;stroke:#d1d5db}.tp-graph-comment-success{fill:#dcfce7;stroke:#86efac}.tp-graph-comment-warning{fill:#fef3c7;stroke:#fcd34d}.tp-graph-comment-info{fill:#dbeafe;stroke:#93c5fd}.tp-graph-comment-danger{fill:#fee2e2;stroke:#fca5a5}.tp-graph-comment-brand{fill:#e0e7ff;stroke:#a5b4fc}.tp-petri-transition{fill:#263248}.tp-petri-token,.tp-petri-token-count{fill:#172033}";
 		clone.prepend(styleElement);
-		if (this.graphValue.title) {
+		if (titleHeight) {
 			const title = document.createElementNS(
 				"http://www.w3.org/2000/svg",
 				"text",
@@ -1051,7 +1088,7 @@ export class TpGraphEditor extends TpRenderable {
 			title.setAttribute("y", "24");
 			title.setAttribute("text-anchor", "middle");
 			title.setAttribute("class", "tp-graph-label");
-			title.textContent = this.graphValue.title;
+			title.textContent = this.graphValue.title ?? "";
 			clone.append(title);
 		}
 		return new XMLSerializer().serializeToString(clone);
@@ -1876,6 +1913,7 @@ export class TpGraphEditor extends TpRenderable {
 			this.normalizeSelfLinks();
 			this.selectedId = null;
 			this.selectedIds.clear();
+			this.selectedArea = null;
 			this.render();
 			this.pendingGraphCodeSource = null;
 			this.graphCodeEditor?.removeAttribute("data-invalid");
@@ -1970,12 +2008,7 @@ export class TpGraphEditor extends TpRenderable {
 		return ["none", "both", "forward", "backward"];
 	}
 
-	protected graphWorldBounds(): Readonly<{
-		minX: number;
-		minY: number;
-		maxX: number;
-		maxY: number;
-	}> | null {
+	protected graphWorldBounds(): GraphBounds | null {
 		return null;
 	}
 
@@ -2060,23 +2093,21 @@ export class TpGraphEditor extends TpRenderable {
     </svg></div>`;
 	}
 
+	private draftBounds(): GraphBounds | null {
+		if (!this.selectionDraft) return null;
+		const { start, current } = this.selectionDraft;
+		return {
+			minX: Math.min(start.x, current.x),
+			maxX: Math.max(start.x, current.x),
+			minY: Math.min(start.y, current.y),
+			maxY: Math.max(start.y, current.y),
+		};
+	}
+
 	private renderSelectionDraft(): string {
-		if (!this.selectionDraft) return "";
-		const x = Math.min(
-			this.selectionDraft.start.x,
-			this.selectionDraft.current.x,
-		);
-		const y = Math.min(
-			this.selectionDraft.start.y,
-			this.selectionDraft.current.y,
-		);
-		const width = Math.abs(
-			this.selectionDraft.current.x - this.selectionDraft.start.x,
-		);
-		const height = Math.abs(
-			this.selectionDraft.current.y - this.selectionDraft.start.y,
-		);
-		return `<rect class="tp-graph-selection-area" x="${x}" y="${y}" width="${width}" height="${height}" aria-hidden="true" />`;
+		const area = this.draftBounds() ?? this.selectedArea;
+		if (!area) return "";
+		return `<rect class="tp-graph-selection-area" x="${area.minX}" y="${area.minY}" width="${area.maxX - area.minX}" height="${area.maxY - area.minY}" aria-hidden="true" />`;
 	}
 
 	private renderEdgePalette(): string {
@@ -2732,6 +2763,7 @@ export class TpGraphEditor extends TpRenderable {
 		}
 		this.toggleAreaSelectionAction = () => {
 			this.selectionMode = !this.selectionMode;
+			this.selectedArea = null;
 			this.render();
 		};
 		this.querySelector('[data-action="select-area"]')?.addEventListener(
@@ -3406,7 +3438,7 @@ export class TpGraphEditor extends TpRenderable {
 		this.render();
 	}
 
-	private svgPoint(
+	protected svgPoint(
 		event: Pick<MouseEvent, "clientX" | "clientY">,
 		svg: SVGSVGElement,
 	): TpGraphPoint {
@@ -3723,6 +3755,15 @@ export class TpGraphEditor extends TpRenderable {
 
 	/** Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection. */
 	public selectMany(ids: readonly string[]): void {
+		this.updateSelection(ids, null);
+	}
+
+	private updateSelection(
+		ids: readonly string[],
+		area: GraphBounds | null,
+	): void {
+		this.selectedArea = area;
+		this.querySelector(".tp-graph-selection-area")?.remove();
 		this.selectedIds = new Set(ids);
 		this.selectedId = ids.length === 1 ? (ids[0] ?? null) : null;
 		for (const element of this.querySelectorAll<SVGElement>(
@@ -3786,28 +3827,13 @@ export class TpGraphEditor extends TpRenderable {
 	}
 
 	private finishAreaSelection(): void {
-		if (!this.selectionDraft) return;
-		const left = Math.min(
-			this.selectionDraft.start.x,
-			this.selectionDraft.current.x,
-		);
-		const right = Math.max(
-			this.selectionDraft.start.x,
-			this.selectionDraft.current.x,
-		);
-		const top = Math.min(
-			this.selectionDraft.start.y,
-			this.selectionDraft.current.y,
-		);
-		const bottom = Math.max(
-			this.selectionDraft.start.y,
-			this.selectionDraft.current.y,
-		);
+		const area = this.draftBounds();
+		if (!area) return;
 		const contains = (point: TpGraphPoint): boolean =>
-			point.x >= left &&
-			point.x <= right &&
-			point.y >= top &&
-			point.y <= bottom;
+			point.x >= area.minX &&
+			point.x <= area.maxX &&
+			point.y >= area.minY &&
+			point.y <= area.maxY;
 		const ids = this.graphValue.nodes
 			.filter((node) => contains(node))
 			.map((node) => node.id);
@@ -3817,7 +3843,10 @@ export class TpGraphEditor extends TpRenderable {
 				ids.push(edge.id);
 		}
 		this.selectionDraft = null;
-		this.selectMany(ids);
+		this.updateSelection(
+			ids,
+			area.maxX > area.minX && area.maxY > area.minY ? area : null,
+		);
 	}
 
 	/** Deletes the currently selected graph objects. */
@@ -3863,6 +3892,7 @@ export class TpGraphEditor extends TpRenderable {
 		this.committedGraph = cloneGraph(graph);
 		this.selectedId = null;
 		this.selectedIds.clear();
+		this.selectedArea = null;
 		this.render();
 		this.dispatchEvent(
 			new CustomEvent("tp-graph-editor-change", {

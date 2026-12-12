@@ -19,6 +19,18 @@
       </script>
     </div>
 
+    <div role="example" label="Automatic NumPy loading" data-description="Load NumPy automatically from an external Python file. The console shows mean 5, total 20 and maximum 8. Edit samples to [10, 20, 30] and rerun to obtain 20, 60 and 30.">
+      <p>The external Python file imports NumPy directly. No package list or manual loading code is needed.</p>
+      <p>The initial output is mean 5, total 20 and maximum 8. Open the source editor, change samples to [10, 20, 30], then press <kbd>Shift</kbd>+<kbd>Enter</kbd> to run again.</p>
+      <tp-python-viewer src="/docs/components/_shared/single-source/numpy-statistics.py"></tp-python-viewer>
+    </div>
+
+    <div role="example" label="Automatic Matplotlib loading" data-description="Load Matplotlib and NumPy automatically and display a sine wave with plt.show(). Edit the final call from plot(1) to plot(2) and rerun: the amplitude doubles on the same vertical scale.">
+      <p>Matplotlib and NumPy load from the Python imports. The graph is displayed by <code>plt.show()</code>; no package list or manual loading code is needed.</p>
+      <p>Open the source editor, change the final call from <code>plot(1)</code> to <code>plot(2)</code>, then press <kbd>Shift</kbd>+<kbd>Enter</kbd>. The amplitude doubles on the same vertical scale.</p>
+      <tp-python-viewer src="/docs/components/_shared/single-source/matplotlib-sine.py"></tp-python-viewer>
+    </div>
+
     <div role="example" label="src" data-description="Inspect the output produced by loading the external source file.">
       <tp-python-viewer src="/docs/components/python-viewer/examples/example.json"></tp-python-viewer>
     </div>

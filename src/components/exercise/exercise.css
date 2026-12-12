@@ -34,3 +34,6 @@ tp-exercise > details > summary > tp-timer[data-tp-exercise-timer] {
   flex-shrink: 0;
   font-weight: normal;
 }
+
+/* Inline author content is the fallback when the external source is removed. */
+tp-exercise[data-external-exercise] > dl { display: none; }

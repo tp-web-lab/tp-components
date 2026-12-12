@@ -35,6 +35,168 @@ const BENCH: TpGraphDocument = {
 describe("<tp-graph-geometric-optics>", () => {
 	afterEach(() => document.body.replaceChildren());
 
+	it("places and edits a multiline comment on an empty bench", async () => {
+		const editor = new TpGraphGeometricOptics();
+		document.body.append(editor);
+		await new Promise<void>((resolve) =>
+			requestAnimationFrame(() => resolve()),
+		);
+		editor.querySelector<HTMLElement>('[data-optics-tool="comment"]')?.click();
+		editor.querySelector(".tp-graph-canvas")?.dispatchEvent(
+			new MouseEvent("pointerdown", {
+				bubbles: true,
+				clientX: 80,
+				clientY: 120,
+			}),
+		);
+		const input = editor.querySelector<HTMLTextAreaElement>(
+			"textarea.tp-graph-label-editor",
+		);
+		if (!input) throw new Error("Missing comment editor");
+		input.value = "Incident ray\nReflected ray";
+		input.dispatchEvent(
+			new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true }),
+		);
+		const [note] = editor.value.nodes;
+		expect(note).toMatchObject({
+			type: "comment",
+			x: 80,
+			y: 120,
+			label: input.value,
+		});
+		expect(editor.exportSvg()).toContain("Reflected ray");
+		const restored = new TpGraphGeometricOptics();
+		restored.importJson(editor.exportJson());
+		expect(restored.value.nodes).toEqual(editor.value.nodes);
+		editor.undo();
+		expect(editor.value.nodes).toEqual([]);
+	});
+
+	it("shades the lower-index side behind the bench and exports it", async () => {
+		const editor = new TpGraphGeometricOptics();
+		document.body.append(editor);
+		await new Promise<void>((resolve) =>
+			requestAnimationFrame(() => resolve()),
+		);
+		const xCoordinates = () =>
+			editor
+				.querySelector(".tp-optics-interface-background polygon")
+				?.getAttribute("points")
+				?.split(" ")
+				.map((p) => Number(p.split(",")[0]));
+		const face = editor.addNode("optics-plane-interface", { x: 400, y: 240 });
+		expect(new Set(xCoordinates())).toEqual(new Set([0, 400]));
+		const setup = (leftIndex: number, rightIndex: number) =>
+			editor.setGraph({
+				...BENCH,
+				nodes: [...BENCH.nodes, { ...face, data: { leftIndex, rightIndex } }],
+			});
+		setup(1.5, 1);
+		expect(new Set(xCoordinates())).toEqual(new Set([400, 1000]));
+		expect(
+			editor
+				.querySelector(".tp-graph-scene")
+				?.firstElementChild?.classList.contains(
+					"tp-optics-interface-background",
+				),
+		).toBe(true);
+		expect(editor.exportSvg()).toContain("tp-optics-interface-background");
+		setup(1.5, 1.5);
+		expect(editor.querySelector(".tp-optics-interface-background")).toBeNull();
+	});
+	it("clips rays and their hit areas to the bench when the optical axis is shifted", async () => {
+		const editor = new TpGraphGeometricOptics();
+		editor.value = {
+			version: 1,
+			data: { axisY: 210 },
+			nodes: [
+				{
+					id: "S",
+					type: "optics-point-source",
+					x: 100,
+					y: 210,
+					data: { rayCount: 1, orientationAngle: 90 },
+				},
+			],
+			edges: [],
+		};
+		document.body.append(editor);
+		await new Promise<void>((resolve) =>
+			requestAnimationFrame(() => resolve()),
+		);
+		const overlay = editor.querySelector(".tp-optics-overlay");
+		const clip = overlay?.querySelector("clipPath");
+		const rect = clip?.querySelector("rect");
+		expect(
+			["x", "y", "width", "height"].map((key) => rect?.getAttribute(key)),
+		).toEqual(["0", "-40", "1000", "500"]);
+		for (const selector of [".tp-optics-ray", ".tp-optics-ray-target"]) {
+			expect(overlay?.querySelector(selector)?.getAttribute("clip-path")).toBe(
+				`url(#${clip?.id})`,
+			);
+		}
+		expect(
+			overlay?.querySelector(".tp-optics-ray")?.getAttribute("points"),
+		).toBe("100,210 100,-40");
+		expect(editor.exportSvg()).toContain(`clip-path="url(#${clip?.id})"`);
+	});
+
+	it("clips image exports to the bench and to the selected part of the bench", async () => {
+		const editor = new TpGraphGeometricOptics();
+		editor.value = {
+			...BENCH,
+			title: "",
+			data: { axisY: 210 },
+			nodes: [
+				...BENCH.nodes,
+				{
+					id: "mirror",
+					type: "optics-concave-mirror",
+					x: 90,
+					y: 30,
+					data: { shape: "concave", radius: 400 },
+				},
+			],
+		};
+		document.body.append(editor);
+		await new Promise<void>((resolve) =>
+			requestAnimationFrame(() => resolve()),
+		);
+		expect(editor.exportSvg()).toContain('viewBox="0 0 1000 500"');
+		expect(editor.exportSvg()).toContain('transform="translate(0 40)"');
+		await editor.toggleAreaSelection();
+		editor.querySelector(".tp-graph-canvas")?.dispatchEvent(
+			new MouseEvent("pointerdown", {
+				bubbles: true,
+				clientX: 120,
+				clientY: 60,
+			}),
+		);
+		for (const type of ["pointermove", "pointerup"]) {
+			editor.dispatchEvent(
+				new MouseEvent(type, { bubbles: true, clientX: -20, clientY: -80 }),
+			);
+		}
+		expect(
+			editor.querySelector('[data-node-id="mirror"].is-selected'),
+		).not.toBeNull();
+		const crop = editor.exportSvg();
+		const exported = new DOMParser().parseFromString(crop, "image/svg+xml");
+		const mirror = exported.querySelector<SVGElement>(
+			'[data-node-id="mirror"] .tp-optics-mirror',
+		);
+		expect(mirror?.getAttribute("fill-opacity")).toBe("0");
+		expect(
+			exported
+				.querySelector('[data-node-id="mirror"] .tp-optics-mirror-backing')
+				?.getAttribute("fill-opacity"),
+		).toBe("0");
+		expect(crop).toContain('viewBox="0 0 120 100"');
+		expect(crop).toContain('transform="translate(0 40)"');
+		editor.selectMany([]);
+		expect(editor.exportSvg()).toContain('viewBox="0 0 1000 500"');
+	});
+
 	it("loads the source and mirror when upgrading an existing bench", async () => {
 		const tag = "tp-test-lazy-optics";
 		const bench = document.createElement(tag);
@@ -1309,7 +1471,7 @@ describe("<tp-graph-geometric-optics>", () => {
 			window.requestAnimationFrame(() => resolve()),
 		);
 		expect(editor.querySelector(".tp-optics-ray")?.getAttribute("points")).toBe(
-			"100,240 100,0",
+			"100,240 100,-10",
 		);
 		expect(
 			editor.querySelector(".tp-optics-analysis-summary")?.textContent,

@@ -30,7 +30,7 @@
     },
     {
       "name": "src",
-      "description": "URL of TimelineJS JSON or CSV data.",
+      "description": "URL of TimelineJS JSON or CSV data, or HTML, AsciiDoc, LaTeX, Markdown or reStructuredText timeline entries.",
       "reflected": true,
       "static": false,
       "inherited": false,

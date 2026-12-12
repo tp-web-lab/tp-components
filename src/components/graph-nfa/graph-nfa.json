@@ -74,7 +74,7 @@
     {
       "name": "exportSvg(): string",
       "inherited": true,
-      "description": "Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready."
+      "description": "Returns a standalone SVG of the graph with resolved styles, cropped to the selected area or the graph bounds; throws when the canvas is not ready."
     },
     {
       "name": "generate(source = this.regexSource): void",

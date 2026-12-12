@@ -2,6 +2,7 @@
  * @module components/table-editor/table-source
  */
 
+import { renderMarkupSource } from "../../utilities/render-markup-source.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 /** Loads markup as an inert table; no component runtimes or source scripts execute. */
 export async function loadTableSource(
@@ -73,39 +74,7 @@ export async function parseTableSource(
 	}
 	if (typeof source !== "string")
 		throw new Error("Markup files must contain text.");
-	let html = source;
-	switch (extension) {
-		case "md":
-		case "markdown": {
-			const { renderMarkdownToHtml } = await import(
-				"../../utilities/markdown-source.js"
-			);
-			html = await renderMarkdownToHtml(source, url.href);
-			break;
-		}
-		case "adoc":
-		case "asciidoc": {
-			const { renderAsciidocToHtml } = await import("../asciidoc/asciidoc.js");
-			html = await renderAsciidocToHtml(source, url);
-			break;
-		}
-		case "rst":
-		case "rest": {
-			const { renderRestructuredTextToHtml } = await import(
-				"../restructuredtext/restructuredtext.js"
-			);
-			html = await renderRestructuredTextToHtml(source);
-			break;
-		}
-		case "tex":
-		case "latex": {
-			const { renderLatexToFragment } = await import("@tp/tp-latex");
-			const holder = document.createElement("div");
-			holder.append(renderLatexToFragment(source));
-			html = holder.innerHTML;
-			break;
-		}
-	}
+	const html = await renderMarkupSource(source, url, extension ?? "");
 	signal.throwIfAborted();
 	const parsed = new DOMParser().parseFromString(html, "text/html");
 	const tables = parsed.body.querySelectorAll("table");

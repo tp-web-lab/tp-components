@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TpTimeline } from "./timeline.js";
 
+// The browser loads Docutils through Pyodide. Exercise the component boundary in jsdom.
+vi.mock("../restructuredtext/restructuredtext.js", () => ({
+	renderRestructuredTextToHtml(source: string) {
+		expect(source).toBe("Time\n   1900\n\nTitle\n   Welcome");
+		return '<dl class="simple"><dt>Time</dt><dd><p>1900</p></dd><dt>Title</dt><dd><p>Welcome</p></dd></dl>';
+	},
+}));
+
 /** Creates an event with optional rich content. */
 function event(content = ""): string {
 	return `<dl><dt>Time</dt><dd>09:00</dd><dt>Title</dt><dd>Welcome</dd>${content}</dl>`;
@@ -561,3 +569,77 @@ it.each(["horizontal", "vertical"] as const)(
 		}
 	},
 );
+
+it.each([
+	[
+		"json",
+		JSON.stringify({
+			events: [{ start_date: { year: 1900 }, text: { headline: "Welcome" } }],
+		}),
+	],
+	["csv", "Year,Headline\n1900,Welcome"],
+	[
+		"html",
+		"<tp-timeline><dl><dt>Time</dt><dd>1900</dd><dt>Title</dt><dd>Welcome</dd></dl></tp-timeline>",
+	],
+	["md", "Time\n: 1900\n\nTitle\n: Welcome"],
+	["adoc", "Time:: 1900\nTitle:: Welcome"],
+	["rst", "Time\n   1900\n\nTitle\n   Welcome"],
+	[
+		"tex",
+		String.raw`\begin{description}\item[{Time}] 1900
+\item[{Title}] Welcome
+\end{description}`,
+	],
+])("loads a .%s timeline through src", async (extension, source) => {
+	vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(source)));
+	try {
+		const el = document.createElement("tp-timeline");
+		el.setAttribute("src", "https://example.org/events." + extension + "?v=1");
+		document.body.append(el);
+		await vi.waitFor(
+			() => {
+				expect(el.querySelector('[role="alert"]')?.textContent).toBeUndefined();
+				expect(
+					el
+						.querySelector("[data-slide] :is(.tp-timeline-title, strong)")
+						?.textContent?.trim(),
+				).toBe("Welcome");
+			},
+			{ timeout: 10000 },
+		);
+		expect(el.querySelector("[data-dates] tp-button")?.textContent).toContain(
+			"1900",
+		);
+	} finally {
+		vi.unstubAllGlobals();
+	}
+});
+
+it("retains the authored title slot, references and relative illustrations of an external timeline", async () => {
+	const source = event(
+		'<dt>Content</dt><dd><tp-sidebar><img src="microscope.jpg"><div><slot name="title"></slot><tp-ref href="^microscope"></tp-ref></div></tp-sidebar></dd>',
+	);
+	vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(source)));
+	try {
+		const el = mount();
+		el.setAttribute("src", "https://example.org/optics/history.html");
+		await vi.waitFor(() =>
+			expect(
+				el.querySelector("[data-slide] tp-sidebar .tp-timeline-title")
+					?.textContent,
+			).toBe("Welcome"),
+		);
+		expect(el.querySelector("[data-slide] img")?.getAttribute("src")).toBe(
+			"https://example.org/optics/microscope.jpg",
+		);
+		expect(el.querySelector("[data-slide] tp-ref")?.getAttribute("href")).toBe(
+			"^microscope",
+		);
+		el.removeAttribute("src");
+		expect(el.querySelector("ol[data-imported]")).toBeNull();
+		expect(el.querySelectorAll("ol > li")).toHaveLength(1);
+	} finally {
+		vi.unstubAllGlobals();
+	}
+});

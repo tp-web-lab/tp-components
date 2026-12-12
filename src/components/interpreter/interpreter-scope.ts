@@ -78,7 +78,7 @@ export async function scopedInterpreterEngine(
 				.catch(() => {})
 				.then(() => {
 					current.write = write;
-					return engine.execute(code);
+					return engine.execute(code, host);
 				});
 			current.queue = next;
 			return next;

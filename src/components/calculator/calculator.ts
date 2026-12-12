@@ -55,6 +55,8 @@ export class TpCalculator extends TpRenderable {
 	private degreeButton: HTMLElement | null = null;
 	private orientationButton: HTMLElement | null = null;
 	private degrees = true;
+	private inverse = false;
+	private inverseButton: HTMLElement | null = null;
 	private start = 0;
 	private end = 0;
 	private evaluated = false;
@@ -157,21 +159,7 @@ export class TpCalculator extends TpRenderable {
 		this.degreeButton = key(
 			scientific,
 			"Deg",
-			() => {
-				this.degrees = !this.degrees;
-				if (this.degreeButton) {
-					const caption = this.degreeButton.querySelector(
-						"[data-calculator-key]",
-					);
-					if (caption) caption.textContent = this.degrees ? "Deg" : "Rad";
-					this.degreeButton.setAttribute(
-						"aria-label",
-						this.degrees
-							? "Degrees; switch to radians"
-							: "Radians; switch to degrees",
-					);
-				}
-			},
+			() => this.toggleAngleUnit(),
 			"Degrees; switch to radians",
 		);
 		key(scientific, "(", () => this.insert("("));
@@ -189,6 +177,9 @@ export class TpCalculator extends TpRenderable {
 		])
 			key(scientific, label ?? "", () => this.wrap(prefix ?? "", suffix ?? ""));
 		for (const name of [
+			"ceil",
+			"floor",
+			"round",
 			"ln",
 			"log",
 			"sin",
@@ -197,8 +188,18 @@ export class TpCalculator extends TpRenderable {
 			"sinh",
 			"cosh",
 			"tanh",
-		])
-			key(scientific, name, () => this.wrap(`${name}(`, ")"));
+		] as const)
+			key(scientific, name, () => this.applyFunction(name));
+		this.inverseButton = key(
+			scientific,
+			"Inv",
+			() => this.toggleInverse(),
+			"Inverse functions",
+		);
+		this.inverseButton.setAttribute(
+			"data-help-description",
+			"Use the inverse of the next trigonometric or hyperbolic function; press again to cancel.",
+		);
 		key(scientific, "e", () => this.insert("e"));
 		key(scientific, "π", () => this.insert("pi"), "Pi");
 		key(
@@ -250,6 +251,7 @@ export class TpCalculator extends TpRenderable {
 		}
 		pads.append(scientific, numeric);
 		this.replaceChildren(header, this.field, this.status, pads);
+		this.syncInverse();
 	}
 	private rememberSelection(): void {
 		const input = this.field?.querySelector("input");
@@ -313,6 +315,8 @@ export class TpCalculator extends TpRenderable {
 	}
 	/** Clears the expression and its result. */
 	clear(): void {
+		this.inverse = false;
+		this.syncInverse();
 		this.evaluated = false;
 		this.write("");
 	}
@@ -366,21 +370,60 @@ export class TpCalculator extends TpRenderable {
 		this.insert(String(Math.random()));
 	}
 
-	/** Applies the selected scientific function to the current selection. */
+	/** Toggles inverse mode for the next trigonometric or hyperbolic function. */
+	toggleInverse(): void {
+		this.inverse = !this.inverse;
+		this.syncInverse();
+	}
+
+	private syncInverse(): void {
+		this.inverseButton?.setAttribute(
+			"variant",
+			this.inverse ? "brand" : "neutral",
+		);
+		this.inverseButton?.setAttribute("aria-pressed", String(this.inverse));
+		this.inverseButton
+			?.querySelector("button")
+			?.setAttribute("aria-pressed", String(this.inverse));
+	}
+
+	/** Applies a scientific function; Inv selects the next inverse trigonometric or hyperbolic function once. */
 	applyFunction(
 		name:
+			| "ceil"
+			| "floor"
+			| "round"
 			| "ln"
 			| "log"
 			| "sin"
 			| "cos"
 			| "tan"
+			| "asin"
+			| "acos"
+			| "atan"
 			| "sinh"
 			| "cosh"
 			| "tanh"
+			| "asinh"
+			| "acosh"
+			| "atanh"
 			| "sqrt"
 			| "exp",
 	): void {
-		this.wrap(`${name}(`, ")");
+		const inverses: Partial<Record<typeof name, string>> = {
+			sin: "asin",
+			cos: "acos",
+			tan: "atan",
+			sinh: "asinh",
+			cosh: "acosh",
+			tanh: "atanh",
+		};
+		const inverseName = this.inverse ? inverses[name] : undefined;
+		if (inverseName) {
+			this.inverse = false;
+			this.syncInverse();
+		}
+		this.wrap(`${inverseName ?? name}(`, ")");
 	}
 }
 if (!customElements.get("tp-calculator"))

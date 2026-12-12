@@ -1,5 +1,9 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TpTikz } from "./tikz.js";
+
+beforeEach(() => {
+	vi.stubGlobal("IntersectionObserver", undefined);
+});
 
 afterEach(() => {
 	document.body.replaceChildren();
@@ -108,4 +112,108 @@ it("resizes the current drawing without recompiling and normalizes invalid scale
 	el.removeAttribute("scale");
 	expect(el.scale).toBe(1);
 	post.mockRestore();
+});
+
+function observeVisibility() {
+	const observers: {
+		show: (visible: boolean) => void;
+		disconnect: ReturnType<typeof vi.fn>;
+	}[] = [];
+	vi.stubGlobal(
+		"IntersectionObserver",
+		class {
+			disconnect = vi.fn();
+			constructor(callback: IntersectionObserverCallback) {
+				observers.push({
+					disconnect: this.disconnect,
+					show: (visible: boolean) =>
+						callback(
+							[{ isIntersecting: visible } as IntersectionObserverEntry],
+							this as unknown as IntersectionObserver,
+						),
+				});
+			}
+			observe() {}
+		},
+	);
+	return observers;
+}
+
+it("defers source fetch and compilation until visible, using the latest attributes only once", async () => {
+	const observers = observeVisibility();
+	const fetch = vi
+		.fn()
+		.mockResolvedValue(
+			new Response(
+				String.raw`\begin{tikzpicture}\node{Latest};\end{tikzpicture}`,
+			),
+		);
+	vi.stubGlobal("fetch", fetch);
+	const el = new TpTikz();
+	el.src = "/old.tex";
+	document.body.append(el);
+	el.src = "/latest.tex";
+	el.libraries = "calc";
+	expect(fetch).not.toHaveBeenCalled();
+	expect(el.querySelector("iframe")).toBeNull();
+	expect(el.hasAttribute("aria-busy")).toBe(false);
+	expect(observers).toHaveLength(1);
+	observers[0]?.show(false);
+	expect(fetch).not.toHaveBeenCalled();
+	observers[0]?.show(true);
+	await vi.waitFor(() => expect(el.querySelector("iframe")).not.toBeNull());
+	expect(fetch).toHaveBeenCalledOnce();
+	expect(String(fetch.mock.calls[0]?.[0])).toMatch(/\/latest\.tex$/);
+	expect(frame(el).srcdoc).toContain("Latest");
+	expect(frame(el).srcdoc).toContain("calc");
+	const current = frame(el);
+	observers[0]?.show(false);
+	observers[0]?.show(true);
+	expect(frame(el)).toBe(current);
+	expect(fetch).toHaveBeenCalledOnce();
+	expect(observers[0]?.disconnect).toHaveBeenCalledOnce();
+});
+
+it("supports eager activation of a pending hidden drawing without a second compilation", () => {
+	const observers = observeVisibility();
+	const panel = document.createElement("div");
+	panel.hidden = true;
+	const el = new TpTikz();
+	el.value = "A drawing";
+	panel.append(el);
+	document.body.append(panel);
+	expect(el.querySelector("iframe")).toBeNull();
+	el.eager = true;
+	const current = frame(el);
+	expect(observers[0]?.disconnect).toHaveBeenCalledOnce();
+	observers[0]?.show(true);
+	el.eager = false;
+	expect(frame(el)).toBe(current);
+	const immediate = new TpTikz();
+	immediate.eager = true;
+	immediate.value = "Another drawing";
+	panel.append(immediate);
+	expect(frame(immediate).srcdoc).toContain("Another drawing");
+	expect(observers).toHaveLength(1);
+});
+
+it("cancels visibility callbacks on removal and waits again after reconnection", () => {
+	const observers = observeVisibility();
+	const el = new TpTikz();
+	el.innerHTML = '<script type="tp/tikz">Inline drawing</script>';
+	document.body.append(el);
+	el.remove();
+	observers[0]?.show(true);
+	expect(el.querySelector("iframe")).toBeNull();
+	document.body.append(el);
+	observers[0]?.show(true);
+	expect(el.querySelector("iframe")).toBeNull();
+	observers[1]?.show(true);
+	expect(frame(el).srcdoc).toContain("Inline drawing");
+	el.remove();
+	document.body.append(el);
+	expect(el.querySelector("iframe")).toBeNull();
+	expect(el.hasAttribute("aria-busy")).toBe(false);
+	observers[2]?.show(true);
+	expect(frame(el).srcdoc).toContain("Inline drawing");
 });

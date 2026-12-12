@@ -1,4 +1,14 @@
 {
+  "tp-abc-music": {},
+  "tp-abc-music-viewer": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    }
+  },
   "tp-accordion": {
     "appearance": {
       "values": [
@@ -399,7 +409,18 @@
       ]
     }
   },
-  "tp-card": {},
+  "tp-card": {
+    "variant": {
+      "values": [
+        "success",
+        "danger",
+        "warning",
+        "info",
+        "neutral",
+        "brand"
+      ]
+    }
+  },
   "tp-carousel": {
     "orientation": {
       "values": [
@@ -1411,6 +1432,7 @@
       ]
     }
   },
+  "tp-logiku": {},
   "tp-lorem-ipsum": {
     "type": {
       "values": [
@@ -2951,7 +2973,23 @@
     }
   },
   "tp-stack": {},
-  "tp-sudoku": {},
+  "tp-sudoku": {
+    "level": {
+      "values": [
+        "basic",
+        "intermediate",
+        "advanced",
+        "expert"
+      ]
+    },
+    "player": {
+      "values": [
+        "user",
+        "prolog"
+      ]
+    }
+  },
+  "tp-suguru": {},
   "tp-switcher": {},
   "tp-symbol-picker": {
     "copy": {

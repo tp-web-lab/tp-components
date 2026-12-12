@@ -1,6 +1,8 @@
 /** @module components/timeline/types
  * Imports chronological data for the native timeline player.
  */
+import DOMPurify from "dompurify";
+import { renderMarkupSource } from "../../utilities/render-markup-source.js";
 import { parseCsv } from "../csv-table/csv.js";
 
 type Parts = Partial<
@@ -136,4 +138,75 @@ export function importTimeline(
 	slides.sort((a, b) => (a.point ?? 0) - (b.point ?? 0));
 	if (data.title) slides.unshift(convert(data.title));
 	return slides;
+}
+
+/** Groups definition-list fields into events, including repeated Time entries. */
+export function timelineEntries(source: Element) {
+	let fields = new Map<string, Node[]>();
+	const entries = [fields];
+	let key = "";
+	for (const child of Array.from(source.children)) {
+		if (child.localName === "dt") {
+			key = child.textContent?.trim().toLowerCase() ?? "";
+			// Native markup may combine consecutive definition lists.
+			if (key === "time" && fields.has("time")) {
+				fields = new Map<string, Node[]>();
+				entries.push(fields);
+			}
+		} else if (child.localName === "dd") {
+			const nodes = fields.get(key) ?? [];
+			nodes.push(...Array.from(child.childNodes));
+			fields.set(key, nodes);
+		}
+	}
+	return entries;
+}
+
+/** Reads authored timeline entries from an external markup document. */
+export async function renderTimelineMarkup(
+	source: string,
+	url: URL,
+	extension: string,
+): Promise<Element[]> {
+	const html = await renderMarkupSource(source, url, extension);
+	const template = document.createElement("template");
+	template.innerHTML = html;
+	// DOMPurify removes name="title" to prevent DOM clobbering. Preserve this
+	// specific layout slot without relaxing that protection for other elements.
+	for (const slot of template.content.querySelectorAll('slot[name="title"]'))
+		slot.setAttribute("name", "tp-timeline-title-slot");
+	template.innerHTML = DOMPurify.sanitize(template.innerHTML, {
+		USE_PROFILES: { html: true },
+		ADD_TAGS: [
+			"tp-timeline",
+			"tp-sidebar",
+			"tp-ref",
+			"tp-note",
+			"tp-icon",
+			"slot",
+		],
+		ADD_ATTR: ["side-width", "ref", "library"],
+		ALLOW_DATA_ATTR: false,
+	});
+	for (const slot of template.content.querySelectorAll(
+		'slot[name="tp-timeline-title-slot"]',
+	))
+		slot.setAttribute("name", "title");
+	const root =
+		template.content.querySelector("tp-timeline") ?? template.content;
+	const lists = Array.from(root.querySelectorAll("dl")).filter(
+		(list) => !list.parentElement?.closest("dl"),
+	);
+	if (!lists.length) throw Error("No timeline events");
+	for (const element of root.querySelectorAll("img[src], a[href]")) {
+		const attr = element.localName === "img" ? "src" : "href";
+		const value = element.getAttribute(attr);
+		if (!value || value.startsWith("#")) continue;
+		try {
+			element.setAttribute(attr, new URL(value, url).href);
+		} catch {
+			element.removeAttribute(attr);
+		}
+	}
+	return lists;
 }

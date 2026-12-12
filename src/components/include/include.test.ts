@@ -728,3 +728,102 @@ describe("<tp-include>", () => {
 		expect(element.querySelector("img")?.hasAttribute("onerror")).toBe(false);
 	});
 });
+
+it("resolves relative sources against the parent on initial load, reload and source changes", async () => {
+	const fetchSpy = vi
+		.fn()
+		.mockResolvedValue({ ok: true, text: async () => "<p>References</p>" });
+	vi.stubGlobal("fetch", fetchSpy);
+	const owner = document.createElement("div");
+	owner.setAttribute(
+		"data-tp-source",
+		"https://example.test/books/optique/docs/lois.html",
+	);
+	const element = new TpInclude();
+	element.eager = true;
+	element.src = "../data/lois/biblio.html";
+	owner.append(element);
+	document.body.append(owner);
+	try {
+		await element.reload();
+		await element.reload();
+		expect(fetchSpy.mock.calls.length).toBeGreaterThanOrEqual(2);
+		for (const [url] of fetchSpy.mock.calls)
+			expect(url).toBe(
+				"https://example.test/books/optique/data/lois/biblio.html",
+			);
+		element.src = "../data/lois/other.html";
+		await element.reload();
+		expect(fetchSpy.mock.lastCall?.[0]).toBe(
+			"https://example.test/books/optique/data/lois/other.html",
+		);
+		expect(element.getAttribute("data-tp-source")).toBe(
+			"https://example.test/books/optique/data/lois/other.html",
+		);
+	} finally {
+		owner.remove();
+		vi.unstubAllGlobals();
+	}
+});
+
+it("loads an eager include in a hidden panel", async () => {
+	const fetchSpy = vi
+		.fn()
+		.mockResolvedValue({
+			ok: true,
+			text: async () => "<p>Ready before opening</p>",
+		});
+	vi.stubGlobal("fetch", fetchSpy);
+	const panel = document.createElement("div");
+	panel.hidden = true;
+	const element = new TpInclude();
+	element.setAttribute("eager", "");
+	element.src = "/eager-content.html";
+	panel.append(element);
+	document.body.append(panel);
+	try {
+		expect(element.eager).toBe(true);
+		await vi.waitFor(() =>
+			expect(element.textContent).toContain("Ready before opening"),
+		);
+		expect(fetchSpy).toHaveBeenCalled();
+	} finally {
+		panel.remove();
+		vi.unstubAllGlobals();
+	}
+});
+it("reacts to eager changes and defers subsequent hidden loads after removal", async () => {
+	const fetchSpy = vi
+		.fn()
+		.mockResolvedValue({ ok: true, text: async () => "<p>Included</p>" });
+	vi.stubGlobal("fetch", fetchSpy);
+	const panel = document.createElement("div");
+	panel.hidden = true;
+	const element = new TpInclude();
+	element.src = "/first.html";
+	panel.append(element);
+	document.body.append(panel);
+	try {
+		expect(element.eager).toBe(false);
+		await element.reload();
+		expect(fetchSpy).not.toHaveBeenCalled();
+		element.eager = true;
+		expect(element.hasAttribute("eager")).toBe(true);
+		await vi.waitFor(() => expect(element.textContent).toContain("Included"));
+		const loaded = fetchSpy.mock.calls.length;
+		element.eager = false;
+		expect(element.hasAttribute("eager")).toBe(false);
+		expect(element.textContent).toContain("Included");
+		element.src = "/second.html";
+		await element.reload();
+		expect(fetchSpy).toHaveBeenCalledTimes(loaded);
+		panel.hidden = false;
+		await vi.waitFor(() =>
+			expect(fetchSpy.mock.calls.length).toBeGreaterThan(loaded),
+		);
+		expect(fetchSpy.mock.lastCall?.[0]).toMatch(/\/second.html$/);
+	} finally {
+		panel.remove();
+		vi.unstubAllGlobals();
+	}
+});

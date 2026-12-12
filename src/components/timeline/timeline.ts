@@ -33,6 +33,7 @@
  */
 // tp-docgen:dependencies:end
 
+import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../callout/callout.js";
@@ -40,6 +41,8 @@ import "../icon/icon.js";
 
 import {
 	importTimeline,
+	timelineEntries,
+	renderTimelineMarkup,
 	type TimelineSlide,
 	timelineCoordinate,
 } from "./timeline-data.js";
@@ -54,6 +57,54 @@ function plain(value?: string): string {
 	return el.content.textContent || "";
 }
 
+/** Builds native timeline items while preserving their authored content. */
+function timelineItems(source: Element): HTMLLIElement[] {
+	const entries = timelineEntries(source);
+	if (
+		entries.some(
+			(entry) =>
+				!entry
+					.get("time")
+					?.some(
+						(node) => node.textContent?.trim() || node instanceof Element,
+					) ||
+				!entry
+					.get("title")
+					?.some((node) => node.textContent?.trim() || node instanceof Element),
+		)
+	) {
+		throw new Error("Each timeline event requires Time and Title entries.");
+	}
+	return entries.map((fields) => {
+		const event = document.createElement("li");
+		const time = document.createElement("div");
+		time.className = "tp-timeline-time";
+		time.append(...(fields.get("time") ?? []));
+		const marker = document.createElement("div");
+		marker.className = "tp-timeline-marker";
+		marker.setAttribute("aria-hidden", "true");
+		const icon = document.createElement("span");
+		icon.className = "tp-timeline-icon";
+		icon.append(...(fields.get("icon") ?? []));
+		marker.append(icon);
+		const body = document.createElement("div");
+		body.className = "tp-timeline-body";
+		const title = document.createElement("div");
+		title.className = "tp-timeline-title";
+		title.append(...(fields.get("title") ?? []));
+		body.append(title);
+		if (fields.has("content")) {
+			const content = document.createElement("div");
+			content.className = "tp-timeline-content";
+			content.append(...(fields.get("content") ?? []));
+			body.append(content);
+			content.querySelector('slot[name="title"]')?.replaceWith(title);
+		}
+		event.append(time, marker, body);
+		return event;
+	});
+}
+
 /** Axis along which events are arranged. */
 export type TpTimelineOrientation = "vertical" | "horizontal";
 
@@ -64,7 +115,7 @@ export type TpTimelineOrientation = "vertical" | "horizontal";
  * @tagname tp-timeline
  * @attr {boolean} interactive - Displays definition-list entries one at a time with a date navigator.
  * @attr {string} orientation = "horizontal" - Explicit axis. The player defaults to vertical when the viewport or component is 768 px wide or narrower.
- * @attr {string} src = "" - URL of TimelineJS JSON or CSV data.
+ * @attr {string} src = "" - URL of TimelineJS JSON or CSV data, or HTML, AsciiDoc, LaTeX, Markdown or reStructuredText timeline entries.
  * @attr {string} value = "" - Inline TimelineJS JSON or CSV data.
  * @keyboard {ArrowUp / ArrowDown} Selects the previous or next date in a vertical player.
  * @keyboard {Home / End} Selects the first or last event on the date strip or the focused axis.
@@ -242,8 +293,10 @@ export class TpTimeline extends TpRenderable {
 			this.querySelector(
 				':scope > script:is([type="tp/timeline"],[type="tp/tp-timeline"],[type="application/json"])',
 			)?.textContent;
-		const list = this.querySelector<HTMLOListElement>(":scope > ol");
-		const native =
+		const list = this.querySelector<HTMLOListElement>(
+			":scope > ol:not([data-imported])",
+		);
+		let native =
 			this.interactive && !src && input == null && list?.children.length
 				? list
 				: undefined;
@@ -259,6 +312,7 @@ export class TpTimeline extends TpRenderable {
 		this.sourceKey = key;
 		this.request?.abort();
 		this.dateResize?.disconnect();
+		this.querySelector(":scope > ol[data-imported]")?.remove();
 		if (this.stage?.localName === "ol") {
 			this.stage.removeAttribute("data-stage");
 			for (const item of this.stage.children) {
@@ -297,14 +351,43 @@ export class TpTimeline extends TpRenderable {
 		const load = async () => {
 			let source = input ?? "";
 			let base = this.baseURI;
+
 			if (src) {
-				const url = new URL(src, base);
+				const url = resolveComponentSourceUrl(this, src);
 				if (!["https:", "http:"].includes(url.protocol))
 					throw Error("Invalid source URL");
 				const response = await fetch(url.href, { signal: controller.signal });
 				if (!response.ok) throw Error(`HTTP ${response.status}`);
 				source = await response.text();
+				if (controller.signal.aborted) return;
 				base = response.url || url.href;
+				const extension = url.pathname.split(".").pop()?.toLowerCase() ?? "";
+				if (
+					[
+						"html",
+						"htm",
+						"adoc",
+						"asciidoc",
+						"tex",
+						"latex",
+						"md",
+						"markdown",
+						"rst",
+						"rest",
+					].includes(extension)
+				) {
+					const lists = await renderTimelineMarkup(
+						source,
+						new URL(base),
+						extension,
+					);
+					if (controller.signal.aborted) return;
+					native = document.createElement("ol");
+					native.setAttribute("data-imported", "");
+					native.setAttribute("aria-label", "Timeline events");
+					for (const dl of lists) native.append(...timelineItems(dl));
+					panel.before(native);
+				}
 			}
 			if (controller.signal.aborted) return;
 			this.mediaBase = base;
@@ -652,45 +735,18 @@ export class TpTimeline extends TpRenderable {
 		const sources = Array.from(this.children).filter(
 			(child) => child.localName === "dl",
 		);
-		let list = this.querySelector<HTMLOListElement>(":scope > ol");
+		let list = this.querySelector<HTMLOListElement>(
+			":scope > ol:not([data-imported])",
+		);
 		for (const source of sources) {
-			let fields = new Map<string, Node[]>();
-			const entries = [fields];
-			let key = "";
-			for (const child of Array.from(source.children)) {
-				if (child.localName === "dt") {
-					key = child.textContent?.trim().toLowerCase() ?? "";
-					// Native markup may combine consecutive definition lists.
-					if (key === "time" && fields.has("time")) {
-						fields = new Map<string, Node[]>();
-						entries.push(fields);
-					}
-				} else if (child.localName === "dd") {
-					const nodes = fields.get(key) ?? [];
-					nodes.push(...Array.from(child.childNodes));
-					fields.set(key, nodes);
-				}
-			}
-			if (
-				entries.some(
-					(entry) =>
-						!entry
-							.get("time")
-							?.some(
-								(node) => node.textContent?.trim() || node instanceof Element,
-							) ||
-						!entry
-							.get("title")
-							?.some(
-								(node) => node.textContent?.trim() || node instanceof Element,
-							),
-				)
-			) {
+			let items: HTMLLIElement[];
+			try {
+				items = timelineItems(source);
+			} catch (error) {
 				const message = document.createElement("tp-callout");
 				message.setAttribute("variant", "warning");
 				message.setAttribute("data-timeline-error", "");
-				message.textContent =
-					"Each timeline event requires Time and Title entries.";
+				message.textContent = String((error as Error).message);
 				this.append(message);
 				continue;
 			}
@@ -700,34 +756,7 @@ export class TpTimeline extends TpRenderable {
 				list.setAttribute("aria-label", "Timeline events");
 				this.prepend(list);
 			}
-			for (const fields of entries) {
-				const event = document.createElement("li");
-				const time = document.createElement("div");
-				time.className = "tp-timeline-time";
-				time.append(...(fields.get("time") ?? []));
-				const marker = document.createElement("div");
-				marker.className = "tp-timeline-marker";
-				marker.setAttribute("aria-hidden", "true");
-				const icon = document.createElement("span");
-				icon.className = "tp-timeline-icon";
-				icon.append(...(fields.get("icon") ?? []));
-				marker.append(icon);
-				const body = document.createElement("div");
-				body.className = "tp-timeline-body";
-				const title = document.createElement("div");
-				title.className = "tp-timeline-title";
-				title.append(...(fields.get("title") ?? []));
-				body.append(title);
-				if (fields.has("content")) {
-					const content = document.createElement("div");
-					content.className = "tp-timeline-content";
-					content.append(...(fields.get("content") ?? []));
-					body.append(content);
-					content.querySelector('slot[name="title"]')?.replaceWith(title);
-				}
-				event.append(time, marker, body);
-				list.append(event);
-			}
+			list.append(...items);
 			source.remove();
 		}
 		this.syncPlayer();

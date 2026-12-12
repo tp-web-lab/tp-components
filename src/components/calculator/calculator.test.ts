@@ -166,3 +166,185 @@ it("toggles orientation from the header and keeps the calculation", () => {
 	game.removeAttribute("orientation");
 	expect(toggle.getAttribute("label")).toBe("Switch to vertical orientation");
 });
+
+it.each([
+	["asin(0.5)", 30, Math.PI / 6],
+	["acos(0.5)", 60, Math.PI / 3],
+	["atan(1)", 45, Math.PI / 4],
+	["asin(-1)", -90, -Math.PI / 2],
+	["acos(-1)", 180, Math.PI],
+	["atan(-1)", -45, -Math.PI / 4],
+	["asin(1)", 90, Math.PI / 2],
+	["acos(1)", 0, 0],
+] as const)(
+	"evaluates %s in both angle modes",
+	(expression, degrees, radians) => {
+		expect(calculate(expression)).toBeCloseTo(degrees, 12);
+		expect(calculate(expression, false)).toBeCloseTo(radians, 12);
+	},
+);
+it.each([
+	"asin(1.01)",
+	"asin(-1.01)",
+	"acos(1.01)",
+	"acos(-1.01)",
+	"atan()",
+	"asin(0,1)",
+])("rejects invalid inverse function input %s", (expression) => {
+	expect(() => calculate(expression)).toThrow();
+});
+it.each(["asin", "acos", "atan", "asinh", "acosh", "atanh"] as const)(
+	"provides matching Inv + %s keypad and public actions",
+	async (name) => {
+		const calculator = new TpCalculator();
+		document.body.append(calculator);
+		await vi.waitFor(() =>
+			expect(calculator.querySelectorAll("button").length).toBeGreaterThan(0),
+		);
+		const field = calculator.querySelector("tp-textfield");
+		if (!field) throw new Error("Missing expression field");
+		const key = [...calculator.querySelectorAll("tp-button")].find(
+			(button) => button.textContent === name.slice(1),
+		);
+		if (!key) throw new Error(`Missing ${name.slice(1)} button`);
+		const inv = [...calculator.querySelectorAll("tp-button")].find(
+			(button) => button.textContent === "Inv",
+		);
+		if (!inv) throw new Error("Missing Inv button");
+		expect(
+			[...calculator.querySelectorAll("tp-button")].some(
+				(button) => button.textContent === name,
+			),
+		).toBe(false);
+		const argument = name === "acosh" ? "2" : "0.5";
+		calculator.insert(argument);
+		inv.click();
+		expect(inv.querySelector("button")?.getAttribute("aria-pressed")).toBe(
+			"true",
+		);
+		key.click();
+		expect(inv.querySelector("button")?.getAttribute("aria-pressed")).toBe(
+			"false",
+		);
+		expect(field.value).toBe(`${name}(${argument})`);
+		calculator.equals();
+		expect(Number(field.value)).toBeCloseTo(calculate(`${name}(${argument})`));
+		calculator.clear();
+		calculator.insert(argument);
+		calculator.applyFunction(name);
+		expect(field.value).toBe(`${name}(${argument})`);
+		calculator.toggleAngleUnit();
+		calculator.equals();
+		expect(Number(field.value)).toBeCloseTo(
+			calculate(`${name}(${argument})`, false),
+		);
+	},
+);
+
+it.each([
+	["asinh(0)", 0],
+	["asinh(1)", Math.log(1 + Math.SQRT2)],
+	["asinh(-1)", -Math.log(1 + Math.SQRT2)],
+	["acosh(1)", 0],
+	["acosh(2)", Math.log(2 + Math.sqrt(3))],
+	["atanh(0)", 0],
+	["atanh(0.5)", Math.log(3) / 2],
+	["atanh(-0.5)", -Math.log(3) / 2],
+	["asinh(1e300)", Math.log(2) + 300 * Math.LN10],
+	["acosh(1e300)", Math.log(2) + 300 * Math.LN10],
+] as const)(
+	"evaluates %s independently of the angle mode",
+	(expression, expected) => {
+		expect(calculate(expression)).toBeCloseTo(expected, 12);
+		expect(calculate(expression, false)).toBe(calculate(expression, true));
+	},
+);
+it.each([
+	"acosh(0.999)",
+	"acosh(-1)",
+	"atanh(-1)",
+	"atanh(1)",
+	"atanh(2)",
+	"asinh()",
+	"acosh(1,2)",
+	"atanh()",
+])("rejects invalid inverse hyperbolic input %s", (expression) => {
+	expect(() => calculate(expression)).toThrow();
+});
+
+it("uses Inv once and allows cancellation without changing the expression", () => {
+	const calculator = new TpCalculator();
+	document.body.append(calculator);
+	const field = calculator.querySelector("tp-textfield");
+	if (!field) throw new Error("Missing expression field");
+	calculator.insert("0.5");
+	calculator.toggleInverse();
+	expect(field.value).toBe("0.5");
+	calculator.applyFunction("sin");
+	expect(field.value).toBe("asin(0.5)");
+	calculator.applyFunction("sin");
+	expect(field.value).toBe("sin(asin(0.5))");
+	calculator.toggleInverse();
+	calculator.toggleInverse();
+	calculator.applyFunction("cos");
+	expect(field.value).toBe("cos(sin(asin(0.5)))");
+	calculator.toggleInverse();
+	calculator.clear();
+	calculator.insert("0.5");
+	calculator.applyFunction("tan");
+	expect(field.value).toBe("tan(0.5)");
+});
+it("keeps Inv armed while editing an argument and applies it to the selection", () => {
+	const calculator = new TpCalculator();
+	document.body.append(calculator);
+	const field = calculator.querySelector("tp-textfield");
+	const input = field?.querySelector("input");
+	if (!field || !input) throw new Error("Missing expression input");
+	calculator.toggleInverse();
+	calculator.insert("2+0.5");
+	input.setSelectionRange(2, 5);
+	field.dispatchEvent(new Event("keyup"));
+	calculator.applyFunction("sinh");
+	expect(field.value).toBe("2+asinh(0.5)");
+	expect(document.activeElement).toBe(input);
+});
+
+it.each([
+	["ceil", 2.3, 3],
+	["ceil", -2.3, -2],
+	["floor", 2.3, 2],
+	["floor", -2.3, -3],
+	["round", 2.5, 3],
+	["round", -2.5, -2],
+] as const)(
+	"supports %s(%s) through expressions, the keypad and the API",
+	async (name, value, expected) => {
+		expect(calculate(`${name}(${value})`)).toBe(expected);
+		expect(calculate(`${name}(${value})`, false)).toBe(expected);
+		const calculator = new TpCalculator();
+		document.body.append(calculator);
+		await vi.waitFor(() =>
+			expect(calculator.querySelectorAll("button").length).toBeGreaterThan(0),
+		);
+		const field = calculator.querySelector("tp-textfield");
+		const key = [...calculator.querySelectorAll("tp-button")].find(
+			(button) => button.textContent === name,
+		);
+		if (!field || !key) throw new Error("Missing calculator controls");
+		calculator.insert(String(value));
+		key.click();
+		calculator.equals();
+		expect(Number(field.value)).toBe(expected);
+		calculator.clear();
+		calculator.insert(String(value));
+		calculator.applyFunction(name);
+		calculator.equals();
+		expect(Number(field.value)).toBe(expected);
+	},
+);
+it.each(["ceil()", "floor(1,2)", "round()"])(
+	"rejects incorrect rounding arguments in %s",
+	(expression) => {
+		expect(() => calculate(expression)).toThrow();
+	},
+);

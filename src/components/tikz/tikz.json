@@ -11,6 +11,15 @@
   ],
   "attributes": [
     {
+      "name": "eager",
+      "description": "Loads and compiles immediately instead of waiting until the drawing enters the viewport.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "label",
       "description": "Accessible title for the drawing frame.",
       "reflected": true,

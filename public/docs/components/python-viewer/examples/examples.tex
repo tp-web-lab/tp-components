@@ -21,6 +21,30 @@ document.body.append(example);
 |
 \end{document}
 
+% !tp-example Automatic NumPy loading
+\documentclass{article}
+\begin{document}
+The external Python file imports NumPy directly. No package list or manual loading code is needed.
+
+
+The initial output is mean 5, total 20 and maximum 8. Open the source editor, change samples to [10, 20, 30], then press \wcKbd*{Shift}+\wcKbd*{Enter} to run again.
+
+
+\wcTpPythonViewer[src={/docs/components/\_shared/single-source/numpy-statistics.py}]{}
+\end{document}
+
+% !tp-example Automatic Matplotlib loading
+\documentclass{article}
+\begin{document}
+Matplotlib and NumPy load from the Python imports. The graph is displayed by \verb|plt.show()|; no package list or manual loading code is needed.
+
+
+Open the source editor, change the final call from \verb|plot(1)| to \verb|plot(2)|, then press \wcKbd*{Shift}+\wcKbd*{Enter}. The amplitude doubles on the same vertical scale.
+
+
+\wcTpPythonViewer[src={/docs/components/\_shared/single-source/matplotlib-sine.py}]{}
+\end{document}
+
 % !tp-example src
 \documentclass{article}
 \begin{document}

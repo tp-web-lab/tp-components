@@ -30,6 +30,18 @@
       </script>
     </div>
 
+    <div role="example" label="Automatic NumPy loading" data-description="Load NumPy automatically from an external Python file. Run summarize([10, 20, 30]) to obtain mean 20, total 60 and maximum 30; change the numbers and run again.">
+      <p>The external Python file imports NumPy directly. No package list or manual loading code is needed.</p>
+      <p>The initial output is mean 5, total 20 and maximum 8. Run the prefilled command, then change its numbers and run again.</p>
+      <tp-python src="/docs/components/_shared/single-source/numpy-statistics.py" query="summarize([10, 20, 30])"></tp-python>
+    </div>
+
+    <div role="example" label="Automatic Matplotlib loading" data-description="Load Matplotlib and NumPy automatically. Run plot(2), then plot(0.5): plt.show() displays each sine wave directly in the transcript. Clear removes the graphs while retaining the plot function.">
+      <p>Matplotlib and NumPy load from the Python imports. Run <code>plot(2)</code>, then <code>plot(0.5)</code>: <code>plt.show()</code> displays each graph directly in the interpreter.</p>
+      <p>Compare the amplitudes on the same vertical scale. Clear removes the transcript and charts; you can then run <code>plot(1)</code> without reloading the program.</p>
+      <tp-python src="/docs/components/_shared/single-source/matplotlib-sine.py" query="plot(2)"></tp-python>
+    </div>
+
     <div role="example" label="Persistent session" data-description="Run repeatedly to advance the counter. Clear retains its state; Reset restores the first value.">
       <tp-python query="next(counter)">
         <script type="tp/python">

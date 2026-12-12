@@ -32,6 +32,30 @@ document.body.append(example);
 |
 \end{document}
 
+% !tp-example Automatic NumPy loading
+\documentclass{article}
+\begin{document}
+The external Python file imports NumPy directly. No package list or manual loading code is needed.
+
+
+The initial output is mean 5, total 20 and maximum 8. Run the prefilled command, then change its numbers and run again.
+
+
+\wcTpPython[src={/docs/components/\_shared/single-source/numpy-statistics.py},query={summarize([10, 20, 30])}]{}
+\end{document}
+
+% !tp-example Automatic Matplotlib loading
+\documentclass{article}
+\begin{document}
+Matplotlib and NumPy load from the Python imports. Run \verb|plot(2)|, then \verb|plot(0.5)|: \verb|plt.show()| displays each graph directly in the interpreter.
+
+
+Compare the amplitudes on the same vertical scale. Clear removes the transcript and charts; you can then run \verb|plot(1)| without reloading the program.
+
+
+\wcTpPython[src={/docs/components/\_shared/single-source/matplotlib-sine.py},query={plot(2)}]{}
+\end{document}
+
 % !tp-example Persistent session
 \documentclass{article}
 \begin{document}

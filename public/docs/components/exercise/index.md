@@ -79,7 +79,11 @@ internal script
   ```
 
 external file
-: This component does not load its initial content from an external file.
+: Use `src` to load an HTML, Markdown, LaTeX, reStructuredText or AsciiDoc file. Provide the same definition list as for an inline exercise (Title, Context and Questions), optionally wrapped in `tp-exercise`. Set `open` and `timing` on the host.
+
+  ```html
+  <tp-exercise src="./exercises/reflection.md" open></tp-exercise>
+  ```
 
 Javascript API
 : ```js

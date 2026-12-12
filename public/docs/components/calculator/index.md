@@ -64,7 +64,9 @@ Javascript API
 
 Use the icon button at the top right to switch orientation without clearing the calculation or changing Deg/Rad. The button updates the `orientation` attribute, and its icon and accessible label indicate the next orientation.
 
-The calculator starts in degree mode. Use Deg/Rad to switch the angle unit for sin, cos and tan. Hyperbolic functions always use their numeric argument directly. Horizontal orientation places scientific and numeric keys side by side when space permits; vertical orientation stacks them. Narrow horizontal panels also stack automatically.
+The calculator starts in degree mode. Use Deg/Rad to switch the input angle unit for sin, cos and tan and the result unit for asin, acos and atan. For example, asin(0.5) gives 30 in degree mode or approximately 0.523599 in radian mode. Hyperbolic and inverse hyperbolic functions are independent of Deg/Rad. Horizontal orientation places scientific and numeric keys side by side when space permits; vertical orientation stacks them. Narrow horizontal panels also stack automatically.
+
+Press **Inv**, then **sin**, **cos**, **tan**, **sinh**, **cosh** or **tanh** to apply the corresponding inverse function. Inv is highlighted while armed and resets after that function; press Inv again or AC to cancel. Inverse function names remain available when typing expressions directly and through `applyFunction()`.
 
 #### Expressions and functions
 
@@ -78,10 +80,13 @@ Use parentheses and explicit multiplication (`2*pi`, not `2pi`). Powers are righ
 | eˣ, 10ⁿ, 1/x | Exponential, power of ten and reciprocal. |
 | √x, `sqrt(x)` | Square root. |
 | ʸ√x, `sqrt(x,y)` | The y-th root of x. For example, `sqrt(27,3)` is 3. |
+| ceil, floor, round | Round toward positive infinity, toward negative infinity, or to the nearest integer. round breaks ties toward positive infinity: round(-1.5) = -1. |
 | ln, log | Natural and base-ten logarithms. |
 | n!, `fact(n)` | Factorial of an integer from 0 to 170. |
 | sin, cos, tan | Trigonometric functions in the selected angle unit. |
+| asin, acos, atan | Inverse trigonometric functions returning angles in the selected unit. asin and acos require an argument between -1 and 1. |
 | sinh, cosh, tanh | Hyperbolic functions. |
+| asinh, acosh, atanh | Inverse hyperbolic functions, independent of Deg/Rad. acosh requires x ≥ 1; atanh requires -1 < x < 1. |
 | e, π | Euler's number and pi. |
 | Rand, `rand()` | A random number greater than or equal to 0 and less than 1. |
 

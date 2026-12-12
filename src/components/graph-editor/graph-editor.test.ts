@@ -1328,7 +1328,11 @@ describe("<tp-graph-editor>", () => {
 		expect(editor.querySelectorAll(".tp-graph-edge.is-selected")).toHaveLength(
 			1,
 		);
-		expect(editor.querySelector(".tp-graph-selection-area")).toBeNull();
+		expect(editor.querySelector(".tp-graph-selection-area")).not.toBeNull();
+		const image = editor.exportSvg();
+		expect(image).toContain('viewBox="0 0 200 180"');
+		expect(image).toContain('transform="translate(-40 -40)"');
+		expect(image).not.toContain("tp-graph-selection-area");
 		expect(
 			editor.querySelectorAll(
 				".tp-graph-node.is-selected > .tp-graph-selection-indicator",

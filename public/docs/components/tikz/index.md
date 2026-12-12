@@ -66,6 +66,8 @@ Javascript API
 
 ### Initial configuration
 
+- To load and compile immediately, even offscreen or inside a hidden panel, add the boolean `eager` attribute.
+
 - To provide an accessible name, set `label` to a short descriptive label.
 - To load additional TikZ libraries, set `libraries` to their comma-separated names.
 - To scale the complete drawing, set `scale` to a positive scale factor.
@@ -83,6 +85,8 @@ This component has no dedicated keyboard shortcuts.
 ### Authoring
 
 #### Configuration
+
+By default, the source file and the TikZ engine are loaded only when the drawing enters the viewport, including inside a scrolling chapter or panel. Drawings in hidden panels wait until they are shown. Once started, compilation continues even if you scroll away; returning to the drawing reuses its frame without recompiling. Changes to a source that has not yet been shown are applied when it first appears. Add `eager` to prepare a drawing immediately (for example before printing). Browsers without `IntersectionObserver` load immediately.
 
 Set `scale="1.8"` to enlarge the complete SVG, including labels, strokes and animations. The default is `1`; positive values below `1` reduce the drawing. Invalid or nonpositive values use `1`. The drawing fits within the available width. Changing `scale` resizes the existing SVG without recompiling or restarting its animation.
 

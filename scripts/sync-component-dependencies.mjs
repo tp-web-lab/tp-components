@@ -360,6 +360,14 @@ function relatedComponents(tag) {
   return [...entries].sort(([a], [b]) => a.localeCompare(b)).map(([, entry]) => entry);
 }
 
+// These converters use package APIs directly, without importing their custom elements.
+const optionalLibraryCredits = {
+  'tp-include': {
+    '@tp/tp-latex': 'LaTeX-to-HTML conversion for included .tex and .latex files.',
+    '@tp/tp-markdown': 'Markdown-to-HTML conversion for included .md and .markdown files.',
+  },
+};
+
 function docsBlock(data, tag) {
   const related = relatedComponents(tag);
   const seeAlso = related.length ? `\n\n#### See also\n\n${related.join('\n')}` : '';
@@ -379,8 +387,14 @@ function docsBlock(data, tag) {
   const optional = optionalRows.length
     ? '\n\n| Loaded on demand | Role |\n| --- | --- |\n' + optionalRows.join('\n')
     : '';
+  const optionalLibraryRows = Object.entries(optionalLibraryCredits[tag] ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([key, summary]) =>
+    `| [\`${key}\`](${credits[key][1]}) | ${summary.replaceAll('|', '\\|')} |`
+  );
+  const optionalLibraries = optionalLibraryRows.length
+    ? '\n\n| Library loaded on demand | Role |\n| --- | --- |\n' + optionalLibraryRows.join('\n')
+    : '';
   const internalDependencies = componentEntries.length === 0 ? (optional ? 'No eager internal dependency.' : noComponents) : docsList(componentEntries);
-  return `${docsStart}\n## Dependencies\n\nAll tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.\n\n### Internal\n\n${internalDependencies}${optional}${seeAlso}\n\n### External\n\n${docsList(creditEntries) || noCredits}\n${docsEnd}`;
+  return `${docsStart}\n## Dependencies\n\nAll tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.\n\n### Internal\n\n${internalDependencies}${optional}${seeAlso}\n\n### External\n\n${docsList(creditEntries) || noCredits}${optionalLibraries}\n${docsEnd}`;
 }
 
 for (const doc of walk(docsRoot).filter((path) => path.endsWith('/index.md'))) {
