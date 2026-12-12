@@ -100,10 +100,13 @@ import {
 
 import "../button/button.js";
 import "../icon/icon.js";
-import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpAccordion } from "../accordion/accordion.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import {
+	DocumentSearch,
+	indexedHeading,
+} from "../markup-multi-pages/document-search.js";
 import { observeCurrentSidebarPage } from "../markup-multi-pages/sidebar-current.js";
-import { DocumentSearch, indexedHeading } from "../markup-multi-pages/document-search.js";
 import sidebarToolsStyle from "../markup-multi-pages/sidebar-tools.css?inline";
 import {
 	appendSidebarTools,
@@ -287,8 +290,11 @@ export class TpMarkupMultiPages extends TpRenderable {
 		const search = this.querySelector<HTMLElement>('[data-action="search"]');
 		if (search) {
 			this.documentSearch = new DocumentSearch(
-				this, search, () => this.repositoryBasePath,
-				() => this.pageLinks.filter(page => this.isRepositoryHref(page.href)), href => this.goTo(href),
+				this,
+				search,
+				() => this.repositoryBasePath,
+				() => this.pageLinks.filter((page) => this.isRepositoryHref(page.href)),
+				(href) => this.goTo(href),
 			);
 		}
 		updateMultiPagesToolbar(this);
@@ -317,7 +323,9 @@ export class TpMarkupMultiPages extends TpRenderable {
 	}
 
 	protected attributeChangedCallback(name: string): void {
-		if (!this.isConnected) return;
+		// Upgrade delivers initial attributes before connectedCallback creates the shell.
+		// Let that callback initialize once, after the sidebar can supply book counters.
+		if (!this.isConnected || !this.shellRendered) return;
 
 		if (name === "toolbar") {
 			updateMultiPagesToolbar(this);
@@ -908,14 +916,26 @@ export class TpMarkupMultiPages extends TpRenderable {
 	}
 
 	/** Applies the same publication counters to global references and the visible page. */
-	public async numberGlobalListPage(href: string, root: ParentNode): Promise<void> {
+	public async numberGlobalListPage(
+		href: string,
+		root: ParentNode,
+	): Promise<void> {
 		const apply = await this.bookNumbering.forPage(href);
 		apply?.(root);
 	}
 
-	private async prepareBookPage(href: string, source: string): Promise<HTMLElement> {
+	private async prepareBookPage(
+		href: string,
+		source: string,
+	): Promise<HTMLElement> {
 		const viewer = this.createMarkupViewer(href, source);
-		return this.prepareHtmlViewer(await this.bookNumbering.prepare(viewer, href, this.detectLanguage(href) === "html"));
+		return this.prepareHtmlViewer(
+			await this.bookNumbering.prepare(
+				viewer,
+				href,
+				this.detectLanguage(href) === "html",
+			),
+		);
 	}
 
 	/** Define HTML components while detached so their raw authoring content never flashes. */
@@ -1770,12 +1790,18 @@ export class TpMarkupMultiPages extends TpRenderable {
 			this.contentElement?.querySelector<HTMLElement>(
 				`#${this.escapeCssIdentifier(id)}`,
 			);
-		const section = target?.closest("tp-accordion[data-document-sections] > dl > :is(dt,dd)");
+		const section = target?.closest(
+			"tp-accordion[data-document-sections] > dl > :is(dt,dd)",
+		);
 		if (section) {
-			const header = section.matches("dt") ? section : section.previousElementSibling;
+			const header = section.matches("dt")
+				? section
+				: section.previousElementSibling;
 			const accordion = section.closest<TpAccordion>("tp-accordion");
 			if (header && accordion && target) {
-				const headers = Array.from(accordion.querySelectorAll(":scope > dl > dt"));
+				const headers = Array.from(
+					accordion.querySelectorAll(":scope > dl > dt"),
+				);
 				accordion.open(headers.indexOf(header));
 				// The index link can disappear when its panel closes. Scroll the
 				// reading pane once the destination panel has taken its place.
@@ -1783,9 +1809,13 @@ export class TpMarkupMultiPages extends TpRenderable {
 				target.setAttribute("tabindex", "-1");
 				target.focus({ preventScroll: true });
 				requestAnimationFrame(() => {
-					if (!pane || !target.isConnected || !target.getClientRects().length) return;
+					if (!pane || !target.isConnected || !target.getClientRects().length)
+						return;
 					pane.scrollTo({
-						top: pane.scrollTop + target.getBoundingClientRect().top - pane.getBoundingClientRect().top,
+						top:
+							pane.scrollTop +
+							target.getBoundingClientRect().top -
+							pane.getBoundingClientRect().top,
 						behavior: "instant",
 					});
 				});
@@ -1944,7 +1974,6 @@ export class TpMarkupMultiPages extends TpRenderable {
 	public nextSidebarSearchResult(): void {
 		this.sidebarTools?.nextResult();
 	}
-
 
 	/** Scrolls the current page to its beginning. */
 	public scrollToTop(): void {
