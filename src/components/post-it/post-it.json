@@ -114,6 +114,11 @@
       "description": "Width of the contextual help drawer."
     },
     {
+      "name": "--tp-post-it-inline-offset",
+      "default": "0px",
+      "description": "Horizontal displacement of the open note from its inline pin to keep the paper within the viewport."
+    },
+    {
       "name": "--tp-post-it-padding",
       "default": "0.75rem",
       "description": "Inner spacing around the paper content; lite mode removes this padding."

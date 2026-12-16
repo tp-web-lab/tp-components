@@ -1,4 +1,4 @@
-import { TextSelection } from "prosemirror-state";
+import { NodeSelection, TextSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { describe, expect, it, vi } from "vitest";
 import { required } from "../../test-helpers/required.js";
@@ -205,6 +205,285 @@ async function submitMediaAttributeDialog(
 
 describe("<tp-prose-editor>", () => {
 	setupProseEditorTests();
+
+	it("edits a selected icon in place without losing the label", async () => {
+		document.body.innerHTML = "<tp-prose-editor></tp-prose-editor>";
+		const editor = getEditor();
+		editor.setHTML(
+			'<p><tp-icon name="logo-tp" size="2.6em"></tp-icon> TP Web Ecosystem</p>',
+		);
+		await flush();
+		const view = (editor as unknown as { editorView: EditorView }).editorView;
+		view.dispatch(
+			view.state.tr.setSelection(NodeSelection.create(view.state.doc, 1)),
+		);
+		required(
+			editor.querySelector<HTMLElement>('[data-command="icon-picker"]'),
+		).click();
+		const size = required(
+			editor.querySelector<HTMLInputElement>(
+				'[data-tp-icon-picker-option="size"]',
+			),
+		);
+		expect(size.value).toBe("2.6em");
+		size.value = "3em";
+		required(editor.querySelector<HTMLElement>("[data-apply-icon]")).click();
+		expect(editor.getHTML()).toContain(
+			'<tp-icon name="logo-tp" size="3em"></tp-icon> TP Web Ecosystem',
+		);
+	});
+
+	it("recreates an empty header line with an inline icon and editable text", async () => {
+		document.body.innerHTML = "<tp-prose-editor></tp-prose-editor>";
+		const editor = getEditor();
+		editor.setHTML(
+			'<article><header><tp-cluster class="intro-kicker"><p><tp-icon name="star"></tp-icon> Old</p></tp-cluster></header></article>',
+		);
+		await flush();
+		const view = (editor as unknown as { editorView: EditorView }).editorView;
+		const line = required(view.dom.querySelector(".intro-kicker p"));
+		const start = view.posAtDOM(line, 0);
+		selectRange(editor, start, view.posAtDOM(line, line.childNodes.length));
+		view.dispatch(view.state.tr.deleteSelection());
+		required(editor.querySelector("tp-icon-picker")).dispatchEvent(
+			new CustomEvent("tp-icon-picker-select", {
+				detail: { value: '<tp-icon name="logo-tp"></tp-icon>' },
+			}),
+		);
+		view.dispatch(view.state.tr.insertText(" TP Web Ecosystem"));
+		await flush();
+		expect(editor.getHTML()).toContain(
+			'<tp-cluster class="intro-kicker"><p><tp-icon name="logo-tp"></tp-icon> TP Web Ecosystem</p></tp-cluster>',
+		);
+	});
+
+	it("builds the introduction from a blank paragraph and edits its button without following a link", async () => {
+		vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+			const name = String(input).includes("/cluster/") ? "cluster" : "button";
+			return Response.json({
+				tagname: `tp-${name}`,
+				attributes: name === "button" ? [{ name: "href", type: "string" }] : [],
+			});
+		});
+		document.body.innerHTML = "<tp-prose-editor></tp-prose-editor>";
+		await flush();
+		const editor = getEditor();
+		const view = (editor as unknown as { editorView: EditorView }).editorView;
+		const dialog = () =>
+			required(editor.querySelector<HTMLDialogElement>("dialog[open]"));
+		function field(name: string) {
+			return required(
+				dialog().querySelector<HTMLInputElement | HTMLSelectElement>(
+					`[name="${name}"]`,
+				),
+			);
+		}
+		function close(action: string) {
+			const element = dialog();
+			element.returnValue = action;
+			element.dispatchEvent(new Event("close"));
+		}
+		for (const [tag, classes] of [
+			["article", "tp-intro"],
+			["section", "intro-hero"],
+			["header", ""],
+		] as const) {
+			selectMenuCommand(editor, "layout");
+			field("tag").value = tag;
+			field("classes").value = classes;
+			close("apply");
+		}
+		const setting = (selector: string) =>
+			required(
+				dialog().querySelector<HTMLElement & { value: string }>(selector),
+			);
+		async function configure(tag?: string) {
+			const item = required(
+				editor.querySelector(
+					tag ? `[data-insert-component="${tag}"]` : "[data-edit-component]",
+				),
+			);
+			item.dispatchEvent(
+				new CustomEvent("tp-menu-item-select", {
+					bubbles: true,
+					detail: { item },
+				}),
+			);
+			expect(
+				dialog()
+					.querySelector('footer > tp-button[value="apply"]')
+					?.hasAttribute("disabled"),
+			).toBe(true);
+			await waitFor(() =>
+				Boolean(dialog().querySelector("[data-component-content]")),
+			);
+		}
+		function change(selector: string, value: string, event = "change") {
+			const control = setting(selector);
+			control.value = value;
+			control.dispatchEvent(new Event(event));
+		}
+		async function pressFooter(action: string) {
+			const current = dialog();
+			const button = required(
+				current.querySelector<HTMLButtonElement>(
+					`footer > tp-button[value="${action}"] button`,
+				),
+			);
+			expect(button.disabled).toBe(false);
+			button.click();
+			await waitFor(() => !current.isConnected);
+		}
+		await configure("tp-cluster");
+		change('[data-component-setting="class"]', "intro-kicker");
+		await pressFooter("apply");
+		view.dispatch(view.state.tr.insertText("TP Web Ecosystem"));
+		await configure();
+		expect(setting('[data-component-setting="class"]').value).toBe(
+			"intro-kicker",
+		);
+		await pressFooter("after");
+		await configure("tp-button");
+		change("[data-component-content]", "Explore", "input");
+		const originalEditor = required(
+			dialog().querySelector("tp-component-editor"),
+		);
+		const help = required(
+			dialog().querySelector<HTMLElement>("[data-component-help]"),
+		);
+		help.click();
+		await waitFor(
+			() => !!dialog().querySelector("tp-component-doc [data-api-table]"),
+		);
+		const drawer = required(
+			dialog().querySelector("tp-drawer[data-component-doc]"),
+		);
+		expect(drawer.hasAttribute("open")).toBe(true);
+		expect(help.getAttribute("aria-expanded")).toBe("true");
+		expect(drawer.querySelector("tp-component-doc")?.tag).toBe("tp-button");
+		expect(
+			drawer
+				.querySelector('[role="tab"][aria-selected="true"]')
+				?.textContent?.trim(),
+		).toBe("Attributes");
+		expect(drawer.querySelector("[data-tp-drawer-resize]")).not.toBeNull();
+		drawer.setAttribute("width", "480px");
+		required(
+			drawer.querySelector<HTMLElement>("[data-tp-drawer-close]"),
+		).click();
+		expect(drawer.hasAttribute("open")).toBe(false);
+		expect(help.getAttribute("aria-expanded")).toBe("false");
+		help.click();
+		expect(drawer.getAttribute("width")).toBe("480px");
+		const escapeKey = new KeyboardEvent("keydown", {
+			key: "Escape",
+			bubbles: true,
+			cancelable: true,
+		});
+		drawer.dispatchEvent(escapeKey);
+		expect(escapeKey.defaultPrevented).toBe(true);
+		expect(drawer.hasAttribute("open")).toBe(false);
+		expect(help.getAttribute("aria-expanded")).toBe("false");
+		expect(dialog().querySelector("tp-component-editor")).toBe(originalEditor);
+		expect(setting("[data-component-content]").value).toBe("Explore");
+		change('[data-component-setting="href"]', "../components/");
+		await pressFooter("apply");
+		const button = required(
+			view.dom.querySelector("[data-tp-prose-editor-button]"),
+		);
+		button.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+		await waitFor(() =>
+			Boolean(dialog().querySelector("[data-component-content]")),
+		);
+		expect(setting('[data-component-setting="href"]').value).toBe(
+			"../components/",
+		);
+		expect(
+			Array.from(dialog().querySelectorAll("footer > tp-button"), (button) =>
+				button.textContent?.trim(),
+			),
+		).toEqual(["Apply", "Cancel", "Unwrap", "Paragraph after"]);
+		const unchanged = editor.getHTML();
+		change("[data-component-content]", "Discard this", "input");
+		const current = dialog();
+		required(
+			current.querySelector<HTMLButtonElement>(
+				'header > tp-icon-button[name="close"]:last-child button',
+			),
+		).click();
+		await waitFor(() => !current.isConnected);
+		expect(editor.getHTML()).toBe(unchanged);
+		await configure();
+		change("[data-component-content]", "Cancel this", "input");
+		await pressFooter("cancel");
+		expect(editor.getHTML()).toBe(unchanged);
+		await configure();
+		change("[data-component-content]", "Explore the components", "input");
+		await pressFooter("apply");
+		expect(editor.getHTML()).toContain(
+			'<article class="tp-intro"><section class="intro-hero"><header><tp-cluster class="intro-kicker"><p>TP Web Ecosystem</p></tp-cluster><tp-button variant="brand" href="../components/"',
+		);
+		expect(editor.getHTML()).toContain(
+			">Explore the components</tp-button></header>",
+		);
+		expect(view.dom.querySelector("a, button")).toBeNull();
+		const source = editor.getHTML();
+		required(
+			view.dom.querySelector("[data-tp-prose-editor-button]"),
+		).dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+		await waitFor(() =>
+			Boolean(dialog().querySelector("[data-component-content]")),
+		);
+		await pressFooter("unwrap");
+		expect(editor.getHTML()).toContain("<p>Explore the components</p>");
+		expect(editor.getHTML()).not.toContain("<tp-button");
+		editor.setHTML(source);
+		await flush();
+		required(
+			editor.querySelector<HTMLElement>('[data-html-action="render"]'),
+		).click();
+		await flush();
+		const rendered = required(
+			editor.querySelector("[data-tp-prose-editor-html-rendered]"),
+		);
+		expect(rendered.querySelector("tp-button")?.getAttribute("href")).toBe(
+			"../components/",
+		);
+		expect(editor.getHTML()).toBe(source);
+		required(
+			editor.querySelector<HTMLElement>('[data-html-action="code"]'),
+		).click();
+		expect(editor.getHTML()).not.toContain("data-tp-base-host");
+	});
+
+	it("edits headings, card prose and button labels without serializing widget controls", async () => {
+		await import("../flip-card/flip-card.js");
+		document.body.innerHTML = "<tp-prose-editor></tp-prose-editor>";
+		const editor = getEditor();
+		editor.setHTML(
+			'<article class="intro"><section><header><h1>Title</h1><tp-button href="./">More</tp-button></header><tp-flip-card><ol><li><tp-stack><p>First</p></tp-stack></li><li><p>Second</p></li></ol></tp-flip-card></section></article>',
+		);
+		await flush();
+		const surface = required(editor.querySelector(".ProseMirror"));
+		expect(
+			surface.querySelectorAll("[data-tp-prose-editor-cards] > li"),
+		).toHaveLength(2);
+		expect(surface.querySelector("tp-button, tp-flip-card, a")).toBeNull();
+		const view = (editor as unknown as { editorView: EditorView }).editorView;
+		for (const selector of [
+			"h1",
+			"[data-tp-prose-editor-button]",
+			"li tp-stack p",
+		]) {
+			const text = required(surface.querySelector(selector));
+			view.dispatch(view.state.tr.insertText("New ", view.posAtDOM(text, 0)));
+		}
+		expect(editor.getHTML()).toContain("<h1>New Title</h1>");
+		expect(editor.getHTML()).toContain("New More");
+		expect(editor.getHTML()).toContain("<ol><li><tp-stack><p>New First</p>");
+		expect(editor.getHTML()).not.toContain("tp-flip-card-scene");
+	});
+
 	it("minimizes and restores editing tools without changing the document", async () => {
 		document.body.innerHTML =
 			"<tp-prose-editor><p>Keep this text.</p></tp-prose-editor>";
@@ -805,6 +1084,11 @@ describe("<tp-prose-editor>", () => {
 		].join("");
 		await flush();
 
+		const surface = required(getEditor().querySelector(".ProseMirror"));
+		expect(surface.querySelectorAll("video[inert], audio[inert]")).toHaveLength(
+			2,
+		);
+		expect(surface.querySelector("[autoplay]")).toBeNull();
 		expect(getEditor().getHTML()).toBe(
 			'<figure><img src="/media/demo.png" alt="Demo image" title="Image" width="320" height="240"><figcaption>Demo image</figcaption></figure><figure><video src="/media/demo.mp4" autoplay="" controls="" poster="/media/poster.jpg" title="Demo" width="640" height="360"></video><figcaption>Video caption</figcaption></figure><figure><audio src="/media/demo.mp3" autoplay="" controls="" title="Audio"></audio><figcaption>Audio caption</figcaption></figure>',
 		);
@@ -1271,6 +1555,52 @@ describe("<tp-prose-editor>", () => {
 		expect(getEditor().getHTML()).toContain(
 			'<h1 id="loaded-markdown" tabindex="-1">Loaded Markdown</h1>',
 		);
+	});
+
+	it("keeps relative includes and the existing preview when switching Markdown views", async () => {
+		const initial = "# Introduction\n\n::include{./examples/one.md}";
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(
+				async (url: string) =>
+					new Response(
+						String(url).endsWith("/doc/example.md")
+							? initial
+							: String(url).endsWith("/doc/examples/one.md")
+								? "First example"
+								: "Wrong directory",
+					),
+			),
+		);
+		document.body.innerHTML =
+			'<tp-prose-editor src="/doc/example.md"></tp-prose-editor>';
+		const editor = getEditor();
+		await waitFor(() => editor.getHTML().includes("First example"));
+		const preview = required(
+			editor.querySelector<HTMLElement>(
+				"[data-tp-prose-editor-markdown-preview]",
+			),
+		);
+		expect(preview.dataset.tpSource).toBe(
+			"http://localhost:3000/doc/example.md",
+		);
+		const heading = required(preview.querySelector("h1"));
+		heading.dataset.active = "true";
+		required(
+			editor.querySelector<HTMLElement>('[data-markdown-view="both"]'),
+		).click();
+		expect(preview.querySelector("h1")).toBe(heading);
+		const source = required(
+			editor.querySelector<HTMLElement & { setValue(value: string): void }>(
+				"[data-tp-prose-editor-markdown-source]",
+			),
+		);
+		source.setValue(initial.replace("Introduction", "Edited"));
+		source.dispatchEvent(
+			new CustomEvent("tp-code-editor-input", { bubbles: true }),
+		);
+		await waitFor(() => preview.querySelector("h1")?.textContent === "Edited");
+		expect(preview.textContent).toContain("First example");
 	});
 
 	it("préserve les extensions Markdown depuis src dans le rendu ProseMirror", async () => {

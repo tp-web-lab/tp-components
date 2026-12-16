@@ -29,8 +29,8 @@ import {
 	globalListHostSelector,
 } from "../../utilities/global-listof.js";
 import {
+	listEntryLabel,
 	noteNumbers,
-	referenceLabel,
 	referenceScope,
 } from "../../utilities/references.js";
 import { TpRenderable } from "../base/base.js";
@@ -227,10 +227,6 @@ export class TpGlobalListof extends TpRenderable {
 						(target.getAttribute("index") || "default") !== index
 					)
 						continue;
-					const equationNumber =
-						target.localName === "tp-equanum"
-							? target.getAttribute("number")?.trim()
-							: "";
 					const statementType = target.getAttribute("type") || "theorem";
 					const statementNumber = statementNumbers.get(target) || "";
 					const statementName =
@@ -245,8 +241,7 @@ export class TpGlobalListof extends TpRenderable {
 							: "";
 					const label =
 						statementLabel ||
-						(equationNumber ? `Equation (${equationNumber})` : "") ||
-						referenceLabel(target) ||
+						listEntryLabel(target, this) ||
 						(target.localName === "tp-toc" ? "Contents" : "") ||
 						(target.matches("h1,h2,h3,h4,h5,h6")
 							? target.textContent?.trim()

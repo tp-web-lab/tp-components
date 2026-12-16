@@ -48,6 +48,10 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
  * @summary LaTeX.js conversion and patched TikZJax assets.
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit highlight.js https://highlightjs.org/
  * @summary Source-code syntax highlighting.
  */
@@ -79,6 +83,8 @@ import style from "./latex.css?inline";
  *
  * @summary Renders LaTeX documents, mathematical formulas and TikZ drawings.
  * @tagname tp-latex
+ * @accessibility Exposes the busy state while processing the LaTeX source.
+ * @accessibilityresponsibility Use structured headings and provide text alternatives for figures and diagrams.
  * @cssprop [--tp-latex-listing-tab-size=2] Width of a tab character in a LaTeX code listing, measured in spaces.
  * @attr {string} src = "" - URL of a LaTeX document; takes precedence over value and inline source.
  * @attr {string} value = "" - LaTeX source; takes precedence over inline source when present.

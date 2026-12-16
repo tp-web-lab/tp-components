@@ -12,12 +12,12 @@
   "attributes": [
     {
       "name": "level",
-      "description": "Initial puzzle creation level. Defaults to basic.",
+      "description": "Initial difficulty for puzzle generation. Accepts basic, intermediate, advanced or expert.",
       "reflected": false,
       "static": false,
       "inherited": false,
       "type": "string",
-      "default": "\"\""
+      "default": "\"basic\""
     },
     {
       "name": "playback-disabled",
@@ -30,12 +30,12 @@
     },
     {
       "name": "player",
-      "description": "User or prolog. Defaults to user.",
+      "description": "Select user for manual play or prolog for automated solving.",
       "reflected": false,
       "static": false,
       "inherited": false,
       "type": "string",
-      "default": "\"\""
+      "default": "\"user\""
     },
     {
       "name": "player-disabled",
@@ -183,8 +183,8 @@
     {
       "name": "tp-yakazu-playback-frame",
       "emitted": true,
-      "description": "- Fires after displaying a Prolog frame. The solved frame includes the technique for each deduction in order.",
-      "detail": "- { solved: boolean, techniques: string[] }"
+      "description": "Fires after each Prolog playback frame. Only the final solved frame sets solved to true and lists the deduction techniques in order. Other frames report an empty list.",
+      "detail": "{ solved: boolean; techniques: string[] }"
     }
   ],
   "cssproperties": [

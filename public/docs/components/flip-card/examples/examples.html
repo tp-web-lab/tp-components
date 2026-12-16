@@ -78,5 +78,15 @@
       <tp-flip-card button-position="none" style="--tp-flip-card-padding: 0" aria-label="King of hearts"><dl><dt>recto</dt><dd><tp-icon src="/src/components/card/cards/hearts/hk.svg" size="100%" style="display: block" role="img" aria-label="King of hearts"></tp-icon></dd><dt>verso</dt><dd><tp-center intrinsic="" style="height: 100%; justify-content: center"><tp-icon name="logo-tp" size="10em" role="img" aria-label="tp-components logo"></tp-icon></tp-center></dd></dl></tp-flip-card>
       </tp-cluster>
     </div>
+
+    <div role="example" label="Question, hint and answer" data-description="Move the slider to 2 for a hint or directly to 3 for the answer. Return to 1 to see the question again.">
+      <tp-flip-card>
+        <ol>
+          <li>What is the speed of light in a vacuum?</li>
+          <li>Hint. Light travels about 300 km in one millisecond.</li>
+          <li>299,792,458 m/s</li>
+        </ol>
+      </tp-flip-card>
+    </div>
   </template>
 </tp-html-viewer>

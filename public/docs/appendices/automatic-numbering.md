@@ -77,10 +77,10 @@ This HTML fragment applies the rules from the table to a heading, a captioned fi
   <img src="reflection.svg" alt="Incident and reflected rays">
   <figcaption>Reflection in a plane mirror</figcaption>
 </figure>
-<p>Compare figure <a href="#mirror" data-numbering-ref="mirror"></a>.</p>
+<p>Compare <a href="#mirror" data-numbering-ref="mirror"></a>.</p>
 ```
 
-The TP reader displays **5 Reflection**, **Figure 5.1. Reflection in a plane mirror**, and a link numbered **5.1**. Give a link meaningful text when possible, for example `<a href="#mirror" data-numbering-ref="mirror">figure</a>`.
+The TP reader displays **5 Reflection**, **Figure 5.1. Reflection in a plane mirror**, and a link labelled **Figure 5.1**. Leave the link empty to derive both the label and number from the target’s numbering rule; changing `label` to `Fig.` also changes the link to **Fig. 5.1**. Authored link text is preserved and receives only the computed number.
 
 The [markup converter](../components/markup-converter/index.md) preserves the rules separately from the visible labels in its HTML pivot. On conversion back to a markup language it removes generated numbers and writes the rules into the target source. Exported standalone HTML also includes the resolved labels and a script that recalculates them after DOM edits. A browser displaying a hand-written HTML template alone needs a TP reader or the numbering engine to apply it.
 
@@ -162,7 +162,7 @@ Use lower-case series names beginning with a letter. Digits and hyphens are allo
 
 ## References and lists
 
-Keep the target’s ID stable when changing its position. For a figure, table, listing or custom captioned object on the same page, give the link both an `href` and a `data-numbering-ref` containing the target ID without the hash. The link text then receives the computed number, including its scope and prefix.
+Keep the target’s ID stable when changing its position. For a figure, table, listing or custom captioned object on the same page, give the link both an `href` and a `data-numbering-ref` containing the target ID without the hash. An empty link receives the complete configured label and number, including its scope and prefix: for example, `<a href="#timeline" data-numbering-ref="timeline"></a>` displays **Figure web 1.1** when the target’s rule has `label: "Figure"` and `prefix: "web "`. No `data-series` attribute is needed on the link. If the link already contains text, that text is preserved and only the number is appended.
 
 For equation previews and bibliography entries, use the reference components. The following rules and targets give an equation **(5.1)** in chapter 5 and a bibliography citation **[H1]**:
 

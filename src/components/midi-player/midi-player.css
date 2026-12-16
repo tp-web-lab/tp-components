@@ -1,0 +1,30 @@
+tp-midi-player { display: block; min-width: 0; color: var(--tp-text-body, inherit); }
+tp-midi-player .tp-midi-transport {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: .4em .6em;
+  border-radius: 2em;
+  background: var(--tp-neutral-fill-soft);
+  font-variant-numeric: tabular-nums;
+}
+tp-midi-player .tp-midi-transport > tp-numberfield[range] {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+tp-midi-player .tp-midi-transport [data-tp-numberfield-control] {
+  inline-size: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  background: transparent;
+}
+/* The playback clock already displays the current and total times. */
+tp-midi-player .tp-midi-transport tp-numberfield[range] :is([data-tp-numberfield-suffix], [data-tp-numberfield-bounds]) {
+  display: none;
+}
+tp-midi-player .tp-midi-transport > span { white-space: nowrap; font-size: .85em; }
+tp-midi-player .tp-midi-settings { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-block-start: .75rem; }
+tp-midi-player .tp-midi-settings > * { flex: 1 1 9rem; min-width: 0; }
+tp-midi-player .tp-midi-settings label { display: grid; gap: .25rem; }
+tp-midi-player select { font: inherit; color: inherit; background: var(--tp-paper-color); padding: .35em; border: 1px solid var(--tp-neutral-stroke-mid); border-radius: var(--tp-border-radius-m); }
+tp-midi-player[lite] .tp-midi-settings { display: none; }

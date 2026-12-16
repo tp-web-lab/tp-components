@@ -30,7 +30,10 @@ for (const directory of readdirSync(componentsRoot)) {
   const docsPath = join(docsRoot, directory, 'index.md');
   if (!existsSync(sourcePath) || !existsSync(manifestPath)) continue;
   let manifest;
-  try { manifest = JSON.parse(readFileSync(manifestPath, 'utf8')); } catch { continue; }
+  try { manifest = JSON.parse(readFileSync(manifestPath, 'utf8')); } catch (error) {
+    problems.push(`${manifestPath}: ${error.message}`);
+    continue;
+  }
   if (typeof manifest.tagname !== 'string' || !manifest.tagname.startsWith('tp-')) continue;
   const source = readFileSync(sourcePath, 'utf8');
   const sourceFile = ts.createSourceFile(sourcePath, source, ts.ScriptTarget.Latest, true);
@@ -104,6 +107,20 @@ for (const directory of readdirSync(componentsRoot)) {
     continue;
   }
   const docs = readFileSync(docsPath, 'utf8');
+  // TpComponentViewer.loadApi resolves tp-NAME to NAME/NAME.json. Its API
+  // tables use the manifest entries validated against the source above.
+  const section = docs.split(/^## Component viewer\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+  const viewer = section.replace(/<!--[\s\S]*?-->/g, '').match(/^\s*<tp-component-viewer\s+([^>]*)>/m)?.[1] ?? '';
+  const tag = viewer.match(/(?:^|\s)tag=["']([^"']+)["']/)?.[1];
+  if (tag !== manifest.tagname || tag !== `tp-${directory}` || !Array.isArray(manifest.attributes)) {
+    problems.push(`${docsPath}: Component viewer must load the API manifest for tp-${directory}`);
+  }
+  const override = viewer.match(/(?:^|\s)api-src=["']([^"']+)["']/)?.[1];
+  if (override && !override.endsWith(`/${directory}/${directory}.json`)) {
+    problems.push(`${docsPath}: unexpected API manifest override ${override}`);
+  }
+  // Some pages also publish a static Programming/API block.
+  if (!docs.includes('tp-docgen:api')) continue;
   const api = docs.match(/<!-- tp-docgen:api[^>]*-->([\s\S]*?)<!-- \/tp-docgen:api -->/)?.[1]
     ?.replaceAll('&#45;', '-').replaceAll('&lt;', '<').replaceAll('&gt;', '>') ?? '';
   for (const entries of [manifest.attributes ?? [], manifest.methods ?? [], manifest.events ?? [], manifest.cssproperties ?? []]) {

@@ -2,17 +2,40 @@
  * @module components/abc-music
  * @summary Sheet music from ABC notation with optional playback.
  */
+// tp-docgen:dependencies:start
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+/**
+ * @tp-dependency tp-numberfield
+ * @summary Numeric field with an optional native range slider.
+ */
+/**
+ * @tp-dependency tp-save-audio
+ * @summary Downloads an anchored audio as MP3, OGG or WAV.
+ */
+/**
+ * @tp-dependency tp-save-image
+ * @summary Downloads an anchored image as SVG, PNG or WebP.
+ */
+// tp-docgen:dependencies:end
+
 import "../numberfield/numberfield.js";
 import "../save-image/save-image.js";
 import "../save-audio/save-audio.js";
+import abcjs from "abcjs";
+import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
+import { isOnline, withNetworkTimeout } from "../../utilities/web-access.js";
+import { TpRenderable } from "../base/base.js";
 import type { TpSaveAudioFormat } from "../save-audio/save-audio.js";
 import type { TpSaveImageFormat } from "../save-image/save-image.js";
-import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
+import { LocalSynth, localPrograms, localWave } from "./local-synth.js";
 import { encodeWav } from "./wav.js";
-import abcjs from "abcjs";
-import { isOnline, withNetworkTimeout } from "../../utilities/web-access.js";
-import { LocalSynth, localWave, localPrograms } from "./local-synth.js";
-import { TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import style from "./abc-music.css?inline";
 
@@ -28,7 +51,9 @@ const selector =
 	'script[type="tp/abc"], script[type="tp/abc-music"], script[type="tp/tp-abc-music"]';
 
 /**
- * Displays a tune in ABC notation as scalable sheet music.
+ * The custom `<tp-abc-music>` element displays a tune in ABC notation as scalable sheet music with optional playback.
+ *
+ * @summary Displays a tune in ABC notation as scalable sheet music with optional playback.
  * @attr {string} src = "" - URL of an ABC file, taking precedence over inline sources.
  * @attr {string} value = "" - ABC notation, taking precedence over an internal script.
  * @attr {boolean} play = false - Enable user-initiated playback.
@@ -40,6 +65,9 @@ const selector =
  * @attr {string} tune-id = "" - Select a tune by its ABC X: reference. Defaults to the first tune.
  * @attr {boolean} lite = false - With play enabled, show only the score and the return-to-start and play/pause buttons.
  * @tagname tp-abc-music
+ * @accessibility Labels the playback slider and exposes elapsed and total time as text. Loading and playback messages use a status region.
+ * @accessibilityresponsibility Provide a text description of the score and lyrics for readers who cannot see the notation or hear playback.
+ * @keyboard {ArrowLeft / ArrowRight} Seek with the focused playback slider.
  * @example
  * <tp-abc-music play cursor value="X:1&#10;K:C&#10;C D E F G A B c|B A G F E D C2|&#10;w: c d e f g a b c b a g f e d c"></tp-abc-music>
  */

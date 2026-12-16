@@ -48,12 +48,12 @@
     },
     {
       "name": "size",
-      "description": "Controls the size.",
+      "description": "Size preset for the copy button and its feedback icons. Accepts xxs, xs, s, m, l, xl or xxl.",
       "reflected": true,
       "static": false,
       "inherited": false,
       "type": "string",
-      "default": "\"\""
+      "default": "\"s\""
     },
     {
       "name": "success-icon",

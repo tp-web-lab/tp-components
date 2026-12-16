@@ -45,7 +45,13 @@ import {
 	fetchLatexListingFiles,
 } from "./latex-listing-files.js";
 import {
+	normalizeContentTables,
+	resolveCsvFiles,
+	rstCsvTable,
+} from "./markup-content-table.js";
+import {
 	figureBlocks,
+	isFigureBlock,
 	nativeComplexFigure,
 	nativeImage,
 	nativeImageOptions,
@@ -143,9 +149,27 @@ export async function convertMarkup(
 	let result = htmlToMarkup(await markupToHtml(source, from, base), to);
 	for (const include of includes) {
 		const directive = markupIncludeDirective(include.path, to);
-		const placeholder =
-			to === "html" ? `<p>${include.marker}</p>` : include.marker;
-		result = result.replace(placeholder, () => directive);
+		const marker = include.marker;
+		// Keep directives on their own lines, including inside compact lists.
+		if (to === "html") {
+			result = result
+				.replace(`<p>${marker}</p>`, marker)
+				.replace(`<li>${marker}</li>`, `<li>\n${marker}\n</li>`);
+		} else if (to === "latex") {
+			result = result.replace(`\\item ${marker}`, `\\item\n${marker}\n`);
+		} else if (to === "asciidoc") {
+			result = result.replace(
+				new RegExp(`^([.]+|[*]+) ${marker}$`, "m"),
+				(_, bullet) => `${bullet} {blank}\n+\n${marker}`,
+			);
+		} else {
+			result = result.replace(
+				new RegExp(`^([ \\t]*)(\\d+[.)]|[-*+]) ${marker}$`, "m"),
+				(_, indent, bullet) =>
+					`${indent}${bullet}\n${to === "markdown" ? "" : "\n"}${indent}${" ".repeat(bullet.length + 1)}${marker}\n`,
+			);
+		}
+		result = result.replace(marker, () => directive);
 	}
 	return result;
 }
@@ -206,6 +230,8 @@ export function htmlToMarkup(
 ): string {
 	const numbered = document.createElement("template");
 	numbered.innerHTML = html;
+	if (normalizeContentTables(numbered.content, language))
+		html = numbered.innerHTML;
 	const numbering = readNumbering(numbered.content);
 	if (numbering && language === "html") {
 		for (const old of numbered.content.querySelectorAll(
@@ -331,6 +357,7 @@ export function htmlToMarkup(
 	}
 
 	if (
+		html.includes("data-tp-choice-select") ||
 		html.includes("data-tp-draft-generated") ||
 		html.includes("data-tp-equanum-generated") ||
 		html.includes("data-tp-theorem-generated") ||
@@ -346,12 +373,22 @@ export function htmlToMarkup(
 		const clean = document.createElement("template");
 		clean.innerHTML = referenceSourceHtml(html);
 		stripTheoremPresentation(clean.content);
+		for (const dropdown of clean.content.querySelectorAll(
+			"tp-dropdown[data-tp-choice-select]",
+		)) {
+			const list = dropdown.querySelector(
+				":scope > div > ul, :scope > div > ol",
+			);
+			if (list) dropdown.replaceWith(list);
+			else dropdown.remove();
+		}
+
 		for (const source of clean.content.querySelectorAll(
 			"tp-draft > [data-tp-draft-source]",
 		))
 			source.replaceWith(...source.childNodes);
 		for (const n of clean.content.querySelectorAll(
-			"tp-draft > [data-tp-draft-generated], [data-tp-equanum-generated]",
+			"tp-draft > [data-tp-draft-generated], [data-tp-equanum-generated], select[data-tp-choice-select], tp-button[data-tp-choice-select]",
 		))
 			n.remove();
 		cleanReferenceMarkup(clean.content);
@@ -434,7 +471,9 @@ export function htmlToMarkup(
 						(/[\r\n\t]/.test(a.value) &&
 							!(
 								a.name === "value" &&
-								(["tp-code-editor", "tp-math"].includes(element.localName) ||
+								(["tp-code-editor", "tp-math", "tp-csv-table"].includes(
+									element.localName,
+								) ||
 									(language === "latex" && element.localName.includes("-")))
 							)) ||
 						(["audio", "video"].includes(element.localName) &&
@@ -478,12 +517,7 @@ export function htmlToMarkup(
 					run = [];
 				};
 				for (const node of [...container.childNodes]) {
-					if (
-						node instanceof Element &&
-						/^(?:p|figure|figcaption|ul|ol|pre|blockquote|img|table)$/.test(
-							node.localName,
-						)
-					) {
+					if (isFigureBlock(node)) {
 						flush();
 						index++;
 					} else run.push(node);
@@ -557,6 +591,15 @@ export function htmlToMarkup(
 			paragraph.textContent = marker;
 			return paragraph;
 		};
+		if (target === "rst") {
+			for (const csv of template.content.querySelectorAll("tp-csv-table")) {
+				const source = rstCsvTable(csv);
+				if (!source) continue;
+				const marker = `TPMARKUPCSV${headings.size}END`;
+				headings.set(marker, source);
+				csv.replaceWith(markerParagraph(marker));
+			}
+		}
 		for (const list of template.content.querySelectorAll("ol,ul")) {
 			if (list.parentElement?.closest("[data-tp-list-label]")) continue;
 			const source = nativeList(list, language, htmlToMarkup);
@@ -836,7 +879,20 @@ export function htmlToMarkup(
 		}
 		for (const table of template.content.querySelectorAll("table")) {
 			if (table.closest("td,th")) continue;
-			const source = markupNativeTable(table, language);
+			let source = markupNativeTable(table, language);
+			if (source === undefined && table.attributes.length) {
+				const plain = table.cloneNode(true) as HTMLTableElement;
+				const metadata = table.cloneNode(false) as HTMLTableElement;
+				metadata.removeAttribute("style");
+				for (const attr of metadata.attributes)
+					plain.removeAttribute(attr.name);
+				const attrs = nativeAttributes(metadata, target);
+				source = markupNativeTable(plain, language);
+				if (!source || !attrs) continue;
+				if (target === "rst") source = attrs + source;
+				else if (target === "md") source = `${source}\n{${attrs}}`;
+				else source = source.replace(/^\[/m, () => `[${attrs},`);
+			}
 			if (source === undefined) continue;
 			const marker = `TPMARKUPTABLE${headings.size}END`;
 			headings.set(marker, source);
@@ -849,10 +905,13 @@ export function htmlToMarkup(
 				),
 			),
 		];
+		// Nested directives restart Docutils' title styles, but their starting
+		// level affects the whole document. Preserve the full heading sequence.
+		const sourceHeadings = [
+			...quotations.content.querySelectorAll("h1,h2,h3,h4,h5,h6"),
+		];
 		const nativeRstHierarchy =
-			!quotations.content.querySelector(
-				"li h1,li h2,li h3,li h4,li h5,li h6,blockquote h1,blockquote h2,blockquote h3,blockquote h4,blockquote h5,blockquote h6,figure h1,figure h2,figure h3,figure h4,figure h5,figure h6",
-			) &&
+			sourceHeadings.every((heading) => !heading.parentElement) &&
 			headingLevels.every(
 				(level, index) => level === index + (headingLevels[0] || 1),
 			);
@@ -875,18 +934,26 @@ export function htmlToMarkup(
 			const level = Number(heading.tagName.slice(1));
 			const body = nativeMarkup(target, `<p>${heading.innerHTML}</p>`).trim();
 			const id = heading.id;
-			if (id && !/^[a-zA-Z_][\w.-]*$/.test(id)) continue;
+			const simpleId = /^[a-zA-Z_][\w.-]*$/.test(id);
+			if (id && !simpleId && target !== "rst") continue;
+			// A target placed before a new section can collide with Docutils'
+			// implicit section ID. Keep such IDs on the heading itself.
+			const rstAttributes =
+				target === "rst" &&
+				(heading.attributes.length > 1 ||
+					!simpleId ||
+					(!aliases.length && id === body.toLowerCase().replace(/\s+/g, "-")));
 			const marker = `TPMARKUPHEADING${headings.size}END`;
 			const text =
 				target === "md"
 					? `${"#".repeat(level)} ${body}${id || aliases.length ? ` {${id ? `#${id}` : ""}${aliases.length ? ` aliases="${aliases.join(" ")}"` : ""}}` : ""}`
 					: target === "adoc"
 						? `${nested ? `[discrete${id ? `,id="${id}"` : ""}]\n` : id ? `[[${id}]]\n` : ""}${"=".repeat(level)} ${aliases.map((alias) => `[[${alias}]]`).join("")}${body}${level === 1 ? "\n:showtitle:" : ""}`
-						: `${[...aliases, ...(id && heading.attributes.length === 1 ? [id] : [])].map((anchor) => `.. _${anchor.startsWith("_") ? `\`${anchor}\`` : anchor}:\n`).join("")}${aliases.length || id ? "\n" : ""}${body}\n${["=", "-", "~", "^", '"', "+"][level - 1]?.repeat(Math.max(body.length, 3))}`;
+						: `${[...aliases, ...(id && !rstAttributes ? [id] : [])].map((anchor) => `.. _${anchor.startsWith("_") ? `\`${anchor}\`` : anchor}:\n`).join("")}${aliases.length || (id && !rstAttributes) ? "\n" : ""}${body}\n${["=", "-", "~", "^", '"', "+"][level - 1]?.repeat(Math.max(body.length, 3))}`;
 			const attrs = nativeAttributes(
 				heading,
 				target,
-				target === "rst" && heading.attributes.length > 1 ? [] : ["id"],
+				rstAttributes ? [] : ["id"],
 			);
 			const attributed = !attrs
 				? text
@@ -911,9 +978,7 @@ export function htmlToMarkup(
 						.join("\n"),
 			);
 		if (target === "rst" && !nativeRstHierarchy) {
-			const original = document.createElement("template");
-			original.innerHTML = html;
-			return `.. heading-levels:: ${[...original.content.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((heading) => heading.tagName.slice(1)).join(",")}\n\n${result}`;
+			return `.. heading-levels:: ${sourceHeadings.map((heading) => heading.tagName.slice(1)).join(",")}\n\n${result}`;
 		}
 		return target === "rst" && nativeRstHierarchy && (headingLevels[0] || 1) > 1
 			? `.. heading-level:: ${headingLevels[0]}\n\n${result}`
@@ -1229,5 +1294,6 @@ export async function markupToHtml(
 			resolveImageCandidates(element.getAttribute("srcset") || "", base),
 		);
 	}
+	await resolveCsvFiles(doc.body);
 	return escapeAttributeWhitespace(doc.body.innerHTML);
 }

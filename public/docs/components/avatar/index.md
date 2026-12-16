@@ -74,7 +74,7 @@ This component has no dedicated keyboard shortcuts.
 
 Set `src` for an image, `initials` for text, or `icon` and `library` for a `tp-icon`. The priority is image, initials, then icon. A failed image automatically falls back to initials or the icon (default: `user` from the `tp` library). Changing `src` retries image loading.
 
-Use `shape="circle"` (default) or `shape="square"`. The shared sizes `xxs`, `xs`, `s`, `m` (default), `l`, `xl` and `xxl` occupy 1, 1.5, 2, 3, 4, 5 and 6 rem respectively. Icons occupy approximately 83% of the avatar width and height. Images fill the shape with `object-fit: cover`; use short initials, usually one or two letters. All attributes update the display dynamically.
+Use `shape="circle"` (default) or `shape="square"`. The shared sizes `xxs`, `xs`, `s`, `m` (default), `l`, `xl` and `xxl` occupy 1, 1.5, 2, 3, 4, 5 and 6 rem respectively. Icons occupy approximately 83% of the avatar width and height. Images fill the shape with `object-fit: cover`; use short initials, usually one or two letters. For `xxs` and `xs`, prefer a photo or an icon with the name in adjacent text. Use `s` or larger for initials. Set `label` to the full name when the avatar alone identifies the person. All attributes update the display dynamically.
 
 `src` accepts an image URL, for example `src="/images/portrait.jpg"`; its default is an empty string (no image). The Attributes example restricts this setting to two reviewed local images and a deliberately missing image. These are demonstration choices, not special values understood by the component. Select “Missing image (test fallback)” to see the initials, or the icon when no initials are provided.
 

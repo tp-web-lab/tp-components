@@ -60,9 +60,11 @@ Javascript API
 - To show a button that empties a number or resets a slider to its native midpoint, add the boolean `clearable` attribute.
 - To show a button to copy the current value, add the boolean `copy-code` attribute.
 - To disable editing, clearing and form submission, add the boolean `disabled` attribute.
+- To mark each step on the slider, add the boolean `dots` attribute with `range`.
 - To display a label for the field, set `label` to the label text.
 - To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
 - To offer numeric suggestions or slider ticks, set `list` to the ID of a datalist.
+- To place the minimum and maximum on either side of the slider, add the boolean `lite` attribute alongside `range`.
 - To limit the numeric range, set `max` to the maximum permitted value.
 - To limit the numeric range, set `min` to the minimum permitted value.
 - To name the field in form data, set `name` to the field name.
@@ -100,6 +102,13 @@ Set `label` or `aria-label` for an accessible name, and optionally `label-positi
 Edits update `value` and emit `input`; committing an edit emits `change`. Clearing/resetting emits `input`, `change` and `tp-numberfield-clear`. Programmatic assignments update the display without emitting user-edit events. The public `focus()` and `clear()` methods are also available.
 
 #### Configuration
+
+Use `range lite` for a borderless slider with the minimum on the left and the maximum on the right. The type icon and current value are hidden. The slider still exposes its value to assistive technology. You can toggle `field.lite` without changing the value. In number mode, `lite` has no effect.
+
+Add `dots` to mark the selectable values from `min` to `max` at each `step`. The five dots below correspond to the five faces of a card. With `step="any"` there are no discrete steps to mark.
+
+::: tp-numberfield {range lite dots min="1" max="5" step="1" value="3" aria-label="Face"}
+:::
 
 Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically.
 

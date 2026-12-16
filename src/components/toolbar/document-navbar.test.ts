@@ -211,3 +211,35 @@ it("skips HTML fallback responses before parsing optional markup navigation", as
 		parse.mockRestore();
 	}
 });
+
+it.each(["", "navbar.htm", "navbar.html"])(
+	"requests only published HTML navbar files (%s)",
+	async (files) => {
+		const fetcher = vi.fn(
+			async (url: string) =>
+				new Response(
+					String(url).includes("/navbar.")
+						? '<ul><li><a href="info.html">Info</a></li></ul>'
+						: "<p>Page</p>",
+				),
+		);
+		vi.stubGlobal("fetch", fetcher);
+		const host = document.createElement("tp-html-multi-pages");
+		host.dataset.tpNavbarFiles = files;
+		host.setAttribute("repository", "/guide");
+		document.body.append(host);
+		await vi.waitFor(() => expect(fetcher).toHaveBeenCalled());
+		if (files)
+			await vi.waitFor(() =>
+				expect(host.querySelector("[data-document-navbar]")?.textContent).toBe(
+					"Info",
+				),
+			);
+		const paths = fetcher.mock.calls.map(
+			([url]) => new URL(String(url), document.baseURI).pathname,
+		);
+		expect(paths.filter((path) => path.includes("/navbar."))).toEqual(
+			files ? [`/guide/${files}`] : [],
+		);
+	},
+);

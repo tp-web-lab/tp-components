@@ -62,10 +62,13 @@ import "../fullscreen/fullscreen.js";
  *
  * @summary Records and replays Scheme execution with variables, call frames and object references.
  * @tagname tp-scheme-tracer
+ * @accessibility The Scheme trace controls can be focused and activated from the keyboard.
+ * @accessibilityresponsibility Explain significant execution steps in text, including relationships represented by arrows.
+ * @keyboard {Enter / Space} Activate the focused trace command.
  * @attr {string} src = "" - Scheme source URL; loaded without executing the program.
  * @attr {string} trace = "" - Complete JSON recording URL; takes precedence over src and inline source without executing Scheme.
  * @attr {string} filename = "" - Display filename override; defaults to the loaded source or trace basename, or program.scm.
- * @attr {string} query - Optional query executed after loading source; only query results are echoed.
+ * @attr {string | undefined} query = undefined - Optional query executed after loading source; only query results are echoed.
  * @attr {string} value = "" - Scheme source used when src and trace are absent.
  * @example
  * <tp-scheme-tracer src="/docs/components/scheme-tracer/examples/recursion.scm"></tp-scheme-tracer>

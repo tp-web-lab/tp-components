@@ -2,7 +2,7 @@
   <template>
     <div role="example" label="Basic usage" data-description="Hover or focus the equation reference to preview its mathematical expression and compare it with the numbered equation.">
       <div data-tp-reference-scope="">
-        <tp-equanum ref="energy" number="2.1">
+        <tp-equanum ref="energy" label="Mass–energy equivalence" number="2.1">
           <tp-math displaystyle value="E = mc^2"></tp-math>
         </tp-equanum>
         <p>See equation <tp-ref href="=energy"></tp-ref>.</p>
@@ -23,6 +23,7 @@
 
       const element2 = document.createElement("tp-equanum");
       element2.setAttribute("ref", "energy");
+      element2.setAttribute("label", "Mass–energy equivalence");
       element2.setAttribute("number", "2.1");
       element2.append(document.createTextNode("\n    "));
 

@@ -153,6 +153,8 @@ function documentExamples(
  *
  * @summary Provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews.
  * @tagname tp-markup-converter
+ * @accessibility Labels the example selector, marks conversions busy and uses a status region for feedback.
+ * @accessibilityresponsibility Name each example clearly and check that converted documents retain headings and text alternatives.
  * @cssprop [--tp-markup-converter-menu-icon-size=1.25em] Size of format and action icons.
  * @cssprop [--tp-markup-converter-title-icon-size=1.5em] Size of the converter title icon.
  * @cssprop --tp-toolbar-section-gap Spacing between controls in the toolbar section.

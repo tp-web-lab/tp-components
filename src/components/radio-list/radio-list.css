@@ -5,21 +5,27 @@ tp-radio-list {
   margin-bottom: 1em;
 }
 
+tp-radio-list > tp-dropdown[data-tp-choice-select] > div > ul,
 tp-radio-list > ul,
+tp-radio-list > tp-dropdown[data-tp-choice-select] > div > ol,
 tp-radio-list > ol {
   margin: 0.5em 0;
   padding-inline-start: 0.5em;
 }
 
+tp-radio-list > tp-dropdown[data-tp-choice-select] > div > ul,
 tp-radio-list > ul {
   list-style: none;
 }
 
+tp-radio-list > tp-dropdown[data-tp-choice-select] > div > ol,
 tp-radio-list > ol {
   counter-reset: tp-radio-list-counter;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li,
 tp-radio-list[orientation='vertical'] > ul > li,
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-radio-list[orientation='vertical'] > ol > li {
   align-items: start;
   column-gap: var(--tp-radio-list-marker-gap);
@@ -30,42 +36,53 @@ tp-radio-list[orientation='vertical'] > ol > li {
   padding: 0;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li + li,
 tp-radio-list[orientation='vertical'] > ul > li + li,
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li + li,
 tp-radio-list[orientation='vertical'] > ol > li + li {
   margin-block-start: 0.25em;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li::before,
 tp-radio-list[orientation='vertical'] > ul > li::before {
   content: '';
   text-align: end;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-radio-list[orientation='vertical'] > ol > li {
   counter-increment: tp-radio-list-counter;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li::before,
 tp-radio-list[orientation='vertical'] > ol > li::before {
   content: counter(tp-radio-list-counter) '.';
   text-align: end;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='lower-alpha'] > li::before,
 tp-radio-list[orientation='vertical'] > ol[data-tp-radio-list-counter-style='lower-alpha'] > li::before {
   content: counter(tp-radio-list-counter, lower-alpha) '.';
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='upper-alpha'] > li::before,
 tp-radio-list[orientation='vertical'] > ol[data-tp-radio-list-counter-style='upper-alpha'] > li::before {
   content: counter(tp-radio-list-counter, upper-alpha) '.';
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='lower-roman'] > li::before,
 tp-radio-list[orientation='vertical'] > ol[data-tp-radio-list-counter-style='lower-roman'] > li::before {
   content: counter(tp-radio-list-counter, lower-roman) '.';
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='upper-roman'] > li::before,
 tp-radio-list[orientation='vertical'] > ol[data-tp-radio-list-counter-style='upper-roman'] > li::before {
   content: counter(tp-radio-list-counter, upper-roman) '.';
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-radio-list-label],
 tp-radio-list[orientation='vertical'] > ul > li > label[data-tp-radio-list-label],
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-radio-list-label],
 tp-radio-list[orientation='vertical'] > ol > li > label[data-tp-radio-list-label] {
   align-items: start;
   column-gap: 0.5em;
@@ -74,7 +91,9 @@ tp-radio-list[orientation='vertical'] > ol > li > label[data-tp-radio-list-label
   grid-column: 2;
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul,
 tp-radio-list[orientation='horizontal'] > ul,
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol,
 tp-radio-list[orientation='horizontal'] > ol {
   align-items: center;
   display: flex;
@@ -82,7 +101,9 @@ tp-radio-list[orientation='horizontal'] > ol {
   gap: 1em;
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul > li,
 tp-radio-list[orientation='horizontal'] > ul > li,
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-radio-list[orientation='horizontal'] > ol > li {
   align-items: center;
   column-gap: var(--tp-radio-list-marker-gap);
@@ -93,37 +114,46 @@ tp-radio-list[orientation='horizontal'] > ol > li {
   padding: 0;
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul > li::before,
 tp-radio-list[orientation='horizontal'] > ul > li::before {
   content: '';
   text-align: end;
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-radio-list[orientation='horizontal'] > ol > li {
   counter-increment: tp-radio-list-counter;
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li::before,
 tp-radio-list[orientation='horizontal'] > ol > li::before {
   content: counter(tp-radio-list-counter) '.';
   text-align: end;
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='lower-alpha'] > li::before,
 tp-radio-list[orientation='horizontal'] > ol[data-tp-radio-list-counter-style='lower-alpha'] > li::before {
   content: counter(tp-radio-list-counter, lower-alpha) '.';
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='upper-alpha'] > li::before,
 tp-radio-list[orientation='horizontal'] > ol[data-tp-radio-list-counter-style='upper-alpha'] > li::before {
   content: counter(tp-radio-list-counter, upper-alpha) '.';
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='lower-roman'] > li::before,
 tp-radio-list[orientation='horizontal'] > ol[data-tp-radio-list-counter-style='lower-roman'] > li::before {
   content: counter(tp-radio-list-counter, lower-roman) '.';
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-radio-list-counter-style='upper-roman'] > li::before,
 tp-radio-list[orientation='horizontal'] > ol[data-tp-radio-list-counter-style='upper-roman'] > li::before {
   content: counter(tp-radio-list-counter, upper-roman) '.';
 }
 
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-radio-list-label],
 tp-radio-list[orientation='horizontal'] > ul > li > label[data-tp-radio-list-label],
+tp-radio-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-radio-list-label],
 tp-radio-list[orientation='horizontal'] > ol > li > label[data-tp-radio-list-label] {
   grid-column: 2;
 }
@@ -133,7 +163,9 @@ tp-radio-list label[data-tp-radio-list-label] {
   vertical-align: middle;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-radio-list-label] > :not(input[type='radio'][data-tp-radio-list-input]),
 tp-radio-list[orientation='vertical'] > ul > li > label[data-tp-radio-list-label] > :not(input[type='radio'][data-tp-radio-list-input]),
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-radio-list-label] > :not(input[type='radio'][data-tp-radio-list-input]),
 tp-radio-list[orientation='vertical'] > ol > li > label[data-tp-radio-list-label] > :not(input[type='radio'][data-tp-radio-list-input]) {
   grid-column: 2;
   margin-inline-start: 0;
@@ -199,8 +231,37 @@ tp-radio-list label[data-tp-radio-list-label] > p:last-child {
   margin-block-end: 0;
 }
 
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-radio-list-label] > input[type='radio'][data-tp-radio-list-input],
 tp-radio-list[orientation='vertical'] > ul > li > label[data-tp-radio-list-label] > input[type='radio'][data-tp-radio-list-input],
+tp-radio-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-radio-list-label] > input[type='radio'][data-tp-radio-list-input],
 tp-radio-list[orientation='vertical'] > ol > li > label[data-tp-radio-list-label] > input[type='radio'][data-tp-radio-list-input] {
   margin-inline-end: 0;
   margin-top: 0.2em;
+}
+
+/* Keep unordered vertical choices compact only inside the selection dropdown. */
+tp-radio-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul {
+  padding-inline-start: 0.5em;
+}
+
+tp-radio-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+
+tp-radio-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li::before {
+  content: none;
+}
+
+tp-radio-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-radio-list-label] {
+  grid-column: 1;
+}
+
+/* Keep the separator in the list without a marker, counter or radio grid. */
+tp-radio-list[orientation] :is(ul, ol) > li[role="presentation"]:has(> tp-divider:only-child) {
+  display: contents;
+  counter-increment: none;
+}
+tp-radio-list[orientation] :is(ul, ol) > li[role="presentation"]:has(> tp-divider:only-child)::before {
+  content: none;
 }

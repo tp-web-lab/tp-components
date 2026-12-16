@@ -116,7 +116,7 @@
     {
       "name": "--tp-cryptarithm-cols",
       "default": "unset",
-      "description": "Controls the cols."
+      "description": "Number of digit columns used to size equation rows and cells in fullscreen mode."
     },
     {
       "name": "--tp-cryptarithm-game-icon-size",

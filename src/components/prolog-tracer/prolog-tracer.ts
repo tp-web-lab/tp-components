@@ -67,6 +67,9 @@ import "../fullscreen/fullscreen.js";
  *
  * @summary Records and replays Prolog execution with the explored resolution tree and backtracking.
  * @tagname tp-prolog-tracer
+ * @accessibility The Prolog trace controls can be focused and activated from the keyboard.
+ * @accessibilityresponsibility Explain significant execution steps in text, including relationships represented by arrows.
+ * @keyboard {Enter / Space} Activate the focused trace command.
  * @attr {string} query = "" - Prolog goal whose resolution is recorded.
  * @attr {string} src = "" - Prolog source URL; loaded without executing the program.
  * @attr {string} trace = "" - Complete JSON recording URL; takes precedence over src and inline source without executing Prolog.

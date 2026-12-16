@@ -8,9 +8,18 @@
 | Using the component | Edit the document directly and use the toolbar to format text, insert content, undo or redo changes. |
 | :tp-icon:{name="file" size="1.25em"} Files | Opens Import and Export as submenus for AsciiDoc, HTML, LaTeX, Markdown and reStructuredText. Import inserts the rendered file at the selection; Export as saves the whole document with a chosen filename. |
 | :tp-icon:{name="format-title" size="1.25em"} Types | Inserts paragraphs, headings, quotations, code, AsciiDoc/HTML/LaTeX/Markdown/reStructuredText blocks, math, and horizontal rules. |
+| Types → Layout | Wrap selected blocks in an article, section, header, navigation, footer or details. Choose an existing container to change its element or CSS classes, unwrap its contents or add a paragraph after it. |
+| :tp-icon:{name="logo-tp" size="1.25em"} TP components | Choose a category and a component. Configure the preview in the component editor. Apply inserts the component. Cancel leaves the document unchanged. |
+| :tp-icon:{name="help" size="1.25em"} Component documentation | Open the selected component’s reference on the Attributes tab. Drag the drawer edge to resize it. Close the drawer or press <kbd>Escape</kbd> to return to the pending edits. |
+| :tp-icon:{name="close" size="1.25em"} Close / Cancel | Close the component editor without applying changes. |
+| Apply | Insert or update the configured component. |
+| Unwrap | Remove the selected wrapper and retain its contents. |
+| Paragraph after | Insert a paragraph immediately after the selected block. |
+| TP components → Edit component | Edit a selected component or choose its enclosing TP container. Double-click a button or widget to open its settings. Single-click a button to edit the label directly. |
 | :tp-icon:{name="letter-f" size="1.25em"} Format | Applies inline text, math, and link formatting. |
 | :tp-icon:{name="list-down" size="1.25em"} :tp-icon:{name="table" size="1.25em"} :tp-icon:{name="multimedia" size="1.25em"} Lists / Table / Media | Inserts and edits structured or media content. |
 | :tp-icon:{name="emoticon-happy-outline" size="1.25em"} :tp-icon:{name="shapes" size="1.25em"} :tp-icon:{name="symbol" size="1.25em"} Emoji / Icon / Symbol | Opens a compact picker and inserts the selected item inline. |
+| Select an inline icon, then open Icon | Change size, color, scale, rotation, flips or animation. Choose **Apply to selected icon** to keep the current symbol, or choose another symbol to replace it. |
 | :tp-icon:{name="undo" size="1.25em"} :tp-icon:{name="redo" size="1.25em"} Undo / Redo | Navigates the editing history. |
 | :tp-icon:{name="copy" size="1.25em"} :tp-icon:{name="cut" size="1.25em"} :tp-icon:{name="paste" size="1.25em"} :tp-icon:{name="select-all" size="1.25em"} Copy / Cut / Paste / Select all | Applies the corresponding clipboard or selection operation. |
 | :tp-icon:{name="format-clear" size="1.25em"} Clear formatting | Removes formatting from the selection. |
@@ -70,7 +79,7 @@
 | :tp-icon:{name="table-column-remove" size="2em"} Delete column | Delete column. |
 | :tp-icon:{name="table-remove" size="2em"} Delete table | Delete table. |
 | :tp-icon:{name="application-edit-outline" size="2em"} Editor | Open the editor choices. |
-| :tp-icon:{name="cellphone-screenshot" size="2em"} Rendered HTML | Rendered HTML. |
+| :tp-icon:{name="cellphone-screenshot" size="2em"} Rendered HTML | Try links, buttons and embedded components. Return to Editor to continue writing. Runtime controls are excluded from the HTML source. |
 | :tp-icon:{name="code" size="2em"} HTML code | HTML code. |
 | :tp-icon:{name="file_type_asciidoc" library="languages" size="2em"} Types → Markup block → AsciiDoc | Insert an AsciiDoc block. |
 | :tp-icon:{name="file_type_html" library="languages" size="2em"} Types → Markup block → HTML | Insert an HTML block. |

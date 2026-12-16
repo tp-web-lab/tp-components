@@ -17,3 +17,27 @@ tp-math [data-tp-math-output] svg {
   overflow: visible;
   max-inline-size: none;
 }
+/* MathJax's focus help may be inserted after tex2svgPromise, without explorer CSS. */
+tp-math mjx-container { position: relative; }
+tp-math mjx-container > mjx-help {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  transform: translateX(100%);
+  display: block;
+  inline-size: 1em;
+  block-size: 1em;
+  line-height: 1;
+  cursor: pointer;
+}
+tp-math mjx-container > mjx-help > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+tp-math mjx-help circle { cx: 9; cy: 9; r: 8; }
+tp-math mjx-help circle:first-child { fill: Canvas; }

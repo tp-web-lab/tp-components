@@ -4,6 +4,11 @@
  */
 
 import { BookNumbering } from "../../utilities/book-numbering.js";
+import { revealSection } from "../../utilities/collapsible-sections.js";
+import {
+	bindArchiveButton,
+	saveDocumentArchive,
+} from "../../utilities/document-archive.js";
 import { DocumentHistory } from "../../utilities/document-history.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
@@ -99,6 +104,10 @@ import {
  * @tp-dependency tp-tree
  * @summary Generic tree component for interactive hierarchical editing.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { followFragment } from "../../utilities/fragment-scroll.js";
@@ -113,8 +122,11 @@ import {
 import "../calculator/calculator.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpDrawer } from "../drawer/drawer.js";
+import {
+	DocumentSearch,
+	indexedHeading,
+} from "../markup-multi-pages/document-search.js";
 import { observeCurrentSidebarPage } from "../markup-multi-pages/sidebar-current.js";
-import { DocumentSearch, indexedHeading } from "../markup-multi-pages/document-search.js";
 import sidebarToolsStyle from "../markup-multi-pages/sidebar-tools.css?inline";
 import {
 	appendSidebarTools,
@@ -174,8 +186,9 @@ function wrapAsMarkdownCodeBlock(source: string): string {
  * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing sidebar.md, cover.md and the linked Markdown pages.
  * @keyboard {Mod+K} Opens the documentation search.
- * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
- * @attr {string} numbering - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
+ * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @attr {string | null} data-tp-collapsible = null - Heading selector for collapsible sections on every page. A page template overrides this default.
+ * @attr {string | null} numbering = null - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
  * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
@@ -214,6 +227,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			"toolbar",
 			"repository",
 			"numbering",
+			"data-tp-collapsible",
 			/*'theme', 'brand',*/ "label",
 			"git",
 			"menu",
@@ -263,8 +277,11 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		const search = this.querySelector<HTMLElement>('[data-action="search"]');
 		if (search) {
 			this.documentSearch = new DocumentSearch(
-				this, search, () => this.repositoryBasePath,
-				() => this.pageLinks.filter(page => this.isRepositoryHref(page.href)), href => this.goTo(href),
+				this,
+				search,
+				() => this.repositoryBasePath,
+				() => this.pageLinks.filter((page) => this.isRepositoryHref(page.href)),
+				(href) => this.goTo(href),
 			);
 		}
 		updateMultiPagesToolbar(this);
@@ -313,9 +330,11 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			return;
 		}
 
-		if (name === "numbering") {
+		if (name === "numbering" || name === "data-tp-collapsible") {
 			this.bookNumbering.reset();
 			clearGlobalListCache(this);
+			if (this.sidebarElement)
+				void this.bookNumbering.numberSidebar(this.sidebarElement);
 			if (this.currentHref) void this.navigate(this.currentHref, true);
 			return;
 		}
@@ -524,6 +543,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
         <tp-toolbar class="tp-markdown-multi-pages-toolbar" orientation="horizontal" placement="top">
           <tp-icon-button section="start" color="currentColor" data-action="home" name="home" label="Home"></tp-icon-button>
           <tp-icon-button section="start" color="currentColor" data-action="menu" name="menu" label="Menu"></tp-icon-button>
+          <tp-icon-button section="start" color="currentColor" data-action="zip"></tp-icon-button>
           <tp-icon-button section="start" color="currentColor" data-action="code" name="code" label="Code"></tp-icon-button>
           <tp-icon-button section="start" color="currentColor" data-action="calculator" name="calculator" library="components" label="Calculator"></tp-icon-button>
           <tp-source section="start" url="${escapeHtml(this.git)}"></tp-source>
@@ -585,12 +605,21 @@ export class TpMarkdownMultiPages extends TpRenderable {
 				void this.toggleMenu();
 			},
 		);
+		const archive = this.querySelector<HTMLElement>('[data-action="zip"]');
+		if (archive) bindArchiveButton(archive, this);
 		this.querySelector('[data-action="code"]')?.addEventListener(
 			"click",
 			() => {
 				void this.toggleSourceMode();
 			},
 		);
+	}
+
+	/** Saves the whole document, including chapters not yet visited, as a ZIP archive. */
+	public async saveArchive(): Promise<void> {
+		const sources = this.getGlobalListPages().map((page) => page.href);
+		sources.push(this.currentHref, this.sidebarHref, this.coverHref);
+		await saveDocumentArchive(this, { sources });
 	}
 
 	/** Shows or hides the document calculator. */
@@ -661,6 +690,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		this.wrapSidebarListWithTree(this.sidebarElement);
 		this.rewriteSidebarLinks(this.sidebarElement);
 		clearGlobalListCache(this);
+		void this.bookNumbering.numberSidebar(this.sidebarElement);
 		this.dispatchEvent(
 			new CustomEvent("tp-markdown-multi-pages-page-list-change"),
 		);
@@ -764,7 +794,10 @@ export class TpMarkdownMultiPages extends TpRenderable {
 				return;
 			}
 
-			const viewer = await this.bookNumbering.prepare(this.createMarkdownViewer(documentHref), documentHref);
+			const viewer = await this.bookNumbering.prepare(
+				this.createMarkdownViewer(documentHref),
+				documentHref,
+			);
 			if (this.navigatingHref !== documentHref) return;
 			this.currentHref = documentHref;
 			this.currentSource = source;
@@ -827,7 +860,12 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			return;
 		}
 
-		content.replaceChildren(await this.bookNumbering.prepare(this.createMarkdownViewer(this.currentHref), this.currentHref));
+		content.replaceChildren(
+			await this.bookNumbering.prepare(
+				this.createMarkdownViewer(this.currentHref),
+				this.currentHref,
+			),
+		);
 		this.annotations?.setPage(
 			new URL(this.currentHref, this.ownerDocument.baseURI).href,
 		);
@@ -835,7 +873,10 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	}
 
 	/** Applies publication numbering before indexing a page's references. */
-	public async numberGlobalListPage(href: string, root: ParentNode): Promise<void> {
+	public async numberGlobalListPage(
+		href: string,
+		root: ParentNode,
+	): Promise<void> {
 		const apply = await this.bookNumbering.forPage(href);
 		apply?.(root);
 	}
@@ -1358,6 +1399,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			this.contentElement?.querySelector<HTMLElement>(
 				`#${this.escapeCssIdentifier(id)}`,
 			);
+		revealSection(target);
 		this.stopFragmentScroll?.();
 		target?.scrollIntoView?.({ block: "start" });
 		this.stopFragmentScroll =
@@ -1451,7 +1493,6 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	public nextSidebarSearchResult(): void {
 		this.sidebarTools?.nextResult();
 	}
-
 
 	/** Scrolls the current page to its beginning. */
 	public scrollToTop(): void {

@@ -62,7 +62,7 @@ function hasTag(source, tag) {
   return new RegExp(`^\\s*\\*\\s*@${tag}\\s+`, 'm').test(classComment(source));
 }
 
-const CONTROL_PATTERN = /<(?:button|input|select|textarea|details|summary|dialog|tp-button|tp-icon-button)\b|createElement\(['"](?:button|input|select|textarea|details|summary|dialog|tp-button|tp-icon-button)['"]\)|HTML(?:Button|Input|Select|TextArea)Element/;
+const CONTROL_PATTERN = /new Tp(?:Icon)?Button\s*\(|<(?:button|input|select|textarea|details|summary|dialog|tp-button|tp-icon-button)\b|createElement\(['"](?:button|input|select|textarea|details|summary|dialog|tp-button|tp-icon-button)['"]\)|HTML(?:Button|Input|Select|TextArea)Element/;
 const POINTER_HANDLER_PATTERN = /addEventListener\(\s*['"](?:click|pointerdown|pointerup|mousedown|mouseup|dragstart|drop)['"]|\.on(?:click|pointerdown|pointerup|mousedown|mouseup|dragstart|drop)\s*=/;
 const KEYBOARD_HANDLER_PATTERN = /addEventListener\(\s*['"](?:keydown|keyup|keypress)['"]|\.on(?:keydown|keyup|keypress)\s*=|KeyboardEvent/;
 
@@ -222,6 +222,7 @@ const rows = components.map((item) => {
     item.nativeControls ? 'native or library controls' : '',
     item.aria ? 'ARIA' : '',
     item.keyboard ? 'keyboard handling' : '',
+    item.pointer ? 'pointer handling' : '',
   ].filter(Boolean).join(', ') || 'no component-owned interaction detected';
   const followUp = item.signals.length > 0 ? item.signals.join(', ') : 'browser and human validation';
   const testCoverage = !item.hasSource ? 'N/A' : item.hasTests ? 'Yes' : 'No';
@@ -278,6 +279,10 @@ ${browserAutomationFinding}- Image insertion in \`tp-prose-editor\` permits an e
 - Audio and video insertion does not establish captions, transcript, audio-description, or autoplay evidence.
 
 ### Triage queues
+
+The keyboard review flags pointer handlers without an explicit key handler or a detected control. In \`tp-typewriting\`, focusing the component and pressing the pointer both call the same function to reveal the remaining text. Test this with keyboard navigation when changing the animation.
+
+The smallest \`tp-avatar\` sizes leave little room for initials. Prefer a photo or an icon with an adjacent name at these sizes. Use size \`s\` or larger for initials.
 
 Each queue groups components where the static review still detects a specific risk pattern: missing keyboard equivalence, unmitigated motion, a removed focus outline without a visible replacement, undersized text, or missing test coverage. An empty queue means that no corresponding source-code pattern remains detected; it does not replace browser, assistive-technology, or human validation.
 

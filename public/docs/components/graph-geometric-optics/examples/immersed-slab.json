@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "title": "Glass slab in water",
+  "data": { "axisY": 240 },
+  "nodes": [
+    { "id": "source", "type": "optics-point-source", "x": 100, "y": 240, "label": "S", "data": { "rayCount": 1, "orientationAngle": 15 } },
+    { "id": "interface", "type": "optics-plane-interface", "x": 180, "y": 240, "label": "Air / water", "data": { "leftIndex": 1, "rightIndex": 1.33 } },
+    { "id": "slab", "type": "optics-medium", "x": 320, "y": 240, "label": "Glass", "data": { "width": 80, "refractiveIndex": 1.5 } }
+  ],
+  "edges": []
+}

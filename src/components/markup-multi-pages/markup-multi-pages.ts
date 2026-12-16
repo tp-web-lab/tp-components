@@ -5,7 +5,13 @@
 
 import { numberDocumentHtml } from "@tp/tp-utilities";
 import { BookNumbering } from "../../utilities/book-numbering.js";
+import { revealSection } from "../../utilities/collapsible-sections.js";
+import {
+	bindArchiveButton,
+	saveDocumentArchive,
+} from "../../utilities/document-archive.js";
 import { DocumentHistory } from "../../utilities/document-history.js";
+import { DocumentSourceDrawer } from "../../utilities/document-source-editor.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
@@ -96,6 +102,10 @@ import {
  * @tp-dependency tp-tree
  * @summary Generic tree component for interactive hierarchical editing.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import "../button/button.js";
@@ -159,28 +169,6 @@ export type TpMarkupMultiPagesLanguage =
 	| "restructuredtext"
 	| "latex";
 
-function wrapAsSourceCodeBlock(source: string, language: string): string {
-	// A literal HTML code block prevents Markdown includes inside the displayed
-	// source from being fetched and expanded by either rendering stage.
-	const literal = escapeHtml(source).replaceAll(
-		"::include",
-		"&#58;&#58;include",
-	);
-	return `<pre><code class="language-${language}">${literal}</code></pre>`;
-}
-
-function highlightRestructuredTextSource(source: string): string {
-	return escapeHtml(source)
-		.replace(
-			/^([^\n]+)\n([=~^+-]{3,})$/gm,
-			'<span class="hljs-section">$1\n$2</span>',
-		)
-		.replace(/^(\s*\.\.\s+[^\n]+)$/gm, '<span class="hljs-meta">$1</span>')
-		.replace(/(\*\*[^*\n]+\*\*)/g, '<span class="hljs-strong">$1</span>')
-		.replace(/(``[^`\n]+``)/g, '<span class="hljs-code">$1</span>')
-		.replace(/^(\s*\d+\.\s+)/gm, '<span class="hljs-bullet">$1</span>');
-}
-
 /**
  * The custom `<tp-markup-multi-pages>` element presents documents in multiple markup languages with navigation between pages.
  *
@@ -192,8 +180,9 @@ function highlightRestructuredTextSource(source: string): string {
  * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing the sidebar, cover and linked documents. The component selects the corresponding HTML, Markdown, AsciiDoc or reStructuredText files.
  * @keyboard {Mod+K} Opens the documentation search.
- * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
- * @attr {string} numbering - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
+ * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @attr {string | null} data-tp-collapsible = null - Heading selector for collapsible sections on every page. A page template overrides this default.
+ * @attr {string | null} numbering = null - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
  * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
@@ -230,6 +219,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 			"toolbar",
 			"repository",
 			"numbering",
+			"data-tp-collapsible",
 			/*'theme', 'brand',*/ "label",
 			"git",
 			"menu",
@@ -245,9 +235,11 @@ export class TpMarkupMultiPages extends TpRenderable {
 	private annotations: TpPostItEditor | null = null;
 	private calculatorDrawer: TpDrawer | null = null;
 	private currentSource = "";
+	private archiveSidebar = "";
 	private readonly bookNumbering = new BookNumbering(this);
 	private navigatingHref = "";
-	private sourceMode = false;
+	private readonly sourceDrawer = new DocumentSourceDrawer();
+	private previewToken = 0;
 	private pageLinks: TpMarkupMultiPagesPageLink[] = [];
 	private pageNavigationElement: HTMLElement | null = null;
 	private shellRendered = false;
@@ -307,6 +299,8 @@ export class TpMarkupMultiPages extends TpRenderable {
 	}
 
 	public disconnectedCallback(): void {
+		this.previewToken++;
+		this.sourceDrawer.dispose();
 		this.documentSearch?.dispose();
 		this.stopReadingHistory?.();
 		this.stopReadingHistory = null;
@@ -342,9 +336,11 @@ export class TpMarkupMultiPages extends TpRenderable {
 			return;
 		}
 
-		if (name === "numbering") {
+		if (name === "numbering" || name === "data-tp-collapsible") {
 			this.bookNumbering.reset();
 			clearGlobalListCache(this);
+			if (this.sidebarElement)
+				void this.bookNumbering.numberSidebar(this.sidebarElement);
 			if (this.currentHref) void this.navigate(this.currentHref, true);
 			return;
 		}
@@ -566,6 +562,7 @@ export class TpMarkupMultiPages extends TpRenderable {
         <tp-toolbar class="tp-markup-multi-pages-toolbar" orientation="horizontal" placement="top">
           <tp-icon-button section="start" color="currentColor" data-action="home" name="home" label="Home"></tp-icon-button>
           <tp-icon-button section="start" color="currentColor" data-action="menu" name="menu" label="Menu"></tp-icon-button>
+          <tp-icon-button section="start" color="currentColor" data-action="zip"></tp-icon-button>
           <tp-icon-button section="start" color="currentColor" data-action="code" name="code" label="Code"></tp-icon-button>
           <tp-icon-button section="start" color="currentColor" data-action="calculator" name="calculator" library="components" label="Calculator"></tp-icon-button>
           <tp-source section="start" url="${escapeHtml(this.git)}"></tp-source>
@@ -625,12 +622,24 @@ export class TpMarkupMultiPages extends TpRenderable {
 				void this.toggleMenu();
 			},
 		);
+		const archive = this.querySelector<HTMLElement>('[data-action="zip"]');
+		if (archive) bindArchiveButton(archive, this);
 		this.querySelector('[data-action="code"]')?.addEventListener(
 			"click",
 			() => {
 				void this.toggleSourceMode();
 			},
 		);
+	}
+
+	/** Saves the whole document, including chapters not yet visited, as a ZIP archive. */
+	public async saveArchive(): Promise<void> {
+		const sources = this.getGlobalListPages().map((page) => page.href);
+		sources.push(this.currentHref, this.archiveSidebar);
+		await saveDocumentArchive(this, {
+			sources,
+			drafts: this.sourceDrawer.drafts(),
+		});
 	}
 
 	/** Shows or hides the document calculator. */
@@ -684,6 +693,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 		this.bookNumbering.reset();
 		clearGlobalListCache(this);
 		const sidebar = await this.fetchSpecialPage("sidebar");
+		this.archiveSidebar = sidebar?.href ?? "";
 		if (sidebar === null) {
 			this.sidebarElement.innerHTML = "<p>Sidebar not found.</p>";
 			this.pageLinks = [];
@@ -699,6 +709,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 		this.wrapSidebarListWithTree(this.sidebarElement);
 		this.rewriteSidebarLinks(this.sidebarElement);
 		clearGlobalListCache(this);
+		void this.bookNumbering.numberSidebar(this.sidebarElement);
 		this.dispatchEvent(
 			new CustomEvent("tp-markup-multi-pages-page-list-change"),
 		);
@@ -798,13 +809,15 @@ export class TpMarkupMultiPages extends TpRenderable {
 		const { href: documentHref, fragment } = this.splitHrefFragment(
 			this.resolveDocumentHref(href),
 		);
-		if (!force && this.currentHref === documentHref && !this.sourceMode) {
+		this.sourceDrawer.hide();
+		if (!force && this.currentHref === documentHref) {
 			this.updateCurrentLink(documentHref);
 			this.scrollToFragment(fragment);
 			return;
 		}
 		if (this.navigatingHref === documentHref) return;
 
+		this.previewToken++;
 		this.navigatingHref = documentHref;
 		this.annotations?.setPage("");
 		try {
@@ -815,12 +828,11 @@ export class TpMarkupMultiPages extends TpRenderable {
 				return;
 			}
 
-			await this.ensureLanguageRenderer(this.detectLanguage(documentHref));
 			const viewer = await this.prepareBookPage(documentHref, source);
 			if (this.navigatingHref !== documentHref) return;
 			this.currentHref = documentHref;
 			this.currentSource = source;
-			this.sourceMode = false;
+			this.sourceDrawer.hide();
 			this.updateDocumentMetadata(documentHref, source);
 			content.replaceChildren(viewer);
 			this.annotations?.setPage(
@@ -848,7 +860,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 
 		this.currentHref = href;
 		this.currentSource = source;
-		this.sourceMode = false;
+		this.sourceDrawer.hide();
 
 		await this.ensureLanguageRenderer(this.detectLanguage(templateHref));
 		this.updateDocumentMetadata(href, source);
@@ -860,53 +872,57 @@ export class TpMarkupMultiPages extends TpRenderable {
 		this.updateCurrentLink(href);
 	}
 
-	/** Switches between the document and its editable source. */
+	/** Shows or hides the current page’s source editor. */
 	async toggleSourceMode(): Promise<void> {
-		const content = this.contentElement;
-		if (content === null || this.currentHref === "") return;
-
-		this.sourceMode = !this.sourceMode;
-		this.annotations?.setPage("");
-
-		if (this.sourceMode) {
-			const source =
-				this.getRenderedHref(this.currentHref) !== this.currentHref
-					? ((await this.fetchText(this.currentHref)) ?? "")
-					: this.currentSource ||
-						(await this.fetchText(this.currentHref)) ||
-						"";
-			const markdownViewer = document.createElement("tp-markdown");
-			const inlineScript = document.createElement("script");
-			inlineScript.type = "tp/markdown";
-			inlineScript.textContent = wrapAsSourceCodeBlock(
-				source,
-				this.getSourceLanguage(this.currentHref),
-			);
-			markdownViewer.append(inlineScript);
-			if (this.detectLanguage(this.currentHref, true) === "restructuredtext") {
-				markdownViewer.addEventListener(
-					"tp-markdown-rendered",
-					() => {
-						const code = markdownViewer.querySelector<HTMLElement>("pre code");
-						if (code === null) return;
-						code.innerHTML = highlightRestructuredTextSource(source);
-						code.classList.remove("language-plaintext");
-						code.classList.add("hljs", "language-restructuredtext");
-						code.dataset.highlightRendered = "true";
-					},
-					{ once: true },
-				);
-			}
-			content.replaceChildren(markdownViewer);
-			return;
-		}
-
-		content.replaceChildren(
-			await this.prepareBookPage(this.currentHref, this.currentSource),
+		const href = this.currentHref;
+		if (!this.contentElement || !href) return;
+		await this.sourceDrawer.toggle(
+			this,
+			href,
+			this.detectLanguage(href, true),
+			() => {
+				if (this.getRenderedHref(href) === href && this.currentSource)
+					return this.currentSource;
+				return this.fetchText(href).then((source) => {
+					if (source === null) throw new Error("Unable to load source.");
+					return source;
+				});
+			},
 		);
-		this.renderPageNavigation(this.currentHref);
-		this.annotations?.setPage(
-			new URL(this.currentHref, this.ownerDocument.baseURI).href,
+	}
+
+	/** Renders the current draft without closing the source drawer. */
+	public async playSource(): Promise<void> {
+		await this.refreshSource(false);
+	}
+
+	/** Restores both the original source and the published page. */
+	public async resetSource(): Promise<void> {
+		await this.refreshSource(true);
+	}
+
+	private async refreshSource(reset: boolean): Promise<void> {
+		const href = this.currentHref;
+		const content = this.contentElement;
+		if (
+			!content ||
+			this.navigatingHref ||
+			!this.sourceDrawer.apply(href, reset)
+		)
+			return;
+		const token = ++this.previewToken;
+		const viewer = await this.prepareBookPage(href, this.currentSource);
+		if (token !== this.previewToken || href !== this.currentHref) return;
+		this.annotations?.setPage("");
+		content.replaceChildren(viewer);
+		this.annotations?.setPage(new URL(href, this.ownerDocument.baseURI).href);
+		this.renderPageNavigation(href);
+	}
+
+	private pageLanguage(href: string): TpMarkupMultiPagesLanguage {
+		return this.detectLanguage(
+			href,
+			this.sourceDrawer.preview(href) !== undefined,
 		);
 	}
 
@@ -928,13 +944,15 @@ export class TpMarkupMultiPages extends TpRenderable {
 		href: string,
 		source: string,
 	): Promise<HTMLElement> {
-		const viewer = this.createMarkupViewer(href, source);
+		const preview = this.sourceDrawer.preview(href);
+		const language = this.pageLanguage(href);
+		await this.ensureLanguageRenderer(language);
+		const viewer =
+			preview === undefined
+				? this.createMarkupViewer(href, source)
+				: this.createInlineMarkupViewer(href, preview, language);
 		return this.prepareHtmlViewer(
-			await this.bookNumbering.prepare(
-				viewer,
-				href,
-				this.detectLanguage(href) === "html",
-			),
+			await this.bookNumbering.prepare(viewer, href, language === "html"),
 		);
 	}
 
@@ -962,7 +980,18 @@ export class TpMarkupMultiPages extends TpRenderable {
 				htmlViewer.classList.add("tp-markdown-output");
 				htmlViewer.setAttribute("data-tp-markdown-source", href);
 			}
-			htmlViewer.innerHTML = numberDocumentHtml(source ?? "");
+			// Resolve explicitly relative images before insertion triggers a request.
+			// Bare paths retain their existing application-relative meaning.
+			const template = this.ownerDocument.createElement("template");
+			template.innerHTML = numberDocumentHtml(source ?? "");
+			const base = new URL(href, this.ownerDocument.baseURI);
+			for (const image of template.content.querySelectorAll(
+				'img[src^="../"], img[src^="./"]',
+			)) {
+				const src = image.getAttribute("src");
+				if (src) image.setAttribute("src", new URL(src, base).href);
+			}
+			htmlViewer.append(template.content);
 			htmlViewer.setAttribute("data-tp-markup-multi-pages-rendered", "");
 			return htmlViewer;
 		}
@@ -972,23 +1001,18 @@ export class TpMarkupMultiPages extends TpRenderable {
 		return viewer;
 	}
 
-	private createInlineMarkupViewer(href: string, source: string): HTMLElement {
-		const language = this.detectLanguage(href);
-
-		if (language === "html") {
-			const htmlViewer = document.createElement("div");
-			htmlViewer.className = "tp-markup-multi-pages-html-output";
-			htmlViewer.setAttribute("data-tp-source", href);
-			if (this.getRenderedHref(href) !== href) {
-				htmlViewer.classList.add("tp-markdown-output");
-				htmlViewer.setAttribute("data-tp-markdown-source", href);
-			}
-			htmlViewer.innerHTML = numberDocumentHtml(source);
-			htmlViewer.setAttribute("data-tp-markup-multi-pages-rendered", "");
-			return htmlViewer;
-		}
+	private createInlineMarkupViewer(
+		href: string,
+		source: string,
+		language = this.detectLanguage(href),
+	): HTMLElement {
+		if (language === "html") return this.createMarkupViewer(href, source);
 
 		const viewer = document.createElement(this.getViewerTagName(language));
+		viewer.setAttribute(
+			"data-tp-source",
+			new URL(href, this.ownerDocument.baseURI).href,
+		);
 		const inlineScript = document.createElement("script");
 		inlineScript.type = this.getInlineScriptType(language);
 		inlineScript.textContent = source;
@@ -1216,15 +1240,6 @@ export class TpMarkupMultiPages extends TpRenderable {
 		return ":scope > .tp-markdown-output";
 	}
 
-	private getSourceLanguage(href: string): string {
-		const language = this.detectLanguage(href, true);
-		if (language === "latex") return "latex";
-		if (language === "restructuredtext") return "plaintext";
-		if (language === "asciidoc") return "asciidoc";
-		if (language === "html") return "html";
-		return "markdown";
-	}
-
 	private extractSidebarPageLinks(
 		root: ParentNode,
 	): TpMarkupMultiPagesPageLink[] {
@@ -1336,7 +1351,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 			return;
 		}
 
-		const language = this.detectLanguage(this.currentHref);
+		const language = this.pageLanguage(this.currentHref);
 		if (viewer.hasAttribute(this.getRenderedAttribute(language))) {
 			this.appendPageNavigationToMultiPages(viewer, navigation, language);
 			return;
@@ -1354,7 +1369,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 	private appendPageNavigationToMultiPages(
 		viewer: HTMLElement,
 		navigation: HTMLElement,
-		language = this.detectLanguage(this.currentHref),
+		language = this.pageLanguage(this.currentHref),
 	): void {
 		const output = viewer.querySelector<HTMLElement>(
 			this.getOutputSelector(language),
@@ -1765,7 +1780,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 			return;
 		}
 
-		const language = this.detectLanguage(this.currentHref);
+		const language = this.pageLanguage(this.currentHref);
 		if (viewer.hasAttribute(this.getRenderedAttribute(language))) {
 			this.scrollToFragment(fragment);
 			return;
@@ -1790,6 +1805,7 @@ export class TpMarkupMultiPages extends TpRenderable {
 			this.contentElement?.querySelector<HTMLElement>(
 				`#${this.escapeCssIdentifier(id)}`,
 			);
+		revealSection(target);
 		const section = target?.closest(
 			"tp-accordion[data-document-sections] > dl > :is(dt,dd)",
 		);
@@ -1943,9 +1959,14 @@ export class TpMarkupMultiPages extends TpRenderable {
 										"tex",
 										"latex",
 									];
-		return extensions.map((extension) => {
-			return `${this.repositoryBasePath}${name}.${extension}`;
-		});
+		// A static publisher can inventory optional files before the browser loads.
+		// An empty inventory skips all probes. Unindexed readers retain discovery.
+		const files =
+			name === "navbar" ? this.dataset.tpNavbarFiles?.split(/\s+/) : undefined;
+		return extensions
+			.map((extension) => `${name}.${extension}`)
+			.filter((file) => !files || files.includes(file))
+			.map((file) => `${this.repositoryBasePath}${file}`);
 	}
 
 	private documentSearch?: DocumentSearch;

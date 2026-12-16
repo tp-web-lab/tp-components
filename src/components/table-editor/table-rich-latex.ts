@@ -3,9 +3,12 @@
  */
 
 import { babelLanguages, quotationMarks } from "@tp/tp-utilities";
-import { nativeImageOptions } from "../../utilities/markup-native-presentation.js";
-import { stripTheoremPresentation } from "../theorem/theorem-numbering.js";
 import { inlineLatexElement, rawBody } from "../../utilities/latex-markup.js";
+import {
+	isBlockComponent,
+	nativeImageOptions,
+} from "../../utilities/markup-native-presentation.js";
+import { stripTheoremPresentation } from "../theorem/theorem-numbering.js";
 import { serializeTable, type TableData } from "./table-markup.js";
 /** Convert rich cell content to native LaTeX text and multimedia commands. */
 export function tableRichLatex(
@@ -28,17 +31,19 @@ export function tableRichLatex(
 		if (node.localName === "script")
 			return (
 				"\\wcScript" +
-				(attrs ? "[" + attrs + "]" : "") +
+				(attrs ? `[${attrs}]` : "") +
 				rawBody(node.textContent ?? "")
 			);
 		const parent = node.parentElement;
-		const inline = inlineLatexElement(
-			node.localName,
-			!!parent?.closest("p,span,strong,b,em,i,a,h1,h2,h3,h4,h5,h6") ||
-				Array.from(node.parentNode?.childNodes ?? []).some(
-					(n) => n.nodeType === 3 && n.textContent?.trim(),
-				),
-		);
+		const inline =
+			!isBlockComponent(node) &&
+			inlineLatexElement(
+				node.localName,
+				!!parent?.closest("p,span,strong,b,em,i,a,h1,h2,h3,h4,h5,h6") ||
+					Array.from(node.parentNode?.childNodes ?? []).some(
+						(n) => n.nodeType === 3 && n.textContent?.trim(),
+					),
+			);
 		if (!inline) content = content.trim();
 		if (/\d/.test(name))
 			return `\\webcomponent${attrs ? `[${attrs}]` : ""}{${node.localName}}{${content}}`;
@@ -185,6 +190,13 @@ export function tableRichLatex(
 			if (node.hasAttribute("data-tp-equanum-generated")) return "";
 			if (equationCode.has(node)) return equationCode.get(node) ?? "";
 			if (nativeDefinitions.has(node)) return "";
+			// Blank lines inside a component macro become line breaks. A stack
+			// needs separate child elements to space its paragraphs.
+			if (
+				node.localName === "p" &&
+				node.parentElement?.localName === "tp-stack"
+			)
+				return wc(node, [...node.childNodes].map(render).join(""));
 			if (
 				node.localName === "tp-math" &&
 				node.id &&
@@ -514,7 +526,7 @@ export function tableRichLatex(
 			!node.localName.includes("-") &&
 			!["span", "img"].includes(node.localName)
 		) {
-			if (options.document && /^h[1-6]$/.test(node.localName))
+			if (options.document && /^(?:h[1-6]|table)$/.test(node.localName))
 				return renderContent(node);
 			const clone = node.cloneNode(true) as HTMLElement;
 			clone.removeAttribute("id");
@@ -580,6 +592,9 @@ export function tableRichLatex(
 				.join("");
 		if (node.nodeType === 3) {
 			const value = node.textContent ?? "";
+			// Protect literal brackets inside component arguments from the option parser.
+			if (node.parentElement?.localName.includes("-") && /[[\]]/.test(value))
+				return escapeText(value).replace(/[[\]]/g, "{$&}");
 			// TeX ignores indentation after a percent comment. Preserve authored prose
 			// spacing with a native explicit space, without changing TeX import rules.
 			if (
@@ -676,10 +691,19 @@ export function tableRichLatex(
 			node instanceof HTMLTableElement
 		) {
 			const rows = [...node.rows];
+			const header =
+				!!rows[0]?.cells.length &&
+				[...rows[0].cells].every((cell) => cell.localName === "th");
 			if (
 				rows
-					.slice(1)
-					.some((row) => [...row.cells].some((cell) => cell.localName === "th"))
+					.slice(header ? 1 : 0)
+					.some((row) =>
+						[...row.cells].some(
+							(cell) =>
+								cell.localName === "th" &&
+								(cell.rowSpan > 1 || cell.colSpan > 1),
+						),
+					)
 			)
 				return wc(node, body());
 			// Booktabs' horizontal-only rules remain native, including partial rules.
@@ -756,7 +780,10 @@ export function tableRichLatex(
 				let c = 0;
 				for (const cell of row.cells) {
 					while (occupied.has(`${r},${c}`)) values[c++] = "";
-					values[c] = cell.innerHTML;
+					values[c] =
+						cell.localName === "th" && !(header && r === 0)
+							? `<strong>${cell.innerHTML}</strong>`
+							: cell.innerHTML;
 					for (const side of ["top", "bottom", "left", "right"]) {
 						const declaration = new RegExp(
 							`(?:^|;)\\s*border-${side}\\s*:\\s*([^;]+)`,
@@ -859,7 +886,7 @@ export function tableRichLatex(
 			let serialized = serializeTable(
 				{
 					cells,
-					header: !!rows[0]?.querySelector("th"),
+					header,
 					caption: node.caption?.textContent ?? "",
 					alignments: Array(columns).fill("left"),
 					cellTypes: cells.map((row) => row.map(() => "rich")),
@@ -899,12 +926,19 @@ export function tableRichLatex(
 						: "Q[l]";
 				},
 			);
-			return colspec.length === columns
-				? serialized.replace(
-						/colspec=\{[^}]*\}/,
-						`${node.style.width ? `width=${node.style.width === "100%" ? "\\linewidth" : node.style.width},` : ""}${node.style.tableLayout ? `layout=${node.style.tableLayout},` : ""}colspec={${colspec.join(" ")}}`,
-					)
-				: serialized;
+			const native =
+				colspec.length === columns
+					? serialized.replace(
+							/colspec=\{[^}]*\}/,
+							`${node.style.width ? `width=${node.style.width === "100%" ? "\\linewidth" : node.style.width},` : ""}${node.style.tableLayout ? `layout=${node.style.tableLayout},` : ""}colspec={${colspec.join(" ")}}`,
+						)
+					: serialized;
+			const attrs = [...node.attributes]
+				.filter((attr) => attr.name !== "style")
+				.map((attr) => `${attr.name}={${escapeText(attr.value)}}`);
+			return attrs.length
+				? `\\tpAttributes[${attrs.join(",")}]{\n${native}\n}\n`
+				: native;
 		}
 
 		if (tag === "source" || tag === "track") return wc(node, "");
@@ -1145,7 +1179,11 @@ export function tableRichLatex(
 			}
 		}
 		if (commands[tag]) {
-			const native = `\\${commands[tag]}{${body().replace(/^(\[[\s\S]*)$/, "{$1}")}}`;
+			const value = body();
+			// The LaTeX parser treats brackets in inline code as optional arguments.
+			const group =
+				value.startsWith("[") || (tag === "code" && value.includes("["));
+			const native = `\\${commands[tag]}{${group ? `{${value}}` : value}}`;
 			const attrs = [...node.attributes]
 				.filter((a) => a.name !== "id")
 				.map((a) => `${a.name}={${escapeText(a.value)}}`)
@@ -1164,7 +1202,7 @@ export function tableRichLatex(
 			return options.document ? `${body()}\n\n` : `${body()}\\\\ `;
 		}
 		if (tag === "a")
-			return `\\href{${(node.getAttribute("href") ?? "").replace(/[{}\\\s]/g, (char) => encodeURIComponent(char))}}{${body().replace(/^(\[[\s\S]*)$/, "{$1}")}}`;
+			return `\\href{${(node.getAttribute("href") ?? "").replace(/[{}\\\s]/g, (char) => encodeURIComponent(char))}}{${body().replace(/^([\s\S]*\[[\s\S]*)$/, "{$1}")}}`;
 		if (
 			(node.hasAttribute("data-tp-list-marker") ||
 				node.hasAttribute("data-tp-list-override")) &&

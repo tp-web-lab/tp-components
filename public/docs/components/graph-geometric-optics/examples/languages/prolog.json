@@ -10,7 +10,7 @@
     {
       "path": "/main.pl",
       "language": "prolog",
-      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-graph-geometric-optics id=\\\"optics-example\\\" grid=\\\"\\\" grid-size=\\\"20\\\" message=\\\"Move the lens or screen and inspect the paraxial analysis.\\\" src=\\\"/docs/components/graph-geometric-optics/examples/converging-lens.json\\\"></tp-graph-geometric-optics>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-graph-geometric-optics id=\\\"optics-example\\\" toolbar=\\\"\\\" grid=\\\"\\\" grid-size=\\\"20\\\" message=\\\"Move the lens or screen and inspect the paraxial analysis.\\\" src=\\\"/docs/components/graph-geometric-optics/examples/converging-lens.json\\\"></tp-graph-geometric-optics>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
     },
     {
       "path": "/query.pl",

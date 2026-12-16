@@ -10,7 +10,7 @@
     {
       "path": "/main.pl",
       "language": "prolog",
-      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-map lat=\\\"48.3904\\\" lon=\\\"-4.4861\\\" zoom=\\\"13\\\" title=\\\"Brest, Brittany, France\\\" marker=\\\"\\\"></tp-map>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-map lat=\\\"48.3904\\\" lon=\\\"-4.4861\\\" zoom=\\\"13\\\" title=\\\"Brest, Brittany, France\\\" marker=\\\"\\\" toolbar=\\\"\\\"></tp-map>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
     },
     {
       "path": "/query.pl",

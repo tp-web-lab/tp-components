@@ -134,6 +134,8 @@ const escapeHtml = (text: string): string =>
 		.replaceAll("<", "&lt;")
 		.replaceAll(">", "&gt;")
 		.replaceAll('"', "&quot;");
+const ZOOM_FACTOR = 1.25;
+
 const TOOLS = {
 	move: "Move",
 	pan: "Pan view",
@@ -250,6 +252,7 @@ const HINTS: Record<Tool, string> = {
  * @attr {string} label = "" - Title displayed above the drawing.
  * @attr {boolean} canvas-only = false - Shows the interactive drawing with its action palette and view controls, with a source toggle and without the object list.
  * @attr {boolean} built-in = false - Offers direct midpoint, perpendicular, parallel, perpendicular bisector, angle bisector, tangent, polygon and transformation tools.
+ * @attr {number} zoom-steps = 0 - Signed number of zoom steps applied after fitting the drawing, including on initial load.
  * @attr {boolean} grid = false - Shows a light grid without axes or graduations.
  * @attr {boolean} readonly = false - Prevents changes to the construction.
  * @event tp-graph-geometry-change Fired after a construction change; detail contains source and undefined object names.
@@ -313,7 +316,15 @@ export class TpGraphGeometry extends TpRenderable {
 		grab?: GeometryPoint;
 	} | null = null;
 	public static get observedAttributes(): string[] {
-		return ["readonly", "grid", "src", "built-in", "canvas-only", "label"];
+		return [
+			"readonly",
+			"grid",
+			"src",
+			"built-in",
+			"canvas-only",
+			"label",
+			"zoom-steps",
+		];
 	}
 	public get src(): string {
 		return this.getAttribute("src") ?? "";
@@ -327,6 +338,14 @@ export class TpGraphGeometry extends TpRenderable {
 	}
 	public set value(source: string) {
 		this.setConstruction(source);
+	}
+	/** Number of zoom clicks relative to the fitted view. */
+	public get zoomSteps(): number {
+		const steps = Number(this.getAttribute("zoom-steps"));
+		return Number.isInteger(steps) ? steps : 0;
+	}
+	public set zoomSteps(steps: number) {
+		this.setAttribute("zoom-steps", String(steps));
 	}
 	public get grid(): boolean {
 		return this.hasAttribute("grid");
@@ -495,6 +514,10 @@ export class TpGraphGeometry extends TpRenderable {
 		if (name === "src") {
 			this.sourceSaveTarget = null;
 			if (this.isConnected && this.initialized) void this.loadSource();
+			return;
+		}
+		if (name === "zoom-steps") {
+			if (this.isConnected && this.initialized) this.fitView();
 			return;
 		}
 		if (name === "grid") {
@@ -1591,11 +1614,7 @@ export class TpGraphGeometry extends TpRenderable {
 			)?.toggle();
 		}
 		if (action === "in" || action === "out") {
-			this.scale = Math.max(
-				3,
-				Math.min(300, this.scale * (action === "in" ? 1.25 : 0.8)),
-			);
-			this.draw();
+			this.applyZoomSteps(action === "in" ? 1 : -1);
 		}
 		if (action === "fit") this.fitView();
 		if (action === "grid") this.grid = !this.grid;
@@ -2277,6 +2296,10 @@ export class TpGraphGeometry extends TpRenderable {
 			this.scale = 36;
 			this.center = { x: 0, y: 0 };
 		}
+		this.applyZoomSteps(this.zoomSteps);
+	}
+	private applyZoomSteps(steps: number): void {
+		this.scale = Math.max(3, Math.min(300, this.scale * ZOOM_FACTOR ** steps));
 		this.draw();
 	}
 	private currentAnimation(): GeometryObject | undefined {

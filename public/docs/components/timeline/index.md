@@ -287,7 +287,7 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 <!--
 @tp-dependency tp-button
-@summary Date selection buttons.
+@summary Button component that supports native button and link rendering.
 -->
 <!--
 @tp-dependency tp-callout
@@ -307,11 +307,16 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
-- [`<tp-button>`](#/components/button/index.md) : Date selection buttons.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-callout>`](#/components/callout/index.md) : Callout component for highlighted contextual content.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-slider>`](#/components/slider/index.md) : Arranges content in a horizontally or vertically scrollable strip.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

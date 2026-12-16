@@ -64,6 +64,10 @@ tp-graph-editor { display: block; min-height: 28rem; color: var(--tp-text-body, 
 .tp-graph-canvas.is-drop-target { outline: 3px solid var(--tp-brand-stroke-mid, #5268d8); outline-offset: -3px; }
 .tp-graph-canvas:not([data-grid]) { background-image: none; }
 .tp-graph-node { cursor: grab; }
+.tp-graph-node[data-locked] { cursor: default; }
+.tp-graph-node[data-move-axis="x"] { cursor: ew-resize; }
+.tp-graph-node[data-move-axis="y"] { cursor: ns-resize; }
+.tp-graph-node[data-move-axis] .tp-graph-label { pointer-events: all; cursor: inherit; }
 .tp-graph-port, .tp-graph-port-overlay-visual { fill: var(--tp-text-body, CanvasText); stroke: var(--tp-text-body, CanvasText); stroke-width: 1; opacity: 0; pointer-events: all; cursor: crosshair; transition: opacity .12s, transform .12s; transform: scale(.75); transform-box: fill-box; transform-origin: center; }
 .tp-graph-port-hit-area { fill: transparent; stroke: transparent; pointer-events: all; cursor: crosshair; }
 .tp-graph-port-overlay-visual { pointer-events: none; }

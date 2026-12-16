@@ -6,10 +6,19 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<div data-tp-reference-scope=\"\">\n  <tp-equanum ref=\"energy\" number=\"2.1\">\n    <tp-math displaystyle value=\"E = mc^2\"></tp-math>\n  </tp-equanum>\n  <p>See equation <tp-ref href=\"=energy\"></tp-ref>.</p>\n</div>"
+      "code": "<div data-tp-reference-scope=\"\">\n  <tp-equanum ref=\"energy\" label=\"Mass–energy equivalence\" number=\"2.1\">\n    <tp-math displaystyle value=\"E = mc^2\"></tp-math>\n  </tp-equanum>\n  <p>See equation <tp-ref href=\"=energy\"></tp-ref>.</p>\n</div>"
     }
   ],
   "attributes": [
+    {
+      "name": "label",
+      "description": "Descriptive name shown after the number in local and global equation lists.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
     {
       "name": "number",
       "description": "Explicit equation number, displayed in parentheses.",

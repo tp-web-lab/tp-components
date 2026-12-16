@@ -6,7 +6,6 @@ tp-prolog-tracer [data-role=query] {margin-block:1rem;display:block}
 tp-prolog-tracer .resolution-scroll {overflow:auto;max-height:65vh;border:1px solid var(--tp-brand-stroke-soft);border-radius:.5rem}
 tp-prolog-tracer .resolution-node rect {fill:var(--tp-paper-color);stroke:var(--tp-brand-stroke-mid);stroke-width:1.5}
 tp-prolog-tracer .resolution-node text {fill:var(--tp-text-body);font:12px monospace;pointer-events:none}
-tp-prolog-tracer .resolution-node .resolution-port {font-size:11px}
 tp-prolog-tracer .resolution-node {cursor:pointer}
 tp-prolog-tracer .resolution-node.active rect, tp-prolog-tracer .resolution-node:focus rect {stroke-width:4}
 tp-prolog-tracer .resolution-node.exit rect {stroke:var(--tp-success-stroke-mid)}

@@ -1,0 +1,23 @@
+<tp-html-viewer label="tp-turtle-viewer" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Run the loop to draw an equilateral triangle. Change the step length or angle and run it again.">
+      <tp-turtle-viewer show-code value="repeat(3) {&#10;  forward 100&#10;  right 120&#10;}"></tp-turtle-viewer>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/turtle/turtle.js";
+      import "/components/turtle-viewer/turtle-viewer.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-turtle-viewer");
+      element1.setAttribute("show-code", "");
+      element1.setAttribute("value", "repeat(3) {\n  forward 100\n  right 120\n}");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

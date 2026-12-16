@@ -1,3 +1,10 @@
+/* @cssprop --tp-abc-music-accent Color of the playback slider thumb and the elapsed portion of the track. */
+/* @cssprop --tp-abc-music-control-height Height of the instrument selector and minimum height of the export controls. */
+/* @cssprop --tp-abc-music-position Percentage of the playback track filled to indicate the current position in the tune. */
+/* @cssprop --tp-abc-music-thumb-size Diameter of the draggable thumb on the playback slider. */
+/* @cssprop --tp-abc-music-track-fill Background gradient separating elapsed and remaining time on the playback track. */
+/* @cssprop --tp-abc-music-track-height Thickness of the playback track, also used to center the thumb vertically. */
+
 tp-abc-music { display: block; min-inline-size: 0; }
 tp-abc-music [data-score] svg { max-inline-size: 100%; }
 tp-abc-music [hidden] { display: none; }

@@ -1,0 +1,9 @@
+tp-component-api {display:block;min-inline-size:0;}
+/* The API has its own scrolling document and toolbar. */
+.tp-component-viewer-api > iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 75dvh;
+  border: 0;
+}
+tp-component-api[hidden] {display:none;}

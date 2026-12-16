@@ -63,6 +63,15 @@
       "inherited": false,
       "type": "string",
       "default": "\"\""
+    },
+    {
+      "name": "zoom-steps",
+      "description": "Signed number of zoom steps applied after fitting the drawing, including on initial load.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
     }
   ],
   "methods": [

@@ -10,7 +10,7 @@
     {
       "path": "/main.ml",
       "language": "ocaml",
-      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-map lat=\"48.3904\" lon=\"-4.4861\" zoom=\"13\" title=\"Brest, Brittany, France\" marker=\"\"></tp-map>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-map lat=\"48.3904\" lon=\"-4.4861\" zoom=\"13\" title=\"Brest, Brittany, France\" marker=\"\" toolbar=\"\"></tp-map>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
     }
   ]
 }

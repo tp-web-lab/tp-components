@@ -73,6 +73,8 @@ Javascript API
 
 ### Initial configuration
 
+- To display checkbox choices inside a `tp-dropdown`, add the boolean `select` attribute (absent by default). Remove it, or set the JavaScript `select` property to `false`, to restore individual checkboxes.
+
 - To display a label for the group, set `label` to the label text.
 - To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
 - To name the field in form data, set `name` to the field name.
@@ -90,6 +92,8 @@ Javascript API
 - To select or clear the focused checkbox, press <kbd>Space</kbd>.
 
 ### Authoring
+
+In `select` mode, keep the same direct `ul` or `ol` and `li` choices. The original inputs and rich labels are automatically placed inside a `tp-dropdown`. Its trigger summarizes the selected choices. The checkbox dropdown stays open for multiple changes; the radio dropdown closes after a choice. Item indexes, disabled choices, `value`, change events and `reset()` keep their existing meaning. `orientation` also applies inside the dropdown. Like other HTML boolean attributes, `select="false"` still enables the mode: remove the attribute to disable it.
 
 Set `label` to display a name for the whole group. `label-position` accepts `top` (default), `bottom`, `start`, or `end`; use `label-position="start"` to place it beside the choices. Start and end follow the writing direction. The label names the group through `aria-labelledby`, and clicking it focuses the selected option or the first available option. No `fieldset` is created; keep the choices in the component's direct `ul`. Removing `label` restores the unlabeled layout without changing the selection.
 
@@ -191,8 +195,18 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-base
 @summary Shared base class for tp-* components.
 -->
+<!--
+@tp-dependency tp-button
+@summary Button component that supports native button and link rendering.
+-->
+<!--
+@tp-dependency tp-dropdown
+@summary Dropdown menu component.
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
+- [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 
 ### External
 

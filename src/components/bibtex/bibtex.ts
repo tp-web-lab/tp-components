@@ -41,6 +41,8 @@ export {
  *
  * @summary Converts BibTeX or CSL-JSON entries into tp-biblio or standard LaTeX bibliography source code.
  * @tagname tp-bibtex
+ * @accessibility Marks the component busy during loading and presents the generated bibliography source in a read-only editor.
+ * @accessibilityresponsibility Supply descriptive publication titles and usable links for references.
  * @attr {string} src = "" - URL of a bibliography file; takes priority over the inline script.
  * @attr {"bibtex" | "clsjson"} in = "bibtex" - Input format: bibtex or clsjson (CSL-JSON).
  * @attr {"tp-biblio" | "latex"} out = "tp-biblio" - Output format: tp-biblio or latex.

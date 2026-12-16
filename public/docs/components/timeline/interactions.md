@@ -16,7 +16,7 @@
 | Key or gesture | Result |
 | --- | --- |
 | Arrow keys on the cursor or a date | Select the adjacent event along the axis (Left / Right horizontally, Up / Down vertically). |
-| Home / End on the cursor or a date | Select the first or last event. |
+| <kbd>Home</kbd> / <kbd>End</kbd> on the cursor or a date | Select the first or last event. |
 | <kbd>Tab</kbd> | Focuses the horizontal event list and any interactive event content. |
 | <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Scrolls the focused horizontal event list left or right. |
 | <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |

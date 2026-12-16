@@ -8,7 +8,7 @@ The custom `<tp-equanum>` element associates an equation with its number and ref
 
 <!-- tp-docgen:introduction:start -->
 <div data-tp-reference-scope="">
-  <tp-equanum ref="energy" number="2.1">
+  <tp-equanum ref="energy" label="Mass–energy equivalence" number="2.1">
     <tp-math displaystyle value="E = mc^2"></tp-math>
   </tp-equanum>
   <p>See equation <tp-ref href="=energy"></tp-ref>.</p>
@@ -38,7 +38,7 @@ internal script
 : This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-equanum>`** element.
 
   ```html
-  <tp-equanum ref="energy" number="2.1">
+  <tp-equanum ref="energy" label="Mass–energy equivalence" number="2.1">
     <tp-math displaystyle value="E = mc^2"></tp-math>
   </tp-equanum>
   ```
@@ -52,6 +52,7 @@ Javascript API
 
   const component = document.createElement("tp-equanum");
   component.setAttribute("ref", "energy");
+  component.setAttribute("label", "Mass–energy equivalence");
   component.setAttribute("number", "2.1");
   component.textContent = "E = mc²";
   document.body.append(component);
@@ -60,6 +61,7 @@ Javascript API
 
 ### Initial configuration
 
+- To give the equation a descriptive name in local and global equation lists, set `label`.
 - To override the displayed number, set `number` to the desired number.
 - To give the entry a reference key, set `ref` to an identifier unique within its scope.
 - To refer to an existing numbered equation, set `target` to its ID selector.

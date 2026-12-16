@@ -10,7 +10,7 @@
     {
       "path": "/main.js",
       "language": "javascript",
-      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-map lat=\"48.3904\" lon=\"-4.4861\" zoom=\"13\" title=\"Brest, Brittany, France\" marker=\"\"></tp-map>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-map lat=\"48.3904\" lon=\"-4.4861\" zoom=\"13\" title=\"Brest, Brittany, France\" marker=\"\" toolbar=\"\"></tp-map>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
     }
   ]
 }

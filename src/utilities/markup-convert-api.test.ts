@@ -1,6 +1,21 @@
 import { expect, it } from "vitest";
 import { convertMarkup } from "./markup-conversion.js";
 
+it("preserves separate stack paragraphs through LaTeX conversion", async () => {
+	const source = `::: tp-stack
+:tp-icon:{name="logo-tp"} First paragraph.
+
+Second **paragraph**.
+:::`;
+	const latex = await convertMarkup(source, "md", "latex");
+	const root = document.createElement("template");
+	root.innerHTML = await convertMarkup(latex, "latex", "html");
+	const paragraphs = root.content.querySelectorAll("tp-stack > p");
+	expect(paragraphs).toHaveLength(2);
+	expect(paragraphs[0]?.querySelector("tp-icon")).not.toBeNull();
+	expect(paragraphs[1]?.querySelector("strong")?.textContent).toBe("paragraph");
+});
+
 it("converts without a mounted component and accepts language aliases", async () => {
 	const result = await convertMarkup(
 		"<h2>Preparation</h2><p>Read <strong>this</strong>.</p>",

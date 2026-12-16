@@ -195,6 +195,8 @@ Target writers choose the first suitable representation in this order:
 
 This priority applies to every conversion, regardless of the source language. Simple tables use Markdown pipe tables, AsciiDoc tables or reStructuredText `list-table`; custom attributes and layouts require a fallback only when native syntax and supported TP options cannot preserve them.
 
+The converter reads `<tp-list-table>` and `<tp-csv-table>` as table data. It writes Markdown pipe tables, AsciiDoc tables, LaTeX `tblr` environments and HTML tables. In reStructuredText it uses `.. list-table::` for lists and `.. csv-table::` for CSV data. The `heading` attribute sets `:header-rows: 1`. External CSV files are resolved relative to the source document and embedded in the converted output so that Docutils can render them with file access disabled.
+
 Native tables preserve absolute and mixed column widths. Markdown uses `column-widths` in the table attribute list, AsciiDoc uses named table attributes, and RST uses options on `list-table` or `table`. The companion `table-width` and `table-layout` options preserve explicit table dimensions. These are TP extensions to native tables. LaTeX uses `tblr` with fixed `Q[wd=...]` columns and weighted `X` columns. The TP host updates flexible widths when the container changes. RST also preserves horizontal and vertical cell alignment through the TP `cell-alignments` option, including merged cells. Custom cell borders also use native table syntax with TP options.
 
 The [native syntax audit](native-syntax-audit.md) lists all documentation examples and explains the remaining exceptions. Generated syntax and rendered appearance are checked separately.

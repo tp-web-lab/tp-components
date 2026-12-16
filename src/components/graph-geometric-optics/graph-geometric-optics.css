@@ -1,4 +1,8 @@
 tp-graph-geometric-optics { display: block; }
+tp-graph-geometric-optics :is(.tp-graph-toolbar, .tp-graph-specific-toolbar)[hidden],
+tp-graph-geometric-optics .tp-graph-toolbar :is([data-optics-omitted], tp-divider[hidden]) {
+  display: none !important;
+}
 /* Rays are traced automatically. Manual connection handles would cover the optical labels. */
 tp-graph-geometric-optics .tp-graph-link-button-group,
 tp-graph-geometric-optics .tp-graph-port,
@@ -18,6 +22,8 @@ tp-graph-geometric-optics .tp-graph-palette .tp-optics-mirror-backing.is-preview
 .tp-optics-screen { fill: currentColor; stroke-width: 1; }
 .tp-optics-medium { fill: currentColor; fill-opacity: .2; stroke-width: 1.5; }
 .tp-optics-grin-medium { fill: none; stroke-width: 1.5; }
+/* Rectangular media remain selectable throughout their interior, including unpainted GRIN cells. */
+tp-graph-geometric-optics :is(.tp-optics-medium, .tp-optics-grin-medium) { pointer-events: all; }
 .tp-optics-grin-cell { fill: currentColor; stroke: none; pointer-events: none; }
 .tp-optics-grin-legend rect { fill: currentColor; opacity: .35; }
 .tp-optics-grin-legend text { fill: var(--tp-text-body); font: 10px system-ui, sans-serif; }

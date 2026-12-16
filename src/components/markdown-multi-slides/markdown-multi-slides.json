@@ -29,6 +29,15 @@
       "default": "\"tp-default\""
     },
     {
+      "name": "data-tp-collapsible",
+      "description": "Heading selector for collapsible sections on every page. A page template overrides this default.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string | null",
+      "default": "null"
+    },
+    {
       "name": "git",
       "description": "Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.",
       "reflected": true,
@@ -88,8 +97,8 @@
       "reflected": true,
       "static": false,
       "inherited": true,
-      "type": "string",
-      "default": "\"\""
+      "type": "string | null",
+      "default": "null"
     },
     {
       "name": "repository",
@@ -120,7 +129,7 @@
     },
     {
       "name": "toolbar",
-      "description": "Comma-separated controls: home, menu, search, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.",
+      "description": "Comma-separated controls: home, menu, search, zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.",
       "reflected": true,
       "static": false,
       "inherited": true,
@@ -195,6 +204,11 @@
       "description": "Starts or resumes the configured automatic playback after user activation."
     },
     {
+      "name": "playSource(): Promise<void>",
+      "inherited": true,
+      "description": "Renders the current draft without closing the source drawer."
+    },
+    {
       "name": "previousPage(): void",
       "inherited": true,
       "description": "Opens the preceding page in the navigation order."
@@ -205,9 +219,19 @@
       "description": "Reveals the previous title matching the sidebar search, wrapping to the last."
     },
     {
+      "name": "resetSource(): Promise<void>",
+      "inherited": true,
+      "description": "Restores both the original source and the published page."
+    },
+    {
       "name": "rewindProgress(): boolean",
       "inherited": true,
       "description": "Hides the last revealed fragment or opens the previous slide; returns whether navigation moved."
+    },
+    {
+      "name": "saveArchive(): Promise<void>",
+      "inherited": true,
+      "description": "Saves the whole document, including chapters not yet visited, as a ZIP archive."
     },
     {
       "name": "scrollToTop(): void",
@@ -252,7 +276,7 @@
     {
       "name": "toggleSourceMode(): Promise<void>",
       "inherited": true,
-      "description": "Switches between the document and its editable source."
+      "description": "Shows or hides the current page’s source editor."
     }
   ],
   "events": [],

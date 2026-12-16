@@ -15,8 +15,10 @@ const svgNS = "http://www.w3.org/2000/svg";
 /**
  * The custom `<tp-draft>` element displays a framed text stamp on a transparent background.
  *
- * @summary Displays a transparent, scalable ink stamp.
+ * @summary Displays a framed text stamp on a transparent background.
  * @tagname tp-draft
+ * @accessibility Uses the stamp text as the accessible label of the SVG.
+ * @accessibilityresponsibility Choose a short label that conveys the document status and position the stamp clear of essential text.
  * @attr {string} for = "" - ID of the element to stamp at its center, with an optional leading hash. An empty value keeps the stamp inline.
  * @attr {boolean} pill = false - Rounds the ends of the stamp frame.
  * @attr {number} rotate = 0 - Clockwise rotation in degrees about the center of the stamp.

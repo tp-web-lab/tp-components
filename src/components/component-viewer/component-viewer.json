@@ -20,6 +20,15 @@
       "default": "\"\""
     },
     {
+      "name": "editor",
+      "description": "Shows only the Demo controls and preview for authoring.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "HTML example file, resolved relative to the author document.",
       "reflected": true,
@@ -40,6 +49,11 @@
   ],
   "methods": [
     {
+      "name": "getConfiguredHTML(): string",
+      "inherited": false,
+      "description": "Returns configured markup without the preview controls."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -52,12 +66,12 @@
     {
       "name": "renderPreview(): void",
       "inherited": false,
-      "description": "Rebuilds the independent demo from the current attribute controls and source."
+      "description": "Reloads the live demo."
     },
     {
       "name": "resetDefaults(): void",
       "inherited": false,
-      "description": "Restores documented attribute defaults and restarts the preview."
+      "description": "Restores the demo defaults."
     },
     {
       "name": "selectPanel(panel: \"Doc\" | \"Demo\" | \"API\"): void",
@@ -67,10 +81,17 @@
     {
       "name": "toggleSource(): Promise<void>",
       "inherited": false,
-      "description": "Shows or hides the current demo markup source."
+      "description": "Toggles the markup source."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "tp-component-viewer-ready",
+      "emitted": true,
+      "description": "Emitted when the component settings can be edited.",
+      "detail": "void"
+    }
+  ],
   "cssproperties": [
     {
       "name": "--tp-base-help-check-size",
@@ -104,73 +125,27 @@
       "summary": "Shared base class for tp-* components."
     },
     {
-      "name": "tp-button",
-      "summary": "Button component that supports native button and link rendering."
+      "name": "tp-component-api",
+      "summary": "Standalone TypeDoc API panel."
     },
     {
-      "name": "tp-checkbox-list",
-      "summary": "Transforms a list into a group of checkboxes."
+      "name": "tp-component-doc",
+      "summary": "Standalone documentation for a TP component."
     },
     {
-      "name": "tp-cluster",
-      "summary": "Flexible cluster layout component."
-    },
-    {
-      "name": "tp-code-editor",
-      "summary": "CodeMirror-based code editor component."
-    },
-    {
-      "name": "tp-datefield",
-      "summary": "Native date field with labels, constraints, picker access, and clearing."
-    },
-    {
-      "name": "tp-divider",
-      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
-    },
-    {
-      "name": "tp-html-viewer",
-      "summary": "Interactive HTML viewer with editable source, live rendering, and DOM inspection."
+      "name": "tp-component-editor",
+      "summary": "Configure an example using its component manifest and an isolated live preview."
     },
     {
       "name": "tp-icon",
       "summary": "SVG icon component with inline, URL, and registry sources."
     },
     {
-      "name": "tp-icon-button",
-      "summary": "Accessible icon button component."
-    },
-    {
-      "name": "tp-markdown",
-      "summary": "Markdown rendering component."
-    },
-    {
-      "name": "tp-numberfield",
-      "summary": "Numeric field with an optional native range slider."
-    },
-    {
       "name": "tp-radio-list",
       "summary": "Transforms a list into a group of radio buttons."
-    },
-    {
-      "name": "tp-tabs",
-      "summary": "Accessible tabs component with keyboard and reorder support."
-    },
-    {
-      "name": "tp-textfield",
-      "summary": "Single-line and automatically growing multiline text field."
-    },
-    {
-      "name": "tp-timefield",
-      "summary": "Native time field with labels, constraints, picker access, and clearing."
     }
   ],
-  "credits": [
-    {
-      "name": "tp-utilities",
-      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
-      "summary": "Shared parsers, games and rendering utilities."
-    }
-  ],
+  "credits": [],
   "userHelp": {
     "displayName": "Component viewer",
     "introduction": "The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example.",

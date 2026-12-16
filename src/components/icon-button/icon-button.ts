@@ -67,7 +67,8 @@ function isIconButtonNativeType(
  * @attr {string} name = "" - Identifier of the icon displayed inside the button, resolved in library.
  * @attr {string} src = "" - Image or SVG URL forwarded to the icon; takes precedence over name.
  * @attr {string} library = "" - Icon registry used to resolve name, for example tp, components, languages or a custom registered library.
- * @attr {string} label = "" - Accessible button name and hover title. Provide the action, such as Close or Search, because the control has no visible text label.
+ * @attr {string} label = "" - Accessible name for the action, such as Close or Search. Also used as the tooltip when title is absent.
+ * @attr {string} title = "" - Tooltip for the button or link. Also provides its accessible name when label is empty.
  * @attr {string} type = "button" - Native button action: button, submit or reset; ignored when href is set.
  * @attr {string} variant = "neutral" - Color variant: neutral, brand, success, danger, warning or info.
  * @attr {string} size = "m" - Button and icon size preset: xxs, xs, s, m, l, xl or xxl.

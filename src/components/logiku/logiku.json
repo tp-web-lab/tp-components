@@ -2,7 +2,7 @@
   "tagname": "tp-logiku",
   "classname": "TpLogiku",
   "superclass": "TpRenderable",
-  "description": "Places suspects and a victim on a furnished floor plan using witness clues.",
+  "description": "Displays a room-based detective puzzle in which players place suspects and identify the murderer.",
   "examples": [
     {
       "label": "Example 1",
@@ -132,7 +132,7 @@
     {
       "name": "--tp-logiku-columns",
       "default": "unset",
-      "description": "Controls the columns."
+      "description": "Number of columns in the puzzle grid, used to size the board and its notepad."
     },
     {
       "name": "--tp-logiku-game-icon-size",

@@ -30,6 +30,7 @@ it("extends and shrinks the view below unchanged geometry and exports its actual
 	const g = new TpGraphGeometry();
 	g.value = "point A = (0,0)\npoint B = (3,4)\ncircle c = circle(A,through=B)";
 	g.grid = true;
+	g.zoomSteps = 2;
 	document.body.append(g);
 	await Promise.resolve();
 	const canvas = g.querySelector(".tp-geometry-canvas");
@@ -50,6 +51,16 @@ it("extends and shrinks the view below unchanged geometry and exports its actual
 	}));
 	const source = g.value;
 	const drawing = g.querySelector("[data-drawing]")?.innerHTML;
+	g.zoomSteps = 0;
+	expect(g.querySelector("[data-drawing]")?.innerHTML).not.toBe(drawing);
+	g.zoomIn();
+	g.zoomIn();
+	expect(g.querySelector("[data-drawing]")?.innerHTML).toBe(drawing);
+	expect(svg.getAttribute("viewBox")).toBe("0 0 900 560");
+	g.zoomSteps = 2;
+	g.zoomOut();
+	g.fit();
+	expect(g.querySelector("[data-drawing]")?.innerHTML).toBe(drawing);
 	for (const next of [1000, 1600, 560]) {
 		height = next;
 		resize();

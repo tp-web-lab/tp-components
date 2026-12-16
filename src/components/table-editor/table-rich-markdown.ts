@@ -19,6 +19,7 @@ export function tableRichMarkdown(html: string): string | undefined {
 		"code",
 		"br",
 		"img",
+		"tp-math",
 		"video",
 		"audio",
 	]);
@@ -46,7 +47,7 @@ export function tableRichMarkdown(html: string): string | undefined {
 		)
 			return undefined;
 		if (
-			!["img", "video", "audio", "a"].includes(element.localName) &&
+			!["img", "video", "audio", "a", "tp-math"].includes(element.localName) &&
 			element.attributes.length
 		)
 			return undefined;
@@ -90,6 +91,7 @@ export function tableRichMarkdown(html: string): string | undefined {
 				return "<br>";
 			case "p":
 				return `${body()}<br><br>`;
+			case "tp-math":
 			case "img":
 			case "video":
 			case "audio":

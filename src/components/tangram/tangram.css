@@ -13,7 +13,8 @@ tp-tangram tp-button-group { display:flex; flex-wrap:wrap; gap:.25rem; }
 tp-tangram .tp-tangram-hint, tp-tangram [role=status] { font-size:.9rem; margin:.75rem 0; }
 tp-tangram .tp-tangram-board { display:block; width:100%; max-height:70vh; background:#f7f6f0; border-radius:.6rem; touch-action:none; user-select:none; }
 tp-tangram [data-piece] { cursor:grab; }
-tp-tangram [data-piece]:focus { outline:none; stroke:#101820; stroke-width:.08; }
+tp-tangram [data-piece]:focus { stroke:#101820; stroke-width:.08; }
+tp-tangram [data-piece]:focus-visible { outline:2px solid #101820; outline-offset:3px; }
 tp-tangram [data-piece].invalid { opacity:.55; stroke:#c00000; stroke-width:.1; }
 tp-tangram:fullscreen { overflow:auto; background:#fff; }
 tp-tangram:fullscreen .tp-tangram-board { max-height:78vh; }

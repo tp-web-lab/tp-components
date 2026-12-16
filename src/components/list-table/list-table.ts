@@ -15,6 +15,7 @@ import tableStyle from "../../utilities/content-table.css?inline";
 import {
 	type ContentTableRows,
 	createContentTable,
+	readListTableRows,
 } from "../../utilities/content-table.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
@@ -100,38 +101,10 @@ export class TpListTable extends TpRenderable {
 	/** Converts outer list items to rows and inner list items to cells. */
 	protected override render(): void {
 		if (!this.rows) {
-			const lists = this.querySelectorAll(":scope > ul, :scope > ol");
-			const list = lists[0];
-			const items = list
-				? [...list.children].filter((node) => node.tagName === "LI")
-				: [];
-			if (lists.length !== 1 || !items.length) {
-				this.warn("Provide one nonempty ul or ol list to display a table.");
+			const rows = readListTableRows(this);
+			if (typeof rows === "string") {
+				this.warn(rows);
 				return;
-			}
-			const rows: ContentTableRows = [];
-			for (const item of items) {
-				const nested = item.querySelectorAll(":scope > ul, :scope > ol");
-				if (
-					nested.length > 1 ||
-					(nested.length === 1 &&
-						[...item.childNodes].some(
-							(node) => node !== nested[0] && node.textContent?.trim(),
-						))
-				) {
-					this.warn(
-						"Each row must contain only one cell list, or a single cell of content.",
-					);
-					return;
-				}
-				const cells = nested[0]
-					? [...nested[0].children].filter((node) => node.tagName === "LI")
-					: [item];
-				if (!cells.length) {
-					this.warn("Each table row must contain at least one cell.");
-					return;
-				}
-				rows.push(cells.map((cell) => [...cell.childNodes]));
 			}
 			this.rows = rows;
 			this.observer.disconnect();

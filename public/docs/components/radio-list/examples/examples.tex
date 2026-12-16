@@ -44,3 +44,16 @@ example.append(element1);
 document.body.append(example);
 |
 \end{document}
+
+% !tp-example Selection dropdown
+\documentclass{article}
+\begin{document}
+\wcTpRadioList[select,label=Topics,name=topics,value=1]{
+  \wcUl{
+    \wcLi{HTML}
+    \wcLi[disabled]{CSS (unavailable)}
+    \wcLi{JavaScript}
+    \wcLi{Python}
+  }
+}
+\end{document}

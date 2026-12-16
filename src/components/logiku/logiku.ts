@@ -143,8 +143,11 @@ function enableArrowNavigation(
 
 /**
  * The custom `<tp-logiku>` element displays a room-based detective puzzle in which players place suspects and identify the murderer.
- * @summary Places suspects and a victim on a furnished floor plan using witness clues.
+ *
+ * @summary Displays a room-based detective puzzle in which players place suspects and identify the murderer.
  * @tagname tp-logiku
+ * @accessibility Labels placement controls, exposes the notes mode as a pressed state and marks incorrect placements as invalid.
+ * @accessibilityresponsibility Give each character a distinct identifier and explain the clues in text.
  * @attr {boolean} all-rooms = false - Requires an occupant in each room when using legacy positional lists.
  * @cssprop [--tp-logiku-cell-size=4em] Preferred side length of a floor tile.
  * @cssprop [--tp-logiku-clue-icon-size=1.5em] Character icon size in the clue list.

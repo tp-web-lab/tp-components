@@ -5,7 +5,7 @@
 | Control or gesture | Result |
 | --- | --- |
 | :tp-icon:{name="center" size="2em"} Center graph | Fit the entire drawing below the title. A predefined graph is fitted on first display and again on entering fullscreen. Leaving fullscreen restores the previous view. |
-| Drag | Drag optical components from the palette and move them along the bench. |
+| Drag | Drag optical components from the palette and move them along the bench. Click or drag inside a rectangular medium to select or move it; its outline is not the only target. Ray segments remain selectable. |
 | Select | Select any optical element to edit its X and Y coordinates using the sliders. Positive Y is above the optical axis. Lenses, interfaces, mirrors and screens start at a height of 400 bench units. Select one to adjust its height from 100 to 500. Curved surfaces increase their radius or lens thickness if needed to accommodate the aperture. Select the object to edit its height, a lens to edit its signed focal length, a homogeneous medium to edit its refractive index, or a plane interface to edit its left and right indices. |
 | :tp-icon:{library="geometry" name="ray" size="2em"} Select ray | Click a traced segment to highlight it. Click it again to clear the selection. |
 | :tp-icon:{library="geometry" name="intersection" size="2em"} Intersection point | Select an impact or two crossing ray segments to define a named point. |
@@ -15,6 +15,7 @@
 | :tp-icon:{library="geometry" name="perpendicular" size="2em"} Measure optical angles | Choose a marked impact on the bench or in the Impact list to see the local normal and the angles of incidence, reflection and refraction for the traced branches. |
 | Support | Choose between overlapping rays or points. |
 | Drag a measurement value | Reposition an angle, length or area label relative to its measurement. Undo restores its previous position. |
+| Dispersive | Enable or disable wavelength-dependent refraction for the selected medium, interface or thick lens. Water drops start with this option enabled. |
 | Parameter slider | Drag to adjust the selected optical element and watch the rays move. Use the arrow keys to adjust by one step. |
 | :tp-icon:{name="table" size="2em"} Optical analysis | Open or close the analysis panel below the bench. It starts closed. |
 | Using the component | Rays are computed automatically and are not graph edges. |

@@ -19,19 +19,19 @@ The components in the `tp-components` library are grouped by their primary purpo
 | [Feedbacks](#feedbacks) | 4 | Status, messages, and runtime feedback. |
 | [Files](#files) | 4 | File trees, file systems, includes, and embedded documents. |
 | [Forms](#forms) | 13 | Buttons and reusable form controls. |
-| [Games](#games) | 16 | Puzzle and game activities. |
+| [Games](#games) | 18 | Puzzle and game activities. |
 | [Layouts](#layouts) | 20 | Page structure, spacing, alignment, and responsive composition. |
 | [Markup Languages](#markup-languages) | 5 | Markup-language rendering components. |
-| [Medias](#medias) | 9 | Audio and video playback, recording, image comparison, media export and speech tools. |
+| [Medias](#medias) | 12 | Audio and video playback, recording, image comparison, media export and speech tools. |
 | [Overlays](#overlays) | 9 | Dialogs, menus, popovers, and floating contextual content. |
 | [Pickers](#pickers) | 5 | Visual selection of colors, emoji, formulas, icons, and symbols. |
 | [Plots](#plots) | 8 | Geometric constructions, programmatic drawing and mathematical plotting. |
-| [Programming](#programming) | 44 | Components in the Programming family. |
+| [Programming](#programming) | 45 | Components in the Programming family. |
 | [Questions](#questions) | 27 | Quizzes and programming exercises using viewers or playgrounds. |
 | [Simulators](#simulators) | 10 | Interactive automata, circuits, optics, and query simulations. |
 | [Time](#time) | 4 | Clocks, alarms, timers, and chronometers. |
 | [Utilities](#utilities) | 17 | Reusable interaction and content helpers. |
-| **Total** | **244** | |
+| **Total** | **251** | |
 [Classification of the components in `tp-components` by main themes]
 
 ## Base
@@ -208,6 +208,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="audio-recorder" library="components" size="1.25em"></tp-icon> [`<tp-audio-recorder>`](audio-recorder/index.md) | Records microphone audio locally for replay and download. |
 | <tp-icon name="carousel" library="components" size="1.25em"></tp-icon> [`<tp-carousel>`](carousel/index.md) | The custom `<tp-carousel>` element displays images one at a time in a horizontal or vertical carousel. |
 | <tp-icon name="compare" library="components" size="1.25em"></tp-icon> [`<tp-compare>`](compare/index.md) | Before-and-after images comparison. |
+| <tp-icon name="midi-player" library="components" size="1.25em"></tp-icon> [`<tp-midi-player>`](midi-player/index.md) | Plays MIDI files in the browser with adjustable tempo, instrument and transposition. |
 | <tp-icon name="save-audio" library="components" size="1.25em"></tp-icon> [`<tp-save-audio>`](save-audio/index.md) | Saves audio as MP3, OGG or WAV through an associated component. |
 | <tp-icon name="save-image" library="components" size="1.25em"></tp-icon> [`<tp-save-image>`](save-image/index.md) | Downloads an anchored image as SVG, PNG, or WebP. |
 | <tp-icon name="speech-to-text" library="components" size="1.25em"></tp-icon> [`<tp-speech-to-text>`](speech-to-text/index.md) | Transcribes microphone speech into editable text using the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API). |
@@ -278,6 +279,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="prolog" library="components" size="1.25em"></tp-icon> [`<tp-prolog>`](prolog/index.md) | The custom `<tp-prolog>` element provides an interactive Prolog interpreter. |
 | <tp-icon name="prolog-notebook" library="components" size="1.25em"></tp-icon> [`<tp-prolog-notebook>`](prolog-notebook/index.md) | Interactive notebook combining markup and executable Prolog cells. |
 | <tp-icon name="prolog-playground" library="components" size="1.25em"></tp-icon> [`<tp-prolog-playground>`](prolog-playground/index.md) | [SWI-Prolog WASM](https://www.swi-prolog.org) project playground. |
+| <tp-icon name="prolog-tracer" library="components" size="1.25em"></tp-icon> [`<tp-prolog-tracer>`](prolog-tracer/index.md) | The custom `<tp-prolog-tracer>` element records and replays Prolog execution with the explored resolution tree and backtracking. |
 | <tp-icon name="prolog-viewer" library="components" size="1.25em"></tp-icon> [`<tp-prolog-viewer>`](prolog-viewer/index.md) | Displays and runs one Prolog example in a compact interface. |
 | <tp-icon name="python" library="components" size="1.25em"></tp-icon> [`<tp-python>`](python/index.md) | The custom `<tp-python>` element provides an interactive Python interpreter. |
 | <tp-icon name="python-notebook" library="components" size="1.25em"></tp-icon> [`<tp-python-notebook>`](python-notebook/index.md) | The custom `<tp-python-notebook>` element implements the Python Notebook functionality: interactive notebook combining markup and executable code cells. |

@@ -17,7 +17,7 @@
       "static": false,
       "inherited": false,
       "type": "string",
-      "default": "\"\""
+      "default": "\"Generic Notebook\""
     },
     {
       "name": "language",
@@ -35,7 +35,7 @@
       "static": false,
       "inherited": false,
       "type": "string",
-      "default": "\"\""
+      "default": "\"notebook\""
     },
     {
       "name": "readonly",

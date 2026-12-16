@@ -49,7 +49,10 @@
 import { dedent } from "../../utilities/code.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
-import { getComponentSourceBaseUrl } from "../../utilities/source-url.js";
+import {
+	getComponentSourceBaseUrl,
+	resolveComponentSourceUrl,
+} from "../../utilities/source-url.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import { buildIframeDocument } from "../html-viewer/html-viewer.js";
 import {
@@ -174,6 +177,9 @@ export class TpMarkdownViewer extends TpMarkupViewer<MdViewerMode> {
 		mode: MdViewerMode,
 		container: HTMLElement,
 	): Promise<void> {
+		const base = this.src
+			? resolveComponentSourceUrl(this, this.src).href
+			: getComponentSourceBaseUrl(this);
 		if (mode === "render") {
 			container.classList.add("tp-markdown-output");
 			const iframe = document.createElement("iframe");
@@ -184,7 +190,7 @@ export class TpMarkdownViewer extends TpMarkupViewer<MdViewerMode> {
 				/\[[@%^][^\]\n]+\]/.test(source);
 			const html = needsRuntimeRenderer
 				? ""
-				: await renderMarkdownToHtml(source);
+				: await renderMarkdownToHtml(source, base);
 			// Highlighting, native widgets and layout styles initialize in the preview frame.
 			needsRuntimeRenderer ||=
 				/\bdata-mathjax-(?:tex|asciimath)=|<pre\b[^>]*>\s*<code\b|\bdata-md-renderer=|\bdata-tabs\b|class="[^"]*\b(?:tp-md-mdviewer|tp-htmlviewer|tp-md-example|stack|cluster|switcher|sidebar|cover|center|grid|reel|card)\b/.test(
@@ -193,17 +199,14 @@ export class TpMarkdownViewer extends TpMarkupViewer<MdViewerMode> {
 			const renderedSource = needsRuntimeRenderer
 				? `<tp-markdown><script type="tp/markdown">${source.replace(/<\/script/gi, "<\\/script")}</script></tp-markdown>`
 				: html;
-			iframe.srcdoc = buildIframeDocument(
-				renderedSource,
-				getComponentSourceBaseUrl(this),
-			);
+			iframe.srcdoc = buildIframeDocument(renderedSource, base);
 			container.replaceChildren(iframe);
 			return;
 		}
 
 		if (mode === "ast") {
 			const tree = document.createElement("tp-object-tree") as TpObjectTree;
-			tree.setValue(await parseMarkdownToTokens(source));
+			tree.setValue(await parseMarkdownToTokens(source, base));
 			container.replaceChildren(tree);
 			return;
 		}
@@ -214,7 +217,9 @@ export class TpMarkdownViewer extends TpMarkupViewer<MdViewerMode> {
 		editor.lineNumbers = false;
 		editor.wordWrap = true;
 		editor.readonly = true;
-		editor.setValue(formatHtmlForDisplay(await renderMarkdownToHtml(source)));
+		editor.setValue(
+			formatHtmlForDisplay(await renderMarkdownToHtml(source, base)),
+		);
 		container.replaceChildren(editor);
 		this.resyncEditorHeight(editor);
 	}

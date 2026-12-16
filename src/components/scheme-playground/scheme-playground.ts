@@ -102,6 +102,8 @@ import { buildSchemeExecutionDocument } from "./scheme-execution-document.js";
  *
  * @summary Edits and runs a Scheme project with LIPS.
  * @tagname tp-scheme-playground
+ * @accessibility The Scheme playground exposes keyboard-accessible code editors and marks unavailable example choices as disabled.
+ * @accessibilityresponsibility Use descriptive project and file names and explain the expected result.
  * @cssprop [--tp-scheme-playground-help-icon-size=1em] Size of the language help icon.
  * @cssprop [--tp-scheme-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
  * @cssprop [--tp-scheme-playground-workspace-gap=0.75rem] Space between workspace panels.

@@ -101,6 +101,7 @@ function hasGetCode(value: unknown): value is { getCode: () => string } {
  * @tagname tp-copy-code
  *
  * @attr {string} for = "" - ID of the element whose source text is copied, without a leading #.
+ * @attr {string} size = "s" - Size preset for the copy button and its feedback icons. Accepts xxs, xs, s, m, l, xl or xxl.
  * @attr {string} icon = "copy" - Icon name displayed before copying; defaults to copy.
  * @attr {string} success-icon = "check" - Icon name displayed after a successful copy; defaults to check.
  * @attr {string} error-icon = "warning" - Icon name displayed after a failed clipboard copy; defaults to warning.

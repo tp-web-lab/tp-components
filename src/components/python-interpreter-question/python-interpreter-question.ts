@@ -31,6 +31,8 @@ import { TpPythonPlayground } from "../python-playground/python-playground.js";
  *
  * @summary Presents and grades Python exercises in an interactive interpreter.
  * @tagname tp-python-interpreter-question
+ * @accessibility The embedded Python interpreter supports keyboard query submission and tab navigation between the editor and question controls.
+ * @accessibilityresponsibility State the task, test criteria and expected result in the question text.
  * @attr {string} query = "" - Initial query for exploring the program; required to run the interpreter.
  * @attr {string} value = "" - Initial program when src is absent.
  * @keyboard {Enter / Shift+Enter} Reloads changed source and executes the query from its input.

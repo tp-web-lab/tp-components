@@ -85,6 +85,8 @@ References and lists use the nearest `data-tp-reference-scope`, rendered markup 
 
 See [Reference scope](#/components/references.md) for `data-tp-reference-scope`, nested boundaries and an editable example with repeated identifiers.
 
+To include formatted mathematics in glossary list terms, add a direct child with `slot="label"`, for example `<span slot="label">Wavelength — <tp-math value="\lambda"></tp-math></span>`. Keep a plain-text `title` for sorting and accessible fallback labels. Both local and global lists copy this label separately from the definition body.
+
 ### Programming
 
 #### From a programming language

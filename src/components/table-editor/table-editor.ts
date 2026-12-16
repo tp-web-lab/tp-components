@@ -286,6 +286,9 @@ const formatLabels: Record<TableFormat, string> = {
  *
  * @summary Builds and edits tables and exports them as markup, spreadsheet data or images.
  * @tagname tp-table-editor
+ * @accessibility Labels cells by row and column and exposes the current width on each keyboard-operable column separator.
+ * @accessibilityresponsibility Use meaningful header cells and give the table a descriptive caption.
+ * @keyboard {ArrowLeft / ArrowRight} Resize the column at the focused boundary.
  * @cssprop [--tp-table-editor-cell-rows=1] Initial number of rows in a multiline table cell.
  * @cssprop [--tp-table-editor-format-icon-size=1.25em] Size of the table format icons.
  * @cssprop --tp-table-editor-cell-align Horizontal text alignment inside a cell editor.
@@ -294,7 +297,7 @@ const formatLabels: Record<TableFormat, string> = {
  * @cssprop --tp-toolbar-divider-size Length of the toolbar divider.
  * @attr {number} rows = 3 - Number of rows, including the optional header; between 1 and 100.
  * @attr {number} columns = 3 - Number of columns; between 1 and 30.
- * @attr {boolean} heading - Uses the first row as column headings; reflects the Heading checkbox.
+ * @attr {boolean} heading = false - Uses the first row as column headings; reflects the Heading checkbox.
  * @attr {boolean} no-header = false - Treats the first row as ordinary data instead of column headings.
  * @attr {string} caption = "" - Table caption included in exports.
  * @attr {string} src = "" - URL of an HTML, Markdown, AsciiDoc, LaTeX, reStructuredText, CSV, JSON or XLSX table.

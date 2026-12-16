@@ -1,3 +1,5 @@
+/* @cssprop --tp-cryptarithm-cols Number of digit columns used to size equation rows and cells in fullscreen mode. */
+
 :where(:root) {
   --tp-cryptarithm-clock-size: 0.85rem;
   --tp-cryptarithm-game-icon-size: 2em;

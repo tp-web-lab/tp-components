@@ -9,8 +9,12 @@
  * @summary Shared base class for tp-* components.
  */
 /**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+/**
+ * @tp-dependency tp-save-image
+ * @summary Downloads an anchored image as SVG, PNG or WebP.
  */
 /**
  * @tp-dependency tp-toolbar
@@ -22,7 +26,8 @@
  */
 // tp-docgen:dependencies:end
 
-import "../button/button.js";
+import "../icon-button/icon-button.js";
+import "../save-image/save-image.js";
 import "../toolbar/toolbar.js";
 import {
 	executeProgram,
@@ -51,9 +56,9 @@ function escapeHtml(value: string): string {
  *
  * @summary Provides a turtle DSL rendering component.
  * @tagname tp-turtle
- * @attr {string} download-name = "" - Filename for SVG downloads. The .svg extension is appended when missing; empty uses turtle.svg.
- * @attr {string} save-label = "" - Text of the SVG download button; empty uses Save SVG.
- * @attr {string} replay-label = "" - Text of the button that replays the drawing commands; empty uses Replay.
+ * @attr {string} download-name = "" - Base filename for image downloads. The selected format supplies the extension.
+ * @attr {string} save-label = "" - Accessible label of the image export menu; empty uses Save image.
+ * @attr {string} replay-label = "" - Accessible label of the button that replays the drawing commands; empty uses Replay.
  * @attr {string} label = "" - Optional caption displayed below the drawing.
  * @attr {string} background = "" - CSS color of the drawing background, or transparent.
  * @attr {string} height = "" - Drawing coordinate height as a number; also determines the SVG aspect ratio. Use a positive value for a visible drawing.
@@ -160,8 +165,8 @@ export class TpTurtle extends TpRenderable {
 
 		this.innerHTML = `
       <tp-toolbar class="tp-turtle-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Turtle drawing controls">
-        <tp-button size="s" type="button" data-action="replay">${escapeHtml(this.getReplayLabel())}</tp-button>
-        <tp-button size="s" type="button" data-action="save-svg">${escapeHtml(this.getSaveLabel())}</tp-button>
+        <tp-icon-button section="start" name="reset" data-action="replay" label="${escapeHtml(this.getReplayLabel())}"></tp-icon-button>
+        <tp-save-image section="end" filename="${escapeHtml(this.getAttribute("download-name")?.trim() || "turtle")}"></tp-save-image>
       </tp-toolbar>
       <figure class="tp-turtle-figure">
         <div class="tp-turtle-viewport" data-role="svg-host">${svgMarkup}</div>
@@ -172,12 +177,16 @@ export class TpTurtle extends TpRenderable {
 		this.ensureResponsiveSvg();
 
 		this.querySelector<HTMLElement>(
-			'tp-button[data-action="replay"]',
+			'tp-icon-button[data-action="replay"]',
 		)?.addEventListener("click", () => this.replayCurrentProgram());
 
-		this.querySelector<HTMLElement>(
-			'tp-button[data-action="save-svg"]',
-		)?.addEventListener("click", () => this.downloadCurrentSvg());
+		const save = this.querySelector("tp-save-image");
+		if (save) {
+			save.target = this;
+			const label = this.getAttribute("save-label")?.trim();
+			if (label)
+				save.querySelector("tp-icon-button")?.setAttribute("label", label);
+		}
 	}
 
 	/** Replays the current turtle program from its beginning. */
@@ -345,25 +354,14 @@ export class TpTurtle extends TpRenderable {
 		frame();
 	}
 
-	/** Downloads the current turtle drawing as SVG. */
-	downloadCurrentSvg(): void {
-		this.stopReplay();
+	/** Exports the complete drawing, even during animated replay. */
+	exportSvg(): string {
+		return this.renderSvgFromLines(parseProgram(this.lastExpanded));
+	}
 
-		const lines = parseProgram(this.lastExpanded);
-		let svgText = this.renderSvgFromLines(lines);
-		if (!svgText.startsWith("<?xml")) {
-			svgText = `<?xml version="1.0" encoding="UTF-8"?>\n${svgText}`;
-		}
-
-		const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
-		const url = URL.createObjectURL(blob);
-		const a = document.createElement("a");
-		a.href = url;
-		a.download = this.getDownloadName();
-		document.body.append(a);
-		a.click();
-		a.remove();
-		URL.revokeObjectURL(url);
+	/** Saves the complete drawing as an SVG through the image export menu. */
+	async downloadCurrentSvg(): Promise<void> {
+		await this.querySelector("tp-save-image")?.save("svg");
 	}
 
 	private stopReplay(): void {
@@ -386,7 +384,7 @@ export class TpTurtle extends TpRenderable {
 	}
 
 	private ensureResponsiveSvg(): void {
-		const svgElement = this.querySelector("svg");
+		const svgElement = this.querySelector(".tp-turtle-viewport > svg");
 		if (!(svgElement instanceof SVGElement)) return;
 		svgElement.setAttribute("role", "img");
 		svgElement.setAttribute(
@@ -398,17 +396,8 @@ export class TpTurtle extends TpRenderable {
 		svgElement.style.height = "auto";
 	}
 
-	private getSaveLabel(): string {
-		return this.getAttribute("save-label")?.trim() || "Save SVG";
-	}
-
 	private getReplayLabel(): string {
 		return this.getAttribute("replay-label")?.trim() || "Replay";
-	}
-
-	private getDownloadName(): string {
-		const raw = this.getAttribute("download-name")?.trim() || "turtle.svg";
-		return raw.toLowerCase().endsWith(".svg") ? raw : `${raw}.svg`;
 	}
 
 	private readProgramSource(): Promise<string> {
@@ -431,4 +420,10 @@ export class TpTurtle extends TpRenderable {
 
 if (!customElements.get("tp-turtle")) {
 	customElements.define("tp-turtle", TpTurtle);
+}
+
+declare global {
+	interface HTMLElementTagNameMap {
+		"tp-turtle": TpTurtle;
+	}
 }

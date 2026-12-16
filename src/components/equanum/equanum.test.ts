@@ -19,7 +19,10 @@ it("displays a number in light DOM and previews the equation from its reference"
 	expect(
 		document.querySelector("tp-ref tp-tooltip tp-math")?.getAttribute("value"),
 	).toBe("x=1");
-	definition?.setAttribute("number", "3");
+	if (!definition) throw new Error("Missing equation");
+	definition.label = "Identity";
+	expect(definition.getAttribute("label")).toBe("Identity");
+	definition.setAttribute("number", "3");
 	await settle();
 	expect(document.querySelector("tp-ref button")?.textContent).toBe("(3)");
 });

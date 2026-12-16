@@ -90,11 +90,17 @@ Use `<tp-html-multi-pages>` as shown below.
 
 The language selector appears only when `langs` declares at least two distinct comma-separated language codes (for example, `langs="fr,en"`). Without `langs`, or with a single language, it stays hidden. Changes to `langs` update the selector immediately; translation-file availability does not control its visibility.
 
-The default toolbar places Search, Clock, Language (only when multiple languages are declared), Color, Theme and Fullscreen on the right, and Home, Menu, Code, Calculator and Personal annotations on the left, in that order. The document title stays between these groups.
+The default toolbar places Search, Clock, Language (only when multiple languages are declared), Color, Theme and Fullscreen on the right, and Home, Menu, Save as ZIP, Code, Calculator and Personal annotations on the left, in that order. The document title stays between these groups.
 
 #### Toolbar selection
 
-Set `toolbar="home,menu,code,theme,fullscreen"` to select the visible commands. Supported names are `home`, `menu`, `search`, `code`, `calc`, `postit`, `clock`, `lang`, `color`, `theme`, `screen` and `fullscreen`. Names are comma-separated and case-insensitive; duplicates and unknown names are ignored. Controls keep their standard order.
+Set `toolbar="home,menu,code,theme,fullscreen"` to select the visible commands. Supported names are `home`, `menu`, `search`, `zip`, `code`, `calc`, `postit`, `clock`, `lang`, `color`, `theme`, `screen` and `fullscreen`. Names are comma-separated and case-insensitive; duplicates and unknown names are ignored. Controls keep their standard order.
+
+Use `toolbar="zip"` to show only **Save as ZIP**, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
+
+**Recommended layout.** Keep all authored content under `public/docs/`, including pages, translations, `figures/`, `data/`, styles and attachments. Use relative links between files. Keep the application entry point `index.html` at the project root.
+
+Add `documentArchive()` from `@tp/tp-components/document-archive` to the Vite plugins to include every file under `public/docs/`, even if no page links to it. For existing layouts, `include` lists top-level public paths and `extraFiles` lists additional published files. Without this inventory the reader follows known document pages and recognizable resource references.
 
 Unlike single-page documents, omitting `toolbar` keeps the complete multi-page toolbar for backward compatibility. An empty value also enables every command; `toolbar="none"` hides all commands. The title, logo and repository link remain available. The language selector additionally requires at least two configured languages. Changing the attribute updates visibility without reloading the current page or resetting the sidebar.
 
@@ -115,7 +121,31 @@ For a Markdown navbar:
 
 Use `logo="logo.svg"` with `logo-href="https://example.org/"` to display the logo as a borderless `tp-button`, with a fixed height of `2em` and a width that follows the logo’s proportions, that opens the associated website in the current tab. Relative destinations resolve against the page URL. When `logo-href` is omitted or empty, it defaults to `./` (the current directory). An invalid or non-HTTP(S) destination leaves the logo visible but inactive. Both attributes update immediately. Single-page documents also require `toolbar` to display the toolbar.
 
+#### Collapsible sections
+
+Set a default heading selector for every page on the reader in `index.html`.
+
+```html
+<tp-html-multi-pages repository="./docs" data-tp-collapsible="h2"></tp-html-multi-pages>
+```
+
+A page can override this default with a declaration near the beginning of its content. Use `<template data-tp-collapsible=""></template>` to disable folding for that page.
+
+```html
+<template data-tp-collapsible="h2"></template>
+
+<h2 id="figures">Figures</h2>
+<p>Figures in this book</p>
+
+<h2 id="tables">Tables</h2>
+<p>Tables in this book</p>
+```
+
+The reader puts each matching heading in a native `summary` and groups its following siblings up to the next heading of the same or higher level. Sections start closed. Add `open` to the template to expand them initially. Use `h2,h3` for nested sections or `h2:not(.fixed)` to leave selected headings visible. The selector applies to headings in the rendered document. Numbering and the local table of contents keep the original headings. Following a fragment or selecting a search result opens the enclosing sections.
+
 #### Continuous numbering across pages
+
+When the reader enables section numbering, the sidebar automatically prefixes page links with the first `h1` number and fragment links with the target heading number. Appendix letters follow the same counters. Unnumbered headings keep their original link text. Write the sidebar titles without numbers. The reader indexes the pages in the background using the global list cache.
 
 Set the reader’s `numbering` attribute to share counters in sidebar order. For example:
 

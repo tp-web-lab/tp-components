@@ -82,11 +82,11 @@ The shared reader uses the first available source in this order: **`src` → `va
 ### Initial configuration
 
 - To change the drawing background, set `background` to a CSS color.
-- To name the downloaded SVG, set `download-name` to the preferred filename.
+- To name the downloaded image, set `download-name` to the preferred filename.
 - To set the drawing’s coordinate height, set `height` to a positive number.
 - To caption the drawing, set `label` to the caption text.
-- To rename the replay button, set `replay-label` to the button label.
-- To rename the SVG download button, set `save-label` to the button label.
+- To label the replay button, set `replay-label` to the button label.
+- To label the image export menu, set `save-label` to the button label.
 - To load a Turtle program, set `src` to its URL.
 - To set the drawing’s coordinate width, set `width` to a positive number.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
@@ -99,6 +99,8 @@ The shared reader uses the first available source in this order: **`src` → `va
 This component has no dedicated keyboard shortcuts.
 
 ### Authoring
+
+Use **Replay** on the left to restart the drawing. **Save image** on the right exports the complete drawing as SVG, PNG or WebP.
 
 #### Turtle language and grammar
 
@@ -284,8 +286,12 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
-@tp-dependency tp-button
-@summary Button component that supports native button and link rendering.
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
+<!--
+@tp-dependency tp-save-image
+@summary Downloads an anchored image as SVG, PNG or WebP.
 -->
 <!--
 @tp-dependency tp-toolbar
@@ -293,7 +299,8 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
-- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
+- [`<tp-save-image>`](#/components/save-image/index.md) : Downloads an anchored image as SVG, PNG or WebP.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External

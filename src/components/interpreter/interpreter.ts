@@ -422,7 +422,7 @@ export abstract class TpInterpreter extends TpRenderable {
 				this.editor.value =
 					this.editedSource ??
 					(await readInterpreterSource(this, this.language));
-				this.editor.toolbar = true;
+				this.editor.toolbar = this.mode !== "simple";
 				this.editor.lineNumbers = true;
 				this.editor.wordWrap = true;
 				container.append(this.editor);

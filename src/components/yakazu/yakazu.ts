@@ -133,12 +133,12 @@ import style from "./yakazu.css?inline";
  *
  * @summary Presents a Yakazu number puzzle with pencil marks, validation and undo controls.
  * @element tp-yakazu
- * @event tp-yakazu-playback-frame - Fires after displaying a Prolog frame. The solved frame includes the technique for each deduction in order.
- * @eventdetail tp-yakazu-playback-frame - { solved: boolean, techniques: string[] }
- * @attr {string} level - Initial puzzle creation level. Defaults to basic.
- * @attr {boolean} player-disabled - Locks the Player menu to the configured player.
- * @attr {boolean} playback-disabled - Disables built-in playback for an externally controlled board.
- * @attr {string} player - User or prolog. Defaults to user.
+ * @event tp-yakazu-playback-frame Fires after each Prolog playback frame. Only the final solved frame sets solved to true and lists the deduction techniques in order. Other frames report an empty list.
+ * @eventdetail tp-yakazu-playback-frame { solved: boolean; techniques: string[] }
+ * @attr {string} level = "basic" - Initial difficulty for puzzle generation. Accepts basic, intermediate, advanced or expert.
+ * @attr {boolean} player-disabled = false - Locks the Player menu to the configured player.
+ * @attr {boolean} playback-disabled = false - Disables built-in playback for an externally controlled board.
+ * @attr {string} player = "user" - Select user for manual play or prolog for automated solving.
  * @tagname tp-yakazu
  * @cssprop [--tp-yakazu-clock-size=0.85rem] Font size of the game chronometer.
  * @cssprop [--tp-yakazu-game-icon-size=2em] Size of the game icon in the header and rules drawer.

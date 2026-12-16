@@ -1,0 +1,25 @@
+<tp-html-viewer label="tp-midi-player" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Play Frère Jacques, then change the instrument, tempo or key while listening.">
+      <tp-midi-player src="/docs/components/midi-player/examples/frere-jacques.mid"></tp-midi-player>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/midi-player/midi-player.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-midi-player");
+      element1.setAttribute("src", "/docs/components/midi-player/examples/frere-jacques.mid");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+
+    <div role="example" label="Slow practice" data-description="Listen at half speed with the flute sound. The compact player keeps only playback controls visible.">
+      <tp-midi-player lite tempo="50" instrument="73" src="/docs/components/midi-player/examples/frere-jacques.mid"></tp-midi-player>
+    </div>
+  </template>
+</tp-html-viewer>

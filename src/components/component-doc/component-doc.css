@@ -1,0 +1,16 @@
+:where(:root){
+  --tp-component-viewer-help-icon-size: 2em;
+}
+tp-component-doc {display:block;min-inline-size:0;}
+.tp-component-viewer-table { overflow-x: auto; }
+.tp-component-viewer-table table { inline-size: 100%; border-collapse: collapse; }
+.tp-component-viewer-table :is(th, td) { padding: .4rem; text-align: start; vertical-align: top; border-block-end: 1px solid var(--tp-brand-stroke-mid); overflow-wrap: anywhere; }
+.tp-component-viewer-table td:first-child { font-family: monospace; }
+.tp-component-viewer-table th,
+.tp-component-viewer-table [data-api-column="name"],
+.tp-component-viewer-table [data-api-column="default"] { white-space: nowrap; overflow-wrap: normal; }
+.tp-component-viewer-table[data-api-table="methods"] table { display: table; table-layout: fixed; inline-size: 100%; }
+.tp-component-viewer-table[data-api-table="methods"] :is(th, td) { inline-size: 50%; white-space: normal; overflow-wrap: anywhere; }
+tp-component-doc[hidden] {display:none;}
+
+tp-component-doc pre {overflow:auto;}

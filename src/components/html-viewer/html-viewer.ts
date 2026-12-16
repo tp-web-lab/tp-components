@@ -680,58 +680,6 @@ function addTpLoaderImport(source: string): string {
 ${VIEWER_LOADER_BLOCK}`;
 }
 
-function formatViewerSourceForDisplay(source: string): string {
-	return formatHtmlForDisplay(source).replace(
-		VIEWER_LOADER_COMMENT,
-		`\n${VIEWER_LOADER_COMMENT}`,
-	);
-}
-
-function isComponentImportOnlyScript(script: HTMLScriptElement): boolean {
-	const source = script.textContent?.trim() ?? "";
-	if (source === "") {
-		return false;
-	}
-
-	return /^(?:import\s+["']\/?components\/[a-z0-9-]+\/[a-z0-9-]+\.js["'];?\s*)+$/i.test(
-		source,
-	);
-}
-
-function preferTpLoaderImport(source: string): string {
-	if (
-		!sourceContainsTpElement(source) ||
-		sourceImportsTpLoader(source) ||
-		sourceImportsComponents(source)
-	) {
-		return source;
-	}
-
-	const template = document.createElement("template");
-	template.innerHTML = source;
-	const componentImportScripts = Array.from(
-		template.content.querySelectorAll<HTMLScriptElement>(
-			'script[type="module"]',
-		),
-	).filter(isComponentImportOnlyScript);
-
-	if (componentImportScripts.length === 0) {
-		return addTpLoaderImport(source);
-	}
-
-	const loaderTemplate = document.createElement("template");
-	loaderTemplate.innerHTML = VIEWER_LOADER_BLOCK;
-	componentImportScripts[0]?.replaceWith(
-		loaderTemplate.content.cloneNode(true),
-	);
-
-	for (const script of componentImportScripts.slice(1)) {
-		script.remove();
-	}
-
-	return template.innerHTML.trim();
-}
-
 function createIframeBaseElement(baseHref: string | null): string {
 	if (baseHref === null) return "";
 	return `    <base href="${escapeAttribute(baseHref)}" />\n`;
@@ -871,14 +819,9 @@ export function extractHtmlExamples(source: string) {
 function readExamples(
 	source: string,
 	context: HtmlViewerContext,
-	loadTpComponents = true,
 	preserveSource = false,
 ): HtmlViewerExample[] {
-	const prepareSource = (value: string): string => {
-		if (preserveSource) return dedent(value);
-		const sanitized = sanitizeViewerSource(value);
-		return loadTpComponents ? preferTpLoaderImport(sanitized) : sanitized;
-	};
+	const prepareSource = preserveSource ? dedent : sanitizeViewerSource;
 	const examples = extractHtmlExamples(source).map((example) => ({
 		...example,
 		source: prepareSource(example.source),
@@ -973,13 +916,12 @@ export class TpHtmlViewer extends TpMarkupViewer<
 		return readExamples(
 			rawSource,
 			{ baseHref },
-			!this.hasAttribute("no-loader"),
 			this.hasAttribute("preserve-source"),
 		).map((example) => ({
 			...example,
 			source: this.hasAttribute("preserve-source")
 				? example.source
-				: formatViewerSourceForDisplay(example.source),
+				: formatHtmlForDisplay(example.source),
 		}));
 	}
 

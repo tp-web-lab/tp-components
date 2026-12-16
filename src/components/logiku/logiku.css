@@ -1,3 +1,5 @@
+/* @cssprop --tp-logiku-columns Number of columns in the puzzle grid, used to size the board and its notepad. */
+
 tp-logiku[data-tp-game-scope] {
   display: flow-root;
   inline-size: auto;

@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { clearComponentDocCache } from "../../utilities/component-doc.js";
 import codeEditorApi from "../code-editor/code-editor.json";
 import globalListApi from "../global-listof/global-listof.json";
 import { TpComponentViewer } from "./component-viewer.js";
@@ -66,6 +67,7 @@ function preview(viewer: TpComponentViewer) {
 	return target;
 }
 afterEach(() => {
+	clearComponentDocCache();
 	document.body.replaceChildren();
 	vi.restoreAllMocks();
 });
@@ -348,12 +350,26 @@ it("orders booleans, enums and wrapping typed fields without rewriting API order
 		[
 			...(viewer.querySelector("[data-component-controls]")?.children ?? []),
 		].map((item) => item.localName),
-	).toEqual(["tp-checkbox-list", "tp-radio-list", "tp-cluster"]);
+	).toEqual(["tp-checkbox-list", "tp-cluster"]);
 	expect(
 		[...(viewer.querySelector("[data-component-fields]")?.children ?? [])].map(
 			(item) => item.localName,
 		),
-	).toEqual(["tp-textfield", "tp-numberfield", "tp-datefield", "tp-timefield"]);
+	).toEqual([
+		"tp-radio-list",
+		"tp-textfield",
+		"tp-numberfield",
+		"tp-datefield",
+		"tp-timefield",
+	]);
+	expect(
+		viewer
+			.querySelector('[data-component-setting="variant"]')
+			?.hasAttribute("select"),
+	).toBe(true);
+	expect(
+		viewer.querySelector("[data-component-mode]")?.hasAttribute("select"),
+	).toBe(false);
 });
 it("suppresses boilerplate descriptions but preserves informative documentation", async () => {
 	vi.spyOn(globalThis, "fetch").mockImplementation(
@@ -559,7 +575,7 @@ it("opens the interpreter class listed in the configured TypeDoc directory", asy
 				viewer
 					.querySelector(".tp-component-viewer-api > iframe")
 					?.getAttribute("src"),
-			).toBe(new URL("/reference/api/" + page, document.baseURI).href),
+			).toBe(new URL(`/reference/api/${page}`, document.baseURI).href),
 		);
 	} finally {
 		meta.remove();
@@ -1205,4 +1221,31 @@ it("keeps the ABC headers and melody when a lyric is edited in Demo", async () =
 	input.dispatchEvent(new Event("change", { bubbles: true }));
 	expect(score.value).toBe(changed);
 	expect(score.querySelector("svg text")?.textContent?.trim()).toBe("do");
+});
+
+it("edits a component without exporting the demo runtime", async () => {
+	mockFetch();
+	const viewer = document.createElement(
+		"tp-component-viewer",
+	) as TpComponentViewer;
+	viewer.setAttribute("editor", "");
+	viewer.tag = "tp-button";
+	viewer.innerHTML =
+		'<script type="tp/html"><tp-button class="intro" data-doc-site="components">Explore</tp-button></script>';
+	const ready = new Promise((resolve) =>
+		viewer.addEventListener("tp-component-viewer-ready", resolve, {
+			once: true,
+		}),
+	);
+	document.body.append(viewer);
+	await ready;
+	expect(
+		viewer.querySelector("[data-component-mode], .tp-component-viewer-api"),
+	).toBeNull();
+	expect(
+		viewer.querySelector<HTMLElement>(".tp-component-viewer-demo")?.hidden,
+	).toBe(false);
+	expect(viewer.getConfiguredHTML()).toBe(
+		'<tp-button class="intro" data-doc-site="components">Explore</tp-button>',
+	);
 });

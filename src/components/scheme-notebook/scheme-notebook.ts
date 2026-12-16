@@ -18,6 +18,8 @@ import { TpNotebook } from "../notebook/notebook.js";
  * @tp-dependency tp-notebook
  * @summary Combines written explanations and executable Scheme code in an interactive notebook.
  * @tagname tp-scheme-notebook
+ * @accessibility The Scheme notebook provides a labelled toolbar and a keyboard command to run the current cell.
+ * @accessibilityresponsibility Introduce each cell with its purpose and describe any graphical output.
  * @summary Interactive Scheme notebook with markup and code cells.
  * @keyboard {Shift+Enter} Reload changed source and execute the current cell query, or render the current markup cell.
  * @example

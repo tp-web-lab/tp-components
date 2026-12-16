@@ -21,7 +21,7 @@
     },
     {
       "name": "download-name",
-      "description": "Filename for SVG downloads. The .svg extension is appended when missing; empty uses turtle.svg.",
+      "description": "Base filename for image downloads. The selected format supplies the extension.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -48,7 +48,7 @@
     },
     {
       "name": "replay-label",
-      "description": "Text of the button that replays the drawing commands; empty uses Replay.",
+      "description": "Accessible label of the button that replays the drawing commands; empty uses Replay.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -57,7 +57,7 @@
     },
     {
       "name": "save-label",
-      "description": "Text of the SVG download button; empty uses Save SVG.",
+      "description": "Accessible label of the image export menu; empty uses Save image.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -85,9 +85,14 @@
   ],
   "methods": [
     {
-      "name": "downloadCurrentSvg(): void",
+      "name": "downloadCurrentSvg(): Promise<void>",
       "inherited": false,
-      "description": "Downloads the current turtle drawing as SVG."
+      "description": "Saves the complete drawing as an SVG through the image export menu."
+    },
+    {
+      "name": "exportSvg(): string",
+      "inherited": false,
+      "description": "Exports the complete drawing, even during animated replay."
     },
     {
       "name": "help(): Promise<void>",
@@ -124,8 +129,12 @@
       "summary": "Shared base class for tp-* components."
     },
     {
-      "name": "tp-button",
-      "summary": "Button component that supports native button and link rendering."
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-save-image",
+      "summary": "Downloads an anchored image as SVG, PNG or WebP."
     },
     {
       "name": "tp-toolbar",
@@ -142,7 +151,7 @@
   "userHelp": {
     "displayName": "Turtle",
     "introduction": "The custom `<tp-turtle>` element provides a turtle DSL rendering component.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | View the drawing and use the available replay and download controls. |\n| <!-- button --> Replay | Runs the drawing program again. |\n| <!-- button --> Save SVG | Saves the generated drawing as SVG. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"reset\" size=\"2em\"} Replay | Restart the drawing from the beginning. |\n| :tp-icon:{name=\"image-download\" size=\"2em\"} Save image | Choose SVG, PNG or WebP to save the complete drawing. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

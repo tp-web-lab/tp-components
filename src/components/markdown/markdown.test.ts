@@ -67,8 +67,11 @@ describe("<tp-markdown>", () => {
 
 	it("renders inline, external and recursively included sources", async () => {
 		const responses = new Map([
-			["http://localhost:3000/root.md", "# Remote\n::include{child.md}"],
-			["http://localhost:3000/child.md", "Child"],
+			[
+				"http://localhost:3000/docs/root.md",
+				'# Remote\n\n![](./song.wav){media=audio controls="true"}\n\n::include{child.md}',
+			],
+			["http://localhost:3000/docs/child.md", "Child"],
 		]);
 		vi.stubGlobal(
 			"fetch",
@@ -86,9 +89,12 @@ describe("<tp-markdown>", () => {
 			expect(element.hasAttribute("data-tp-markdown-rendered")).toBe(true),
 		);
 		expect(element.querySelector("h1")?.textContent).toBe("Inline");
-		element.src = "/root.md";
+		element.src = "/docs/root.md";
 		await vi.waitFor(() => expect(element.textContent).toContain("Child"));
 		expect(element.querySelector("h1")?.textContent).toBe("Remote");
+		expect(element.querySelector("audio")?.src).toBe(
+			"http://localhost:3000/docs/song.wav",
+		);
 		element.src = "";
 		expect(element.hasAttribute("src")).toBe(false);
 	});

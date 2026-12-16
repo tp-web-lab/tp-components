@@ -340,6 +340,35 @@ numbering:
 );
 
 it("derives appendix equation, bibliography and figure reference labels in the HTML pivot", async () => {
+	for (const label of ["Figure", "Fig.", ""]) {
+		const config = {
+			section: { enabled: true },
+			"figure-web": {
+				enabled: true,
+				label,
+				prefix: "web ",
+				selector: "figure[data-series=web]",
+			},
+		};
+		const fragment = `<template data-tp-numbering>${JSON.stringify(config)}</template><h1>Optics</h1><a href="#timeline" data-numbering-ref="timeline"> </a><a href="#timeline" data-numbering-ref="timeline">figure</a><figure id="timeline" data-series="web"><figcaption>Timeline</figcaption></figure>`;
+		const first = await markupToHtml(fragment, "html", document.baseURI);
+		for (const html of [
+			first,
+			await markupToHtml(first, "html", document.baseURI),
+			htmlToMarkup(fragment, "html"),
+		]) {
+			const doc = new DOMParser().parseFromString(html, "text/html");
+			const links = doc.querySelectorAll("a");
+			expect(links[0]?.textContent?.trim()).toBe(
+				`${label ? `${label} ` : ""}web 1.1`,
+			);
+			expect(links[1]?.textContent?.trim()).toBe("figure web 1.1");
+			expect(
+				links[0]?.querySelectorAll('[data-tp-numbering-generated="reference"]'),
+			).toHaveLength(1);
+		}
+	}
+
 	const source = `<template data-tp-numbering>{"section":{"enabled":true},"figure":{"enabled":true},"formula":{"enabled":true,"selector":"tp-equanum"},"citation":{"enabled":true,"within":false,"prefix":"H","selector":"tp-biblio"}}</template>
 	<h1>Optics</h1><h1 data-appendix>Fermat</h1><h2>Principle</h2>
 	<a href="#path" data-numbering-ref="path">figure</a>
@@ -354,4 +383,32 @@ it("derives appendix equation, bibliography and figure reference labels in the H
 		expect(doc.querySelector("tp-equanum")?.getAttribute("number")).toBe("A.1");
 		expect(doc.querySelector("tp-biblio")?.getAttribute("label")).toBe("[H1]");
 	}
+});
+
+it("restarts alphabetical lists per chapter without consuming book appendix letters", async () => {
+	const source = `<template data-tp-numbering>{"section":{"enabled":true,"maxLevel":2}}</template>
+	<h1>Optics</h1><h2>Light</h2><h3>Rays</h3>
+	<section><h2 data-appendix>Annexe</h2><h3>Figures</h3><h3>Notes</h3></section>
+	<h1>Mirrors</h1><h2 data-appendix>Annexe</h2><h3>Figures</h3>
+	<h1 data-appendix>Fermat</h1><h2>Principle</h2>
+	<h2 data-appendix>Annexe</h2><h3>Figures</h3>`;
+	const html = await markupToHtml(source, "html", document.baseURI);
+	const doc = new DOMParser().parseFromString(html, "text/html");
+	expect(
+		[...doc.querySelectorAll("h1,h2,h3")].map((node) => node.textContent),
+	).toEqual([
+		"1 Optics",
+		"1.1 Light",
+		"Rays",
+		"A Annexe",
+		"A.1 Figures",
+		"A.2 Notes",
+		"2 Mirrors",
+		"A Annexe",
+		"A.1 Figures",
+		"A Fermat",
+		"A.1 Principle",
+		"B Annexe",
+		"B.1 Figures",
+	]);
 });

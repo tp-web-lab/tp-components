@@ -61,7 +61,6 @@ The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and *
 
 ### Initial configuration
 
-
 - To load a source file, set **`src`** to its URL.
 - To supply ABC notation directly, set **`value`** to the score text. Use `&#10;` for line breaks in an HTML attribute.
 - To open a specific tune in a book, set **`tune-id`** to its `X:` reference. An omitted or unknown reference selects the first tune.
@@ -179,14 +178,37 @@ All tp-components and external tools used by this component are loaded automatic
 
 ### Internal
 
-- [tp-base](../base/index.md)
-- [tp-icon-button](../icon-button/index.md)
+<!--
+@tp-dependency tp-base
+@summary Shared base class for tp-* components.
+-->
+<!--
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
+<!--
+@tp-dependency tp-numberfield
+@summary Numeric field with an optional native range slider.
+-->
+<!--
+@tp-dependency tp-save-audio
+@summary Downloads an anchored audio as MP3, OGG or WAV.
+-->
+<!--
+@tp-dependency tp-save-image
+@summary Downloads an anchored image as SVG, PNG or WebP.
+-->
 
-- [tp-numberfield](../numberfield/index.md)
-- [tp-save-audio](../save-audio/index.md)
-- [tp-save-image](../save-image/index.md)
+- [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
+- [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
+- [`<tp-save-audio>`](#/components/save-audio/index.md) : Downloads an anchored audio as MP3, OGG or WAV.
+- [`<tp-save-image>`](#/components/save-image/index.md) : Downloads an anchored image as SVG, PNG or WebP.
 
 ### External
 
-[abcjs](https://www.abcjs.net/) renders the notation and synthesizes audio using remotely loaded FluidR3 GM samples.
+<!--
+@summary No external dependency.
+-->
+No external dependency
 <!-- tp-docgen:dependencies:end -->

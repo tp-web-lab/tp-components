@@ -861,7 +861,8 @@ export class TpIconPicker extends TpRenderable {
 				input.type = definition.type;
 				input.id = `${idPrefix}-${definition.name}`;
 				input.dataset.tpIconPickerOption = definition.name;
-				if (definition.value !== undefined) input.value = definition.value;
+				if (definition.value !== undefined)
+					input.defaultValue = definition.value;
 				if (definition.placeholder !== undefined)
 					input.placeholder = definition.placeholder;
 				if (definition.step !== undefined) input.step = definition.step;
@@ -1013,17 +1014,24 @@ export class TpIconPicker extends TpRenderable {
 		};
 	}
 
-	/**
-	 * Applies configured presentation options only to the selected `<tp-icon>`.
-	 *
-	 * @summary Refreshes the selected icon preview.
-	 * @internal
-	 */
-	private applyIconOptionsToPreviews(): void {
-		const options = this.getIconOptions();
-		const icon = this.selectedIconElement;
-		if (icon === null) return;
+	/** Initializes the presentation controls from an inline icon or insertion defaults. */
+	public setIconOptionsFrom(icon: Element | null, defaultSize = "1em"): void {
+		for (const [name, input] of Object.entries(this.iconOptionInputs)) {
+			if (input.type === "checkbox") {
+				input.checked = icon?.hasAttribute(name) ?? false;
+			} else {
+				input.value =
+					icon?.getAttribute(name) ??
+					(icon ? "" : name === "size" ? defaultSize : input.defaultValue);
+			}
+		}
+		this.applyIconOptionsToPreviews();
+		this.syncCopyControls();
+	}
 
+	/** Applies the current presentation settings without changing the icon identity. */
+	public applyIconOptionsTo(icon: Element): void {
+		const options = this.getIconOptions();
 		const setOptionalAttribute = (name: string, value: string): void => {
 			if (value === "") icon.removeAttribute(name);
 			else icon.setAttribute(name, value);
@@ -1035,6 +1043,20 @@ export class TpIconPicker extends TpRenderable {
 		icon.toggleAttribute("flip-h", options.flipH);
 		icon.toggleAttribute("flip-v", options.flipV);
 		icon.toggleAttribute("spin", options.spin);
+	}
+
+	/**
+	 * Applies configured presentation options only to the selected `<tp-icon>`.
+	 *
+	 * @summary Refreshes the selected icon preview.
+	 * @internal
+	 */
+	private applyIconOptionsToPreviews(): void {
+		const options = this.getIconOptions();
+		const icon = this.selectedIconElement;
+		if (icon === null) return;
+
+		this.applyIconOptionsTo(icon);
 
 		if (this.selectedPreviewElement !== null) {
 			if (this.selectedItem === null) {

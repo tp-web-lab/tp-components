@@ -21,6 +21,11 @@ export function documentHelpButtons(host: HTMLElement): HTMLElement {
 				"menu",
 			],
 			[
+				"Save as ZIP",
+				"Save the document sources and local resources as a ZIP archive.",
+				"folder-zip",
+			],
+			[
 				"Code",
 				"Display the source of the current page; click again to return to the rendered document.",
 				"code",

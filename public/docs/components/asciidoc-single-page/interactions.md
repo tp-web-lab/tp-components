@@ -8,7 +8,11 @@ The toolbar is optional. The interactions below are available only when the corr
 | --- | --- |
 | Local navigation link (right of the toolbar) | Open the linked document or website. The local navigation stays available when changing pages in a multipage document. |
 | :tp-icon:{name="source" library="components" size="2em"} Source repository | Open the linked Git repository in a new tab. |
-| :tp-icon:{name="code" size="2em"} Code | Open or close the document source in a drawer, without replacing the rendered document. |
+| :tp-icon:{name="folder-zip" size="2em"} Save as ZIP | Choose a filename and save the document sources and local resources in one archive. |
+| :tp-icon:{name="code" size="2em"} Code | Open or close the source editor without losing the draft. |
+| <!-- button --> Play (source drawer) | Render the draft in the current page. |
+| <!-- button --> Reset (source drawer) | Restore the original code and page. |
+| <!-- button --> Save as (source editor) | Save the current draft to a local file. |
 | :tp-icon:{name="calculator" library="components" size="2em"} Calculator | Open or close the scientific calculator. |
 | Clock | Read the time; hover to display the date. |
 | :tp-icon:{name="lang" library="components" size="2em"} Language | Select an available translation of this document. |

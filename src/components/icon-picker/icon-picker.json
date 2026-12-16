@@ -49,6 +49,11 @@
   ],
   "methods": [
     {
+      "name": "applyIconOptionsTo(icon: Element): void",
+      "inherited": false,
+      "description": "Applies the current presentation settings without changing the icon identity."
+    },
+    {
       "name": "help(): Promise<void>",
       "inherited": true,
       "description": "Opens generated component help."
@@ -62,6 +67,11 @@
       "name": "selectIcon(name: string, library = \"tp\"): Promise<void>",
       "inherited": false,
       "description": "Selects an icon, copies it using the current copy format, and emits tp-icon-picker-select. Clipboard access may require a user gesture."
+    },
+    {
+      "name": "setIconOptionsFrom(icon: Element | null, defaultSize = \"1em\"): void",
+      "inherited": false,
+      "description": "Initializes the presentation controls from an inline icon or insertion defaults."
     }
   ],
   "events": [

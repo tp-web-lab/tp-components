@@ -1,7 +1,7 @@
 <tp-html-viewer label="tp-map" allow-script preserve-source>
   <template>
     <div role="example" label="Basic usage" data-description="Explore Brest by dragging the map or using its keyboard controls. Select the marker to read its location name; the location button requests permission before using your position.">
-      <tp-map lat="48.3904" lon="-4.4861" zoom="13" title="Brest, Brittany, France" marker=""></tp-map>
+      <tp-map lat="48.3904" lon="-4.4861" zoom="13" title="Brest, Brittany, France" marker="" toolbar=""></tp-map>
     </div>
 
     <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
@@ -16,14 +16,15 @@
       element1.setAttribute("zoom", "13");
       element1.setAttribute("title", "Brest, Brittany, France");
       element1.setAttribute("marker", "");
+      element1.setAttribute("toolbar", "");
       example.append(element1);
 
       document.body.append(example);
       </script>
     </div>
 
-    <div role="example" label="Multiple markers" data-description="Explore Brest and Rennes on a map fitted to both places. Select each marker to read its own title; zooming and panning remain available after the initial framing.">
-      <tp-map title="Cities in Brittany" fit-markers=""><dl><dt>Brest</dt><dd>48.3904, -4.4861</dd><dt>Rennes</dt><dd>48.1173, -1.6778</dd></dl></tp-map>
+    <div role="example" label="Multiple markers" data-description="Explore Brest and Rennes on a map fitted to both places. Open Plan a route, choose Use map locations, then select a travel mode and calculate the route.">
+      <tp-map title="Cities in Brittany" toolbar="navigation search routing markers history" fit-markers=""><dl><dt>Brest</dt><dd>48.3904, -4.4861</dd><dt>Rennes</dt><dd>48.1173, -1.6778</dd></dl></tp-map>
     </div>
 
     <div role="example" label="GPX track" data-description="Load an illustrative Brest track with two disconnected recording segments and named waypoints, plus a marker declared in the page. The visible gap is preserved; this synthetic example is not a navigation guide.">

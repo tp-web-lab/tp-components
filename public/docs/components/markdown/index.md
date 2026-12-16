@@ -317,6 +317,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit tp-markdown https://www.npmjs.com/package/@tp/tp-markdown
 @summary Markdown parsing and rendering.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [tp-markdown](https://www.npmjs.com/package/@tp/tp-markdown) : Markdown parsing and rendering.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

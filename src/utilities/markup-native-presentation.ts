@@ -233,6 +233,24 @@ export function nativeImage(
 			.join("\n")}`;
 }
 
+/** These components need block bodies even when surrounded by prose. */
+export function isBlockComponent(node: Element): boolean {
+	return (
+		node.matches("tp-equanum, tp-python, tp-timeline") ||
+		(node.localName.includes("-") && !!node.querySelector(":scope > script"))
+	);
+}
+
+export function isFigureBlock(node: Node): node is Element {
+	return (
+		node instanceof Element &&
+		(/^(?:p|h[1-6]|figure|figcaption|div|section|article|aside|header|footer|ul|ol|dl|blockquote|pre|table|img|audio|video|hr)$/.test(
+			node.localName,
+		) ||
+			isBlockComponent(node))
+	);
+}
+
 /** Flatten phrasing runs into temporary paragraphs; metadata restores their original placement. */
 export function figureBlocks(
 	parent: Element,
@@ -248,12 +266,7 @@ export function figureBlocks(
 		run = [];
 	};
 	for (const node of parent.childNodes) {
-		if (
-			node instanceof Element &&
-			/^(?:p|h[1-6]|figure|figcaption|div|section|article|aside|header|footer|ul|ol|dl|blockquote|pre|table|img|audio|video|hr)$/.test(
-				node.localName,
-			)
-		) {
+		if (isFigureBlock(node)) {
 			flush();
 			if (node.localName === "figcaption")
 				result.push(

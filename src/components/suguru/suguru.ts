@@ -82,8 +82,11 @@ interface Move {
 
 /**
  * The custom `<tp-suguru>` element displays a rectangular Suguru logic puzzle with irregular regions.
- * @summary Displays a Suguru (Tectonic or Kemaru) logic puzzle.
+ *
+ * @summary Displays a rectangular Suguru logic puzzle with irregular regions.
  * @tagname tp-suguru
+ * @accessibility Labels grid inputs, exposes the notes toggle state and marks incorrect entries as invalid.
+ * @accessibilityresponsibility Explain the region and adjacency rules in text and identify the initial puzzle.
  * @cssprop [--tp-suguru-cell-size=2.75em] Width and height of a puzzle cell.
  * @cssprop [--tp-suguru-game-icon-size=2em] Size of the game icon.
  * @cssprop [--tp-suguru-clock-size=0.85rem] Size of the game clock.

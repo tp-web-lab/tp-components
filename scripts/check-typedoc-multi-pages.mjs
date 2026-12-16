@@ -47,7 +47,7 @@ try {
   });
   await article.locator('#solve').first().waitFor();
   assert.equal(new URL(page.url()).hash, '#/' + classPath + '#solve');
-  await article.locator('tp-component-viewer[data-typedoc-doc]').waitFor({ state: 'attached' });
+  await article.locator('tp-component-doc').waitFor({ state: 'attached' });
   for (const language of ['javascript', 'ocaml', 'prolog', 'python', 'scheme', 'typescript']) {
     const path = `docs/components/sudoku/examples/languages/${language}.json`;
     const viewer = article.locator(`tp-tabs tp-${language}-viewer[src$="${path}"]`);

@@ -269,8 +269,8 @@ export function getNotebookLoaderUrl(
  * @summary Combines editable markup cells and executable programming-language cells.
  * @attr {string} language = "javascript" - Programming language enforced by a specialized notebook.
  * @attr {string} src = "" - JSON notebook file.
- * @attr {string} label - Title displayed in the center of the exported HTML toolbar. Defaults to the notebook type name; an empty value hides it.
- * @attr {string} logo - TP icon name or SVG URL displayed in a borderless button at the start of the exported HTML toolbar, with a fixed height of 2em and proportional width. Defaults to the notebook type icon; an empty value hides it.
+ * @attr {string} label = "Generic Notebook" - Title displayed in the center of the exported HTML toolbar. Defaults to the notebook type name; an empty value hides it.
+ * @attr {string} logo = "notebook" - TP icon name or SVG URL displayed in a borderless button at the start of the exported HTML toolbar, with a fixed height of 2em and proportional width. Defaults to the notebook type icon; an empty value hides it.
  * @attr {string} repository = "" - Directory containing project.json and .files.json.
  * @attr {boolean} readonly = false - Makes all notebook editors read-only and disables structural changes.
  * @event tp-notebook-load Emitted after inline, src, or repository cells are loaded.

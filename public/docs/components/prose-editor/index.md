@@ -210,6 +210,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
+@tp-dependency tp-button
+@summary Button component that supports native button and link rendering.
+-->
+<!--
 @tp-dependency tp-checkbox-list
 @summary Transforms a list into a group of checkboxes.
 -->
@@ -220,6 +224,18 @@ All tp-components and external tools used by this component are loaded automatic
 <!--
 @tp-dependency tp-color
 @summary Brand color preset controller scoped to the containing element.
+-->
+<!--
+@tp-dependency tp-component-doc
+@summary Standalone documentation for a TP component.
+-->
+<!--
+@tp-dependency tp-component-editor
+@summary Configure an example using its component manifest and an isolated live preview.
+-->
+<!--
+@tp-dependency tp-drawer
+@summary Drawer overlay component.
 -->
 <!--
 @tp-dependency tp-dropdown
@@ -272,9 +288,13 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-asciidoc>`](#/components/asciidoc/index.md) : Semantic AsciiDoc rendering component.
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-checkbox-list>`](#/components/checkbox-list/index.md) : Transforms a list into a group of checkboxes.
 - [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
 - [`<tp-color>`](#/components/color/index.md) : Brand color preset controller scoped to the containing element.
+- [`<tp-component-doc>`](#/components/component-doc/index.md) : Standalone documentation for a TP component.
+- [`<tp-component-editor>`](#/components/component-editor/index.md) : Configure an example using its component manifest and an isolated live preview.
+- [`<tp-drawer>`](#/components/drawer/index.md) : Drawer overlay component.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-emoji-picker>`](#/components/emoji-picker/index.md) : Unicode Emoji 17.0 picker.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.

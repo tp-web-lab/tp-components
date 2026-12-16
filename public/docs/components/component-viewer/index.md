@@ -77,6 +77,8 @@ This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
+Use [Component doc](../component-doc/index.md), [Component editor](../component-editor/index.md) or [Component API](../component-api/index.md) to embed one panel independently.
+
 #### External source (`src`)
 
 `src` is the URL of the HTML example used by the Demo panel. It is resolved relative to the author document. Use `tag` to identify the component; `api-src` separately selects an API manifest when needed. The default is an empty string.
@@ -87,7 +89,7 @@ Choose Doc, Demo or API; switching panels preserves the demo configuration. Doc 
 
 With `tag`, the viewer uses the component's introductory example. Script and file modes preserve the supplied content and attributes, and infer the first `tp-*` tag. Set `tag` explicitly to select a different component within a composed example. Relative resources resolve from the example file or author document; `api-src` selects another API manifest.
 
-Demo controls are ordered as booleans, enumerated choices, then text, numeric, date and time fields on a wrapping row. Inherited settings belong to the documentation of their declaring component.
+Demo controls show booleans first, followed by enumerated choices and text, numeric, date and time fields on a shared wrapping row. Enumerated choices use `tp-radio-list select`: each compact button opens its choices in a dropdown. Several attribute controls fit on the same line when space permits. Inherited settings belong to the documentation of their declaring component.
 
 #### Reading the demo source
 
@@ -198,89 +200,37 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
-@tp-dependency tp-button
-@summary Button component that supports native button and link rendering.
+@tp-dependency tp-component-api
+@summary Standalone TypeDoc API panel.
 -->
 <!--
-@tp-dependency tp-checkbox-list
-@summary Transforms a list into a group of checkboxes.
+@tp-dependency tp-component-doc
+@summary Standalone documentation for a TP component.
 -->
 <!--
-@tp-dependency tp-cluster
-@summary Flexible cluster layout component.
--->
-<!--
-@tp-dependency tp-code-editor
-@summary CodeMirror-based code editor component.
--->
-<!--
-@tp-dependency tp-datefield
-@summary Native date field with labels, constraints, picker access, and clearing.
--->
-<!--
-@tp-dependency tp-divider
-@summary Visual separator for menus, dropdowns, toolbars, and layouts.
--->
-<!--
-@tp-dependency tp-html-viewer
-@summary Interactive HTML viewer with editable source, live rendering, and DOM inspection.
+@tp-dependency tp-component-editor
+@summary Configure an example using its component manifest and an isolated live preview.
 -->
 <!--
 @tp-dependency tp-icon
 @summary SVG icon component with inline, URL, and registry sources.
 -->
 <!--
-@tp-dependency tp-icon-button
-@summary Accessible icon button component.
--->
-<!--
-@tp-dependency tp-markdown
-@summary Markdown rendering component.
--->
-<!--
-@tp-dependency tp-numberfield
-@summary Numeric field with an optional native range slider.
--->
-<!--
 @tp-dependency tp-radio-list
 @summary Transforms a list into a group of radio buttons.
 -->
-<!--
-@tp-dependency tp-tabs
-@summary Accessible tabs component with keyboard and reorder support.
--->
-<!--
-@tp-dependency tp-textfield
-@summary Single-line and automatically growing multiline text field.
--->
-<!--
-@tp-dependency tp-timefield
-@summary Native time field with labels, constraints, picker access, and clearing.
--->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
-- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
-- [`<tp-checkbox-list>`](#/components/checkbox-list/index.md) : Transforms a list into a group of checkboxes.
-- [`<tp-cluster>`](#/components/cluster/index.md) : Flexible cluster layout component.
-- [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
-- [`<tp-datefield>`](#/components/datefield/index.md) : Native date field with labels, constraints, picker access, and clearing.
-- [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
-- [`<tp-html-viewer>`](#/components/html-viewer/index.md) : Interactive HTML viewer with editable source, live rendering, and DOM inspection.
+- [`<tp-component-api>`](#/components/component-api/index.md) : Standalone TypeDoc API panel.
+- [`<tp-component-doc>`](#/components/component-doc/index.md) : Standalone documentation for a TP component.
+- [`<tp-component-editor>`](#/components/component-editor/index.md) : Configure an example using its component manifest and an isolated live preview.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
-- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
-- [`<tp-markdown>`](#/components/markdown/index.md) : Markdown rendering component.
-- [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
 - [`<tp-radio-list>`](#/components/radio-list/index.md) : Transforms a list into a group of radio buttons.
-- [`<tp-tabs>`](#/components/tabs/index.md) : Accessible tabs component with keyboard and reorder support.
-- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
-- [`<tp-timefield>`](#/components/timefield/index.md) : Native time field with labels, constraints, picker access, and clearing.
 
 ### External
 
 <!--
-@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
-@summary Shared parsers, games and rendering utilities.
+@summary No external dependency.
 -->
-
-- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
+No external dependency
 <!-- tp-docgen:dependencies:end -->

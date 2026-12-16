@@ -28,8 +28,11 @@
  * @summary Countdown timer with stop control and optional ring.
  */
 // tp-docgen:dependencies:end
-import { renderMarkupSource } from "../../utilities/render-markup-source.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
+import {
+	exerciseTitle,
+	loadExerciseDefinition,
+	preparedExercise,
+} from "../../utilities/exercise-source.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { QuestionTiming } from "../question/question-timing.js";
@@ -186,46 +189,10 @@ export class TpExercise extends TpRenderable {
 	): Promise<void> {
 		try {
 			const url = resolveComponentSourceUrl(this, src);
-			const extension = url.pathname.split(".").pop()?.toLowerCase() ?? "";
-			if (
-				![
-					"html",
-					"htm",
-					"md",
-					"markdown",
-					"tex",
-					"latex",
-					"rst",
-					"rest",
-					"adoc",
-					"asciidoc",
-				].includes(extension)
-			)
-				throw new Error(
-					"Expected an HTML, Markdown, LaTeX, reStructuredText or AsciiDoc file.",
-				);
-			const response = await fetchSourceFile(url.href, { signal });
-			if (!response.ok) throw new Error(`HTTP ${response.status}`);
-			const source = await response.text();
+			const list =
+				preparedExercise(this, url) ??
+				(await loadExerciseDefinition(url, signal));
 			if (signal.aborted) return;
-			const base = new URL(response.url || url.href);
-			const html = await renderMarkupSource(source, base, extension);
-			if (signal.aborted) return;
-			const template = document.createElement("template");
-			template.innerHTML = html;
-			const list = template.content.querySelector("dl");
-			if (!list)
-				throw new Error("Exercise source must contain a definition list.");
-			list.setAttribute("data-tp-source", base.href);
-			for (const element of list.querySelectorAll(
-				"img[src], video[src], audio[src], source[src], a[href], video[poster]",
-			)) {
-				for (const name of ["src", "href", "poster"]) {
-					const value = element.getAttribute(name);
-					if (value && !value.startsWith("#"))
-						element.setAttribute(name, new URL(value, base).href);
-				}
-			}
 			this.loadedUrl = url.href;
 			this.externalOutput = this.createLayout(list);
 			this.append(this.externalOutput);
@@ -285,16 +252,11 @@ export class TpExercise extends TpRenderable {
 		icon.setAttribute("aria-hidden", "true");
 		const title = document.createElement("span");
 		title.setAttribute("data-tp-exercise-title", "");
-		const term = Array.from(source.children).find(
-			(child) =>
-				child.tagName === "DT" &&
-				child.textContent?.trim().toLowerCase() === "title",
-		);
-		const description = term?.nextElementSibling;
-		if (description?.tagName === "DD") {
+		const description = exerciseTitle(source);
+		if (description) {
 			title.append(...description.childNodes);
+			description.previousElementSibling?.remove();
 			description.remove();
-			term?.remove();
 		}
 		if (!title.textContent?.trim()) title.textContent = "Exercise";
 		header.append(icon, title);

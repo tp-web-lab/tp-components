@@ -27,7 +27,7 @@ body > tp-markup-multi-pages > .tp-markup-multi-pages-root {
   overflow-wrap: anywhere;
 }
 
-.tp-api-page tp-component-viewer[data-typedoc-doc] {
+.tp-api-page tp-component-doc {
   box-sizing: border-box;
   font: var(--tp-font-weight-normal) var(--tp-font-size) / var(--tp-line-height) var(--tp-font-family);
   color: var(--tp-text-body);

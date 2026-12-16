@@ -47,6 +47,15 @@
       "default": "false"
     },
     {
+      "name": "dots",
+      "description": "Marks each selectable step on the slider track.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "label",
       "description": "Visible label associated with the native input.",
       "reflected": true,
@@ -72,6 +81,15 @@
       "inherited": false,
       "type": "string",
       "default": "\"\""
+    },
+    {
+      "name": "lite",
+      "description": "Shows a borderless slider with inline bounds and no type marker or value readout in range mode.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
     },
     {
       "name": "max",
@@ -232,6 +250,11 @@
       "name": "--tp-numberfield-inline-size",
       "default": "calc(20ch + 5rem)",
       "description": "Preferred width of the numeric field, limited by available space."
+    },
+    {
+      "name": "--tp-numberfield-intervals",
+      "default": "-1",
+      "description": "Number of step intervals between the minimum and maximum, used to space dots along the range track."
     },
     {
       "name": "--tp-numberfield-label-font-weight",

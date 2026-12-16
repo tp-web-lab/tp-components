@@ -60,7 +60,7 @@
     },
     {
       "name": "--tp-clock-dial-font-size",
-      "default": "8px",
+      "default": "12px",
       "description": "Font size of the dial numerals."
     },
     {

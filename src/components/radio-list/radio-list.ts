@@ -8,6 +8,18 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
+ * @tp-dependency tp-divider
+ * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
+/**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -17,7 +29,10 @@ import {
 	type TpChoiceLabelPosition,
 } from "../../utilities/choice-label.js";
 
+import { syncChoiceSelect } from "../../utilities/choice-select.js";
+
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import "../divider/divider.js";
 import style from "./radio-list.css?inline";
 
 /**
@@ -78,6 +93,7 @@ function toCounterStyle(value: string): TpRadioListCounterStyle | null {
  *
  * @summary Presents a list of mutually exclusive choices.
  * @tagname tp-radio-list
+ * @attr {boolean} select = false - Displays radio choices inside a dropdown with a selection summary.
  * @attr {string} name = "" - Radio group name used on generated inputs.
  * @attr {string} orientation = "vertical" - Item layout direction (`vertical` or `horizontal`).
  * @attr {string} label = "" - Visible accessible group label; no fieldset is created.
@@ -116,6 +132,7 @@ export class TpRadioList extends TpRenderable {
 		return [
 			...TpRenderable.observedAttributes,
 			"name",
+			"select",
 			"orientation",
 			"value",
 			"label",
@@ -135,6 +152,20 @@ export class TpRadioList extends TpRenderable {
 
 	/** Shared visible-label controller; leaves the author's list and inputs in place. */
 	private readonly choiceLabel = new TpChoiceLabel(this);
+
+	/** Whether choices appear inside a dropdown. */
+	public get select(): boolean {
+		return this.getBooleanAttribute("select");
+	}
+	public set select(value: boolean) {
+		this.setBooleanAttribute("select", value);
+	}
+
+	private syncSelect(): void {
+		const list = this.getListElement();
+		if (!list) return;
+		syncChoiceSelect(this, list, this.getRadioInputs(list));
+	}
 
 	/** Visible label naming the whole group. */
 	public get label(): string {
@@ -300,6 +331,12 @@ export class TpRadioList extends TpRenderable {
 
 		if (name === "label" || name === "label-position") {
 			this.choiceLabel.sync();
+			this.syncSelect();
+			return;
+		}
+
+		if (name === "select") {
+			this.render();
 			return;
 		}
 
@@ -366,8 +403,37 @@ export class TpRadioList extends TpRenderable {
 	 */
 	private getListElement(): HTMLUListElement | HTMLOListElement | null {
 		return this.queryElement<HTMLUListElement | HTMLOListElement>(
-			":scope > ul, :scope > ol",
+			":scope > ul, :scope > ol, :scope > tp-dropdown[data-tp-choice-select] > div > ul, :scope > tp-dropdown[data-tp-choice-select] > div > ol",
 		);
+	}
+
+	/** Only real choices participate in validation, indexing and checked state. */
+	private choiceItems(
+		list: HTMLUListElement | HTMLOListElement,
+	): HTMLLIElement[] {
+		return Array.from(list.children).filter(
+			(child): child is HTMLLIElement =>
+				child instanceof HTMLLIElement &&
+				!(
+					child.firstElementChild?.localName === "tp-divider" &&
+					child.childElementCount === 1 &&
+					!child.textContent?.trim()
+				),
+		);
+	}
+	private syncDividers(list: HTMLUListElement | HTMLOListElement): void {
+		for (const divider of list.querySelectorAll<
+			HTMLElementTagNameMap["tp-divider"]
+		>(":scope > tp-divider, :scope > li > tp-divider:only-child")) {
+			if (divider.parentElement instanceof HTMLLIElement) {
+				if (divider.parentElement.textContent?.trim()) continue;
+				divider.parentElement.setAttribute("role", "presentation");
+			}
+			const orientation =
+				this.orientation === "horizontal" ? "vertical" : "horizontal";
+			if (divider.orientation !== orientation)
+				divider.orientation = orientation;
+		}
 	}
 
 	/**
@@ -386,9 +452,7 @@ export class TpRadioList extends TpRenderable {
 			return;
 		}
 
-		const items = Array.from(list.children).filter(
-			(child): child is HTMLLIElement => child instanceof HTMLLIElement,
-		);
+		const items = this.choiceItems(list);
 
 		// Validate that list has at least 2 items
 		if (items.length < 2) {
@@ -405,6 +469,7 @@ export class TpRadioList extends TpRenderable {
 		}
 
 		this.syncListAttributes(list);
+		this.syncDividers(list);
 
 		const groupName = this.name;
 
@@ -489,9 +554,7 @@ export class TpRadioList extends TpRenderable {
 	private getRadioInputs(
 		list: HTMLUListElement | HTMLOListElement,
 	): HTMLInputElement[] {
-		const items = Array.from(list.children).filter(
-			(child): child is HTMLLIElement => child instanceof HTMLLIElement,
-		);
+		const items = this.choiceItems(list);
 
 		const inputs: HTMLInputElement[] = [];
 		for (const item of items) {
@@ -588,9 +651,7 @@ export class TpRadioList extends TpRenderable {
 		list: HTMLUListElement | HTMLOListElement,
 		inputs: HTMLInputElement[],
 	): void {
-		const items = Array.from(list.children).filter(
-			(child): child is HTMLLIElement => child instanceof HTMLLIElement,
-		);
+		const items = this.choiceItems(list);
 
 		for (const [index, item] of items.entries()) {
 			const input = inputs[index];
@@ -600,6 +661,7 @@ export class TpRadioList extends TpRenderable {
 				item.removeAttribute("checked");
 			}
 		}
+		this.syncSelect();
 	}
 
 	/**

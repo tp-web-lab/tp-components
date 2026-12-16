@@ -1,0 +1,27 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpMidiPlayer[src=/docs/components/midi-player/examples/frere-jacques.mid]{}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/midi-player/midi-player.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-midi-player");
+element1.setAttribute("src", "/docs/components/midi-player/examples/frere-jacques.mid");
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}
+
+% !tp-example Slow practice
+\documentclass{article}
+\begin{document}
+\wcTpMidiPlayer[lite,tempo=50,instrument=73,src=/docs/components/midi-player/examples/frere-jacques.mid]{}
+\end{document}

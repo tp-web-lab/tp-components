@@ -3,8 +3,8 @@
  * @summary reStructuredText rendering component.
  */
 
-import { numberPageHtml } from "../../utilities/book-numbering.js";
 import { reportToolLoaded } from "@tp/tp-utilities";
+import { numberPageHtml } from "../../utilities/book-numbering.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
@@ -302,6 +302,8 @@ export class TpRestructuredText extends TpRenderable {
 			);
 			if (token !== this.renderToken) return;
 			this.setAttribute("data-tp-restructuredtext-source", currentUrl.pathname);
+			// Embedded components resolve files relative to the authored RST page.
+			this.outputElement.setAttribute("data-tp-source", currentUrl.href);
 			const parser = createTpRestructuredTextParser({ doctest: this.doctest });
 			const result = await parser.renderDocument(includedSource);
 			await mountRestructuredTextHtml(

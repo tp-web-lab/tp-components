@@ -10,7 +10,7 @@
     {
       "path": "/main.ml",
       "language": "ocaml",
-      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-graph-geometric-optics id=\"optics-example\" grid=\"\" grid-size=\"20\" message=\"Move the lens or screen and inspect the paraxial analysis.\" src=\"/docs/components/graph-geometric-optics/examples/converging-lens.json\"></tp-graph-geometric-optics>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-graph-geometric-optics id=\"optics-example\" toolbar=\"\" grid=\"\" grid-size=\"20\" message=\"Move the lens or screen and inspect the paraxial analysis.\" src=\"/docs/components/graph-geometric-optics/examples/converging-lens.json\"></tp-graph-geometric-optics>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
     }
   ]
 }

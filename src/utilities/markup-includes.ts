@@ -55,23 +55,28 @@ export function extractMarkupIncludes(
 				if (/\\end\{(?:verbatim|lstlisting)\}/.test(line)) literal = false;
 				return line;
 			}
+			const indent = /^[ \t]*/.exec(line)?.[0] ?? "";
+			const directive = line.slice(indent.length);
 			const path =
 				language === "asciidoc"
-					? /^include::([^\n[]+)\[\]\s*$/.exec(line)?.[1]
+					? /^include::([^\n[]+)\[\]\s*$/.exec(directive)?.[1]
 					: language === "markdown"
-						? /^::include\{([^\s{}]+)\}\s*$/.exec(line)?.[1]
+						? /^::include\{([^\s{}]+)\}\s*$/.exec(directive)?.[1]
 						: language === "latex"
-							? /^\\(?:input|include)\{([^{}]+)\}\s*$/.exec(line)?.[1]
+							? /^\\(?:input|include)\{([^{}]+)\}\s*$/.exec(directive)?.[1]
 							: language === "restructuredtext" &&
-									!/^\s+\S/.test(lines[index + 1] || "")
-								? /^\.\. include::\s+(.+?)\s*$/.exec(line)?.[1]
+									!/^\s+\S/.test(lines[index + 1]?.slice(indent.length) || "")
+								? /^\.\. include::\s+(.+?)\s*$/.exec(directive)?.[1]
 								: language === "html"
 									? /^<tp-include\s+src="([^"<>]+)"\s*><\/tp-include>\s*$/.exec(
-											line,
+											directive,
 										)?.[1]
 									: undefined;
 			if (
 				!path ||
+				(language === "markdown" &&
+					indent &&
+					!/^\s*(?:\d+[.)]|[-+*])\s*$/.test(lines[index - 1] ?? "")) ||
 				!/\.(?:html?|md|markdown|adoc|asciidoc|tex|latex|rst)(?:[?#]|$)/i.test(
 					path,
 				)
@@ -80,7 +85,7 @@ export function extractMarkupIncludes(
 			let marker = `TPINCLUDE${includes.length}PLACEHOLDER`;
 			while (code.includes(marker)) marker += "X";
 			includes.push({ marker, path });
-			return language === "html" ? `<p>${marker}</p>` : marker;
+			return indent + (language === "html" ? `<p>${marker}</p>` : marker);
 		})
 		.join("\n");
 	return { source, includes };
@@ -120,7 +125,23 @@ export async function expandMarkupIncludes(
 		"./markup-conversion.js"
 	);
 	let result = source;
-	for (const include of includes) {
+	const packages = new Set<string>();
+	const loaded = new Set(
+		language === "latex"
+			? Array.from(source.matchAll(/^\\usepackage\{([^}]+)\}/gm), (m) =>
+					(m[1] ?? "").split(","),
+				).flat()
+			: [],
+	);
+	// Converted AsciiDoc blocks must not close an enclosing example block.
+	const depth =
+		language === "asciidoc"
+			? Math.max(
+					0,
+					...Array.from(code.matchAll(/^={4,}$/gm), (m) => m[0].length),
+				)
+			: 0;
+	for (const [index, include] of includes.entries()) {
 		const url = new URL(include.path, baseURL).href;
 		if (ancestors.includes(url) || url === baseURL)
 			throw new Error(`Circular markup include: ${url}`);
@@ -136,13 +157,60 @@ export async function expandMarkupIncludes(
 			url,
 			[...ancestors, baseURL],
 		);
-		const converted = await convertMarkup(nested, from, language, {
-			baseURL: url,
+		const before = source.slice(0, source.indexOf(include.marker)).trimEnd();
+		const inList =
+			/(?:<li>\s*<p>|\\item|[.*]+ \{blank\}\n\+|(?:^|\n)\s*(?:\d+[.)]|[-*+]))$/.test(
+				before,
+			);
+		let converted = await convertMarkup(nested, from, language, {
+			// Markdown list fragments inherit the containing page's resource paths.
+			baseURL: from === "markdown" && inList ? baseURL : url,
 		});
+		if (language === "restructuredtext" && from !== language) {
+			// Each separately converted fragment starts numbering its roles at one.
+			converted = converted.replace(
+				/(\.\. role:: |:)example-([\w-]+)(?=\(|:|\n)/g,
+				(_, prefix, role) => `${prefix}example-include-${index}-${role}`,
+			);
+		}
+		if (language === "markdown" || language === "restructuredtext") {
+			const prefix = new RegExp(`^([ \\t]*)${include.marker}`, "m").exec(
+				result,
+			)?.[1];
+			if (prefix)
+				converted = converted.trimEnd().replace(/\n(?=.)/g, `\n${prefix}`);
+		}
+		if (from !== language && depth)
+			converted = converted.replace(
+				/^={4,}$/gm,
+				(fence) => "=".repeat(depth) + fence,
+			);
+		if (language === "latex" && from !== language) {
+			// A converted fragment may declare dependencies that belong in the preamble.
+			converted = converted.replace(
+				/^(?:\\usepackage(?:\[[^\]]*\])?\{[^}]+\}\n)+/,
+				(header) => {
+					for (const line of header.trim().split("\n")) {
+						const names = /^\\usepackage\{([^}]+)\}/.exec(line)?.[1];
+						if (!names) {
+							if (!source.includes(line)) packages.add(line);
+							continue;
+						}
+						for (const name of names.split(","))
+							if (!loaded.has(name)) packages.add(`\\usepackage{${name}}`);
+					}
+					return "";
+				},
+			);
+		}
 		result = result.replace(
 			language === "html" ? `<p>${include.marker}</p>` : include.marker,
 			() => converted,
 		);
 	}
-	return result;
+	if (!packages.size) return result;
+	return result.replace(
+		/^(?:\\documentclass[^\n]*\n)?/,
+		(start) => `${start}${[...packages].join("\n")}\n`,
+	);
 }

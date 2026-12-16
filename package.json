@@ -7,6 +7,26 @@
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./component-doc": {
+      "types": "./dist/utilities/component-doc.d.ts",
+      "import": "./dist/utilities/component-doc.js"
+    },
+    "./components/component-doc/component-doc.js": {
+      "types": "./dist/components/component-doc/component-doc.d.ts",
+      "import": "./dist/components/component-doc/component-doc.js"
+    },
+    "./components/component-editor/component-editor.js": {
+      "types": "./dist/components/component-editor/component-editor.d.ts",
+      "import": "./dist/components/component-editor/component-editor.js"
+    },
+    "./components/component-api/component-api.js": {
+      "types": "./dist/components/component-api/component-api.d.ts",
+      "import": "./dist/components/component-api/component-api.js"
+    },
+    "./components/component-viewer/component-viewer.js": {
+      "types": "./dist/components/component-viewer/component-viewer.d.ts",
+      "import": "./dist/components/component-viewer/component-viewer.js"
+    },
     "./components/sudoku/sudoku.js": {
       "types": "./dist/components/sudoku/sudoku.d.ts",
       "import": "./dist/components/sudoku/sudoku.js"
@@ -15,6 +35,7 @@
       "types": "./dist/components/prolog/prolog.d.ts",
       "import": "./dist/components/prolog/prolog.js"
     },
+    "./document-archive": "./scripts/document-archive.mjs",
     "./document-search-index": "./scripts/generate-document-search.mjs",
     "./vite-ai": "./server/question-ai.mjs",
     ".": {
@@ -184,6 +205,7 @@
     }
   },
   "files": [
+    "scripts/document-archive.mjs",
     "scripts/generate-document-search.mjs",
     "server",
     "dist",
@@ -384,6 +406,7 @@
     "animate.css": "^4.1.1",
     "chai": "^6.2.2",
     "chess.js": "^1.4.0",
+    "d3-geo": "^3.1.1",
     "dompurify": "^3.4.12",
     "es-module-lexer": "^2.3.1",
     "js-yaml": "^5.2.2",
@@ -426,6 +449,7 @@
     "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.62.0",
     "@types/chai": "^5.2.3",
+    "@types/d3-geo": "^3.1.0",
     "@types/js-yaml": "^4.0.9",
     "@types/leaflet": "^1.9.21",
     "@types/markdown-it": "^14.1.2",

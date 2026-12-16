@@ -1,0 +1,28 @@
+[tp-asciidoc-viewer%allow-script,label="tp-component-editor"]
+========
+[script,type="tp/asciidoc"]
+----
+.Basic usage
+======
+[tp-component-editor,tag="tp-button"]
+====
+====
+======
+
+.Javascript API
+======
+[script,type="module"]
+====
+import "/components/component-editor/component-editor.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-component-editor");
+element1.setAttribute("tag", "tp-button");
+example.append(element1);
+
+document.body.append(example);
+====
+======
+----
+========

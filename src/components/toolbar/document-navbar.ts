@@ -16,6 +16,7 @@ export async function updateDocumentNavbar(
 ): Promise<void> {
 	if (!toolbar) return;
 	requests.get(toolbar)?.abort();
+	delete toolbar.dataset.documentNavbarSource;
 	const request = new AbortController();
 	requests.set(toolbar, request);
 	for (const element of toolbar.querySelectorAll(
@@ -45,6 +46,7 @@ export async function updateDocumentNavbar(
 					))
 			)
 				continue;
+			toolbar.dataset.documentNavbarSource = url.href;
 			let html = source;
 			if (/\.(tex|latex)$/i.test(url.pathname)) {
 				const { renderLatexToHtml } = await import("@tp/tp-latex");

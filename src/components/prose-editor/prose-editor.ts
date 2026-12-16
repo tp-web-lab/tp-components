@@ -18,6 +18,10 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
  * @summary Shared base class for tp-* components.
  */
 /**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
  * @tp-dependency tp-checkbox-list
  * @summary Transforms a list into a group of checkboxes.
  */
@@ -28,6 +32,18 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @tp-dependency tp-color
  * @summary Brand color preset controller scoped to the containing element.
+ */
+/**
+ * @tp-dependency tp-component-doc
+ * @summary Standalone documentation for a TP component.
+ */
+/**
+ * @tp-dependency tp-component-editor
+ * @summary Configure an example using its component manifest and an isolated live preview.
+ */
+/**
+ * @tp-dependency tp-drawer
+ * @summary Drawer overlay component.
  */
 /**
  * @tp-dependency tp-dropdown
@@ -131,6 +147,7 @@ import {
 import {
 	AllSelection,
 	EditorState,
+	NodeSelection,
 	Selection,
 	TextSelection,
 	type Transaction,
@@ -152,13 +169,20 @@ import { EditorView, type NodeView } from "prosemirror-view";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../checkbox-list/checkbox-list.js";
 import { renderAsciidocInto } from "../asciidoc/asciidoc.js";
+import "../button/button.js";
 import "../code-editor/code-editor.js";
 import "../color/color.js";
+import type { TpComponentEditor } from "../component-editor/component-editor.js";
+import "../component-editor/component-editor.js";
+import "../component-doc/component-doc.js";
+import type { TpDrawer } from "../drawer/drawer.js";
+import "../drawer/drawer.js";
 import "../dropdown/dropdown.js";
 import "../emoji-picker/emoji-picker.js";
 import "../fullscreen/fullscreen.js";
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
+import type { TpIconPicker } from "../icon-picker/icon-picker.js";
 import "../icon-picker/icon-picker.js";
 import "../menu/menu.js";
 import "../symbol-picker/symbol-picker.js";
@@ -853,6 +877,129 @@ const audioNodeSpec: NodeSpec = {
 	},
 };
 
+// Layout elements contain editable blocks. Interactive widgets keep their authored HTML.
+function elementAttributes(element: HTMLElement) {
+	return Object.fromEntries(
+		Array.from(element.attributes, ({ name, value }) => [name, value]),
+	);
+}
+
+function editableElement(tags: string[], content: string): NodeSpec {
+	return {
+		group: "block",
+		content,
+		defining: true,
+		attrs: { tag: {}, attributes: {} },
+		parseDOM: tags.map((tag) => ({
+			tag,
+			getAttrs: (element) => ({ tag, attributes: elementAttributes(element) }),
+		})),
+		toDOM: (node) => [node.attrs.tag, node.attrs.attributes, 0],
+	};
+}
+
+const cardDeck: NodeSpec = {
+	group: "block",
+	content: "card_face+",
+	isolating: true,
+	attrs: { attributes: {} },
+	parseDOM: [
+		{
+			tag: "tp-flip-card",
+			contentElement: "ol",
+			getAttrs: (element) =>
+				element.querySelector(":scope > ol > li")
+					? { attributes: elementAttributes(element) }
+					: false,
+		},
+	],
+	toDOM: (node) => ["tp-flip-card", node.attrs.attributes, ["ol", 0]],
+};
+
+function layoutView(node: ProseMirrorNode): NodeView {
+	const dom = document.createElement(node.attrs.tag);
+	for (const [key, value] of Object.entries(node.attrs.attributes))
+		dom.setAttribute(key, String(value));
+	return {
+		dom,
+		contentDOM: dom,
+		ignoreMutation: (mutation) =>
+			mutation.type === "attributes" && mutation.target === dom,
+	};
+}
+
+// Keep native controls and live navigation out of the editable text surface.
+const buttonVariants = [
+	"neutral",
+	"brand",
+	"success",
+	"warning",
+	"danger",
+	"info",
+];
+const buttonSizes = ["xxs", "xs", "s", "m", "l", "xl", "xxl"];
+
+function editableButton(node: ProseMirrorNode): NodeView {
+	const dom = document.createElement("span");
+	dom.dataset.tpProseEditorButton = "";
+	const { variant, size, outlined } = node.attrs.attributes;
+	if (buttonVariants.includes(variant)) {
+		dom.style.setProperty(
+			"--tp-prose-editor-button-fill",
+			`var(--tp-${variant}-fill-loud)`,
+		);
+		dom.style.setProperty(
+			"--tp-prose-editor-button-text",
+			`var(--tp-${variant}-text-on-loud)`,
+		);
+	}
+	const index = buttonSizes.indexOf(size);
+	if (index >= 0) dom.style.fontSize = `${1 + (index - 3) * 0.125}em`;
+	dom.toggleAttribute("data-outlined", outlined !== undefined);
+	dom.className = node.attrs.attributes.class ?? "";
+	dom.title = "Double-click to edit button properties";
+	return { dom, contentDOM: dom };
+}
+
+function readonlyDeck(node: ProseMirrorNode): NodeView {
+	const dom = document.createElement("tp-flip-card");
+	for (const [key, value] of Object.entries(node.attrs.attributes))
+		dom.setAttribute(key, String(value));
+	const contentDOM = document.createElement("ol");
+	contentDOM.className = "tp-flip-card-inner";
+	dom.append(contentDOM);
+	return {
+		dom,
+		contentDOM,
+		stopEvent: (event) =>
+			event.target instanceof Node && !contentDOM.contains(event.target),
+		ignoreMutation: (mutation) =>
+			mutation.type !== "selection" &&
+			(!contentDOM.contains(mutation.target) ||
+				(mutation.type === "attributes" &&
+					(mutation.target === contentDOM ||
+						mutation.target.parentNode === contentDOM))),
+	};
+}
+
+function editableDeck(node: ProseMirrorNode): NodeView {
+	const dom = document.createElement("ol");
+	dom.className = node.attrs.attributes.class ?? "";
+	dom.dataset.tpProseEditorCards = "";
+	return { dom, contentDOM: dom };
+}
+
+function requiredField(
+	dialog: HTMLDialogElement,
+	name: string,
+): HTMLInputElement | HTMLSelectElement {
+	const field = dialog.querySelector<HTMLInputElement | HTMLSelectElement>(
+		`[name="${name}"]`,
+	);
+	if (!field) throw new Error(`Missing editor field: ${name}`);
+	return field;
+}
+
 const customElementNodeSpec: NodeSpec = {
 	attrs: {
 		html: {},
@@ -863,6 +1010,11 @@ const customElementNodeSpec: NodeSpec = {
 	selectable: true,
 	draggable: false,
 	parseDOM: [
+		{
+			tag: "output, p[contenteditable=false]",
+			priority: 65,
+			getAttrs: (element) => ({ html: element.outerHTML }),
+		},
 		{
 			tag: "*",
 			priority: 10,
@@ -898,7 +1050,7 @@ const tpIconNodeSpec: NodeSpec = {
 	selectable: true,
 	parseDOM: [
 		{
-			tag: "tp-icon",
+			tag: "tp-icon, tp-icon-button[inert]",
 			priority: 60,
 			getAttrs(dom: HTMLElement | string): false | { html: string } {
 				return dom instanceof HTMLElement ? { html: dom.outerHTML } : false;
@@ -1152,6 +1304,35 @@ class CaptionedTableView extends TableView {
 	}
 }
 
+const layoutTags = ["article", "section", "header", "nav", "footer", "details"];
+const tpLayouts = ["tp-stack", "tp-cluster", "tp-center", "tp-box"];
+const componentGroups = [
+	{ label: "Layout", tags: tpLayouts },
+	{
+		label: "Buttons and icons",
+		tags: ["tp-button", "tp-icon-button", "tp-icon", "tp-badge"],
+	},
+	{ label: "Content", tags: ["tp-flip-card", "tp-callout", "tp-divider"] },
+	{
+		label: "Maps and diagrams",
+		tags: [
+			"tp-map",
+			"tp-graph-geometry",
+			"tp-graph-geometric-optics",
+			"tp-turtle-viewer",
+		],
+	},
+	{
+		label: "Audio and music",
+		tags: ["tp-abc-music-viewer", "tp-midi-player", "tp-text-to-speech"],
+	},
+	{ label: "Programming", tags: ["tp-code-editor", "tp-sql-viewer"] },
+	{
+		label: "Questions",
+		tags: ["tp-single-choice-question", "tp-typescript-interpreter-question"],
+	},
+];
+
 const schema = new Schema({
 	nodes: nodesWithLists
 		.update("code_block", codeBlockNodeSpec)
@@ -1159,6 +1340,16 @@ const schema = new Schema({
 		.append(tableNodeSpecs)
 		.append({
 			audio: audioNodeSpec,
+			layout: editableElement([...layoutTags, ...tpLayouts], "block+"),
+			summary: editableElement(["summary"], "inline*"),
+			button_label: editableElement(["tp-button"], "inline*"),
+			card_deck: cardDeck,
+			card_face: {
+				content: "block+",
+				isolating: true,
+				parseDOM: [{ tag: "li", context: "card_deck/", priority: 70 }],
+				toDOM: () => ["li", 0],
+			},
 			custom_element: customElementNodeSpec,
 			definition_description: definitionDescriptionNodeSpec,
 			definition_list: definitionListNodeSpec,
@@ -1209,6 +1400,8 @@ function getMarkType(name: string): MarkType {
 }
 
 type TpProseEditorCommand =
+	| "layout"
+	| "components"
 	| "files"
 	| "copy"
 	| "cut"
@@ -1376,6 +1569,8 @@ function normalizeMarkdownBlockViewMode(value: unknown): MarkdownBlockViewMode {
  *
  * @summary Edits rich text with formatting, lists, tables and embedded media.
  * @tagname tp-prose-editor
+ * @cssprop [--tp-prose-editor-button-fill=var(--tp-neutral-fill-loud)] Background and border color of the button in the editable document.
+ * @cssprop [--tp-prose-editor-button-text=var(--tp-neutral-text-on-loud)] Label color of the filled button in the editable document.
  * @cssprop [--tp-prose-editor-menu-offset=4px] Distance between the dropdown and its anchor.
  * @cssprop --tp-icon-size Size of the icon inside the control.
  * @attr {string} placeholder = "Type your prose..." - Text displayed while the editor is empty.
@@ -1435,6 +1630,7 @@ export class TpProseEditor extends TpRenderable {
 	private symbolPickerDropdownElement: TpDropdownElement | null = null;
 	private tableButtonId = "";
 	private typeButtonId = "";
+	private componentDropdown: TpDropdownElement | null = null;
 	private typeDropdownElement: TpDropdownElement | null = null;
 	private videoFileInputElement: HTMLInputElement | null = null;
 	private selectedTableColumns = 3;
@@ -1530,6 +1726,7 @@ export class TpProseEditor extends TpRenderable {
 		this.surfaceElement = null;
 		this.tableDropdownElement = null;
 		this.toolbarElement = null;
+		this.componentDropdown = null;
 		this.typeDropdownElement = null;
 	}
 
@@ -1631,12 +1828,11 @@ export class TpProseEditor extends TpRenderable {
 	 * @summary Returns the current HTML from the active source, rendered or rich-text mode; before initialization, returns the configured initial HTML.
 	 */
 	public getHTML(): string {
-		if (this.htmlMode && this.htmlSourceElement !== null) {
+		if (
+			(this.htmlMode || this.htmlRenderMode) &&
+			this.htmlSourceElement !== null
+		) {
 			return this.htmlSourceElement.value;
-		}
-
-		if (this.htmlRenderMode && this.htmlRenderedElement !== null) {
-			return this.htmlRenderedElement.innerHTML;
 		}
 
 		if (this.editorView === null) {
@@ -1654,7 +1850,7 @@ export class TpProseEditor extends TpRenderable {
 		if (this.htmlSourceElement !== null) {
 			this.htmlSourceElement.value = value;
 		}
-		if (this.htmlRenderedElement !== null) {
+		if (this.htmlRenderMode && this.htmlRenderedElement !== null) {
 			this.htmlRenderedElement.innerHTML = value;
 		}
 		this.internalValueUpdate = true;
@@ -1852,6 +2048,7 @@ export class TpProseEditor extends TpRenderable {
       <tp-dropdown section="start" data-tp-prose-editor-type-dropdown anchor="#${this.typeButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="type">
           <ul>
+            ${menuItem("paragraph", "Layout…", 'data-menu-command="layout"')}
             ${menuItem("paragraph", "Paragraph", 'data-menu-command="format-text"')}
             ${menuItem("format-quote-open", "Blockquote", 'data-menu-command="format-quote-open"')}
             <li>${menuLabel("format-heading-hash", "Headings")}<ul data-tp-prose-editor-horizontal-submenu>${headingItems}</ul></li>
@@ -1867,6 +2064,15 @@ export class TpProseEditor extends TpRenderable {
               </ul>
             </li>
             ${menuItem("horizontal-line", "Horizontal rule", 'data-menu-command="insert-horizontal-rule"')}
+          </ul>
+        </tp-menu>
+      </tp-dropdown>
+      <tp-icon-button section="start" id="${this.id}-components-button" library="tp" name="logo-tp" label="TP components" data-command="components" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
+      <tp-dropdown section="start" data-tp-prose-editor-components-dropdown anchor="#${this.id}-components-button" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
+        <tp-menu data-tp-prose-editor-menu data-menu-kind="components">
+          <ul>
+            ${menuItem("logo-tp", "Edit component…", "data-edit-component")}
+            ${componentGroups.map(({ label, tags }) => `<li>${menuLabel(tags[0]?.slice(3) ?? "", label, "components")}<ul>${tags.map((tag) => menuItem(tag.slice(3), tag, `data-insert-component="${tag}"`, "components")).join("")}</ul></li>`).join("")}
           </ul>
         </tp-menu>
       </tp-dropdown>
@@ -1940,6 +2146,7 @@ export class TpProseEditor extends TpRenderable {
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.id}-icon-picker-button" name="shapes" label="Icon" data-command="icon-picker" aria-haspopup="dialog" aria-expanded="false"></tp-icon-button>
       <tp-dropdown section="start" data-tp-prose-editor-icon-picker-dropdown anchor="#${this.id}-icon-picker-button" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
+        <button type="button" data-apply-icon hidden>Apply to selected icon</button>
         <tp-icon-picker compact copy="tp-icon"></tp-icon-picker>
       </tp-dropdown>
       <tp-icon-button section="start" id="${this.id}-symbol-picker-button" name="symbol" label="Symbol" data-command="symbol-picker" aria-haspopup="dialog" aria-expanded="false"></tp-icon-button>
@@ -2069,6 +2276,12 @@ export class TpProseEditor extends TpRenderable {
 			"tp-dropdown-toggle",
 			this.handleFileDropdownToggle,
 		);
+		this.componentDropdown = toolbar.querySelector<TpDropdownElement>(
+			"[data-tp-prose-editor-components-dropdown]",
+		);
+		this.componentDropdown?.addEventListener("tp-dropdown-toggle", () =>
+			this.syncDropdownButton("components", this.componentDropdown),
+		);
 		const typeDropdown = toolbar.querySelector<TpDropdownElement>(
 			"[data-tp-prose-editor-type-dropdown]",
 		);
@@ -2137,6 +2350,9 @@ export class TpProseEditor extends TpRenderable {
 				"tp-emoji-picker-select",
 				this.handleEmojiPickerSelect,
 			);
+		iconPickerDropdown
+			?.querySelector("[data-apply-icon]")
+			?.addEventListener("click", () => this.applySelectedIconOptions());
 		iconPickerDropdown
 			?.querySelector("tp-icon-picker")
 			?.addEventListener("tp-icon-picker-select", this.handleIconPickerSelect);
@@ -2267,6 +2483,17 @@ export class TpProseEditor extends TpRenderable {
 			},
 			editable: () => !this.readonly,
 			nodeViews: {
+				video: (node) => {
+					const dom = DOMSerializer.fromSchema(schema).serializeNode(
+						node,
+					) as HTMLElement;
+					const video = dom.querySelector("video");
+					if (video && !this.readonly) {
+						video.autoplay = false;
+						video.setAttribute("inert", "");
+					}
+					return { dom };
+				},
 				audio: (node: ProseMirrorNode): NodeView =>
 					this.createAudioNodeView(node),
 				code_block: (
@@ -2274,6 +2501,26 @@ export class TpProseEditor extends TpRenderable {
 					view: EditorView,
 					getPos: (() => number | undefined) | boolean,
 				): NodeView => this.createCodeBlockNodeView(node, view, getPos),
+				layout: (node) => {
+					const layout = layoutView(node);
+					if (!this.readonly && layout.dom instanceof HTMLDetailsElement)
+						layout.dom.open = true;
+					return layout;
+				},
+				button_label: (node) =>
+					this.readonly ? layoutView(node) : editableButton(node),
+				card_deck: (node) =>
+					this.readonly ? readonlyDeck(node) : editableDeck(node),
+				card_face: () => {
+					const dom = document.createElement("li");
+					return {
+						dom,
+						contentDOM: dom,
+						// Flipping changes visibility and focus attributes, not the document.
+						ignoreMutation: (mutation) =>
+							mutation.type === "attributes" && mutation.target === dom,
+					};
+				},
 				custom_element: (node: ProseMirrorNode): NodeView =>
 					this.createCustomElementNodeView(node),
 				markdown_block: (
@@ -2294,6 +2541,49 @@ export class TpProseEditor extends TpRenderable {
 			},
 		});
 
+		view.dom.addEventListener("dblclick", (event) => {
+			const widget =
+				event.target instanceof Element &&
+				event.target.closest("[data-tp-prose-editor-widget],tp-icon");
+			if (widget && !this.readonly && widget.parentNode) {
+				const pos = view.posAtDOM(
+					widget.parentNode,
+					Array.from(widget.parentNode.childNodes).indexOf(widget),
+				);
+				const node = view.state.doc.nodeAt(pos);
+				if (!node || !["tp_icon", "custom_element"].includes(node.type.name))
+					return;
+				event.preventDefault();
+				view.dispatch(
+					view.state.tr.setSelection(NodeSelection.create(view.state.doc, pos)),
+				);
+				this.openComponentDialog();
+				return;
+			}
+			const button =
+				event.target instanceof Element &&
+				event.target.closest("[data-tp-prose-editor-button]");
+			if (!button || this.readonly) return;
+			event.preventDefault();
+			view.dispatch(
+				view.state.tr.setSelection(
+					TextSelection.create(view.state.doc, view.posAtDOM(button, 0)),
+				),
+			);
+			this.openButtonDialog();
+		});
+		const preventNavigation = (event: Event) => {
+			if (
+				!this.readonly &&
+				event.target instanceof Element &&
+				event.target.closest("a, summary")
+			) {
+				event.preventDefault();
+				event.stopPropagation();
+			}
+		};
+		view.dom.addEventListener("click", preventNavigation, true);
+		view.dom.addEventListener("auxclick", preventNavigation, true);
 		view.dom.setAttribute("aria-label", "Rich text editor");
 		view.dom.setAttribute("role", "textbox");
 		view.dom.setAttribute("aria-multiline", "true");
@@ -2480,7 +2770,15 @@ export class TpProseEditor extends TpRenderable {
 			await renderRestructuredTextInto(source, root);
 			return;
 		}
-		await renderMarkdownInto(source, root, "/tp-prose-editor-markup-block.md");
+		// Keep relative includes and assets anchored to the loaded document after edits.
+		const url = this.src.trim() ? this.resolveSourceUrl(this.src) : null;
+		await renderMarkdownInto(
+			source,
+			root,
+			url && this.isMarkdownSource(url)
+				? url.pathname
+				: "/tp-prose-editor-markup-block.md",
+		);
 	}
 
 	private syncFormControlAttributes(root: ParentNode): void {
@@ -2523,7 +2821,7 @@ export class TpProseEditor extends TpRenderable {
 		if (this.htmlSourceElement !== null) {
 			this.htmlSourceElement.value = value;
 		}
-		if (this.htmlRenderedElement !== null) {
+		if (this.htmlRenderMode && this.htmlRenderedElement !== null) {
 			this.htmlRenderedElement.innerHTML = value;
 		}
 	}
@@ -3411,6 +3709,9 @@ export class TpProseEditor extends TpRenderable {
 		editor.readonly = this.readonly;
 		editor.setValue(String(node.attrs.markdown));
 		preview.dataset.tpProseEditorMarkdownPreview = "";
+		preview.toggleAttribute("inert", !this.readonly);
+		if (language === "markdown" && this.src.trim())
+			preview.dataset.tpSource = this.resolveSourceUrl(this.src).href;
 		preview.innerHTML = String(node.attrs.html);
 		this.loadRenderedTpComponents(preview);
 		dom.append(header, editor, preview);
@@ -3486,9 +3787,6 @@ export class TpProseEditor extends TpRenderable {
 					}
 
 					const html = this.serializeRenderedElement(previewRoot);
-					preview.innerHTML = html;
-					this.loadRenderedTpComponents(preview);
-
 					updateMarkdownBlockAttributes({
 						html,
 						language,
@@ -3571,6 +3869,7 @@ export class TpProseEditor extends TpRenderable {
 					return false;
 				}
 
+				const previousHTML = currentNode.attrs.html;
 				currentNode = nextNode;
 				const markdown = String(nextNode.attrs.markdown);
 				const html = String(nextNode.attrs.html);
@@ -3582,7 +3881,8 @@ export class TpProseEditor extends TpRenderable {
 					editor.setValue(markdown);
 				}
 
-				if (preview.innerHTML !== html) {
+				// Embedded components mutate their DOM even when the authored HTML is unchanged.
+				if (previousHTML !== html) {
 					preview.innerHTML = html;
 					this.loadRenderedTpComponents(preview);
 				}
@@ -3604,14 +3904,19 @@ export class TpProseEditor extends TpRenderable {
 		const dom = this.createCustomElementDOM(node);
 		dom.contentEditable = "false";
 		dom.dataset.tpProseEditorCustomElement = "";
+		dom.toggleAttribute("inert", !this.readonly);
+		const wrapper = document.createElement("div");
+		wrapper.dataset.tpProseEditorWidget = "";
+		wrapper.append(dom);
 
 		void importTpComponentsIn(dom).catch((error: unknown) => {
 			console.error("Unable to load tp component node view", error);
 		});
 
 		return {
-			dom,
+			dom: wrapper,
 			stopEvent: (event: Event): boolean =>
+				(this.readonly || event.target !== wrapper) &&
 				this.shouldIgnoreCustomElementEvent(event),
 			ignoreMutation: (): boolean => true,
 			update: (nextNode: ProseMirrorNode): boolean => {
@@ -3630,6 +3935,7 @@ export class TpProseEditor extends TpRenderable {
 	private createAudioNodeView(node: ProseMirrorNode): NodeView {
 		if (node.attrs.controls === true) {
 			const audio = this.createAudioElement(node);
+			audio.toggleAttribute("inert", !this.readonly);
 			const figure = createMediaFigure(audio, node.attrs.caption);
 			return {
 				dom: figure,
@@ -3639,6 +3945,7 @@ export class TpProseEditor extends TpRenderable {
 
 		const wrapper = document.createElement("span");
 		wrapper.dataset.tpProseEditorAudioButton = "";
+		wrapper.toggleAttribute("inert", !this.readonly);
 		wrapper.contentEditable = "false";
 
 		const audio = this.createAudioElement(node);
@@ -3649,7 +3956,7 @@ export class TpProseEditor extends TpRenderable {
 		button.setAttribute("label", String(node.attrs.title || "Play audio"));
 		button.addEventListener("click", (event: MouseEvent) => {
 			event.preventDefault();
-			void audio.play();
+			if (this.readonly) void audio.play();
 		});
 
 		wrapper.append(button, audio);
@@ -3664,7 +3971,7 @@ export class TpProseEditor extends TpRenderable {
 		const audio = document.createElement("audio");
 		audio.src = String(node.attrs.src);
 
-		if (node.attrs.autoplay === true) {
+		if (this.readonly && node.attrs.autoplay === true) {
 			audio.autoplay = true;
 		}
 
@@ -3825,6 +4132,7 @@ export class TpProseEditor extends TpRenderable {
 				"search",
 				"select-all",
 				"types",
+				"components",
 				"symbol-picker",
 			].includes(command)
 		) {
@@ -3919,6 +4227,7 @@ export class TpProseEditor extends TpRenderable {
 			"icon-picker": this.iconPickerDropdownElement,
 			"symbol-picker": this.symbolPickerDropdownElement,
 			types: this.typeDropdownElement,
+			components: this.componentDropdown,
 		};
 
 		const dropdown = dropdownMap[command];
@@ -3937,17 +4246,414 @@ export class TpProseEditor extends TpRenderable {
 		}
 
 		const willOpen = !dropdown.open;
+		if (willOpen && command === "components" && this.editorView) {
+			const { selection } = this.editorView.state;
+			const edit = dropdown.querySelector("[data-edit-component]");
+			const available = this.componentTargets(selection).length > 0;
+			edit?.setAttribute("aria-disabled", String(!available));
+		}
+		if (willOpen && command === "icon-picker") {
+			const icon = this.selectedInlineIcon();
+			const apply = dropdown.querySelector<HTMLElement>("[data-apply-icon]");
+			if (apply) apply.hidden = !icon;
+			const view = this.editorView;
+			const parent = view?.domAtPos(view.state.selection.from).node;
+			const size =
+				parent instanceof Element
+					? getComputedStyle(parent)
+							.getPropertyValue("--tp-prose-editor-icon-size")
+							.trim()
+					: "";
+			dropdown
+				.querySelector<TpIconPicker>("tp-icon-picker")
+				?.setIconOptionsFrom(icon, size || "1em");
+		}
 		dropdown.toggle();
 
 		if (willOpen) {
 			dropdown
-				.querySelector<HTMLElement>('li[role="menuitem"], button, input')
+				.querySelector<HTMLElement>(
+					command === "icon-picker"
+						? "tp-icon-picker input"
+						: 'li[role="menuitem"], button, input',
+				)
 				?.focus();
 			return true;
 		}
 
 		this.editorView?.focus();
 		return true;
+	}
+
+	/** Wraps selected blocks or edits a container around the cursor. */
+	public openLayoutDialog(): void {
+		const view = this.editorView;
+		if (!view || this.readonly || this.htmlMode || this.htmlRenderMode) return;
+		const { $from, to } = view.state.selection;
+		const dialog = this.createAuthorDialog(
+			"Layout",
+			`
+			<label>Container<select name="container"><option value="0">Wrap selection in a new container</option></select></label>
+			<label>Element<select name="tag"></select></label>
+			<label>CSS classes<input name="classes" placeholder="Space-separated class names"></label>
+		`,
+		);
+		const container = requiredField(dialog, "container");
+		const tag = requiredField(dialog, "tag");
+		const classes = requiredField(dialog, "classes");
+		for (const name of layoutTags) tag.append(new Option(name, name));
+		for (let depth = 1; depth <= $from.depth; depth++) {
+			const node = $from.node(depth);
+			if (
+				node.type !== getNodeType("layout") ||
+				!layoutTags.includes(node.attrs.tag) ||
+				to > $from.end(depth)
+			)
+				continue;
+			const label = [
+				node.attrs.tag,
+				...(node.attrs.attributes.class || "").split(/\s+/).filter(Boolean),
+			].join(".");
+			container.append(new Option(label, String(depth)));
+		}
+		const remove = dialog.querySelector<HTMLButtonElement>('[value="remove"]');
+		const after = document.createElement("button");
+		after.value = "after";
+		after.textContent = "Paragraph after";
+		remove?.after(after);
+		const refresh = () => {
+			const depth = Number(container.value);
+			const node = depth ? $from.node(depth) : null;
+			tag.value = node?.attrs.tag ?? "article";
+			classes.value = node?.attrs.attributes.class ?? "";
+			after.hidden = !depth;
+			if (remove) remove.hidden = !depth;
+		};
+		container.addEventListener("change", refresh);
+		refresh();
+		this.showAuthorDialog(dialog, (action) => {
+			const depth = Number(container.value);
+			const attributes = depth ? { ...$from.node(depth).attrs.attributes } : {};
+			if (classes.value.trim()) attributes.class = classes.value.trim();
+			else delete attributes.class;
+			const attrs = { tag: tag.value, attributes };
+			if (!depth) {
+				wrapIn(getNodeType("layout"), attrs)(view.state, view.dispatch);
+			} else if (action === "after") {
+				const pos = $from.after(depth);
+				const tr = view.state.tr.insert(pos, getNodeType("paragraph").create());
+				view.dispatch(
+					tr
+						.setSelection(TextSelection.create(tr.doc, pos + 1))
+						.scrollIntoView(),
+				);
+			} else if (action === "remove") {
+				view.dispatch(
+					view.state.tr.replaceWith(
+						$from.before(depth),
+						$from.after(depth),
+						$from.node(depth).content,
+					),
+				);
+			} else {
+				view.dispatch(
+					view.state.tr.setNodeMarkup($from.before(depth), undefined, attrs),
+				);
+			}
+		});
+	}
+
+	/** Closes the component editor, discarding pending changes unless an action is specified. */
+	public closeComponentDialog(
+		action: "apply" | "cancel" | "unwrap" | "after" = "cancel",
+	): void {
+		const dialog = this.querySelector<HTMLDialogElement>(
+			":scope > dialog[data-tp-prose-editor-component][open]",
+		);
+		if (!dialog) return;
+		const button = dialog.querySelector<HTMLElementTagNameMap["tp-button"]>(
+			`:scope > footer > tp-button[value="${action}"]`,
+		);
+		if (!button || button.disabled || button.hidden) return;
+		if (typeof dialog.close === "function") dialog.close(action);
+		else {
+			dialog.returnValue = action;
+			dialog.removeAttribute("open");
+			dialog.dispatchEvent(new Event("close"));
+		}
+	}
+
+	/** Shows or hides the reference for the component being edited. */
+	public toggleComponentDoc(): void {
+		const dialog = this.querySelector<HTMLDialogElement>(
+			":scope > dialog[data-tp-prose-editor-component]",
+		);
+		const drawer = dialog?.querySelector<TpDrawer>(
+			":scope > tp-drawer[data-component-doc]",
+		);
+		const editor = dialog?.querySelector("tp-component-editor");
+		if (!drawer || !editor) return;
+		if (drawer.open) {
+			drawer.hide();
+			return;
+		}
+		const doc = document.createElement("tp-component-doc");
+		doc.tag = editor.tag;
+		doc.setAttribute("initial-tab", "attributes");
+		drawer.label = `Component documentation · ${editor.tag}`;
+		drawer.setContent(doc);
+		drawer.show();
+		drawer.querySelector<HTMLElement>("[data-tp-drawer-close]")?.focus();
+	}
+
+	/** Opens the categorized TP component menu. */
+	public openComponents(): void {
+		this.runCommand("components");
+	}
+
+	/** Opens the component viewer for the current button or creates a button from the paragraph. */
+	public openButtonDialog(): void {
+		this.openComponentDialog(
+			this.editorView?.state.selection.$from.parent.type ===
+				getNodeType("button_label")
+				? undefined
+				: "tp-button",
+		);
+	}
+
+	private componentTargets(selection: Selection) {
+		const targets: { node: ProseMirrorNode; pos: number; tag: string }[] = [];
+		const add = (node: ProseMirrorNode, pos: number) => {
+			const tag =
+				node.type === getNodeType("card_deck")
+					? "tp-flip-card"
+					: (node.attrs.tag ??
+						/^<(tp-[a-z0-9-]+)\b/i.exec(node.attrs.html ?? "")?.[1]);
+			if (tag?.startsWith("tp-")) targets.push({ tag, pos, node });
+		};
+		if (selection instanceof NodeSelection) add(selection.node, selection.from);
+		const { $from } = selection;
+		for (let depth = $from.depth; depth > 0; depth--)
+			add($from.node(depth), $from.before(depth));
+		return targets;
+	}
+
+	/** Inserts a component by tag, or edits the component at the selection when no tag is supplied. */
+	public openComponentDialog(tag?: string): void {
+		const view = this.editorView;
+		if (!view || this.readonly || this.htmlMode || this.htmlRenderMode) return;
+		const { doc, selection } = view.state;
+		const { $from, $to } = selection;
+		const targets = tag ? [] : this.componentTargets(selection);
+		if (
+			tag
+				? !componentGroups.some((group) => group.tags.includes(tag))
+				: !targets.length
+		)
+			return;
+
+		const dialog = document.createElement("dialog");
+		dialog.dataset.tpProseEditorComponent = "";
+		dialog.setAttribute(
+			"aria-label",
+			tag ? "Insert component" : "Edit component",
+		);
+		dialog.innerHTML = `<header><strong></strong><select aria-label="Component"></select>
+			<tp-icon-button name="help" label="Component documentation" data-component-help aria-expanded="false"></tp-icon-button>
+			<tp-icon-button name="close" label="Close" data-component-close></tp-icon-button></header>
+			<div data-component-host></div>
+			<footer>
+				<tp-button variant="brand" value="apply" disabled>Apply</tp-button>
+				<tp-button value="cancel" outlined>Cancel</tp-button>
+				<tp-button value="unwrap" outlined>Unwrap</tp-button>
+				<tp-button value="after" outlined>Paragraph after</tp-button>
+			</footer>
+			<tp-drawer data-component-doc placement="end" width="min(42rem, 92vw)"></tp-drawer>`;
+		dialog
+			.querySelector("[data-component-close]")
+			?.addEventListener("click", () => this.closeComponentDialog());
+		for (const action of ["apply", "cancel", "unwrap", "after"] as const) {
+			dialog
+				.querySelector(`footer > tp-button[value="${action}"]`)
+				?.addEventListener("click", () => this.closeComponentDialog(action));
+		}
+		const help = dialog.querySelector<HTMLElement>("[data-component-help]");
+		const drawer = dialog.querySelector<TpDrawer>(
+			":scope > tp-drawer[data-component-doc]",
+		);
+		if (!help || !drawer) return;
+		help.addEventListener("click", () => this.toggleComponentDoc());
+		drawer.addEventListener("tp-drawer-toggle", (event) => {
+			if (event.target !== drawer) return;
+			help.setAttribute("aria-expanded", String(drawer.open));
+			if (!drawer.open && drawer.querySelector("tp-component-doc")) {
+				drawer.setContent([]);
+				help.focus();
+			}
+		});
+		dialog.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape" || !drawer.open || event.defaultPrevented)
+				return;
+			event.preventDefault();
+			event.stopPropagation();
+			drawer.hide();
+		});
+		const chooser = dialog.querySelector("select");
+		const heading = dialog.querySelector("strong");
+		const host = dialog.querySelector("[data-component-host]");
+		const unwrap = dialog.querySelector<HTMLElementTagNameMap["tp-button"]>(
+			'footer > tp-button[value="unwrap"]',
+		);
+		const after = dialog.querySelector<HTMLElementTagNameMap["tp-button"]>(
+			'footer > tp-button[value="after"]',
+		);
+		const apply = dialog.querySelector<HTMLElementTagNameMap["tp-button"]>(
+			'footer > tp-button[value="apply"]',
+		);
+		if (!chooser || !heading || !host || !unwrap || !after || !apply) return;
+		for (const [index, target] of targets.entries())
+			chooser.append(new Option(target.tag, String(index)));
+		chooser.hidden = targets.length < 2;
+		const range = $from.blockRange($to);
+		const paragraph =
+			$from.sameParent($to) && $from.parent.type === getNodeType("paragraph");
+		let viewer: TpComponentEditor;
+		const load = () => {
+			const target = targets[chooser.selectedIndex];
+			const name = tag ?? target?.tag;
+			if (!name) return;
+			heading.textContent = (tag ? "Insert " : "Edit ") + name;
+			unwrap.hidden =
+				!target || !["layout", "button_label"].includes(target.node.type.name);
+			after.hidden = !target || target.node.isInline;
+			apply.disabled = true;
+			viewer = document.createElement(
+				"tp-component-editor",
+			) as TpComponentEditor;
+			viewer.setAttribute("tag", name);
+			const original =
+				target && DOMSerializer.fromSchema(schema).serializeNode(target.node);
+			let source = original instanceof Element ? original.outerHTML : undefined;
+			if (!source && tpLayouts.includes(name) && range) {
+				const wrapper = document.createElement("template");
+				wrapper.content.append(
+					DOMSerializer.fromSchema(schema).serializeFragment(
+						doc.slice(range.start, range.end).content,
+					),
+				);
+				source = `<${name}>${wrapper.innerHTML}</${name}>`;
+			} else if (!source && name === "tp-button") {
+				const wrapper = document.createElement("template");
+				if (paragraph)
+					wrapper.content.append(
+						DOMSerializer.fromSchema(schema).serializeFragment(
+							$from.parent.content,
+						),
+					);
+				source = `<tp-button variant="brand">${wrapper.innerHTML || "Button"}</tp-button>`;
+			}
+			if (source) {
+				const script = document.createElement("script");
+				script.type = "tp/html";
+				script.textContent = source;
+				viewer.append(script);
+			}
+			viewer.addEventListener(
+				"tp-component-editor-ready",
+				(event) => {
+					apply.disabled = !(event as CustomEvent<{ editable: boolean }>).detail
+						.editable;
+				},
+				{ once: true },
+			);
+			host.replaceChildren(viewer);
+			const reference = drawer.querySelector("tp-component-doc");
+			if (reference) {
+				drawer.label = `Component documentation · ${name}`;
+				reference.tag = name;
+			}
+		};
+		chooser.addEventListener("change", load);
+		this.showAuthorDialog(dialog, (action) => {
+			const target = targets[chooser.selectedIndex];
+			const tr = view.state.tr;
+			if (target && action === "after") {
+				const pos = target.pos + target.node.nodeSize;
+				tr.insert(pos, getNodeType("paragraph").create());
+				tr.setSelection(TextSelection.create(tr.doc, pos + 1));
+			} else if (target && action === "unwrap") {
+				tr.replaceWith(
+					target.pos,
+					target.pos + target.node.nodeSize,
+					target.node.isTextblock
+						? getNodeType("paragraph").create(null, target.node.content)
+						: target.node.content,
+				);
+			} else {
+				const html = viewer.getConfiguredHTML();
+				if (!html) return;
+				if (!target && tag === "tp-icon") {
+					this.insertInlineIcon(html);
+					return;
+				}
+				const parsed = this.parseHTML(html).firstChild;
+				if (!parsed) return;
+				if (target) {
+					const replacement = target.node.isInline ? parsed.firstChild : parsed;
+					if (!replacement) return;
+					tr.replaceWith(
+						target.pos,
+						target.pos + target.node.nodeSize,
+						replacement,
+					);
+				} else if (tag && tpLayouts.includes(tag) && range) {
+					tr.replaceWith(range.start, range.end, parsed);
+					tr.setSelection(Selection.near(tr.doc.resolve(range.start + 1)));
+				} else if (
+					paragraph &&
+					(tag === "tp-button" || !$from.parent.content.size)
+				) {
+					tr.replaceWith($from.before(), $from.after(), parsed);
+				} else tr.replaceSelectionWith(parsed);
+			}
+			view.dispatch(tr.scrollIntoView());
+			this.loadRenderedTpComponents();
+		});
+		load();
+	}
+
+	private createAuthorDialog(title: string, fields: string): HTMLDialogElement {
+		const dialog = document.createElement("dialog");
+		dialog.dataset.tpProseEditorAuthor = "";
+		dialog.setAttribute("aria-label", title);
+		dialog.innerHTML = `<form method="dialog"><strong>${title}</strong>${fields}
+			<footer><button value="apply" type="submit">Apply</button>
+			<button value="cancel" formnovalidate>Cancel</button>
+			<button value="remove" formnovalidate>Unwrap</button></footer></form>`;
+		return dialog;
+	}
+
+	private showAuthorDialog(
+		dialog: HTMLDialogElement,
+		apply: (action: string) => void,
+	): void {
+		const state = this.editorView?.state;
+		dialog.addEventListener(
+			"close",
+			() => {
+				dialog.remove();
+				if (
+					this.editorView?.state.doc === state?.doc &&
+					["apply", "remove", "unwrap", "after"].includes(dialog.returnValue)
+				)
+					apply(dialog.returnValue);
+				this.editorView?.focus();
+			},
+			{ once: true },
+		);
+		this.append(dialog);
+		if (typeof dialog.showModal === "function") dialog.showModal();
+		else dialog.setAttribute("open", "");
 	}
 
 	private handleMenuItemSelect = (event: Event): void => {
@@ -3970,6 +4676,20 @@ export class TpProseEditor extends TpRenderable {
 			| undefined;
 		const htmlAction = item.dataset.htmlAction;
 		const tableAction = item.dataset.tableAction;
+
+		if (
+			item.hasAttribute("data-edit-component") ||
+			item.dataset.insertComponent
+		) {
+			item.closest<TpDropdownElement>("tp-dropdown")?.hide();
+			this.openComponentDialog(item.dataset.insertComponent);
+			return;
+		}
+		if (menuCommand === "layout") {
+			item.closest<TpDropdownElement>("tp-dropdown")?.hide();
+			this.openLayoutDialog();
+			return;
+		}
 
 		if (menuCommand !== undefined) {
 			this.runCommand(menuCommand);
@@ -4145,6 +4865,7 @@ export class TpProseEditor extends TpRenderable {
 
 		if (!willShow) {
 			this.typeDropdownElement?.hide();
+			this.componentDropdown?.hide();
 			this.formatDropdownElement?.hide();
 			this.listDropdownElement?.hide();
 		}
@@ -5445,6 +6166,38 @@ export class TpProseEditor extends TpRenderable {
 		this.symbolPickerDropdownElement?.hide();
 	};
 
+	private selectedInlineIcon(): Element | null {
+		const selection = this.editorView?.state.selection;
+		if (
+			this.htmlMode ||
+			!(selection instanceof NodeSelection) ||
+			selection.node.type !== getNodeType("tp_icon")
+		)
+			return null;
+		const template = document.createElement("template");
+		template.innerHTML = String(selection.node.attrs.html);
+		return template.content.querySelector("tp-icon");
+	}
+
+	/** Updates the selected inline icon from the picker without replacing surrounding text. */
+	public applySelectedIconOptions(): void {
+		const view = this.editorView;
+		const icon = this.selectedInlineIcon();
+		const picker =
+			this.iconPickerDropdownElement?.querySelector<TpIconPicker>(
+				"tp-icon-picker",
+			);
+		if (this.readonly || !view || !icon || !picker) return;
+		picker.applyIconOptionsTo(icon);
+		view.dispatch(
+			view.state.tr.setNodeMarkup(view.state.selection.from, undefined, {
+				html: icon.outerHTML,
+			}),
+		);
+		this.iconPickerDropdownElement?.hide();
+		view.focus();
+	}
+
 	private handleIconPickerSelect = (event: Event): void => {
 		const value = (event as CustomEvent<{ value?: string }>).detail?.value;
 		if (typeof value !== "string") return;
@@ -5556,11 +6309,7 @@ export class TpProseEditor extends TpRenderable {
 			return true;
 		}
 
-		const html = this.htmlRenderMode
-			? this.htmlRenderedElement.innerHTML
-			: this.serializeDocument(
-					this.editorView?.state.doc ?? this.parseHTML(""),
-				);
+		const html = this.getHTML();
 		this.htmlSourceElement.value = formatHtmlForDisplay(html);
 		this.htmlMode = true;
 		this.htmlRenderMode = false;
@@ -5594,6 +6343,9 @@ export class TpProseEditor extends TpRenderable {
 					},
 				);
 
+		// The rendered DOM includes live controls that must never become author markup.
+		if (this.htmlMode) this.replaceDocument(html);
+		else this.htmlSourceElement.value = this.getHTML();
 		this.htmlRenderedElement.innerHTML = html;
 		this.htmlRenderMode = true;
 		this.htmlMode = false;

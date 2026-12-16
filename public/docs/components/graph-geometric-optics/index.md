@@ -7,7 +7,7 @@
 The custom `<tp-graph-geometric-optics>` element edits and simulates a paraxial geometric-optics bench.
 
 <!-- tp-docgen:introduction:start -->
-<tp-graph-geometric-optics id="optics-example" grid="" grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
+<tp-graph-geometric-optics id="optics-example" toolbar="" grid="" grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
 <!-- tp-docgen:introduction:end -->
 
 <!-- -->
@@ -51,6 +51,7 @@ Javascript API
 
   const component = document.createElement("tp-graph-geometric-optics");
   component.setAttribute("id", "optics-example");
+  component.setAttribute("toolbar", "");
   component.setAttribute("grid", "");
   component.setAttribute("grid-size", "20");
   component.setAttribute("message", "Move the lens or screen and inspect the paraxial analysis.");
@@ -59,12 +60,21 @@ Javascript API
   ```
 :::::
 
+Set `data.xRange` in the graph JSON to frame a horizontal interval on load and resize. For example, `"xRange": [0, 600]` centers the optical axis at x = 300 and leaves a small margin for the endpoint labels. The full bench remains available.
+
+In a node’s `data`, use `"locked": true` to keep an element fixed and exclude it from selection. Use `"moveAxis": "x"` or `"moveAxis": "y"` to restrict movement to one axis. In the magnifying glass example, drag the arrow or its label horizontally. The lens stays fixed at x = 300.
+
 Interfaces and media can share a bench. For example, place an air–water plane interface (indices 1 and 1.33) before a glass slab (index 1.50). The ray then crosses air → water → glass → water. The interface table lists both faces of the slab with their surrounding indices.
+
+Select a homogeneous medium, a GRIN medium, a plane or curved interface, a thick spherical lens or a water drop and toggle **Dispersive** to enable or disable spectral refraction. This setting is stored as the boolean `data.dispersive` on each graph node and supports undo/redo. It defaults to `true` for water drops and `false` for other elements. The public `updateDispersion(boolean)` method changes the selected element.
+
+Dispersion traces five wavelengths (420, 470, 530, 585 and 650 nm). For other media, an illustrative Cauchy law adds `10000 × (1/λ² − 1/585²)` to the specified index, with λ in nm; an index of 1 stays unchanged. For GRIN media, this adjusts the base index. Water retains its illustrative law `1.32 + 10000/λ²`; disabling dispersion uses its 585 nm index for all rays. These are teaching models, not measured material data. Thin ideal lenses and mirrors have no dispersion setting. Analysis tables and focal markers retain the reference-index calculation.
 
 A water-drop experiment pairs a point source with a spherical water drop from the Media palette. Add a plane, convex or concave interface before or after the drop to refract the incident and emerging rays. Drag the drop across the beam or edit its radius. Five wavelengths show the directly transmitted rays and the rays emerging after one internal reflection. A centered beam emerges without angular dispersion.
 
 ### Initial configuration
 
+- To show all tools, add `toolbar` without a value. Omit it for a bare bench or set it to a list of groups.
 - To display the snapping grid and snap to it, add the boolean `grid` attribute.
 - To change the grid spacing, set `grid-size` to the distance in graph units.
 - To show a graph status message, set `message` to the message text.
@@ -84,6 +94,25 @@ New point sources start with a 10° opening angle and a 10° orientation. Select
 To measure a ray angle, activate **Measure optical angles** (the perpendicular icon) in the upper toolbar, then click a marked impact or choose one from **Impact**. The dashed line is the local surface normal. The arcs show incidence (*i*), reflection (*i′*) and refraction (*r*) for the branches drawn at that surface. The reading follows the ray when the source or surface moves. For a thick lens, select either face. For a water drop, the list distinguishes wavelengths and internal reflections.
 
 The construction buttons in the upper toolbar use the measurement rules from Plot / Geometry. Click a traced segment to highlight it. Choose **Intersection point** and click an impact, or select two crossing ray segments, to define a named point. Choose **Length** for one segment or two points, **Angle** for two intersecting segments or three points (vertex second), and **Area** for an ordered polygon (select the first vertex again to close it). Use the **Support** list to distinguish overlapping segments. Impact points are initially named **I1**, **I2**, and so on. Double-click the point name, enter a label, and press **Enter** to save. Drag an optical element’s label to move its name independently of the element. Named points and measurements follow their supports and are saved with the graph. Lengths use bench units and areas use squared bench units. Drag a displayed value to move its label. Each label keeps its offset as the rays move, and Undo restores its previous position.
+
+#### Toolbar groups
+
+The bench remains interactive when both toolbars are hidden. For example, `toolbar="view analysis fullscreen"` keeps the view controls, optical analysis and fullscreen button. Separate groups with spaces or commas. Unknown names are ignored.
+
+| Group | Controls |
+| --- | --- |
+| `palette` | Show or hide the shape palette. The independent `palette` attribute opens it initially. |
+| `edit` | Undo, redo, area selection, clipboard, labels, title and comment color. |
+| `view` | Zoom, center and grid. |
+| `measure` | Rays, intersections, lengths, areas, angles, optical normals and comments. |
+| `files` | Import and export JSON and save an image. |
+| `json` | Show or hide the JSON editor. |
+| `analysis` | Show or hide optical analysis. |
+| `appearance` | Color and theme. |
+| `fullscreen` | Enter or leave fullscreen. |
+| `parameters` | Lower bar with the selected element’s settings and the status message. |
+
+Set `bench.toolbar = ""` to restore all tools or `bench.toolbar = null` to hide both bars.
 
 ### Keyboard shortcuts
 
@@ -112,7 +141,7 @@ The construction buttons in the upper toolbar use the measurement rules from Plo
 Use `<tp-graph-geometric-optics>` as shown below.
 
 ```html
-<tp-graph-geometric-optics id="optics-example" grid grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
+<tp-graph-geometric-optics id="optics-example" toolbar grid grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
 ```
 
 ### Programming

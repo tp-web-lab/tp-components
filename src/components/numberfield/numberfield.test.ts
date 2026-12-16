@@ -7,9 +7,9 @@ afterEach(() => document.body.replaceChildren());
 /** Create a connected field and require its native editor. */
 function setup(attributes: Record<string, string> = {}) {
 	const field = document.createElement("tp-numberfield");
-	Object.entries(attributes).forEach(([name, value]) => {
+	for (const [name, value] of Object.entries(attributes)) {
 		field.setAttribute(name, value);
-	});
+	}
 	document.body.append(field);
 	const input = field.querySelector("input");
 	const button = field.querySelector("tp-icon-button");
@@ -87,32 +87,58 @@ describe("tp-numberfield", () => {
 		expect(field.querySelector("label")).toBeNull();
 		field.setAttribute("label-position", "invalid");
 		expect(field.labelPosition).toBe("top");
-		["0", "-1", "invalid", "Infinity"].forEach((step) => {
+		for (const step of ["0", "-1", "invalid", "Infinity"]) {
 			field.step = step;
 			expect(field.step).toBe("1");
-		});
+		}
 		field.value = "invalid";
 		expect(field.value).toBe("");
 	});
 	it("normalizes a slider and preserves values when switching representations", () => {
-		const { field, input } = setup({ range: "" });
+		const { field, input } = setup({ range: "", label: "Level" });
 		expect(input.type).toBe("range");
 		expect(field.value).toBe("50");
 		const bounds = field.querySelector<HTMLElement>(
 			"[data-tp-numberfield-bounds]",
-		)!;
+		);
+		if (!bounds) throw new Error("Missing range bounds");
 		const endpoints = () =>
 			Array.from(bounds.children, (item) => item.textContent);
 		expect(endpoints()).toEqual(["0", "100"]);
 		const suffix = field.querySelector("[data-tp-numberfield-suffix]");
-		expect(suffix?.firstElementChild?.localName).toBe("tp-icon");
+		if (!suffix) throw new Error("Missing field suffix");
+		expect(suffix.firstElementChild?.localName).toBe("tp-icon");
 		expect(
 			suffix?.lastElementChild?.getAttribute("data-tp-numberfield-value"),
 		).toBe("");
 		expect(suffix?.textContent).toBe("50");
+		expect(field.lite).toBe(false);
+		field.lite = true;
+		expect(field.hasAttribute("lite")).toBe(true);
+		expect(field.querySelector("input")).toBe(input);
+		expect(getComputedStyle(bounds).display).toBe("contents");
+		expect(
+			getComputedStyle(bounds.parentElement as HTMLElement).direction,
+		).toBe("ltr");
+		expect(getComputedStyle(suffix).display).toBe("none");
 		field.min = "10";
 		field.max = "20";
 		expect(endpoints()).toEqual(["10", "20"]);
+		const intervals = () =>
+			bounds.parentElement?.style.getPropertyValue(
+				"--tp-numberfield-intervals",
+			);
+		expect(field.dots).toBe(false);
+		field.dots = true;
+		expect(intervals()).toBe("10");
+		field.step = "2.5";
+		expect(intervals()).toBe("4");
+		field.step = "any";
+		expect(intervals()).toBe("");
+		field.step = "1";
+		field.dots = false;
+		expect(field.hasAttribute("dots")).toBe(false);
+		expect(intervals()).toBe("");
 		field.value = "99";
 		expect(field.value).toBe("20");
 		field.value = "0";
@@ -126,6 +152,7 @@ describe("tp-numberfield", () => {
 		expect(input.required).toBe(false);
 		field.range = false;
 		expect(bounds.hidden).toBe(true);
+		expect(getComputedStyle(suffix).display).toBe("inline-flex");
 		expect(input.type).toBe("number");
 		expect(input.required).toBe(true);
 		expect(
@@ -135,6 +162,9 @@ describe("tp-numberfield", () => {
 		).toBe(true);
 		expect(field.value).toBe("15");
 		field.range = true;
+		field.removeAttribute("lite");
+		expect(field.lite).toBe(false);
+		expect(getComputedStyle(bounds).display).toBe("flex");
 		expect(field.value).toBe("15");
 	});
 	it("forwards single input/change events and clears through the library button", () => {

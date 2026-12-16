@@ -24,11 +24,20 @@
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { numberDocumentHtml } from "@tp/tp-utilities";
 import { dedent } from "../../utilities/code.js";
 import { componentScriptLanguage } from "../../utilities/component-script.js";
+import {
+	bindArchiveButton,
+	saveDocumentArchive,
+} from "../../utilities/document-archive.js";
+import { DocumentSourceDrawer } from "../../utilities/document-source-editor.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
@@ -122,7 +131,7 @@ function getRenderedEventName(language: TpMarkupSinglePageLanguage): string {
  * @summary Renders one Markdown, AsciiDoc, reStructuredText, LaTeX or HTML document.
  * @tagname tp-markup-single-page
  * @attr {string} src = "" - Source file. The extension selects the renderer.
- * @attr {string | null} toolbar = null - Optional comma-separated controls: code, calc, postit, clock, lang, color, theme, screen, fullscreen. Empty enables all; absent hides the toolbar.
+ * @attr {string | null} toolbar = null - Optional comma-separated controls: zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Empty enables all; absent hides the toolbar.
  * @attr {string} git = "" - Repository URL. Adds a source link before Code when the toolbar is enabled.
  * @attr {string} label = "" - Text displayed in the center of the optional toolbar.
  * @attr {string} langs = "en" - Candidate document languages. The first uses the source directory; others use language subdirectories.
@@ -157,8 +166,7 @@ export class TpMarkupSinglePage extends TpRenderable {
 	private toolbarToken = 0;
 	private toolbarElement: HTMLElement | null = null;
 	private calculatorDrawer: TpDrawer | null = null;
-	private sourceDrawer: TpDrawer | null = null;
-	private sourceToken = 0;
+	private readonly sourceDrawer = new DocumentSourceDrawer();
 	private pageUrl = "";
 	private languageToken = 0;
 	private languageSources = new Map<string, string>();
@@ -299,17 +307,14 @@ export class TpMarkupSinglePage extends TpRenderable {
 
 	private disposeToolbar(): void {
 		this.toolbarToken++;
-		this.sourceToken++;
+		this.sourceDrawer.dispose();
 		this.languageToken++;
 		this.annotations?.dispose();
 		this.annotations = null;
 		this.toolbarElement?.remove();
 		this.toolbarElement = null;
-		for (const drawer of [this.sourceDrawer, this.calculatorDrawer]) {
-			drawer?.hide();
-			drawer?.remove();
-		}
-		this.sourceDrawer = null;
+		this.calculatorDrawer?.hide();
+		this.calculatorDrawer?.remove();
 		this.calculatorDrawer = null;
 	}
 
@@ -335,6 +340,7 @@ export class TpMarkupSinglePage extends TpRenderable {
 			return;
 		}
 		const controls = [
+			"zip",
 			"code",
 			"calc",
 			"postit",
@@ -358,7 +364,11 @@ export class TpMarkupSinglePage extends TpRenderable {
 		for (const name of controls) {
 			if (!selected.has(name)) continue;
 			let control: HTMLElement;
-			if (name === "code" || name === "calc") {
+			if (name === "zip") {
+				control = document.createElement("tp-icon-button");
+				control.setAttribute("color", "currentColor");
+				bindArchiveButton(control, this);
+			} else if (name === "code" || name === "calc") {
 				control = document.createElement("tp-icon-button");
 				control.setAttribute("name", name === "calc" ? "calculator" : "code");
 				control.setAttribute("label", name === "calc" ? "Calculator" : "Code");
@@ -378,7 +388,7 @@ export class TpMarkupSinglePage extends TpRenderable {
 			control.dataset.action = name;
 			control.setAttribute(
 				"section",
-				["code", "calc", "postit"].includes(name) ? "start" : "end",
+				["zip", "code", "calc", "postit"].includes(name) ? "start" : "end",
 			);
 			toolbar.append(control);
 		}
@@ -509,48 +519,41 @@ export class TpMarkupSinglePage extends TpRenderable {
 		else this.calculatorDrawer.show();
 	}
 
+	/** Saves the document, draft sources and local resources as a ZIP archive. */
+	public async saveArchive(): Promise<void> {
+		const original = this.getOriginalSource(this.src.trim());
+		const drafts = this.sourceDrawer.drafts();
+		const inline = this.inlineSourceSnapshot;
+		await saveDocumentArchive(this, {
+			sources: original ? [resolveComponentSourceUrl(this, original).href] : [],
+			drafts,
+			inline:
+				!original && inline
+					? {
+							language: inline.language,
+							source: drafts.get("") ?? dedent(inline.source),
+						}
+					: undefined,
+		});
+	}
+
 	/** Shows or hides the document source. */
 	async toggleSource(): Promise<void> {
-		if (this.sourceDrawer?.hasAttribute("open")) {
-			this.sourceToken++;
-			this.sourceDrawer.hide();
-			return;
-		}
-		if (!this.sourceDrawer) {
-			this.sourceDrawer = document.createElement("tp-drawer") as TpDrawer;
-			this.sourceDrawer.setAttribute("label", "Source code");
-			this.sourceDrawer.setAttribute("placement", "end");
-			this.sourceDrawer.setAttribute("width", "min(60rem, 100vw)");
-			this.sourceDrawer.dataset.role = "source-drawer";
-			this.append(this.sourceDrawer);
-		}
-		const drawer = this.sourceDrawer;
-		const token = ++this.sourceToken;
-		const pre = document.createElement("pre");
-		const code = document.createElement("code");
-		pre.append(code);
-		code.textContent = "Loading…";
-		drawer.setContent(pre);
-		drawer.show();
-		try {
-			let source = dedent(this.inlineSourceSnapshot?.source ?? "");
-			const originalSrc = this.getOriginalSource(this.src.trim());
-			if (originalSrc) {
-				const response = await fetchSourceFile(
-					resolveComponentSourceUrl(this, originalSrc).href,
-				);
+		const originalSrc = this.getOriginalSource(this.src.trim());
+		const language =
+			getLanguageFromPath(originalSrc) ??
+			this.inlineSourceSnapshot?.language ??
+			this.fixedLanguage;
+		await this.sourceDrawer.toggle(this, originalSrc, language, () => {
+			if (!originalSrc) return dedent(this.inlineSourceSnapshot?.source ?? "");
+			return fetchSourceFile(
+				resolveComponentSourceUrl(this, originalSrc).href,
+			).then((response) => {
 				if (!response.ok)
 					throw new Error(`Unable to load source (${response.status}).`);
-				source = await response.text();
-			}
-			if (token === this.sourceToken) code.textContent = source;
-		} catch (error) {
-			if (token === this.sourceToken) {
-				pre.setAttribute("role", "alert");
-				code.textContent =
-					error instanceof Error ? error.message : String(error);
-			}
-		}
+				return response.text();
+			});
+		});
 	}
 
 	public get src(): string {
@@ -562,11 +565,26 @@ export class TpMarkupSinglePage extends TpRenderable {
 		else this.setAttribute("src", value);
 	}
 
+	/** Renders the current draft without closing the source drawer. */
+	public async playSource(): Promise<void> {
+		if (this.sourceDrawer.apply(this.getOriginalSource(this.src.trim()), false))
+			await this.renderPage();
+	}
+
+	/** Restores both the original source and the published page. */
+	public async resetSource(): Promise<void> {
+		if (this.sourceDrawer.apply(this.getOriginalSource(this.src.trim()), true))
+			await this.renderPage();
+	}
+
 	protected override async render(): Promise<void> {
 		this.updateNavbar();
+		this.sourceDrawer.hide();
+		await this.renderPage();
+	}
+
+	private async renderPage(): Promise<void> {
 		const token = ++this.renderToken;
-		this.sourceToken++;
-		this.sourceDrawer?.hide();
 		this.pageUrl = "";
 		this.annotations?.setPage("");
 		this.removeAttribute("data-tp-markup-single-page-rendered");
@@ -574,7 +592,27 @@ export class TpMarkupSinglePage extends TpRenderable {
 
 		try {
 			const rawSrc = this.src.trim();
-			if (rawSrc !== "") {
+			const original = this.getOriginalSource(rawSrc);
+			const preview = this.sourceDrawer.preview(original);
+			const language =
+				getLanguageFromPath(original) ??
+				this.inlineSourceSnapshot?.language ??
+				this.fixedLanguage;
+			if (preview !== undefined && language) {
+				this.setAttribute("data-tp-markup-single-page-language", language);
+				if (original)
+					this.setAttribute(
+						"data-tp-markup-single-page-source",
+						resolveComponentSourceUrl(this, original).pathname,
+					);
+				else this.removeAttribute("data-tp-markup-single-page-source");
+				if (language === "html") {
+					this.outputElement.innerHTML = numberDocumentHtml(preview);
+					this.finishRender(language, original);
+				} else {
+					await this.renderMarkupElement(language, token, original, preview);
+				}
+			} else if (rawSrc !== "") {
 				await this.renderExternalSource(rawSrc, token);
 			} else {
 				await this.renderInlineSource(token);
@@ -647,7 +685,7 @@ export class TpMarkupSinglePage extends TpRenderable {
 		language: TpMarkupSinglePageLanguage,
 		token: number,
 		src = "",
-		source = "",
+		source?: string,
 	): Promise<void> {
 		const tagName = getRendererTagName(language);
 		if (tagName === null) {
@@ -684,9 +722,14 @@ export class TpMarkupSinglePage extends TpRenderable {
 				{ once: true },
 			);
 
-			if (src.trim() !== "") {
+			if (source === undefined) {
 				element.setAttribute("src", src);
 			} else {
+				if (src)
+					element.setAttribute(
+						"data-tp-source",
+						resolveComponentSourceUrl(this, src).href,
+					);
 				const script = document.createElement("script");
 				script.type = SCRIPT_TYPE_BY_LANGUAGE[language];
 				script.textContent = source;

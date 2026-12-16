@@ -20,6 +20,15 @@
       "default": "\"default\""
     },
     {
+      "name": "query-first",
+      "description": "Open the query before the database setup when loading a project.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "repository",
       "description": "Directory containing a project to load.",
       "reflected": false,

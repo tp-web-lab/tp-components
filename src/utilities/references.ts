@@ -3,6 +3,8 @@
  * @summary Document scopes, labels and observation for reference components.
  */
 
+import { exerciseTitle } from "./exercise-source.js";
+
 /** Shared document boundaries and observation for references and generated lists. */
 const boundary =
 	"[data-tp-reference-scope], .tp-markdown-output, .tp-asciidoc-output, .tp-restructuredtext-output, .tp-latex-output, article, main";
@@ -33,6 +35,16 @@ export function referenceLabel(element: Element): string {
 		const value = element.getAttribute(name)?.trim();
 		if (value) return value;
 	}
+	if (element.localName === "tp-exercise") {
+		const list = element.querySelector(":scope > dl");
+		const heading =
+			element.querySelector(
+				":scope > details > summary > [data-tp-exercise-title], :scope > [data-tp-exercise-heading]",
+			) ??
+			(list && exerciseTitle(list));
+		const title = heading?.textContent?.trim().replace(/\s+/g, " ");
+		if (title) return title;
+	}
 	if (element.matches("figcaption, caption"))
 		return element.textContent?.trim() ?? "";
 	const caption = element
@@ -42,6 +54,24 @@ export function referenceLabel(element: Element): string {
 		?.textContent?.trim();
 	return caption || element.getAttribute("ref")?.trim() || "";
 }
+/** Resolves the text of a local or global list link. */
+export function listEntryLabel(element: Element, list: Element): string {
+	if (element.localName === "tp-post-it") {
+		const heading = element.getAttribute("heading")?.trim();
+		if (heading) return heading;
+	}
+	if (element.localName === "tp-equanum") {
+		const label = element.getAttribute("label")?.trim();
+		const number = element.getAttribute("number")?.trim();
+		if (label) return number ? `${number} ${label}` : label;
+		if (number) {
+			const language = list.closest("[lang]")?.getAttribute("lang") ?? "";
+			return `${/^fr(?:-|$)/i.test(language) ? "Équation" : "Equation"} (${number})`;
+		}
+	}
+	return referenceLabel(element);
+}
+
 /** Finds matching authored elements belonging to this reference scope. */
 export function referenceElements(scope: Element, selector: string): Element[] {
 	return Array.from(scope.querySelectorAll(selector)).filter(
@@ -111,6 +141,12 @@ export function referenceContent(element: Element): DocumentFragment {
 	const copy = (node: Node): Node | null => {
 		if (!(node instanceof Element)) return node.cloneNode(true);
 		if (node.matches("[data-tp-equanum-generated], script")) return null;
+		if (
+			source.localName === "tp-glossary" &&
+			node.parentElement === source &&
+			node.getAttribute("slot") === "label"
+		)
+			return null;
 		const clone = node.cloneNode(false) as Element;
 		if (node.localName === "tp-math") {
 			let preview: string | null = null;

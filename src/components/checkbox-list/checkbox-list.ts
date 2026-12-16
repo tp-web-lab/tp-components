@@ -8,6 +8,14 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
+ */
 // tp-docgen:dependencies:end
 
 import {
@@ -16,6 +24,8 @@ import {
 	TpChoiceLabel,
 	type TpChoiceLabelPosition,
 } from "../../utilities/choice-label.js";
+
+import { syncChoiceSelect } from "../../utilities/choice-select.js";
 
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import style from "./checkbox-list.css?inline";
@@ -78,6 +88,7 @@ function toCounterStyle(value: string): TpCheckboxListCounterStyle | null {
  *
  * @summary Presents a list of independently selectable choices.
  * @tagname tp-checkbox-list
+ * @attr {boolean} select = false - Displays checkbox choices inside a dropdown with a selection summary.
  * @attr {string} name = "" - Checkbox group name used on generated inputs.
  * @attr {string} orientation = "vertical" - Item layout direction (`vertical` or `horizontal`).
  * @attr {string} label = "" - Visible accessible group label; no fieldset is created.
@@ -116,6 +127,7 @@ export class TpCheckboxList extends TpRenderable {
 		return [
 			...TpRenderable.observedAttributes,
 			"name",
+			"select",
 			"orientation",
 			"value",
 			"label",
@@ -135,6 +147,20 @@ export class TpCheckboxList extends TpRenderable {
 
 	/** Shared visible-label controller; leaves the author's list and inputs in place. */
 	private readonly choiceLabel = new TpChoiceLabel(this);
+
+	/** Whether choices appear inside a dropdown. */
+	public get select(): boolean {
+		return this.getBooleanAttribute("select");
+	}
+	public set select(value: boolean) {
+		this.setBooleanAttribute("select", value);
+	}
+
+	private syncSelect(): void {
+		const list = this.getListElement();
+		if (!list) return;
+		syncChoiceSelect(this, list, this.getCheckboxInputs(list));
+	}
 
 	/** Visible label naming the whole group. */
 	public get label(): string {
@@ -301,6 +327,12 @@ export class TpCheckboxList extends TpRenderable {
 
 		if (name === "label" || name === "label-position") {
 			this.choiceLabel.sync();
+			this.syncSelect();
+			return;
+		}
+
+		if (name === "select") {
+			this.render();
 			return;
 		}
 
@@ -372,7 +404,7 @@ export class TpCheckboxList extends TpRenderable {
 	 */
 	private getListElement(): HTMLUListElement | HTMLOListElement | null {
 		return this.queryElement<HTMLUListElement | HTMLOListElement>(
-			":scope > ul, :scope > ol",
+			":scope > ul, :scope > ol, :scope > tp-dropdown[data-tp-choice-select] > div > ul, :scope > tp-dropdown[data-tp-choice-select] > div > ol",
 		);
 	}
 
@@ -576,6 +608,7 @@ export class TpCheckboxList extends TpRenderable {
 				item.removeAttribute("checked");
 			}
 		}
+		this.syncSelect();
 	}
 
 	/**

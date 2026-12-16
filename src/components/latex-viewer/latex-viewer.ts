@@ -82,6 +82,8 @@ export function extractLatexExamples(source: string) {
  *
  * @summary Presents editable LaTeX examples with rendered and generated HTML views.
  * @tagname tp-latex-viewer
+ * @accessibility The source editor provides keyboard access to the LaTeX input and the command to render it.
+ * @accessibilityresponsibility Include text alternatives for non-text content in the rendered document.
  * @cssprop [--tp-latex-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-latex-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-latex-viewer-panel-threshold=60rem] Width below which viewer panels stack.

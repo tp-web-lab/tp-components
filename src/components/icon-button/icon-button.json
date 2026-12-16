@@ -66,7 +66,7 @@
     },
     {
       "name": "label",
-      "description": "Accessible button name and hover title. Provide the action, such as Close or Search, because the control has no visible text label.",
+      "description": "Accessible name for the action, such as Close or Search. Also used as the tooltip when title is absent.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -192,7 +192,7 @@
     },
     {
       "name": "title",
-      "description": "Controls the title.",
+      "description": "Tooltip for the button or link. Also provides its accessible name when label is empty.",
       "reflected": true,
       "static": false,
       "inherited": false,

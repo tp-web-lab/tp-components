@@ -110,3 +110,80 @@ it("keeps HTML code examples literal and recognizes includes after RST headings"
 		).includes,
 	).toHaveLength(1);
 });
+
+it.each(["html", "asciidoc", "restructuredtext", "latex", "markdown"] as const)(
+	"preserves native list includes in %s and expands each example in its item",
+	async (language) => {
+		const baseURL = "https://example.test/docs/fr/intro.md";
+		const source =
+			"1.\n   ::include{./examples/one.md}\n\n2.\n   ::include{./examples/two.md}";
+		const fetcher = vi.fn(
+			async (url: string) =>
+				new Response(
+					url.endsWith("one.md") ? "**First**\n\nParagraph" : "**Second**",
+				),
+		);
+		vi.stubGlobal("fetch", fetcher);
+		const code = await convertMarkup(source, "markdown", language, { baseURL });
+		expect(fetcher).not.toHaveBeenCalled();
+		expect(
+			extractMarkupIncludes(code, language).includes.map((item) => item.path),
+		).toEqual(["./examples/one.md", "./examples/two.md"]);
+		const expanded = await expandMarkupIncludes(code, language, baseURL);
+		expect(expanded).toContain("First");
+		expect(expanded).toContain("Second");
+		expect(expanded).not.toContain("PLACEHOLDER");
+		if (language === "markdown" || language === "restructuredtext")
+			expect(expanded).toContain("\n   Paragraph");
+	},
+);
+
+it("renders array signatures and hoists dependencies from LaTeX list items", async () => {
+	const baseURL = "https://example.test/docs/intro.md";
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(
+			async () =>
+				new Response("`sort<T>(values: T[]): T[]`\n\n[Link](./test.ts)"),
+		),
+	);
+	const code = await convertMarkup(
+		"1.\n   ::include{./example.md}",
+		"markdown",
+		"latex",
+		{ baseURL },
+	);
+	const expanded = await expandMarkupIncludes(code, "latex", baseURL);
+	expect(expanded).toMatch(/^\\usepackage\{hyperref\}/);
+	const html = await convertMarkup(expanded, "latex", "html", { baseURL });
+	expect(html).toContain("T[]): T[]");
+});
+
+it("keeps component links with icons usable in an included AsciiDoc list item", async () => {
+	const baseURL = "https://example.test/docs/intro.md";
+	const link = (name: string) =>
+		`[:tp-icon:{name="${name}"} \`<tp-${name}>\`](./#/${name})`;
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(async () => new Response(`${link("map")} · ${link("clock")}`)),
+	);
+	const code = await convertMarkup(
+		"1.\n   ::include{./example.md}",
+		"markdown",
+		"asciidoc",
+		{ baseURL },
+	);
+	const expanded = await expandMarkupIncludes(code, "asciidoc", baseURL);
+	const html = await convertMarkup(expanded, "asciidoc", "html", { baseURL });
+	const template = document.createElement("template");
+	template.innerHTML = html;
+	expect(template.content.querySelectorAll("li tp-icon")).toHaveLength(2);
+	expect(
+		Array.from(template.content.querySelectorAll("li a"), (a) =>
+			a.getAttribute("href"),
+		),
+	).toEqual([
+		"https://example.test/docs/#/map",
+		"https://example.test/docs/#/clock",
+	]);
+});

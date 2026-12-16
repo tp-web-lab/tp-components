@@ -105,6 +105,8 @@ const prologLibraries = [
  *
  * @summary Provides an interactive Prolog interpreter.
  * @tagname tp-prolog
+ * @accessibility The Prolog query field supports keyboard submission and history navigation without leaving the field.
+ * @accessibilityresponsibility Provide a sample query and describe the expected output in text.
  * @cssprop [--tp-prolog-query-rows=1] Initial number of visible rows in a multiline query.
  * @cssprop [--tp-prolog-check-icon-size=1em] Size of the library selection checkmark.
  * @cssprop [--tp-prolog-language-icon-size=1.5em] Size of the language icon in the toolbar.

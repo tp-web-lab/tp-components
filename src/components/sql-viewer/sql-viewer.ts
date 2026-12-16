@@ -22,6 +22,7 @@ import type { TpSqlProject } from "../sql-playground/sql-project.js";
  * @cssprop [--tp-sql-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-sql-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one SQL example in a compact interface.
+ * @attr {boolean} query-first = false - Open the query before the database setup when loading a project.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or sql source file to load.
  * @event tp-playground-src-load Emitted after a project configured with `src` has loaded.
@@ -79,12 +80,22 @@ export class TpSqlViewer extends TpSqlPlayground {
 	protected override getViewerAdditionalFilePaths(
 		project: TpSqlProject,
 	): readonly string[] {
-		return project.entry === undefined ? [] : [project.entry];
+		const path = this.opensQueryFirst(project) ? project.setup : project.entry;
+		return path === undefined ? [] : [path];
+	}
+
+	private opensQueryFirst(project: TpSqlProject): boolean {
+		return (
+			this.hasAttribute("query-first") &&
+			project.entry !== undefined &&
+			project.findFile(project.entry) !== undefined
+		);
 	}
 
 	protected override resolveViewerPrimaryFile(
 		project: TpSqlProject,
 	): string | null {
+		if (this.opensQueryFirst(project)) return project.entry ?? null;
 		return project.setup !== undefined &&
 			project.findFile(project.setup) !== undefined
 			? project.setup

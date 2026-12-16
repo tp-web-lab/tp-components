@@ -36,6 +36,76 @@ export const localPrograms = new Map([
 	[localWave(71), { program: 71, name: "Clarinet" }],
 ]);
 
+// A struck string has strong upper partials, unlike the nearly pure flute tone.
+const pianoWaves = new WeakMap<BaseAudioContext, PeriodicWave>();
+function pianoWave(context: BaseAudioContext) {
+	let wave = pianoWaves.get(context);
+	if (!wave) {
+		const harmonics = new Float32Array([
+			0, 1, 0.58, 0.34, 0.18, 0.12, 0.06, 0.04, 0.02,
+		]);
+		wave = context.createPeriodicWave(
+			new Float32Array(harmonics.length),
+			harmonics,
+		);
+		pianoWaves.set(context, wave);
+	}
+	return wave;
+}
+
+/** Schedule a local voice in a live or offline Web Audio context. */
+export function scheduleLocalNote(
+	context: BaseAudioContext,
+	start: number,
+	length: number,
+	pitch: number,
+	volume: number,
+	instrument: number,
+	cents = 0,
+) {
+	const oscillator = context.createOscillator();
+	const gain = context.createGain();
+	const percussion = instrument === 128;
+	const duration = percussion ? Math.min(length, 0.12) : length;
+	const wave = localWave(instrument);
+	const piano = !percussion && wave === "triangle";
+	const flute = wave === "sine";
+	if (piano) oscillator.setPeriodicWave(pianoWave(context));
+	else oscillator.type = wave;
+	oscillator.frequency.value = 440 * 2 ** ((pitch - 69) / 12);
+	if (cents) oscillator.detune.value = cents;
+	const level = Math.min(1, volume / 127) * 0.12;
+	const attack = Math.min(piano ? 0.003 : flute ? 0.055 : 0.008, duration / 3);
+	gain.gain.setValueAtTime(0, start);
+	gain.gain.linearRampToValueAtTime(level, start + attack);
+	if (piano) {
+		// Fast hammer attack followed by a softer ringing tail.
+		gain.gain.linearRampToValueAtTime(
+			level * 0.48,
+			start + Math.min(0.09, duration * 0.45),
+		);
+		gain.gain.linearRampToValueAtTime(
+			level * 0.14,
+			start + Math.min(0.8, duration * 0.9),
+		);
+	} else if (flute) {
+		gain.gain.linearRampToValueAtTime(
+			level * 0.92,
+			start + duration - Math.min(0.05, duration / 4),
+		);
+	} else {
+		gain.gain.linearRampToValueAtTime(
+			percussion ? level * 0.1 : level * 0.75,
+			start + duration * 0.75,
+		);
+	}
+	gain.gain.linearRampToValueAtTime(0, start + duration);
+	oscillator.connect(gain).connect(context.destination);
+	oscillator.start(start);
+	oscillator.stop(start + duration);
+	return oscillator;
+}
+
 /** Renders the tune's voices and accompaniment locally and plays the resulting buffer. */
 export class LocalSynth {
 	private context!: AudioContext;
@@ -101,28 +171,15 @@ export class LocalSynth {
 						wholeNote,
 				);
 				const instrument = event.instrument ?? program;
-				const oscillator = offline.createOscillator();
-				const gain = offline.createGain();
-				const percussion = instrument === 128;
-				const duration = percussion ? Math.min(length, 0.12) : length;
-				oscillator.type = localWave(instrument);
-				oscillator.frequency.value = 440 * 2 ** ((event.pitch - 69) / 12);
-				if ("cents" in event && typeof event.cents === "number")
-					oscillator.detune.value = event.cents;
-				const level = Math.min(1, event.volume / 127) * 0.12;
-				gain.gain.setValueAtTime(0, start);
-				gain.gain.linearRampToValueAtTime(
-					level,
-					start + Math.min(0.008, duration / 3),
+				scheduleLocalNote(
+					offline,
+					start,
+					length,
+					event.pitch,
+					event.volume,
+					instrument,
+					"cents" in event && typeof event.cents === "number" ? event.cents : 0,
 				);
-				gain.gain.linearRampToValueAtTime(
-					percussion ? level * 0.1 : level * 0.75,
-					start + duration * 0.75,
-				);
-				gain.gain.linearRampToValueAtTime(0, start + duration);
-				oscillator.connect(gain).connect(offline.destination);
-				oscillator.start(start);
-				oscillator.stop(start + duration);
 			}
 		}
 		return offline.startRendering();

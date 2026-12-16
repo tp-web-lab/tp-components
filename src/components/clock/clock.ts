@@ -40,8 +40,10 @@ function isSvgLineElement(value: unknown): value is SVGElement {
  *
  * @summary Displays the current time as a digital or analog clock.
  * @tagname tp-clock
+ * @accessibility Keeps the current time in a time element in both modes. The analog SVG is decorative and updates do not trigger live announcements.
+ * @accessibilityresponsibility Use the digital display when the available space makes the dial difficult to read.
  * @cssprop [--tp-clock-center-radius=3px] Radius of the central dot.
- * @cssprop [--tp-clock-dial-font-size=8px] Font size of the dial numerals.
+ * @cssprop [--tp-clock-dial-font-size=12px] Font size of the dial numerals.
  * @cssprop [--tp-clock-face-stroke-width=4] Stroke width of the clock face.
  * @cssprop [--tp-clock-hour-stroke-width=4] Stroke width of the hour hand.
  * @cssprop [--tp-clock-minute-stroke-width=3] Stroke width of the minute hand.
@@ -327,6 +329,7 @@ export class TpClock extends TpRenderable {
 		const timeText = `${hours}:${minutes}:${seconds}`;
 		const dateText = now.toLocaleDateString();
 
+		this.timeEl.classList.toggle("tp-visually-hidden", this.type === "analogic");
 		this.timeEl.textContent = timeText;
 		this.timeEl.dateTime = now.toISOString();
 		if (this.tooltipEl.textContent !== dateText) {

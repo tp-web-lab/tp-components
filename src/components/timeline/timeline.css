@@ -1,3 +1,7 @@
+/* @cssprop --tp-timeline-offset Initial horizontal displacement of incoming content when navigating between events. */
+/* @cssprop --tp-timeline-position Position of the active event marker along the timeline axis. */
+/* @cssprop --tp-timeline-tick Position of an individual date tick along the horizontal or vertical axis. */
+
 tp-timeline {
   display: flow-root;
   min-inline-size: 0;

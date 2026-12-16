@@ -16,6 +16,7 @@
 
             .. tp-equanum::
                :ref: energy
+               :label: Mass–energy equivalence
                :number: 2.1
 
                .. math::
@@ -41,6 +42,7 @@
 
             const element2 = document.createElement("tp-equanum");
             element2.setAttribute("ref", "energy");
+            element2.setAttribute("label", "Mass–energy equivalence");
             element2.setAttribute("number", "2.1");
             element2.append(document.createTextNode("\n    "));
 

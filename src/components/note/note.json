@@ -16,8 +16,8 @@
       "reflected": false,
       "static": false,
       "inherited": false,
-      "type": "number",
-      "default": "0"
+      "type": "number | null",
+      "default": "null"
     },
     {
       "name": "ref",

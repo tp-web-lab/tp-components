@@ -10,7 +10,7 @@
     {
       "path": "/main.ts",
       "language": "typescript",
-      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-graph-geometric-optics id=\"optics-example\" grid=\"\" grid-size=\"20\" message=\"Move the lens or screen and inspect the paraxial analysis.\" src=\"/docs/components/graph-geometric-optics/examples/converging-lens.json\"></tp-graph-geometric-optics>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-graph-geometric-optics id=\"optics-example\" toolbar=\"\" grid=\"\" grid-size=\"20\" message=\"Move the lens or screen and inspect the paraxial analysis.\" src=\"/docs/components/graph-geometric-optics/examples/converging-lens.json\"></tp-graph-geometric-optics>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
     }
   ]
 }

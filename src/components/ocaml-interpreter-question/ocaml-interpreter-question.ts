@@ -31,6 +31,8 @@ import { TpOCamlPlayground } from "../ocaml-playground/ocaml-playground.js";
  *
  * @summary Presents and grades OCaml exercises in an interactive interpreter.
  * @tagname tp-ocaml-interpreter-question
+ * @accessibility The embedded OCaml interpreter supports keyboard query submission and tab navigation between the editor and question controls.
+ * @accessibilityresponsibility State the task, test criteria and expected result in the question text.
  * @attr {string} query = "" - Initial query for exploring the program; required to run the interpreter.
  * @attr {string} value = "" - Initial program when src is absent.
  * @keyboard {Enter / Shift+Enter} Reloads changed source and executes the query from its input.

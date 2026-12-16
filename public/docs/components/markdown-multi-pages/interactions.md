@@ -9,6 +9,7 @@ Personal annotations are saved per document in this browser's localStorage, with
 | <!-- button --> Logo (toolbar left, when present) | Open the associated website. |
 | <!-- button --> Home (toolbar left) | Return to the first page of the documentation from any chapter. |
 | <!-- button --> Menu (toolbar left) | Show or hide the table of contents used to choose a page. |
+| :tp-icon:{name="folder-zip" size="2em"} Save as ZIP | Choose a filename and save the document sources and local resources in one archive. |
 | <!-- button --> Code (toolbar left) | Display the source of the current page; click again to return to the rendered document. |
 | <!-- button --> Source repository (toolbar left, when present) | Open the source repository. |
 | <!-- button --> Language (toolbar right, when available) | Switch to the selected translation of the documentation. |

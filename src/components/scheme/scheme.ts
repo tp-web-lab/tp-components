@@ -51,6 +51,8 @@ import { createSchemeSession } from "./scheme-runtime.js";
  *
  * @summary Provides an interactive Scheme interpreter.
  * @tagname tp-scheme
+ * @accessibility The Scheme query field supports keyboard submission and history navigation without leaving the field.
+ * @accessibilityresponsibility Provide a sample query and describe the expected output in text.
  * @cssprop [--tp-scheme-query-rows=1] Initial number of visible rows in a multiline query.
  * @cssprop [--tp-scheme-language-icon-size=1.5em] Size of the language icon in the toolbar.
  * @cssprop [--tp-scheme-trace-drawer-width=75%] Width of the trace drawer.

@@ -18,7 +18,7 @@ import style from "./note.css?inline";
  * @summary Defines a hidden HTML note for reference tooltips and generated lists.
  * @tagname tp-note
  * @attr {string} ref = "" - Identifier used by references in this document.
- * @attr {number} number - Optional positive note number, preserved in references and local or global lists.
+ * @attr {number | null} number = null - Optional positive note number, preserved in references and local or global lists.
  *  @accessibility Stores note content in a hidden definition rather than adding an interactive control; tp-ref provides the citation and tp-listof can expose the content in a numbered list.
  * @accessibilityresponsibility Supply understandable note text and accessible embedded content. Provide a visible notes list for essential information that should remain available independently of reference tooltips.
  * @example

@@ -34,6 +34,8 @@ interface Scope {
  *
  * @summary Presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references.
  * @tagname tp-theorem
+ * @accessibility The proof ending carries a text label and authored links retain their native interaction.
+ * @accessibilityresponsibility Give the statement a meaningful title and describe any figures used in the proof.
  * @cssprop [--tp-theorem-accent=var(--tp-neutral-text-colorful)] Color of the inline-start border on a theorem with a color variant. The border is hidden when no variant is selected.
  * @cssprop [--tp-theorem-background=transparent] Background of the theorem block. Selecting a color variant applies its softer fill.
  * @cssprop [--tp-theorem-foreground=var(--tp-text-body)] Text color of the theorem body and its generated heading. Colored variants use their matching text-on-soft color.

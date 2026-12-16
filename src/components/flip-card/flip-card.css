@@ -43,7 +43,25 @@
   transition: transform 400ms ease;
 }
 
-.tp-flip-card[flipped] .tp-flip-card-inner {
+.tp-flip-card[fit-content] > .tp-flip-card-series,
+.tp-flip-card[fit-content] > .tp-flip-card-series > .tp-flip-card-inner,
+.tp-flip-card[fit-content] > .tp-flip-card-series > .tp-flip-card-inner > .tp-flip-card-face {
+  position: relative;
+}
+
+.tp-flip-card[fit-content] > .tp-flip-card-series > .tp-flip-card-inner {
+  display: grid;
+}
+
+.tp-flip-card[fit-content] > .tp-flip-card-series > .tp-flip-card-inner > .tp-flip-card-face {
+  grid-area: 1 / 1;
+}
+
+.tp-flip-card-face[data-inactive] {
+  visibility: hidden;
+}
+
+.tp-flip-card-inner[data-turned] {
   transform: rotateY(180deg);
 }
 
@@ -55,24 +73,30 @@
   backface-visibility: hidden;
   background: var(--tp-flip-card-background, var(--tp-paper-color, #fff));
   color: var(--tp-text-body, inherit);
-}
-
-/* Keep positioned descendants inside the face hidden by backface-visibility. */
-.tp-flip-card-recto {
+  /* Keep positioned descendants inside the face hidden by backface-visibility. */
   transform: rotateY(0deg);
 }
 
-.tp-flip-card-verso {
+.tp-flip-card-face[data-back] {
   transform: rotateY(180deg);
 }
 
 .tp-flip-card-button {
   position: absolute;
   z-index: 1;
-  --tp-icon-button-size: 2rem;
-  --tp-icon-button-icon-size: 1.125rem;
-  color: var(--tp-text-body, inherit);
-  box-shadow: var(--tp-shadow-m, 0 0.125rem 0.5rem rgb(0 0 0 / 20%));
+}
+
+tp-numberfield.tp-flip-card-button {
+  --tp-numberfield-inline-size: 15rem;
+  max-inline-size: calc(100% - 2 * var(--tp-flip-card-button-offset, 0.5rem));
+}
+
+.tp-flip-card:has(> tp-numberfield[data-block='top']) > .tp-flip-card-scene > .tp-flip-card-inner > .tp-flip-card-face {
+  padding-block-start: calc(2rem + var(--tp-flip-card-button-offset, 0.5rem));
+}
+
+.tp-flip-card:has(> tp-numberfield[data-block='bottom']) > .tp-flip-card-scene > .tp-flip-card-inner > .tp-flip-card-face {
+  padding-block-end: calc(2rem + var(--tp-flip-card-button-offset, 0.5rem));
 }
 
 .tp-flip-card-button[hidden] {

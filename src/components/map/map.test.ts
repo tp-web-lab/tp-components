@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 /** Controlled Leaflet surface avoids network requests and layout assumptions in unit tests. */
 const mocks = vi.hoisted(() => {
 	const map = {
+		options: { zoomSnap: 1 },
 		on: vi.fn(),
 		off: vi.fn(),
 		remove: vi.fn(),
@@ -15,7 +16,7 @@ const mocks = vi.hoisted(() => {
 		invalidateSize: vi.fn(),
 	};
 	const pin = { remove: vi.fn(), bindPopup: vi.fn(), addTo: vi.fn() };
-	const tiles = { on: vi.fn(), off: vi.fn(), addTo: vi.fn() };
+	const tiles = { remove: vi.fn(), on: vi.fn(), off: vi.fn(), addTo: vi.fn() };
 	const path = { remove: vi.fn(), addTo: vi.fn() };
 	return {
 		map,
@@ -91,7 +92,7 @@ afterEach(() => {
 });
 
 it("uses extension defaults, creates one map and preserves attribution", async () => {
-	const element = fixture();
+	const element = fixture('toolbar="navigation"');
 	expect(element.lat).toBe(48.8566);
 	expect(element.lon).toBe(2.3522);
 	expect(element.zoom).toBe(13);
@@ -131,7 +132,10 @@ it("uses extension defaults, creates one map and preserves attribution", async (
 	expect(mocks.map.zoomIn).toHaveBeenCalledOnce();
 	expect(mocks.map.zoomOut).toHaveBeenCalledOnce();
 	resizeCallback([], {} as ResizeObserver);
-	expect(mocks.map.invalidateSize).toHaveBeenCalledWith({ pan: false });
+	expect(mocks.map.invalidateSize).toHaveBeenCalledWith({
+		animate: false,
+		pan: true,
+	});
 	element.remove();
 	expect(mocks.map.remove).toHaveBeenCalledOnce();
 	expect(disconnect).toHaveBeenCalled();
@@ -140,7 +144,9 @@ it("uses extension defaults, creates one map and preserves attribution", async (
 	expect(mocks.create).toHaveBeenCalledTimes(2);
 });
 it("updates markers with safe text, reflects zoom and bounds numeric settings", async () => {
-	const element = fixture('marker title="&lt;img src=x onerror=alert(1)&gt;"');
+	const element = fixture(
+		'toolbar="navigation" marker title="&lt;img src=x onerror=alert(1)&gt;"',
+	);
 	await settle();
 	const label = mocks.pin.bindPopup.mock.calls[0]?.[0] as HTMLElement;
 	expect(label.textContent).toContain("<img");
@@ -209,7 +215,7 @@ it("reports tile and initialization failures and retries on a later update", asy
 it("requests geolocation only on demand and ignores stale results", async () => {
 	const getCurrentPosition = vi.fn();
 	vi.stubGlobal("navigator", { geolocation: { getCurrentPosition } });
-	const element = fixture();
+	const element = fixture('toolbar="navigation"');
 	await settle();
 	expect(getCurrentPosition).not.toHaveBeenCalled();
 	element
@@ -531,4 +537,16 @@ it("toggles an elevation profile without refetching, and clears it with the GPX 
 	element.src = "";
 	await settle();
 	expect(element.querySelector("[data-map-profile]")).toBeNull();
+});
+
+it("switches between silent and tiled maps without loading tiles in silent mode", async () => {
+	const el = fixture('basemap="silent"');
+	await settle();
+	expect(mocks.tileLayer).not.toHaveBeenCalled();
+	el.basemap = "osm";
+	await settle();
+	expect(mocks.tileLayer).toHaveBeenCalledOnce();
+	el.basemap = "silent";
+	await settle();
+	expect(mocks.tiles.remove).toHaveBeenCalledOnce();
 });

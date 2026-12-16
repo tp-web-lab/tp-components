@@ -1,3 +1,8 @@
+[data-role="sidebar"] [data-tp-sidebar-number] {
+  white-space: pre;
+  font-weight: var(--tp-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
 [data-role="sidebar"][data-tp-sidebar-wide] [data-tp-tree-row] {
   white-space: nowrap;
   max-inline-size: none;

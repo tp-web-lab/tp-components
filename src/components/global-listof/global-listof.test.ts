@@ -307,7 +307,7 @@ it.each(["glossary", "index"] as const)(
 	async (kind) => {
 		const prefix = kind === "index" ? "!" : "%";
 		const definition = (body: string) =>
-			`<tp-${kind} ref="shared" title="Shared"><p>${body}</p></tp-${kind}>`;
+			`<tp-${kind} ref="shared" title="Shared">${kind === "glossary" ? '<span slot="label">Shared<tp-math value="x"></tp-math></span>' : ""}<p>${body}</p></tp-${kind}>`;
 		const { list } = setup(
 			{
 				"/a.html": `<tp-ref id="first" href="${prefix}shared"></tp-ref><tp-ref id="silent" silent href="${prefix}shared"></tp-ref>${definition("Same")}<section data-tp-reference-scope><tp-ref id="unresolved" href="${prefix}shared"></tp-ref></section>`,
@@ -329,6 +329,10 @@ it.each(["glossary", "index"] as const)(
 			),
 		).toEqual(["#/a.html#first", "#/a.html#silent", "#/b.html#second"]);
 		expect(shared?.textContent).toContain("/a.html: 1, 2");
+		if (kind === "glossary") {
+			expect(list.querySelector("dt tp-math")?.getAttribute("value")).toBe("x");
+			expect(shared?.querySelector('[slot="label"]')).toBeNull();
+		}
 		expect(list.querySelectorAll("[data-tp-global-uncited]")).toHaveLength(1);
 		const live = document.createElement("div");
 		live.innerHTML = `<tp-ref id="silent" silent href="${prefix}shared"></tp-ref>`;
@@ -414,10 +418,10 @@ it("retains orphaned and cyclic entries without guessing ambiguous index referen
 	expect(list.textContent).toContain("see x");
 	expect(list.textContent).toContain("see also missing");
 });
-it("keeps explicit equation numbers and distinct source destinations across pages", async () => {
+it("prefixes equation labels with their numbers and preserves numbered fallbacks and source destinations across pages", async () => {
 	const files = {
 		"/a.html":
-			'<h2>Equations</h2><tp-equanum id="law" ref="law" number="1"><tp-math value="E=mc^2"></tp-math></tp-equanum><tp-equanum ref="relation" number="2"><tp-math value="v=d/t"></tp-math></tp-equanum>',
+			'<h2>Equations</h2><tp-equanum id="law" ref="law" number="1" label="Mass–energy equivalence"><tp-math value="E=mc^2"></tp-math></tp-equanum><tp-equanum ref="relation" number="2"><tp-math value="v=d/t"></tp-math></tp-equanum>',
 		"/b.html":
 			'<h2>Equations</h2><tp-equanum id="law" ref="law" number="1"><tp-math value="F=ma"></tp-math></tp-equanum><tp-equanum ref="relation" number="2"><tp-math value="p=mv"></tp-math></tp-equanum>',
 	};
@@ -438,7 +442,7 @@ it("keeps explicit equation numbers and distinct source destinations across page
 		...list.querySelectorAll<HTMLAnchorElement>("a[data-tp-global-origin]"),
 	];
 	expect(links.map((a) => a.textContent)).toEqual([
-		"Equation (1)",
+		"1 Mass–energy equivalence",
 		"Equation (2)",
 		"Equation (1)",
 		"Equation (2)",
@@ -463,7 +467,11 @@ it("keeps explicit equation numbers and distinct source destinations across page
 			? anchor
 			: anchor?.nextElementSibling;
 		expect(equation?.localName).toBe("tp-equanum");
-		expect(link.textContent).toContain(`(${equation?.getAttribute("number")})`);
+		const number = equation?.getAttribute("number");
+		const label = equation?.getAttribute("label");
+		expect(link.textContent).toBe(
+			label ? `${number} ${label}` : `Equation (${number})`,
+		);
 		expect(
 			equation?.querySelector("tp-math")?.getAttribute("value"),
 		).toBeTruthy();
@@ -928,4 +936,82 @@ it("retains authored caption links without nesting anchors", async () => {
 	expect(
 		list.querySelector("figcaption a[data-tp-global-origin]")?.textContent,
 	).toBe("View figure");
+});
+
+it("indexes external exercises before numbering and links to the same titles on the live page", async () => {
+	const { BookNumbering } = await import("../../utilities/book-numbering.js");
+	await import("../exercise/exercise.js");
+	await import("../listof/listof.js");
+	const chapter =
+		'<h1>Lois</h1><tp-exercise src="../data/reflection.html"></tp-exercise><tp-exercise src="../data/refraction.html"></tp-exercise>';
+	const definition = (title: string) =>
+		`<dl><dt>Title</dt><dd><span class="simulation-title"><span data-numbering-caption>${title}</span></span></dd><dt>Questions</dt><dd>Question</dd></dl>`;
+	const { host, list } = setup(
+		{
+			"/docs/lois.html": chapter,
+			"/data/reflection.html": definition("Réflexion sur un miroir plan"),
+			"/data/refraction.html": definition("Passage air ↔ verre"),
+		},
+		"tp-exercise",
+	);
+	const href = new URL("/docs/lois.html", document.baseURI).href;
+	host.getGlobalListPages = () => [{ href, title: "Lois" }];
+	host.setAttribute(
+		"numbering",
+		JSON.stringify({
+			section: {},
+			simulation: { selector: ".simulation-title", label: "Simulation" },
+		}),
+	);
+	const numbering = new BookNumbering(host);
+	host.numberGlobalListPage = async (page, root) =>
+		(await numbering.forPage(page))?.(root);
+	await list.refresh();
+	const viewer = document.createElement("main");
+	viewer.setAttribute("data-tp-source", href);
+	viewer.innerHTML = `${chapter}<tp-listof selector="tp-exercise"></tp-listof>`;
+	await numbering.prepare(viewer, href, true);
+	document.body.append(viewer);
+	await vi.waitFor(() =>
+		expect(viewer.querySelectorAll("tp-listof li a")).toHaveLength(2),
+	);
+	const links = [...list.querySelectorAll("a[data-tp-global-origin]")];
+	const titles = [...viewer.querySelectorAll("tp-listof li a")].map(
+		(link) => link.textContent,
+	);
+	expect(titles[0]).toMatch(/Simulation .*Réflexion sur un miroir plan/);
+	expect(titles[1]).toMatch(/Simulation .*Passage air ↔ verre/);
+	expect(links.map((link) => link.textContent)).toEqual(titles);
+	for (const link of links) {
+		const id = decodeURIComponent(
+			link.getAttribute("href")?.split("#").at(-1) ?? "",
+		);
+		expect(globalListTarget(viewer, id)?.nextElementSibling?.localName).toBe(
+			"tp-exercise",
+		);
+	}
+});
+
+it("links post-it headings to the original notes without copying them", async () => {
+	const html =
+		'<tp-post-it lite heading="History">First note</tp-post-it><tp-post-it lite heading="Context">Second note</tp-post-it>';
+	const { list } = setup({ "/a.html": html }, "tp-post-it");
+	await list.refresh();
+	const links = [...list.querySelectorAll("a[data-tp-global-origin]")];
+	expect(links.map((link) => link.textContent)).toEqual(["History", "Context"]);
+	expect(new Set(links.map((link) => link.getAttribute("href"))).size).toBe(2);
+	expect(list.querySelector("tp-post-it")).toBeNull();
+
+	const page = document.createElement("main");
+	page.innerHTML = html;
+	const fragment = decodeURIComponent(
+		links[1]?.getAttribute("href")?.split("#").pop() ?? "",
+	);
+	const note = page.querySelectorAll("tp-post-it")[1];
+	expect(globalListTarget(page, fragment)).toBe(note);
+	expect(note?.hasAttribute("lite")).toBe(false);
+	expect(page.querySelector("tp-post-it")?.hasAttribute("lite")).toBe(true);
+	note?.setAttribute("lite", "");
+	expect(globalListTarget(page, fragment)).toBe(note);
+	expect(note?.hasAttribute("lite")).toBe(false);
 });

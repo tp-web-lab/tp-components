@@ -10,7 +10,10 @@ it("activates enabled choices immediately after mounting and preserves their cha
 	const choices =
 		"<ul><li checked>First</li><li disabled>Locked</li><li>Third</li></ul>";
 	for (const control of [checkbox, radio]) {
-		control.innerHTML = choices;
+		control.innerHTML =
+			control === radio
+				? "<ol><li checked>First</li><li><tp-divider></tp-divider></li><li disabled>Locked</li><tp-divider></tp-divider><li>Third</li></ol>"
+				: choices;
 		document.body.append(control);
 	}
 	const radioChanged = vi.fn();
@@ -24,6 +27,26 @@ it("activates enabled choices immediately after mounting and preserves their cha
 	radio.selectChoice(3);
 	checkbox.toggleChoice(3);
 	expect(radio.value).toBe("3");
+	expect(radio.querySelectorAll("input")).toHaveLength(3);
+	expect(radio.querySelector("li:last-child")?.hasAttribute("checked")).toBe(
+		true,
+	);
+	expect(
+		radio.querySelector("li:has(> tp-divider)")?.hasAttribute("checked"),
+	).toBe(false);
+	radio.orientation = "horizontal";
+	for (const divider of radio.querySelectorAll("tp-divider"))
+		expect(divider.orientation).toBe("vertical");
+	radio.orientation = "vertical";
+	radio.select = true;
+	expect(
+		radio.querySelectorAll(
+			'tp-dropdown tp-divider[aria-orientation="horizontal"]',
+		),
+	).toHaveLength(2);
+	expect(radio.querySelector("[data-tp-choice-summary]")?.textContent).toBe(
+		"Third",
+	);
 	expect(checkbox.value).toBe("1,3");
 	expect(radioChanged).toHaveBeenCalledTimes(1);
 	expect(checksChanged).toHaveBeenCalledTimes(1);

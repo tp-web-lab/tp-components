@@ -2,7 +2,7 @@
   "tagname": "tp-suguru",
   "classname": "TpSuguru",
   "superclass": "TpRenderable",
-  "description": "Displays a Suguru (Tectonic or Kemaru) logic puzzle.",
+  "description": "Displays a rectangular Suguru logic puzzle with irregular regions.",
   "examples": [
     {
       "label": "Example 1",

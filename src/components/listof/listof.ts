@@ -4,6 +4,8 @@
  */
 
 import { navigateDocumentAnchor } from "../../utilities/document-history.js";
+import { followFragment } from "../../utilities/fragment-scroll.js";
+import { revealPostIt } from "../../utilities/global-listof.js";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -33,12 +35,12 @@ import "../glossary/glossary.js";
 import "../index/index.js";
 import { indexList, indexName } from "../../utilities/index-references.js";
 import {
+	listEntryLabel,
 	noteNumbers,
 	observeReferences,
 	referenceContent,
 	referenceElements,
 	referenceId,
-	referenceLabel,
 	referenceScope,
 } from "../../utilities/references.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
@@ -100,7 +102,9 @@ export class TpListof extends TpRenderable {
 		this.render();
 		this.unsubscribe = observeReferences(this, () => this.render());
 	}
+	private stopFollowingNote?: () => void;
 	public disconnectedCallback(): void {
+		this.stopFollowingNote?.();
 		this.unsubscribe?.();
 		this.unsubscribe = null;
 	}
@@ -110,7 +114,22 @@ export class TpListof extends TpRenderable {
 	/** Follows a list entry to its target in the current document route. */
 	navigateToEntry(target: Element): void {
 		if (target.ownerDocument !== this.ownerDocument) return;
+		this.stopFollowingNote?.();
+		const note =
+			target instanceof HTMLElement && target.localName === "tp-post-it"
+				? revealPostIt(target)
+				: null;
 		navigateDocumentAnchor(target, this.entryHref(referenceId(target)));
+		if (note) {
+			note
+				.querySelector<HTMLButtonElement>("[data-post-it-pin] button")
+				?.focus({ preventScroll: true });
+			const pane = note.closest<HTMLElement>(
+				".tp-markup-multi-pages-host main",
+			);
+			if (pane) this.stopFollowingNote = followFragment(pane, note);
+			else note.scrollIntoView?.({ block: "start", behavior: "instant" });
+		}
 	}
 	private entryHref(id: string): string {
 		const hash = this.ownerDocument.defaultView?.location.hash ?? "";
@@ -136,7 +155,7 @@ export class TpListof extends TpRenderable {
 				(e) =>
 					e !== this && !e.contains(this) && !e.matches("tp-listof, tp-ref"),
 			)
-			.map((element) => ({ element, label: referenceLabel(element) }))
+			.map((element) => ({ element, label: listEntryLabel(element, this) }))
 			.filter(
 				(e) =>
 					e.label &&
@@ -219,7 +238,9 @@ export class TpListof extends TpRenderable {
 				(e) => e.element.localName === `tp-${kind}`,
 			);
 			const term = (entry: (typeof entries)[number]) =>
-				(kind === "biblio" ? entry.element.getAttribute("label") : null) ||
+				(kind === "biblio"
+					? entry.element.getAttribute("label")
+					: entry.label) ||
 				entry.element.getAttribute("ref") ||
 				entry.label;
 			definitions.sort((a, b) => collator.compare(term(a), term(b)));
@@ -228,7 +249,12 @@ export class TpListof extends TpRenderable {
 			list.className = `tp-listof-${kind}`;
 			for (const entry of definitions) {
 				const dt = document.createElement("dt");
-				dt.textContent = term(entry);
+				const richLabel =
+					kind === "glossary"
+						? entry.element.querySelector(':scope > [slot="label"]')
+						: null;
+				if (richLabel) dt.append(referenceContent(richLabel));
+				else dt.textContent = term(entry);
 				const dd = document.createElement("dd");
 				dd.append(referenceContent(entry.element));
 				list.append(dt, dd);
@@ -256,6 +282,8 @@ export class TpListof extends TpRenderable {
 				});
 				link.textContent = entry.label;
 				item.append(link);
+				if (entry.element.localName === "tp-equanum")
+					item.append(referenceContent(entry.element));
 				list.append(item);
 			}
 			groups.push(list);

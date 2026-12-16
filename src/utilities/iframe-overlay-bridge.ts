@@ -95,6 +95,14 @@ export class IframeOverlayBridge {
 		if (this.promoted || typeof this.iframe.showPopover !== "function") return;
 
 		const rect = this.iframe.getBoundingClientRect();
+		// Moving a long, focused preview into the top layer can scroll the parent
+		// page to its end on hover. Only promote if the frame can actually grow.
+		if (
+			rect.bottom >= window.innerHeight - 8 ||
+			this.measureRequiredHeight(rect.height) <= Math.ceil(rect.height)
+		)
+			return;
+
 		const placeholder = document.createElement("span");
 		placeholder.setAttribute("data-tp-iframe-overlay-placeholder", "");
 		placeholder.style.display = "block";

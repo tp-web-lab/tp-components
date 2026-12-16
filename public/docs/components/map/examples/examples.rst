@@ -13,6 +13,7 @@
             :zoom: 13
             :title: Brest, Brittany, France
             :marker:
+            :toolbar:
 
       .. example:: Javascript API
 
@@ -29,6 +30,7 @@
             element1.setAttribute("zoom", "13");
             element1.setAttribute("title", "Brest, Brittany, France");
             element1.setAttribute("marker", "");
+            element1.setAttribute("toolbar", "");
             example.append(element1);
 
             document.body.append(example);
@@ -37,6 +39,7 @@
 
          .. tp-map::
             :title: Cities in Brittany
+            :toolbar: navigation search routing markers history
             :fit-markers:
 
             Brest

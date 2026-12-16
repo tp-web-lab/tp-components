@@ -65,6 +65,9 @@ import "../fullscreen/fullscreen.js";
  *
  * @summary Records and replays Python execution with variables, call frames and object references.
  * @tagname tp-python-tracer
+ * @accessibility The Python trace controls can be focused and activated from the keyboard.
+ * @accessibilityresponsibility Explain significant execution steps in text, including relationships represented by arrows.
+ * @keyboard {Enter / Space} Activate the focused trace command.
  * @attr {string} src = "" - Python source URL; loaded without executing the program.
  * @attr {string} trace = "" - Complete JSON recording URL; takes precedence over src and inline source without executing Python.
  * @attr {string} filename = "" - Display filename override; defaults to the loaded source or trace basename, or program.py.

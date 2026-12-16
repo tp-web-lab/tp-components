@@ -22,7 +22,7 @@ export function load(application) {
     const styles = await Promise.all(['tp-reset.css', 'base.css'].map(name =>
       readFile(new URL(`../src/components/base/${name}`, import.meta.url), 'utf8')));
     await writeFile(join(outputDirectory, 'assets/component-viewer.css'),
-      `@scope (tp-component-viewer[data-typedoc-doc]) {
+      `@scope (tp-component-doc) {
 ${styles.join('\n')}
 }
 `);
@@ -45,7 +45,7 @@ ${styles.join('\n')}
     });
     return JSX.createElement(JSX.Fragment, null,
       JSX.createElement('h3', { id: 'component-documentation' }, 'Component documentation'),
-      JSX.createElement('tp-component-viewer', { tag, 'data-typedoc-doc': '' }),
+      JSX.createElement('tp-component-doc', { tag }),
       JSX.createElement('section', null,
         JSX.createElement('h3', { id: 'from-a-programming-language' }, 'From a programming language'),
         JSX.createElement('p', null, 'All six languages run entirely in your browser. Select a language to try the Basic usage example.'),

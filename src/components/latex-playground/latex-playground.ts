@@ -106,6 +106,8 @@ export { TpLatexProject } from "./latex-project.js";
  *
  * @summary Edits and previews LaTeX projects.
  * @tagname tp-latex-playground
+ * @accessibility The LaTeX playground exposes keyboard-accessible code editors and marks unavailable example choices as disabled.
+ * @accessibilityresponsibility Use descriptive project and file names and explain the expected result.
  * @cssprop [--tp-latex-playground-help-icon-size=1em] Size of the language help icon.
  * @cssprop [--tp-latex-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
  * @cssprop [--tp-latex-playground-workspace-gap=0.75rem] Space between workspace panels.

@@ -18,6 +18,10 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
  * @credit tp-markdown https://www.npmjs.com/package/@tp/tp-markdown
  * @summary Markdown parsing and rendering.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import type { TpMarkdownParser } from "@tp/tp-markdown/markdown/engine/markdown";
@@ -229,6 +233,14 @@ export class TpMarkdown extends TpRenderable {
 			const parser = createTpMarkdownParser(this.src.trim() || "/index.md");
 			const content = await prepareMarkdownContent(parser, resolvedSource);
 			if (token !== this.renderToken) return;
+			// Resolve audio before insertion, while the fragment is still inert.
+			for (const audio of content.querySelectorAll(
+				"audio[src], audio source[src]",
+			)) {
+				const src = audio.getAttribute("src");
+				if (src && URL.canParse(src, currentUrl))
+					audio.setAttribute("src", new URL(src, currentUrl).href);
+			}
 			pageNumbering.get(this)?.(content);
 			this.outputElement.replaceChildren(content);
 

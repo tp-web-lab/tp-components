@@ -3,6 +3,7 @@
  * @summary Page discovery, reference resolution and caching for global lists.
  */
 
+import { prepareExerciseTitles } from "./exercise-source.js";
 import {
 	referenceContent,
 	referenceElements,
@@ -91,6 +92,18 @@ function visibleNoteTarget(
 		? (copy.parentElement ?? item)
 		: (copy ?? item);
 }
+/** Expand the destination before scrolling, including before custom element upgrade. */
+export function revealPostIt(note: HTMLElement): HTMLElement {
+	if (note.hasAttribute("lite")) {
+		if ("toggle" in note && typeof note.toggle === "function") note.toggle();
+		else {
+			note.setAttribute("data-post-it-inline", "");
+			note.removeAttribute("lite");
+		}
+	}
+	return note;
+}
+
 /** Resolve a deep link without changing local reference IDs or numbering. */
 export function globalListTarget(
 	root: ParentNode | null,
@@ -101,6 +114,7 @@ export function globalListTarget(
 		(element) => element.id === id,
 	);
 	if (existing) {
+		if (existing.localName === "tp-post-it") return revealPostIt(existing);
 		const visible = visibleNoteTarget(root, existing);
 		if (visible) return visible;
 		if (
@@ -132,6 +146,7 @@ export function globalListTarget(
 			(item) => locatorLabel(item) === label,
 		)[index];
 		if (!(target instanceof HTMLElement)) return null;
+		if (target.localName === "tp-post-it") return revealPostIt(target);
 		const visible = visibleNoteTarget(root, target);
 		const anchor = target.ownerDocument.createElement("span");
 		anchor.id = id;
@@ -177,6 +192,7 @@ export function globalListDocument(
 			);
 			// DOMParser never connects custom elements or executes authored scripts.
 			const snapshot = new DOMParser().parseFromString(html, "text/html");
+			await prepareExerciseTitles(snapshot, url);
 			await (host as GlobalListHost).numberGlobalListPage?.(
 				href,
 				snapshot.body,

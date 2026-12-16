@@ -101,7 +101,10 @@ export class TpPostIt extends TpRenderable {
 			return;
 		this.float();
 		this.anchor = { element, x, y };
-		if (initial) this.initialAnchor = { ...this.anchor };
+		if (initial) {
+			this.removeAttribute("data-post-it-inline");
+			this.initialAnchor = { ...this.anchor };
+		}
 		this.followAnchor();
 	}
 	/** Unique identifiers connect each pin with its own content. */
@@ -201,6 +204,9 @@ export class TpPostIt extends TpRenderable {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		if (!this.hasAttribute("role")) this.setAttribute("role", "note");
+		// Keep authored pins in the reading flow until explicitly moved.
+		if (this.lite && !this.hasAttribute("data-post-it-floating"))
+			this.setAttribute("data-post-it-inline", "");
 		this.arrange();
 		this.observer.observe(this, { childList: true });
 		this.scrollOffset = this.getScrollOffset();
@@ -213,6 +219,7 @@ export class TpPostIt extends TpRenderable {
 			"resize",
 			this.keepVisible,
 		);
+		if (this.inlinePin) return;
 		this.floatingTimer = setTimeout(() => {
 			this.floatingTimer = null;
 			this.float();
@@ -345,6 +352,30 @@ export class TpPostIt extends TpRenderable {
 		this.followAnchor();
 		this.keepVisible();
 	}
+	private get inlinePin(): boolean {
+		return (
+			this.hasAttribute("data-post-it-inline") &&
+			!this.hasAttribute("data-post-it-floating")
+		);
+	}
+	/** The paper overlays the article without changing the pin's layout box. */
+	private readonly alignPaper = (): void => {
+		if (!this.inlinePin || this.lite || !this.paper) return;
+		const pin = this.getBoundingClientRect();
+		const area = this.closest(
+			"article, main, [role=main]",
+		)?.getBoundingClientRect();
+		const width = this.ownerDocument.defaultView?.innerWidth ?? pin.right;
+		const middle = area?.width ? area.left + area.width / 2 : width / 2;
+		const paperWidth = this.paper.offsetWidth;
+		const left =
+			pin.left + pin.width / 2 > middle ? pin.right - paperWidth : pin.left;
+		const fitted = Math.max(8, Math.min(left, width - paperWidth - 8));
+		this.paper.style.setProperty(
+			"--tp-post-it-inline-offset",
+			`${fitted - pin.left}px`,
+		);
+	};
 	/** Promotes the note above stacking contexts without reparenting author nodes or blocking the page. */
 	private float(): void {
 		if (!this.isConnected) return;
@@ -360,7 +391,11 @@ export class TpPostIt extends TpRenderable {
 		}
 		// Snapshot sibling notes before any leaves normal flow, preserving their distinct starting positions.
 		for (const note of this.ownerDocument.querySelectorAll("tp-post-it")) {
-			const rect = note.getBoundingClientRect();
+			if (note.inlinePin && note !== this) continue;
+			const rect =
+				note.inlinePin && !note.lite && note.paper
+					? note.paper.getBoundingClientRect()
+					: note.getBoundingClientRect();
 			if (!note.initialPosition) {
 				const offset = note.getScrollOffset();
 				note.initialPosition = {
@@ -372,6 +407,7 @@ export class TpPostIt extends TpRenderable {
 		}
 		const bounds = this.getBoundingClientRect();
 		const initial = this.position ?? { x: bounds.left, y: bounds.top };
+		if (this.inlinePin) this.scrollOffset = this.getScrollOffset();
 		this.setAttribute("data-post-it-floating", "");
 		if (typeof this.showPopover === "function") {
 			this.setAttribute("popover", "manual");
@@ -438,7 +474,7 @@ export class TpPostIt extends TpRenderable {
 	}
 	/** Watches geometry only while connected, including animated sidebar transitions. */
 	private readonly trackLayout = (): void => {
-		if (!this.isConnected) {
+		if (!this.isConnected || this.inlinePin) {
 			this.layoutFrame = null;
 			return;
 		}
@@ -449,6 +485,16 @@ export class TpPostIt extends TpRenderable {
 	};
 	/** Restores the loading position in the document without changing content or folded state. */
 	public resetPosition(): void {
+		if (this.hasAttribute("data-post-it-inline")) {
+			this.finishDrag();
+			this.removeAttribute("popover");
+			this.removeAttribute("data-post-it-floating");
+			this.position = this.initialPosition = null;
+			this.anchor = this.initialAnchor = null;
+			this.alignPaper();
+			this.dispatchEvent(new CustomEvent("tp-post-it-move", { bubbles: true }));
+			return;
+		}
 		if (!this.initialPosition) this.float();
 		if (!this.initialPosition) return;
 		this.finishDrag();
@@ -465,6 +511,7 @@ export class TpPostIt extends TpRenderable {
 	/** Places the note in viewport pixels and attaches its pin to the underlying element. */
 	public moveTo(x: number, y: number): void {
 		if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+		if (this.inlinePin) this.float();
 		const viewport = this.ownerDocument.defaultView;
 		if (!viewport) return;
 		const bounds = this.getBoundingClientRect();
@@ -477,6 +524,10 @@ export class TpPostIt extends TpRenderable {
 	}
 	/** Paints the position without pulling an offscreen note back into the viewport. */
 	private readonly keepVisible = (): void => {
+		if (this.inlinePin) {
+			this.alignPaper();
+			return;
+		}
 		if (!this.position) return;
 		// A growing preview must keep the whole paper measurable above its lower edge.
 		if (
@@ -506,6 +557,7 @@ export class TpPostIt extends TpRenderable {
 	}
 	/** Keeps the dropped note aligned with author content, including inside scrollable panels. */
 	private readonly followScroll = (): void => {
+		if (this.inlinePin) return;
 		const offset = this.getScrollOffset();
 		const x = this.scrollOffset.x - offset.x;
 		const y = this.scrollOffset.y - offset.y;
@@ -541,15 +593,19 @@ export class TpPostIt extends TpRenderable {
 		event.preventDefault();
 		if (typeof this.hidePopover === "function" && this.matches(":popover-open"))
 			this.hidePopover();
-		this.float();
-		if (!this.position) return;
+		if (!this.inlinePin) this.float();
+		const origin = this.inlinePin
+			? this.paper?.getBoundingClientRect()
+			: this.position;
+		if (!origin) return;
 		if (isPin) handle.querySelector("button")?.focus();
 		else handle.focus();
 		this.drag = {
 			id: event.pointerId,
 			clientX: event.clientX,
 			clientY: event.clientY,
-			...this.position,
+			x: origin.x,
+			y: origin.y,
 			handle,
 			moved: false,
 		};

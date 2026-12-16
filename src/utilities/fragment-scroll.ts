@@ -8,6 +8,7 @@ export function followFragment(
 	container: HTMLElement,
 	target: HTMLElement,
 ): () => void {
+	const pin = target.localName === "tp-post-it";
 	let frame = 0;
 	let stopped = false;
 	const align = (): void => {
@@ -16,7 +17,10 @@ export function followFragment(
 		const delta =
 			target.getBoundingClientRect().top -
 			container.getBoundingClientRect().top -
-			container.clientTop;
+			container.clientTop -
+			(pin
+				? Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+				: 0);
 		if (Math.abs(delta) > 0.5) container.scrollTop += delta;
 	};
 	const schedule = (): void => {
@@ -26,6 +30,8 @@ export function followFragment(
 		typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
 	const stop = (): void => {
 		stopped = true;
+		container.removeEventListener("scroll", schedule);
+		clearTimeout(timer);
 		observer?.disconnect();
 		cancelAnimationFrame(frame);
 		for (const type of [
@@ -47,6 +53,10 @@ export function followFragment(
 	]) {
 		container.addEventListener(type, stop, { passive: true });
 	}
+	// A delayed scroll from the outgoing list can displace the newly opened paper.
+	// Keep the initial alignment only until the first reader input or navigation settles.
+	const timer = pin ? setTimeout(stop, 1200) : undefined;
+	if (pin) container.addEventListener("scroll", schedule, { passive: true });
 	observer?.observe(container);
 	for (const child of container.children) observer?.observe(child);
 	align();

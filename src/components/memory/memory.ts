@@ -31,7 +31,7 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  */
 /**
  * @tp-dependency tp-flip-card
- * @summary Two-sided card component.
+ * @summary Card with a cyclic sequence of faces.
  */
 /**
  * @tp-dependency tp-fullscreen

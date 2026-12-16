@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { afterEach, it, expect, vi } from "vitest";
 import abcjs from "abcjs";
+import { afterEach, expect, it, vi } from "vitest";
 import "./abc-music.js";
 
 const abc = "X:1\nK:C\nC D E F G A B c|B A G F E D C2|";
@@ -494,9 +494,11 @@ it.each([false, true])(
 		const xhr = vi.spyOn(XMLHttpRequest.prototype, "open");
 		const starts = vi.fn();
 		class Offline {
+			createPeriodicWave = vi.fn(() => ({}));
 			createOscillator() {
 				return {
 					frequency: {},
+					setPeriodicWave: vi.fn(),
 					connect: (n: GainNode) => n,
 					start: starts,
 					stop: vi.fn(),

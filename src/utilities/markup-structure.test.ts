@@ -33,6 +33,13 @@ it("uses native RST headings with an explicit starting level", () => {
 	expect(code).toContain(".. heading-level:: 2");
 	expect(code).not.toMatch(/\.\. h[23]::/);
 });
+it("preserves RST title levels across headers and appendix sections", () => {
+	const code = htmlToMarkup(
+		"<h1>Book</h1><h2>Chapter</h2><header><h3>History</h3></header><h3>Light</h3><section><h2>Appendix</h2><h3>Figures</h3></section>",
+		"restructuredtext",
+	);
+	expect(code).toContain(".. heading-levels:: 1,2,3,3,2,3");
+});
 it("round-trips a Markdown image caption with inline formatting", async () => {
 	const html =
 		'<figure><img src="image.svg" alt="Diagram" width="120"><figcaption>A <strong>bold</strong> caption</figcaption></figure>';
@@ -122,4 +129,43 @@ it("quotes underscore-prefixed RST targets", () => {
 		"restructuredtext",
 	);
 	expect(code).toContain(".. _`_workshop`:");
+});
+
+const interactiveFigure =
+	'<figure id="bench"><tp-graph-geometric-optics grid><script type="tp/graph">{"nodes":[]}</script></tp-graph-geometric-optics><p>Move the source.</p><figcaption>Ray</figcaption></figure>';
+
+it("keeps block components and bracketed prose in LaTeX macro arguments", async () => {
+	const source =
+		'<ul><li>Reflection <tp-equanum label="Law" ref="law"><tp-math displaystyle>i=r</tp-math></tp-equanum></li></ul>' +
+		interactiveFigure +
+		'<tp-biblio ref="book"><a href="https://example.org/">Book</a>[online]</tp-biblio>';
+	const code = htmlToMarkup(source, "latex");
+	const output = root(await markupToHtml(code, "latex", base));
+	expect(output.querySelector("li tp-equanum")?.getAttribute("label")).toBe(
+		"Law",
+	);
+	expect(
+		output.querySelector("figure tp-graph-geometric-optics script")
+			?.textContent,
+	).toBe('{"nodes":[]}');
+	expect(output.querySelector("figcaption")?.textContent).toContain("Ray");
+	expect(output.querySelector("tp-biblio")?.textContent).toContain("[online]");
+});
+
+it("emits nested RST directives for scripted figures and unwraps only the caption", () => {
+	const code = htmlToMarkup(interactiveFigure, "restructuredtext");
+	expect(code).toContain("2:1:blocks;caption-present=true;unwrap=2;");
+	expect(code).toContain("   .. tp-graph-geometric-optics::");
+	expect(code).toContain("      .. script::");
+	expect(code).not.toContain(".. role::");
+});
+
+it("keeps one RST title hierarchy across accented IDs and section changes", () => {
+	const code = htmlToMarkup(
+		'<h1>Book</h1><h2 id="lumière">Lumière</h2><h3>Rays</h3><h2 id="ray-laws">Ray laws</h2>',
+		"restructuredtext",
+	);
+	expect(code).toContain(":id: lumière\n\nLumière\n-------");
+	expect(code).toContain("Rays\n~~~~");
+	expect(code).toContain(":id: ray-laws\n\nRay laws\n--------");
 });

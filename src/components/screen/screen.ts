@@ -96,6 +96,9 @@ export const TP_SCREEN_DEVICES = {
  * The custom `<tp-screen>` element previews and applies absolute device sizes or relative aspect ratios to the page.
  *
  * @tagname tp-screen
+ * @accessibility Labels the preview dialog, identifies the current format and moves focus to the selected option.
+ * @accessibilityresponsibility Check that content remains readable and operable at each target width.
+ * @keyboard {ArrowLeft / ArrowRight} Move between device options.
  * @summary Previews and applies absolute device sizes or relative aspect ratios to the page.
  * @attr {TpScreenDevice} device = "default" - Device preset in CSS pixels, or a ratio fitted to the available preview area.
  * @attr {string} src = "" - Page URL to preview; empty uses the current document URL, including its route.

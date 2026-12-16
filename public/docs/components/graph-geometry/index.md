@@ -60,6 +60,7 @@ Javascript API
 
 - To offer direct midpoint, perpendicular, parallel, perpendicular bisector, angle bisector, tangent, polygon and transformation tools, add the boolean `built-in` attribute.
 - To show the drawing canvas and tools without the object list, add the boolean `canvas-only` attribute.
+- To start two zoom steps closer without resizing the canvas, set `zoom-steps="2"`. Negative values zoom out. **Fit** restores the configured view.
 - To show a light grid without axes or graduations, add the boolean `grid` attribute.
 - To title the drawing, set `label` to the title text.
 - To prevent changes to the construction, add the boolean `readonly` attribute.

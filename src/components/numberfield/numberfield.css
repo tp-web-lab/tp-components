@@ -1,3 +1,5 @@
+/* @cssprop --tp-numberfield-intervals Number of step intervals between the minimum and maximum, used to space dots along the range track. */
+
 :where(:root) {
   --tp-numberfield-type-icon-size: 1.25em;
 }
@@ -114,4 +116,65 @@ tp-numberfield:not([range]):not([icon]) [data-tp-numberfield-control] > [data-tp
 }
 tp-numberfield:not([range]):not([icon]) :is([data-tp-numberfield-suffix], [data-tp-numberfield-copy]) {
   grid-column: auto;
+}
+
+/* Keep the minimum on the left, including on right-to-left documents. */
+tp-numberfield[range][lite] [data-tp-numberfield-control] {
+  direction: ltr;
+  background: transparent;
+  grid-auto-columns: max-content;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  column-gap: 0.5em;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+tp-numberfield[range][lite] [data-tp-numberfield-input] {
+  grid-column: 2;
+}
+
+tp-numberfield[range][lite] [data-tp-numberfield-bounds] {
+  display: contents;
+}
+
+tp-numberfield[range][lite] [data-tp-numberfield-suffix] {
+  display: none;
+}
+
+tp-numberfield[range][lite] [data-tp-numberfield-control]:not(:has(:focus-visible)) {
+  outline: none;
+}
+
+tp-numberfield[range][lite] [data-tp-numberfield-bounds] > :first-child {
+  grid-area: 1 / 1;
+}
+
+tp-numberfield[range][lite] [data-tp-numberfield-bounds] > :last-child {
+  grid-area: 1 / 3;
+}
+
+/* Place optional actions after the maximum without reserving empty columns. */
+tp-numberfield[range][lite] :is([data-tp-numberfield-clear], [data-tp-numberfield-copy]) {
+  grid-column: auto;
+}
+
+/* Overlay the native track without intercepting clicks or drags. The first
+   and last steps follow the thumb centres, inset 8px from the input ends. */
+tp-numberfield[range][dots] [data-tp-numberfield-control]::after {
+  content: "";
+  grid-area: 1 / 1;
+  z-index: 1;
+  pointer-events: none;
+  margin-inline: 5px;
+  block-size: 6px;
+  background-image: radial-gradient(circle at 3px center,
+    var(--tp-text-body, currentColor) 2px, var(--tp-paper-color, white) 2.5px, transparent 3px);
+  background-repeat: repeat-x;
+  /* A missing interval count (step="any") gives the pattern zero width. */
+  background-size: max(0px, (100% - 6px) / var(--tp-numberfield-intervals, -1)) 100%;
+}
+
+tp-numberfield[range][dots][lite] [data-tp-numberfield-control]::after {
+  grid-column: 2;
 }

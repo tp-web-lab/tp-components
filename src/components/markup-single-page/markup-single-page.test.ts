@@ -4,6 +4,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import "./markup-single-page.js";
 import "../html-single-page/html-single-page.js";
 import "../markdown-single-page/markdown-single-page.js";
@@ -275,6 +276,16 @@ describe("single-page toolbar", () => {
 		expect(element.querySelector("p")).toBe(paragraph);
 	});
 
+	it("offers the archive command alone when toolbar is zip", async () => {
+		const element = await page("zip");
+		const save = vi.spyOn(element, "saveArchive").mockResolvedValue();
+		expect(element.querySelector('[data-action="code"]')).toBeNull();
+		element
+			.querySelector<HTMLElement>('tp-icon-button[name="folder-zip"]')
+			?.click();
+		expect(save).toHaveBeenCalledOnce();
+	});
+
 	it("enables all controls in the requested sections when empty", async () => {
 		const element = await page("");
 		expect(
@@ -284,6 +295,7 @@ describe("single-page toolbar", () => {
 				),
 			].map((node) => node.getAttribute("data-action")),
 		).toEqual([
+			"zip",
 			"code",
 			"calc",
 			"postit",
@@ -294,7 +306,7 @@ describe("single-page toolbar", () => {
 			"screen",
 			"fullscreen",
 		]);
-		for (const name of ["code", "calc", "postit"])
+		for (const name of ["zip", "code", "calc", "postit"])
 			expect(
 				element
 					.querySelector(`[data-action="${name}"]`)
@@ -314,6 +326,92 @@ describe("single-page toolbar", () => {
 					?.getAttribute("section"),
 			).toBe("end");
 		expect(element.querySelector("tp-lang")?.hidden).toBe(true);
+	});
+
+	it("highlights the original RST source in an editable drawer after prerendering", async () => {
+		const source =
+			"Optique\n=======\n\n.. tp-markup-converter::\n   :language: html";
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(
+				async (url: string) =>
+					new Response(url.endsWith("/index.rst") ? source : "<p>Preview</p>"),
+			),
+		);
+		const element = await page("code");
+		element.setAttribute("data-tp-original-src", "./docs/index.rst");
+		element.src = "./docs/index.html";
+		await element.toggleSource();
+		const editor = element.querySelector<HTMLElement>(
+			'[data-role="source-drawer"] tp-code-editor',
+		);
+		expect(editor?.hasAttribute("readonly")).toBe(false);
+		expect(editor?.getAttribute("language")).toBe("restructuredtext");
+		expect(editor?.getAttribute("value")).toBe(source);
+		await vi.waitFor(() =>
+			expect(editor?.querySelector(".cm-line span")).toBeTruthy(),
+		);
+		const { TpRestructuredTextParser } = await import(
+			"@tp/tp-restructuredtext"
+		);
+		const render = vi
+			.spyOn(TpRestructuredTextParser.prototype, "renderDocument")
+			.mockResolvedValueOnce({
+				html: "<h1>Edited title</h1>",
+				ast: { type: "document", attributes: {} },
+			});
+		const sourceEditor = editor as TpCodeEditor;
+		expect(
+			sourceEditor.querySelector("[data-tp-code-editor-save]"),
+		).toBeTruthy();
+		sourceEditor.setValue("Edited title\n============");
+		element.querySelector<HTMLElement>('[data-source-action="play"]')?.click();
+		await vi.waitFor(() =>
+			expect(
+				element.querySelector(".tp-markup-single-page-output h1")?.textContent,
+			).toBe("Edited title"),
+		);
+		expect(render).toHaveBeenCalledWith("Edited title\n============");
+		expect(
+			element
+				.querySelector(".tp-restructuredtext-output")
+				?.getAttribute("data-tp-source"),
+		).toBe(new URL("./docs/index.rst", document.baseURI).href);
+		render.mockRestore();
+		expect(
+			element.querySelector('[data-role="source-drawer"][open]'),
+		).toBeTruthy();
+		element.querySelector<HTMLElement>('[data-source-action="reset"]')?.click();
+		await vi.waitFor(() =>
+			expect(
+				element.querySelector(".tp-markup-single-page-output p")?.textContent,
+			).toBe("Preview"),
+		);
+		expect(sourceEditor.getValue()).toBe(source);
+		await element.toggleSource();
+		expect(
+			element.querySelector('[data-role="source-drawer"][open]'),
+		).toBeNull();
+	});
+
+	it("keeps an unapplied HTML draft on close and restores the original on reset", async () => {
+		const element = await page("code");
+		await element.toggleSource();
+		const editor = element.querySelector(
+			"tp-drawer tp-code-editor",
+		) as TpCodeEditor;
+		editor.setValue("<p>Draft</p>");
+		await element.toggleSource();
+		const text = () =>
+			element.querySelector(".tp-markup-single-page-output p")?.textContent;
+		expect(text()).toBe("Keep this document");
+		await element.toggleSource();
+		expect(editor.getValue()).toBe("<p>Draft</p>");
+		await element.playSource();
+		expect(text()).toBe("Draft");
+		await element.resetSource();
+		expect(text()).toBe("Keep this document");
+		expect(editor.getValue()).toBe("<p>Keep this document</p>");
 	});
 
 	it("shows literal source and opens a calculator, then disposes both drawers", async () => {
@@ -435,9 +533,11 @@ describe("single-page toolbar", () => {
 		expect(Reflect.get(element, "pageUrl")).toContain("/docs/fr/index.md");
 		element.querySelector<HTMLElement>('[data-action="code"]')?.click();
 		await vi.waitFor(() =>
-			expect(element.querySelector("tp-drawer pre code")?.textContent).toBe(
-				"# Français",
-			),
+			expect(
+				element
+					.querySelector("tp-drawer tp-code-editor")
+					?.getAttribute("value"),
+			).toBe("# Français"),
 		);
 		await vi.waitFor(() =>
 			expect(element.querySelector("tp-lang")?.hidden).toBe(false),

@@ -4,6 +4,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import { TpMarkupMultiPages } from "./markup-multi-pages.js";
 
 function createLocalStorageMock(): Storage {
@@ -130,10 +131,106 @@ describe("<tp-markup-multi-pages>", () => {
 		element.setAttribute("repository", "/docs");
 		document.body.append(element);
 
-		await waitFor(() => element.querySelector("main h1") !== null);
+		await waitFor(() => element.querySelector("main h1") !== null, 3000);
 
 		expect(element.querySelector("main h1")?.textContent).toBe("HTML cover");
 		expect(element.querySelector("main tp-markdown")).toBeNull();
+	});
+
+	it("resolves explicitly relative images from a mounted HTML chapter", async () => {
+		mockDocsFetch({
+			"/book/docs/sidebar.md": "- [Home](cover.html)",
+			"/book/docs/cover.html":
+				'<img src="../figures/eye.svg"><img src="logo.svg"><img src="./figures/ray.svg">',
+		});
+		const page = document.createElement("tp-markup-multi-pages");
+		page.setAttribute("repository", "/book/docs");
+		document.body.append(page);
+		await waitFor(() => page.querySelector("main img") !== null);
+		const images = page.querySelectorAll<HTMLImageElement>("main img");
+		expect(new URL(images.item(0).src).pathname).toBe("/book/figures/eye.svg");
+		expect(images.item(1).getAttribute("src")).toBe("logo.svg");
+		expect(new URL(images.item(2).src).pathname).toBe(
+			"/book/docs/figures/ray.svg",
+		);
+	});
+
+	it("keeps numbered headings in the TOC and opens nested sections with reader defaults", async () => {
+		mockDocsFetch({
+			"/docs/sidebar.md": "- [Home](cover.html)",
+			"/docs/cover.html": `<h1>Home</h1><tp-toc expand-all></tp-toc>
+			<h2 id="first">First</h2><h3 id="nested">Nested</h3><p id="entry">Text</p>
+			<h2 class="fixed">Always visible</h2><p id="outside">Outside</p>
+			<h2 id="last" class="unnumbered">Last</h2><p>End</p>`,
+		});
+		const page = new TpMarkupMultiPages();
+		page.setAttribute("repository", "/docs");
+		page.setAttribute("data-tp-collapsible", "h2:not(.fixed),h3");
+		page.setAttribute("numbering", '{"section":{"maxLevel":2}}');
+		document.body.append(page);
+		await waitFor(
+			() => !!page.querySelector('main tp-toc a[href$="#first"]'),
+			3000,
+		);
+		const panels = page.querySelectorAll<HTMLDetailsElement>(
+			"main details[data-tp-collapsible-section]",
+		);
+		expect(panels).toHaveLength(3);
+		expect([...panels].every((panel) => !panel.open)).toBe(true);
+		expect(page.querySelector("main summary > #first")?.textContent).toContain(
+			"1.1",
+		);
+		expect(page.querySelector("#outside")?.closest("details")).toBeNull();
+		const link = page.querySelector<HTMLAnchorElement>(
+			'main tp-toc a[href$="#first"]',
+		);
+		expect(link).toBeTruthy();
+		link?.click();
+		expect(panels.item(0).open).toBe(true);
+		expect(panels.item(1).open).toBe(false);
+		panels.item(0).open = false;
+		page.navigateToFragment("#entry");
+		expect([...panels].map((panel) => panel.open)).toEqual([true, true, false]);
+		page.navigateToFragment("#tp-search-0:Last");
+		expect(panels.item(2).open).toBe(true);
+	});
+
+	it("applies reader defaults across pages and respects local overrides", async () => {
+		mockDocsFetch({
+			"/docs/sidebar.md":
+				"- [Home](cover.html)\n- [Chapter](chapter.html)\n- [End](end.html)",
+			"/docs/chapter.html":
+				"<h2>Topic</h2><p>Text</p><section><h2>Appendix</h2><h3>List</h3></section>",
+			"/docs/end.html":
+				'<template data-tp-collapsible=""></template><h2>End</h2>',
+			"/docs/cover.html": `<template data-tp-collapsible="h2" open></template>
+			<h2>Start</h2><p>Text</p><h3>Subtopic</h3><details><summary>Manual</summary><h2>Inner</h2></details>
+			<h1 id="next">Next chapter</h1>`,
+		});
+		const page = new TpMarkupMultiPages();
+		page.setAttribute("repository", "/docs");
+		page.setAttribute("data-tp-collapsible", "h2,h3");
+		document.body.append(page);
+		await waitFor(() => !!page.querySelector("#next"));
+		expect(
+			page.querySelectorAll("main details[data-tp-collapsible-section]"),
+		).toHaveLength(1);
+		expect(
+			page.querySelector("main details[open] > summary > h2")?.textContent,
+		).toBe("Start");
+		expect(page.querySelector("#next")?.closest("details")).toBeNull();
+		await invoke<Promise<void>>(page, "navigate", "/docs/chapter.html");
+		expect(
+			page.querySelectorAll(
+				"main details[data-tp-collapsible-section]:not([open])",
+			),
+		).toHaveLength(3);
+		expect(page.querySelector("main section")?.closest("details")).toBeNull();
+		await invoke<Promise<void>>(page, "navigate", "/docs/end.html");
+		expect(page.querySelector("main h2")?.textContent).toBe("End");
+		expect(
+			page.querySelector("main details[data-tp-collapsible-section]"),
+		).toBeNull();
 	});
 
 	it("numbers objects declared by an HTML page on navigation", async () => {
@@ -154,9 +251,9 @@ describe("<tp-markup-multi-pages>", () => {
 	it("continues chapter and object numbers on direct, repeated and backward navigation", async () => {
 		mockDocsFetch({
 			"/docs/sidebar.md":
-				"- [First](first.md)\n- [Continuation](next.html)\n- [Last](last.md)",
+				"- [First](first.md)\n- [Part](first.md#part)\n- [Continuation](next.html)\n- [Last](last.md)",
 			"/docs/first.md":
-				"# First\n\n<p class='exercise'>A</p><p class='score'>A</p>",
+				"# First\n\n<h2 id=\"part\">Part</h2>\n\n<p class='exercise'>A</p><p class='score'>A</p>",
 			"/docs/next.html":
 				"<h2>Continuation</h2><p class='exercise'>B</p><p class='score'>B</p>",
 			"/docs/last.md":
@@ -175,17 +272,29 @@ describe("<tp-markup-multi-pages>", () => {
 		);
 		document.body.append(page);
 		const label = (selector: string) =>
-			page.querySelector("main " + selector)?.textContent;
+			page.querySelector(`main ${selector}`)?.textContent;
 		await waitFor(() => label("h1") === "6 Last", 3000);
 		expect(label(".exercise")).toBe("Exercise 6.1. C");
 		expect(label(".score")).toBe("Score 3. C");
 		await invoke<Promise<void>>(page, "navigate", "/docs/next.html");
-		expect(label("h2")).toBe("5.1 Continuation");
+		expect(label("h2")).toBe("5.2 Continuation");
 		expect(label(".exercise")).toBe("Exercise 5.2. B");
 		expect(label(".score")).toBe("Score 2. B");
 		await invoke<Promise<void>>(page, "navigate", "/docs/last.md");
 		await waitFor(() => label("h1") === "6 Last");
 		expect(label(".score")).toBe("Score 3. C");
+		await waitFor(
+			() => page.querySelectorAll("[data-tp-sidebar-number]").length === 3,
+			3000,
+		);
+		expect(
+			Array.from(
+				page.querySelectorAll('[data-role="sidebar"] a[href^="#/"]'),
+				(link) => link.textContent,
+			),
+		).toEqual(["5 First", "5.1 Part", "Continuation", "6 Last"]);
+		page.removeAttribute("numbering");
+		expect(page.querySelector("[data-tp-sidebar-number]")).toBeNull();
 	});
 
 	it("restores the current link when the sidebar reloads around an unchanged page", async () => {
@@ -239,12 +348,21 @@ describe("<tp-markup-multi-pages>", () => {
 		expect(
 			element.querySelector('aside a[href="#/guide/page.md"]'),
 		).not.toBeNull();
+		const heading = element.querySelector("main h1");
 		await invoke<Promise<void>>(element, "toggleSourceMode");
-		await waitFor(() => element.querySelector("main pre code") !== null);
-		expect(element.querySelector("main pre code")?.textContent).toContain(
-			"# Original cover",
+		const editor = element.querySelector(
+			"tp-drawer[data-role=source-drawer][open] tp-code-editor",
 		);
+		expect(element.querySelector("main h1")).toBe(heading);
+		expect(element.querySelector("main tp-code-editor")).toBeNull();
+		expect(editor?.closest("tp-drawer")?.getAttribute("placement")).toBe("end");
+		expect(editor?.getAttribute("language")).toBe("markdown");
+		expect(editor?.getAttribute("value")).toContain("# Original cover");
 		await invoke<Promise<void>>(element, "toggleSourceMode");
+		expect(
+			element.querySelector("tp-drawer[data-role=source-drawer][open]"),
+		).toBeNull();
+		expect(element.querySelector("main h1")).toBe(heading);
 		expect(element.querySelector("main h1")?.textContent).toBe("Static cover");
 		await invoke<Promise<void>>(element, "navigate", "/docs/guide/page.md");
 		expect(
@@ -253,6 +371,46 @@ describe("<tp-markup-multi-pages>", () => {
 				?.getAttribute("data-tp-source"),
 		).toBe("/docs/guide/page.md");
 		expect(Reflect.get(element, "currentHref")).toBe("/docs/guide/page.md");
+	});
+
+	it("keeps the applied preview separate from the next draft across chapters", async () => {
+		mockDocsFetch({
+			"/docs/sidebar.html":
+				'<ul><li><a href="cover.md">Home</a></li><li><a href="other.html">Other</a></li></ul>',
+			"/docs/cover.html": "<h1>Published</h1>",
+			"/docs/cover.md": "# Original",
+			"/docs/other.html": "<h1>Other</h1>",
+		});
+		const element = new TpMarkupMultiPages();
+		element.setAttribute("repository", "/docs");
+		element.setAttribute(
+			"data-tp-prerendered",
+			JSON.stringify({
+				"/docs/sidebar.md": "/docs/sidebar.html",
+				"/docs/cover.md": "/docs/cover.html",
+			}),
+		);
+		document.body.append(element);
+		const title = () => element.querySelector("main h1")?.textContent;
+		await vi.waitFor(() => expect(title()).toBe("Published"));
+		const editor = () =>
+			element.querySelector("tp-drawer tp-code-editor") as TpCodeEditor;
+		await element.toggleSourceMode();
+		editor().setValue("# Applied");
+		await element.playSource();
+		await vi.waitFor(() => expect(title()).toContain("Applied"));
+		editor().setValue("# Pending");
+		editor().dispatchEvent(new CustomEvent("tp-code-editor-input"));
+		await invoke<Promise<void>>(element, "navigate", "/docs/other.html");
+		await element.toggleSourceMode();
+		expect(editor().getAttribute("value")).toBe("<h1>Other</h1>");
+		await invoke<Promise<void>>(element, "navigate", "/docs/cover.md");
+		await vi.waitFor(() => expect(title()).toContain("Applied"));
+		await element.toggleSourceMode();
+		expect(editor().getAttribute("value")).toBe("# Pending");
+		await element.resetSource();
+		expect(title()).toBe("Published");
+		expect(editor().getValue()).toBe("# Original");
 	});
 
 	it("choisit le renderer selon l’extension du fichier", () => {
@@ -365,7 +523,7 @@ describe("<tp-markup-multi-pages>", () => {
 		).toBe(false);
 	});
 
-	it("affiche le code AsciiDoc dans un bloc pre/code colorisable", async () => {
+	it("affiche le code AsciiDoc dans un éditeur en lecture seule", async () => {
 		mockDocsFetch({
 			"/docs/sidebar.md": "- [Page](page.adoc)",
 			"/docs/cover.md": "# Cover",
@@ -378,14 +536,21 @@ describe("<tp-markup-multi-pages>", () => {
 		document.body.append(element);
 		await waitFor(() => element.querySelector("main tp-asciidoc") !== null);
 		element.querySelector<HTMLElement>('[data-action="code"]')?.click();
-		await waitFor(() => element.querySelector("main pre code") !== null);
-
-		const code = element.querySelector<HTMLElement>("main pre code");
-		expect(code?.classList.contains("language-asciidoc")).toBe(true);
-		expect(code?.textContent).toContain("= Page");
+		await waitFor(
+			() =>
+				element.querySelector(
+					"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+				) !== null,
+		);
+		const editor = element.querySelector(
+			"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+		);
+		expect(editor?.getAttribute("language")).toBe("asciidoc");
+		expect(editor?.hasAttribute("readonly")).toBe(false);
+		expect(editor?.getAttribute("value")).toBe("= Page\n:showtitle:");
 	});
 
-	it("colorise le code reStructuredText dans le bloc pre/code", async () => {
+	it("colorise le code reStructuredText dans l’éditeur", async () => {
 		mockDocsFetch({
 			"/docs/sidebar.md": "- [Page](page.rst)",
 			"/docs/cover.md": "# Cover",
@@ -401,15 +566,25 @@ describe("<tp-markup-multi-pages>", () => {
 		);
 		element.querySelector<HTMLElement>('[data-action="code"]')?.click();
 		await waitFor(
-			() => element.querySelector("main pre code .hljs-meta") !== null,
+			() =>
+				element.querySelector(
+					"tp-drawer[data-role=source-drawer][open] tp-code-editor .cm-line span",
+				) !== null,
 		);
-
-		const code = element.querySelector<HTMLElement>("main pre code");
-		expect(code?.classList.contains("hljs")).toBe(true);
-		expect(code?.querySelector(".hljs-section")?.textContent).toContain("Page");
-		expect(code?.querySelector(".hljs-meta")?.textContent).toContain(
-			"tp-sudoku",
+		const editor = element.querySelector(
+			"tp-drawer[data-role=source-drawer][open] tp-code-editor",
 		);
+		expect(editor?.getAttribute("language")).toBe("restructuredtext");
+		expect(editor?.getAttribute("value")).toBe("Page\n====\n\n.. tp-sudoku::");
+		expect(editor?.querySelector(".cm-line span")).toBeTruthy();
+		expect(editor?.querySelector("tp-sudoku")).toBeNull();
+		await invoke<Promise<void>>(element, "navigate", "/docs/cover.md");
+		expect(
+			element.querySelector(
+				"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+			),
+		).toBeNull();
+		expect(element.querySelector("main tp-markdown")).not.toBeNull();
 	});
 
 	it("ne convertit pas les routes html en markdown", () => {
@@ -612,10 +787,12 @@ describe("<tp-markup-multi-pages>", () => {
 			);
 			expect(invoke(element, "getOutputSelector", language)).toBeTruthy();
 		}
-		expect(invoke(element, "getSourceLanguage", "/a.rst")).toBe("plaintext");
-		expect(invoke(element, "getSourceLanguage", "/a.adoc")).toBe("asciidoc");
-		expect(invoke(element, "getSourceLanguage", "/a.html")).toBe("html");
-		expect(invoke(element, "getSourceLanguage", "/a.md")).toBe("markdown");
+		expect(invoke(element, "detectLanguage", "/a.rst", true)).toBe(
+			"restructuredtext",
+		);
+		expect(invoke(element, "detectLanguage", "/a.adoc")).toBe("asciidoc");
+		expect(invoke(element, "detectLanguage", "/a.html")).toBe("html");
+		expect(invoke(element, "detectLanguage", "/a.md")).toBe("markdown");
 
 		expect(invoke(element, "normalizeHref", "#/guide/")).toBe("guide");
 		expect(invoke(element, "splitHrefFragment", "/page.md#part")).toEqual({

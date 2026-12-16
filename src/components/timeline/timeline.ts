@@ -9,7 +9,7 @@
  */
 /**
  * @tp-dependency tp-button
- * @summary Date selection buttons.
+ * @summary Button component that supports native button and link rendering.
  */
 /**
  * @tp-dependency tp-callout
@@ -41,10 +41,10 @@ import "../icon/icon.js";
 
 import {
 	importTimeline,
-	timelineEntries,
 	renderTimelineMarkup,
 	type TimelineSlide,
 	timelineCoordinate,
+	timelineEntries,
 } from "./timeline-data.js";
 import "../slider/slider.js";
 import DOMPurify from "dompurify";
@@ -113,7 +113,7 @@ export type TpTimelineOrientation = "vertical" | "horizontal";
  *
  * @summary Arranges chronological events on a vertical or horizontal timeline.
  * @tagname tp-timeline
- * @attr {boolean} interactive - Displays definition-list entries one at a time with a date navigator.
+ * @attr {boolean} interactive = false - Displays definition-list entries one at a time with a date navigator.
  * @attr {string} orientation = "horizontal" - Explicit axis. The player defaults to vertical when the viewport or component is 768 px wide or narrower.
  * @attr {string} src = "" - URL of TimelineJS JSON or CSV data, or HTML, AsciiDoc, LaTeX, Markdown or reStructuredText timeline entries.
  * @attr {string} value = "" - Inline TimelineJS JSON or CSV data.

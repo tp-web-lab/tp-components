@@ -68,6 +68,11 @@
       "name": "tp-markdown",
       "url": "https://www.npmjs.com/package/@tp/tp-markdown",
       "summary": "Markdown parsing and rendering."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
     }
   ],
   "userHelp": {

@@ -17,6 +17,8 @@ import { TpOCamlPlayground } from "../ocaml-playground/ocaml-playground.js";
  * The custom `<tp-ocaml-viewer>` element displays and runs one OCaml example in a compact interface.
  *
  * @tagname tp-ocaml-viewer
+ * @accessibility The code control makes the OCaml source available alongside the result. The current program can be run from the keyboard.
+ * @accessibilityresponsibility Provide meaningful example names and a text alternative for graphical output.
  * @cssprop [--tp-ocaml-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-ocaml-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-ocaml-viewer-panel-threshold=60rem] Width below which viewer panels stack.

@@ -260,6 +260,18 @@ export function nativeMarkup(
  const value=node.value.replace(/[ \t\r\n]+/g," ");
  return language==="md" ? value.replace(/([\\`*_[\]<>])/g,"\\$1") : language==="rst" ? value.replace(/([\\`*|])/g,"\\$1") : value.replace(/[&\\*_`{}]/g,char=>`&#${char.charCodeAt(0)};`);
  }
+		// Nested icon roles break native link labels in AsciiDoc and reStructuredText.
+		if (node.tagName === "a" && language !== "md" && kids(node)[0]?.tagName === "tp-icon") {
+			const [icon, ...label] = kids(node);
+			const value = label.map(text).join("").trim();
+			if (value) {
+				const href = attr(node, "href") ?? "";
+				const link = language === "adoc"
+					? `link:${href.replaceAll("#", "++#++")}[${label.map(inline).join("").trim()}]`
+					: `\`${value.replace(/([\\\`<>])/g, "\\$1")} <${href}>\`__`;
+				return `${inline(icon)}${language === "adoc" ? "\n" : " "}${link}`;
+			}
+		}
 		const body = kids(node).map(inline).join("");
 		if (node.tagName === "tp-math") return attributes(node).some(a=>a.name==="displaystyle") ? `\n\n${render(node)}\n\n` : inlineMath(node);
  if(language === "md" && ["audio","video"].includes(node.tagName)) {const source=nativeMedia(node);if(source!==undefined) return source;}

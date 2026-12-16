@@ -262,6 +262,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-question>`](#/components/question/index.md) : Base description-list container for question components.
 - [`<tp-timer>`](#/components/timer/index.md) : Countdown timer with stop control and optional ring.
 
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
+
 ### External
 
 <!--

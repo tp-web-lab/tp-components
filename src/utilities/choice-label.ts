@@ -54,6 +54,9 @@ export class TpChoiceLabel {
 			this.heading.id = `tp-choice-label-${TpChoiceLabel.nextId}`;
 			this.heading.addEventListener("click", () => {
 				const input =
+					this.host.querySelector<HTMLButtonElement>(
+						":scope > tp-button[data-tp-choice-select] button",
+					) ??
 					this.host.querySelector<HTMLInputElement>(
 						"input:checked:not(:disabled)",
 					) ??
@@ -67,9 +70,15 @@ export class TpChoiceLabel {
 			"data-tp-choice-label-position",
 			choiceLabelPosition(this.host),
 		);
-		if (!this.host.hasAttribute("role")) {
+		if (
+			!this.host.hasAttribute("role") ||
+			this.host.getAttribute("role") === this.ownedRole
+		) {
 			this.ownedRole =
-				this.host.localName === "tp-radio-list" ? "radiogroup" : "group";
+				this.host.localName === "tp-radio-list" &&
+				!this.host.hasAttribute("select")
+					? "radiogroup"
+					: "group";
 			this.host.setAttribute("role", this.ownedRole);
 		}
 		this.updateReference(true);

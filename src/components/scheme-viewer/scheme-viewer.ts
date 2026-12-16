@@ -16,6 +16,8 @@ import { TpSchemePlayground } from "../scheme-playground/scheme-playground.js";
  * The custom `<tp-scheme-viewer>` element displays and runs one Scheme example in a compact interface.
  *
  * @tagname tp-scheme-viewer
+ * @accessibility The code control makes the Scheme source available alongside the result. The current program can be run from the keyboard.
+ * @accessibilityresponsibility Provide meaningful example names and a text alternative for graphical output.
  * @cssprop [--tp-scheme-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-scheme-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-scheme-viewer-panel-threshold=60rem] Width below which viewer panels stack.

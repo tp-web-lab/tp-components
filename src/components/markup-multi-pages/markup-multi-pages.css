@@ -206,13 +206,18 @@ tp-markup-multi-pages,
 
 
 
-.tp-markup-multi-pages-source pre {
-  margin: 0;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  background: var(--tp-neutral-fill-loud);
-  color: var(--tp-neutral-text-on-loud);
-  overflow: auto;
+/* Keep long source lines inside the drawer and scroll the code block itself. */
+tp-drawer[data-role="source-drawer"] > [data-tp-drawer-content] {
+  min-inline-size: 0;
+}
+
+tp-drawer[data-role="source-drawer"] pre {
+  padding-inline: 1rem;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  white-space: pre;
 }
 
 .tp-markup-multi-pages-results {
@@ -284,7 +289,7 @@ tp-markup-multi-pages,
   
   }
 
-@media (max-width: 24rem) {
+@media (max-width: 48rem) {
   .tp-markup-multi-pages {
     display: block;
   }

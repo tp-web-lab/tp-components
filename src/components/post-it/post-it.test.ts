@@ -560,3 +560,28 @@ it("targets the note help from its paper and controls, but preserves author comp
 	expect(authorHelp).toHaveBeenCalledTimes(1);
 	expect(help).toHaveBeenCalledTimes(6);
 });
+
+it("keeps an authored pin in the chapter flow across opening, scrolling and reset", async () => {
+	const panel = document.createElement("article");
+	panel.innerHTML = '<tp-post-it lite heading="History">Text</tp-post-it>';
+	document.body.append(panel);
+	const note = panel.querySelector("tp-post-it");
+	const pin = note?.querySelector<HTMLElement>("[data-post-it-pin]");
+	if (!note || !pin) throw new Error("Missing pin");
+	await new Promise((resolve) => setTimeout(resolve, 10));
+	expect(note.hasAttribute("data-post-it-inline")).toBe(true);
+	pointer(pin, "pointerdown", 10, 10);
+	pointer(document, "pointerup", 10, 10);
+	pin.querySelector("button")?.click();
+	expect(note.lite).toBe(false);
+	panel.scrollTop = 500;
+	panel.dispatchEvent(new Event("scroll"));
+	expect(note.hasAttribute("data-post-it-floating")).toBe(false);
+	expect(note.style.getPropertyValue("--tp-post-it-y")).toBe("");
+	note.moveTo(100, 100);
+	expect(note.hasAttribute("data-post-it-floating")).toBe(true);
+	note.resetPosition();
+	expect(note.hasAttribute("data-post-it-floating")).toBe(false);
+	expect(note.hasAttribute("popover")).toBe(false);
+	expect(note.lite).toBe(false);
+});

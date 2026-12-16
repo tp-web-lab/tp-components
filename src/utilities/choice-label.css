@@ -26,3 +26,14 @@
 	grid-template-columns: minmax(0, 1fr) max-content;
 	grid-template-areas: "choices heading";
 }
+
+:is(tp-radio-list, tp-checkbox-list) > tp-button[data-tp-choice-select] {
+ grid-area: choices;
+ min-inline-size: 0;
+ max-inline-size: 100%;
+ justify-self: start;
+}
+:is(tp-radio-list, tp-checkbox-list) > tp-button[data-tp-choice-select] button {
+ white-space: normal;
+ text-align: start;
+}

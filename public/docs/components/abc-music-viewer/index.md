@@ -61,7 +61,6 @@ The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and *
 
 ### Initial configuration
 
-
 - To load a source file, set **`src`** to its URL.
 - To supply ABC notation directly, set **`value`** to the score text. Use `&#10;` for line breaks in an HTML attribute.
 - To open a specific tune in a book, set **`tune-id`** to its `X:` reference. An omitted or unknown reference selects the first tune.

@@ -14,6 +14,7 @@ export function updateMultiPagesToolbar(host: HTMLElement): void {
 		home: '[data-action="home"]',
 		search: '[data-action="search"]',
 		menu: '[data-action="menu"]',
+		zip: '[data-action="zip"]',
 		code: '[data-action="code"]',
 		calc: '[data-action="calculator"]',
 		postit: "tp-post-it-editor[section]",
@@ -45,6 +46,10 @@ export function updateMultiPagesToolbar(host: HTMLElement): void {
 		'[data-action="menu"]': [
 			"Menu",
 			"Show or hide the table of contents used to choose a page.",
+		],
+		'[data-action="zip"]': [
+			"Save as ZIP",
+			"Save the document sources and local resources as a ZIP archive.",
 		],
 		'[data-action="code"]': [
 			"Code",

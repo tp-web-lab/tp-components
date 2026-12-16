@@ -1884,6 +1884,7 @@
       ]
     }
   },
+  "tp-midi-player": {},
   "tp-modal": {},
   "tp-multi-choice-question": {
     "orientation": {
@@ -3229,6 +3230,15 @@
           "label": "file-unknown",
           "value": "/docs/components/turtle/examples/attributes-src-file-unknown.txt"
         }
+      ]
+    }
+  },
+  "tp-turtle-viewer": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
       ]
     }
   },

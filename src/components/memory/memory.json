@@ -150,7 +150,7 @@
     },
     {
       "name": "tp-flip-card",
-      "summary": "Two-sided card component."
+      "summary": "Card with a cyclic sequence of faces."
     },
     {
       "name": "tp-fullscreen",

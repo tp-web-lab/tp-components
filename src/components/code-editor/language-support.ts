@@ -16,7 +16,33 @@ async function latexSupport(): Promise<Extension> {
 	]);
 	return StreamLanguage.define(stex);
 }
+// CodeMirror's "turtle" grammar is for RDF, not Turtle graphics.
+async function turtleGraphicsSupport(): Promise<Extension> {
+	const { StreamLanguage } = await import("@codemirror/language");
+	return StreamLanguage.define({
+		token(stream) {
+			if (stream.eatSpace()) return null;
+			if (stream.match(/^#.*/)) return "comment";
+			if (stream.match(/^(?:define|call|repeat|if)\b/i)) return "keyword";
+			if (
+				stream.match(
+					/^(?:forward|move|left|right|goto|push|pop|turtle|use|style|set|grid)\b/i,
+				)
+			)
+				return "builtin";
+			if (stream.match(/^(?:true|false)\b/i)) return "bool";
+			if (stream.match(/^(?:\d+(?:\.\d*)?|\.\d+)/)) return "number";
+			if (stream.match(/^[a-z_]\w*(?==)/i)) return "propertyName";
+			if (stream.match(/^[a-z_]\w*/i)) return "variableName";
+			if (stream.match(/^[+*/=-]/)) return "operator";
+			stream.next();
+			return null;
+		},
+		languageData: { commentTokens: { line: "#" } },
+	});
+}
 const loaders: Record<string, () => Promise<Extension>> = {
+	"tp-turtle": turtleGraphicsSupport,
 	latex: latexSupport,
 	stex: latexSupport,
 	css: async () => (await import("@codemirror/lang-css")).css(),
@@ -126,6 +152,7 @@ export function getLanguageFileExtension(language: string): string {
 		ocaml: "ml",
 		prolog: "pl",
 		abc: "abc",
+		"tp-turtle": "txt",
 		plaintext: "txt",
 		text: "txt",
 	};

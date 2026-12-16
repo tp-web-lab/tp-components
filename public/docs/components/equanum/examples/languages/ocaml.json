@@ -10,7 +10,7 @@
     {
       "path": "/main.ml",
       "language": "ocaml",
-      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<div data-tp-reference-scope=\"\">\n  <tp-equanum ref=\"energy\" number=\"2.1\">\n    <tp-math displaystyle value=\"E = mc^2\"></tp-math>\n  </tp-equanum>\n  <p>See equation <tp-ref href=\"=energy\"></tp-ref>.</p>\n</div>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<div data-tp-reference-scope=\"\">\n  <tp-equanum ref=\"energy\" label=\"Mass–energy equivalence\" number=\"2.1\">\n    <tp-math displaystyle value=\"E = mc^2\"></tp-math>\n  </tp-equanum>\n  <p>See equation <tp-ref href=\"=energy\"></tp-ref>.</p>\n</div>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
     }
   ]
 }

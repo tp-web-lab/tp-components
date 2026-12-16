@@ -68,6 +68,8 @@ function languageLabel(language: string): string {
 	switch (language.toLowerCase()) {
 		case "html":
 			return "HTML";
+		case "tp-turtle":
+			return "Turtle";
 		case "stex":
 			return "LaTeX";
 		case "markdown":

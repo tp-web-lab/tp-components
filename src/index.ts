@@ -485,6 +485,7 @@ export {
 } from "./components/tooltip/tooltip-triggers.js";
 export { TpTree } from "./components/tree/tree.js";
 export { TpTurtle } from "./components/turtle/turtle.js";
+export { TpTurtleViewer } from "./components/turtle-viewer/turtle-viewer.js";
 export { TpTypescript } from "./components/typescript/typescript.js";
 export { TpTypescriptNotebook } from "./components/typescript-notebook/typescript-notebook.js";
 export {
@@ -505,6 +506,8 @@ export {
 
 console.log("tp-lib loaded");
 
+export { TpAbcMusic } from "./components/abc-music/abc-music.js";
+export { TpAbcMusicViewer } from "./components/abc-music-viewer/abc-music-viewer.js";
 export { TpAsciidocBlog } from "./components/asciidoc-blog/asciidoc-blog.js";
 export { TpAudioPlaylist } from "./components/audio-playlist/audio-playlist.js";
 export { TpBiblio } from "./components/biblio/biblio.js";
@@ -534,6 +537,9 @@ export {
 	type ChessSide,
 	TpChess,
 } from "./components/chess/chess.js";
+export * from "./components/component-api/component-api.js";
+export * from "./components/component-doc/component-doc.js";
+export * from "./components/component-editor/component-editor.js";
 export * from "./components/component-viewer/component-viewer.js";
 export { TpControl } from "./components/control/control.js";
 export { TpDiffCodeEditor } from "./components/diff-code-editor/diff-code-editor.js";
@@ -579,6 +585,7 @@ export {
 	TpMarkupConverter,
 } from "./components/markup-converter/markup-converter.js";
 export { TpMask } from "./components/mask/mask.js";
+export { TpMidiPlayer } from "./components/midi-player/midi-player.js";
 export { TpNote } from "./components/note/note.js";
 export { TpOCaml } from "./components/ocaml/ocaml.js";
 export { TpOCamlInterpreterQuestion } from "./components/ocaml-interpreter-question/ocaml-interpreter-question.js";
@@ -649,6 +656,5 @@ export {
 	type WariSide,
 } from "./components/wari/wari.js";
 export { TpWordCloud } from "./components/word-cloud/word-cloud.js";
+export * from "./utilities/component-doc.js";
 export type { MarkupConversionOptions } from "./utilities/markup-conversion.js";
-export { TpAbcMusic } from "./components/abc-music/abc-music.js";
-export { TpAbcMusicViewer } from "./components/abc-music-viewer/abc-music-viewer.js";

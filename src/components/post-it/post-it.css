@@ -1,3 +1,5 @@
+/* @cssprop --tp-post-it-inline-offset Horizontal displacement of the open note from its inline pin to keep the paper within the viewport. */
+
 tp-post-it {
 	display: flow-root;
 	inline-size: var(--tp-post-it-width, 20rem);
@@ -6,6 +8,24 @@ tp-post-it {
 }
 tp-post-it[hidden] {
 	display: none;
+}
+/* Let the browser scroll the pin and its open paper with the chapter. */
+tp-post-it[data-post-it-inline]:not([data-post-it-floating]) {
+	position: relative;
+	inline-size: calc(1.75em * 1.75);
+	block-size: calc(1.75em * 1.75);
+	scroll-margin-block-start: 1.5rem;
+	overflow: visible;
+}
+tp-post-it[data-post-it-inline]:not([data-post-it-floating], [lite])
+	> [data-post-it-paper] {
+	position: absolute;
+	top: 0;
+	left: var(--tp-post-it-inline-offset, 0px);
+	box-sizing: border-box;
+	inline-size: min(var(--tp-post-it-width, 20rem), 100vw - 16px);
+	max-inline-size: none;
+	z-index: var(--tp-z-index-toast, 1100);
 }
 tp-post-it[data-post-it-floating] {
 	position: fixed;
@@ -123,7 +143,7 @@ tp-post-it[lite] {
 	inline-size: fit-content;
 }
 tp-post-it[lite] [data-post-it-pin] {
-	font-size: 2em;
+	font-size: 1.75em;
 }
 tp-post-it[lite] > [data-post-it-paper] {
 	--tp-box-padding: 0px;

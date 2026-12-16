@@ -1,5 +1,5 @@
-::::: tp-markdown-viewer { label="tp-checkbox-list" allow-script preserve-source }
-:::: script { type="tp/markdown" }
+::::::: tp-markdown-viewer { label="tp-checkbox-list" allow-script preserve-source }
+:::::: script { type="tp/markdown" }
 ``` example {label="Basic usage"}
 ::: tp-checkbox-list { name="topics" value="1,3" }
 - HTML
@@ -39,5 +39,49 @@ example.append(element1);
 document.body.append(example);
 :::
 ```
+
+``` example {label="Native select"}
+::::: tp-checkbox-list { select label="Topics" name="topics" value="1,3" }
+:::: ul
+::: li
+HTML
+:::
+
+::: li { disabled }
+CSS (unavailable)
+:::
+
+::: li
+JavaScript
+:::
+
+::: li
+Python
+:::
 ::::
 :::::
+```
+
+``` example {label="Selection dropdown"}
+::::: tp-checkbox-list { select label="Topics" name="topics" value="1,3" }
+:::: ul
+::: li
+HTML
+:::
+
+::: li { disabled }
+CSS (unavailable)
+:::
+
+::: li
+JavaScript
+:::
+
+::: li
+Python
+:::
+::::
+:::::
+```
+::::::
+:::::::

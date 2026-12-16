@@ -135,8 +135,8 @@ export { levels as sudokuLevels } from "./sudoku-prolog.js";
  * @cssprop --tp-game-columns Number of columns in the game grid.
  *
  * @attr {"user" | "prolog"} player = "user" - Player selected when a puzzle is installed.
- * @attr {boolean} playback-disabled - Disables built-in Prolog playback for externally controlled boards.
- * @attr {boolean} player-disabled - Disables the Player menu.
+ * @attr {boolean} playback-disabled = false - Disables built-in Prolog playback for externally controlled boards.
+ * @attr {boolean} player-disabled = false - Disables the Player menu.
  * @attr {"basic" | "intermediate" | "advanced" | "expert"} level = "basic" - Difficulty of an authored puzzle (use "unrated" until evaluated) or requested generation level.
  * @attr {string} puzzle = "" - Puzzle rows separated by newlines.
  *

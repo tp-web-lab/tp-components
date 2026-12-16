@@ -79,6 +79,22 @@ describe('<tp-clock>', () => {
     expect(tickValues).toContain('11');
   });
 
+  it('keeps a readable time when switching between the dial and digital display', () => {
+    const clock = document.createElement('tp-clock');
+    document.body.append(clock);
+    const time = clock.querySelector('time');
+    clock.type = 'analogic';
+    expect(time?.classList.contains('tp-visually-hidden')).toBe(true);
+    expect(time?.hasAttribute('hidden')).toBe(false);
+    expect(time?.hasAttribute('aria-hidden')).toBe(false);
+    expect(clock.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    vi.advanceTimersByTime(1000);
+    expect(time?.textContent).toBe('10:15:31');
+    clock.type = 'digital';
+    expect(time?.classList.contains('tp-visually-hidden')).toBe(false);
+    expect(clock.querySelector('time')).toBe(time);
+  });
+
   it('uses digital mode by default', () => {
     const element = document.createElement('tp-clock');
     document.body.append(element);

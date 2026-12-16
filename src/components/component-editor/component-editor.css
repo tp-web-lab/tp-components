@@ -1,0 +1,15 @@
+:where(:root){
+  --tp-component-viewer-content-rows: 2;
+  --tp-component-viewer-icon-size: 1.25em;
+}
+tp-component-editor {display:block;min-inline-size:0;}
+.tp-component-viewer-demo > [data-component-controls] { display: grid; gap: .75rem; }
+.tp-component-viewer-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+tp-component-editor .tp-component-viewer-demo [data-component-preview] > .tp-component-viewer-preview > :is(.tp-markup-viewer-toolbar, .tp-markup-viewer-lite-toolbar) { display: none; }
+.tp-component-viewer-demo [data-component-fields] { align-items: start; }
+.tp-component-viewer-demo [data-component-fields] > * { flex: 0 1 auto; max-inline-size: 100%; min-inline-size: 0; }
+.tp-component-viewer-demo > [data-component-source-toggle] { margin-block: .5rem; }
+.tp-component-viewer-demo > [data-component-source][hidden] { display: none; }
+.tp-component-viewer-demo > [data-component-source] { min-inline-size: 0; margin-block-end: 1rem; }
+.tp-component-viewer-demo [data-component-fields] > tp-radio-list[select] { margin-block-end: 0; }
+tp-component-editor[hidden] {display:none;}

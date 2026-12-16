@@ -33,6 +33,8 @@ const textFontsURL = new URL(fontsAsset, import.meta.url).href;
  *
  * @summary Renders TikZ drawings.
  * @tagname tp-tikz
+ * @accessibility Exposes the busy state while rendering and provides a status region for feedback.
+ * @accessibilityresponsibility Place a text equivalent of the diagram and its important relationships near the drawing.
  * @attr {boolean} eager = false - Loads and compiles immediately instead of waiting until the drawing enters the viewport.
  * @attr {string} src = "" - URL of a TikZ source file; takes precedence over value and inline source.
  * @attr {string} value = "" - TikZ source; takes precedence over inline source when present.

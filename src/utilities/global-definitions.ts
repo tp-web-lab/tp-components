@@ -11,6 +11,7 @@ import {
 } from "./global-listof.js";
 import { indexCrossReferences } from "./index-references.js";
 import {
+	referenceContent,
 	referenceElements,
 	referenceLabel,
 	referenceScope,
@@ -124,7 +125,12 @@ export class GlobalDefinitionList {
 				this.kind === "biblio"
 					? target.getAttribute("label") || ref || referenceLabel(target)
 					: referenceLabel(target) || ref;
-			origin.textContent = label;
+			const richLabel =
+				this.kind === "glossary"
+					? target.querySelector(':scope > [slot="label"]')
+					: null;
+			if (richLabel) origin.append(referenceContent(richLabel));
+			else origin.textContent = label;
 			origin.dataset.tpGlobalOrigin = "";
 			origin.href = this.host.globalListHref(
 				`${page.href}#${encodeURIComponent(globalListAnchor(target, doc))}`,
@@ -271,11 +277,10 @@ export class GlobalDefinitionList {
 		const children = new Map<Entry, HTMLDListElement>();
 		for (const entry of entries) {
 			// Rebuilding never duplicates generated hierarchy or cross-references.
-			entry.description
-				.querySelectorAll(":scope > [data-tp-global-index-generated]")
-				.forEach((node) => {
-					node.remove();
-				});
+			for (const node of entry.description.querySelectorAll(
+				":scope > [data-tp-global-index-generated]",
+			))
+				node.remove();
 		}
 		for (const entry of entries) {
 			let parent = parents.get(entry);

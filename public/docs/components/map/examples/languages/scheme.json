@@ -10,7 +10,7 @@
     {
       "path": "/main.scm",
       "language": "scheme",
-      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-map lat=\\\"48.3904\\\" lon=\\\"-4.4861\\\" zoom=\\\"13\\\" title=\\\"Brest, Brittany, France\\\" marker=\\\"\\\"></tp-map>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-map lat=\\\"48.3904\\\" lon=\\\"-4.4861\\\" zoom=\\\"13\\\" title=\\\"Brest, Brittany, France\\\" marker=\\\"\\\" toolbar=\\\"\\\"></tp-map>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
     }
   ]
 }

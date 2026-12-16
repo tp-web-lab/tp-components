@@ -103,6 +103,8 @@ import { buildOCamlExecutionDocument } from "./ocaml-execution-document.js";
  *
  * @summary Edits and runs an OCaml project.
  * @tagname tp-ocaml-playground
+ * @accessibility The OCaml playground exposes keyboard-accessible code editors and marks unavailable example choices as disabled.
+ * @accessibilityresponsibility Use descriptive project and file names and explain the expected result.
  * @cssprop [--tp-ocaml-playground-help-icon-size=1em] Size of the language help icon.
  * @cssprop [--tp-ocaml-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
  * @cssprop [--tp-ocaml-playground-workspace-gap=0.75rem] Space between workspace panels.

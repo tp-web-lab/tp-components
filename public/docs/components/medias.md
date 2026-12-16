@@ -43,6 +43,12 @@ Media components play, record and save audio or video, browse and compare images
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="midi-player" library="components" size="4em" aria-hidden="true"}
+
+[tp-midi-player](midi-player/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="save-audio" library="components" size="4em" aria-hidden="true"}
 
 [tp-save-audio](save-audio/index.md)

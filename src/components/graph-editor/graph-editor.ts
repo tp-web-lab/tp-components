@@ -979,7 +979,7 @@ export class TpGraphEditor extends TpRenderable {
 		const clone = canvas.cloneNode(true) as SVGSVGElement;
 		const world = this.graphWorldBounds();
 		const region = this.selectedArea ?? world;
-		let bounds;
+		let bounds: { x: number; y: number; width: number; height: number };
 		if (region) {
 			const x = Math.max(region.minX, world?.minX ?? region.minX);
 			const y = Math.max(region.minY, world?.minY ?? region.minY);
@@ -1199,6 +1199,7 @@ export class TpGraphEditor extends TpRenderable {
 		const element =
 			this.node(id) ?? this.graphValue.edges.find((edge) => edge.id === id);
 		if (!element) throw new TypeError(`Unknown graph element: ${id}`);
+		if (this.node(id)?.data?.locked === true) return;
 		const normalized = label.trim();
 		if (normalized === "") element.label = undefined;
 		else element.label = normalized;
@@ -1811,8 +1812,42 @@ export class TpGraphEditor extends TpRenderable {
 		if (this.initialFitPending) {
 			const canvas = this.querySelector<SVGSVGElement>(".tp-graph-canvas");
 			const size = canvas?.getBoundingClientRect();
-			if (size && size.width > 0 && size.height > 0) this.centerGraph();
+			if (size && size.width > 0 && size.height > 0) {
+				if (this.fitHorizontalRange(size.width, size.height)) {
+					this.initialFitPending = false;
+					this.render();
+				} else this.centerGraph();
+			}
 		}
+	}
+
+	/** Fit an optional horizontal interval without changing the editable world or export bounds. */
+	private fitHorizontalRange(width: number, height: number): boolean {
+		const range = this.graphValue.data?.xRange;
+		if (!Array.isArray(range) || range.length !== 2 || this.fullscreenFrame)
+			return false;
+		const [left, right] = range;
+		const world = this.graphWorldBounds();
+		if (
+			!world ||
+			!Number.isFinite(left) ||
+			!Number.isFinite(right) ||
+			left < world.minX ||
+			right > world.maxX ||
+			left >= right
+		)
+			return false;
+		// Leave room for endpoint labels, but less than one minor tick on the optical bench.
+		const margin = Math.min(14, (right - left) / 40);
+		this.zoomValue = Math.min(
+			TpGraphEditor.maximumZoom,
+			width / (right - left + 2 * margin),
+		);
+		this.pan = {
+			x: (left + right - width / this.zoomValue) / 2,
+			y: (world.minY + world.maxY - height / this.zoomValue) / 2,
+		};
+		return true;
 	}
 
 	private observeCanvasViewport(): void {
@@ -1830,6 +1865,8 @@ export class TpGraphEditor extends TpRenderable {
 			)
 				return;
 			this.viewportPixels = { x: bounds.width, y: bounds.height };
+			if (!this.initialFitPending)
+				this.fitHorizontalRange(bounds.width, bounds.height);
 			this.render();
 		});
 		this.viewportResizeObserver.observe(canvas);
@@ -1938,6 +1975,7 @@ export class TpGraphEditor extends TpRenderable {
 		const node = this.node(updated.id);
 		if (
 			!node ||
+			node.data?.locked === true ||
 			(node.x === updated.x &&
 				node.y === updated.y &&
 				node.type === updated.type &&
@@ -1973,7 +2011,14 @@ export class TpGraphEditor extends TpRenderable {
 			})
 			.join("");
 		const selected = this.selectedIds.has(node.id);
-		return `<g data-node-id="${escapeXml(node.id)}" class="tp-graph-node${selected ? " is-selected" : ""}" transform="translate(${node.x} ${node.y})" tabindex="0" role="button" aria-label="${escapeXml(node.label ?? node.type)}">
+		const locked = node.data?.locked === true;
+		const axis = node.data?.moveAxis;
+		const movement = locked
+			? ' data-locked=""'
+			: axis === "x" || axis === "y"
+				? ` data-move-axis="${axis}"`
+				: "";
+		return `<g data-node-id="${escapeXml(node.id)}"${movement} class="tp-graph-node${selected ? " is-selected" : ""}" transform="translate(${node.x} ${node.y})" ${locked ? 'role="img"' : 'tabindex="0" role="button"'} aria-label="${escapeXml(node.label ?? node.type)}">
       ${shape?.render?.(node, selected) ?? defaultShape(node, selected)}
       <rect class="tp-graph-selection-indicator" x="${-nodeWidth / 2 - 6}" y="${-nodeHeight / 2 - 6}" width="${nodeWidth + 12}" height="${nodeHeight + 12}" rx="7" aria-hidden="true"/>
       ${portMarkup}
@@ -3132,6 +3177,17 @@ export class TpGraphEditor extends TpRenderable {
 		});
 	}
 
+	/** Apply the same position constraints to pointer and keyboard moves. */
+	private moveNodeTo(node: TpGraphNode, x: number, y: number): boolean {
+		if (node.data?.locked === true) return false;
+		const nextX = node.data?.moveAxis === "y" ? node.x : x;
+		const nextY = node.data?.moveAxis === "x" ? node.y : y;
+		if (node.x === nextX && node.y === nextY) return false;
+		node.x = nextX;
+		node.y = nextY;
+		return true;
+	}
+
 	/** Moves selected nodes by canvas units and restores keyboard focus to the canvas. */
 	moveSelectionBy(dx: number, dy: number): boolean {
 		if (
@@ -3144,9 +3200,7 @@ export class TpGraphEditor extends TpRenderable {
 		let moved = false;
 		for (const node of this.graphValue.nodes) {
 			if (!this.selectedIds.has(node.id)) continue;
-			node.x += dx;
-			node.y += dy;
-			moved = true;
+			if (this.moveNodeTo(node, node.x + dx, node.y + dy)) moved = true;
 		}
 		if (moved) {
 			this.changed("move-node-keyboard");
@@ -3246,6 +3300,10 @@ export class TpGraphEditor extends TpRenderable {
 			nodeElement?.dataset.nodeId ?? portOverlay?.dataset.portNodeId;
 		if (nodeId) {
 			const id = nodeId;
+			if (this.node(id)?.data?.locked === true) {
+				this.select(null);
+				return;
+			}
 			svg.focus({ preventScroll: true });
 			const port = target?.closest<SVGGraphicsElement>("[data-port]")?.dataset
 				.port as TpGraphPort | undefined;
@@ -3432,9 +3490,15 @@ export class TpGraphEditor extends TpRenderable {
 			if (distance < 5) return;
 		}
 		const point = this.svgPoint(event, svg);
+		if (
+			!this.moveNodeTo(
+				node,
+				this.snap(point.x - this.drag.offset.x),
+				this.snap(point.y - this.drag.offset.y),
+			)
+		)
+			return;
 		this.drag.moved = true;
-		node.x = this.snap(point.x - this.drag.offset.x);
-		node.y = this.snap(point.y - this.drag.offset.y);
 		this.render();
 	}
 
@@ -3599,6 +3663,7 @@ export class TpGraphEditor extends TpRenderable {
 
 	/** Opens the label editor for the specified graph object. */
 	openLabelEditor(id: string): void {
+		if (this.node(id)?.data?.locked === true) return;
 		const foundMeasurement = this.measurement(id);
 		const element =
 			foundMeasurement?.measurement ??
@@ -3759,9 +3824,12 @@ export class TpGraphEditor extends TpRenderable {
 	}
 
 	private updateSelection(
-		ids: readonly string[],
+		requestedIds: readonly string[],
 		area: GraphBounds | null,
 	): void {
+		const ids = requestedIds.filter(
+			(id) => this.node(id)?.data?.locked !== true,
+		);
 		this.selectedArea = area;
 		this.querySelector(".tp-graph-selection-area")?.remove();
 		this.selectedIds = new Set(ids);

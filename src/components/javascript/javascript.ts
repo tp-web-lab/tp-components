@@ -47,6 +47,8 @@ import { createJavascriptEngine } from "./javascript-engine.js";
  *
  * @summary Provides an interactive JavaScript interpreter.
  * @tagname tp-javascript
+ * @accessibility The JavaScript query field supports keyboard submission and history navigation without leaving the field.
+ * @accessibilityresponsibility Provide a sample query and describe the expected output in text.
  * @cssprop [--tp-javascript-query-rows=1] Initial number of visible rows in a multiline query.
  * @cssprop [--tp-javascript-language-icon-size=1.5em] Size of the language icon in the toolbar.
  * @cssprop [--tp-javascript-trace-drawer-width=75%] Width of the trace drawer.

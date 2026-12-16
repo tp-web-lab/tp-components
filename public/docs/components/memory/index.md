@@ -213,7 +213,7 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 <!--
 @tp-dependency tp-flip-card
-@summary Two-sided card component.
+@summary Card with a cyclic sequence of faces.
 -->
 <!--
 @tp-dependency tp-fullscreen
@@ -246,7 +246,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
 - [`<tp-drawer>`](#/components/drawer/index.md) : Drawer overlay component.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
-- [`<tp-flip-card>`](#/components/flip-card/index.md) : Two-sided card component.
+- [`<tp-flip-card>`](#/components/flip-card/index.md) : Card with a cyclic sequence of faces.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.

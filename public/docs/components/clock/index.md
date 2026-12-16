@@ -47,7 +47,7 @@ Javascript API
 ### Initial configuration
 
 - To resize the display and its icons, set `size` to a CSS font size such as `1.5rem`.
-- To choose the clock face, set `type` to `digital` or `analogic`.
+- To choose the clock face, set `type` to `digital` or `analogic`. Both modes expose the current time as text to assistive technology. Choose the digital display for compact layouts.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.

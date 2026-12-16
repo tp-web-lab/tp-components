@@ -5,21 +5,27 @@ tp-checkbox-list {
   margin-bottom: 1em;
 }
 
+tp-checkbox-list > tp-dropdown[data-tp-choice-select] > div > ul,
 tp-checkbox-list > ul,
+tp-checkbox-list > tp-dropdown[data-tp-choice-select] > div > ol,
 tp-checkbox-list > ol {
   margin: 0.5em 0;
   padding-inline-start: 0.5em;
 }
 
+tp-checkbox-list > tp-dropdown[data-tp-choice-select] > div > ul,
 tp-checkbox-list > ul {
   list-style: none;
 }
 
+tp-checkbox-list > tp-dropdown[data-tp-choice-select] > div > ol,
 tp-checkbox-list > ol {
   counter-reset: tp-checkbox-list-counter;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li,
 tp-checkbox-list[orientation='vertical'] > ul > li,
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-checkbox-list[orientation='vertical'] > ol > li {
   align-items: start;
   column-gap: var(--tp-checkbox-list-marker-gap);
@@ -30,42 +36,53 @@ tp-checkbox-list[orientation='vertical'] > ol > li {
   padding: 0;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li + li,
 tp-checkbox-list[orientation='vertical'] > ul > li + li,
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li + li,
 tp-checkbox-list[orientation='vertical'] > ol > li + li {
   margin-block-start: 0.25em;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li::before,
 tp-checkbox-list[orientation='vertical'] > ul > li::before {
   content: '';
   text-align: end;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-checkbox-list[orientation='vertical'] > ol > li {
   counter-increment: tp-checkbox-list-counter;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li::before,
 tp-checkbox-list[orientation='vertical'] > ol > li::before {
   content: counter(tp-checkbox-list-counter) '.';
   text-align: end;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='lower-alpha'] > li::before,
 tp-checkbox-list[orientation='vertical'] > ol[data-tp-checkbox-list-counter-style='lower-alpha'] > li::before {
   content: counter(tp-checkbox-list-counter, lower-alpha) '.';
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='upper-alpha'] > li::before,
 tp-checkbox-list[orientation='vertical'] > ol[data-tp-checkbox-list-counter-style='upper-alpha'] > li::before {
   content: counter(tp-checkbox-list-counter, upper-alpha) '.';
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='lower-roman'] > li::before,
 tp-checkbox-list[orientation='vertical'] > ol[data-tp-checkbox-list-counter-style='lower-roman'] > li::before {
   content: counter(tp-checkbox-list-counter, lower-roman) '.';
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='upper-roman'] > li::before,
 tp-checkbox-list[orientation='vertical'] > ol[data-tp-checkbox-list-counter-style='upper-roman'] > li::before {
   content: counter(tp-checkbox-list-counter, upper-roman) '.';
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-checkbox-list-label],
 tp-checkbox-list[orientation='vertical'] > ul > li > label[data-tp-checkbox-list-label],
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-checkbox-list-label],
 tp-checkbox-list[orientation='vertical'] > ol > li > label[data-tp-checkbox-list-label] {
   align-items: start;
   column-gap: 0.5em;
@@ -74,7 +91,9 @@ tp-checkbox-list[orientation='vertical'] > ol > li > label[data-tp-checkbox-list
   grid-column: 2;
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul,
 tp-checkbox-list[orientation='horizontal'] > ul,
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol,
 tp-checkbox-list[orientation='horizontal'] > ol {
   align-items: center;
   display: flex;
@@ -82,7 +101,9 @@ tp-checkbox-list[orientation='horizontal'] > ol {
   gap: 1em;
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul > li,
 tp-checkbox-list[orientation='horizontal'] > ul > li,
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-checkbox-list[orientation='horizontal'] > ol > li {
   align-items: center;
   column-gap: var(--tp-checkbox-list-marker-gap);
@@ -93,37 +114,46 @@ tp-checkbox-list[orientation='horizontal'] > ol > li {
   padding: 0;
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul > li::before,
 tp-checkbox-list[orientation='horizontal'] > ul > li::before {
   content: '';
   text-align: end;
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li,
 tp-checkbox-list[orientation='horizontal'] > ol > li {
   counter-increment: tp-checkbox-list-counter;
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li::before,
 tp-checkbox-list[orientation='horizontal'] > ol > li::before {
   content: counter(tp-checkbox-list-counter) '.';
   text-align: end;
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='lower-alpha'] > li::before,
 tp-checkbox-list[orientation='horizontal'] > ol[data-tp-checkbox-list-counter-style='lower-alpha'] > li::before {
   content: counter(tp-checkbox-list-counter, lower-alpha) '.';
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='upper-alpha'] > li::before,
 tp-checkbox-list[orientation='horizontal'] > ol[data-tp-checkbox-list-counter-style='upper-alpha'] > li::before {
   content: counter(tp-checkbox-list-counter, upper-alpha) '.';
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='lower-roman'] > li::before,
 tp-checkbox-list[orientation='horizontal'] > ol[data-tp-checkbox-list-counter-style='lower-roman'] > li::before {
   content: counter(tp-checkbox-list-counter, lower-roman) '.';
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol[data-tp-checkbox-list-counter-style='upper-roman'] > li::before,
 tp-checkbox-list[orientation='horizontal'] > ol[data-tp-checkbox-list-counter-style='upper-roman'] > li::before {
   content: counter(tp-checkbox-list-counter, upper-roman) '.';
 }
 
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-checkbox-list-label],
 tp-checkbox-list[orientation='horizontal'] > ul > li > label[data-tp-checkbox-list-label],
+tp-checkbox-list[orientation='horizontal'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-checkbox-list-label],
 tp-checkbox-list[orientation='horizontal'] > ol > li > label[data-tp-checkbox-list-label] {
   grid-column: 2;
 }
@@ -133,7 +163,9 @@ tp-checkbox-list label[data-tp-checkbox-list-label] {
   vertical-align: middle;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-checkbox-list-label] > :not(input[type='checkbox'][data-tp-checkbox-list-input]),
 tp-checkbox-list[orientation='vertical'] > ul > li > label[data-tp-checkbox-list-label] > :not(input[type='checkbox'][data-tp-checkbox-list-input]),
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-checkbox-list-label] > :not(input[type='checkbox'][data-tp-checkbox-list-input]),
 tp-checkbox-list[orientation='vertical'] > ol > li > label[data-tp-checkbox-list-label] > :not(input[type='checkbox'][data-tp-checkbox-list-input]) {
   grid-column: 2;
   margin-inline-start: 0;
@@ -191,8 +223,28 @@ tp-checkbox-list input[type='checkbox'][data-tp-checkbox-list-input] {
   vertical-align: middle;
 }
 
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-checkbox-list-label] > input[type='checkbox'][data-tp-checkbox-list-input],
 tp-checkbox-list[orientation='vertical'] > ul > li > label[data-tp-checkbox-list-label] > input[type='checkbox'][data-tp-checkbox-list-input],
+tp-checkbox-list[orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ol > li > label[data-tp-checkbox-list-label] > input[type='checkbox'][data-tp-checkbox-list-input],
 tp-checkbox-list[orientation='vertical'] > ol > li > label[data-tp-checkbox-list-label] > input[type='checkbox'][data-tp-checkbox-list-input] {
   margin-inline-end: 0;
   margin-top: 0.2em;
+}
+
+/* Keep unordered vertical choices compact only inside the selection dropdown. */
+tp-checkbox-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul {
+  padding-inline-start: 0.5em;
+}
+
+tp-checkbox-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+
+tp-checkbox-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li::before {
+  content: none;
+}
+
+tp-checkbox-list[select][orientation='vertical'] > tp-dropdown[data-tp-choice-select] > div > ul > li > label[data-tp-checkbox-list-label] {
+  grid-column: 1;
 }

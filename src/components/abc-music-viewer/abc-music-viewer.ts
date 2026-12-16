@@ -36,9 +36,9 @@
  */
 // tp-docgen:dependencies:end
 
-import type { TpSaveImageFormat } from "../save-image/save-image.js";
 import { dedent } from "../../utilities/code.js";
 import { TpMarkupViewer } from "../markup-viewer/markup-viewer.js";
+import type { TpSaveImageFormat } from "../save-image/save-image.js";
 import "../abc-music/abc-music.js";
 
 const options = [
@@ -54,9 +54,12 @@ const options = [
 type Output = "render" | "html";
 
 /**
- * Provides an interactive ABC notation editor with a sheet music preview and optional playback.
+ * The custom `<tp-abc-music-viewer>` element provides an interactive ABC notation editor with a sheet music preview and optional playback.
+ *
  * @summary Provides an interactive ABC notation editor with a sheet music preview and optional playback.
  * @tagname tp-abc-music-viewer
+ * @accessibility The source panel exposes editable ABC notation alongside the rendered score.
+ * @accessibilityresponsibility Include a description of the melody and a transcript of any lyrics.
  * @cssprop [--tp-abc-music-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-abc-music-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-abc-music-viewer-panel-threshold=60rem] Width below which viewer panels stack.
@@ -85,7 +88,7 @@ export class TpAbcMusicViewer extends TpMarkupViewer<Output> {
 	private preview?: { container: HTMLElement; source: string; mode: Output };
 
 	static override get observedAttributes() {
-		return [...super.observedAttributes, "value", ...options];
+		return [...TpMarkupViewer.observedAttributes, "value", ...options];
 	}
 	/** Initial ABC text. Use getValue() to read the current editor buffer. */
 	get value() {

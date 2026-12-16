@@ -11,13 +11,13 @@ Welcome to the `tp-components` documentation
 :::
 ::::: center
 :::: tp-badge {variant=brand outlined}
-Components <tp-divider orientation="vertical"></tp-divider> 251
+Components <tp-divider orientation="vertical"></tp-divider> 256
 ::::
 :::: tp-badge {variant=brand outlined}
-Examples <tp-divider orientation="vertical"></tp-divider> 1058
+Examples <tp-divider orientation="vertical"></tp-divider> 1074
 ::::
 :::: tp-badge {variant=brand outlined}
-Tests <tp-divider orientation="vertical"></tp-divider> 5277
+Tests <tp-divider orientation="vertical"></tp-divider> 5383
 ::::
 :::::
 
@@ -32,7 +32,7 @@ Documenting <tp-divider orientation="vertical"></tp-divider>
 <tp-icon name="file_type_markdown" library="languages"></tp-icon>
 <tp-icon name="file_type_restructuredtext" library="languages"></tp-icon>
 :::
-:tp-icon:{ name=logo-tp size=10em }
+:tp-icon:{ name=logo-tp size=3em }
 ::: tp-badge {variant=brand size=xxl}
 Programming <tp-divider orientation="vertical"></tp-divider> 
 <tp-icon name="file_type_javascript" library="languages"></tp-icon>
@@ -93,9 +93,9 @@ footer
 
 
 ::::: center { intrinsic }
-Jacques Tisseau with Github Copilot and openAI GPT-6.2
+Jacques Tisseau with Github Copilot and openAI GPT-6.3
 
-Update 2026/12/12
+Update 2026/12/16
 
 [European Union Public Licence v. 1.2](https://eupl.eu/1.2/en/)
 :::::

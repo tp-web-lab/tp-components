@@ -19,15 +19,53 @@ export function markupNativeTable(
 	format: TableFormat,
 ): string | undefined {
 	table = table.cloneNode(true) as HTMLTableElement;
-	const bodyHeadings = [...table.rows]
-		.slice(1)
+	// A leading column of row headings maps to Docutils' native stub column.
+	const rowsWithStub = [...table.rows];
+	if (
+		rowsWithStub[0]?.cells.length &&
+		[...rowsWithStub[0].cells].every((cell) => cell.localName === "th")
+	)
+		rowsWithStub.shift();
+	if (
+		(format === "markdown" || format === "restructuredtext") &&
+		rowsWithStub.length &&
+		rowsWithStub.every(
+			(row) =>
+				row.cells[0]?.localName === "th" &&
+				row.cells[0].rowSpan === 1 &&
+				row.cells[0].colSpan === 1 &&
+				row.cells[1]?.localName === "td",
+		)
+	) {
+		for (const row of rowsWithStub) {
+			const heading = row.cells[0];
+			if (!heading) continue;
+			const cell = table.ownerDocument.createElement("td");
+			for (const attr of heading.attributes)
+				if (attr.name !== "scope") cell.setAttribute(attr.name, attr.value);
+			const container =
+				format === "markdown"
+					? cell.appendChild(table.ownerDocument.createElement("strong"))
+					: cell;
+			container.append(...heading.childNodes);
+			heading.replaceWith(cell);
+		}
+		const native = markupNativeTable(table, format);
+		if (format === "restructuredtext")
+			return native?.replace(
+				/^(\.\. (?:list-table|table)::.*)$/m,
+				"$1\n   :stub-columns: 1",
+			);
+		return native;
+	}
+	const bodyHeadings = rowsWithStub
 		.flatMap((row) => [...row.cells])
 		.filter((cell) => cell.localName === "th");
 	if (
 		format === "asciidoc" &&
 		bodyHeadings.length &&
 		[...table.querySelectorAll("td,th")].every(
-			(cell) => !cell.children.length && !cell.textContent?.includes("\n"),
+			(cell) => !cell.textContent?.includes("\n"),
 		)
 	) {
 		const markers = [...table.querySelectorAll("th,td")].map((cell) =>
@@ -37,7 +75,8 @@ export function markupNativeTable(
 			const replacement = table.ownerDocument.createElement("td");
 			for (const attribute of cell.attributes)
 				replacement.setAttribute(attribute.name, attribute.value);
-			replacement.textContent = cell.textContent;
+			replacement.append(...cell.childNodes);
+			replacement.removeAttribute("scope");
 			cell.replaceWith(replacement);
 		}
 		const native = markupNativeTable(table, format);
@@ -46,8 +85,10 @@ export function markupNativeTable(
 			return native
 				.split("\n")
 				.map((line) =>
-					/^[\d.+<>^]*\|/.test(line) && !line.startsWith("|===")
-						? line.replace("|", markers[index++] ? "h|" : "|")
+					/^[\d.+<>^]*a?\|/.test(line) && !line.startsWith("|===")
+						? markers[index++]
+							? line.replace(/a?\|/, "h|")
+							: line
 						: line,
 				)
 				.join("\n");

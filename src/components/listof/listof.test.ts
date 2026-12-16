@@ -100,7 +100,7 @@ it("preserves documentation hash routes when following a generated link", async 
 });
 
 it("sorts bibliography and glossary terms alphabetically in description lists", async () => {
-	document.body.innerHTML = `<main><tp-listof selector="tp-biblio"></tp-listof><tp-listof selector="tp-glossary"></tp-listof><tp-biblio ref="zulu" title="AAA"><p>Last book</p></tp-biblio><tp-biblio ref="alpha" title="ZZZ"><p>First book</p></tp-biblio><tp-glossary ref="Zebra">Animal</tp-glossary><tp-glossary ref="apple">Fruit</tp-glossary></main>`;
+	document.body.innerHTML = `<main><tp-listof selector="tp-biblio"></tp-listof><tp-listof selector="tp-glossary"></tp-listof><tp-biblio ref="zulu" title="AAA"><p>Last book</p></tp-biblio><tp-biblio ref="alpha" title="ZZZ"><p>First book</p></tp-biblio><tp-glossary ref="symbole-02" title="Zebra"><span slot="label">Zebra<tp-math value="z"></tp-math></span>Animal</tp-glossary><tp-glossary ref="symbole-17" title="apple">Fruit</tp-glossary></main>`;
 	await settle();
 	expect(
 		Array.from(
@@ -120,6 +120,14 @@ it("sorts bibliography and glossary terms alphabetically in description lists", 
 			(e) => e.textContent,
 		),
 	).toEqual(["apple", "Zebra"]);
+	expect(
+		document
+			.querySelector(".tp-listof-glossary dt tp-math")
+			?.getAttribute("value"),
+	).toBe("z");
+	expect(
+		document.querySelector('.tp-listof-glossary dd [slot="label"]'),
+	).toBeNull();
 	const entry = document.querySelector("tp-biblio[ref=zulu]");
 	entry?.setAttribute("ref", "aardvark");
 	await settle();
@@ -173,4 +181,101 @@ it("renders multiple labelled index cross-references and retains unresolved word
 	expect(text).toContain("Original A");
 	expect(text).toContain("Original B");
 	expect(text).toContain("Missing original");
+});
+
+it("lists numbered equations with their formulas and original anchors", async () => {
+	document.body.innerHTML = `<main lang="fr">
+		<tp-equanum id="eq-W1-1" ref="eq-W1-1" data-series="web" number="W1.1"><tp-math value="a=b"></tp-math></tp-equanum>
+		<tp-equanum id="eq-1-1" ref="eq-1-1" data-series="pdf" number="1.1" label="Vitesse de la lumière"><tp-math value="v=c/n"></tp-math></tp-equanum>
+		<tp-listof selector="tp-equanum[data-series]"></tp-listof>
+	</main>`;
+	await settle();
+	const links = [...document.querySelectorAll("tp-listof li a")];
+	expect(links.map((link) => link.textContent)).toEqual([
+		"Équation (W1.1)",
+		"1.1 Vitesse de la lumière",
+	]);
+	expect(links.map((link) => link.getAttribute("href"))).toEqual([
+		"#eq-W1-1",
+		"#eq-1-1",
+	]);
+	expect(
+		[...document.querySelectorAll("tp-listof tp-math")].map((math) =>
+			math.getAttribute("value"),
+		),
+	).toEqual(["a=b", "v=c/n"]);
+});
+
+it("links folded and open post-its by heading", async () => {
+	document.body.innerHTML = `<main>
+		<tp-post-it lite heading="History">First note</tp-post-it>
+		<tp-post-it heading="Context">Second note</tp-post-it>
+		<tp-listof selector="tp-post-it"></tp-listof>
+	</main>`;
+	await settle();
+	const links = [
+		...document.querySelectorAll<HTMLAnchorElement>("tp-listof li a"),
+	];
+	expect(links.map((link) => link.textContent)).toEqual(["History", "Context"]);
+	const notes = document.querySelectorAll("tp-post-it");
+	for (const [i, link] of links.entries()) {
+		expect(document.getElementById(link.hash.slice(1))).toBe(notes[i]);
+	}
+});
+
+it("opens a folded post-it before scrolling and keeps it open on repeated visits", async () => {
+	await import("../post-it/post-it.js");
+	const previous = window.location.href;
+	try {
+		document.body.innerHTML =
+			'<main><tp-post-it lite heading="History">Text</tp-post-it><tp-listof selector="tp-post-it"></tp-listof></main>';
+		await settle();
+		const note = document.querySelector("tp-post-it");
+		const link = document.querySelector<HTMLAnchorElement>("tp-listof a");
+		if (!note || !link) throw new Error("Missing post-it or list link");
+		const toggled = vi.fn();
+		note.addEventListener("tp-post-it-toggle", toggled);
+		const scroll = vi.fn(() => note.lite);
+		note.scrollIntoView = scroll;
+		link.click();
+		expect(scroll).toHaveReturnedWith(false);
+		expect(
+			note.querySelector("[data-post-it-content]")?.hasAttribute("hidden"),
+		).toBe(false);
+		link.click();
+		expect(note.lite).toBe(false);
+		expect(toggled).toHaveBeenCalledTimes(1);
+	} finally {
+		history.replaceState(null, "", previous);
+	}
+});
+
+it("opens the selected post-it before delegating navigation to the book reader", async () => {
+	await import("../post-it/post-it.js");
+	document.body.innerHTML = `<main class="tp-markup-multi-pages-host">
+		<tp-post-it lite heading="History">First</tp-post-it>
+		<tp-post-it lite heading="Context">Second</tp-post-it>
+		<tp-listof selector="tp-post-it"></tp-listof>
+	</main>`;
+	await settle();
+	const reader = document.querySelector("main");
+	const [first, second] = document.querySelectorAll("tp-post-it");
+	const link = document.querySelectorAll<HTMLAnchorElement>("tp-listof a")[1];
+	if (!reader || !first || !second || !link)
+		throw new Error("Missing reader content");
+	const navigateToFragment = vi.fn(() => second.lite);
+	Object.assign(reader, { navigateToFragment });
+	const scroll = vi.fn();
+	second.scrollIntoView = scroll;
+	link.click();
+	await new Promise(requestAnimationFrame);
+	expect(scroll).toHaveBeenCalledWith({ block: "start", behavior: "instant" });
+	expect(document.activeElement).toBe(
+		second.querySelector("[data-post-it-pin] button"),
+	);
+	expect(navigateToFragment).toHaveBeenCalledWith(`#${second.id}`);
+	expect(navigateToFragment).toHaveReturnedWith(false);
+	expect(first.lite).toBe(true);
+	link.click();
+	expect(second.lite).toBe(false);
 });

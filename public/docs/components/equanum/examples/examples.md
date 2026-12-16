@@ -2,7 +2,7 @@
 ::::: script { type="tp/markdown" }
 ```` example {label="Basic usage"}
 :::: div { data-tp-reference-scope }
-::: tp-equanum { ref="energy" number="2.1" }
+::: tp-equanum { ref="energy" label="Mass–energy equivalence" number="2.1" }
 ```latexmath
 E = mc^2
 ```
@@ -26,6 +26,7 @@ element1.append(document.createTextNode("\n  "));
 
 const element2 = document.createElement("tp-equanum");
 element2.setAttribute("ref", "energy");
+element2.setAttribute("label", "Mass–energy equivalence");
 element2.setAttribute("number", "2.1");
 element2.append(document.createTextNode("\n    "));
 

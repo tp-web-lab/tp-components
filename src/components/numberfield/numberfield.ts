@@ -53,6 +53,8 @@ export type TpNumberfieldLabelPosition = TpChoiceLabelPosition;
  * @attr {string} list = "" - ID of an external datalist supplying numeric suggestions or slider tick marks.
  * @attr {string} placeholder = "" - Hint shown by the empty number input; ignored in range mode.
  * @attr {boolean} range = false - Uses input type range instead of input type number.
+ * @attr {boolean} dots = false - Marks each selectable step on the slider track.
+ * @attr {boolean} lite = false - Shows a borderless slider with inline bounds and no type marker or value readout in range mode.
  * @attr {boolean} required = false - Requires a value in number mode; ignored by native range inputs.
  * @attr {boolean} readonly = false - Prevents editing; a readonly slider is disabled with a hidden submission mirror.
  * @attr {boolean} disabled = false - Disables editing, clearing and form submission.
@@ -131,6 +133,8 @@ export class TpNumberfield extends TpRenderable {
 			"list",
 			"placeholder",
 			"range",
+			"lite",
+			"dots",
 			"required",
 			"readonly",
 			"disabled",
@@ -222,6 +226,22 @@ export class TpNumberfield extends TpRenderable {
 	/** Switch between number input and slider. */
 	public set range(value: boolean) {
 		this.toggleAttribute("range", value);
+	}
+	/** Whether the slider marks discrete steps. */
+	public get dots(): boolean {
+		return this.hasAttribute("dots");
+	}
+	/** Toggle step markers without replacing the editor. */
+	public set dots(value: boolean) {
+		this.toggleAttribute("dots", value);
+	}
+	/** Whether the compact slider layout is requested. */
+	public get lite(): boolean {
+		return this.hasAttribute("lite");
+	}
+	/** Use inline bounds in range mode. */
+	public set lite(value: boolean) {
+		this.toggleAttribute("lite", value);
 	}
 	/** Whether number mode requires a value. */
 	public get required(): boolean {
@@ -330,7 +350,13 @@ export class TpNumberfield extends TpRenderable {
 		this.bounds.setAttribute("data-tp-numberfield-bounds", "");
 		this.bounds.setAttribute("aria-hidden", "true");
 		this.bounds.replaceChildren(this.minimum, this.maximum);
-		wrapper.append(this.field, this.clearButton, suffix, this.submission, this.bounds);
+		wrapper.append(
+			this.field,
+			this.clearButton,
+			suffix,
+			this.submission,
+			this.bounds,
+		);
 		if (this.copyCode) {
 			const copy = new TpCopyCode();
 			copy.setAttribute("data-tp-numberfield-copy", "");
@@ -377,6 +403,16 @@ export class TpNumberfield extends TpRenderable {
 			this.bounds.hidden = !this.range;
 			this.minimum.textContent = this.min || "0";
 			this.maximum.textContent = this.max || "100";
+			// A fractional interval count leaves the last mark short of max.
+			const intervals =
+				this.range && this.dots
+					? (Number(this.max || 100) - Number(this.min || 0)) /
+						Number(this.step)
+					: 0;
+			this.bounds.parentElement?.style.setProperty(
+				"--tp-numberfield-intervals",
+				Number.isFinite(intervals) && intervals > 0 ? String(intervals) : "",
+			);
 			this.clearButton.hidden = !this.clearable;
 			this.clearButton.disabled =
 				this.disabled || this.readOnly || (!this.range && this.value === "");

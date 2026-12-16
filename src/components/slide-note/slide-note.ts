@@ -18,6 +18,8 @@ import style from "./slide-note.css?inline";
  * The custom `<tp-slide-note>` element displays collapsible speaker notes for a presentation.
  *
  * @tagname tp-slide-note
+ * @accessibility Provides a collapsible transcript alongside speech controls.
+ * @accessibilityresponsibility Keep the visible notes equivalent to the spoken narration.
  * @cssprop [--tp-slide-note-anchor-bottom=0px (height limit), 4rem (bottom inset)] Distance from the bottom of the viewport to the top of the presentation menu or navigation, measured in pixels at runtime. Without a measurement, the CSS uses 0px to limit note height and 4rem to position a docked note.
  * @summary Displays collapsible speaker notes for a presentation.
  * @attr {boolean} open = false - Expands the notes panel; closing it does not stop narration.

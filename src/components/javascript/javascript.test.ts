@@ -75,11 +75,14 @@ describe("tp-javascript", () => {
 			input.blur();
 			return "49";
 		});
-		input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+		input.dispatchEvent(
+			new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+		);
 		await vi.waitFor(() => expect(el.getAttribute("aria-busy")).toBe("false"));
 		expect(document.activeElement).toBe(input);
 		field.value = "draft";
-		const press = (key: string) => input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+		const press = (key: string) =>
+			input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
 		press("ArrowUp");
 		expect(field.value).toBe("square(7)");
 		press("ArrowUp");
@@ -206,6 +209,7 @@ describe("tp-javascript", () => {
 			el.querySelector<HTMLElement>(".tp-interpreter-actions")?.hidden,
 		).toBe(true);
 		const editor = el.querySelector("tp-code-editor");
+		expect(editor?.hasAttribute("toolbar")).toBe(false);
 		el.mode = "lite";
 		expect(
 			el.querySelector<HTMLElement>(".tp-interpreter-toolbar")?.hidden,

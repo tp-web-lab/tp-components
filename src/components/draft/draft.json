@@ -2,7 +2,7 @@
   "tagname": "tp-draft",
   "classname": "TpDraft",
   "superclass": "TpRenderable",
-  "description": "Displays a transparent, scalable ink stamp.",
+  "description": "Displays a framed text stamp on a transparent background.",
   "examples": [
     {
       "label": "Example 1",

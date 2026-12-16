@@ -147,3 +147,34 @@ it.each([
 		doc.querySelector('tp-markdown > script[type="tp/markdown"]')?.textContent,
 	).toBe(source);
 });
+
+it("resolves indented list includes relative to the converter document", async () => {
+	const viewer = document.createElement("tp-markdown-viewer");
+	viewer.setAttribute("data-tp-source", "https://demo.test/docs/fr/intro.md");
+	const output = document.createElement("div");
+	const fetchFile = vi
+		.spyOn(globalThis, "fetch")
+		.mockResolvedValue(new Response("Bonjour"));
+	try {
+		const api = viewer as unknown as {
+			renderOutput(
+				source: string,
+				mode: string,
+				container: HTMLElement,
+			): Promise<void>;
+		};
+		await api.renderOutput(
+			"1.\n   ::include{./examples/one.md}",
+			"render",
+			output,
+		);
+		expect(String(fetchFile.mock.calls[0]?.[0])).toBe(
+			"https://demo.test/docs/fr/examples/one.md",
+		);
+		expect(output.querySelector("iframe")?.srcdoc).toMatch(
+			/<li>\s*(?:<p>)?Bonjour/,
+		);
+	} finally {
+		fetchFile.mockRestore();
+	}
+});

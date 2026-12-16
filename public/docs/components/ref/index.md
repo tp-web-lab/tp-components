@@ -253,6 +253,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-note>`](#/components/note/index.md) : Defines a hidden HTML note for reference tooltips and generated lists.
 - [`<tp-tooltip>`](#/components/tooltip/index.md) : Tooltip component.
 
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
+
 ### External
 
 <!--

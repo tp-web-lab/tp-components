@@ -59,6 +59,7 @@ const credits = {
   'runtime:tikzjax': ['TikZJax', 'https://tikzjax.com/', 'WebAssembly TeX engine, core dump and SVG conversion.'],
   '@cortex-js/compute-engine': ['CortexJS Compute Engine', 'https://mathlive.io/compute-engine/', 'Symbolic comparison of mathematical answers, loaded on demand.'],
   mathlive: ["MathLive", "https://mathlive.io/", "Visual LaTeX editing and mathematical keyboard, loaded on demand."],
+  'd3-geo': ['D3 Geo', 'https://d3js.org/d3-geo', 'Orthographic projection and spherical geometry for the world globe.'],
   'leaflet': ['Leaflet', 'https://leafletjs.com/', 'Interactive geographic maps.'],
   'runtime:openstreetmap': ['OpenStreetMap', 'https://www.openstreetmap.org/copyright', 'Map tiles and geographic data; attribution required.'],
   '@codemirror': ['CodeMirror', 'https://codemirror.net/', 'Code editing and language support.'],
@@ -215,6 +216,7 @@ function creditKey(specifier) {
 // MathJax is reached through the optional tp-markdown preview; the checker is
 // imported on demand and must not become a structural dependency of a field.
 const optionalRuntimeCredits = {
+  'tp-map': ['d3-geo'],
   'tp-table-editor': ['xlsx'],
   'tp-tikz': ['@tp/tp-latex', 'runtime:tikzjax'],
   'tp-mathfield': ['mathlive', 'runtime:mathjax'],

@@ -76,6 +76,8 @@ let sequence = 0;
  *
  * @summary Compares and edits two source documents side by side.
  * @tagname tp-diff-code-editor
+ * @accessibility Labels the left and right source editors separately and exposes comparison feedback through a status region.
+ * @accessibilityresponsibility Identify the revisions being compared and summarize important changes in text.
  * @cssprop [--tp-diff-code-editor-title-icon-size=1.5em] Size of the diff editor title icon.
  * @cssprop --tp-diff-code-editor-panel-height Minimum height of the comparison panel before it is measured.
  * @cssprop --tp-diff-code-editor-max-height Maximum height of the scrollable comparison view.

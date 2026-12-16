@@ -9,7 +9,11 @@ Personal annotations are saved per document in this browser's localStorage, with
 | <!-- button --> Logo (toolbar left, when present) | Open the associated website. |
 | <!-- button --> Home (toolbar left) | Return to the first page of the documentation from any chapter. |
 | <!-- button --> Menu (toolbar left) | Show or hide the table of contents used to choose a page. |
-| <!-- button --> Code (toolbar left) | Display the source of the current page; click again to return to the rendered document. |
+| :tp-icon:{name="folder-zip" size="2em"} Save as ZIP | Choose a filename and save the document sources and local resources in one archive. |
+| <!-- button --> Code (toolbar left) | Open or close the source editor without losing the draft. |
+| <!-- button --> Play (source drawer) | Render the draft in the current page. |
+| <!-- button --> Reset (source drawer) | Restore the original code and page. |
+| <!-- button --> Save as (source editor) | Save the current draft to a local file. |
 | <!-- button --> Source repository (toolbar left, when present) | Open the source repository. |
 | <!-- button --> Language (toolbar right, when available) | Switch to the selected translation of the documentation. |
 | <!-- button --> Color (toolbar right) | Choose the accent color used by the document controls and highlighted elements. |
