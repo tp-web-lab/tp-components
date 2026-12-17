@@ -120,3 +120,41 @@ it("does not accumulate WebKit fractional-zoom rounding", () => {
 	expect(position).toBe(29);
 	expect(assign).toHaveBeenCalledTimes(2);
 });
+
+it("keeps the source preview in place when earlier examples grow on Back", async () => {
+	vi.useFakeTimers();
+	vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+	const { host, main } = guide("examples");
+	const preview = document.createElement("div");
+	main.append(preview);
+	let offset = 950;
+	vi.spyOn(preview, "getBoundingClientRect").mockImplementation(
+		() => new DOMRect(0, offset - main.scrollTop, 300, 120),
+	);
+	Object.defineProperty(preview, "getClientRects", {
+		value: () => [preview.getBoundingClientRect()],
+	});
+	const navigation = new DocumentHistory(host, async () => {});
+	cleanups.push(() => navigation.disconnect());
+	main.scrollTop = 800;
+	const replace = vi.spyOn(history, "replaceState");
+	navigation.go(
+		"base.adoc#paragraphs",
+		"base.adoc",
+		"#/base.adoc#paragraphs",
+		preview,
+	);
+	const previous = replace.mock.calls[0]?.[0];
+	main.scrollTop = 0;
+	offset += 250;
+	history.replaceState(previous, "", "#/base.adoc");
+	window.dispatchEvent(new PopStateEvent("popstate"));
+	await vi.advanceTimersByTimeAsync(30);
+	expect(preview.getBoundingClientRect().top).toBe(150);
+	offset += 110;
+	main.prepend(document.createElement("p"));
+	main.firstElementChild?.remove();
+	main.setAttribute("data-loaded", "true");
+	await vi.advanceTimersByTimeAsync(30);
+	expect(main.scrollTop).toBe(1160);
+});

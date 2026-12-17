@@ -217,8 +217,8 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		return this.navigationHistory;
 	}
 	/** Navigates to a fragment in the current document while recording the preceding reading position. */
-	public navigateToFragment(fragment: string): void {
-		this.goToCurrentFragment(fragment);
+	public navigateToFragment(fragment: string, origin?: HTMLElement): void {
+		this.goToCurrentFragment(fragment, origin);
 	}
 	public static get observedAttributes(): string[] {
 		return [
@@ -1165,7 +1165,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		);
 	}
 
-	private goToCurrentFragment(fragment: string): void {
+	private goToCurrentFragment(fragment: string, origin?: HTMLElement): void {
 		const current = this.currentHref || this.coverHref;
 		const { href } = this.splitHrefFragment(current);
 		const resolved = `${href}${fragment}`;
@@ -1175,6 +1175,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			this.hasParentDocument
 				? undefined
 				: `#/${this.stripRepository(href)}${fragment}`,
+			origin,
 		);
 	}
 

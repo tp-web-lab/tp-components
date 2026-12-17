@@ -3,6 +3,8 @@
  * @summary Routing of preview links to local and containing documents.
  */
 
+import { navigateDocumentAnchor } from "./document-history.js";
+
 /** Resolve fragment links in a preview, then in the containing documentation. */
 export function connectIframeLinks(
 	host: HTMLElement,
@@ -38,7 +40,18 @@ export function connectIframeLinks(
 			frameDocument.getElementById(id) ?? host.ownerDocument.getElementById(id);
 		if (!target) return;
 		event.preventDefault();
-		target.scrollIntoView({ block: "start" });
+		const reader = host.closest<
+			HTMLElement & {
+				navigateToFragment?: (fragment: string, origin: HTMLElement) => void;
+			}
+		>(".tp-markdown-multi-pages-host, .tp-markup-multi-pages-host");
+		if (target.ownerDocument === frameDocument) {
+			// A local bookmark has no fragment in the parent document.
+			reader?.navigateToFragment?.("", host);
+			target.scrollIntoView({ block: "start" });
+		} else if (reader?.navigateToFragment && reader.contains(target)) {
+			reader.navigateToFragment(href, host);
+		} else navigateDocumentAnchor(target, href);
 	};
 	frameDocument.addEventListener("click", handleClick);
 	return () => frameDocument.removeEventListener("click", handleClick);

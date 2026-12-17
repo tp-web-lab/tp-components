@@ -15,6 +15,7 @@ interface SavedElement {
 	attributes?: Record<string, string | null>;
 }
 interface Snapshot {
+	origin?: { path: number[]; tag: string; top: number };
 	elements: SavedElement[];
 	ancestors: SavedElement[];
 	x: number;
@@ -34,7 +35,7 @@ function pathTo(root: Element, node: Element): number[] {
 	}
 	return path;
 }
-function snapshot(root: HTMLElement): Snapshot {
+function snapshot(root: HTMLElement, origin?: HTMLElement): Snapshot {
 	const elements: SavedElement[] = [];
 	for (const node of [root, ...root.querySelectorAll<HTMLElement>("*")]) {
 		const attributes: Record<string, string | null> = {};
@@ -67,7 +68,20 @@ function snapshot(root: HTMLElement): Snapshot {
 			left: node.scrollLeft,
 			top: node.scrollTop,
 		});
-	return { elements, ancestors, x: window.scrollX, y: window.scrollY };
+	return {
+		elements,
+		ancestors,
+		x: window.scrollX,
+		y: window.scrollY,
+		origin:
+			origin && root.contains(origin)
+				? {
+						path: pathTo(root, origin),
+						tag: origin.localName,
+						top: origin.getBoundingClientRect().top,
+					}
+				: undefined,
+	};
 }
 function restore(root: HTMLElement, saved: Snapshot): () => void {
 	let stopped = false,
@@ -95,6 +109,22 @@ function restore(root: HTMLElement, saved: Snapshot): () => void {
 			}
 		}
 		window.scrollTo(saved.x, saved.y);
+		// Lazy previews above the link can change height after the jump.
+		// Keep the originating example at its previous viewport offset.
+		if (saved.origin) {
+			let origin: Element | undefined = root;
+			for (const index of saved.origin.path) origin = origin?.children[index];
+			const pane = origin?.closest("main");
+			if (
+				origin?.localName === saved.origin.tag &&
+				pane &&
+				root.contains(pane) &&
+				origin.getClientRects().length
+			) {
+				const delta = origin.getBoundingClientRect().top - saved.origin.top;
+				if (Math.abs(delta) >= 0.5) pane.scrollTop += delta;
+			}
+		}
 	};
 	const schedule = () => {
 		if (!frame && !stopped) frame = window.setTimeout(apply, 0);
@@ -164,19 +194,24 @@ export class DocumentHistory {
 		history.replaceState(this.state(this.current), "");
 	};
 	/** Saves the current reading position and navigates to the requested document route. */
-	public go(href: string, initialHref: string, url?: string): void {
+	public go(
+		href: string,
+		initialHref: string,
+		url?: string,
+		origin?: HTMLElement,
+	): void {
 		this.stopRestore?.();
 		const old = this.entries.get(this.current);
-		if (old) old.snapshot = snapshot(this.root);
+		if (old) old.snapshot = snapshot(this.root, origin);
 		else {
 			this.entries.set(this.current, {
 				href: initialHref,
-				snapshot: snapshot(this.root),
+				snapshot: snapshot(this.root, origin),
 			});
 			history.replaceState(this.state(this.current), "");
 		}
 		history.replaceState(this.state(this.current), "");
-		if (old?.href === href) {
+		if (!origin && old?.href === href) {
 			void this.navigate(href);
 			return;
 		}

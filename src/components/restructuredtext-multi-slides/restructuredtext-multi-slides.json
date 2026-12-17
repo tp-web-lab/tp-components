@@ -169,7 +169,7 @@
       "description": "Opens generated component help."
     },
     {
-      "name": "navigateToFragment(fragment: string): void",
+      "name": "navigateToFragment(fragment: string, origin?: HTMLElement): void",
       "inherited": true,
       "description": "Navigates to a fragment in the current document while recording the preceding reading position."
     },

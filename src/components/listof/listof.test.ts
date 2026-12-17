@@ -31,6 +31,17 @@ it("lists matching labelled elements in document order and preserves their ancho
 		).not.toBeNull();
 });
 
+it("uses heading text when an example has no explicit label", async () => {
+	document.body.innerHTML = `<main><h3 class="example" id="inline">Inline <em>elements</em></h3><h3 class="example" label="Short">Long title</h3><tp-listof selector=".example"></tp-listof></main>`;
+	await settle();
+	const links = Array.from(document.querySelectorAll("tp-listof a"));
+	expect(links.map((link) => link.textContent)).toEqual([
+		"Inline elements",
+		"Short",
+	]);
+	expect(links[0]?.getAttribute("href")).toBe("#inline");
+});
+
 it("renders full hidden definitions and updates copies after edits", async () => {
 	document.body.innerHTML = `<div data-tp-reference-scope><tp-listof selector="tp-note, tp-biblio, tp-glossary"></tp-listof><tp-note ref="n"><p id="unique">A <strong>note</strong></p></tp-note><tp-biblio ref="b">Book</tp-biblio><tp-glossary ref="g" title="Term">Definition</tp-glossary></div>`;
 	await settle();

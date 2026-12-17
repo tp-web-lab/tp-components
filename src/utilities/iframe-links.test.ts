@@ -29,3 +29,37 @@ it("resolves local and parent anchors without navigating the iframe", () => {
 	host.remove();
 	target.remove();
 });
+
+it("routes cross-references through the containing reader's history", () => {
+	const reader = Object.assign(document.createElement("div"), {
+		navigateToFragment: vi.fn(),
+	});
+	reader.className = "tp-markup-multi-pages-host";
+	reader.innerHTML =
+		'<h2 id="section-titles">Sections</h2><tp-asciidoc-viewer></tp-asciidoc-viewer>';
+	document.body.append(reader);
+	const frame = document.implementation.createHTMLDocument();
+	frame.body.innerHTML = '<a href="#section-titles">sections</a>';
+	const stop = connectIframeLinks(
+		reader.querySelector("tp-asciidoc-viewer") ?? reader,
+		frame,
+	);
+	try {
+		frame.querySelector("a")?.click();
+		const origin = reader.querySelector("tp-asciidoc-viewer");
+		expect(reader.navigateToFragment).toHaveBeenCalledWith(
+			"#section-titles",
+			origin,
+		);
+		const local = frame.createElement("span");
+		local.id = "section-titles";
+		local.scrollIntoView = vi.fn();
+		frame.body.append(local);
+		frame.querySelector("a")?.click();
+		expect(reader.navigateToFragment).toHaveBeenLastCalledWith("", origin);
+		expect(local.scrollIntoView).toHaveBeenCalledOnce();
+	} finally {
+		stop();
+		reader.remove();
+	}
+});

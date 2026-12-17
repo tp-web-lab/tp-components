@@ -69,7 +69,10 @@ export function listEntryLabel(element: Element, list: Element): string {
 			return `${/^fr(?:-|$)/i.test(language) ? "Équation" : "Equation"} (${number})`;
 		}
 	}
-	return referenceLabel(element);
+	const label = referenceLabel(element);
+	if (!label && element.matches("h1, h2, h3, h4, h5, h6"))
+		return element.textContent?.trim().replace(/\s+/g, " ") ?? "";
+	return label;
 }
 
 /** Finds matching authored elements belonging to this reference scope. */
