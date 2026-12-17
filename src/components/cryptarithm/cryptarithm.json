@@ -177,6 +177,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-cryptarithm></tp-cryptarithm>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the description list directly inside the **`<tp-cryptarithm>`** element.\n\n  ```html\n  <tp-cryptarithm>\n    <dl>\n      <dt>Equation</dt><dd>SEND + MORE = MONEY</dd>\n      <dt>Solution</dt><dd>9567 + 1085 = 10652</dd>\n    </dl>\n  </tp-cryptarithm>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/cryptarithm/cryptarithm.js\";\n\n  const component = document.createElement(\"tp-cryptarithm\");\n  component.setAttribute(\"equation\", \"SEND + MORE = MONEY\");\n  component.setAttribute(\"solution\", \"9567 + 1085 = 10652\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Cryptarithm",
     "introduction": "The custom `<tp-cryptarithm>` element displays an interactive cryptarithm puzzle.",

@@ -72,6 +72,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-divider></tp-divider>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/divider/divider.js\";\n\n  const component = document.createElement(\"tp-divider\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Divider",
     "introduction": "The custom `<tp-divider>` element provides a visual separator.",

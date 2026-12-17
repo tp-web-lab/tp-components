@@ -110,6 +110,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-tooltip></tp-tooltip>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-tooltip>`** element.\n\n  ```html\n  <tp-button id=\"intro-tooltip-trigger\">Hover or focus for help</tp-button>\n  <tp-tooltip anchor=\"#intro-tooltip-trigger\">This help also appears when the trigger receives keyboard focus.</tp-tooltip>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/tooltip/tooltip.js\";\n\n  const button = document.createElement(\"button\");\n  button.setAttribute(\"id\", \"intro-tooltip-trigger\");\n  button.textContent = \"Options\";\n  const component = document.createElement(\"tp-tooltip\");\n  component.setAttribute(\"anchor\", \"#intro-tooltip-trigger\");\n  component.textContent = \"This help also appears when the trigger receives keyboard focus.\";\n  document.body.append(button, component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Tooltip",
     "introduction": "The custom `<tp-tooltip>` element displays anchored tooltip content.",

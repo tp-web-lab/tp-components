@@ -258,6 +258,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-scheme-viewer></tp-scheme-viewer>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-scheme-viewer>\n    <script type=\"tp/scheme\">\n      (define (square x) (* x x))\n    </script>\n  </tp-scheme-viewer>\n  ```\n\n  The component also accepts `tp/scheme-viewer` and `tp/tp-scheme-viewer`.\n\nexternal file\n: ```html\n  <tp-scheme-viewer src=\"/docs/components/_shared/intro-projects/scheme.json\"></tp-scheme-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/scheme-viewer/scheme-viewer.js\";\n\n  const component = document.createElement(\"tp-scheme-viewer\");\n  component.setAttribute(\"src\", \"/docs/components/_shared/intro-projects/scheme.json\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Scheme Viewer",
     "introduction": "The custom `<tp-scheme-viewer>` element displays and runs one Scheme example in a compact interface.",

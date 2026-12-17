@@ -66,6 +66,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-stack></tp-stack>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-stack>`** element.\n\n  ```html\n  <tp-stack>\n    <tp-box>Step 1: Write a draft.</tp-box>\n    <tp-box>Step 2: Review the content.</tp-box>\n    <tp-box>Step 3: Publish the document.</tp-box>\n  </tp-stack>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/stack/stack.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-stack\");\n  const box = document.createElement(\"tp-box\");\n  box.textContent = \"Step 1: Write a draft.\";\n  component.append(box);\n  const box2 = document.createElement(\"tp-box\");\n  box2.textContent = \"Step 2: Review the content.\";\n  component.append(box2);\n  const box3 = document.createElement(\"tp-box\");\n  box3.textContent = \"Step 3: Publish the document.\";\n  component.append(box3);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Stack",
     "introduction": "The custom `<tp-stack>` element arranges content vertically with consistent spacing.",

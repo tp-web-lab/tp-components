@@ -181,7 +181,7 @@ test("reader interactions are loaded from the dedicated help file and refreshed 
 		);
 		await writeFile(
 			join(docs, "index.md"),
-			"# Example\n\nThe custom `<tp-example>` element displays a notice.\n\n## Usage\n\n### Importing\nImport the module.",
+			"# Example\n\nThe custom `<tp-example>` element displays a notice.\n\n## Usage\n\n### Initial content\n\nUse child HTML.\n\n### Importing\nImport the module.",
 		);
 		const help =
 			"### User interactions\n\n#### Mouse interactions\n\nClose the notice.\n\n#### Keyboard interactions\n\nCtrl+Alt+? chooses a parent.";
@@ -189,6 +189,7 @@ test("reader interactions are loaded from the dedicated help file and refreshed 
 		await generateComponentApiFiles(root, "src/components");
 		let api = JSON.parse(await readFile(join(dir, "example.json"), "utf8"));
 		assert.equal(api.userHelp.displayName, "Example");
+		assert.equal(api.initialContent, "Use child HTML.");
 		assert.equal(
 			api.userHelp.interactions,
 			help.split("### User interactions\n\n")[1],

@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. To highlight a fragment of HTML, simply wrap it in the **`<tp-callout>`** element.
+internal HTML
+: To highlight a fragment of HTML, simply wrap it in the **`<tp-callout>`** element.
 
   ```html
   <tp-callout>
     <p>Here is a paragraph enclosed within the <code>tp-callout</code> element.</p>
   </tp-callout>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

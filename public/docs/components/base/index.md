@@ -29,12 +29,15 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-base>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-base>`** element.
 
   ```html
   <tp-base>This element provides the common tp-components foundation.</tp-base>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

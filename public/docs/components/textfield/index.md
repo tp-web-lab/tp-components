@@ -31,6 +31,9 @@ value attribute
   <tp-textfield value="Ada"></tp-textfield>
   ```
 
+internal HTML
+: This component does not use child HTML for its initial content.
+
 internal script
 : This component does not read its initial content from an internal script.
 

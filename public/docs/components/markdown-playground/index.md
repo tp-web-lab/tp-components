@@ -29,6 +29,9 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-markdown-playground>

@@ -148,6 +148,7 @@
       "summary": "HTML sanitization."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-include></tp-include>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/include` or `tp/tp-include` containing HTML.\n\nexternal file\n: ```html\n  <tp-include src=\"/docs/components/include/examples/welcome.html\"></tp-include>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/include/include.js\";\n\n  const component = document.createElement(\"tp-include\");\n  component.setAttribute(\"src\", \"/docs/components/include/examples/welcome.html\");\n  component.setAttribute(\"loading\", \"Loading the shared notice…\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Include",
     "introduction": "The custom `<tp-include>` element loads remote markup content and displays it as HTML.",

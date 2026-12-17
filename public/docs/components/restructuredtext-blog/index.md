@@ -94,6 +94,9 @@ no content
 value attribute
 : Set `value` to the markup index. Escape markup characters in HTML attribute values.
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : Place the index in a `<script type="tp/restructuredtext">` child, as in the introduction.
 

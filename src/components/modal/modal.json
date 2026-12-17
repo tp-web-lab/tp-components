@@ -124,6 +124,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-modal></tp-modal>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-modal>`** element.\n\n  ```html\n  <tp-modal open aria-label=\"Workshop details\">\n    <p>Meet in room 2 at 9 a.m.</p>\n  </tp-modal>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/modal/modal.js\";\n  import \"/components/button/button.js\";\n\n  const component = document.createElement(\"tp-modal\");\n  component.setAttribute(\"backdrop\", \"\");\n  component.setAttribute(\"outside-click\", \"\");\n  component.setAttribute(\"aria-label\", \"Example modal\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"This panel contains additional information.\";\n  component.append(p);\n  const button = document.createElement(\"tp-button\");\n  button.textContent = \"Close\";\n  button.addEventListener(\"click\", () => component.hide());\n  component.append(button);\n  document.body.append(component);\n  component.show();\n  ```\n:::::",
   "userHelp": {
     "displayName": "Modal",
     "introduction": "The custom `<tp-modal>` element displays modal content above the page.",

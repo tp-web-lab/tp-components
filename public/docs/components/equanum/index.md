@@ -34,14 +34,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-equanum>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-equanum>`** element.
 
   ```html
   <tp-equanum ref="energy" label="Mass–energy equivalence" number="2.1">
     <tp-math displaystyle value="E = mc^2"></tp-math>
   </tp-equanum>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

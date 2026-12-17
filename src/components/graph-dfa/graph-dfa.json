@@ -334,6 +334,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-graph-dfa></tp-graph-dfa>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-dfa>\n    <script type=\"tp/graph\">\n      {\"version\":1,\"nodes\":[],\"edges\":[]}\n    </script>\n  </tp-graph-dfa>\n  ```\n\n  The component also accepts `tp/graph-dfa` and `tp/tp-graph-dfa`.\n\nexternal file\n: ```html\n  <tp-graph-dfa src=\"/docs/components/graph-dfa/examples/starts-with-ab.json\"></tp-graph-dfa>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-dfa/graph-dfa.js\";\n\n  const component = document.createElement(\"tp-graph-dfa\");\n  component.setAttribute(\"id\", \"dfa-starts-with-ab\");\n  component.setAttribute(\"grid\", \"\");\n  component.setAttribute(\"grid-size\", \"20\");\n  component.setAttribute(\"src\", \"/docs/components/graph-dfa/examples/starts-with-ab.json\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Deterministic finite automaton",
     "introduction": "The custom `<tp-graph-dfa>` element edits and simulates deterministic finite automata.",

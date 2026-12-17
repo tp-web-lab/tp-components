@@ -39,8 +39,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-button-group>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-button-group>`** element.
 
   ```html
   <tp-button-group aria-label="Component guides">
@@ -48,6 +48,9 @@ internal script
     <tp-button href="/#/components/menu/index.md">Menus</tp-button>
   </tp-button-group>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

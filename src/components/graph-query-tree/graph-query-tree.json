@@ -312,6 +312,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-graph-query-tree></tp-graph-query-tree>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-query-tree>\n    <script type=\"tp/graph\">\n      {\"version\":1,\"nodes\":[],\"edges\":[]}\n    </script>\n  </tp-graph-query-tree>\n  ```\n\n  The component also accepts `tp/graph-query-tree` and `tp/tp-graph-query-tree`.\n\nexternal file\n: ```html\n  <tp-graph-query-tree src=\"/docs/components/graph-query-tree/examples/employees-departments.json\"></tp-graph-query-tree>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-query-tree/graph-query-tree.js\";\n\n  const component = document.createElement(\"tp-graph-query-tree\");\n  component.setAttribute(\"grid\", \"\");\n  component.setAttribute(\"grid-size\", \"20\");\n  component.setAttribute(\"message\", \"Select an operator to edit its relational expression.\");\n  component.setAttribute(\"src\", \"/docs/components/graph-query-tree/examples/employees-departments.json\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Relational query trees",
     "introduction": "The custom `<tp-graph-query-tree>` element edits relational algebra trees and generates equivalent SQL.",

@@ -3,12 +3,28 @@
  * @summary ProseMirror-based rich text editor component.
  */
 
-import { reportToolLoaded } from "@tp/tp-utilities";
+import { reportToolLoaded, tpPackageCdn } from "@tp/tp-utilities";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { htmlToMarkup } from "../../utilities/markup-conversion.js";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
+import {
+	applyPageStyles,
+	isPage,
+	type PageSource,
+	ProsePage,
+	pageLabels,
+} from "./prose-page.js";
+import type {
+	StandaloneComponent,
+	StandaloneDependency,
+	StandaloneReport,
+} from "./prose-standalone.js";
 // tp-docgen:dependencies:start
+/**
+ * @tp-dependency tp-accordion
+ * @summary Collapsible multi-panels element.
+ */
 /**
  * @tp-dependency tp-asciidoc
  * @summary Semantic AsciiDoc rendering component.
@@ -40,6 +56,10 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @tp-dependency tp-component-editor
  * @summary Configure an example using its component manifest and an isolated live preview.
+ */
+/**
+ * @tp-dependency tp-dialog
+ * @summary Displays a confirm/cancel dialog.
  */
 /**
  * @tp-dependency tp-drawer
@@ -74,8 +94,20 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
  * @summary Markdown rendering component.
  */
 /**
+ * @tp-dependency tp-math
+ * @summary Displays mathematical expressions as inline formulas or separate equations.
+ */
+/**
+ * @tp-dependency tp-mathfield
+ * @summary Mathematical expression field with live LaTeX or AsciiMath rendering.
+ */
+/**
  * @tp-dependency tp-menu
  * @summary Accessible menu component.
+ */
+/**
+ * @tp-dependency tp-radio-list
+ * @summary Transforms a list into a group of radio buttons.
  */
 /**
  * @tp-dependency tp-restructuredtext
@@ -84,6 +116,10 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
 /**
  * @tp-dependency tp-symbol-picker
  * @summary HTML named-character symbol picker.
+ */
+/**
+ * @tp-dependency tp-textfield
+ * @summary Single-line and automatically growing multiline text field.
  */
 /**
  * @tp-dependency tp-theme
@@ -165,11 +201,18 @@ import {
 	tableNodes,
 	updateColumnsOnResize,
 } from "prosemirror-tables";
-import { EditorView, type NodeView } from "prosemirror-view";
+import {
+	Decoration,
+	DecorationSet,
+	EditorView,
+	type NodeView,
+} from "prosemirror-view";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../checkbox-list/checkbox-list.js";
 import { renderAsciidocInto } from "../asciidoc/asciidoc.js";
 import "../button/button.js";
+import "../accordion/accordion.js";
+import "../dialog/dialog.js";
 import "../code-editor/code-editor.js";
 import "../color/color.js";
 import type { TpComponentEditor } from "../component-editor/component-editor.js";
@@ -184,7 +227,11 @@ import "../icon/icon.js";
 import "../icon-button/icon-button.js";
 import type { TpIconPicker } from "../icon-picker/icon-picker.js";
 import "../icon-picker/icon-picker.js";
+import "../mathfield/mathfield.js";
+import "../math/math.js";
 import "../menu/menu.js";
+import "../radio-list/radio-list.js";
+import "../textfield/textfield.js";
 import "../symbol-picker/symbol-picker.js";
 import { renderRestructuredTextInto } from "../restructuredtext/restructuredtext.js";
 import "../theme/theme.js";
@@ -192,21 +239,22 @@ import "../toolbar/toolbar.js";
 import { getLanguageFromFilename } from "../../utilities/code.js";
 import {
 	collectTpComponentTags,
+	getTpComponentModuleUrl,
 	importTpComponentsIn,
+	isCustomElementName,
 } from "../../utilities/component-imports.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
-import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
+import {
+	getComponentSourceBaseUrl,
+	resolveComponentSourceUrl,
+} from "../../utilities/source-url.js";
 import {
 	renderMarkdownInto,
 	renderMarkdownRuntimeIn,
 } from "../markdown/markdown.js";
 import style from "./prose-editor.css?inline";
 
-const nodesWithLists = addListNodes(
-	basicSchema.spec.nodes,
-	"paragraph block*",
-	"block",
-);
+const nodesWithLists = addListNodes(basicSchema.spec.nodes, "block+", "block");
 
 const inlineIconCaretAnchor = "\u200B";
 
@@ -607,6 +655,7 @@ function createMediaFigure(media: HTMLElement, caption: unknown): HTMLElement {
 
 const imageNodeSpec: NodeSpec = {
 	attrs: {
+		inFigure: { default: false },
 		alt: { default: null },
 		height: { default: null },
 		src: {},
@@ -619,31 +668,6 @@ const imageNodeSpec: NodeSpec = {
 	draggable: true,
 	parseDOM: [
 		{
-			tag: "figure",
-			getAttrs(dom: HTMLElement | string): false | Record<string, unknown> {
-				if (!(dom instanceof HTMLElement)) {
-					return false;
-				}
-
-				const image = dom.querySelector("img[src]");
-
-				if (!(image instanceof HTMLElement)) {
-					return false;
-				}
-
-				const caption =
-					dom.querySelector("figcaption")?.textContent?.trim() ?? "";
-
-				return {
-					alt: caption || image.getAttribute("alt"),
-					height: getMediaDimension(image, "height"),
-					src: image.getAttribute("src"),
-					title: image.getAttribute("title"),
-					width: getMediaDimension(image, "width"),
-				};
-			},
-		},
-		{
 			tag: "img[src]",
 			getAttrs(dom: HTMLElement | string): false | Record<string, unknown> {
 				if (!(dom instanceof HTMLElement)) {
@@ -651,6 +675,7 @@ const imageNodeSpec: NodeSpec = {
 				}
 
 				return {
+					inFigure: dom.parentElement?.localName === "figure",
 					alt: dom.getAttribute("alt"),
 					height: getMediaDimension(dom, "height"),
 					src: dom.getAttribute("src"),
@@ -678,12 +703,15 @@ const imageNodeSpec: NodeSpec = {
 			image.setAttribute(name, value);
 		}
 
-		return createMediaFigure(image, node.attrs.alt);
+		return node.attrs.inFigure
+			? image
+			: createMediaFigure(image, node.attrs.alt);
 	},
 };
 
 const videoNodeSpec: NodeSpec = {
 	attrs: {
+		inFigure: { default: false },
 		autoplay: { default: false },
 		controls: { default: true },
 		height: { default: null },
@@ -699,37 +727,6 @@ const videoNodeSpec: NodeSpec = {
 	draggable: true,
 	parseDOM: [
 		{
-			tag: "figure",
-			getAttrs(dom: HTMLElement | string): false | Record<string, unknown> {
-				if (!(dom instanceof HTMLElement)) {
-					return false;
-				}
-
-				const video = dom.querySelector("video");
-
-				if (!(video instanceof HTMLElement)) {
-					return false;
-				}
-
-				const src = getMediaSource(video);
-
-				if (src.trim() === "") {
-					return false;
-				}
-
-				return {
-					autoplay: video.hasAttribute("autoplay"),
-					caption: dom.querySelector("figcaption")?.textContent?.trim() ?? null,
-					controls: video.hasAttribute("controls"),
-					height: getMediaDimension(video, "height"),
-					poster: video.getAttribute("poster"),
-					src,
-					title: video.getAttribute("title"),
-					width: getMediaDimension(video, "width"),
-				};
-			},
-		},
-		{
 			tag: "video",
 			getAttrs(dom: HTMLElement | string): false | Record<string, unknown> {
 				if (!(dom instanceof HTMLElement)) {
@@ -743,6 +740,7 @@ const videoNodeSpec: NodeSpec = {
 				}
 
 				return {
+					inFigure: dom.parentElement?.localName === "figure",
 					autoplay: dom.hasAttribute("autoplay"),
 					caption: null,
 					controls: dom.hasAttribute("controls"),
@@ -781,12 +779,15 @@ const videoNodeSpec: NodeSpec = {
 			video.setAttribute(name, value);
 		}
 
-		return createMediaFigure(video, node.attrs.caption);
+		return node.attrs.inFigure
+			? video
+			: createMediaFigure(video, node.attrs.caption);
 	},
 };
 
 const audioNodeSpec: NodeSpec = {
 	attrs: {
+		inFigure: { default: false },
 		autoplay: { default: false },
 		caption: { default: null },
 		controls: { default: true },
@@ -798,34 +799,6 @@ const audioNodeSpec: NodeSpec = {
 	selectable: true,
 	draggable: true,
 	parseDOM: [
-		{
-			tag: "figure",
-			getAttrs(dom: HTMLElement | string): false | Record<string, unknown> {
-				if (!(dom instanceof HTMLElement)) {
-					return false;
-				}
-
-				const audio = dom.querySelector("audio");
-
-				if (!(audio instanceof HTMLElement)) {
-					return false;
-				}
-
-				const src = getMediaSource(audio);
-
-				if (src.trim() === "") {
-					return false;
-				}
-
-				return {
-					autoplay: audio.hasAttribute("autoplay"),
-					caption: dom.querySelector("figcaption")?.textContent?.trim() ?? null,
-					controls: audio.hasAttribute("controls"),
-					src,
-					title: audio.getAttribute("title"),
-				};
-			},
-		},
 		{
 			tag: "audio",
 			getAttrs(dom: HTMLElement | string): false | Record<string, unknown> {
@@ -840,6 +813,7 @@ const audioNodeSpec: NodeSpec = {
 				}
 
 				return {
+					inFigure: dom.parentElement?.localName === "figure",
 					autoplay: dom.hasAttribute("autoplay"),
 					caption: null,
 					controls: dom.hasAttribute("controls"),
@@ -869,7 +843,7 @@ const audioNodeSpec: NodeSpec = {
 			audio.setAttribute(name, value);
 		}
 
-		if (node.attrs.controls === true) {
+		if (!node.attrs.inFigure && node.attrs.controls === true) {
 			return createMediaFigure(audio, node.attrs.caption);
 		}
 
@@ -884,6 +858,17 @@ function elementAttributes(element: HTMLElement) {
 	);
 }
 
+// Markup renderers wrap inline labels in paragraphs. Keep their marks and icons
+// inside the text block instead of letting the schema split them into siblings.
+function inlineContent(element: HTMLElement): HTMLElement {
+	const paragraphs = element.querySelectorAll(":scope > p");
+	for (const [index, paragraph] of paragraphs.entries()) {
+		if (index > 0) paragraph.before(document.createElement("br"));
+		paragraph.replaceWith(...paragraph.childNodes);
+	}
+	return element;
+}
+
 function editableElement(tags: string[], content: string): NodeSpec {
 	return {
 		group: "block",
@@ -891,30 +876,57 @@ function editableElement(tags: string[], content: string): NodeSpec {
 		defining: true,
 		attrs: { tag: {}, attributes: {} },
 		parseDOM: tags.map((tag) => ({
-			tag,
+			tag: tag === "div" ? "div[dir], div[class], div[id]" : tag,
+			priority: tag === "div" ? 20 : 50,
+			contentElement: content === "inline*" ? inlineContent : undefined,
 			getAttrs: (element) => ({ tag, attributes: elementAttributes(element) }),
 		})),
 		toDOM: (node) => [node.attrs.tag, node.attrs.attributes, 0],
 	};
 }
 
-const cardDeck: NodeSpec = {
-	group: "block",
-	content: "card_face+",
-	isolating: true,
-	attrs: { attributes: {} },
-	parseDOM: [
-		{
-			tag: "tp-flip-card",
-			contentElement: "ol",
-			getAttrs: (element) =>
-				element.querySelector(":scope > ol > li")
-					? { attributes: elementAttributes(element) }
-					: false,
-		},
-	],
-	toDOM: (node) => ["tp-flip-card", node.attrs.attributes, ["ol", 0]],
-};
+function authoredTag(node: ProseMirrorNode): string | undefined {
+	if (node.attrs.tag) return node.attrs.tag;
+	if (["custom_element", "custom_inline", "tp_icon"].includes(node.type.name))
+		return /^<([^\s/>]+)/.exec(node.attrs.html)?.[1];
+	return undefined;
+}
+
+// Keep visual guides out of the document, clipboard and undo history.
+function structureGuides() {
+	let previous: ProseMirrorNode | undefined;
+	let guides = DecorationSet.empty;
+	return ({ doc }: EditorState) => {
+		if (doc === previous) return guides;
+		const blocks: Decoration[] = [];
+		doc.descendants((node, pos) => {
+			if (
+				["custom_element", "custom_inline", "tp_icon"].includes(node.type.name)
+			) {
+				// Read the authored tag, not the editor wrapper or the live component DOM.
+				const tag = authoredTag(node);
+				if (tag)
+					blocks.push(
+						Decoration.node(pos, pos + node.nodeSize, {
+							"data-tp-prose-block": "",
+							"data-tp-prose-tag": tag,
+						}),
+					);
+				return false;
+			}
+			if (!node.isBlock || node.isAtom || node.type.spec.code) return false;
+			const attrs: Record<string, string> = { "data-tp-prose-block": "" };
+			const output = node.type.spec.toDOM?.(node);
+			if (Array.isArray(output)) attrs["data-tp-prose-tag"] = output[0];
+			if (node.type.name === "layout") attrs["data-tp-prose-layout"] = "";
+			blocks.push(Decoration.node(pos, pos + node.nodeSize, attrs));
+			return true;
+		});
+		previous = doc;
+		guides = DecorationSet.create(doc, blocks);
+		return guides;
+	};
+}
 
 function layoutView(node: ProseMirrorNode): NodeView {
 	const dom = document.createElement(node.attrs.tag);
@@ -961,45 +973,6 @@ function editableButton(node: ProseMirrorNode): NodeView {
 	return { dom, contentDOM: dom };
 }
 
-function readonlyDeck(node: ProseMirrorNode): NodeView {
-	const dom = document.createElement("tp-flip-card");
-	for (const [key, value] of Object.entries(node.attrs.attributes))
-		dom.setAttribute(key, String(value));
-	const contentDOM = document.createElement("ol");
-	contentDOM.className = "tp-flip-card-inner";
-	dom.append(contentDOM);
-	return {
-		dom,
-		contentDOM,
-		stopEvent: (event) =>
-			event.target instanceof Node && !contentDOM.contains(event.target),
-		ignoreMutation: (mutation) =>
-			mutation.type !== "selection" &&
-			(!contentDOM.contains(mutation.target) ||
-				(mutation.type === "attributes" &&
-					(mutation.target === contentDOM ||
-						mutation.target.parentNode === contentDOM))),
-	};
-}
-
-function editableDeck(node: ProseMirrorNode): NodeView {
-	const dom = document.createElement("ol");
-	dom.className = node.attrs.attributes.class ?? "";
-	dom.dataset.tpProseEditorCards = "";
-	return { dom, contentDOM: dom };
-}
-
-function requiredField(
-	dialog: HTMLDialogElement,
-	name: string,
-): HTMLInputElement | HTMLSelectElement {
-	const field = dialog.querySelector<HTMLInputElement | HTMLSelectElement>(
-		`[name="${name}"]`,
-	);
-	if (!field) throw new Error(`Missing editor field: ${name}`);
-	return field;
-}
-
 const customElementNodeSpec: NodeSpec = {
 	attrs: {
 		html: {},
@@ -1011,15 +984,13 @@ const customElementNodeSpec: NodeSpec = {
 	draggable: false,
 	parseDOM: [
 		{
-			tag: "output, p[contenteditable=false]",
-			priority: 65,
-			getAttrs: (element) => ({ html: element.outerHTML }),
-		},
-		{
 			tag: "*",
 			priority: 10,
 			getAttrs(dom: HTMLElement | string): false | { html: string } {
-				if (!(dom instanceof HTMLElement) || !dom.localName.startsWith("tp-")) {
+				if (
+					!(dom instanceof HTMLElement) ||
+					!isCustomElementName(dom.localName)
+				) {
 					return false;
 				}
 
@@ -1038,6 +1009,30 @@ const customElementNodeSpec: NodeSpec = {
 
 		return ["div", { "data-tp-prose-editor-custom-element": "" }];
 	},
+};
+
+// Keep third-party elements inside their original paragraph or heading.
+const customInlineNodeSpec: NodeSpec = {
+	...customElementNodeSpec,
+	group: "inline",
+	inline: true,
+	parseDOM: [
+		{
+			tag: "*",
+			priority: 11,
+			context:
+				"paragraph/|heading/|summary/|figcaption/|button_label/|output/|definition_term/",
+			getAttrs(dom) {
+				if (
+					!(dom instanceof HTMLElement) ||
+					dom.localName.startsWith("tp-") ||
+					!isCustomElementName(dom.localName)
+				)
+					return false;
+				return { html: dom.outerHTML };
+			},
+		},
+	],
 };
 
 const tpIconNodeSpec: NodeSpec = {
@@ -1161,6 +1156,7 @@ const mathInlineNodeSpec: NodeSpec = {
 const mathBlockNodeSpec: NodeSpec = {
 	attrs: {
 		tex: { default: "" },
+		mode: { default: "latexmath" },
 	},
 	group: "block",
 	atom: true,
@@ -1169,19 +1165,26 @@ const mathBlockNodeSpec: NodeSpec = {
 	parseDOM: [
 		{
 			tag: "[data-tp-prose-editor-math-block]",
-			getAttrs(dom: HTMLElement | string): false | { tex: string } {
+			getAttrs(dom: HTMLElement | string) {
 				if (!(dom instanceof HTMLElement)) {
 					return false;
 				}
 
 				return {
-					tex: dom.getAttribute("data-mathjax-tex") ?? dom.textContent ?? "",
+					tex:
+						dom.getAttribute("data-mathjax-asciimath") ??
+						dom.getAttribute("data-mathjax-tex") ??
+						dom.textContent ??
+						"",
+					mode: dom.hasAttribute("data-mathjax-asciimath")
+						? "asciimath"
+						: "latexmath",
 				};
 			},
 		},
 		{
 			tag: '[data-mathjax-tex][data-mathjax-display="true"]',
-			getAttrs(dom: HTMLElement | string): false | { tex: string } {
+			getAttrs(dom: HTMLElement | string) {
 				if (!(dom instanceof HTMLElement)) {
 					return false;
 				}
@@ -1196,7 +1199,9 @@ const mathBlockNodeSpec: NodeSpec = {
 			{
 				class: "tp-prose-editor-math-block",
 				"data-mathjax-display": "true",
-				"data-mathjax-tex": String(node.attrs.tex),
+				[node.attrs.mode === "asciimath"
+					? "data-mathjax-asciimath"
+					: "data-mathjax-tex"]: String(node.attrs.tex),
 				"data-tp-prose-editor-math-block": "",
 			},
 		];
@@ -1304,7 +1309,20 @@ class CaptionedTableView extends TableView {
 	}
 }
 
-const layoutTags = ["article", "section", "header", "nav", "footer", "details"];
+const layoutIcon = "view-grid-outline";
+const layoutTags = [
+	"div",
+	"main",
+	"article",
+	"section",
+	"aside",
+	"header",
+	"hgroup",
+	"nav",
+	"footer",
+	"figure",
+	"details",
+];
 const tpLayouts = ["tp-stack", "tp-cluster", "tp-center", "tp-box"];
 const componentGroups = [
 	{ label: "Layout", tags: tpLayouts },
@@ -1312,7 +1330,10 @@ const componentGroups = [
 		label: "Buttons and icons",
 		tags: ["tp-button", "tp-icon-button", "tp-icon", "tp-badge"],
 	},
-	{ label: "Content", tags: ["tp-flip-card", "tp-callout", "tp-divider"] },
+	{
+		label: "Content",
+		tags: ["tp-flip-card", "tp-include", "tp-callout", "tp-divider"],
+	},
 	{
 		label: "Maps and diagrams",
 		tags: [
@@ -1335,6 +1356,51 @@ const componentGroups = [
 
 const schema = new Schema({
 	nodes: nodesWithLists
+		.update("list_item", {
+			...nodesWithLists.get("list_item"),
+			attrs: { attributes: { default: {} } },
+			parseDOM: [
+				{
+					tag: "li",
+					getAttrs: (element) => ({ attributes: elementAttributes(element) }),
+				},
+			],
+			toDOM: (node) => ["li", node.attrs.attributes, 0],
+		})
+		.update("ordered_list", {
+			...nodesWithLists.get("ordered_list"),
+			attrs: { order: { default: 1 }, attributes: { default: {} } },
+			parseDOM: [
+				{
+					tag: "ol",
+					getAttrs: (element) => {
+						const attributes = elementAttributes(element);
+						const order = Number(attributes.start ?? 1);
+						delete attributes.start;
+						return { attributes, order };
+					},
+				},
+			],
+			toDOM: (node) => [
+				"ol",
+				{
+					...node.attrs.attributes,
+					start: node.attrs.order === 1 ? null : node.attrs.order,
+				},
+				0,
+			],
+		})
+		.update("paragraph", {
+			...basicSchema.spec.nodes.get("paragraph"),
+			attrs: { attributes: { default: {} } },
+			parseDOM: [
+				{
+					tag: "p",
+					getAttrs: (element) => ({ attributes: elementAttributes(element) }),
+				},
+			],
+			toDOM: (node) => ["p", node.attrs.attributes, 0],
+		})
 		.update("code_block", codeBlockNodeSpec)
 		.update("image", imageNodeSpec)
 		.append(tableNodeSpecs)
@@ -1342,15 +1408,11 @@ const schema = new Schema({
 			audio: audioNodeSpec,
 			layout: editableElement([...layoutTags, ...tpLayouts], "block+"),
 			summary: editableElement(["summary"], "inline*"),
+			figcaption: editableElement(["figcaption"], "inline*"),
+			output: editableElement(["output"], "inline*"),
 			button_label: editableElement(["tp-button"], "inline*"),
-			card_deck: cardDeck,
-			card_face: {
-				content: "block+",
-				isolating: true,
-				parseDOM: [{ tag: "li", context: "card_deck/", priority: 70 }],
-				toDOM: () => ["li", 0],
-			},
 			custom_element: customElementNodeSpec,
+			custom_inline: customInlineNodeSpec,
 			definition_description: definitionDescriptionNodeSpec,
 			definition_list: definitionListNodeSpec,
 			definition_term: definitionTermNodeSpec,
@@ -1361,6 +1423,7 @@ const schema = new Schema({
 			video: videoNodeSpec,
 		}),
 	marks: basicSchema.spec.marks.append({
+		kbd: { parseDOM: [{ tag: "kbd" }], toDOM: () => ["kbd", 0] },
 		underline: underlineMarkSpec,
 		strikethrough: strikethroughMarkSpec,
 		subscript: subscriptMarkSpec,
@@ -1399,9 +1462,12 @@ function getMarkType(name: string): MarkType {
 	return markType;
 }
 
+export type HtmlExportMode = "local" | "cdn" | "standalone";
+
 type TpProseEditorCommand =
 	| "layout"
 	| "components"
+	| "markup"
 	| "files"
 	| "copy"
 	| "cut"
@@ -1425,6 +1491,7 @@ type TpProseEditorCommand =
 	| "format-list-checkbox"
 	| "format-list-bulleted"
 	| "format-list-numbered"
+	| "insert-list-item"
 	| "format-list-text"
 	| "format-math"
 	| "format-quote-open"
@@ -1452,7 +1519,10 @@ type TpProseEditorCommand =
 	| "paste"
 	| "save-html"
 	| "save-html-as"
+	| "save-html-cdn"
+	| "save-html-standalone"
 	| "select-all"
+	| "structure"
 	| "types"
 	| "insert-table"
 	| "format"
@@ -1573,6 +1643,7 @@ function normalizeMarkdownBlockViewMode(value: unknown): MarkdownBlockViewMode {
  * @cssprop [--tp-prose-editor-button-text=var(--tp-neutral-text-on-loud)] Label color of the filled button in the editable document.
  * @cssprop [--tp-prose-editor-menu-offset=4px] Distance between the dropdown and its anchor.
  * @cssprop --tp-icon-size Size of the icon inside the control.
+ * @attr {string} cdn-base = "" - Distribution root for CDN exports. Defaults to the TP Components runtime on jsDelivr.
  * @attr {string} placeholder = "Type your prose..." - Text displayed while the editor is empty.
  * @attr {boolean} readonly = false - Prevents the user from editing the prose.
  * @attr {string} src = "" - URL of an external document loaded into the editor.
@@ -1607,10 +1678,17 @@ export class TpProseEditor extends TpRenderable {
 	private htmlButtonId = "";
 	private htmlDropdownElement: TpDropdownElement | null = null;
 	private htmlFileInputElement: HTMLInputElement | null = null;
-	private htmlMode = false;
+	private page = new ProsePage();
+	private sourceKind: PageSource = "code";
+
+	private get htmlMode(): boolean {
+		return this.htmlSourceElement !== null;
+	}
+	private htmlSourcePanel: HTMLDivElement | null = null;
 	private htmlRenderMode = false;
 	private htmlRenderedElement: HTMLDivElement | null = null;
-	private htmlSourceElement: HTMLTextAreaElement | null = null;
+	private htmlSourceElement: HTMLElementTagNameMap["tp-code-editor"] | null =
+		null;
 	private secondaryToolbarElement: HTMLElement | null = null;
 	private imageFileInputElement: HTMLInputElement | null = null;
 	private listButtonId = "";
@@ -1630,6 +1708,7 @@ export class TpProseEditor extends TpRenderable {
 	private symbolPickerDropdownElement: TpDropdownElement | null = null;
 	private tableButtonId = "";
 	private typeButtonId = "";
+	private markupDropdown: TpDropdownElement | null = null;
 	private componentDropdown: TpDropdownElement | null = null;
 	private typeDropdownElement: TpDropdownElement | null = null;
 	private videoFileInputElement: HTMLInputElement | null = null;
@@ -1698,13 +1777,15 @@ export class TpProseEditor extends TpRenderable {
 			this.querySelector(componentScriptSelector(this))?.textContent ??
 			this.innerHTML.trim();
 		this.render();
-		this.createEditor(this.initialHTML);
+		this.createEditor(this.readBody(this.initialHTML));
+		this.syncPageStyles();
 		if (this.src.trim() !== "") {
 			void this.loadSrcDocument();
 		}
 	}
 
 	public disconnectedCallback(): void {
+		this.exportDialog?.close();
 		this.editorView?.destroy();
 		this.editorView = null;
 		this.fileDropdownElement = null;
@@ -1713,6 +1794,8 @@ export class TpProseEditor extends TpRenderable {
 		this.htmlFileInputElement = null;
 		this.htmlRenderedElement = null;
 		this.htmlSourceElement = null;
+		this.htmlSourcePanel = null;
+		this.htmlRenderMode = false;
 		this.secondaryToolbarElement = null;
 		this.listDropdownElement = null;
 		this.markdownFileInputElement = null;
@@ -1726,6 +1809,7 @@ export class TpProseEditor extends TpRenderable {
 		this.surfaceElement = null;
 		this.tableDropdownElement = null;
 		this.toolbarElement = null;
+		this.markupDropdown = null;
 		this.componentDropdown = null;
 		this.typeDropdownElement = null;
 	}
@@ -1740,12 +1824,19 @@ export class TpProseEditor extends TpRenderable {
 		}
 
 		if (name === "value" && !this.internalValueUpdate) {
-			this.replaceDocument(newValue ?? "");
+			const body = this.readBody(newValue ?? "");
+			this.replaceDocument(body);
+			this.syncHTMLSurfaces(body);
 			return;
 		}
 
 		if (name === "readonly") {
 			this.editorView?.setProps({ editable: () => !this.readonly });
+			this.syncSourceReadonly();
+			for (const field of this.querySelectorAll(
+				".tp-prose-editor-math-block > tp-mathfield",
+			))
+				field.toggleAttribute("readonly", this.readonly);
 			return;
 		}
 
@@ -1763,6 +1854,10 @@ export class TpProseEditor extends TpRenderable {
 	 * @summary Focuses the active editing surface, forwarding optional browser FocusOptions.
 	 */
 	public focus(options?: FocusOptions): void {
+		if (this.htmlSourceElement) {
+			this.htmlSourceElement.focus();
+			return;
+		}
 		if (this.htmlRenderMode) {
 			this.htmlRenderedElement?.focus(options);
 			return;
@@ -1806,6 +1901,7 @@ export class TpProseEditor extends TpRenderable {
 	}
 	/** Saves the document in the requested markup language. */
 	async downloadMarkup(language: MarkupBlockLanguage): Promise<void> {
+		if (language === "html") return this.downloadHTMLAs();
 		const format = proseMarkupFormats.find(
 			(format) => format.language === language,
 		);
@@ -1828,12 +1924,8 @@ export class TpProseEditor extends TpRenderable {
 	 * @summary Returns the current HTML from the active source, rendered or rich-text mode; before initialization, returns the configured initial HTML.
 	 */
 	public getHTML(): string {
-		if (
-			(this.htmlMode || this.htmlRenderMode) &&
-			this.htmlSourceElement !== null
-		) {
-			return this.htmlSourceElement.value;
-		}
+		if (this.htmlSourceElement && this.sourceKind === "code")
+			return this.htmlSourceElement.getValue();
 
 		if (this.editorView === null) {
 			return this.getAttribute("value") ?? this.initialHTML;
@@ -1846,16 +1938,121 @@ export class TpProseEditor extends TpRenderable {
 	 * @summary Replaces the document from HTML, synchronizes active source/rendered views and reflects the supplied text in value.
 	 */
 	public setHTML(value: string): void {
+		value = this.readBody(value);
 		this.replaceDocument(value);
-		if (this.htmlSourceElement !== null) {
-			this.htmlSourceElement.value = value;
-		}
-		if (this.htmlRenderMode && this.htmlRenderedElement !== null) {
-			this.htmlRenderedElement.innerHTML = value;
-		}
+		this.syncHTMLSurfaces(value);
 		this.internalValueUpdate = true;
 		this.setStringAttribute("value", value);
 		this.internalValueUpdate = false;
+	}
+
+	private readBody(value: string): string {
+		if (!isPage(value)) return value;
+		this.finishHtmlCode(false);
+		if (this.surfaceElement && !this.htmlRenderMode)
+			this.surfaceElement.hidden = false;
+		this.page = new ProsePage();
+		return this.page.read(value);
+	}
+
+	private syncPageStyles(): void {
+		if (this.surfaceElement)
+			applyPageStyles(this.surfaceElement, this.page.css);
+	}
+
+	private getPageSource(kind: Exclude<PageSource, "code">): string {
+		return this.htmlSourceElement && this.sourceKind === kind
+			? this.htmlSourceElement.getValue()
+			: this.page[kind];
+	}
+
+	private setPageSource(
+		kind: Exclude<PageSource, "code">,
+		value: string,
+	): void {
+		this.page[kind] = value;
+		if (this.htmlSourceElement && this.sourceKind === kind) {
+			this.htmlSourceElement.setInitialValue(value);
+			this.htmlSourceElement.setValue(value);
+		}
+		if (kind === "css") this.syncPageStyles();
+		if (this.htmlRenderMode) this.setHTMLRenderMode();
+	}
+
+	/** Returns the page stylesheet without its style tags. */
+	public getCSS(): string {
+		return this.getPageSource("css");
+	}
+	/** Replaces the page stylesheet and updates the scoped editing styles. */
+	public setCSS(value: string): void {
+		this.setPageSource("css", value);
+	}
+	/** Returns the page script without its script tags. */
+	public getJavaScript(): string {
+		return this.getPageSource("javascript");
+	}
+	/** Replaces the page script. It runs only in the isolated preview or exported page. */
+	public setJavaScript(value: string): void {
+		this.setPageSource("javascript", value);
+	}
+	/** Returns the head markup excluding the separately edited style and script. */
+	public getHead(): string {
+		return this.getPageSource("head");
+	}
+	/** Sets the title, metadata, links and other head markup. */
+	public setHead(value: string): void {
+		this.setPageSource("head", value);
+	}
+	/** Returns a complete HTML page with its head, stylesheet, body and scripts. */
+	public getHTMLDocument(mode: "local" | "cdn" = "local"): string {
+		return this.createHTMLDocument(this.getHTML(), mode);
+	}
+
+	/** Distribution root used by CDN exports, including its trailing slash. */
+	public get cdnBase(): string {
+		const value =
+			this.getAttribute("cdn-base")?.trim() ||
+			tpPackageCdn("@tp/tp-components");
+		const url = new URL(value);
+		if (!["https:", "http:"].includes(url.protocol))
+			throw new TypeError("Invalid CDN base URL.");
+		if (!url.pathname.endsWith("/")) url.pathname += "/";
+		return url.href;
+	}
+
+	public set cdnBase(value: string) {
+		this.setStringAttribute("cdn-base", value);
+	}
+
+	/** Collects the page assets and JavaScript modules in a single HTML file. */
+	public async getStandaloneHTMLDocument(
+		onDependencies?: StandaloneReport,
+	): Promise<string> {
+		const html = this.getHTMLDocument();
+		const source = this.src.trim()
+			? this.resolveSourceUrl(this.src).href
+			: getComponentSourceBaseUrl(this);
+		const base = getTpComponentModuleUrl("base");
+		const runtime = new URL(
+			base.endsWith(".ts") ? "../../../dist/" : "../../",
+			base,
+		);
+		const { standalonePage } = await import("./prose-standalone.js");
+		return standalonePage(html, source, runtime.href, onDependencies);
+	}
+	/** Loads a complete HTML page, replacing previous page resources. */
+	public setHTMLDocument(value: string): void {
+		this.finishHtmlCode(false);
+		this.page = new ProsePage();
+		const body = this.page.read(value);
+		this.replaceDocument(body);
+		this.syncHTMLSurfaces(body);
+		this.internalValueUpdate = true;
+		this.setStringAttribute("value", body);
+		this.internalValueUpdate = false;
+		if (!this.htmlRenderMode && this.surfaceElement)
+			this.surfaceElement.hidden = false;
+		this.updateToolbarState();
 	}
 
 	/**
@@ -2010,6 +2207,13 @@ export class TpProseEditor extends TpRenderable {
 			library = "",
 		): string =>
 			`<li${attributes === "" ? "" : ` ${attributes}`}>${menuLabel(icon, label, library)}</li>`;
+		const markupItems = `
+                ${menuItem("file_type_asciidoc", "AsciiDoc", 'data-menu-command="insert-markup-asciidoc"', "languages")}
+                ${menuItem("file_type_html", "HTML", 'data-menu-command="insert-markup-html"', "languages")}
+                ${menuItem("file_type_latex", "LaTeX", 'data-menu-command="insert-markup-latex"', "languages")}
+                ${menuItem("file_type_markdown", "Markdown", 'data-menu-command="insert-markup-markdown"', "languages")}
+                ${menuItem("file_type_restructuredtext", "reStructuredText", 'data-menu-command="insert-markup-restructuredtext"', "languages")}
+`;
 		const headingItems = Array.from({ length: 6 }, (_, index) => index + 1)
 			.map(
 				(level) => `
@@ -2033,7 +2237,22 @@ export class TpProseEditor extends TpRenderable {
               ${proseMarkupFormats.map((format) => menuItem(format.icon, format.label, `data-file-action="${format.language === "html" ? "load-html" : `import-${format.language}`}"`, "languages")).join("")}
             </ul></li>
             <li>${menuLabel("file-upload-as", "Export as")}<ul>
-              ${proseMarkupFormats.map((format) => menuItem(format.icon, format.label, `data-file-action="${format.language === "html" ? "save-html-as" : `export-${format.language}`}"`, "languages")).join("")}
+              ${proseMarkupFormats
+								.map((format) =>
+									format.language === "html"
+										? `<li>${menuLabel(format.icon, "HTML", "languages")}<ul>
+                    ${menuItem("file", "Local", 'data-file-action="save-html-as"')}
+                    ${menuItem("link", "CDN", 'data-file-action="save-html-cdn"')}
+                    ${menuItem("file-download", "Standalone", 'data-file-action="save-html-standalone"')}
+                  </ul></li>`
+										: menuItem(
+												format.icon,
+												format.label,
+												`data-file-action="export-${format.language}"`,
+												"languages",
+											),
+								)
+								.join("")}
             </ul></li>
           </ul>
         </tp-menu>
@@ -2048,7 +2267,7 @@ export class TpProseEditor extends TpRenderable {
       <tp-dropdown section="start" data-tp-prose-editor-type-dropdown anchor="#${this.typeButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="type">
           <ul>
-            ${menuItem("paragraph", "Layout…", 'data-menu-command="layout"')}
+            ${menuItem(layoutIcon, "Layout…", 'data-menu-command="layout"')}
             ${menuItem("paragraph", "Paragraph", 'data-menu-command="format-text"')}
             ${menuItem("format-quote-open", "Blockquote", 'data-menu-command="format-quote-open"')}
             <li>${menuLabel("format-heading-hash", "Headings")}<ul data-tp-prose-editor-horizontal-submenu>${headingItems}</ul></li>
@@ -2056,11 +2275,7 @@ export class TpProseEditor extends TpRenderable {
             ${menuItem("function-block", "Math block", 'data-menu-command="insert-math-block"')}
             <li>${menuLabel("text-block", "Markup block")}
               <ul>
-                ${menuItem("file_type_asciidoc", "AsciiDoc", 'data-menu-command="insert-markup-asciidoc"', "languages")}
-                ${menuItem("file_type_html", "HTML", 'data-menu-command="insert-markup-html"', "languages")}
-                ${menuItem("file_type_latex", "LaTeX", 'data-menu-command="insert-markup-latex"', "languages")}
-                ${menuItem("file_type_markdown", "Markdown", 'data-menu-command="insert-markup-markdown"', "languages")}
-                ${menuItem("file_type_restructuredtext", "reStructuredText", 'data-menu-command="insert-markup-restructuredtext"', "languages")}
+                ${markupItems}
               </ul>
             </li>
             ${menuItem("horizontal-line", "Horizontal rule", 'data-menu-command="insert-horizontal-rule"')}
@@ -2099,6 +2314,7 @@ export class TpProseEditor extends TpRenderable {
           <ul>
             ${menuItem("format-list-bulleted", "Unordered list", 'data-menu-command="format-list-bulleted"')}
             ${menuItem("format-list-numbered", "Ordered list", 'data-menu-command="format-list-numbered"')}
+            ${menuItem("plus", "Add list item", 'data-menu-command="insert-list-item"')}
             ${menuItem("format-list-text", "Definition list", 'data-menu-command="format-list-text"')}
           </ul>
         </tp-menu>
@@ -2163,6 +2379,7 @@ export class TpProseEditor extends TpRenderable {
       <tp-icon-button section="center" name="select-all" label="Select all" data-command="select-all"></tp-icon-button>
       <span section="center" data-tp-prose-editor-separator aria-hidden="true"></span>
       <tp-icon-button section="center" name="format-clear" label="Clear formatting" data-command="format-clear"></tp-icon-button>
+      <tp-icon-button section="center" name="file-tree" label="Show HTML structure" data-command="structure" aria-pressed="false"></tp-icon-button>
       <tp-icon-button section="center" id="${this.htmlButtonId}" name="language-html" label="HTML" data-command="html" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
       <tp-dropdown section="center" data-tp-prose-editor-html-dropdown anchor="#${this.htmlButtonId}" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
         <tp-menu data-tp-prose-editor-menu data-menu-kind="html">
@@ -2170,6 +2387,9 @@ export class TpProseEditor extends TpRenderable {
             ${menuItem("application-edit-outline", "Editor", 'data-html-action="editor"')}
             ${menuItem("cellphone-screenshot", "Rendered HTML", 'data-html-action="render"')}
             ${menuItem("code", "HTML code", 'data-html-action="code"')}
+            ${menuItem("language-css", "CSS styles", 'data-html-action="css"')}
+            ${menuItem("language-javascript", "JavaScript", 'data-html-action="javascript"')}
+            ${menuItem("cog", "Head", 'data-html-action="head"')}
           </ul>
         </tp-menu>
       </tp-dropdown>
@@ -2196,7 +2416,10 @@ export class TpProseEditor extends TpRenderable {
       <tp-icon-button section="start" name="format-header-3" label="Heading 3" data-command="format-header-3"></tp-icon-button>
       <tp-icon-button section="start" name="code-block" label="Code block" data-command="format-code-block"></tp-icon-button>
       <tp-icon-button section="start" name="function-block" label="Math block" data-command="insert-math-block"></tp-icon-button>
-      <tp-icon-button section="start" name="text-block" label="Markdown block" data-command="insert-markup-markdown"></tp-icon-button>
+      <tp-icon-button section="start" id="${this.id}-markup-button" name="text-block" label="Markup block" data-command="markup" aria-haspopup="menu" aria-expanded="false"></tp-icon-button>
+      <tp-dropdown section="start" data-tp-prose-editor-markup-dropdown anchor="#${this.id}-markup-button" placement="bottom" offset="var(--tp-prose-editor-menu-offset)" outside-click>
+        <tp-menu data-tp-prose-editor-menu data-menu-kind="markup"><ul>${markupItems}</ul></tp-menu>
+      </tp-dropdown>
       <tp-icon-button section="start" name="horizontal-line" label="Horizontal rule" data-command="insert-horizontal-rule"></tp-icon-button>
       <span section="center" data-tp-prose-editor-separator data-tp-prose-editor-center-boundary="start" aria-hidden="true"></span>
       <tp-icon-button section="center" name="format-list-bulleted" label="Unordered list" data-command="format-list-bulleted"></tp-icon-button>
@@ -2275,6 +2498,12 @@ export class TpProseEditor extends TpRenderable {
 		fileDropdown?.addEventListener(
 			"tp-dropdown-toggle",
 			this.handleFileDropdownToggle,
+		);
+		this.markupDropdown = secondaryToolbar.querySelector<TpDropdownElement>(
+			"[data-tp-prose-editor-markup-dropdown]",
+		);
+		this.markupDropdown?.addEventListener("tp-dropdown-toggle", () =>
+			this.syncDropdownButton("markup", this.markupDropdown),
 		);
 		this.componentDropdown = toolbar.querySelector<TpDropdownElement>(
 			"[data-tp-prose-editor-components-dropdown]",
@@ -2388,12 +2617,9 @@ export class TpProseEditor extends TpRenderable {
 
 		const surface = document.createElement("div");
 		surface.dataset.tpProseEditorSurface = "";
-		const htmlSource = document.createElement("textarea");
+		const htmlSource = document.createElement("div");
 		htmlSource.dataset.tpProseEditorHtmlSource = "";
-		htmlSource.placeholder = this.placeholder;
 		htmlSource.hidden = true;
-		htmlSource.spellcheck = false;
-		htmlSource.addEventListener("input", this.handleHtmlSourceInput);
 		const htmlRendered = document.createElement("div");
 		htmlRendered.dataset.tpProseEditorHtmlRendered = "";
 		htmlRendered.hidden = true;
@@ -2419,7 +2645,7 @@ export class TpProseEditor extends TpRenderable {
 		this.surfaceElement = surface;
 		this.tableDropdownElement = tableDropdown;
 		this.htmlRenderedElement = htmlRendered;
-		this.htmlSourceElement = htmlSource;
+		this.htmlSourcePanel = htmlSource;
 		this.typeDropdownElement = typeDropdown;
 		this.videoFileInputElement = videoFileInput;
 		this.append(toolbar, secondaryToolbar, surface, htmlSource, htmlRendered);
@@ -2450,6 +2676,8 @@ export class TpProseEditor extends TpRenderable {
 						"Mod-z": undo,
 						"Mod-y": redo,
 						"Shift-Mod-z": redo,
+						"Alt-Enter": () => this.exitContainer(),
+						"Shift-Alt-Enter": () => this.exitContainer("before"),
 						Enter: chainCommands(
 							this.exitDefinitionListPlaceholder,
 							this.insertDefinitionPairAfterDescription,
@@ -2483,11 +2711,20 @@ export class TpProseEditor extends TpRenderable {
 			},
 			editable: () => !this.readonly,
 			nodeViews: {
+				paragraph: (node) => {
+					const dom = document.createElement("p");
+					for (const [name, value] of Object.entries(node.attrs.attributes)) {
+						if (name !== "contenteditable")
+							dom.setAttribute(name, String(value));
+					}
+					return { dom, contentDOM: dom };
+				},
 				video: (node) => {
 					const dom = DOMSerializer.fromSchema(schema).serializeNode(
 						node,
 					) as HTMLElement;
-					const video = dom.querySelector("video");
+					const video =
+						dom instanceof HTMLVideoElement ? dom : dom.querySelector("video");
 					if (video && !this.readonly) {
 						video.autoplay = false;
 						video.setAttribute("inert", "");
@@ -2509,18 +2746,22 @@ export class TpProseEditor extends TpRenderable {
 				},
 				button_label: (node) =>
 					this.readonly ? layoutView(node) : editableButton(node),
-				card_deck: (node) =>
-					this.readonly ? readonlyDeck(node) : editableDeck(node),
-				card_face: () => {
-					const dom = document.createElement("li");
-					return {
-						dom,
-						contentDOM: dom,
-						// Flipping changes visibility and focus attributes, not the document.
-						ignoreMutation: (mutation) =>
-							mutation.type === "attributes" && mutation.target === dom,
-					};
+				tp_icon: (node) => {
+					const icon = DOMSerializer.fromSchema(node.type.schema).serializeNode(
+						node,
+					);
+					if (!(icon instanceof HTMLElement))
+						return { dom: document.createElement("span") };
+					if (this.readonly || icon.nodeName !== "TP-ICON-BUTTON")
+						return { dom: icon };
+					const dom = document.createElement("span");
+					dom.dataset.tpProseEditorWidget = "";
+					dom.title = "Double-click to edit tp-icon-button";
+					dom.append(icon);
+					return { dom, ignoreMutation: () => true };
 				},
+				custom_inline: (node: ProseMirrorNode): NodeView =>
+					this.createCustomElementNodeView(node),
 				custom_element: (node: ProseMirrorNode): NodeView =>
 					this.createCustomElementNodeView(node),
 				markdown_block: (
@@ -2551,7 +2792,12 @@ export class TpProseEditor extends TpRenderable {
 					Array.from(widget.parentNode.childNodes).indexOf(widget),
 				);
 				const node = view.state.doc.nodeAt(pos);
-				if (!node || !["tp_icon", "custom_element"].includes(node.type.name))
+				if (
+					!node ||
+					!["tp_icon", "custom_element", "custom_inline"].includes(
+						node.type.name,
+					)
+				)
 					return;
 				event.preventDefault();
 				view.dispatch(
@@ -2625,7 +2871,8 @@ export class TpProseEditor extends TpRenderable {
 	}
 
 	private insertHTMLWithHistory(value: string): void {
-		if (this.htmlMode && this.htmlSourceElement !== null) {
+		if (this.htmlMode && this.sourceKind !== "code") this.restoreEditorMode();
+		if (this.htmlSourceElement !== null) {
 			this.insertTextInHTMLSource(value);
 			return;
 		}
@@ -2641,10 +2888,6 @@ export class TpProseEditor extends TpRenderable {
 		);
 
 		this.editorView.dispatch(transaction);
-
-		if (this.htmlSourceElement !== null) {
-			this.htmlSourceElement.value = this.serializeDocument(transaction.doc);
-		}
 
 		this.updateToolbarState();
 		this.loadRenderedTpComponents();
@@ -2818,11 +3061,13 @@ export class TpProseEditor extends TpRenderable {
 	}
 
 	private syncHTMLSurfaces(value: string): void {
-		if (this.htmlSourceElement !== null) {
-			this.htmlSourceElement.value = value;
+		this.syncPageStyles();
+		if (this.htmlSourceElement !== null && this.sourceKind === "code") {
+			this.htmlSourceElement.setInitialValue(value);
+			this.htmlSourceElement.setValue(value);
 		}
 		if (this.htmlRenderMode && this.htmlRenderedElement !== null) {
-			this.htmlRenderedElement.innerHTML = value;
+			this.setHTMLRenderMode();
 		}
 	}
 
@@ -2847,10 +3092,16 @@ export class TpProseEditor extends TpRenderable {
 	}
 
 	private parseHTML(value: string): ProseMirrorNode {
-		const container = document.createElement("div");
-		container.innerHTML = value.trim() === "" ? "<p></p>" : value;
+		// Keep custom elements inert until their authored markup has been captured.
+		const template = document.createElement("template");
+		// Full HTML exports also contain a head whose title is not editable prose.
+		if (/^\s*<(?:!doctype\s+html|html|head|body)[\s>]/i.test(value)) {
+			value = new DOMParser().parseFromString(value, "text/html").body
+				.innerHTML;
+		}
+		template.innerHTML = value.trim() === "" ? "<p></p>" : value;
 		return this.ensureTrailingEditableBlock(
-			ProseMirrorDOMParser.fromSchema(schema).parse(container),
+			ProseMirrorDOMParser.fromSchema(schema).parse(template.content),
 		);
 	}
 
@@ -3148,7 +3399,9 @@ export class TpProseEditor extends TpRenderable {
 	}
 
 	private async renderMathElements(root: ParentNode): Promise<void> {
-		const elements = root.querySelectorAll<HTMLElement>("[data-mathjax-tex]");
+		const elements = root.querySelectorAll<HTMLElement>(
+			"[data-mathjax-tex], [data-tp-prose-editor-math-block][data-mathjax-asciimath]",
+		);
 
 		for (const element of elements) {
 			await this.renderMathElement(element);
@@ -3156,6 +3409,17 @@ export class TpProseEditor extends TpRenderable {
 	}
 
 	private async renderMathElement(element: HTMLElement): Promise<void> {
+		if (element.hasAttribute("data-mathjax-asciimath")) {
+			const formula = document.createElement("tp-math");
+			formula.setAttribute("mode", "asciimath");
+			formula.setAttribute("displaystyle", "");
+			formula.setAttribute(
+				"value",
+				element.getAttribute("data-mathjax-asciimath") ?? "",
+			);
+			element.replaceChildren(formula);
+			return;
+		}
 		const tex = element.getAttribute("data-mathjax-tex") ?? "";
 
 		if (tex.trim() === "") {
@@ -3178,12 +3442,15 @@ export class TpProseEditor extends TpRenderable {
 			const svg = await mathJax.tex2svgPromise(tex, {
 				display: element.getAttribute("data-mathjax-display") === "true",
 			});
+			if (element.querySelector(":scope > tp-mathfield")) return;
 			element.replaceChildren(svg);
 			element.setAttribute("data-mathjax-rendered", "true");
 		} catch (error: unknown) {
 			console.warn("Unable to render MathJax formula", error);
 		}
 	}
+
+	private readonly mathEditors = new WeakMap<Node, () => void>();
 
 	private createMathNodeView(
 		node: ProseMirrorNode,
@@ -3201,9 +3468,40 @@ export class TpProseEditor extends TpRenderable {
 		dom.setAttribute("data-mathjax-display", String(display));
 		dom.contentEditable = "false";
 
+		let field: HTMLElementTagNameMap["tp-mathfield"] | undefined;
 		const updateAttributes = (): void => {
-			dom.setAttribute("data-mathjax-tex", String(currentNode.attrs.tex));
-			void this.renderMathElement(dom);
+			const mode =
+				currentNode.attrs.mode === "asciimath" ? "asciimath" : "latexmath";
+			const tex = String(currentNode.attrs.tex);
+			dom.removeAttribute(
+				mode === "asciimath" ? "data-mathjax-tex" : "data-mathjax-asciimath",
+			);
+			dom.setAttribute(
+				mode === "asciimath" ? "data-mathjax-asciimath" : "data-mathjax-tex",
+				tex,
+			);
+			if (!field) {
+				void this.renderMathElement(dom);
+				return;
+			}
+			if (field.mode !== mode) field.mode = mode;
+			if (field.value !== tex) field.value = tex;
+		};
+		const syncField = (): void => {
+			if (!field || this.readonly || typeof getPos !== "function") return;
+			const pos = getPos();
+			if (
+				pos === undefined ||
+				(field.value === currentNode.attrs.tex &&
+					field.mode === currentNode.attrs.mode)
+			)
+				return;
+			view.dispatch(
+				view.state.tr.setNodeMarkup(pos, undefined, {
+					tex: field.value,
+					mode: field.mode,
+				}),
+			);
 		};
 		const editFormula = (): void => {
 			if (this.readonly || typeof getPos !== "function") {
@@ -3216,6 +3514,20 @@ export class TpProseEditor extends TpRenderable {
 				return;
 			}
 
+			if (display) {
+				if (field) return;
+				field = document.createElement("tp-mathfield");
+				field.clearable = true;
+				field.mathlive = true;
+				field.multiline = true;
+				field.setAttribute("label", "Math block");
+				updateAttributes();
+				field.addEventListener("input", syncField);
+				field.addEventListener("change", syncField);
+				dom.replaceChildren(field);
+				queueMicrotask(() => field?.focus());
+				return;
+			}
 			const nextTex = window.prompt("Math", String(currentNode.attrs.tex));
 
 			if (nextTex === null) {
@@ -3229,12 +3541,14 @@ export class TpProseEditor extends TpRenderable {
 			);
 		};
 
+		if (display) this.mathEditors.set(dom, editFormula);
 		dom.addEventListener("dblclick", editFormula);
 		updateAttributes();
 
 		return {
 			dom,
-			stopEvent: (event: Event): boolean => event.type === "dblclick",
+			stopEvent: (event: Event): boolean =>
+				!!field || event.type === "dblclick",
 			ignoreMutation: (): boolean => true,
 			update: (nextNode: ProseMirrorNode): boolean => {
 				if (nextNode.type !== currentNode.type) {
@@ -3246,6 +3560,9 @@ export class TpProseEditor extends TpRenderable {
 				return true;
 			},
 			destroy: (): void => {
+				this.mathEditors.delete(dom);
+				field?.removeEventListener("input", syncField);
+				field?.removeEventListener("change", syncField);
 				dom.removeEventListener("dblclick", editFormula);
 			},
 		};
@@ -3905,8 +4222,9 @@ export class TpProseEditor extends TpRenderable {
 		dom.contentEditable = "false";
 		dom.dataset.tpProseEditorCustomElement = "";
 		dom.toggleAttribute("inert", !this.readonly);
-		const wrapper = document.createElement("div");
+		const wrapper = document.createElement(node.isInline ? "span" : "div");
 		wrapper.dataset.tpProseEditorWidget = "";
+		if (!this.readonly) wrapper.title = `Double-click to edit ${dom.localName}`;
 		wrapper.append(dom);
 
 		void importTpComponentsIn(dom).catch((error: unknown) => {
@@ -3936,7 +4254,9 @@ export class TpProseEditor extends TpRenderable {
 		if (node.attrs.controls === true) {
 			const audio = this.createAudioElement(node);
 			audio.toggleAttribute("inert", !this.readonly);
-			const figure = createMediaFigure(audio, node.attrs.caption);
+			const figure = node.attrs.inFigure
+				? audio
+				: createMediaFigure(audio, node.attrs.caption);
 			return {
 				dom: figure,
 				ignoreMutation: (): boolean => true,
@@ -4131,12 +4451,14 @@ export class TpProseEditor extends TpRenderable {
 				"paste",
 				"search",
 				"select-all",
+				"structure",
 				"types",
 				"components",
+				"markup",
 				"symbol-picker",
 			].includes(command)
 		) {
-			this.editorView.focus();
+			this.focus();
 		}
 	};
 
@@ -4151,6 +4473,14 @@ export class TpProseEditor extends TpRenderable {
 			return;
 		}
 
+		if (this.htmlSourceElement && (command === "undo" || command === "redo")) {
+			void this.htmlSourceElement[command]();
+			return;
+		}
+		if (command === "structure") {
+			this.toggleStructure();
+			return;
+		}
 		if (command === "more") {
 			this.toggleSecondaryToolbar();
 			return;
@@ -4173,6 +4503,25 @@ export class TpProseEditor extends TpRenderable {
 			"format-list-bulleted": wrapInList(getNodeType("bullet_list")),
 			"format-list-numbered": wrapInList(getNodeType("ordered_list")),
 			"format-list-text": this.insertDefinitionList,
+			"insert-list-item": (state, dispatch) => {
+				const { $from } = state.selection;
+				for (let depth = $from.depth; depth > 0; depth--) {
+					if ($from.node(depth).type !== getNodeType("list_item")) continue;
+					const pos = $from.after(depth);
+					const item = getNodeType("list_item").create(
+						null,
+						getNodeType("paragraph").create(),
+					);
+					const tr = state.tr.insert(pos, item);
+					dispatch?.(
+						tr
+							.setSelection(TextSelection.create(tr.doc, pos + 2))
+							.scrollIntoView(),
+					);
+					return true;
+				}
+				return false;
+			},
 			"format-math": this.insertInlineMath,
 			"format-header-1": this.toggleHeading(1),
 			"format-header-2": this.toggleHeading(2),
@@ -4210,6 +4559,11 @@ export class TpProseEditor extends TpRenderable {
 			this.editorView.dispatch,
 			this.editorView,
 		);
+		if (command === "format-code-block") {
+			const { $from } = this.editorView.state.selection;
+			if ($from.parent.type === getNodeType("code_block"))
+				this.focusBlockSource($from.before());
+		}
 		this.updateToolbarState();
 	}
 
@@ -4228,6 +4582,7 @@ export class TpProseEditor extends TpRenderable {
 			"symbol-picker": this.symbolPickerDropdownElement,
 			types: this.typeDropdownElement,
 			components: this.componentDropdown,
+			markup: this.markupDropdown,
 		};
 
 		const dropdown = dropdownMap[command];
@@ -4285,23 +4640,127 @@ export class TpProseEditor extends TpRenderable {
 		return true;
 	}
 
+	/** Moves the caret into a new paragraph before or after the innermost layout or button. */
+	public exitContainer(position: "before" | "after" = "after"): boolean {
+		const view = this.editorView;
+		if (!view || this.readonly || this.htmlMode || this.htmlRenderMode)
+			return false;
+		const { $from, $to } = view.state.selection;
+		for (let depth = $from.sharedDepth($to.pos); depth > 0; depth--) {
+			const type = $from.node(depth).type;
+			if (
+				type !== getNodeType("layout") &&
+				type !== getNodeType("button_label")
+			)
+				continue;
+			this.insertParagraphAt(
+				view,
+				position === "before" ? $from.before(depth) : $from.after(depth),
+			);
+			view.focus();
+			return true;
+		}
+		return false;
+	}
+
+	private insertParagraphAt(view: EditorView, pos: number): void {
+		const tr = view.state.tr.insert(pos, getNodeType("paragraph").create());
+		view.dispatch(
+			tr.setSelection(TextSelection.create(tr.doc, pos + 1)).scrollIntoView(),
+		);
+	}
+
+	// Direct media children share the layout's figure instead of generating another one.
+	private syncFigureContent(
+		tr: Transaction,
+		layout: ProseMirrorNode,
+		start: number,
+		figure: boolean,
+		value: string,
+	): void {
+		let captionPos = -1;
+		layout.forEach((child, offset) => {
+			if (child.type === getNodeType("figcaption")) captionPos = start + offset;
+			if ("inFigure" in child.attrs && child.attrs.inFigure !== figure) {
+				tr.setNodeMarkup(start + offset, undefined, {
+					...child.attrs,
+					inFigure: figure,
+				});
+			}
+		});
+		const text = value.trim();
+		if (captionPos < 0) {
+			if (figure && text)
+				tr.insert(
+					start + layout.content.size,
+					getNodeType("figcaption").create(
+						{ tag: "figcaption", attributes: {} },
+						schema.text(text),
+					),
+				);
+			return;
+		}
+		const caption = tr.doc.nodeAt(captionPos);
+		if (!caption) return;
+		if (!figure) {
+			tr.setNodeMarkup(captionPos, getNodeType("paragraph"), {
+				attributes: caption.attrs.attributes,
+			});
+		} else if (text !== caption.textContent.trim()) {
+			if (text)
+				tr.replaceWith(
+					captionPos + 1,
+					captionPos + caption.nodeSize - 1,
+					schema.text(text),
+				);
+			else tr.delete(captionPos, captionPos + caption.nodeSize);
+		}
+	}
+
 	/** Wraps selected blocks or edits a container around the cursor. */
 	public openLayoutDialog(): void {
 		const view = this.editorView;
 		if (!view || this.readonly || this.htmlMode || this.htmlRenderMode) return;
 		const { $from, to } = view.state.selection;
-		const dialog = this.createAuthorDialog(
-			"Layout",
-			`
-			<label>Container<select name="container"><option value="0">Wrap selection in a new container</option></select></label>
-			<label>Element<select name="tag"></select></label>
-			<label>CSS classes<input name="classes" placeholder="Space-separated class names"></label>
-		`,
-		);
-		const container = requiredField(dialog, "container");
-		const tag = requiredField(dialog, "tag");
-		const classes = requiredField(dialog, "classes");
-		for (const name of layoutTags) tag.append(new Option(name, name));
+		const dialog = document.createElement("dialog");
+		dialog.dataset.tpProseEditorAuthor = "";
+		dialog.setAttribute("aria-label", "Layout");
+		dialog.innerHTML = `
+			<header>
+				<strong data-layout-title><tp-icon name="${layoutIcon}" aria-hidden="true"></tp-icon>Layout</strong>
+				<tp-icon-button name="close" label="Close"></tp-icon-button>
+			</header>
+			<div data-layout-fields>
+				<tp-radio-list name="container" label="Container" orientation="horizontal" value="1"><ul><li>Wrap selection in a new container</li></ul></tp-radio-list>
+				<tp-radio-list name="tag" label="Element" orientation="horizontal"><ul>${layoutTags.map((name) => `<li>${name}</li>`).join("")}</ul></tp-radio-list>
+				<tp-textfield name="summary" label="Summary" placeholder="Details" clearable hidden></tp-textfield>
+				<tp-textfield name="caption" label="Caption" placeholder="Optional figure caption" clearable hidden></tp-textfield>
+				<tp-textfield name="id" label="ID" placeholder="Optional unique identifier" clearable></tp-textfield>
+				<tp-textfield name="classes" label="CSS classes" placeholder="Optional space-separated class names" clearable></tp-textfield>
+			</div>
+			<footer>
+				<tp-button variant="brand" value="apply">Apply</tp-button>
+				<tp-button value="cancel" outlined>Cancel</tp-button>
+				<tp-button value="remove" outlined>Unwrap</tp-button>
+				<tp-button value="after" outlined>Paragraph after</tp-button>
+			</footer>`;
+		const [container, tag] = dialog.querySelectorAll("tp-radio-list");
+		const [summary, caption, id, classes] =
+			dialog.querySelectorAll("tp-textfield");
+		const list = container?.querySelector("ul");
+		if (!container || !list || !tag || !summary || !caption || !id || !classes)
+			return;
+		const depths = [0];
+		const currentDepth = () => depths[Number(container.value) - 1] ?? 0;
+		const currentTag = () => layoutTags[Number(tag.value) - 1] ?? "article";
+		const updateLayoutFields = () => {
+			const depth = currentDepth();
+			const first = depth ? $from.node(depth).firstChild : null;
+			caption.hidden = currentTag() !== "figure";
+			summary.hidden =
+				currentTag() !== "details" || first?.type === getNodeType("summary");
+		};
+		tag.addEventListener("tp-radio-list-change", updateLayoutFields);
 		for (let depth = 1; depth <= $from.depth; depth++) {
 			const node = $from.node(depth);
 			if (
@@ -4311,62 +4770,117 @@ export class TpProseEditor extends TpRenderable {
 			)
 				continue;
 			const label = [
-				node.attrs.tag,
+				node.attrs.attributes.id
+					? `${node.attrs.tag}#${node.attrs.attributes.id}`
+					: node.attrs.tag,
 				...(node.attrs.attributes.class || "").split(/\s+/).filter(Boolean),
 			].join(".");
-			container.append(new Option(label, String(depth)));
+			const item = document.createElement("li");
+			item.textContent = label;
+			list.append(item);
+			depths.push(depth);
 		}
-		const remove = dialog.querySelector<HTMLButtonElement>('[value="remove"]');
-		const after = document.createElement("button");
-		after.value = "after";
-		after.textContent = "Paragraph after";
-		remove?.after(after);
+		if (depths.length === 1) container.remove();
+		dialog
+			.querySelector("tp-icon-button")
+			?.addEventListener("click", () => this.closeLayoutDialog());
+		const actions = dialog.querySelectorAll("tp-button");
+		for (const action of ["apply", "cancel", "remove", "after"] as const) {
+			dialog
+				.querySelector(`footer > tp-button[value="${action}"]`)
+				?.addEventListener("click", () => this.closeLayoutDialog(action));
+		}
 		const refresh = () => {
-			const depth = Number(container.value);
+			const depth = currentDepth();
 			const node = depth ? $from.node(depth) : null;
-			tag.value = node?.attrs.tag ?? "article";
+			tag.value = String(layoutTags.indexOf(node?.attrs.tag ?? "article") + 1);
+			id.value = node?.attrs.attributes.id ?? "";
 			classes.value = node?.attrs.attributes.class ?? "";
-			after.hidden = !depth;
-			if (remove) remove.hidden = !depth;
+			caption.value =
+				node?.children.find((child) => child.type === getNodeType("figcaption"))
+					?.textContent ?? "";
+			updateLayoutFields();
+			for (const button of actions) {
+				if (button.matches('[value="remove"], [value="after"]'))
+					button.hidden = !depth;
+			}
 		};
-		container.addEventListener("change", refresh);
-		refresh();
+		container.addEventListener("tp-radio-list-change", refresh);
 		this.showAuthorDialog(dialog, (action) => {
-			const depth = Number(container.value);
+			const depth = currentDepth();
 			const attributes = depth ? { ...$from.node(depth).attrs.attributes } : {};
+			if (id.value.trim()) attributes.id = id.value.trim();
+			else delete attributes.id;
 			if (classes.value.trim()) attributes.class = classes.value.trim();
 			else delete attributes.class;
-			const attrs = { tag: tag.value, attributes };
+			const attrs = { tag: currentTag(), attributes };
+			const applyLayout = (tr: Transaction, pos: number) => {
+				const layout = tr.doc.nodeAt(pos);
+				if (!layout) return;
+				this.syncFigureContent(
+					tr,
+					layout,
+					pos + 1,
+					attrs.tag === "figure",
+					caption.value,
+				);
+				const first = tr.doc.nodeAt(pos)?.firstChild;
+				if (attrs.tag === "details" && first?.type !== getNodeType("summary")) {
+					const title = summary.value.trim();
+					const heading = getNodeType("summary").create(
+						{ tag: "summary", attributes: {} },
+						schema.text(title || "Details"),
+					);
+					tr.insert(pos + 1, heading);
+					if (!title)
+						tr.setSelection(
+							TextSelection.create(tr.doc, pos + 2, pos + heading.nodeSize),
+						);
+				} else if (
+					attrs.tag !== "details" &&
+					first?.type === getNodeType("summary")
+				) {
+					tr.setNodeMarkup(pos + 1, getNodeType("paragraph"), {
+						attributes: first.attrs.attributes,
+					});
+				}
+				view.dispatch(tr.scrollIntoView());
+			};
 			if (!depth) {
-				wrapIn(getNodeType("layout"), attrs)(view.state, view.dispatch);
+				const range = $from.blockRange(view.state.selection.$to);
+				if (range)
+					wrapIn(getNodeType("layout"), attrs)(view.state, (tr) =>
+						applyLayout(tr, range.start),
+					);
 			} else if (action === "after") {
-				const pos = $from.after(depth);
-				const tr = view.state.tr.insert(pos, getNodeType("paragraph").create());
-				view.dispatch(
-					tr
-						.setSelection(TextSelection.create(tr.doc, pos + 1))
-						.scrollIntoView(),
-				);
+				this.insertParagraphAt(view, $from.after(depth));
 			} else if (action === "remove") {
-				view.dispatch(
-					view.state.tr.replaceWith(
-						$from.before(depth),
-						$from.after(depth),
-						$from.node(depth).content,
-					),
+				const pos = $from.before(depth);
+				const node = $from.node(depth);
+				const tr = view.state.tr.replaceWith(
+					pos,
+					$from.after(depth),
+					node.content,
 				);
+				this.syncFigureContent(tr, node, pos, false, "");
+				if (node.firstChild?.type === getNodeType("summary")) {
+					tr.setNodeMarkup(pos, getNodeType("paragraph"), {
+						attributes: node.firstChild.attrs.attributes,
+					});
+				}
+				view.dispatch(tr);
 			} else {
-				view.dispatch(
-					view.state.tr.setNodeMarkup($from.before(depth), undefined, attrs),
-				);
+				const pos = $from.before(depth);
+				applyLayout(view.state.tr.setNodeMarkup(pos, undefined, attrs), pos);
 			}
 		});
+		refresh();
 	}
 
 	/** Closes the component editor, discarding pending changes unless an action is specified. */
-	public closeComponentDialog(
+	public async closeComponentDialog(
 		action: "apply" | "cancel" | "unwrap" | "after" = "cancel",
-	): void {
+	): Promise<void> {
 		const dialog = this.querySelector<HTMLDialogElement>(
 			":scope > dialog[data-tp-prose-editor-component][open]",
 		);
@@ -4375,6 +4889,34 @@ export class TpProseEditor extends TpRenderable {
 			`:scope > footer > tp-button[value="${action}"]`,
 		);
 		if (!button || button.disabled || button.hidden) return;
+		if (action === "apply") {
+			const editor = dialog.querySelector("tp-component-editor");
+			if (
+				!editor ||
+				!(await editor.flushContent()) ||
+				!dialog.open ||
+				!editor.isConnected
+			)
+				return;
+		}
+		this.finishAuthorDialog(dialog, action);
+	}
+
+	/** Applies or cancels a layout edit, unwraps the container or adds a paragraph after it. */
+	public closeLayoutDialog(
+		action: "apply" | "cancel" | "remove" | "after" = "cancel",
+	): void {
+		const dialog = this.querySelector<HTMLDialogElement>(
+			":scope > dialog[data-tp-prose-editor-author][open]",
+		);
+		const button = dialog?.querySelector<HTMLElement>(
+			`footer > tp-button[value="${action}"]`,
+		);
+		if (dialog && button && !button.hidden)
+			this.finishAuthorDialog(dialog, action);
+	}
+
+	private finishAuthorDialog(dialog: HTMLDialogElement, action: string): void {
 		if (typeof dialog.close === "function") dialog.close(action);
 		else {
 			dialog.returnValue = action;
@@ -4392,7 +4934,7 @@ export class TpProseEditor extends TpRenderable {
 			":scope > tp-drawer[data-component-doc]",
 		);
 		const editor = dialog?.querySelector("tp-component-editor");
-		if (!drawer || !editor) return;
+		if (!drawer || !editor?.tag.startsWith("tp-")) return;
 		if (drawer.open) {
 			drawer.hide();
 			return;
@@ -4404,6 +4946,11 @@ export class TpProseEditor extends TpRenderable {
 		drawer.setContent(doc);
 		drawer.show();
 		drawer.querySelector<HTMLElement>("[data-tp-drawer-close]")?.focus();
+	}
+
+	/** Opens the markup block language menu on the secondary toolbar. */
+	public openMarkupBlocks(): void {
+		this.runCommand("markup");
 	}
 
 	/** Opens the categorized TP component menu. */
@@ -4424,12 +4971,8 @@ export class TpProseEditor extends TpRenderable {
 	private componentTargets(selection: Selection) {
 		const targets: { node: ProseMirrorNode; pos: number; tag: string }[] = [];
 		const add = (node: ProseMirrorNode, pos: number) => {
-			const tag =
-				node.type === getNodeType("card_deck")
-					? "tp-flip-card"
-					: (node.attrs.tag ??
-						/^<(tp-[a-z0-9-]+)\b/i.exec(node.attrs.html ?? "")?.[1]);
-			if (tag?.startsWith("tp-")) targets.push({ tag, pos, node });
+			const tag = authoredTag(node);
+			if (tag && isCustomElementName(tag)) targets.push({ tag, pos, node });
 		};
 		if (selection instanceof NodeSelection) add(selection.node, selection.from);
 		const { $from } = selection;
@@ -4447,7 +4990,9 @@ export class TpProseEditor extends TpRenderable {
 		const targets = tag ? [] : this.componentTargets(selection);
 		if (
 			tag
-				? !componentGroups.some((group) => group.tags.includes(tag))
+				? !isCustomElementName(tag) ||
+					(tag.startsWith("tp-") &&
+						!componentGroups.some((group) => group.tags.includes(tag)))
 				: !targets.length
 		)
 			return;
@@ -4523,6 +5068,8 @@ export class TpProseEditor extends TpRenderable {
 			const name = tag ?? target?.tag;
 			if (!name) return;
 			heading.textContent = (tag ? "Insert " : "Edit ") + name;
+			help.hidden = !name.startsWith("tp-");
+			if (help.hidden && drawer.open) drawer.hide();
 			unwrap.hidden =
 				!target || !["layout", "button_label"].includes(target.node.type.name);
 			after.hidden = !target || target.node.isInline;
@@ -4568,7 +5115,7 @@ export class TpProseEditor extends TpRenderable {
 			);
 			host.replaceChildren(viewer);
 			const reference = drawer.querySelector("tp-component-doc");
-			if (reference) {
+			if (reference && !help.hidden) {
 				drawer.label = `Component documentation · ${name}`;
 				reference.tag = name;
 			}
@@ -4596,10 +5143,14 @@ export class TpProseEditor extends TpRenderable {
 					this.insertInlineIcon(html);
 					return;
 				}
-				const parsed = this.parseHTML(html).firstChild;
+				const parsed = this.parseHTML(
+					target?.node.isInline ? `<p>${html}</p>` : html,
+				).firstChild;
 				if (!parsed) return;
 				if (target) {
-					const replacement = target.node.isInline ? parsed.firstChild : parsed;
+					const replacement = target.node.isInline
+						? parsed.firstChild?.mark(target.node.marks)
+						: parsed;
 					if (!replacement) return;
 					tr.replaceWith(
 						target.pos,
@@ -4620,17 +5171,6 @@ export class TpProseEditor extends TpRenderable {
 			this.loadRenderedTpComponents();
 		});
 		load();
-	}
-
-	private createAuthorDialog(title: string, fields: string): HTMLDialogElement {
-		const dialog = document.createElement("dialog");
-		dialog.dataset.tpProseEditorAuthor = "";
-		dialog.setAttribute("aria-label", title);
-		dialog.innerHTML = `<form method="dialog"><strong>${title}</strong>${fields}
-			<footer><button value="apply" type="submit">Apply</button>
-			<button value="cancel" formnovalidate>Cancel</button>
-			<button value="remove" formnovalidate>Unwrap</button></footer></form>`;
-		return dialog;
 	}
 
 	private showAuthorDialog(
@@ -4765,7 +5305,15 @@ export class TpProseEditor extends TpRenderable {
 				this.downloadHTML("prose-editor.html");
 				break;
 			case "save-html-as":
-				this.downloadHTMLAs();
+			case "save-html-cdn":
+			case "save-html-standalone":
+				void this.saveHTMLFromMenu(
+					action === "save-html-as"
+						? "local"
+						: action === "save-html-cdn"
+							? "cdn"
+							: "standalone",
+				);
 				break;
 		}
 	}
@@ -4785,10 +5333,13 @@ export class TpProseEditor extends TpRenderable {
 				this.restoreEditorMode();
 				break;
 			case "render":
-				this.setHTMLRenderMode(true);
+				this.setHTMLRenderMode();
 				break;
 			case "code":
-				this.setHTMLCodeMode(true);
+			case "css":
+			case "javascript":
+			case "head":
+				this.setHTMLCodeMode(action);
 				break;
 		}
 	}
@@ -4818,10 +5369,6 @@ export class TpProseEditor extends TpRenderable {
 
 	private handleAudioFileChange = (event: Event): void => {
 		void this.loadSelectedMediaFile(event, "audio");
-	};
-
-	private handleHtmlSourceInput = (): void => {
-		this.dispatchInputEvent();
 	};
 
 	private handleSearchInput = (): void => {
@@ -4854,6 +5401,16 @@ export class TpProseEditor extends TpRenderable {
 		this.syncDropdownButton("list", this.listDropdownElement);
 	private handleMediaDropdownToggle = (): void =>
 		this.syncDropdownButton("media", this.mediaDropdownElement);
+	/** Shows or hides dashed HTML block outlines and container names in the visual editor. */
+	public toggleStructure(): void {
+		const view = this.editorView;
+		if (!view || this.htmlMode || this.htmlRenderMode) return;
+		view.setProps({
+			decorations: view.props.decorations ? undefined : structureGuides(),
+		});
+		this.updateToolbarState();
+	}
+
 	/** Minimizes or restores the secondary toolbar. */
 	toggleSecondaryToolbar(): void {
 		if (this.secondaryToolbarElement === null) {
@@ -4866,6 +5423,7 @@ export class TpProseEditor extends TpRenderable {
 		if (!willShow) {
 			this.typeDropdownElement?.hide();
 			this.componentDropdown?.hide();
+			this.markupDropdown?.hide();
 			this.formatDropdownElement?.hide();
 			this.listDropdownElement?.hide();
 		}
@@ -5387,6 +5945,12 @@ export class TpProseEditor extends TpRenderable {
 
 		for (const button of commandButtons) {
 			const command = button.dataset.command as TpProseEditorCommand;
+			if (command === "structure") {
+				const unavailable = this.htmlMode || this.htmlRenderMode;
+				button.toggleAttribute("disabled", unavailable);
+				if (!unavailable && this.editorView.props.decorations)
+					activeCommands.add("structure");
+			}
 			const isToggle = [
 				"format-bold",
 				"format-code",
@@ -5404,6 +5968,7 @@ export class TpProseEditor extends TpRenderable {
 				"format-underline",
 				"html",
 				"more",
+				"structure",
 				"select-all",
 			].includes(command);
 			if (isToggle) {
@@ -5441,13 +6006,8 @@ export class TpProseEditor extends TpRenderable {
 			);
 		}
 
-		if (this.htmlMode && this.htmlSourceElement !== null) {
-			return (
-				this.htmlSourceElement.selectionStart === 0 &&
-				this.htmlSourceElement.selectionEnd ===
-					this.htmlSourceElement.value.length &&
-				this.htmlSourceElement.value.length > 0
-			);
+		if (this.htmlSourceElement !== null) {
+			return this.htmlSourceElement.isAllSelected();
 		}
 
 		if (this.editorView === null) {
@@ -5565,11 +6125,11 @@ export class TpProseEditor extends TpRenderable {
 		state: EditorState,
 		dispatch?: (tr: Transaction) => void,
 	): boolean => {
-		const tex = this.getSelectedTextOrPrompt(state, "Math block");
-
-		if (tex === null) {
-			return false;
-		}
+		const tex = state.doc
+			.textBetween(state.selection.from, state.selection.to, "\n")
+			.trim()
+			.replace(/^\${1,2}|\${1,2}$/g, "")
+			.trim();
 
 		if (dispatch === undefined) {
 			return true;
@@ -5579,35 +6139,18 @@ export class TpProseEditor extends TpRenderable {
 		const replaceWholeParagraph =
 			$from.parent.type === getNodeType("paragraph") &&
 			$to.parent.type === getNodeType("paragraph") &&
-			$from.before() === $to.before();
+			$from.before() === $to.before() &&
+			$from.parentOffset === 0 &&
+			$to.parentOffset === $to.parent.content.size;
 		const from = replaceWholeParagraph ? $from.before() : state.selection.from;
 		const to = replaceWholeParagraph ? $from.after() : state.selection.to;
 		const mathBlock = getNodeType("math_block").create({ tex });
-		let transaction = state.tr.replaceWith(from, to, mathBlock);
-		const selectionPosition = Math.min(
-			from + mathBlock.nodeSize,
-			transaction.doc.content.size,
-		);
-		let textSelectionPosition = -1;
-
-		if (selectionPosition >= transaction.doc.content.size) {
-			const paragraph = getNodeType("paragraph").createAndFill();
-
-			if (paragraph !== null) {
-				textSelectionPosition = transaction.doc.content.size + 1;
-				transaction = transaction.insert(
-					transaction.doc.content.size,
-					paragraph,
-				);
-			}
-		}
-
-		const selection =
-			textSelectionPosition > 0
-				? TextSelection.create(transaction.doc, textSelectionPosition)
-				: TextSelection.near(transaction.doc.resolve(selectionPosition), 1);
-
-		dispatch(transaction.setSelection(selection).scrollIntoView());
+		const transaction = state.tr.replaceWith(from, to, mathBlock);
+		const pos = this.prepareBlockSelection(transaction, mathBlock);
+		if (pos === undefined) return false;
+		dispatch(transaction.scrollIntoView());
+		const dom = this.editorView?.nodeDOM(pos);
+		if (dom) this.mathEditors.get(dom)?.();
 		return true;
 	};
 
@@ -5650,38 +6193,51 @@ export class TpProseEditor extends TpRenderable {
 		return this.insertMarkupBlock("markdown")(state, dispatch);
 	};
 
+	/** Keep a prose caret after the new block while its embedded editor has focus. */
+	private prepareBlockSelection(
+		tr: Transaction,
+		block: ProseMirrorNode,
+	): number | undefined {
+		let position: number | undefined;
+		tr.doc.descendants((node, pos) => {
+			if (node === block) position = pos;
+			return position === undefined;
+		});
+		if (position === undefined) return;
+		const after = position + block.nodeSize;
+		if (after === tr.doc.content.size) {
+			tr.insert(after, getNodeType("paragraph").create());
+		}
+		tr.setSelection(TextSelection.near(tr.doc.resolve(after), 1));
+		return position;
+	}
+
+	private focusBlockSource(position: number): void {
+		const dom = this.editorView?.nodeDOM(position);
+		if (!(dom instanceof HTMLElement)) return;
+		const editor = dom.querySelector<HTMLElement>(":scope > tp-code-editor");
+		if (!editor) return;
+		const focus = () => {
+			if (editor.isConnected) editor.focus();
+		};
+		editor.addEventListener("tp-code-editor-ready", focus, { once: true });
+		queueMicrotask(focus);
+	}
+
 	private insertMarkupBlock =
 		(language: MarkupBlockLanguage): ProseMirrorCommand =>
 		(state: EditorState, dispatch?: (tr: Transaction) => void): boolean => {
 			if (dispatch === undefined) return true;
-			dispatch(
-				state.tr
-					.replaceSelectionWith(
-						getNodeType("markdown_block").create({
-							html: "",
-							language,
-							markdown: "",
-							view: "both",
-						}),
-					)
-					.scrollIntoView(),
-			);
-			queueMicrotask(() => {
-				const editors = this.querySelectorAll<TpCodeEditorElement>(
-					"tp-code-editor[data-tp-prose-editor-markdown-source]",
-				);
-				const editor = editors.item(editors.length - 1);
-				if (editor === null) return;
-
-				const focusEditor = (): void => {
-					document.getSelection()?.removeAllRanges();
-					editor.focus();
-				};
-				editor.addEventListener("tp-code-editor-ready", focusEditor, {
-					once: true,
-				});
-				focusEditor();
+			const block = getNodeType("markdown_block").create({
+				html: "",
+				language,
+				markdown: "",
+				view: "both",
 			});
+			const tr = state.tr.replaceSelectionWith(block);
+			const pos = this.prepareBlockSelection(tr, block);
+			dispatch(tr.scrollIntoView());
+			if (pos !== undefined) this.focusBlockSource(pos);
 			return true;
 		};
 
@@ -6066,11 +6622,15 @@ export class TpProseEditor extends TpRenderable {
 			return;
 		}
 
-		const activeEditable = this.htmlMode
-			? this.htmlSourceElement
-			: this.htmlRenderMode
-				? this.htmlRenderedElement
-				: this.editorView?.dom;
+		if (this.htmlSourceElement) {
+			if (command === "copy") await this.htmlSourceElement.copySelection();
+			if (command === "cut") await this.htmlSourceElement.cutSelection();
+			if (command === "paste") await this.htmlSourceElement.paste();
+			return;
+		}
+		const activeEditable = this.htmlRenderMode
+			? this.htmlRenderedElement
+			: this.editorView?.dom;
 		activeEditable?.focus();
 
 		switch (command) {
@@ -6104,9 +6664,9 @@ export class TpProseEditor extends TpRenderable {
 			return;
 		}
 
-		if (this.htmlMode && this.htmlSourceElement !== null) {
+		if (this.htmlSourceElement !== null) {
 			this.htmlSourceElement.focus();
-			this.htmlSourceElement.select();
+			void this.htmlSourceElement.selectAll();
 			this.updateToolbarState();
 			return;
 		}
@@ -6132,9 +6692,9 @@ export class TpProseEditor extends TpRenderable {
 			return;
 		}
 
-		if (this.htmlMode && this.htmlSourceElement !== null) {
+		if (this.htmlSourceElement !== null) {
 			this.htmlSourceElement.focus();
-			this.htmlSourceElement.setSelectionRange(0, 0);
+			this.htmlSourceElement.moveToStart();
 			this.updateToolbarState();
 			return;
 		}
@@ -6208,7 +6768,7 @@ export class TpProseEditor extends TpRenderable {
 	/** Inserts an inline icon at the current selection. */
 	public insertInlineIcon(value: string): void {
 		if (this.readonly) return;
-		if (this.htmlMode && this.htmlSourceElement !== null) {
+		if (this.htmlSourceElement !== null) {
 			this.insertTextInHTMLSource(value);
 			return;
 		}
@@ -6233,7 +6793,7 @@ export class TpProseEditor extends TpRenderable {
 	/** Inserts the selected symbol or emoji at the current selection. */
 	public insertPickerText(value: string): void {
 		if (this.readonly) return;
-		if (this.htmlMode && this.htmlSourceElement !== null) {
+		if (this.htmlSourceElement !== null) {
 			this.insertTextInHTMLSource(value);
 			return;
 		}
@@ -6248,7 +6808,7 @@ export class TpProseEditor extends TpRenderable {
 		try {
 			const text = await navigator.clipboard.readText();
 
-			if (this.htmlMode && this.htmlSourceElement !== null) {
+			if (this.htmlSourceElement !== null) {
 				this.insertTextInHTMLSource(text);
 				return;
 			}
@@ -6264,116 +6824,155 @@ export class TpProseEditor extends TpRenderable {
 	}
 
 	private insertTextInHTMLSource(text: string): void {
-		if (this.htmlSourceElement === null) {
+		this.htmlSourceElement?.replaceSelection(text);
+	}
+
+	private syncSourceReadonly(): void {
+		if (!this.htmlSourceElement) return;
+		this.htmlSourceElement.readonly = this.readonly;
+		for (const button of this.htmlSourcePanel?.querySelectorAll(
+			'[data-html-source-action]:not([data-html-source-action="close"])',
+		) ?? [])
+			button.toggleAttribute("disabled", this.readonly);
+	}
+
+	private setHTMLCodeMode(kind: PageSource = "code"): void {
+		const panel = this.htmlSourcePanel;
+		if (!panel || !this.surfaceElement || !this.htmlRenderedElement) return;
+		if (this.htmlSourceElement && this.sourceKind === kind) {
+			this.htmlSourceElement.focus();
 			return;
 		}
-
-		const start = this.htmlSourceElement.selectionStart;
-		const end = this.htmlSourceElement.selectionEnd;
-		const currentValue = this.htmlSourceElement.value;
-		this.htmlSourceElement.value = `${currentValue.slice(0, start)}${text}${currentValue.slice(end)}`;
-		const nextCursor = start + text.length;
-		this.htmlSourceElement.setSelectionRange(nextCursor, nextCursor);
-		this.dispatchInputEvent();
-	}
-
-	private setHTMLCodeMode(enabled: boolean): boolean {
-		if (
-			this.surfaceElement === null ||
-			this.htmlSourceElement === null ||
-			this.htmlRenderedElement === null
-		) {
-			return false;
+		this.finishHtmlCode(true);
+		this.htmlRenderedElement.replaceChildren();
+		this.sourceKind = kind;
+		const source =
+			kind === "code" ? formatHtmlForDisplay(this.getHTML()) : this.page[kind];
+		const editor = document.createElement("tp-code-editor");
+		editor.language = kind === "code" || kind === "head" ? "html" : kind;
+		editor.lineNumbers = true;
+		editor.wordWrap = true;
+		editor.placeholder = kind === "code" ? this.placeholder : pageLabels[kind];
+		editor.setAttribute("aria-label", pageLabels[kind]);
+		editor.setInitialValue(source);
+		editor.setValue(source);
+		const toolbar = document.createElement("tp-toolbar");
+		const title = document.createElement("strong");
+		title.textContent = pageLabels[kind];
+		title.setAttribute("section", "start");
+		toolbar.append(title);
+		for (const [action, icon, label, handler] of [
+			["reset", "reset", "Reset", () => this.resetHtmlCode()],
+			["run", "play", "Run", () => this.runHtmlCode()],
+			["close", "close", "Close", () => this.closeHtmlCode()],
+		] as const) {
+			const button = document.createElement("tp-icon-button");
+			button.setAttribute("section", action === "close" ? "end" : "start");
+			button.setAttribute("name", icon);
+			button.setAttribute("label", label);
+			button.dataset.htmlSourceAction = action;
+			button.addEventListener("click", handler);
+			toolbar.append(button);
 		}
-
-		if (!enabled) {
-			if (!this.htmlMode) {
-				return this.restoreEditorMode();
-			}
-
-			const nextHTML = this.htmlSourceElement.value;
-			this.htmlMode = false;
-			this.htmlSourceElement.hidden = true;
-			this.htmlRenderMode = false;
-			this.htmlRenderedElement.hidden = true;
-			this.surfaceElement.hidden = false;
-			this.setHTML(nextHTML);
-			this.editorView?.focus();
-			this.updateToolbarState();
-			return true;
-		}
-
-		if (this.htmlMode) {
-			this.htmlSourceElement.focus();
-			this.updateToolbarState();
-			return true;
-		}
-
-		const html = this.getHTML();
-		this.htmlSourceElement.value = formatHtmlForDisplay(html);
-		this.htmlMode = true;
+		this.htmlSourceElement = editor;
 		this.htmlRenderMode = false;
 		this.surfaceElement.hidden = true;
 		this.htmlRenderedElement.hidden = true;
-		this.htmlSourceElement.hidden = false;
+		panel.hidden = false;
+		panel.replaceChildren(toolbar, editor);
+		this.syncSourceReadonly();
+		editor.focus();
+		this.updateToolbarState();
+	}
+
+	/** Restores the active source to its initial value. */
+	public resetHtmlCode(): void {
+		if (!this.htmlSourceElement || this.readonly) return;
+		this.htmlSourceElement.reset();
 		this.htmlSourceElement.focus();
-		this.updateToolbarState();
-		return true;
 	}
 
-	private setHTMLRenderMode(enabled: boolean): boolean {
-		if (
-			this.surfaceElement === null ||
-			this.htmlSourceElement === null ||
-			this.htmlRenderedElement === null
-		) {
-			return false;
+	/** Applies the active source. JavaScript opens the isolated preview. */
+	public runHtmlCode(): void {
+		if (!this.htmlMode || this.readonly) return;
+		if (this.sourceKind === "javascript") {
+			this.setHTMLRenderMode();
+			return;
 		}
+		this.restoreEditorMode();
+		this.editorView?.focus();
+	}
 
-		if (!enabled) {
-			return this.restoreEditorMode();
+	/** Discards pending source changes and returns to visual editing. */
+	public closeHtmlCode(): void {
+		if (!this.htmlMode) return;
+		this.restoreEditorMode(false);
+		this.editorView?.focus();
+	}
+
+	private finishHtmlCode(apply: boolean): void {
+		const editor = this.htmlSourceElement;
+		if (!editor) return;
+		const source = editor.getValue();
+		const changed = source !== editor.getInitialValue();
+		this.htmlSourceElement = null;
+		if (this.htmlSourcePanel) {
+			this.htmlSourcePanel.hidden = true;
+			this.htmlSourcePanel.replaceChildren();
 		}
+		const view = this.editorView;
+		// Avoid flattening markup blocks when the formatted source was only inspected.
+		if (!apply || this.readonly || !changed || !view) return;
+		if (this.sourceKind !== "code") {
+			this.setPageSource(this.sourceKind, source);
+			this.dispatchInputEvent();
+			return;
+		}
+		const body = this.readBody(source);
+		this.syncPageStyles();
+		const doc = this.parseHTML(body);
+		if (doc.eq(view.state.doc)) {
+			if (body !== source) this.dispatchInputEvent();
+			return;
+		}
+		view.dispatch(
+			view.state.tr.replaceWith(0, view.state.doc.content.size, doc.content),
+		);
+		this.loadRenderedTpComponents();
+	}
 
-		const html = this.htmlMode
-			? this.htmlSourceElement.value
-			: this.serializeDocument(
-					this.editorView?.state.doc ?? this.parseHTML(""),
-					{
-						renderComponents: true,
-					},
-				);
-
-		// The rendered DOM includes live controls that must never become author markup.
-		if (this.htmlMode) this.replaceDocument(html);
-		else this.htmlSourceElement.value = this.getHTML();
-		this.htmlRenderedElement.innerHTML = html;
+	private setHTMLRenderMode(): void {
+		if (!this.surfaceElement || !this.htmlRenderedElement) return;
+		this.finishHtmlCode(true);
+		const html = this.serializeDocument(
+			this.editorView?.state.doc ?? this.parseHTML(""),
+			{ renderComponents: true },
+		);
+		if (this.page.needsFrame) {
+			const frame = document.createElement("iframe");
+			frame.title = "Rendered HTML";
+			frame.setAttribute("sandbox", "allow-scripts");
+			frame.srcdoc = this.createHTMLDocument(html, "preview");
+			this.htmlRenderedElement.replaceChildren(frame);
+		} else {
+			this.htmlRenderedElement.innerHTML = html;
+		}
 		this.htmlRenderMode = true;
-		this.htmlMode = false;
 		this.surfaceElement.hidden = true;
-		this.htmlSourceElement.hidden = true;
 		this.htmlRenderedElement.hidden = false;
-		this.loadRenderedHTMLComponents();
+		if (!this.page.needsFrame) this.loadRenderedHTMLComponents();
 		this.updateToolbarState();
-		return true;
 	}
 
-	private restoreEditorMode(): boolean {
-		if (
-			this.surfaceElement === null ||
-			this.htmlSourceElement === null ||
-			this.htmlRenderedElement === null
-		) {
-			return false;
-		}
-
-		this.htmlMode = false;
+	private restoreEditorMode(apply = true): void {
+		if (!this.surfaceElement || !this.htmlRenderedElement) return;
+		this.finishHtmlCode(apply);
 		this.htmlRenderMode = false;
-		this.htmlSourceElement.hidden = true;
 		this.htmlRenderedElement.hidden = true;
+		this.htmlRenderedElement.replaceChildren();
 		this.surfaceElement.hidden = false;
 		document.getSelection()?.removeAllRanges();
 		this.updateToolbarState();
-		return true;
 	}
 
 	private async loadSelectedHTMLFile(event: Event): Promise<void> {
@@ -6389,7 +6988,11 @@ export class TpProseEditor extends TpRenderable {
 			return;
 		}
 
-		this.insertHTMLWithHistory(await file.text());
+		const html = await file.text();
+		if (isPage(html)) {
+			this.setHTMLDocument(html);
+			this.dispatchInputEvent();
+		} else this.insertHTMLWithHistory(html);
 		input.value = "";
 	}
 
@@ -6847,31 +7450,188 @@ export class TpProseEditor extends TpRenderable {
 		});
 	}
 
-	/** Prompts for a destination and saves the current document as HTML. */
-	public async downloadHTMLAs(): Promise<void> {
+	private exportDialog: HTMLElementTagNameMap["tp-dialog"] | null = null;
+
+	private standaloneDetails(
+		entries: StandaloneDependency[],
+		components: StandaloneComponent[],
+	) {
+		const accordion = document.createElement("tp-accordion");
+		const sections = document.createElement("dl");
+		accordion.append(sections);
+		const section = (title: string) => {
+			const heading = document.createElement("dt");
+			heading.textContent = title;
+			const content = document.createElement("dd");
+			sections.append(heading, content);
+			return content;
+		};
+		if (components.length) {
+			const list = document.createElement("ul");
+			for (const { name, description } of components) {
+				const item = document.createElement("li");
+				const tag = document.createElement("code");
+				tag.textContent = name;
+				item.append(tag);
+				if (description) item.append(" — ", description);
+				list.append(item);
+			}
+			section(`TP components (${components.length})`).append(list);
+		}
+		if (!entries.length) return accordion;
+		const details = section(`External dependencies (${entries.length})`);
+		details.dataset.standaloneDependencies = "";
+		const note = document.createElement("p");
+		note.textContent =
+			"Only libraries listed in the documentation of the components used are shown. Sizes are before compression and estimated for shared bundles.";
+		const table = document.createElement("table");
+		const header = table.createTHead().insertRow();
+		for (const label of ["Dependency", "Bytes"]) {
+			const cell = document.createElement("th");
+			cell.scope = "col";
+			cell.textContent = label;
+			header.append(cell);
+		}
+		const body = table.createTBody();
+		const format = new Intl.NumberFormat("en-US");
+		entries.sort(
+			(a, b) => b.bytes - a.bytes || a.name.localeCompare(b.name, "en"),
+		);
+		for (const { name, bytes } of entries) {
+			const row = body.insertRow();
+			row.insertCell().textContent = name;
+			row.insertCell().textContent = format.format(bytes);
+		}
+		details.append(note, table);
+		return accordion;
+	}
+
+	private confirmStandaloneExport(): Promise<Blob | null> {
+		if (this.exportDialog) return Promise.resolve(null);
+		const dialog = document.createElement("tp-dialog");
+		this.exportDialog = dialog;
+		this.append(dialog);
+		const title = "Export standalone HTML?";
+		const size = document.createElement("strong");
+		size.setAttribute("role", "status");
+		size.textContent = "Calculating file size…";
+		const message = document.createElement("p");
+		message.textContent =
+			"The file includes the libraries and resources needed to run offline. It may take time to open or run, especially on slower devices.";
+		dialog.setContent({ title, body: [size, message] });
+		const native = dialog.querySelector("dialog");
+		native?.setAttribute("aria-label", title);
+		native?.addEventListener("cancel", (event) => {
+			event.preventDefault();
+			dialog.close();
+		});
+		const confirm = dialog.querySelector<HTMLElementTagNameMap["tp-button"]>(
+			"tp-button[variant=danger]",
+		);
+		if (confirm) {
+			confirm.setAttribute("variant", "brand");
+			confirm.disabled = true;
+		}
+		return new Promise<Blob | null>((resolve, reject) => {
+			let file: Blob | null = null;
+			dialog.addEventListener(
+				"tp-dialog-close",
+				(event) => {
+					this.exportDialog = null;
+					dialog.remove();
+					resolve(event.detail.action === "confirm" ? file : null);
+				},
+				{ once: true },
+			);
+			dialog.show();
+			void this.getStandaloneHTMLDocument((entries, components) => {
+				if (
+					this.exportDialog === dialog &&
+					(entries.length || components.length)
+				)
+					message.after(this.standaloneDetails(entries, components));
+			})
+				.then((html) => {
+					if (this.exportDialog !== dialog) return;
+					file = new Blob([html], { type: "text/html;charset=utf-8" });
+					const bytes = file.size;
+					const unit =
+						bytes >= 1e9
+							? "GB"
+							: bytes >= 1e6
+								? "MB"
+								: bytes >= 1e3
+									? "kB"
+									: "";
+					const scale = bytes >= 1e9 ? 1e9 : bytes >= 1e6 ? 1e6 : 1e3;
+					const exact = `${bytes.toLocaleString("en-US")} ${bytes === 1 ? "byte" : "bytes"}`;
+					size.textContent = unit
+						? `File size: ${(bytes / scale).toFixed(2)} ${unit} (${exact})`
+						: `File size: ${exact}`;
+					if (confirm) confirm.disabled = false;
+				})
+				.catch((error) => {
+					if (this.exportDialog !== dialog) return;
+					reject(error);
+					dialog.close();
+				});
+		});
+	}
+
+	private async saveHTMLFromMenu(mode: HtmlExportMode): Promise<void> {
+		this.querySelector(":scope > [data-html-export-status]")?.remove();
+		try {
+			await this.downloadHTMLAs(mode);
+		} catch (error) {
+			const status = document.createElement("p");
+			status.dataset.htmlExportStatus = "";
+			this.toolbarElement?.after(status);
+			status.setAttribute("role", "alert");
+			status.textContent = `HTML export failed. ${error instanceof Error ? error.message : String(error)}`;
+			this.dispatchEvent(
+				new CustomEvent("tp-prose-editor-error", {
+					bubbles: true,
+					detail: { error },
+				}),
+			);
+		}
+	}
+
+	/** Shows the prepared file size before choosing a standalone export destination. */
+	public async downloadHTMLAs(mode: HtmlExportMode = "local"): Promise<void> {
+		const content =
+			mode === "standalone"
+				? await this.confirmStandaloneExport()
+				: this.getHTMLDocument(mode);
+		if (content === null) return;
 		await this.saveTextFileAs(
-			"prose-editor.html",
-			this.createHTMLDocument(),
+			mode === "local" ? "prose-editor.html" : `prose-editor-${mode}.html`,
+			content,
 			"text/html;charset=utf-8",
 			(filename) => this.normalizeHTMLFilename(filename),
 		);
 	}
 
-	/** Downloads the current editor document as an HTML file. */
-	public downloadHTML(filename: string): void {
-		this.downloadTextFile(
-			filename,
-			this.createHTMLDocument(),
-			"text/html;charset=utf-8",
-		);
+	/** Downloads the current editor document in the requested HTML mode. */
+	public async downloadHTML(
+		filename: string,
+		mode: HtmlExportMode = "local",
+	): Promise<void> {
+		const content =
+			mode === "standalone"
+				? await this.confirmStandaloneExport()
+				: this.getHTMLDocument(mode);
+		if (content !== null)
+			this.downloadTextFile(filename, content, "text/html;charset=utf-8");
 	}
 
 	private downloadTextFile(
 		filename: string,
-		content: string,
+		content: string | Blob,
 		type: string,
 	): void {
-		const blob = new Blob([content], { type });
+		const blob =
+			typeof content === "string" ? new Blob([content], { type }) : content;
 		const url = URL.createObjectURL(blob);
 		const anchor = document.createElement("a");
 
@@ -6886,7 +7646,7 @@ export class TpProseEditor extends TpRenderable {
 
 	private async saveTextFileAs(
 		filename: string,
-		content: string,
+		content: string | Blob,
 		type: string,
 		normalizeFilename: (filename: string) => string = (value) => value.trim(),
 	): Promise<void> {
@@ -6928,8 +7688,11 @@ export class TpProseEditor extends TpRenderable {
 					},
 				],
 			});
+
 			const writable = await handle.createWritable();
-			await writable.write(new Blob([content], { type }));
+			await writable.write(
+				typeof content === "string" ? new Blob([content], { type }) : content,
+			);
 			await writable.close();
 		} catch (error: unknown) {
 			if (error instanceof DOMException && error.name === "AbortError") {
@@ -6952,8 +7715,10 @@ export class TpProseEditor extends TpRenderable {
 			: `${trimmedFilename}.html`;
 	}
 
-	private createHTMLDocument(): string {
-		const html = this.getHTML();
+	private createHTMLDocument(
+		html = this.getHTML(),
+		mode: "local" | "cdn" | "preview" = "local",
+	): string {
 		const template = document.createElement("template");
 		template.innerHTML = html;
 		const tags = new Set<string>();
@@ -6963,31 +7728,40 @@ export class TpProseEditor extends TpRenderable {
 				collect(nested.content);
 		};
 		collect(template.content);
+		const url = (name: string) => {
+			if (mode === "preview") return getTpComponentModuleUrl(name);
+			const path = `components/${name}/${name}.js`;
+			return mode === "cdn" ? new URL(path, this.cdnBase).href : `./${path}`;
+		};
 		const imports = [...tags]
 			.sort()
-			.map((tag) => {
-				const name = tag.slice(3);
-				return `import "./components/${name}/${name}.js";`;
-			})
+			.map((tag) => `import ${JSON.stringify(url(tag.slice(3)))};`)
 			.join("\n");
-		const componentScript = `<script type="module">
-import { ensureTpBaseStyles } from "./components/base/base.js";
+		const includeLoader = tags.has("tp-include")
+			? `
+import { importTpComponentsIn } from ${JSON.stringify(url("base").replace(/components\/base\/base\.(js|ts)$/, "utilities/component-imports.$1"))};
+document.addEventListener("tp-include-load", event => importTpComponentsIn(event.target));`
+			: "";
+		const runtime = `<script type="module" data-tp-prose-runtime>
+import { ensureTpBaseStyles } from ${JSON.stringify(url("base"))};
 ${imports}
-ensureTpBaseStyles();
+ensureTpBaseStyles();${includeLoader}
 </script>`;
-		return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>prose-editor</title>
-</head>
-<body>
-${html}
-${componentScript}
-</body>
-</html>
-`;
+		let head = this.getHead();
+		if (
+			mode === "preview" &&
+			this.src.trim() &&
+			!/<base\s[^>]*href\s*=/i.test(head)
+		) {
+			head = `<base href="${escapeHtml(this.resolveSourceUrl(this.src).href)}">\n${head}`;
+		}
+		return this.page.document(
+			html,
+			mode === "preview" && !tags.size ? "" : runtime,
+			head,
+			this.getCSS(),
+			this.getJavaScript(),
+		);
 	}
 
 	private dispatchInputEvent(): void {
@@ -7068,6 +7842,11 @@ ${componentScript}
 	/** Applies the format list numbered action to the current editing selection. */
 	wrapOrderedList(): void {
 		this.runCommand("format-list-numbered");
+	}
+
+	/** Inserts an empty item after the current ordered or unordered list item, including from a nested layout. */
+	public insertListItem(): void {
+		this.runCommand("insert-list-item");
 	}
 
 	/** Applies the format list text action to the current editing selection. */
@@ -7213,6 +7992,19 @@ ${componentScript}
 	/** Shows the generated HTML source. */
 	showHtmlCode(): void {
 		this.runHTMLAction("code");
+	}
+
+	/** Opens the page stylesheet editor. */
+	public showCSS(): void {
+		this.setHTMLCodeMode("css");
+	}
+	/** Opens the page JavaScript editor. */
+	public showJavaScript(): void {
+		this.setHTMLCodeMode("javascript");
+	}
+	/** Opens the page head editor. */
+	public showHead(): void {
+		this.setHTMLCodeMode("head");
 	}
 
 	/** Minimizes or restores all editing tools without changing the document. */

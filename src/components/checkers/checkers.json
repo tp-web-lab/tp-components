@@ -282,6 +282,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-checkers></tp-checkers>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/checkers/checkers.js\";\n\n  const component = document.createElement(\"tp-checkers\");\n  component.setAttribute(\"position\", \"W:W32,34,K46:B17,19,K5\");\n  component.setAttribute(\"draggable-pieces\", \"\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Checkers",
     "introduction": "The custom `<tp-checkers>` element displays international draughts positions and plays out endgames.",

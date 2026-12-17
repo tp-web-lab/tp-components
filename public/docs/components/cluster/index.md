@@ -35,8 +35,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-cluster>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-cluster>`** element.
 
   ```html
   <tp-cluster justify="center" gap="0.5rem">
@@ -45,6 +45,9 @@ internal script
     <tp-button>Gamma</tp-button>
   </tp-cluster>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

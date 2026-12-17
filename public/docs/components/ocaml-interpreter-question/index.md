@@ -38,6 +38,20 @@ value attribute
   <tp-ocaml-interpreter-question value="let square x = x * x;;"></tp-ocaml-interpreter-question>
   ```
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-ocaml-interpreter-question>`.
+
+  ```html
+  <tp-ocaml-interpreter-question query="double 3;;" open src="/docs/components/ocaml-interpreter-question/examples/double.ml">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/ocaml-interpreter-question/examples/double.test.ml</dd>
+      <dt>Solution</dt><dd>Return x * 2.</dd>
+    </dl>
+  </tp-ocaml-interpreter-question>
+  ```
+
 internal script
 : ```html
   <tp-ocaml-interpreter-question>

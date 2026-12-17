@@ -35,6 +35,9 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: The reference comes from the component manifest. Select a component with `tag`.
+
 internal script
 : This component reads its reference from the manifest.
 
@@ -53,7 +56,7 @@ Javascript API
 
 ### Initial configuration
 
-Set `tag` to the component name. Use `api-src` to override the default manifest URL.
+Set `tag` to the component name. Use `api-src` to override the default manifest URL. A custom manifest can supply the Initial content tabs as Markdown in `initialContent`.
 
 ### Keyboard shortcuts
 
@@ -61,7 +64,7 @@ This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
-Omit `section` for the full reference. Use `initial-tab="attributes"` to open Attributes while keeping all tabs available. The default is `interactions`. To embed just one part, choose `description`, `interactions`, `attributes`, `methods`, `events`, `cssproperties` or `examples`.
+Omit `section` for the full reference. Use `initial-tab="attributes"` to open Attributes while keeping all tabs available. The default is `interactions`. Use `initial-tab="initial-content"` to show the supported content sources and their examples first. To embed just one part, choose `description`, `interactions`, `attributes`, `initial-content`, `methods`, `events`, `cssproperties` or `examples`.
 
 ```html
 <tp-component-doc tag="tp-button" section="attributes"></tp-component-doc>

@@ -38,6 +38,9 @@ value attribute
   <tp-python value="count = 0" query="count + 1"></tp-python>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-python query="square(7)">

@@ -47,6 +47,21 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a table (`<table>`) directly inside `<tp-table-editor>`.
+
+  ```html
+  <tp-table-editor caption="Workshop schedule">
+    <table>
+      <thead><tr><th>Session</th><th>Duration (min)</th><th>Date</th><th>Formula</th></tr></thead>
+      <tbody>
+        <tr><td>Introduction</td><td data-type="number" style="vertical-align:middle">20</td><td data-type="date" style="vertical-align:middle">2026-11-14</td><td data-type="math"><script type="tp/latex">\begin{pmatrix}1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9\end{pmatrix}</script></td></tr>
+        <tr><td>Practice<br><br>Guided exercises</td><td data-type="number" style="vertical-align:middle">40</td><td data-type="date" style="vertical-align:middle">2026-11-15</td><td data-type="math">E = mc^2</td></tr>
+      </tbody>
+    </table>
+  </tp-table-editor>
+  ```
+
 internal script
 : Use a child script of type `tp/table-editor` or `tp/tp-table-editor` containing an HTML table.
 

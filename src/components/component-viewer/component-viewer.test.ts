@@ -722,6 +722,77 @@ it("shortens only declared boolean HTML attributes without changing text or scri
 	);
 });
 
+it("offers five code languages and keeps textfield content in HTML", async () => {
+	// jsdom cannot load the external Pyodide runtime.
+	const rst = await import("../restructuredtext/restructuredtext.js");
+	const renderRst = vi
+		.spyOn(rst, "renderRestructuredTextToHtml")
+		.mockResolvedValue("<p><strong>reStructuredText</strong></p>");
+	mockFetch();
+	const viewer = await mount(
+		'<tp-component-viewer><script type="tp/html"><tp-button><p>Original</p></tp-button></script></tp-component-viewer>',
+	);
+	const panel = viewer.querySelector("tp-component-editor");
+	const languages = viewer.querySelector<HTMLSelectElement>(
+		"[data-content-language]",
+	);
+	if (!panel || !languages) throw new Error("Missing content controls");
+	const controls = languages.closest(".tp-component-editor-content-controls");
+	expect(controls?.previousElementSibling?.textContent).toBe("Content");
+	expect(
+		controls?.querySelector("label:first-child > [data-content-editor]"),
+	).toBeTruthy();
+	expect(controls?.querySelector("label + label > select")).toBe(languages);
+	const text = panel.querySelector("tp-textfield[data-component-content]");
+	expect(text?.hasAttribute("label")).toBe(false);
+	expect(text?.querySelector("textarea")?.getAttribute("aria-label")).toBe(
+		"Content (HTML)",
+	);
+	expect(languages.closest("label")?.hidden).toBe(true);
+	expect([...languages.options].map((option) => option.value)).toEqual([
+		"html",
+		"asciidoc",
+		"latex",
+		"markdown",
+		"restructuredtext",
+	]);
+	await panel.setContentEditor("tp-code-editor");
+	expect(languages.closest("label")?.hidden).toBe(false);
+	const field = () =>
+		panel.querySelector<HTMLElement & { value: string }>(
+			"[data-component-content]",
+		);
+	for (const [language, source] of [
+		["markdown", "**Markdown**"],
+		["asciidoc", "*AsciiDoc*"],
+		["latex", "\\textbf{LaTeX}"],
+		["restructuredtext", "**reStructuredText**"],
+		["html", "<strong>HTML</strong>"],
+	] as const) {
+		languages.value = language;
+		languages.dispatchEvent(new Event("change"));
+		expect(field()?.getAttribute("language")).toBe(language);
+		expect(field()?.value).toContain("Original");
+		expect(panel.getConfiguredHTML()).toContain("<p>Original</p>");
+		field()?.dispatchEvent(
+			new CustomEvent("tp-code-editor-input", { detail: { value: source } }),
+		);
+		await panel.setContentEditor("tp-textfield");
+		expect(field()?.localName).toBe("tp-textfield");
+		expect(languages.closest("label")?.hidden).toBe(true);
+		expect(field()?.value).toMatch(/<(strong|b)\b/i);
+		expect(panel.getConfiguredHTML()).toContain(field()?.value);
+		await panel.setContentEditor("tp-code-editor");
+		expect(field()?.value).toBe(source);
+		panel.resetDefaults();
+		expect(panel.getConfiguredHTML()).toContain("<p>Original</p>");
+	}
+	expect(renderRst).toHaveBeenCalledWith(
+		"**reStructuredText**",
+		expect.anything(),
+	);
+}, 30000);
+
 it("edits, clears and resets author content while synchronizing all markup sources", async () => {
 	mockFetch();
 	const viewer = await mount(
@@ -746,6 +817,10 @@ it("edits, clears and resets author content while synchronizing all markup sourc
 			else expect(editor.value).not.toContain("Changed label");
 		}
 	}
+	expect(content?.querySelector("textarea")?.value).toBe("");
+	expect(content?.querySelector("textarea")?.placeholder).toBe(
+		"Type some html code...",
+	);
 	viewer.resetDefaults();
 	expect(content?.value).toBe("Original label");
 	for (const editor of viewer.querySelectorAll<

@@ -283,6 +283,7 @@
       "summary": "Legal chess moves, FEN validation and game-end detection (BSD-2-Clause)."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-chess></tp-chess>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/chess/chess.js\";\n\n  const component = document.createElement(\"tp-chess\");\n  component.setAttribute(\"position\", \"8/8/3k4/8/3PK3/8/8/8\");\n  component.setAttribute(\"draggable-pieces\", \"\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Chess",
     "introduction": "The custom `<tp-chess>` element displays chess positions and plays out endgames.",

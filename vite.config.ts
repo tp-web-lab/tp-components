@@ -7,6 +7,7 @@ import { defineConfig } from "vitest/config";
 import { componentApiPlugin } from "./scripts/component-api-plugin.js";
 // import dts from "unplugin-dts/vite";
 import { documentPreloadPlugin } from "./scripts/document-preload-plugin.mjs";
+import { standaloneCreditsPlugin } from "./scripts/standalone-credits.js";
 import { componentsSidebarPlugin } from "./scripts/sync-components-sidebar.mjs";
 import { questionAiPlugin } from "./server/question-ai.mjs";
 
@@ -157,6 +158,7 @@ export default defineConfig({
 		},
 		componentsSidebarPlugin(),
 		componentApiPlugin(),
+		standaloneCreditsPlugin(linkedPackageRoots),
 		documentPreloadPlugin(),
 		questionAiPlugin(),
 		rewriteDistDemoLoaderPlugin(),

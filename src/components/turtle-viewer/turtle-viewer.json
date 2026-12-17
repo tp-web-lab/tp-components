@@ -249,6 +249,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: Start with a blank drawing. Open **Code** to enter a program.\n\nvalue attribute\n: ```html\n  <tp-turtle-viewer show-code value=\"repeat(3) {&#10;  forward 100&#10;  right 120&#10;}\"></tp-turtle-viewer>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-turtle-viewer show-code>\n    <script type=\"tp/turtle\">\n      repeat(3) {\n        forward 100\n        right 120\n      }\n    </script>\n  </tp-turtle-viewer>\n  ```\n\nexternal file\n: ```html\n  <tp-turtle-viewer src=\"/docs/components/turtle-viewer/examples/triangle.txt\"></tp-turtle-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/turtle-viewer/turtle-viewer.js\";\n\n  const viewer = document.createElement(\"tp-turtle-viewer\");\n  viewer.setAttribute(\"show-code\", \"\");\n  viewer.value = \"repeat(3) {\\n  forward 100\\n  right 120\\n}\";\n  document.body.append(viewer);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Turtle viewer",
     "introduction": "The custom `<tp-turtle-viewer>` element lets you edit Turtle programs and preview their drawings.",

@@ -178,6 +178,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-memory></tp-memory>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the ordered list directly inside the **`<tp-memory>`** element.\n\n  ```html\n  <tp-memory label=\"Match the fruits\">\n    <ol><li>Apple</li><li>Pear</li><li>Plum</li></ol>\n  </tp-memory>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/memory/memory.js\";\n\n  const component = document.createElement(\"tp-memory\");\n  component.setAttribute(\"label\", \"Match the fruits\");\n  const ol = document.createElement(\"ol\");\n  const li = document.createElement(\"li\");\n  li.textContent = \"Apple\";\n  ol.append(li);\n  const li2 = document.createElement(\"li\");\n  li2.textContent = \"Pear\";\n  ol.append(li2);\n  const li3 = document.createElement(\"li\");\n  li3.textContent = \"Plum\";\n  ol.append(li3);\n  component.append(ol);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Memory",
     "introduction": "The custom `<tp-memory>` element creates a memory matching game.",

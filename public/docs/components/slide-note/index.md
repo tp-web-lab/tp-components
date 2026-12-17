@@ -35,6 +35,9 @@ value attribute
   <tp-slide-note value="Introduce the idea. [trigger=clic] Explain the next step."></tp-slide-note>
   ```
 
+internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
+
 internal script
 : ```html
   <tp-slide-note legend="Speaker notes" lang="en-GB" show-text="">

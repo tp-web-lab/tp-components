@@ -36,6 +36,20 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-python-playground-question>`.
+
+  ```html
+  <tp-python-playground-question open="" src="/docs/components/playground-question/examples/python/double.py">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Edit the source, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/playground-question/examples/python/double.test.py</dd>
+      <dt>Solution</dt><dd>Return value * 2.</dd>
+    </dl>
+  </tp-python-playground-question>
+  ```
+
 internal script
 : ```html
   <tp-python-playground-question>

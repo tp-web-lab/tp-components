@@ -50,8 +50,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-exercise>`** element.
+internal HTML
+: Place the description list directly inside the **`<tp-exercise>`** element.
 
   ```html
   <tp-exercise open="">
@@ -77,6 +77,9 @@ internal script
     </dl>
   </tp-exercise>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : Use `src` to load an HTML, Markdown, LaTeX, reStructuredText or AsciiDoc file. Provide the same definition list as for an inline exercise (Title, Context and Questions), optionally wrapped in `tp-exercise`. Set `open` and `timing` on the host.

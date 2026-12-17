@@ -391,6 +391,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-graph-petri></tp-graph-petri>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-petri>\n    <script type=\"tp/graph\">\n      {\"version\":1,\"nodes\":[],\"edges\":[]}\n    </script>\n  </tp-graph-petri>\n  ```\n\n  The component also accepts `tp/graph-petri` and `tp/tp-graph-petri`.\n\nexternal file\n: ```html\n  <tp-graph-petri src=\"/docs/components/graph-petri/examples/petri-intro.json\"></tp-graph-petri>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-petri/graph-petri.js\";\n\n  const component = document.createElement(\"tp-graph-petri\");\n  component.setAttribute(\"id\", \"petri-intro\");\n  component.setAttribute(\"grid\", \"\");\n  component.setAttribute(\"grid-size\", \"20\");\n  component.setAttribute(\"src\", \"/docs/components/graph-petri/examples/petri-intro.json\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Petri graph",
     "introduction": "The custom `<tp-graph-petri>` element edits and simulates place/transition Petri nets.",

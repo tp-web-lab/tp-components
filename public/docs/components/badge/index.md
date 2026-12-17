@@ -33,12 +33,15 @@ no content
 value attribute
 : The badge takes its label from child text.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-badge>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-badge>`** element.
 
   ```html
   <tp-badge variant="success" pulse="">Ready</tp-badge>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

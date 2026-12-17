@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the image directly inside the **`<tp-frame>`** element.
+internal HTML
+: Place the image directly inside the **`<tp-frame>`** element.
 
   ```html
   <tp-frame aspect-ratio="16:9" style="max-width: 24rem;">
     <img src="/docs/medias/logos/logo-tp.svg" alt="tp-components logo">
   </tp-frame>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

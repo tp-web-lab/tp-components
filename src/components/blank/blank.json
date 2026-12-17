@@ -154,6 +154,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-blank></tp-blank>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content; assign the answer through the JavaScript `value` property.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/blank/blank.js\";\n\n  const component = document.createElement(\"tp-blank\");\n  component.setAttribute(\"name\", \"capital\");\n  component.value = \"Paris\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Blank",
     "introduction": "The custom `<tp-blank>` element provides an answer slot for text, images or drawings.",

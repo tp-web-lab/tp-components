@@ -50,6 +50,32 @@ no content
 value attribute
 : Use `value-left` and `value-right` to initialize the two editors independently.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-diff-code-editor>`.
+
+  ```html
+  <tp-diff-code-editor>
+    <dl>
+      <dt>left</dt>
+      <dd><script type="tp/javascript" filename="before.js">
+  const message = "Hello";
+  const count = 3;
+  const prefix = "Greeting:";
+  console.log(prefix, message, count);
+  console.log("Done");
+      </script></dd>
+      <dt>right</dt>
+      <dd><script type="tp/javascript" filename="after.js">
+  const message = "Hello world";
+  const count = 3;
+  const prefix = "Greeting:";
+  console.log(prefix, message);
+  console.log("Done");
+      </script></dd>
+    </dl>
+  </tp-diff-code-editor>
+  ```
+
 internal script
 : ```html
   <tp-diff-code-editor>

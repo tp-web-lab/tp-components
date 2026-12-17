@@ -33,6 +33,9 @@ value attribute
 
   Loading source initializes the editor without executing the program.
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-javascript-tracer>

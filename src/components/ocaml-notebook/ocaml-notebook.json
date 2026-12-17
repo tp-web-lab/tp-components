@@ -147,6 +147,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-ocaml-notebook></tp-ocaml-notebook>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-ocaml-notebook>\n    <script type=\"tp/ocaml\">\n      let square x = x * x;;\n    </script>\n  </tp-ocaml-notebook>\n  ```\n\n  The component also accepts `tp/ocaml-notebook` and `tp/tp-ocaml-notebook`.\n\nexternal file\n: ```html\n  <tp-ocaml-notebook src=\"/docs/components/notebook/examples/introduction.json\"></tp-ocaml-notebook>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/ocaml-notebook/ocaml-notebook.js\";\n\n  const component = document.createElement(\"tp-ocaml-notebook\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/ocaml\");\n  script.setAttribute(\"query\", \"square 7;;\");\n  script.textContent = \"let square x = x * x;;\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "OCaml Notebook",
     "introduction": "The custom `<tp-ocaml-notebook>` element combines written explanations and executable OCaml code in an interactive notebook.",

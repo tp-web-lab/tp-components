@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-box>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-box>`** element.
 
   ```html
   <tp-box>
     <p>The workshop starts at <strong>9 a.m.</strong></p>
   </tp-box>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

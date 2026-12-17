@@ -216,6 +216,7 @@
       "summary": "OCaml compilation and execution with observation hooks."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-ocaml-tracer></tp-ocaml-tracer>\n  ```\n\nvalue attribute\n: ```html\n  <tp-ocaml-tracer value=\"let x = 42;;\"></tp-ocaml-tracer>\n  ```\n\n  Loading source initializes the editor without executing the program.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-ocaml-tracer>\n    <script type=\"tp/ocaml\">\n      let x = 42;;\n    </script>\n  </tp-ocaml-tracer>\n  ```\n\n  The component also accepts `tp/ocaml-tracer` and `tp/tp-ocaml-tracer`.\n\nexternal file\n: ```html\n  <tp-ocaml-tracer src=\"/docs/components/ocaml-tracer/examples/caught.ml\"></tp-ocaml-tracer>\n  ```\n\n  Set `trace` to load a saved JSON recording in place of the source program. Replaying the recording does not start the OCaml runtime.\n\nJavascript API\n: ```js\n  import \"/components/ocaml-tracer/ocaml-tracer.js\";\n\n  const component = document.createElement(\"tp-ocaml-tracer\");\n  component.setAttribute(\"src\", \"/docs/components/ocaml-tracer/examples/recursion.ml\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "commands": [
       {

@@ -109,6 +109,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-typewriting></tp-typewriting>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-typewriting>`** element.\n\n  ```html\n  <tp-typewriting speed=\"20\">\n    <p>Welcome to <strong>tp-components</strong>. Make your words appear progressively.</p>\n  </tp-typewriting>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/typewriting/typewriting.js\";\n\n  const component = document.createElement(\"tp-typewriting\");\n  component.setAttribute(\"speed\", \"20\");\n  const p = document.createElement(\"p\");\n  p.append(\"Welcome to \");\n  const strong = document.createElement(\"strong\");\n  strong.textContent = \"tp-components\";\n  p.append(strong);\n  p.append(\". Make your words appear progressively.\");\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Typewriting",
     "introduction": "The custom `<tp-typewriting>` element progressively reveals text one letter or one word at a time.",

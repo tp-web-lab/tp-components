@@ -40,8 +40,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-binary>`** element.
+internal HTML
+: Place the ordered list directly inside the **`<tp-binary>`** element.
 
   ```html
   <tp-binary>
@@ -57,6 +57,9 @@ internal script
           </ol>
         </tp-binary>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

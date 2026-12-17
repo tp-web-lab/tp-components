@@ -1611,8 +1611,7 @@ export class TpCodeEditor extends TpRenderable {
 		const renderedLinesHeight = Array.from(
 			this.container.querySelectorAll<HTMLElement>(".cm-line"),
 		).reduce(
-			(height, line) =>
-				height + Math.ceil(line.getBoundingClientRect().height),
+			(height, line) => height + Math.ceil(line.getBoundingClientRect().height),
 			0,
 		);
 		const measuredContentHeight = Math.ceil(
@@ -1689,6 +1688,28 @@ export class TpCodeEditor extends TpRenderable {
 		const selection = this.editor.state.selection.main;
 
 		return selection.empty && selection.to === this.editor.state.doc.length;
+	}
+
+	/** Returns whether the main selection covers all nonempty source text. */
+	public isAllSelected(): boolean {
+		const state = this.editor?.state;
+		return (
+			!!state &&
+			state.doc.length > 0 &&
+			state.selection.main.from === 0 &&
+			state.selection.main.to === state.doc.length
+		);
+	}
+
+	/** Collapses the selection at the start of the source. */
+	public moveToStart(): void {
+		this.editor?.dispatch({ selection: { anchor: 0 }, scrollIntoView: true });
+	}
+
+	/** Inserts text at the cursor or replaces the selection as an undoable edit. */
+	public replaceSelection(text: string): void {
+		if (!this.readonly && this.editor)
+			this.editor.dispatch(this.editor.state.replaceSelection(text));
 	}
 
 	/**

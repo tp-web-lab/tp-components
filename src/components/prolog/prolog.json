@@ -251,6 +251,7 @@
       "summary": "Prolog execution in the browser."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-prolog></tp-prolog>\n  ```\n\nvalue attribute\n: ```html\n  <tp-prolog value=\"square(X, Y) :- Y is X * X.\"></tp-prolog>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-prolog>\n    <script type=\"tp/prolog\">\n      square(X, Y) :- Y is X * X.\n    </script>\n  </tp-prolog>\n  ```\n\n  The component also accepts `tp/prolog` and `tp/tp-prolog`.\n\nexternal file\n: ```html\n  <tp-prolog src=\"/docs/components/prolog/examples/colors.pl\"></tp-prolog>\n  ```\n\n  The external program takes precedence over `value` and the inline script. Reset loads changes.\n\nJavascript API\n: ```js\n  import \"/components/prolog/prolog.js\";\n\n  const component = document.createElement(\"tp-prolog\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/prolog\");\n  script.textContent = \"color(red).\\ncolor(green).\\ncolor(blue).\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Prolog",
     "introduction": "The custom `<tp-prolog>` element provides an interactive Prolog interpreter.",

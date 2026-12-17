@@ -39,6 +39,9 @@ value attribute
   <tp-prolog value="square(X, Y) :- Y is X * X."></tp-prolog>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-prolog>

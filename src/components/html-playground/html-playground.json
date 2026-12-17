@@ -317,6 +317,7 @@
       "summary": "Runtime schema validation."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-html-playground></tp-html-playground>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-html-playground>\n    <script type=\"tp/json\">{\"files\":[]}</script>\n  </tp-html-playground>\n  ```\n\n  The component also accepts `tp/html-playground` and `tp/tp-html-playground`.\n\nexternal file\n: ```html\n  <tp-html-playground src=\"./project.json\"></tp-html-playground>\n  ```\n\n  ```html\n  <tp-html-playground repository=\"./project/\"></tp-html-playground>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/html-playground/html-playground.js\";\n\n  const component = document.createElement(\"tp-html-playground\");\n  component.setAttribute(\"src\", \"/docs/components/_shared/intro-projects/html.json\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "HTML Playground",
     "introduction": "The custom `<tp-html-playground>` element edits and runs an HTML project.",

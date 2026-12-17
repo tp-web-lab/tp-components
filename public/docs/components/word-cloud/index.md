@@ -42,8 +42,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-word-cloud>`** element.
+internal HTML
+: Place the ordered list directly inside the **`<tp-word-cloud>`** element.
 
   ```html
   <tp-word-cloud shape="circle" color="glaz" bg-color="glaz" scale="1" rotate="0">
@@ -61,6 +61,9 @@ internal script
     </ol>
   </tp-word-cloud>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

@@ -307,6 +307,7 @@
       "summary": "Runtime schema validation."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-markdown-playground></tp-markdown-playground>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-markdown-playground>\n    <script type=\"tp/json\">{\"files\":[]}</script>\n  </tp-markdown-playground>\n  ```\n\n  The component also accepts `tp/markdown-playground` and `tp/tp-markdown-playground`.\n\nexternal file\n: ```html\n  <tp-markdown-playground src=\"./project.json\"></tp-markdown-playground>\n  ```\n\n  ```html\n  <tp-markdown-playground repository=\"./project/\"></tp-markdown-playground>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/markdown-playground/markdown-playground.js\";\n\n  const component = document.createElement(\"tp-markdown-playground\");\n  component.setAttribute(\"src\", \"/docs/components/_shared/intro-projects/markdown.json\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Markdown Playground",
     "introduction": "The custom `<tp-markdown-playground>` element edits and renders a Markdown project.",

@@ -40,8 +40,8 @@ no content
 value attribute
 : To supply puzzle rows as an attribute, use `puzzle`. Separate rows with `&#10;` in HTML. This attribute takes precedence over an ordered or unordered child list with one row per item.
 
-internal script
-: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-kakuro>`** element.
+internal HTML
+: Place the ordered list directly inside the **`<tp-kakuro>`** element.
 
   ```html
   <tp-kakuro>
@@ -57,6 +57,9 @@ internal script
     </ol>
   </tp-kakuro>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

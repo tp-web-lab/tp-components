@@ -215,6 +215,7 @@
       "summary": "OCaml toplevel compiled to JavaScript, including the standard library and browser bindings."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-ocaml></tp-ocaml>\n  ```\n\nvalue attribute\n: ```html\n  <tp-ocaml value=\"let count = ref 0;;\" query=\"incr count; !count;;\"></tp-ocaml>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-ocaml query=\"square 7;;\">\n    <script type=\"tp/ocaml\">\n      let square x = x * x;;\n    </script>\n  </tp-ocaml>\n  ```\n\n  The component also accepts `tp/ocaml` and `tp/tp-ocaml`.\n\nexternal file\n: ```html\n  <tp-ocaml src=\"/docs/components/ocaml/examples/functions.ml\" query=\"square 7;;\"></tp-ocaml>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/ocaml/ocaml.js\";\n\n  const component = document.createElement(\"tp-ocaml\");\n  component.setAttribute(\"query\", \"square 7;;\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/ocaml\");\n  script.textContent = \"let square x = x * x;;\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "OCaml",
     "introduction": "The custom `<tp-ocaml>` element provides an interactive OCaml interpreter.",

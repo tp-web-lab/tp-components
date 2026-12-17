@@ -35,7 +35,7 @@ const FLIP_CARD_SIDES: FlipCardSide[] = ["recto", "verso"];
  * @summary Displays a card that cycles through its faces in order.
  * @tagname tp-flip-card
  * @attr {boolean} disabled = false - Prevents the card from being flipped.
- * @attr {boolean} fit-content = false - Adapts the card dimensions to the verso of a definition list or the largest item of an ordered or unordered list.
+ * @attr {boolean} fit-content = false - Adapts the card dimensions to the largest list item or the verso of a legacy definition list.
  * @attr {boolean} flipped = false - Starts on the second face when present.
  * @attr {string} button-position = "bottom end" - Position of the flip button or slider, or none to hide it.
  *
@@ -50,10 +50,10 @@ const FLIP_CARD_SIDES: FlipCardSide[] = ["recto", "verso"];
  * @eventdetail tp-flip-card-change { flipped: boolean }
  * @example
  * <tp-flip-card>
- * <dl>
- *   <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>
- *   <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>
- * </dl>
+ *   <ol>
+ *     <li>What is the capital of France?</li>
+ *     <li>Paris</li>
+ *   </ol>
  * </tp-flip-card>
  */
 export class TpFlipCard extends TpRenderable {

@@ -469,7 +469,7 @@ describe("<tp-prose-editor>", () => {
 		const surface = editor.querySelector<HTMLElement>(
 			"[data-tp-prose-editor-surface]",
 		);
-		const htmlSource = editor.querySelector<HTMLTextAreaElement>(
+		const htmlSource = editor.querySelector<HTMLDivElement>(
 			"[data-tp-prose-editor-html-source]",
 		);
 		const htmlRendered = editor.querySelector<HTMLElement>(
@@ -482,15 +482,10 @@ describe("<tp-prose-editor>", () => {
 
 		expect(surface?.hidden).toBe(true);
 		expect(htmlSource?.hidden).toBe(false);
-		expect(htmlSource?.value).toBe("<p>Hello</p>");
-		expect(htmlSource?.selectionStart).toBe(htmlSource?.selectionEnd);
-
-		if (htmlSource === null) {
-			throw new Error("HTML source not found");
-		}
-
-		htmlSource.value = "<h1>Updated</h1>";
-		htmlSource.dispatchEvent(new Event("input"));
+		const code = required(htmlSource?.querySelector("tp-code-editor"));
+		expect(code.language).toBe("html");
+		expect(code.getValue()).toBe("<p>Hello</p>");
+		code.setValue("<h1>Updated</h1>");
 
 		expect(editor.getHTML()).toBe("<h1>Updated</h1>");
 
@@ -499,7 +494,7 @@ describe("<tp-prose-editor>", () => {
 
 		expect(window.getSelection()?.toString()).toBe("");
 		expect(surface?.hidden).toBe(true);
-		expect(htmlSource.hidden).toBe(true);
+		expect(htmlSource?.hidden).toBe(true);
 		expect(htmlRendered?.hidden).toBe(false);
 		expect(htmlRendered?.querySelector("h1")?.textContent).toBe("Updated");
 		expect(editor.getHTML()).toBe("<h1>Updated</h1>");
@@ -523,13 +518,65 @@ describe("<tp-prose-editor>", () => {
 		expect(window.getSelection()?.rangeCount).toBe(0);
 	});
 
+	it("resets, discards or applies source changes as one undoable edit", async () => {
+		document.body.innerHTML =
+			"<tp-prose-editor><p>Original</p></tp-prose-editor>";
+		await flush();
+		const editor = required(document.querySelector("tp-prose-editor"));
+		const panel = required(
+			editor.querySelector<HTMLElement>("[data-tp-prose-editor-html-source]"),
+		);
+		const source = () => required(panel.querySelector("tp-code-editor"));
+		const action = (name: string) =>
+			required(
+				panel.querySelector<HTMLElement>(`[data-html-source-action="${name}"]`),
+			).click();
+		const input = vi.fn();
+		editor.addEventListener("tp-prose-editor-input", input);
+		editor.showHtmlCode();
+		await flush();
+		expect(
+			panel.querySelectorAll(
+				"tp-toolbar tp-icon-button[data-html-source-action]",
+			),
+		).toHaveLength(3);
+		source().setValue("<p>Discard</p>");
+		action("reset");
+		expect(source().getValue()).toBe("<p>Original</p>");
+		source().setValue("<p>Discard</p>");
+		action("close");
+		expect(editor.getHTML()).toBe("<p>Original</p>");
+		expect(input).not.toHaveBeenCalled();
+		editor.showHtmlCode();
+		source().setValue("<h2>Applied</h2>");
+		action("run");
+		expect(panel.hidden).toBe(true);
+		expect(editor.querySelector(".ProseMirror h2")?.textContent).toBe(
+			"Applied",
+		);
+		expect(editor.getAttribute("value")).toBe("<h2>Applied</h2>");
+		expect(input).toHaveBeenCalledTimes(1);
+		editor.undo();
+		expect(editor.getHTML()).toBe("<p>Original</p>");
+		editor.showHtmlCode();
+		source().setValue("<p>Editor</p>");
+		editor.showEditor();
+		expect(editor.getHTML()).toBe("<p>Editor</p>");
+		editor.readonly = true;
+		editor.showHtmlCode();
+		expect(source().readonly).toBe(true);
+		source().setValue("<p>Blocked</p>");
+		editor.showEditor();
+		expect(editor.getHTML()).toBe("<p>Editor</p>");
+	});
+
 	it("présente le code HTML avec retours à la ligne et indentation", async () => {
 		document.body.innerHTML =
 			"<tp-prose-editor><blockquote><p>Quote</p></blockquote><p>World</p></tp-prose-editor>";
 		await flush();
 
 		const editor = getEditor();
-		const htmlSource = editor.querySelector<HTMLTextAreaElement>(
+		const htmlSource = editor.querySelector<HTMLDivElement>(
 			"[data-tp-prose-editor-html-source]",
 		);
 
@@ -538,7 +585,7 @@ describe("<tp-prose-editor>", () => {
 			?.click();
 		editor.querySelector<HTMLElement>('li[data-html-action="code"]')?.click();
 
-		expect(htmlSource?.value).toBe(
+		expect(htmlSource?.querySelector("tp-code-editor")?.getValue()).toBe(
 			["<blockquote>", "  <p>Quote</p>", "</blockquote>", "<p>World</p>"].join(
 				"\n",
 			),
@@ -1683,9 +1730,9 @@ describe("<tp-prose-editor>", () => {
 		const editor = document.createElement(
 			"tp-prose-editor",
 		) as unknown as HTMLElement & {
-			setHTMLCodeMode(enabled: boolean): boolean;
-			setHTMLRenderMode(enabled: boolean): boolean;
-			restoreEditorMode(): boolean;
+			setHTMLCodeMode(): void;
+			setHTMLRenderMode(): void;
+			restoreEditorMode(): void;
 			insertTextInHTMLSource(text: string): void;
 			loadSelectedHTMLFile(event: Event): Promise<void>;
 			loadSelectedMarkdownFile(event: Event): Promise<void>;
@@ -1707,9 +1754,10 @@ describe("<tp-prose-editor>", () => {
 			normalizeHTMLFilename(filename: string): string;
 			createHTMLDocument(): string;
 		};
-		expect(editor.setHTMLCodeMode(true)).toBe(false);
-		expect(editor.setHTMLRenderMode(true)).toBe(false);
-		expect(editor.restoreEditorMode()).toBe(false);
+		editor.setHTMLCodeMode();
+		editor.setHTMLRenderMode();
+		editor.restoreEditorMode();
+		expect(editor.childElementCount).toBe(0);
 		editor.insertTextInHTMLSource("ignored");
 		await editor.loadSelectedHTMLFile(new Event("change"));
 		await editor.loadSelectedMarkdownFile(new Event("change"));
@@ -1738,12 +1786,28 @@ describe("<tp-prose-editor>", () => {
 		document.body.append(editor);
 		await flush();
 		expect(editor.createHTMLDocument()).toContain("<!doctype html>");
-		expect(editor.setHTMLCodeMode(true)).toBe(true);
-		expect(editor.setHTMLCodeMode(true)).toBe(true);
+		editor.setHTMLCodeMode();
+		const panel = required(
+			editor.querySelector<HTMLElement>("[data-tp-prose-editor-html-source]"),
+		);
+		const source = required(panel.querySelector("tp-code-editor"));
+		expect(panel.hidden).toBe(false);
+		editor.setHTMLCodeMode();
+		expect(panel.querySelector("tp-code-editor")).toBe(source);
 		editor.insertTextInHTMLSource("<strong>x</strong>");
-		expect(editor.setHTMLRenderMode(true)).toBe(true);
-		expect(editor.restoreEditorMode()).toBe(true);
-		expect(editor.setHTMLCodeMode(false)).toBe(true);
+		const html = '<sl-card><span slot="header">Title</span></sl-card>';
+		source.setValue(html);
+		editor.setHTMLRenderMode();
+		const rendered = required(
+			editor.querySelector<HTMLElement>("[data-tp-prose-editor-html-rendered]"),
+		);
+		expect(panel.hidden).toBe(true);
+		expect(rendered.hidden).toBe(false);
+		expect(rendered.innerHTML).toBe(html);
+		editor.restoreEditorMode();
+		expect(rendered.hidden).toBe(true);
+		expect(editor.createHTMLDocument()).toContain(html);
+		expect(editor.createHTMLDocument()).not.toContain("components/sl-card");
 	});
 });
 

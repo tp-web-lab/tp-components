@@ -37,6 +37,9 @@ value attribute
   <tp-text-to-speech value="Welcome to tp-components. This example uses the browser speech synthesis service."></tp-text-to-speech>
   ```
 
+internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
+
 internal script
 : ```html
   <tp-text-to-speech lang="en-GB" show-text="">

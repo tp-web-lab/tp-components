@@ -3,6 +3,7 @@
  */
 
 import { toolLoadedScript } from "@tp/tp-utilities";
+import { embeddedRuntime } from "../../utilities/embedded-runtime.js";
 import type { TpExecutionDocument } from "../playground/playground.js";
 
 import {
@@ -104,7 +105,7 @@ export async function buildSqlExecutionDocument(
 <!doctype html>
 <html>
 <head>
-  <script src="${SQL_JS_URL}"></script>
+  <script src="${embeddedRuntime("sql") ?? SQL_JS_URL}"></script>
   <style>
     #sql-output {
       display: grid;
@@ -188,6 +189,10 @@ export async function buildSqlExecutionDocument(
   ${createConsoleBridgeScript()}
 
 <script>
+// Sandboxed previews and some file URLs have no persistent storage.
+const storage = (() => {
+  try { return window.localStorage; } catch { return null; }
+})();
 function extractSchema(db) {
   const tables = db.exec(
     "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
@@ -227,11 +232,11 @@ function saveDb(db, key) {
     binary += String.fromCharCode(data[index]);
   }
 
-  localStorage.setItem(key, btoa(binary));
+  storage?.setItem(key, btoa(binary));
 }
 
 function loadDb(SQL, key) {
-  const saved = localStorage.getItem(key);
+  const saved = storage?.getItem(key);
 
   if (!saved) {
     return null;
@@ -328,13 +333,13 @@ async function main() {
     const SQL = await initSqlJs({
       locateFile: (file) => '${SQL_WASM_BASE_URL}' + file,
     });
-    ${toolLoadedScript("sqljs", "sql.js", JSON.stringify("1.13.0"))}
+    ${toolLoadedScript("sqljs", "sql.js", JSON.stringify(embeddedRuntime("sql") ? "1.14.1" : "1.13.0"))}
 
-    const shouldReset = localStorage.getItem(resetKey) === '1';
+    const shouldReset = storage?.getItem(resetKey) === '1';
 
     if (shouldReset) {
-      localStorage.removeItem(storageKey);
-      localStorage.removeItem(resetKey);
+      storage?.removeItem(storageKey);
+      storage?.removeItem(resetKey);
     }
 
     const database = ${JSON.stringify(database)};

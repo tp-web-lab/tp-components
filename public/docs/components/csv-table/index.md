@@ -38,6 +38,9 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
+
 internal script
 : ```html
   <tp-csv-table heading="">

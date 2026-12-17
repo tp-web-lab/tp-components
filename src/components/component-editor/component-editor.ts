@@ -60,6 +60,10 @@
  * @summary Native time field with labels, constraints, picker access, and clearing.
  */
 /**
+ * @credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
+ * @summary LaTeX.js conversion and patched TikZJax assets.
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
@@ -69,6 +73,13 @@ import { type DefaultTreeAdapterTypes, parseFragment } from "parse5";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { latexMarkup } from "../../utilities/latex-markup.js";
+import {
+	convertMarkup,
+	htmlToMarkup,
+	type MarkupLanguage,
+	markupFormats,
+	normalizeMarkupLanguage,
+} from "../../utilities/markup-conversion.js";
 import { nativeMarkup } from "../../utilities/native-markup.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
@@ -95,6 +106,7 @@ import {
 	componentAttributes,
 	getComponentDoc,
 } from "../../utilities/component-doc.js";
+import { isCustomElementName } from "../../utilities/component-imports.js";
 import catalog from "../component-viewer/controls.json";
 import style from "./component-editor.css?inline";
 
@@ -168,7 +180,7 @@ function fieldTag(item: ApiItem): string {
 /**
  * @tagname tp-component-editor
  * @accessibility Labels the demo region and provides keyboard controls for resetting the example, reloading the preview and displaying its source.
- * @summary Edits a TP component using its documented attributes and content.
+ * @summary Edits a custom element using its attributes and content, with documented controls for TP components.
  * @attr {string} tag = "" - Component tag, inferred from the example when omitted.
  * @attr {string} src = "" - External HTML example.
  * @attr {string} api-src = "" - Override the component manifest URL.
@@ -187,6 +199,13 @@ export class TpComponentEditor extends TpRenderable {
 	private inlineSource: string | null = null;
 	private source = "";
 	private contentOverride: string | null = null;
+	private contentDraft?: {
+		language: MarkupLanguage;
+		source: string;
+		conversion?: Promise<boolean>;
+	};
+	private lastSource?: { language: MarkupLanguage; source: string };
+	private contentSwitch = 0;
 	private baseUrl = "";
 	private componentTag = "";
 	private editable = false;
@@ -195,6 +214,7 @@ export class TpComponentEditor extends TpRenderable {
 	private cleared = new Set<string>();
 	private revision = 0;
 	private request: AbortController | null = null;
+	private previewTimer: number | undefined;
 	private previewObserver: MutationObserver | null = null;
 	private preview: Element | null = null;
 	private pendingPreviewValues = new Map<string, string | null>();
@@ -234,12 +254,16 @@ export class TpComponentEditor extends TpRenderable {
 			void this.load();
 	}
 	protected disconnectedCallback(): void {
+		window.clearTimeout(this.previewTimer);
+		this.contentDraft = undefined;
+		this.contentSwitch++;
 		this.revision++;
 		this.request?.abort();
 		this.previewObserver?.disconnect();
 		this.preview = null;
 	}
 	private get attributesApi(): ApiItem[] {
+		if (!this.componentTag.startsWith("tp-")) return this.api?.attributes ?? [];
 		const attributes = this.api ? componentAttributes(this.api) : [];
 		if (
 			!this.hasAttribute("demo") &&
@@ -251,6 +275,10 @@ export class TpComponentEditor extends TpRenderable {
 	}
 
 	private async load(): Promise<void> {
+		window.clearTimeout(this.previewTimer);
+		this.contentSwitch++;
+		this.contentDraft = undefined;
+		this.lastSource = undefined;
 		const revision = ++this.revision;
 		this.request?.abort();
 		this.previewObserver?.disconnect();
@@ -270,19 +298,30 @@ export class TpComponentEditor extends TpRenderable {
 			}
 			if (revision !== this.revision) return;
 			const parsed = new DOMParser().parseFromString(source, "text/html");
-			const inferred = [...parsed.body.querySelectorAll("*")].find((item) =>
-				item.localName.startsWith("tp-"),
+			const inferred = [...parsed.body.querySelectorAll("*")].find(
+				(item) =>
+					item instanceof HTMLElement && isCustomElementName(item.localName),
 			)?.localName;
 			const tag = this.tag.trim() || inferred || "";
-			if (!/^tp-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag))
+			if (!isCustomElementName(tag))
 				throw new Error(
-					"Provide a component tag or an HTML example containing a tp-* component.",
+					"Provide a custom element tag or an HTML example containing one.",
 				);
 
-			const api = await getComponentDoc(
-				tag,
-				this.apiSrc ? resolveComponentSourceUrl(this, this.apiSrc) : undefined,
-			);
+			const api: Api = tag.startsWith("tp-")
+				? await getComponentDoc(
+						tag,
+						this.apiSrc
+							? resolveComponentSourceUrl(this, this.apiSrc)
+							: undefined,
+					)
+				: {
+						tagname: tag,
+						attributes: Array.from(
+							parsed.getElementsByTagName(tag)[0]?.attributes ?? [],
+							({ name }) => ({ name, type: "string" }),
+						),
+					};
 			if (revision !== this.revision) return;
 			this.api = api;
 			this.componentTag = tag;
@@ -290,7 +329,8 @@ export class TpComponentEditor extends TpRenderable {
 			this.source = source || api.examples?.[0]?.code || `<${tag}></${tag}>`;
 			const original = new DOMParser()
 				.parseFromString(this.source, "text/html")
-				.querySelector(tag);
+				.getElementsByTagName(tag)
+				.item(0);
 			// A contextual example may load the component from a chapter or another document.
 			this.values = new Map(
 				this.attributesApi.map((item) => [
@@ -339,21 +379,27 @@ export class TpComponentEditor extends TpRenderable {
 		const api = this.api;
 		if (!api) return;
 		const editing = this.editable
-			? `<h3>Attributes setting</h3><div data-component-controls></div><h3>Content setting</h3><tp-textfield data-component-content label="Content (HTML)" clearable multiline rows="${initialIntegerAttribute(this, "--tp-component-viewer-content-rows", 2)}"></tp-textfield><div class="tp-component-viewer-actions"><tp-button data-component-reset>Reset defaults</tp-button><tp-button data-component-reload>Reload preview</tp-button></div><p>Reload preview applies initialization-only settings.</p>`
+			? `<h3>Attributes setting</h3><div data-component-controls></div><h3>Content</h3>
+            <div class="tp-component-editor-content-controls">
+            <label>Editor <select data-content-editor aria-label="Content editor"><option value="tp-textfield">tp-textfield</option><option value="tp-code-editor">tp-code-editor</option><option value="tp-prose-editor">tp-prose-editor</option></select></label>
+            <label data-content-language-label hidden>Language <select data-content-language aria-label="Content language">${markupFormats.map(({ language, label }) => `<option value="${language}">${language === "html" ? "HTML" : label}</option>`).join("")}</select></label>
+            </div><p data-content-error role="alert" hidden></p><div data-content-host></div><div class="tp-component-viewer-actions"><tp-button data-component-reset>Reset defaults</tp-button><tp-button data-component-reload>Reload preview</tp-button></div><p>Reload preview applies initialization-only settings.</p>`
 			: `<p>The example does not contain an editable &lt;${escapeHtml(this.componentTag)}&gt; element.</p>`;
 		this.innerHTML = `<section class="tp-component-viewer-demo" aria-label="Component demo"><div data-component-preview></div><tp-icon-button data-component-source-toggle name="code" label="Show markup source" aria-pressed="false"></tp-icon-button><div data-component-source hidden></div>${editing}</section>`;
-		const content = this.querySelector<ValueControl>(
-			"[data-component-content]",
+		const selector = this.querySelector<HTMLSelectElement>(
+			"[data-content-editor]",
 		);
-		if (content) {
-			content.value =
-				this.configuredDocument().querySelector(this.componentTag)?.innerHTML ??
-				"";
-			content.addEventListener("input", () => {
-				if (this.contentOverride === content.value) return;
-				this.contentOverride = content.value;
-				this.renderPreview();
+		if (selector) {
+			selector.addEventListener("change", () => {
+				void this.setContentEditor(selector.value);
 			});
+			const language = this.querySelector<HTMLSelectElement>(
+				"[data-content-language]",
+			);
+			language?.addEventListener("change", () => {
+				void this.setContentLanguage(language.value);
+			});
+			void this.setContentEditor("tp-textfield");
 		}
 		const toggle = this.querySelector("[data-component-source-toggle]");
 		this.toggleSourceAction = () => {
@@ -395,8 +441,11 @@ export class TpComponentEditor extends TpRenderable {
 		fields.setAttribute("align", "start");
 		fields.dataset.componentFields = "";
 		container?.append(fields);
+		if (!this.componentTag.startsWith("tp-")) {
+			this.renderCustomAttributes(fields);
+		}
 		const nonBooleans = this.attributesApi.filter(
-			(item) => item.type !== "boolean",
+			(item) => this.componentTag.startsWith("tp-") && item.type !== "boolean",
 		);
 		const ordered = [
 			...nonBooleans.filter((item) => this.choices(item)),
@@ -472,6 +521,60 @@ export class TpComponentEditor extends TpRenderable {
 		this.syncControls();
 		this.renderPreview();
 	}
+	// Without a manifest an empty value and an absent attribute are distinct.
+	private renderCustomAttributes(fields: HTMLElement): void {
+		const addRow = (name: string) => {
+			const row = document.createElement("tp-cluster");
+			const field = document.createElement("tp-textfield");
+			field.dataset.componentSetting = name;
+			field.setAttribute("label", name);
+			field.setAttribute("label-position", "top");
+			field.setAttribute("clearable", "");
+			field.value = this.values.get(name) ?? "";
+			const update = () => this.apply(name, field.value);
+			field.addEventListener("input", update);
+			field.addEventListener("change", update);
+			const remove = document.createElement("tp-icon-button");
+			remove.setAttribute("name", "close");
+			remove.setAttribute("label", `Remove ${name}`);
+			remove.addEventListener("click", () => {
+				this.apply(name, null);
+				row.remove();
+			});
+			row.append(field, remove);
+			fields.append(row);
+			return field;
+		};
+		for (const [name, value] of this.values) if (value !== null) addRow(name);
+		const actions = document.createElement("tp-cluster");
+		const input = document.createElement("tp-textfield");
+		input.setAttribute("label", "Attribute name");
+		input.setAttribute("clearable", "");
+		input.dataset.attributeName = "";
+		const add = document.createElement("tp-button");
+		add.textContent = "Add attribute";
+		add.dataset.addAttribute = "";
+		const error = document.createElement("span");
+		error.setAttribute("role", "alert");
+		add.addEventListener("click", () => {
+			const name = input.value.trim().toLowerCase();
+			if (!/^[a-z_:][a-z0-9._:-]*$/.test(name)) {
+				error.textContent = "Enter a valid attribute name.";
+				return;
+			}
+			if (this.values.get(name) != null) {
+				error.textContent = "This attribute already exists.";
+				return;
+			}
+			error.textContent = "";
+			this.apply(name, "");
+			input.value = "";
+			addRow(name).focus();
+		});
+		actions.append(input, add, error);
+		fields.after(actions);
+	}
+
 	private apply(name: string, value: string | null): void {
 		this.values.set(name, value);
 		if (!this.preview) this.pendingPreviewValues.set(name, value);
@@ -495,6 +598,7 @@ export class TpComponentEditor extends TpRenderable {
 		for (const control of this.querySelectorAll<ValueControl>(
 			"[data-component-setting]",
 		)) {
+			if (control.closest("tp-component-editor") !== this) continue;
 			const item = this.attributesApi.find(
 				(item) => item.name === control.dataset.componentSetting,
 			);
@@ -510,17 +614,251 @@ export class TpComponentEditor extends TpRenderable {
 				: value;
 		}
 	}
+	/** Selects a markup language for tp-code-editor, converting the current component content. */
+	public setContentLanguage(language: string): Promise<void> {
+		return this.setContentEditor(
+			"tp-code-editor",
+			normalizeMarkupLanguage(language),
+		);
+	}
+
+	private contentError(message: string): void {
+		const alert = this.querySelector<HTMLElement>(
+			":scope > section > [data-content-error]",
+		);
+		if (alert) {
+			alert.hidden = !message;
+			alert.textContent = message;
+		}
+	}
+
+	/** Converts any pending markup edit to HTML before reading getConfiguredHTML(). Returns false for failed or superseded edits. */
+	public async flushContent(): Promise<boolean> {
+		const draft = this.contentDraft;
+		if (!draft) return true;
+		window.clearTimeout(this.previewTimer);
+		if (!draft.conversion) draft.conversion = this.convertContent(draft);
+		return draft.conversion;
+	}
+
+	private async convertContent(draft: {
+		language: MarkupLanguage;
+		source: string;
+	}): Promise<boolean> {
+		try {
+			const html = draft.source.trim()
+				? await convertMarkup(draft.source, draft.language, "html", {
+						baseURL: this.baseUrl,
+					})
+				: "";
+			if (this.contentDraft !== draft) return false;
+			this.contentDraft = undefined;
+			this.lastSource = { language: draft.language, source: draft.source };
+			this.contentOverride = html;
+			this.contentError("");
+			this.renderPreview();
+			return true;
+		} catch (error) {
+			if (this.contentDraft === draft)
+				this.contentError(
+					error instanceof Error ? error.message : String(error),
+				);
+			return false;
+		}
+	}
+
+	private sourceFor(language: MarkupLanguage): string {
+		if (this.lastSource?.language === language) return this.lastSource.source;
+		const html = this.contentHTML();
+		return language === "html" || !html.trim()
+			? html
+			: htmlToMarkup(html, language);
+	}
+
+	/** Selects tp-textfield (default), tp-code-editor or tp-prose-editor for the component's inner HTML. */
+	public async setContentEditor(
+		mode: string,
+		language?: MarkupLanguage,
+	): Promise<void> {
+		const selector = this.querySelector<HTMLSelectElement>(
+			":scope > section > .tp-component-editor-content-controls [data-content-editor]",
+		);
+		const host = this.querySelector<HTMLElement>(
+			":scope > section > [data-content-host]",
+		);
+		if (
+			!selector ||
+			!host ||
+			!["tp-textfield", "tp-code-editor", "tp-prose-editor"].includes(mode)
+		)
+			return;
+		const languageSelect = this.querySelector<HTMLSelectElement>(
+			":scope > section > .tp-component-editor-content-controls [data-content-language]",
+		);
+		if (!languageSelect) return;
+		const target =
+			mode === "tp-code-editor"
+				? (language ?? normalizeMarkupLanguage(languageSelect.value))
+				: "html";
+		const current = host.firstElementChild;
+		const version = ++this.contentSwitch;
+		const restore = () => {
+			selector.value = current?.localName ?? "tp-textfield";
+			languageSelect.value =
+				current?.getAttribute("language") ?? languageSelect.value;
+		};
+		if (this.contentDraft && !(await this.flushContent())) {
+			if (version === this.contentSwitch) restore();
+			return;
+		}
+		if (version !== this.contentSwitch) return;
+		selector.value = mode;
+		if (
+			current?.localName === mode &&
+			(mode !== "tp-code-editor" || current.getAttribute("language") === target)
+		) {
+			restore();
+			return;
+		}
+		if (mode === "tp-prose-editor" && !customElements.get(mode)) {
+			try {
+				await import("../prose-editor/prose-editor.js");
+			} catch {
+				if (version === this.contentSwitch && host.isConnected) {
+					selector.value = host.firstElementChild?.localName ?? "tp-textfield";
+					const alert = document.createElement("p");
+					alert.setAttribute("role", "alert");
+					alert.textContent = "Unable to load tp-prose-editor.";
+					host.querySelector("[role=alert]")?.remove();
+					host.append(alert);
+				}
+				return;
+			}
+			if (
+				!host.isConnected ||
+				version !== this.contentSwitch ||
+				selector.value !== mode ||
+				host.firstElementChild?.localName === mode
+			)
+				return;
+		}
+		const field = document.createElement(mode) as ValueControl;
+		field.dataset.componentContent = "";
+		field.setAttribute("aria-label", "Content (HTML)");
+		if (mode === "tp-textfield") {
+			field.setAttribute("placeholder", "Type some html code...");
+			field.setAttribute("multiline", "");
+			field.setAttribute("clearable", "");
+			field.setAttribute(
+				"rows",
+				String(
+					initialIntegerAttribute(
+						this,
+						"--tp-component-viewer-content-rows",
+						2,
+					),
+				),
+			);
+		} else if (mode === "tp-code-editor") {
+			field.setAttribute("language", target);
+			field.setAttribute("aria-label", `Content (${target})`);
+			field.setAttribute("line-numbers", "");
+			field.setAttribute("word-wrap", "");
+		}
+		// Switching views alone must not replace the original markup with a normalized document.
+		try {
+			field.value = this.sourceFor(target);
+		} catch (error) {
+			restore();
+			this.contentError(error instanceof Error ? error.message : String(error));
+			return;
+		}
+		this.contentError("");
+		languageSelect
+			.closest("label")
+			?.toggleAttribute("hidden", mode !== "tp-code-editor");
+		if (mode === "tp-code-editor") languageSelect.value = target;
+		host.replaceChildren(field);
+		field.addEventListener(
+			mode === "tp-textfield" ? "input" : `${mode}-input`,
+			(event) => {
+				if (
+					field.parentNode !== host ||
+					(mode !== "tp-textfield" && event.target !== field)
+				)
+					return;
+				const value =
+					mode === "tp-textfield"
+						? field.value
+						: (event as CustomEvent<{ value: string }>).detail.value;
+				if (target !== "html") {
+					this.contentDraft = { language: target, source: value };
+					this.contentError("");
+					window.clearTimeout(this.previewTimer);
+					this.previewTimer = window.setTimeout(
+						() => void this.flushContent(),
+						350,
+					);
+					return;
+				}
+				if (this.contentOverride === value) return;
+				this.lastSource = undefined;
+				this.contentOverride = value;
+				if (mode === "tp-textfield") this.renderPreview();
+				else {
+					// Apply and mode switches read the new HTML immediately. Only iframe rebuilding waits.
+					window.clearTimeout(this.previewTimer);
+					this.previewTimer = window.setTimeout(
+						() => this.renderPreview(),
+						350,
+					);
+				}
+			},
+		);
+	}
+
+	private contentHTML(): string {
+		return (
+			this.contentOverride ??
+			this.configuredDocument().getElementsByTagName(this.componentTag).item(0)
+				?.innerHTML ??
+			""
+		);
+	}
+
 	/** Restores documented attribute defaults and restarts the preview. */
 	public resetDefaults(): void {
+		this.contentSwitch++;
+		this.contentDraft = undefined;
+		this.lastSource = undefined;
+		this.contentError("");
 		this.contentOverride = null;
 		const content = this.querySelector<ValueControl>(
 			"[data-component-content]",
 		);
-		if (content)
-			content.value =
-				this.configuredDocument().querySelector(this.componentTag)?.innerHTML ??
-				"";
+		if (content?.localName === "tp-code-editor") {
+			(content as HTMLElementTagNameMap["tp-code-editor"]).setValue(
+				this.sourceFor(
+					normalizeMarkupLanguage(content.getAttribute("language") ?? "html"),
+				),
+			);
+		} else if (content) content.value = this.contentHTML();
 		this.cleared.clear();
+		if (!this.componentTag.startsWith("tp-")) {
+			const original = new DOMParser()
+				.parseFromString(this.source, "text/html")
+				.getElementsByTagName(this.componentTag)
+				.item(0);
+			this.values = new Map(
+				Array.from(original?.attributes ?? [], ({ name, value }) => [
+					name,
+					value,
+				]),
+			);
+			this.pendingPreviewValues.clear();
+			this.render();
+			return;
+		}
 		for (const item of this.attributesApi) {
 			const value = defaultValue(item);
 			this.values.set(
@@ -539,15 +877,15 @@ export class TpComponentEditor extends TpRenderable {
 	public getConfiguredHTML(): string {
 		if (!this.editable) return "";
 		return (
-			this.configuredDocument().querySelector(this.componentTag)?.outerHTML ??
-			""
+			this.configuredDocument().getElementsByTagName(this.componentTag).item(0)
+				?.outerHTML ?? ""
 		);
 	}
 
 	/** Serialize author content with current public attributes, excluding generated DOM. */
 	private configuredDocument(): Document {
 		const parsed = new DOMParser().parseFromString(this.source, "text/html");
-		const target = parsed.querySelector(this.componentTag);
+		const target = parsed.getElementsByTagName(this.componentTag).item(0);
 		if (target && this.contentOverride !== null)
 			target.innerHTML = this.contentOverride;
 		for (const [name, value] of this.values) {
@@ -613,6 +951,11 @@ export class TpComponentEditor extends TpRenderable {
 
 	/** Rebuilds the independent demo from the current attribute controls and source. */
 	public renderPreview(): void {
+		if (this.contentDraft) {
+			void this.flushContent();
+			return;
+		}
+		window.clearTimeout(this.previewTimer);
 		this.pendingPreviewValues.clear();
 		this.previewObserver?.disconnect();
 		this.preview = null;
@@ -637,9 +980,9 @@ export class TpComponentEditor extends TpRenderable {
 			(event) => {
 				if (!viewer.isConnected || !(event.target instanceof HTMLIFrameElement))
 					return;
-				const preview = event.target.contentDocument?.querySelector(
-					this.componentTag,
-				);
+				const preview = event.target.contentDocument
+					?.getElementsByTagName(this.componentTag)
+					.item(0);
 				if (!preview) return;
 				this.previewObserver?.disconnect();
 				this.preview = preview;

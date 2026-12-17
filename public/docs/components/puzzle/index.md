@@ -29,14 +29,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the image directly inside the **`<tp-puzzle>`** element.
+internal HTML
+: Place the image directly inside the **`<tp-puzzle>`** element.
 
   ```html
   <tp-puzzle pieces="12">
     <img src="/docs/components/puzzle/examples/landscape.svg" alt="Mountain lake at sunrise">
   </tp-puzzle>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : Set `src` to an SVG, PNG, WebP or JPEG image. Relative URLs resolve against the containing source document.

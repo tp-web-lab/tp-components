@@ -3,6 +3,7 @@
  */
 
 import { toolLoadedScript } from "@tp/tp-utilities";
+import { embeddedRuntime } from "../../utilities/embedded-runtime.js";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import {
 	createCommonRuntimeScript,
@@ -71,9 +72,9 @@ try {
   if(!saved)throw new Error('SQLite database not found in localStorage: '+key);
   config.storedDatabase=saved;
  }
- await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js';script.crossOrigin='anonymous';script.onload=resolve;script.onerror=()=>reject(new Error('Unable to load sql.js.'));document.head.append(script);});
+ await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=${json(embeddedRuntime("sql") ?? "https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js")};script.crossOrigin='anonymous';script.onload=resolve;script.onerror=()=>reject(new Error('Unable to load sql.js.'));document.head.append(script);});
  const SQL=await window.initSqlJs({locateFile:file=>'https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/'+file});
- ${toolLoadedScript("sqljs", "sql.js", JSON.stringify("1.13.0"))}
+ ${toolLoadedScript("sqljs", "sql.js", JSON.stringify(embeddedRuntime("sql") ? "1.14.1" : "1.13.0"))}
  (${runSqlTests.toString()})(SQL,config,reporter,${compareSqlResults.toString()},log);
 } catch(error) {reporter.error(error);log(String(error));console.error(error);}
 </script></body></html>`,

@@ -52,8 +52,8 @@ it("keeps Basic usage faces in the default preview and supports flipping", () =>
 	const card = preview();
 	document.body.append(card);
 	expect(card.flipped).toBe(false);
-	expect(card.textContent).toContain("This is the content recto...");
-	expect(card.textContent).toContain("...and here is the content verso.");
+	expect(card.textContent).toContain("What is the capital of France?");
+	expect(card.textContent).toContain("Paris");
 	card.setAttribute("flipped", "");
 	expect(
 		card.querySelector(".tp-flip-card-recto")?.getAttribute("aria-hidden"),
@@ -104,9 +104,18 @@ it("supports disabled and fit-content on the shared preview", () => {
 	card.removeAttribute("disabled");
 	expect(card.flip()).toBe(true);
 	card.setAttribute("fit-content", "");
-	expect(card.querySelector(".tp-flip-card-sizer")?.textContent).toContain(
-		"...and here is the content verso.",
-	);
+	expect(
+		card.querySelectorAll(".tp-flip-card-series .tp-flip-card-face"),
+	).toHaveLength(2);
+	expect(card.querySelector(".tp-flip-card-sizer")).toBeNull();
+});
+it("keeps the verso sizing behavior for legacy definition lists", () => {
+	const card = document.createElement("tp-flip-card");
+	card.setAttribute("fit-content", "");
+	card.innerHTML =
+		"<dl><dt>recto</dt><dd>France</dd><dt>verso</dt><dd>Paris</dd></dl>";
+	document.body.append(card);
+	expect(card.querySelector(".tp-flip-card-sizer")?.textContent).toBe("Paris");
 });
 it("uses shared components for both playing-card faces without image paragraph wrappers", () => {
 	const root = htmlExample("flip-card", "Hearts suit");

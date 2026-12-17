@@ -43,8 +43,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-sudoku>`** element.
+internal HTML
+: Place the ordered list directly inside the **`<tp-sudoku>`** element.
 
   ```html
   <tp-sudoku>
@@ -61,6 +61,9 @@ internal script
           </ol>
         </tp-sudoku>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

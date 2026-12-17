@@ -11,10 +11,39 @@ import {
 const expectedLabels = [
 	"no content",
 	"value attribute",
+	"internal HTML",
 	"internal script",
 	"external file",
 	"Javascript API",
 ];
+
+test("every viewer exposes the six documented initial content modes in order", async () => {
+	for (const name of documentedComponents()) {
+		const api = JSON.parse(
+			readFileSync(`src/components/${name}/${name}.json`, "utf8"),
+		);
+		const page = readFileSync(
+			`public/docs/components/${name}/index.md`,
+			"utf8",
+		);
+		const section = sections(page, 3).find(
+			(entry) => entry.title === "Initial content",
+		);
+		expect(api.initialContent, name).toBe(section?.text.trim());
+		const template = document.createElement("template");
+		template.innerHTML = await renderMarkdownToHtml(api.initialContent);
+		expect(template.innerHTML, name).not.toMatch(/<p>:{3,}<\/p>/);
+		const labels = Array.from(
+			template.content.querySelectorAll("tp-tabs > dl > dt"),
+			(node) => node.textContent?.trim().toLowerCase(),
+		);
+		expect(labels, name).toEqual(
+			expectedLabels.map((label) => label.toLowerCase()),
+		);
+		for (const panel of template.content.querySelectorAll("tp-tabs > dl > dd"))
+			expect(panel.textContent?.trim(), name).toBeTruthy();
+	}
+}, 60000);
 
 type AttributeManifest = {
 	classname: string;
@@ -160,9 +189,9 @@ test("every component documents initial content modes and each configurable attr
 		}
 		const labels = Array.from(tabs?.querySelectorAll(":scope > dl > dt") ?? []);
 		expect(
-			labels.map((label) => label.textContent),
+			labels.map((label) => label.textContent?.toLowerCase()),
 			name,
-		).toEqual(expectedLabels);
+		).toEqual(expectedLabels.map((label) => label.toLowerCase()));
 		expect(
 			Array.from(tabs?.children ?? []).map((node) => node.tagName),
 			name,

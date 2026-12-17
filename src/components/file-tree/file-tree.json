@@ -191,6 +191,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-file-tree></tp-file-tree>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/file-tree/file-tree.js\";\n\n  const component = document.createElement(\"tp-file-tree\");\n  document.body.append(component);\n  component.setNodes([{ kind: \"file\", name: \"notes.txt\", path: \"/notes.txt\", children: [] }]);\n  ```\n:::::",
   "userHelp": {
     "displayName": "File Tree",
     "introduction": "The custom `<tp-file-tree>` element displays folders and files as an expandable tree.",

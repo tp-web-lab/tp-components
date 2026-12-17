@@ -36,8 +36,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-popover>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-popover>`** element.
 
   ```html
   <span id="meeting">Workshop</span>
@@ -45,6 +45,9 @@ internal script
     <p>Meet in room 2 at 9 a.m.</p>
   </tp-popover>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

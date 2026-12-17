@@ -114,6 +114,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-draft></tp-draft>\n  ```\n\n  Set the label as direct text, for example `<tp-draft>DRAFT</tp-draft>`. An empty stamp has no label.\n\nvalue attribute\n: The draft takes its label from child text.\n\ninternal HTML\n: Place the content directly inside the **`<tp-draft>`** element.\n\n  ```html\n  <p id=\"draft-text\">Workshop notes</p>\n  <tp-draft for=\"draft-text\">DRAFT</tp-draft>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/draft/draft.js\";\n\n  const component = document.createElement(\"tp-draft\");\n  component.setAttribute(\"rotate\", \"-8\");\n  component.textContent = \"DRAFT\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Draft",
     "introduction": "The custom `<tp-draft>` element displays a framed text stamp on a transparent background.",

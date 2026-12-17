@@ -66,6 +66,7 @@ interface ComponentApiPluginOptions {
 }
 
 interface ComponentApiManifest {
+	initialContent?: string;
 	userHelp?: TpComponentUserHelp;
 	tagname: string;
 	classname: string;
@@ -291,6 +292,12 @@ async function generateComponentApiFile(
 	const documentation = await readOptionalFile(
 		path.join(rootDir, "public/docs/components", componentName, "index.md"),
 	);
+	const initialContent = documentation
+		.match(
+			/^### Initial content[ \t]*\r?\n([\s\S]*?)(?=^#{1,3} |$(?![\s\S]))/m,
+		)?.[1]
+		?.trim();
+	if (initialContent) api.initialContent = initialContent;
 	const interactions = await readOptionalFile(
 		path.join(
 			rootDir,

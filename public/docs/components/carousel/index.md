@@ -33,8 +33,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the images directly inside the **`<tp-carousel>`** element.
+internal HTML
+: Place the images directly inside the **`<tp-carousel>`** element.
 
   ```html
   <tp-carousel aria-label="Outdoor activities" height="18rem">
@@ -43,6 +43,9 @@ internal script
     <img src="/docs/medias/images/walking-shoe.svg" alt="Walking shoe">
   </tp-carousel>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

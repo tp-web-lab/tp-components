@@ -195,6 +195,7 @@
       "summary": "TypeScript transpilation and language services."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-typescript></tp-typescript>\n  ```\n\nvalue attribute\n: ```html\n  <tp-typescript value=\"let count = 0;\" query=\"++count\"></tp-typescript>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-typescript query=\"square(7)\">\n    <script type=\"tp/typescript\">\n      function square(x: number): number { return x * x; }\n    </script>\n  </tp-typescript>\n  ```\n\n  The component also accepts `tp/typescript` and `tp/tp-typescript`.\n\nexternal file\n: ```html\n  <tp-typescript src=\"/docs/components/typescript/examples/squares.ts\" query=\"square(9)\"></tp-typescript>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/typescript/typescript.js\";\n\n  const component = document.createElement(\"tp-typescript\");\n  component.setAttribute(\"query\", \"square(7)\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/typescript\");\n  script.textContent = \"function square(x: number): number {\\n  return x * x;\\n}\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "TypeScript",
     "introduction": "The custom `<tp-typescript>` element provides an interactive TypeScript interpreter.",

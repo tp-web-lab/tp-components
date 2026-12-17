@@ -336,6 +336,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-icon-button></tp-icon-button>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/icon-button` or `tp/tp-icon-button` containing SVG.\n\nexternal file\n: ```html\n  <tp-icon-button src=\"/docs/components/icon/examples/attributes-src-file1.svg\"></tp-icon-button>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/icon-button/icon-button.js\";\n\n  const component = document.createElement(\"tp-icon-button\");\n  component.setAttribute(\"name\", \"heart\");\n  component.setAttribute(\"label\", \"Like this example\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Icon button",
     "introduction": "The custom `<tp-icon-button>` element provides an icon action button with an accessible text label.",

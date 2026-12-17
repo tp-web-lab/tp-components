@@ -121,6 +121,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-calculator></tp-calculator>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/calculator/calculator.js\";\n\n  const component = document.createElement(\"tp-calculator\");\n  document.body.append(component);\n  component.insert(\"42\");\n  ```\n:::::",
   "userHelp": {
     "displayName": "Calculator",
     "introduction": "The custom `<tp-calculator>` element provides a scientific calculator with an editable expression and degree/radian modes.",

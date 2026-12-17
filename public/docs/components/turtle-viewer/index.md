@@ -29,6 +29,9 @@ value attribute
   <tp-turtle-viewer show-code value="repeat(3) {&#10;  forward 100&#10;  right 120&#10;}"></tp-turtle-viewer>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-turtle-viewer show-code>

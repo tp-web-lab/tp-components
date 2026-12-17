@@ -36,13 +36,16 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-contextmenu>`** element.
+internal HTML
+: Place the unordered list directly inside the **`<tp-contextmenu>`** element.
 
   ```html
   <tp-button id="intro-contextmenu-trigger">Right-click this button</tp-button>
   <tp-contextmenu anchor="#intro-contextmenu-trigger" outside-click=""><ul><li><a href="/#/components/button/index.md">Buttons</a></li><li><a href="/#/components/tree/index.md">Trees</a></li></ul></tp-contextmenu>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

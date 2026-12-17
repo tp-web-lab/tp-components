@@ -306,6 +306,7 @@
       "summary": "Runtime schema validation."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-latex-playground></tp-latex-playground>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: Put literal LaTeX in a child `script[type=\"tp/latex\"]` to preserve backslashes.\n\n  To supply several documents, set `filename` on each script. The first file is the initial entry.\n\n  The component also accepts `tp/latex-playground` and `tp/tp-latex-playground`.\n\nexternal file\n: Set `src` to a `.tex` or `.latex` document. A JSON project or a repository directory can also provide files and an entry point.\n\nJavascript API\n: ```js\n  import \"/components/latex-playground/latex-playground.js\";\n\n  const component = document.createElement(\"tp-latex-playground\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/latex\");\n  script.textContent = \"\\\\section{Hello}A formula $x^2$.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "LaTeX playground",
     "introduction": "The custom `<tp-latex-playground>` element edits and previews LaTeX projects.",

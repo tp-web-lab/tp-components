@@ -162,6 +162,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-speech-to-text></tp-speech-to-text>\n  ```\n\nvalue attribute\n: ```html\n  <tp-speech-to-text value=\"Meeting notes\"></tp-speech-to-text>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/speech-to-text/speech-to-text.js\";\n\n  const component = document.createElement(\"tp-speech-to-text\");\n  component.setAttribute(\"value\", \"Meeting notes\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Speech to text",
     "introduction": "The custom `<tp-speech-to-text>` element transcribes speech from the microphone into editable text.",

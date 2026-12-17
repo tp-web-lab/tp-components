@@ -130,6 +130,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-theorem></tp-theorem>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-theorem>`** element.\n\n  ```html\n  <tp-theorem type=\"theorem\" heading=\"Nonnegativity\" number=\"1\" id=\"square\">\n    <p>The square of every real number is nonnegative.</p>\n  </tp-theorem>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/theorem/theorem.js\";\n\n  const component = document.createElement(\"tp-theorem\");\n  component.setAttribute(\"type\", \"theorem\");\n  component.setAttribute(\"heading\", \"Nonnegativity\");\n  component.setAttribute(\"number\", \"1\");\n  component.setAttribute(\"id\", \"square\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"The square of every real number is nonnegative.\";\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Theorem",
     "introduction": "The custom `<tp-theorem>` element presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references.",

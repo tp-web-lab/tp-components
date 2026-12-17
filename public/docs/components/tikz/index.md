@@ -41,6 +41,9 @@ no content
 value attribute
 : Set `value` with a source string. An empty value clears the output.
 
+internal HTML
+: This component does not use child HTML for its initial content.
+
 internal script
 : Use a `script` with `type="tp/tikz"` to preserve backslashes and literal source.
 

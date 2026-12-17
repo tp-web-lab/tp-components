@@ -38,6 +38,20 @@ value attribute
   <tp-typescript-interpreter-question value="function square(x: number) { return x * x; }"></tp-typescript-interpreter-question>
   ```
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-typescript-interpreter-question>`.
+
+  ```html
+  <tp-typescript-interpreter-question query="double(3)" open="" src="/docs/components/typescript-interpreter-question/examples/double.ts">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/typescript-interpreter-question/examples/double.test.ts</dd>
+      <dt>Solution</dt><dd>Return value * 2.</dd>
+    </dl>
+  </tp-typescript-interpreter-question>
+  ```
+
 internal script
 : ```html
   <tp-typescript-interpreter-question>

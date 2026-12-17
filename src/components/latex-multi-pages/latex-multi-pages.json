@@ -276,6 +276,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-latex-multi-pages></tp-latex-multi-pages>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-latex-multi-pages repository=\"/docs/components/_shared/intro-documents/latex\"></tp-latex-multi-pages>\n  ```\n\n  The `repository` directory supplies the guide’s documents.\n\nJavascript API\n: ```js\n  import \"/components/latex-multi-pages/latex-multi-pages.js\";\n\n  const component = document.createElement(\"tp-latex-multi-pages\");\n  component.setAttribute(\"repository\", \"/docs/components/_shared/intro-documents/latex\");\n  component.setAttribute(\"label\", \"A small guide\");\n  component.setAttribute(\"menu\", \"\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "LaTeX multi-pages",
     "introduction": "The custom `<tp-latex-multi-pages>` element presents LaTeX documents with navigation between pages.",

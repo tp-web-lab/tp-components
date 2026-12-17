@@ -38,6 +38,20 @@ value attribute
   <tp-prolog-interpreter-question value="square(X, Y) :- Y is X * X."></tp-prolog-interpreter-question>
   ```
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-prolog-interpreter-question>`.
+
+  ```html
+  <tp-prolog-interpreter-question query="double(3, Result)." open="" src="/docs/components/prolog-interpreter-question/examples/double.pl">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/prolog-interpreter-question/examples/double.test.pl</dd>
+      <dt>Solution</dt><dd>Use Result is Value * 2.</dd>
+    </dl>
+  </tp-prolog-interpreter-question>
+  ```
+
 internal script
 : ```html
   <tp-prolog-interpreter-question>

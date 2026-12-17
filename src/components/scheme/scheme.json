@@ -195,6 +195,7 @@
       "summary": "Scheme execution in JavaScript with its standard library."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-scheme></tp-scheme>\n  ```\n\nvalue attribute\n: ```html\n  <tp-scheme value=\"(define count 0)\" query=\"(set! count (+ count 1)) count\"></tp-scheme>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-scheme query=\"(square 7)\">\n    <script type=\"tp/scheme\">\n      (define (square x) (* x x))\n    </script>\n  </tp-scheme>\n  ```\n\n  The component also accepts `tp/scheme` and `tp/tp-scheme`.\n\nexternal file\n: ```html\n  <tp-scheme src=\"/docs/components/scheme/examples/functions.scm\" query=\"(square 7)\"></tp-scheme>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/scheme/scheme.js\";\n\n  const component = document.createElement(\"tp-scheme\");\n  component.setAttribute(\"query\", \"(square 7)\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/scheme\");\n  script.textContent = \"(define (square x)\\n  (* x x))\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Scheme",
     "introduction": "The custom `<tp-scheme>` element provides an interactive Scheme interpreter.",

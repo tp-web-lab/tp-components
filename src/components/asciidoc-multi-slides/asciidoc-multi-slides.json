@@ -359,6 +359,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-asciidoc-multi-slides></tp-asciidoc-multi-slides>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-asciidoc-multi-slides repository=\"/docs/components/asciidoc-multi-pages/docs\"></tp-asciidoc-multi-slides>\n  ```\n\n  The `repository` directory supplies the guide’s documents.\n\nJavascript API\n: ```js\n  import \"/components/asciidoc-multi-slides/asciidoc-multi-slides.js\";\n\n  const component = document.createElement(\"tp-asciidoc-multi-slides\");\n  component.setAttribute(\"repository\", \"/docs/components/asciidoc-multi-pages/docs\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "AsciiDoc multi-slides",
     "introduction": "The custom `<tp-asciidoc-multi-slides>` element presents AsciiDoc documents as a slide deck.",

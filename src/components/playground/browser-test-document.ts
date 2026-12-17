@@ -4,6 +4,7 @@
  */
 
 import { toolLoadedScript } from "@tp/tp-utilities";
+import { embeddedRuntime } from "../../utilities/embedded-runtime.js";
 import type { ImportMap } from "../../utilities/importmap/importmap-types.js";
 import type { TpExecutionDocument } from "./playground.js";
 
@@ -170,9 +171,11 @@ export const afterEach = api.afterEach;
       });
     }
     try {
-      await loadScript('https://cdn.jsdelivr.net/npm/mocha@10/mocha.js');
-      await loadScript('https://cdn.jsdelivr.net/npm/chai@4/chai.js');
-      const { mocha, chai } = window;
+      await loadScript(${JSON.stringify(embeddedRuntime("mocha") ?? "https://cdn.jsdelivr.net/npm/mocha@10/mocha.js")});
+      const chaiModule = ${JSON.stringify(embeddedRuntime("chai") ?? "")};
+      if (!chaiModule) await loadScript('https://cdn.jsdelivr.net/npm/chai@4/chai.js');
+      const chai = chaiModule ? await import(chaiModule) : window.chai;
+      const { mocha } = window;
       ${toolLoadedScript("mocha", "Mocha", "mocha.version")}
       ${toolLoadedScript("chai", "Chai", "chai.version")}
       mocha.setup('bdd');

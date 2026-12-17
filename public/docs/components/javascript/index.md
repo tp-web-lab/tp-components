@@ -39,6 +39,9 @@ value attribute
   <tp-javascript value="let count = 0;" query="++count"></tp-javascript>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-javascript query="square(7)">

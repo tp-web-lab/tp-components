@@ -40,6 +40,24 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-matching-question>`.
+
+  ```html
+  <tp-matching-question>
+    <dl>
+      <dt>Title</dt><dd>English and French</dd>
+      <dt>Prompt</dt><dd>Match each English expression with its French translation.</dd>
+      <dt>Form</dt><dd>
+        <ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
+        <ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
+      </dd>
+      <dt>Feedback</dt><dd>Distinguish greetings, thanks and farewells.</dd>
+      <dt>Solution</dt><dd>Hello — Bonjour; Thank you — Merci; Goodbye — Au revoir.</dd>
+    </dl>
+  </tp-matching-question>
+  ```
+
 internal script
 : Use a child script of type `tp/matching-question` or `tp/tp-matching-question` containing a JSON question definition.
 

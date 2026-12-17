@@ -32,6 +32,9 @@ no content
 value attribute
 : Set `value` with a source string. An empty value clears the output.
 
+internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
+
 internal script
 : Use a `script` with `type="tp/latex"` to preserve backslashes and literal source.
 

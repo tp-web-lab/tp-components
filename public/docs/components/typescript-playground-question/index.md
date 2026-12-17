@@ -36,6 +36,20 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-typescript-playground-question>`.
+
+  ```html
+  <tp-typescript-playground-question open="" src="/docs/components/playground-question/examples/typescript/double.ts">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Edit the source, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/playground-question/examples/typescript/double.test.ts</dd>
+      <dt>Solution</dt><dd>Return value * 2.</dd>
+    </dl>
+  </tp-typescript-playground-question>
+  ```
+
 internal script
 : ```html
   <tp-typescript-playground-question>

@@ -31,6 +31,9 @@ value attribute
   <tp-speech-to-text value="Meeting notes"></tp-speech-to-text>
   ```
 
+internal HTML
+: This component does not use child HTML for its initial content.
+
 internal script
 : This component does not read its initial content from an internal script.
 

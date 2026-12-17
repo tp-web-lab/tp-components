@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the ordered list directly inside the **`<tp-memory>`** element.
+internal HTML
+: Place the ordered list directly inside the **`<tp-memory>`** element.
 
   ```html
   <tp-memory label="Match the fruits">
     <ol><li>Apple</li><li>Pear</li><li>Plum</li></ol>
   </tp-memory>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

@@ -36,13 +36,16 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-tooltip>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-tooltip>`** element.
 
   ```html
   <tp-button id="intro-tooltip-trigger">Hover or focus for help</tp-button>
   <tp-tooltip anchor="#intro-tooltip-trigger">This help also appears when the trigger receives keyboard focus.</tp-tooltip>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

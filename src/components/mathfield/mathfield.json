@@ -304,6 +304,7 @@
       "summary": "Mathematical notation rendering."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-mathfield></tp-mathfield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-mathfield value=\"E = mc^2\"></tp-mathfield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/mathfield/mathfield.js\";\n\n  const component = document.createElement(\"tp-mathfield\");\n  component.setAttribute(\"label\", \"Formula\");\n  component.setAttribute(\"value\", \"E = mc^2\");\n  component.setAttribute(\"clearable\", \"\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Math field",
     "introduction": "The custom `<tp-mathfield>` element provides a mathematical expression field with live LaTeX or AsciiMath rendering.",

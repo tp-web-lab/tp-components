@@ -365,6 +365,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-markup-multi-pages></tp-markup-multi-pages>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-markup-multi-pages repository=\"/docs/components/markup-multi-pages/docs\"></tp-markup-multi-pages>\n  ```\n\n  The `repository` directory supplies the guide’s documents.\n\nJavascript API\n: ```js\n  import \"/components/markup-multi-pages/markup-multi-pages.js\";\n\n  const component = document.createElement(\"tp-markup-multi-pages\");\n  component.setAttribute(\"repository\", \"/docs/components/markup-multi-pages/docs\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Markup multi-pages",
     "introduction": "The custom `<tp-markup-multi-pages>` element presents documents in multiple markup languages with navigation between pages.",

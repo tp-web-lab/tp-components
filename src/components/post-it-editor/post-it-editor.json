@@ -154,6 +154,7 @@
       "summary": "HTML sanitization."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-post-it-editor></tp-post-it-editor>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/box/box.js\";\n  import \"/components/post-it-editor/post-it-editor.js\";\n\n  const box = document.createElement(\"tp-box\");\n  box.setAttribute(\"id\", \"post-it-editor-example\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"Select this first paragraph to attach a note about the introduction.\";\n  box.append(p);\n  const p2 = document.createElement(\"p\");\n  p2.textContent = \"Or select this second paragraph to attach a different note. Reload this page to restore saved notes.\";\n  box.append(p2);\n  const component = document.createElement(\"tp-post-it-editor\");\n  component.setAttribute(\"for\", \"#post-it-editor-example\");\n  component.setAttribute(\"page\", \"post-it-editor-example\");\n  document.body.append(box, component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Post-it editor",
     "introduction": "The custom `<tp-post-it-editor>` element creates and edits persistent personal annotations attached to document elements.",

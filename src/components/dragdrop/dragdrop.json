@@ -115,6 +115,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-dragdrop></tp-dragdrop>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/dragdrop/dragdrop.js\";\n\n  const section = document.createElement(\"section\");\n  section.setAttribute(\"id\", \"tasks\");\n  const p = document.createElement(\"p\");\n  p.setAttribute(\"data-task\", \"\");\n  p.textContent = \"Draft\";\n  section.append(p);\n  const p2 = document.createElement(\"p\");\n  p2.setAttribute(\"data-task\", \"\");\n  p2.textContent = \"Review\";\n  section.append(p2);\n  const component = document.createElement(\"tp-dragdrop\");\n  component.setAttribute(\"root\", \"#tasks\");\n  component.setAttribute(\"items\", \"[data-task]\");\n  section.append(component);\n  document.body.append(section);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Drag and drop",
     "introduction": "The custom `<tp-dragdrop>` element enables content to be dragged and dropped between locations.",

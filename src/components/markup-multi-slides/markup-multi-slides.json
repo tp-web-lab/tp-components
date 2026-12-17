@@ -379,6 +379,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-markup-multi-slides></tp-markup-multi-slides>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-markup-multi-slides repository=\"/docs/components/markup-multi-slides/docs\"></tp-markup-multi-slides>\n  ```\n\n  The `repository` directory supplies the guide’s documents.\n\nJavascript API\n: ```js\n  import \"/components/markup-multi-slides/markup-multi-slides.js\";\n\n  const component = document.createElement(\"tp-markup-multi-slides\");\n  component.setAttribute(\"repository\", \"/docs/components/markup-multi-slides/docs\");\n  component.setAttribute(\"label\", \"Mixed markup slides\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Markup multi-slides",
     "introduction": "The custom `<tp-markup-multi-slides>` element presents multi-format pages as a responsive slide deck.",

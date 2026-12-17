@@ -160,6 +160,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-lsystem></tp-lsystem>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-lsystem label=\"Koch curve\">\n    <script type=\"tp/lsystem\">\n      axiom: F\n      iterations: 3\n      angle: 60\n      rule: F => F+F--F+F\n    </script>\n  </tp-lsystem>\n  ```\n\n  The component also accepts `tp/lsystem` and `tp/tp-lsystem`.\n\nexternal file\n: ```html\n  <tp-lsystem src=\"/docs/components/lsystem/examples/initial-content.txt\"></tp-lsystem>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/lsystem/lsystem.js\";\n\n  const component = document.createElement(\"tp-lsystem\");\n  component.setAttribute(\"label\", \"Koch curve\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/lsystem\");\n  script.textContent = \"axiom: F\\niterations: 3\\nangle: 60\\nrule: F => F+F--F+F\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "L-system",
     "introduction": "The custom `<tp-lsystem>` element renders L-system fractals and explores their successive rewriting iterations.",

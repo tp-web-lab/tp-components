@@ -36,6 +36,20 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-ocaml-playground-question>`.
+
+  ```html
+  <tp-ocaml-playground-question open src="/docs/components/ocaml-playground/examples/double.ml">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Edit the source, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/ocaml-playground/examples/double.test.ml</dd>
+      <dt>Solution</dt><dd>Return x * 2.</dd>
+    </dl>
+  </tp-ocaml-playground-question>
+  ```
+
 internal script
 : ```html
   <tp-ocaml-playground-question>

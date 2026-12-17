@@ -38,6 +38,22 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a numbered list (`<ol>`) directly inside `<tp-audio-playlist>`.
+
+  ```html
+  <tp-audio-playlist>
+  <ol>
+  <li>
+  <a href="/docs/components/audio-playlist/examples/track-1.wav">Morning melody</a>
+  </li>
+  <li>
+  <a href="/docs/components/audio-playlist/examples/track-2.wav">Evening melody</a>
+  </li>
+  </ol>
+  </tp-audio-playlist>
+  ```
+
 internal script
 : Use a child script of type `tp/audio-playlist` or `tp/tp-audio-playlist` containing an HTML playlist.
 

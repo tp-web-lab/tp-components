@@ -453,6 +453,7 @@
       "summary": "Runtime schema validation."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-graph-editor></tp-graph-editor>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content; assign a graph object to the JavaScript `value` property.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-editor>\n    <script type=\"tp/graph\">{\"nodes\":[],\"edges\":[]}</script>\n  </tp-graph-editor>\n  ```\n\n  The component also accepts `tp/graph-editor` and `tp/tp-graph-editor`.\n\nexternal file\n: ```html\n  <tp-graph-editor src=\"./graph.json\"></tp-graph-editor>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-editor/graph-editor.js\";\n\n  const component = document.createElement(\"tp-graph-editor\");\n  document.body.append(component);\n  component.value = { version: 1, nodes: [{ id: \"start\", type: \"node\", x: 80, y: 80, label: \"Start\" }], edges: [] };\n  ```\n:::",
   "userHelp": {
     "displayName": "Graph editor",
     "introduction": "The custom `<tp-graph-editor>` element edits and animates domain-specific graphs.",

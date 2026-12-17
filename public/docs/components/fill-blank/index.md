@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-fill-blank>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-fill-blank>`** element.
 
   ```html
   <tp-fill-blank>
     <p>The capital of France is <tp-textfield name="capital" placeholder="City name" aria-label="Capital of France" clearable=""></tp-textfield>.</p>
   </tp-fill-blank>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

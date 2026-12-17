@@ -185,6 +185,11 @@
       "description": "Runs the indent editor command, retaining its readonly and selection behavior."
     },
     {
+      "name": "isAllSelected(): boolean",
+      "inherited": false,
+      "description": "Returns whether the main selection covers all nonempty source text."
+    },
+    {
       "name": "isCursorAtEnd(): boolean",
       "inherited": false,
       "description": "Returns `true` when the editor selection is collapsed at the end of the document."
@@ -193,6 +198,11 @@
       "name": "isCursorAtStart(): boolean",
       "inherited": false,
       "description": "Returns `true` when the editor selection is collapsed at the start of the document."
+    },
+    {
+      "name": "moveToStart(): void",
+      "inherited": false,
+      "description": "Collapses the selection at the start of the source."
     },
     {
       "name": "openHelpHierarchy(): Promise<void>",
@@ -223,6 +233,11 @@
       "name": "reload(): void",
       "inherited": false,
       "description": "Reloads the content from `src`, when a source file is configured."
+    },
+    {
+      "name": "replaceSelection(text: string): void",
+      "inherited": false,
+      "description": "Inserts text at the cursor or replaces the selection as an undoable edit."
     },
     {
       "name": "reset(): void",
@@ -519,6 +534,7 @@
       "summary": "Syntax tree highlighting."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ``` html\n  <tp-code-editor></tp-code-editor>\n  ```\n\nvalue attribute\n: ``` html\n  <tp-code-editor value=\"<p>hello, world!</p>\"></tp-code-editor>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ``` html\n  <tp-code-editor>\n    <script type=\"tp/javascript\">\n      console.log('hello, world!');\n    </script>\n  </tp-code-editor>\n  ```\n  Use `tp/language` to select the editing language from the script type.\n\n  With `tp/code-editor` or `tp/tp-code-editor`, set `language` or supply a script filename. A configured `src` takes precedence over `value`, followed by the inline script.\n\nexternal file\n: ``` html\n  <tp-code-editor src=\"/path/to/filename.ext\"></tp-code-editor>\n  ```\n  The file extension specifies the language used.\n\nJavascript API\n: ```js\n  import \"/components/code-editor/code-editor.js\";\n\n  const component = document.createElement(\"tp-code-editor\");\n  component.setAttribute(\"language\", \"javascript\");\n  component.setAttribute(\"value\", \"console.log(42);\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "commands": [
       {

@@ -123,6 +123,7 @@
       "summary": "Source-code syntax highlighting."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-latex></tp-latex>\n  ```\n\nvalue attribute\n: Set `value` with a source string. An empty value clears the output.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: Use a `script` with `type=\"tp/latex\"` to preserve backslashes and literal source.\n\n  The component also accepts `tp/latex` and `tp/tp-latex`.\n\nexternal file\n: Set `src` to a `.tex` file. A nonempty `src` takes precedence over the other inputs.\n\nJavascript API\n: ```js\n  import \"/components/latex/latex.js\";\n\n  const component = document.createElement(\"tp-latex\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/latex\");\n  script.textContent = \"\\\\section{A first document}\\nThe area of a circle is $A=\\\\pi r^2$.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "LaTeX",
     "introduction": "The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas and TikZ drawings.",

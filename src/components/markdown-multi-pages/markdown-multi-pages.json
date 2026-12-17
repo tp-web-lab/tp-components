@@ -354,6 +354,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-markdown-multi-pages></tp-markdown-multi-pages>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-markdown-multi-pages repository=\"/docs/components/markdown-multi-pages/docs\"></tp-markdown-multi-pages>\n  ```\n\n  The `repository` directory supplies the guide’s documents.\n\nJavascript API\n: ```js\n  import \"/components/markdown-multi-pages/markdown-multi-pages.js\";\n\n  const component = document.createElement(\"tp-markdown-multi-pages\");\n  component.setAttribute(\"repository\", \"/docs/components/markdown-multi-pages/docs\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Markdown multi-pages",
     "introduction": "The custom `<tp-markdown-multi-pages>` element presents Markdown documents with navigation between pages.",

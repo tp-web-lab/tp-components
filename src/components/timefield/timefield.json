@@ -271,6 +271,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-timefield></tp-timefield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-timefield value=\"14:30\"></tp-timefield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/timefield/timefield.js\";\n\n  const component = document.createElement(\"tp-timefield\");\n  component.setAttribute(\"label\", \"Time\");\n  component.setAttribute(\"value\", \"14:30\");\n  component.setAttribute(\"clearable\", \"\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Time field",
     "introduction": "The custom `<tp-timefield>` element collects a time within optional limits.",

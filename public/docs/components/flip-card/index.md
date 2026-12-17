@@ -8,10 +8,10 @@ The custom `<tp-flip-card>` element displays a card that cycles through its face
 
 <!-- tp-docgen:introduction:start -->
 <tp-flip-card>
-<dl>
-  <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>
-  <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>
-</dl>
+  <ol>
+    <li>What is the capital of France?</li>
+    <li>Paris</li>
+  </ol>
 </tp-flip-card>
 <!-- tp-docgen:introduction:end -->
 
@@ -31,20 +31,27 @@ no content
   <tp-flip-card></tp-flip-card>
   ```
 
+  A card needs at least one face. An empty card displays an error.
+
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place a `<dl>`, `<ul>` or `<ol>` directly inside the **`<tp-flip-card>`** element.
+internal HTML
+: **Recommended.** Place an ordered list (`<ol>`) directly inside `<tp-flip-card>`. Each direct `<li>` defines one face, in display order. Use this syntax for two faces as well as longer sequences.
 
   ```html
   <tp-flip-card>
-  <dl>
-    <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>
-    <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>
-  </dl>
+    <ol>
+      <li>What is the capital of France?</li>
+      <li>Paris</li>
+    </ol>
   </tp-flip-card>
   ```
+
+  An unordered list (`<ul>`) also works. The older `<dl>` syntax with both `recto` and `verso` is retained for backward compatibility.
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.
@@ -54,30 +61,13 @@ Javascript API
   import "/components/flip-card/flip-card.js";
 
   const component = document.createElement("tp-flip-card");
-  const dl = document.createElement("dl");
-  const dt = document.createElement("dt");
-  dt.textContent = "recto";
-  dl.append(dt);
-  const dd = document.createElement("dd");
-  const p = document.createElement("p");
-  p.append("This is the content ");
-  const strong = document.createElement("strong");
-  strong.textContent = "recto...";
-  p.append(strong);
-  dd.append(p);
-  dl.append(dd);
-  const dt2 = document.createElement("dt");
-  dt2.textContent = "verso";
-  dl.append(dt2);
-  const dd2 = document.createElement("dd");
-  const p2 = document.createElement("p");
-  p2.append("...and here is the content ");
-  const strong2 = document.createElement("strong");
-  strong2.textContent = "verso.";
-  p2.append(strong2);
-  dd2.append(p2);
-  dl.append(dd2);
-  component.append(dl);
+  const list = document.createElement("ol");
+  for (const text of ["What is the capital of France?", "Paris"]) {
+    const item = document.createElement("li");
+    item.textContent = text;
+    list.append(item);
+  }
+  component.append(list);
   document.body.append(component);
   ```
 :::::
@@ -86,7 +76,7 @@ Javascript API
 
 - To position the flip button or slider, set `button-position` to its placement or `none` to hide it.
 - To prevent the card from being flipped, add the boolean `disabled` attribute.
-- To size the card to fit the verso of a `<dl>` or the largest item in a `<ul>` or `<ol>`, add the boolean `fit-content` attribute.
+- To size the card to fit the largest list item (or the verso of a legacy `<dl>`), add the boolean `fit-content` attribute.
 - To start on the second face, add the boolean `flipped` attribute.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
@@ -102,7 +92,7 @@ Javascript API
 
 ### Authoring
 
-Use an ordered or unordered list to define one face per direct `<li>` child. Each flip advances to the next item in document order. After the last item, the card returns to the first.
+Prefer an ordered list (`<ol>`) with one direct `<li>` child per face, even for a two-sided card. Unordered lists (`<ul>`) are also supported. Each flip advances to the next item in document order. After the last item, the card returns to the first.
 
 A single item has no flip button. Two items use the usual flip icon. For three or more items, a slider selects a face by number, starting at 1. Each dot marks one face. The card turns even when you skip a face. In the example below, drag the slider to 3 or call `card.showFace(3)` to reveal the answer directly.
 
@@ -116,7 +106,7 @@ A single item has no flip button. Two items use the usual flip icon. For three o
 </tp-flip-card>
 ```
 
-For a two-sided card, you can also use a definition list. The `recto` and `verso` entries are both required. Their content can contain text, images, SVG, or other `tp-*` components.
+The older definition list (`<dl>`) syntax is retained for backward compatibility with two-sided cards. The `recto` and `verso` entries are both required. Their content can contain text, images, SVG, or other `tp-*` components.
 
 ```html
 <tp-flip-card>
@@ -131,10 +121,10 @@ The flip button or slider is overlaid on the card. Its position combines `top` o
 
 ```html
 <tp-flip-card button-position="top start">
-  <dl>
-    <dt>recto</dt><dd>This is the content recto...</dd>
-    <dt>verso</dt><dd>...and here is the content verso.</dd>
-  </dl>
+  <ol>
+    <li>What is the capital of France?</li>
+    <li>Paris</li>
+  </ol>
 </tp-flip-card>
 ```
 
@@ -142,10 +132,10 @@ Set `button-position="none"` to hide the control. The card can then be flipped b
 
 ```html
 <tp-flip-card button-position="none">
-  <dl>
-    <dt>recto</dt><dd>This is the content recto...</dd>
-    <dt>verso</dt><dd>...and here is the content verso.</dd>
-  </dl>
+  <ol>
+    <li>What is the capital of France?</li>
+    <li>Paris</li>
+  </ol>
 </tp-flip-card>
 ```
 
@@ -155,10 +145,10 @@ Add the boolean `disabled` attribute to prevent the card from being flipped by t
 
 ```html
 <tp-flip-card disabled>
-  <dl>
-    <dt>recto</dt><dd>This is the content recto...</dd>
-    <dt>verso</dt><dd>...and here is the content verso.</dd>
-  </dl>
+  <ol>
+    <li>What is the capital of France?</li>
+    <li>Paris</li>
+  </ol>
 </tp-flip-card>
 ```
 

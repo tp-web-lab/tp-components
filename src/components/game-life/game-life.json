@@ -252,6 +252,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-game-life></tp-game-life>\n  ```\n\n  Supply a preset or a pattern to start the simulation.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-game-life>\n    <script type=\"tp/game-life\">\n      grid width=3 height=3\n      pattern(0,0) {\n        .*.\n        ***\n      }\n    </script>\n  </tp-game-life>\n  ```\n\n  The component also accepts `tp/game-life` and `tp/tp-game-life`.\n\nexternal file\n: ```html\n  <tp-game-life src=\"/docs/components/game-life/examples/blinker.life\"></tp-game-life>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/game-life/game-life.js\";\n\n  const component = document.createElement(\"tp-game-life\");\n  component.setAttribute(\"preset\", \"glider\");\n  component.setAttribute(\"label\", \"Glider\");\n  component.setAttribute(\"cell-size\", \"14\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Game of Life",
     "introduction": "The custom `<tp-game-life>` element simulates Conway’s Game of Life on an editable grid.",

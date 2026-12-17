@@ -35,12 +35,15 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-index>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-index>`** element.
 
   ```html
   <tp-index ref="matrix" title="Matrix"><p>A rectangular array of numbers.</p></tp-index>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

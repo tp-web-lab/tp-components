@@ -39,8 +39,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-toolbar>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-toolbar>`** element.
 
   ```html
   <tp-toolbar>
@@ -52,6 +52,9 @@ internal script
     <tp-icon section="end" name="help" aria-label="Help"></tp-icon>
   </tp-toolbar>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

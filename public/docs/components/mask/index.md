@@ -30,13 +30,16 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-mask>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-mask>`** element.
 
   ```html
   <tp-textfield id="mask-answer" label="Answer" value="Thursday" clearable=""></tp-textfield>
   <tp-mask anchor="#mask-answer" active="">The answer is hidden until the review.</tp-mask>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

@@ -359,6 +359,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-html-multi-slides></tp-html-multi-slides>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-html-multi-slides repository=\"/docs/components/html-multi-pages/docs\"></tp-html-multi-slides>\n  ```\n\n  The `repository` directory supplies the guide’s documents.\n\nJavascript API\n: ```js\n  import \"/components/html-multi-slides/html-multi-slides.js\";\n\n  const component = document.createElement(\"tp-html-multi-slides\");\n  component.setAttribute(\"repository\", \"/docs/components/html-multi-pages/docs\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "HTML multi-slides",
     "introduction": "The custom `<tp-html-multi-slides>` element presents HTML documents as a slide deck.",

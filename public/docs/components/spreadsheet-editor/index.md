@@ -31,6 +31,9 @@ value attribute
   <tp-spreadsheet-editor value='[[1,2,"=SUM(A1:B1)"]]'></tp-spreadsheet-editor>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : Use a child script of type `tp/spreadsheet-editor` or `tp/tp-spreadsheet-editor` containing a JSON array of rows.
 

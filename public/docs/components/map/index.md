@@ -29,6 +29,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Use a description list for markers. Each `<dt>` supplies a label and the following `<dd>` gives latitude and longitude.
+
+  ```html
+  <tp-map>
+    <dl>
+      <dt>Brest</dt><dd>48.39, -4.49</dd>
+    </dl>
+  </tp-map>
+  ```
+
 internal script
 : Use a child script of type `tp/map` or `tp/tp-map` containing GPX XML or a polygon GeoJSON FeatureCollection. The type `tp/geojson` is also accepted.
 

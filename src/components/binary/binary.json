@@ -237,6 +237,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-binary></tp-binary>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the ordered list directly inside the **`<tp-binary>`** element.\n\n  ```html\n  <tp-binary>\n          <ol>\n            <li>1010110!0</li>\n            <li>01!01!0011!</li>\n            <li>0010101!1!</li>\n            <li>11!01!0100</li>\n            <li>10011001!</li>\n            <li>0!110!1010</li>\n            <li>0110!0!101</li>\n            <li>10!0101!10</li>\n          </ol>\n        </tp-binary>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/binary/binary.js\";\n\n  const puzzle = document.createElement(\"tp-binary\");\n  const rows = [\n    \"1010110!0\",\n    \"01!01!0011!\",\n    \"0010101!1!\",\n    \"11!01!0100\",\n    \"10011001!\",\n    \"0!110!1010\",\n    \"0110!0!101\",\n    \"10!0101!10\",\n  ];\n  puzzle.setAttribute(\"puzzle\", rows.join(\"\\n\"));\n  document.body.append(puzzle);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Binary",
     "introduction": "The custom `<tp-binary>` element displays an interactive Binary puzzle.",

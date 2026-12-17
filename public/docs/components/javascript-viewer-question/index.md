@@ -36,6 +36,20 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-javascript-viewer-question>`.
+
+  ```html
+  <tp-javascript-viewer-question open="" src="/docs/components/playground-question/examples/javascript/double.js">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/playground-question/examples/javascript/double.test.js</dd>
+      <dt>Solution</dt><dd>Return value * 2.</dd>
+    </dl>
+  </tp-javascript-viewer-question>
+  ```
+
 internal script
 : ```html
   <tp-javascript-viewer-question>

@@ -38,6 +38,9 @@ value attribute
   <tp-scheme value="(define count 0)" query="(set! count (+ count 1)) count"></tp-scheme>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-scheme query="(square 7)">

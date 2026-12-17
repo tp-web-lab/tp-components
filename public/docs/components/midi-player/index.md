@@ -31,6 +31,9 @@ no content
 value attribute
 : The player reads binary MIDI files from `src`.
 
+internal HTML
+: This component does not use child HTML for its initial content.
+
 internal script
 : This component does not read an internal script.
 

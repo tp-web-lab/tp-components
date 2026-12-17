@@ -31,6 +31,9 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: This component does not use child HTML for its initial content.
+
 internal script
 : Put literal LaTeX in a child `script[type="tp/latex"]` to preserve backslashes.
 

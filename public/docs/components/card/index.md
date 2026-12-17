@@ -37,8 +37,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the description list directly inside the **`<tp-card>`** element.
+internal HTML
+: Place the description list directly inside the **`<tp-card>`** element.
 
   ```html
   <tp-card>
@@ -49,6 +49,9 @@ internal script
     </dl>
   </tp-card>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

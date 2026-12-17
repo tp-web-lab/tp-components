@@ -35,6 +35,9 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: To supply an HTML example, use the internal script or external file shown in the following tabs.
+
 internal script
 : ```html
   <tp-component-editor>
@@ -70,6 +73,12 @@ Set `tag` to the component name. Use `api-src` to override the default manifest 
 This component has no dedicated keyboard shortcuts.
 
 ### Authoring
+
+For custom elements outside the TP library, the editor reads the attributes from the supplied HTML. Use **Add attribute** to create a field and the close button to remove one. An empty value keeps the attribute present. **Reset defaults** restores the original attributes and content. The preview needs the component library to render its behavior.
+
+Under **Content**, choose **tp-textfield** for HTML (default), **tp-code-editor** for a choice of five markup languages or **tp-prose-editor** for visual editing. You can also call `await component.setContentEditor("tp-prose-editor")`. Switching editors preserves the current source until you edit it. Use the HTML editor for scripts and markup outside the visual editor’s supported schema.
+
+The **Language** menu appears only for **tp-code-editor**. Choose HTML, AsciiDoc, LaTeX, Markdown or reStructuredText. To start in Markdown from JavaScript, call `await component.setContentLanguage("markdown")`. After editing, check that `await component.flushContent()` returns true before calling `getConfiguredHTML()`. The preview and the text field always use HTML.
 
 Supply an HTML example with `src` or an internal script to start from existing content. Use `tag` to select the element to edit. After `tp-component-editor-ready`, call `getConfiguredHTML()` to retrieve the configured markup or `resetDefaults()` to restore the documented defaults. Use `renderPreview()` to reload initialization-only settings.
 
@@ -231,12 +240,23 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-timefield>`](#/components/timefield/index.md) : Native time field with labels, constraints, picker access, and clearing.
 
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-prose-editor>`](#/components/prose-editor/index.md) | ProseMirror-based rich text editor component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
+
 ### External
 
+<!--
+@credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
+@summary LaTeX.js conversion and patched TikZJax assets.
+-->
 <!--
 @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
 @summary Shared parsers, games and rendering utilities.
 -->
 
+- [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
 - [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

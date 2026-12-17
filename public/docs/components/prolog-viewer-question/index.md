@@ -36,6 +36,20 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-prolog-viewer-question>`.
+
+  ```html
+  <tp-prolog-viewer-question open="" src="/docs/components/playground-question/examples/prolog/double.pl">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/playground-question/examples/prolog/double.test.pl</dd>
+      <dt>Solution</dt><dd>Use Result is Value * 2.</dd>
+    </dl>
+  </tp-prolog-viewer-question>
+  ```
+
 internal script
 : ```html
   <tp-prolog-viewer-question>

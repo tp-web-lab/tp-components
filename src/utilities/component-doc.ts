@@ -14,6 +14,8 @@ export type TpComponentDocItem = {
 };
 /** Public documentation from a TP component JSON manifest. */
 export type TpComponentManifest = {
+	/** Markdown for the Initial content tabs in the component usage guide. */
+	initialContent?: string;
 	description?: string;
 	superclass?: string;
 	classname?: string;

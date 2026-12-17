@@ -32,13 +32,16 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. For an index reference, place the link text directly inside the **`<tp-ref>`** element.
+internal HTML
+: For an index reference, place the link text directly inside the **`<tp-ref>`** element.
 
   ```html
   <tp-index ref="matrix" title="Matrix"><p>A rectangular array of numbers.</p></tp-index>
   <p>Learn about <tp-ref href="!matrix"><em>matrices</em></tp-ref>.</p>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

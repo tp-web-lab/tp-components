@@ -35,6 +35,19 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-restructuredtext-viewer-question>`.
+
+  ```html
+  <tp-restructuredtext-viewer-question open="" src="/docs/components/markup-viewer-question/examples/emphasis.rst" test="/docs/components/markup-viewer-question/examples/emphasis.test.js">
+    <dl>
+      <dt>Title</dt><dd>Semantic emphasis</dd>
+      <dt>Prompt</dt><dd>Mark Hello with strong emphasis. Open Code to edit, then submit.</dd>
+      <dt>Solution</dt><dd>Use the language's strong-emphasis syntax.</dd>
+    </dl>
+  </tp-restructuredtext-viewer-question>
+  ```
+
 internal script
 : Use a child script of type `tp/restructuredtext-viewer-question` or `tp/tp-restructuredtext-viewer-question` containing restructuredtext.
 

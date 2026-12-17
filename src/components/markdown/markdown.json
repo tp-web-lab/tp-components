@@ -75,6 +75,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-markdown></tp-markdown>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-markdown>\n    <script type=\"tp/markdown\">\n      # Document title\n\n      Hello, **Markdown**!\n    </script>\n  </tp-markdown>\n  ```\n\n  The component also accepts `tp/markdown` and `tp/tp-markdown`.\n\nexternal file\n: ```html\n  <tp-markdown src=\"./example.md\"></tp-markdown>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/markdown/markdown.js\";\n\n  const component = document.createElement(\"tp-markdown\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/markdown\");\n  script.textContent = \"## A short document\\n\\nThis paragraph uses **Markdown**.\\n\\n- Write content\\n- Add components\\n- Publish the page\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Markdown component",
     "introduction": "The custom `<tp-markdown>` element renders Markdown documents.",

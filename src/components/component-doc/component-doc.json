@@ -21,7 +21,7 @@
     },
     {
       "name": "initial-tab",
-      "description": "Initially selected tab in the full reference (interactions, attributes, methods, events or cssproperties).",
+      "description": "Initially selected tab in the full reference (interactions, attributes, initial-content, methods, events or cssproperties).",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -30,7 +30,7 @@
     },
     {
       "name": "section",
-      "description": "Optional description, examples, interactions, attributes, methods, events or cssproperties section.",
+      "description": "Optional description, examples, interactions, attributes, initial-content, methods, events or cssproperties section.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -95,6 +95,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-component-doc></tp-component-doc>\n  ```\n\n  Set `tag` to select a component to inspect.\n\n  ```html\n  <tp-component-doc tag=\"tp-button\"></tp-component-doc>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: The reference comes from the component manifest. Select a component with `tag`.\n\ninternal script\n: This component reads its reference from the manifest.\n\nexternal file\n: Set `api-src` to the URL of a custom JSON manifest.\n\nJavascript API\n: ```js\n  import \"/components/component-doc/component-doc.js\";\n\n  const component = document.createElement(\"tp-component-doc\");\n  component.setAttribute(\"tag\", \"tp-button\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Component doc",
     "introduction": "The custom `<tp-component-doc>` element displays the reference for a component or one selected section.",

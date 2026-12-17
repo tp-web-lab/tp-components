@@ -200,6 +200,7 @@
       "summary": "Python execution in the browser."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-python></tp-python>\n  ```\n\nvalue attribute\n: ```html\n  <tp-python value=\"count = 0\" query=\"count + 1\"></tp-python>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-python query=\"square(7)\">\n    <script type=\"tp/python\">\n      def square(x):\n          return x * x\n    </script>\n  </tp-python>\n  ```\n\n  The component also accepts `tp/python` and `tp/tp-python`.\n\nexternal file\n: ```html\n  <tp-python src=\"/docs/components/python/examples/squares.py\" query=\"square(9)\"></tp-python>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/python/python.js\";\n\n  const component = document.createElement(\"tp-python\");\n  component.setAttribute(\"query\", \"square(7)\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/python\");\n  script.textContent = \"def square(x):\\n    return x * x\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Python",
     "introduction": "The custom `<tp-python>` element provides an interactive Python interpreter.",

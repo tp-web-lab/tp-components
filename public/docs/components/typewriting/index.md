@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-typewriting>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-typewriting>`** element.
 
   ```html
   <tp-typewriting speed="20">
     <p>Welcome to <strong>tp-components</strong>. Make your words appear progressively.</p>
   </tp-typewriting>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

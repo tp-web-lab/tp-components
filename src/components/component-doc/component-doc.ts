@@ -96,8 +96,8 @@ function commandsTable(api: Api): string {
  * @summary Displays a component reference or one section from its manifest.
  * @attr {string} tag = "" - Documented component.
  * @attr {string} api-src = "" - Override the component manifest URL.
- * @attr {string} initial-tab = "interactions" - Initially selected tab in the full reference (interactions, attributes, methods, events or cssproperties).
- * @attr {string} section = "" - Optional description, examples, interactions, attributes, methods, events or cssproperties section.
+ * @attr {string} initial-tab = "interactions" - Initially selected tab in the full reference (interactions, attributes, initial-content, methods, events or cssproperties).
+ * @attr {string} section = "" - Optional description, examples, interactions, attributes, initial-content, methods, events or cssproperties section.
  * @example
  * <tp-component-doc tag="tp-button"></tp-component-doc>
  */
@@ -186,6 +186,12 @@ export class TpComponentDoc extends TpRenderable {
 					"default",
 					"description",
 				]),
+			...(api.initialContent
+				? {
+						"initial-content": () =>
+							"<dt>Initial content</dt><dd><div data-component-initial-content></div></dd>",
+					}
+				: {}),
 			methods: () =>
 				table("Methods", api.methods ?? [], ["name", "description"]),
 			events: () =>
@@ -231,6 +237,20 @@ export class TpComponentDoc extends TpRenderable {
 									"",
 								)}</dl></tp-tabs>${examples ? `<details><summary>Examples</summary>${examples}</details>` : ""}`;
 		this.innerHTML = `<section class="tp-component-viewer-docs" aria-label="Component API">${body}</section>`;
+		const initial = this.querySelector<HTMLElement>(
+			"[data-component-initial-content]",
+		);
+		if (initial && api.initialContent) {
+			void renderMarkdownInto(
+				api.initialContent,
+				initial,
+				`/docs/components/${this.componentTag.slice(3)}/index.md`,
+			).catch((error: unknown) => {
+				initial.setAttribute("role", "alert");
+				initial.textContent =
+					error instanceof Error ? error.message : String(error);
+			});
+		}
 		const interactions = this.querySelector<HTMLElement>(
 			"[data-component-interactions]",
 		);

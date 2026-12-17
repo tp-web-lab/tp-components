@@ -128,6 +128,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-badge></tp-badge>\n  ```\n\n  Without child text the badge has no label.\n\nvalue attribute\n: The badge takes its label from child text.\n\ninternal HTML\n: Place the content directly inside the **`<tp-badge>`** element.\n\n  ```html\n  <tp-badge variant=\"success\" pulse=\"\">Ready</tp-badge>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/badge/badge.js\";\n\n  const component = document.createElement(\"tp-badge\");\n  component.setAttribute(\"variant\", \"success\");\n  component.setAttribute(\"pulse\", \"\");\n  component.textContent = \"Ready\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Badge",
     "introduction": "The custom `<tp-badge>` element provides a compact status label.",

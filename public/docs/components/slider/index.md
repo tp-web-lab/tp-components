@@ -33,14 +33,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-slider>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-slider>`** element.
 
   ```html
   <tp-slider scrollbar="" item-width="10rem" gap="1rem" style="max-block-size: 8rem">
     <tp-box>First</tp-box><tp-box>Second</tp-box><tp-box>Third</tp-box><tp-box>Fourth</tp-box>
   </tp-slider>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

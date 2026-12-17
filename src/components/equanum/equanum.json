@@ -79,6 +79,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-equanum></tp-equanum>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-equanum>`** element.\n\n  ```html\n  <tp-equanum ref=\"energy\" label=\"Mass–energy equivalence\" number=\"2.1\">\n    <tp-math displaystyle value=\"E = mc^2\"></tp-math>\n  </tp-equanum>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/equanum/equanum.js\";\n\n  const component = document.createElement(\"tp-equanum\");\n  component.setAttribute(\"ref\", \"energy\");\n  component.setAttribute(\"label\", \"Mass–energy equivalence\");\n  component.setAttribute(\"number\", \"2.1\");\n  component.textContent = \"E = mc²\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Equation number",
     "introduction": "The custom `<tp-equanum>` element associates an equation with its number and reference previews.",

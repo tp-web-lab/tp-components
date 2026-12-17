@@ -45,6 +45,29 @@ no content
 value attribute
 : Set `value` to TimelineJS JSON or TL3 CSV to activate the data player.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-timeline>`.
+
+  ```html
+  <tp-timeline>
+    <dl>
+      <dt>Time</dt><dd>09:00</dd>
+      <dt>Icon</dt><dd><tp-icon name="home"></tp-icon></dd>
+      <dt>Title</dt><dd>Welcome</dd>
+      <dt>Content</dt><dd>Meet the team and explore the project.</dd>
+    </dl>
+    <dl>
+      <dt>Time</dt><dd>10:00</dd>
+      <dt>Title</dt><dd>Workshop</dd>
+      <dt>Content</dt><dd>Build your first component together.</dd>
+    </dl>
+    <dl>
+      <dt>Time</dt><dd>12:00</dd>
+      <dt>Title</dt><dd>Closing session</dd>
+    </dl>
+  </tp-timeline>
+  ```
+
 internal script
 : Use a script of type `tp/timeline` for data. For a static timeline, place the description list directly inside the **`<tp-timeline>`** element.
 

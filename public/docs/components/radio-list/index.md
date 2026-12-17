@@ -37,14 +37,17 @@ value attribute
 
   Set `value` to the 1-based index of an option to preselect an option.
 
-internal script
-: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-radio-list>`** element.
+internal HTML
+: Place the unordered list directly inside the **`<tp-radio-list>`** element.
 
   ```html
   <tp-radio-list name="theme" value="2" orientation="horizontal">
       <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
     </tp-radio-list>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

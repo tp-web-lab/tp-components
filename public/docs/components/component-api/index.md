@@ -35,6 +35,9 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: The reference comes from the component manifest. Select a component with `tag`.
+
 internal script
 : This component reads its reference from the manifest.
 

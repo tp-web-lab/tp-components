@@ -31,6 +31,9 @@ value attribute
   <tp-math value="a^2 + b^2 = c^2"></tp-math>
   ```
 
+internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
+
 internal script
 : ```html
   <tp-math>

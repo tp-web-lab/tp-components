@@ -55,6 +55,7 @@
       "summary": "Excel-compatible formula functions."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-formula-picker></tp-formula-picker>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/formula-picker/formula-picker.js\";\n\n  const component = document.createElement(\"tp-formula-picker\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Formula picker",
     "introduction": "The custom `<tp-formula-picker>` element browses and selects spreadsheet functions.",

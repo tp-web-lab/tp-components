@@ -179,6 +179,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-callout></tp-callout>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: To highlight a fragment of HTML, simply wrap it in the **`<tp-callout>`** element.\n\n  ```html\n  <tp-callout>\n    <p>Here is a paragraph enclosed within the <code>tp-callout</code> element.</p>\n  </tp-callout>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/callout/callout.js\";\n\n  const component = document.createElement(\"tp-callout\");\n  component.setAttribute(\"variant\", \"info\");\n  component.setAttribute(\"heading\", \"Information\");\n  component.textContent = \"The workshop starts at 9:00.\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Callout",
     "introduction": "The custom `<tp-callout>` element highlights a short message with an optional heading, icon and close button.",

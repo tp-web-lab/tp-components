@@ -35,6 +35,9 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: To supply an HTML example, use the internal script or external file shown in the following tabs.
+
 internal script
 : ```html
   <tp-component-viewer>
@@ -85,7 +88,7 @@ Use [Component doc](../component-doc/index.md), [Component editor](../component-
 
 #### Documentation and preview
 
-Choose Doc, Demo or API; switching panels preserves the demo configuration. Doc groups User interactions, Attributes, Methods, Events and CSS Properties. Events lists only custom events emitted by the component itself. API loads the generated TypeDoc page on first selection.
+Choose Doc, Demo or API; switching panels preserves the demo configuration. Doc groups User interactions, Attributes, Initial content, Methods, Events and CSS Properties. Open **Initial content → internal HTML** to see how to write content directly inside the component. Events lists only custom events emitted by the component itself. API loads the generated TypeDoc page on first selection.
 
 With `tag`, the viewer uses the component's introductory example. Script and file modes preserve the supplied content and attributes, and infer the first `tp-*` tag. Set `tag` explicitly to select a different component within a composed example. Relative resources resolve from the example file or author document; `api-src` selects another API manifest.
 

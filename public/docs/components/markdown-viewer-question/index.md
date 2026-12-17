@@ -35,6 +35,19 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-markdown-viewer-question>`.
+
+  ```html
+  <tp-markdown-viewer-question open="" src="/docs/components/markup-viewer-question/examples/emphasis.md" test="/docs/components/markup-viewer-question/examples/emphasis.test.js">
+    <dl>
+      <dt>Title</dt><dd>Semantic emphasis</dd>
+      <dt>Prompt</dt><dd>Mark Hello with strong emphasis. Open Code to edit, then submit.</dd>
+      <dt>Solution</dt><dd>Use the language's strong-emphasis syntax.</dd>
+    </dl>
+  </tp-markdown-viewer-question>
+  ```
+
 internal script
 : Use a child script of type `tp/markdown-viewer-question` or `tp/tp-markdown-viewer-question` containing markdown.
 

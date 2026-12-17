@@ -343,6 +343,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-graph-logical-circuit></tp-graph-logical-circuit>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-logical-circuit>\n    <script type=\"tp/graph\">\n      {\"version\":1,\"nodes\":[],\"edges\":[]}\n    </script>\n  </tp-graph-logical-circuit>\n  ```\n\n  The component also accepts `tp/graph-logical-circuit` and `tp/tp-graph-logical-circuit`.\n\nexternal file\n: ```html\n  <tp-graph-logical-circuit src=\"/docs/components/graph-logical-circuit/examples/xor.json\"></tp-graph-logical-circuit>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-logical-circuit/graph-logical-circuit.js\";\n\n  const component = document.createElement(\"tp-graph-logical-circuit\");\n  component.setAttribute(\"id\", \"logic-example\");\n  component.setAttribute(\"grid\", \"\");\n  component.setAttribute(\"grid-size\", \"20\");\n  component.setAttribute(\"src\", \"/docs/components/graph-logical-circuit/examples/xor.json\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Logical circuit",
     "introduction": "The custom `<tp-graph-logical-circuit>` element edits and simulates combinational logic circuits.",

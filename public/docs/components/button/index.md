@@ -31,12 +31,15 @@ no content
 value attribute
 : The button takes its label from child text.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-button>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-button>`** element.
 
   ```html
   <tp-button href="/#/components/button/index.md#usage">Read the usage guide</tp-button>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

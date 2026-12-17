@@ -37,6 +37,21 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-question>`.
+
+  ```html
+  <tp-question>
+      <dl>
+        <dt>Title</dt><dd>Reflection</dd>
+        <dt>Prompt</dt><dd>Describe one benefit of web components.</dd>
+      <dt>Form</dt><dd><tp-textfield multiline="" rows="3" placeholder="Type your answer..."></tp-textfield></dd>
+        <dt>Feedback</dt><dd>Think about encapsulation and reuse.</dd>
+        <dt>Solution</dt><dd>They package reusable behavior behind a custom element.</dd>
+      </dl>
+    </tp-question>
+  ```
+
 internal script
 : Use a child script of type `tp/question` or `tp/tp-question` containing a JSON question definition.
 

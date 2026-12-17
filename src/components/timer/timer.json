@@ -143,6 +143,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-timer></tp-timer>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/timer/timer.js\";\n\n  const component = document.createElement(\"tp-timer\");\n  component.setAttribute(\"duration\", \"60\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Timer",
     "introduction": "The custom `<tp-timer>` element counts down a duration and signals when it expires.",

@@ -91,6 +91,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-audio-recorder></tp-audio-recorder>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/audio-recorder/audio-recorder.js\";\n\n  const component = document.createElement(\"tp-audio-recorder\");\n  component.setAttribute(\"legend\", \"Reading aloud\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Audio recorder",
     "introduction": "The custom `<tp-audio-recorder>` element records audio for playback, download and optional speech transcription.",

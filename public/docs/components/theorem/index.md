@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-theorem>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-theorem>`** element.
 
   ```html
   <tp-theorem type="theorem" heading="Nonnegativity" number="1" id="square">
     <p>The square of every real number is nonnegative.</p>
   </tp-theorem>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

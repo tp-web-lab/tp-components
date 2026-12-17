@@ -326,6 +326,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-graph-nfa></tp-graph-nfa>\n  ```\n\n  The editor opens with its default regular expression.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-nfa>\n    <script type=\"tp/graph\">\n      {\"version\":1,\"nodes\":[{\"id\":\"q0\",\"type\":\"nfa-state\",\"label\":\"q0\",\"x\":100,\"y\":80,\"data\":{\"initial\":true,\"accepting\":true}}],\"edges\":[]}\n    </script>\n  </tp-graph-nfa>\n  ```\n\n  The component also accepts `tp/graph-nfa` and `tp/tp-graph-nfa`.\n\nexternal file\n: ```html\n  <tp-graph-nfa src=\"./automaton.json\"></tp-graph-nfa>\n  ```\n\n  Save the graph document from the internal script example as `automaton.json` beside the page.\n\nJavascript API\n: ```js\n  import \"/components/graph-nfa/graph-nfa.js\";\n\n  const component = document.createElement(\"tp-graph-nfa\");\n  document.body.append(component);\n  component.generate(\"ab*\");\n  ```\n:::::",
   "userHelp": {
     "displayName": "Nondeterministic finite automaton",
     "introduction": "The custom `<tp-graph-nfa>` element edits, generates, and simulates nondeterministic finite automata.",

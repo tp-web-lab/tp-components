@@ -133,6 +133,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-copy-code></tp-copy-code>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/copy-code/copy-code.js\";\n\n  const p = document.createElement(\"p\");\n  p.setAttribute(\"id\", \"sample\");\n  p.textContent = \"const answer = 42;\";\n  const component = document.createElement(\"tp-copy-code\");\n  component.setAttribute(\"for\", \"sample\");\n  document.body.append(p, component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Copy code",
     "introduction": "The custom `<tp-copy-code>` element copies the textual content of a target component to the clipboard.",

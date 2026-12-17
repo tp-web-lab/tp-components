@@ -106,6 +106,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-index></tp-index>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-index>`** element.\n\n  ```html\n  <tp-index ref=\"matrix\" title=\"Matrix\"><p>A rectangular array of numbers.</p></tp-index>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/index/index.js\";\n\n  const component = document.createElement(\"tp-index\");\n  component.setAttribute(\"ref\", \"matrix\");\n  component.setAttribute(\"title\", \"Matrix\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"A rectangular array of numbers.\";\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Index",
     "introduction": "The custom `<tp-index>` element defines an alphabetical index entry with optional descriptive content and links to its occurrences.",

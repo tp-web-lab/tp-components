@@ -141,6 +141,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-theme></tp-theme>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/theme/theme.js\";\n\n  const component = document.createElement(\"tp-theme\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Theme",
     "introduction": "The custom `<tp-theme>` element switches the visual theme of the surrounding content.",

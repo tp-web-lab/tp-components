@@ -37,6 +37,9 @@ value attribute
   <tp-ocaml value="let count = ref 0;;" query="incr count; !count;;"></tp-ocaml>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-ocaml query="square 7;;">

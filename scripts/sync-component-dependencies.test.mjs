@@ -62,6 +62,7 @@ test('only eager runtime imports and re-exports become dependencies', () => {
     mkdirSync(join(root, 'src/utilities'), { recursive: true });
     mkdirSync(join(root, 'public/docs/components'), { recursive: true });
     symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
+    copyFileSync('scripts/component-credits.mjs', join(root, 'scripts/component-credits.mjs'));
     copyFileSync('scripts/sync-component-dependencies.mjs', join(root, 'scripts/sync-component-dependencies.mjs'));
     for (const name of ['owner', 'eager', 'shared', 'exported', 'types', 'lazy', 'example']) {
       const dir = join(root, 'src/components', name);

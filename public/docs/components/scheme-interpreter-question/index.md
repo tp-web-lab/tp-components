@@ -38,6 +38,20 @@ value attribute
   <tp-scheme-interpreter-question value="(define (square x) (* x x))"></tp-scheme-interpreter-question>
   ```
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-scheme-interpreter-question>`.
+
+  ```html
+  <tp-scheme-interpreter-question query="(double 3)" open src="/docs/components/scheme-interpreter-question/examples/double.scm">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/scheme-interpreter-question/examples/double.test.scm</dd>
+      <dt>Solution</dt><dd>Return (* x 2).</dd>
+    </dl>
+  </tp-scheme-interpreter-question>
+  ```
+
 internal script
 : ```html
   <tp-scheme-interpreter-question>

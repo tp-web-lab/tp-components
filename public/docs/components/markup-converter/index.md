@@ -42,6 +42,15 @@ value attribute
 
   An explicit `value` takes precedence over inline script content.
 
+internal HTML
+: Place HTML in a child `<template>` or supply direct `<div role="example">` children.
+
+  ```html
+  <tp-markup-converter>
+    <template><p>Hello, <strong>world</strong>!</p></template>
+  </tp-markup-converter>
+  ```
+
 internal script
 : Place source in a child `script` with `type="tp/html"`, `tp/asciidoc`, `tp/latex`, `tp/markdown` or `tp/restructuredtext`. The script determines its language unless `language` is present.
 

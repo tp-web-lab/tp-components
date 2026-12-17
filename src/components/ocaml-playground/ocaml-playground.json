@@ -312,6 +312,7 @@
       "summary": "Runtime schema validation."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-ocaml-playground></tp-ocaml-playground>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-ocaml-playground>\n    <script type=\"tp/ocaml\">\n      let square x = x * x;;\n    </script>\n  </tp-ocaml-playground>\n  ```\n\n  The component also accepts `tp/ocaml-playground` and `tp/tp-ocaml-playground`.\n\nexternal file\n: ```html\n  <tp-ocaml-playground src=\"/docs/components/_shared/intro-projects/ocaml.json\"></tp-ocaml-playground>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/ocaml-playground/ocaml-playground.js\";\n\n  const component = document.createElement(\"tp-ocaml-playground\");\n  component.setAttribute(\"src\", \"/docs/components/_shared/intro-projects/ocaml.json\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "OCaml Playground",
     "introduction": "The custom `<tp-ocaml-playground>` element edits and runs an OCaml project.",

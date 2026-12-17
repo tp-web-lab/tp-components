@@ -34,6 +34,9 @@ value attribute
   <tp-numberfield value="3"></tp-numberfield>
   ```
 
+internal HTML
+: This component does not use child HTML for its initial content.
+
 internal script
 : This component does not read its initial content from an internal script.
 

@@ -41,6 +41,16 @@ value attribute
   <tp-prose-editor><p>Editable prose</p></tp-prose-editor>
   ```
 
+internal HTML
+: Place the editable document directly inside `<tp-prose-editor>`.
+
+  ```html
+  <tp-prose-editor>
+    <h2>Introduction</h2>
+    <p>Edit this paragraph.</p>
+  </tp-prose-editor>
+  ```
+
 internal script
 : Use a child script of type `tp/prose-editor` or `tp/tp-prose-editor` containing HTML.
 
@@ -101,19 +111,44 @@ Javascript API
 - To find the next match in the search field, press <kbd>Enter</kbd>.
 - To find the previous match in the search field, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 - To dismiss search or the open toolbar menu and return to editing, press <kbd>Escape</kbd>.
+- To insert a paragraph immediately before the innermost container and move the caret there, press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> (<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>Return</kbd> on macOS).
+- To insert a paragraph immediately after the innermost container and move the caret there, press <kbd>Alt</kbd>+<kbd>Enter</kbd> (<kbd>Option</kbd>+<kbd>Return</kbd> on macOS). Repeat to leave the next enclosing container.
 - To start another definition pair after its description or split the current list item, press <kbd>Enter</kbd> in the editor.
 
 ### Authoring
+
+You can also import HTML containing third-party custom elements such as `<sl-card>` and `<sl-button>`. **Show HTML structure** identifies them by tag. Double-click an element to edit its attributes and content. To edit a nested component, choose **tp-prose-editor** under **Content**. HTML exports preserve the authored markup, including slots. Load the external library separately for the interactive rendering.
+
+Choose **TP components → Content → tp-flip-card** to insert a flip card, or double-click an existing component. Under **Content**, use **tp-textfield** for HTML, **tp-code-editor → Language** for a choice of five markup languages or **tp-prose-editor** for visual editing. Use **List → Ordered list** to start a list and **List → Add list item** to extend it, even when an item contains a layout. Choose **Apply** to commit the changes to the parent document.
 
 #### Configuration
 
 Importing `tp-prose-editor` does not start the global autoloader. Its toolbar dependencies are imported directly; components embedded in the editor or its HTML preview are imported individually when needed. This loading is scoped to the editor content.
 
-The **Types → Markup block** submenu inserts an AsciiDoc, HTML, LaTeX, Markdown or reStructuredText block with editable source and a rendered preview. LaTeX blocks use `tp-latex`.
+The **HTML** menu offers four full-width source editors.
 
-**Files → Import** inserts a file in one of these five languages at the current selection. **Files → Export as** saves the entire document in the selected language and asks for a filename. Exports prefer native markup; custom-element syntax preserves content without a native equivalent. HTML retains the complete document and cherry-picked imports for its TP components. Place the exported file next to the library’s `components` directory. Embedded editing blocks export their rendered content in other languages.
+- **HTML code** edits the body fragment used by the visual editor.
+- **CSS styles** edits the page stylesheet. Supported style rules are scoped to the editable surface. Use **Rendered HTML** for external stylesheets and page-wide rules.
+- **JavaScript** edits the page script. New scripts use `type="module"`. **Run** opens the sandboxed preview.
+- **Head** edits the title, metadata, stylesheet links and other dependencies. The managed stylesheet and script are edited separately.
 
-JavaScript callers can use `await editor.getMarkup("latex")` (or `"html"`, `"asciidoc"`, `"markdown"`, `"restructuredtext"`) to obtain the exported source.
+**Reset** restores the source from when the panel opened. **Close** discards pending edits. **Run** applies them. Switching to another HTML view also applies edits. Return to **Editor** to stop the preview. The sandbox has a separate origin, so module servers must accept cross-origin requests.
+
+Use `getHTML()` and `setHTML()` for body fragments. Use `getHTMLDocument()` and `setHTMLDocument(html)` for complete pages. The separate accessors are `getCSS()`, `setCSS(css)`, `getJavaScript()`, `setJavaScript(js)`, `getHead()` and `setHead(html)`.
+
+Both the **Types → Markup block** submenu and the **Markup block** button on the second toolbar let you insert an AsciiDoc, HTML, LaTeX, Markdown or reStructuredText block with editable source and a rendered preview. LaTeX blocks use `tp-latex`.
+
+**Code block** and **Markup block** use the available width of the containing block. **Math block** opens a full-width `<tp-mathfield clearable mathlive multiline>`. Use Clear to erase the expression or MathLive to edit LaTeX visually. Select an expression first to edit it, or place the caret to start an empty formula. Double-click a rendered block formula to edit it again.
+
+**Files → Import** replaces the page when importing a complete HTML document or HTML with page resources. Plain fragments and other markup formats are inserted at the selection. **Files → Export as** saves the entire document in the selected language and asks for a filename. Exports prefer native markup; custom-element syntax preserves content without a native equivalent. Embedded editing blocks export their rendered content in other languages.
+
+**Files → Export as → HTML** saves the complete page, including its head, CSS and JavaScript. Choose how to load its dependencies.
+
+- **Local** uses relative module paths. Serve the HTML alongside the contents of the TP Components `dist/` directory, including `components/`, `utilities/` and `chunks/`. This is the default for `editor.getHTMLDocument()`.
+- **CDN** loads TP modules from the published `runtime` branch on jsDelivr. Set `cdn-base` to another distribution URL to use a mirror or pin a revision. Use `editor.getHTMLDocument("cdn")` for this option. Both Local and CDN keep your own image, stylesheet and include paths unchanged.
+- **Standalone** embeds modules, stylesheets, images, media and included content in one file. Use `await editor.getStandaloneHTMLDocument()`. Resources must be readable by the browser during export, including cross-origin permissions. An inaccessible file stops the export. Standalone also includes local MathJax SVG rendering with assistive MathML, a JavaScript build of SQLite for SQL exercises, and Mocha and Chai for JavaScript and TypeScript exercises. Link grading files such as `shuffle.test.ts` in the Feedback field. The exporter checks the formulas for required fonts and extensions. It keeps all regions when the map offers a basemap picker and only the selected regions for fixed maps. Browsers with raw DEFLATE support compress large module graphs. The confirmation dialog shows the size of the prepared HTML file in bytes and warns about startup time. Expand **TP components** to see an alphabetical list of the components in the page and its includes, with their descriptions. Expand **External dependencies** to see embedded libraries listed under **Dependencies → External** in the documentation of the components used, largest first. Each library appears once. Sizes are measured before compression and estimated when several libraries share a bundle. Choose **Confirm** to save that file or **Cancel** to close the dialog without writing to disk. Calling `getStandaloneHTMLDocument()` directly generates the HTML without a dialog. Test the resulting page offline before sharing it. Live services, optional component help and URLs computed by scripts can still require a network connection.
+
+JavaScript callers can use `await editor.getMarkup("latex")` (or `"html"`, `"asciidoc"`, `"markdown"`, `"restructuredtext"`) to obtain the converted body. Use `getHTMLDocument()` to include page resources.
 
 ### Programming
 
@@ -202,6 +237,10 @@ All tp-components and external tools used by this component are loaded automatic
 ### Internal
 
 <!--
+@tp-dependency tp-accordion
+@summary Collapsible multi-panels element.
+-->
+<!--
 @tp-dependency tp-asciidoc
 @summary Semantic AsciiDoc rendering component.
 -->
@@ -232,6 +271,10 @@ All tp-components and external tools used by this component are loaded automatic
 <!--
 @tp-dependency tp-component-editor
 @summary Configure an example using its component manifest and an isolated live preview.
+-->
+<!--
+@tp-dependency tp-dialog
+@summary Displays a confirm/cancel dialog.
 -->
 <!--
 @tp-dependency tp-drawer
@@ -266,8 +309,20 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Markdown rendering component.
 -->
 <!--
+@tp-dependency tp-math
+@summary Displays mathematical expressions as inline formulas or separate equations.
+-->
+<!--
+@tp-dependency tp-mathfield
+@summary Mathematical expression field with live LaTeX or AsciiMath rendering.
+-->
+<!--
 @tp-dependency tp-menu
 @summary Accessible menu component.
+-->
+<!--
+@tp-dependency tp-radio-list
+@summary Transforms a list into a group of radio buttons.
 -->
 <!--
 @tp-dependency tp-restructuredtext
@@ -278,6 +333,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary HTML named-character symbol picker.
 -->
 <!--
+@tp-dependency tp-textfield
+@summary Single-line and automatically growing multiline text field.
+-->
+<!--
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
@@ -286,6 +345,7 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Sticky toolbar with start / center / end sections,
 -->
 
+- [`<tp-accordion>`](#/components/accordion/index.md) : Collapsible multi-panels element.
 - [`<tp-asciidoc>`](#/components/asciidoc/index.md) : Semantic AsciiDoc rendering component.
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
@@ -294,6 +354,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-color>`](#/components/color/index.md) : Brand color preset controller scoped to the containing element.
 - [`<tp-component-doc>`](#/components/component-doc/index.md) : Standalone documentation for a TP component.
 - [`<tp-component-editor>`](#/components/component-editor/index.md) : Configure an example using its component manifest and an isolated live preview.
+- [`<tp-dialog>`](#/components/dialog/index.md) : Displays a confirm/cancel dialog.
 - [`<tp-drawer>`](#/components/drawer/index.md) : Drawer overlay component.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-emoji-picker>`](#/components/emoji-picker/index.md) : Unicode Emoji 17.0 picker.
@@ -302,9 +363,13 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-icon-picker>`](#/components/icon-picker/index.md) : Icon picker that lists built-in icons from `icon-internal`
 - [`<tp-markdown>`](#/components/markdown/index.md) : Markdown rendering component.
+- [`<tp-math>`](#/components/math/index.md) : Displays mathematical expressions as inline formulas or separate equations.
+- [`<tp-mathfield>`](#/components/mathfield/index.md) : Mathematical expression field with live LaTeX or AsciiMath rendering.
 - [`<tp-menu>`](#/components/menu/index.md) : Accessible menu component.
+- [`<tp-radio-list>`](#/components/radio-list/index.md) : Transforms a list into a group of radio buttons.
 - [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) : reStructuredText rendering component.
 - [`<tp-symbol-picker>`](#/components/symbol-picker/index.md) : HTML named-character symbol picker.
+- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 

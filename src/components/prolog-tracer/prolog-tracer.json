@@ -195,6 +195,7 @@
       "summary": "Native debugger interception through the pinned swipl-wasm runtime."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-prolog-tracer></tp-prolog-tracer>\n  ```\n\nvalue attribute\n: ```html\n  <tp-prolog-tracer value=\"answer(42).\"></tp-prolog-tracer>\n  ```\n\n  Loading source initializes the editor without executing the program.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-prolog-tracer>\n    <script type=\"tp/prolog\">\n      answer(42).\n    </script>\n  </tp-prolog-tracer>\n  ```\n\n  The component also accepts `tp/prolog-tracer` and `tp/tp-prolog-tracer`.\n\nexternal file\n: ```html\n  <tp-prolog-tracer src=\"/docs/components/prolog-tracer/examples/cut.pl\"></tp-prolog-tracer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/prolog-tracer/prolog-tracer.js\";\n\n  const component = document.createElement(\"tp-prolog-tracer\");\n  component.setAttribute(\"src\", \"/docs/components/prolog-tracer/examples/family.pl\");\n  component.setAttribute(\"query\", \"ancestor(ann, Who).\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Prolog tracer",
     "introduction": "The custom `<tp-prolog-tracer>` element records and replays Prolog execution with the explored resolution tree and backtracking.",

@@ -10,7 +10,7 @@
     {
       "path": "/main.pl",
       "language": "prolog",
-      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-flip-card>\n<dl>\n  <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>\n  <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>\n</dl>\n</tp-flip-card>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-flip-card>\n  <ol>\n    <li>What is the capital of France?</li>\n    <li>Paris</li>\n  </ol>\n</tp-flip-card>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
     },
     {
       "path": "/query.pl",

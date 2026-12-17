@@ -6,7 +6,7 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-flip-card>\n<dl>\n  <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>\n  <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>\n</dl>\n</tp-flip-card>"
+      "code": "<tp-flip-card>\n  <ol>\n    <li>What is the capital of France?</li>\n    <li>Paris</li>\n  </ol>\n</tp-flip-card>"
     }
   ],
   "attributes": [
@@ -30,7 +30,7 @@
     },
     {
       "name": "fit-content",
-      "description": "Adapts the card dimensions to the verso of a definition list or the largest item of an ordered or unordered list.",
+      "description": "Adapts the card dimensions to the largest list item or the verso of a legacy definition list.",
       "reflected": false,
       "static": false,
       "inherited": false,
@@ -139,6 +139,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-flip-card></tp-flip-card>\n  ```\n\n  A card needs at least one face. An empty card displays an error.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: **Recommended.** Place an ordered list (`<ol>`) directly inside `<tp-flip-card>`. Each direct `<li>` defines one face, in display order. Use this syntax for two faces as well as longer sequences.\n\n  ```html\n  <tp-flip-card>\n    <ol>\n      <li>What is the capital of France?</li>\n      <li>Paris</li>\n    </ol>\n  </tp-flip-card>\n  ```\n\n  An unordered list (`<ul>`) also works. The older `<dl>` syntax with both `recto` and `verso` is retained for backward compatibility.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/flip-card/flip-card.js\";\n\n  const component = document.createElement(\"tp-flip-card\");\n  const list = document.createElement(\"ol\");\n  for (const text of [\"What is the capital of France?\", \"Paris\"]) {\n    const item = document.createElement(\"li\");\n    item.textContent = text;\n    list.append(item);\n  }\n  component.append(list);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Flip card",
     "introduction": "The custom `<tp-flip-card>` element displays a card that cycles through its faces in order.",

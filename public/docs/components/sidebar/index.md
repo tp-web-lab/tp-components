@@ -32,8 +32,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-sidebar>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-sidebar>`** element.
 
   ```html
   <tp-sidebar side-width="12rem" gap="1rem">
@@ -41,6 +41,9 @@ internal script
     <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>
   </tp-sidebar>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

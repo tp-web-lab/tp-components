@@ -9,6 +9,25 @@ const loadedModules = new Set<string>();
 const failedModules = new Set<string>();
 const loadingModules = new Map<string, Promise<void>>();
 
+const reservedNames = new Set([
+	"annotation-xml",
+	"color-profile",
+	"font-face",
+	"font-face-src",
+	"font-face-uri",
+	"font-face-format",
+	"font-face-name",
+	"missing-glyph",
+]);
+
+/** Recognizes autonomous custom element names even when their library is not registered. */
+export function isCustomElementName(name: string): boolean {
+	return (
+		/^[a-z][a-z0-9._\p{L}\p{M}]*-[a-z0-9._\p{L}\p{M}-]*$/u.test(name) &&
+		!reservedNames.has(name)
+	);
+}
+
 function getComponentBaseName(tagName: string): string | null {
 	const normalizedTagName = tagName.toLowerCase();
 

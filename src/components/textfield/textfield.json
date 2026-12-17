@@ -326,6 +326,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-textfield></tp-textfield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-textfield value=\"Ada\"></tp-textfield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/textfield/textfield.js\";\n\n  const component = document.createElement(\"tp-textfield\");\n  component.setAttribute(\"label\", \"Name\");\n  component.setAttribute(\"value\", \"Ada\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Text field",
     "introduction": "The custom `<tp-textfield>` element provides a single-line and automatically growing multiline text field.",

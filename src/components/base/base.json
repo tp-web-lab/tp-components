@@ -80,6 +80,7 @@
       "summary": "Source-code syntax highlighting."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-base></tp-base>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-base>`** element.\n\n  ```html\n  <tp-base>This element provides the common tp-components foundation.</tp-base>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/base/base.js\";\n\n  const component = document.createElement(\"tp-base\");\n  component.textContent = \"This element provides the common tp-components foundation.\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Base",
     "introduction": "The custom `<tp-base>` element provides shared styling, attributes and contextual help for the component library.",

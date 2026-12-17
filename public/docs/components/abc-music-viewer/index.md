@@ -29,6 +29,9 @@ Value attribute
   <tp-abc-music-viewer play cursor value="X:1&#10;K:C&#10;C D E F G A B c|B A G F E D C2|&#10;w: c d e f g a b c b a g f e d c"></tp-abc-music-viewer>
   ```
 
+Internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
+
 Internal script
 : ```html
   <tp-abc-music-viewer>

@@ -13,3 +13,34 @@ tp-component-editor .tp-component-viewer-demo [data-component-preview] > .tp-com
 .tp-component-viewer-demo > [data-component-source] { min-inline-size: 0; margin-block-end: 1rem; }
 .tp-component-viewer-demo [data-component-fields] > tp-radio-list[select] { margin-block-end: 0; }
 tp-component-editor[hidden] {display:none;}
+.tp-component-editor-content-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-block-end: .5rem;
+}
+.tp-component-editor-content-controls > label:not([hidden]) {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+.tp-component-editor-content-controls > label[hidden] { display: none; }
+.tp-component-editor-content-controls select {
+  inline-size: auto;
+  min-inline-size: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--tp-neutral-fill-softer);
+  border: 1px solid var(--tp-neutral-stroke-mid);
+  border-radius: .35rem;
+  padding: .3rem;
+}
+tp-component-editor [data-content-host] > [data-component-content] {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+}

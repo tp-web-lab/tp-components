@@ -32,8 +32,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the unordered list directly inside the **`<tp-matching>`** element.
+internal HTML
+: Place the unordered list directly inside the **`<tp-matching>`** element.
 
   ```html
   <tp-matching>
@@ -41,6 +41,9 @@ internal script
     <ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
   </tp-matching>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

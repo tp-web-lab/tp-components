@@ -271,6 +271,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-datefield></tp-datefield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-datefield value=\"2026-09-03\"></tp-datefield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/datefield/datefield.js\";\n\n  const component = document.createElement(\"tp-datefield\");\n  component.setAttribute(\"label\", \"Date\");\n  component.setAttribute(\"value\", \"2026-09-03\");\n  component.setAttribute(\"clearable\", \"\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Date field",
     "introduction": "The custom `<tp-datefield>` element collects a date within optional limits.",

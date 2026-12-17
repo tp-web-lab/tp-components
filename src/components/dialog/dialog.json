@@ -68,6 +68,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-dialog></tp-dialog>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/dialog/dialog.js\";\n\n  const component = document.createElement(\"tp-dialog\");\n  document.body.append(component);\n  const message = document.createElement(\"p\");\n  message.textContent = \"Save your changes?\";\n  component.setContent({ title: \"Confirm\", body: [message] });\n  component.show();\n  ```\n:::::",
   "userHelp": {
     "displayName": "Dialog",
     "introduction": "The custom `<tp-dialog>` element displays a confirm/cancel dialog.",

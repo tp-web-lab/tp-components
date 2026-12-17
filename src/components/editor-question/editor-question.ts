@@ -377,7 +377,13 @@ export abstract class TpEditorQuestion<
 				throw new Error(`Unable to load tests (HTTP ${response.status}).`);
 			const content = await response.text();
 			if (generation !== this.generation || !build) return;
-			const filename = url.pathname.split("/").at(-1) || "exercise.test.js";
+			const filename =
+				(url.protocol === "data:"
+					? new URLSearchParams(url.hash.slice(1))
+							.get("filename")
+							?.split("/")
+							.at(-1)
+					: url.pathname.split("/").at(-1)) || "exercise.test.js";
 			const execution = await build({
 				path: `/${filename}`,
 				language: inferLanguage(filename),

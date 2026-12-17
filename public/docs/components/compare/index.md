@@ -32,8 +32,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-compare>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-compare>`** element.
 
   ```html
   <tp-compare position="50%" before-label="Before" after-label="After" style="height: 12rem;">
@@ -41,6 +41,9 @@ internal script
     <tp-box slot="after" style="height: 100%; background: var(--tp-brand-fill-softer); color: var(--tp-brand-text-on-soft);">After: the updated design</tp-box>
   </tp-compare>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

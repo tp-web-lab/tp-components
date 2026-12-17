@@ -33,8 +33,8 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-grid>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-grid>`** element.
 
   ```html
   <tp-grid min-width="12rem" gap="1rem">
@@ -43,6 +43,9 @@ internal script
     <tp-box>Third column</tp-box>
   </tp-grid>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

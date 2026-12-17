@@ -10,7 +10,7 @@
     {
       "path": "/main.py",
       "language": "python",
-      "content": "from js import document\n\nmarkup = '''<tp-flip-card>\n<dl>\n  <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>\n  <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>\n</dl>\n</tp-flip-card>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+      "content": "from js import document\n\nmarkup = '''<tp-flip-card>\n  <ol>\n    <li>What is the capital of France?</li>\n    <li>Paris</li>\n  </ol>\n</tp-flip-card>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
     }
   ]
 }

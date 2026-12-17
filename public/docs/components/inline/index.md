@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-inline>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-inline>`** element.
 
   ```html
   <tp-inline gap="1rem" align="center">
       <tp-button>Previous</tp-button><span>Page 2 of 5</span><tp-button>Next</tp-button>
     </tp-inline>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

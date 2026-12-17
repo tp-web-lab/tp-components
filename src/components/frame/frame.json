@@ -62,6 +62,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-frame></tp-frame>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the image directly inside the **`<tp-frame>`** element.\n\n  ```html\n  <tp-frame aspect-ratio=\"16:9\" style=\"max-width: 24rem;\">\n    <img src=\"/docs/medias/logos/logo-tp.svg\" alt=\"tp-components logo\">\n  </tp-frame>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/frame/frame.js\";\n\n  const component = document.createElement(\"tp-frame\");\n  component.setAttribute(\"aspect-ratio\", \"16:9\");\n  component.setAttribute(\"style\", \"max-width: 24rem;\");\n  const img = document.createElement(\"img\");\n  img.setAttribute(\"src\", \"/docs/medias/logos/logo-tp.svg\");\n  img.setAttribute(\"alt\", \"tp-components logo\");\n  component.append(img);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Frame",
     "introduction": "The custom `<tp-frame>` element displays content in a fixed-aspect-ratio frame.",

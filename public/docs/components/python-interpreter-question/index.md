@@ -39,6 +39,20 @@ value attribute
       return x * x"></tp-python-interpreter-question>
   ```
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-python-interpreter-question>`.
+
+  ```html
+  <tp-python-interpreter-question query="double(3)" open="" src="/docs/components/python-interpreter-question/examples/double.py">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/python-interpreter-question/examples/double.test.py</dd>
+      <dt>Solution</dt><dd>Return value * 2.</dd>
+    </dl>
+  </tp-python-interpreter-question>
+  ```
+
 internal script
 : ```html
   <tp-python-interpreter-question>

@@ -190,6 +190,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-filesystem></tp-filesystem>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/filesystem/filesystem.js\";\n\n  const component = document.createElement(\"tp-filesystem\");\n  document.body.append(component);\n  component.setFiles([{ path: \"/notes.txt\", language: \"text\", content: \"Meeting notes\" }]);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Filesystem",
     "introduction": "The custom `<tp-filesystem>` element organizes project files and folders in an editable tree.",

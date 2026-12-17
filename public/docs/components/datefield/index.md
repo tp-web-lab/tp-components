@@ -31,6 +31,9 @@ value attribute
   <tp-datefield value="2026-09-03"></tp-datefield>
   ```
 
+internal HTML
+: This component does not use child HTML for its initial content.
+
 internal script
 : This component does not read its initial content from an internal script.
 

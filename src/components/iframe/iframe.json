@@ -171,6 +171,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-iframe></tp-iframe>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/iframe` or `tp/tp-iframe` containing HTML.\n\nexternal file\n: ```html\n  <tp-iframe src=\"/docs/components/iframe/examples/welcome.html\"></tp-iframe>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/iframe/iframe.js\";\n\n  const component = document.createElement(\"tp-iframe\");\n  component.setAttribute(\"src\", \"/docs/components/iframe/examples/welcome.html\");\n  component.setAttribute(\"title\", \"A document inside an iframe\");\n  component.setAttribute(\"style\", \"height: 12rem;\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Iframe",
     "introduction": "The custom `<tp-iframe>` element embeds a web page or HTML content within the current page.",

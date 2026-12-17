@@ -37,6 +37,21 @@ no content
 value attribute
 : Set `value` to the 1-based index of an option to preselect an answer.
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-single-choice-question>`.
+
+  ```html
+  <tp-single-choice-question answer="1" random="">
+      <dl>
+        <dt>Title</dt><dd>Geography</dd>
+        <dt>Prompt</dt><dd>What is the capital of France?</dd>
+        <dt>Form</dt><dd><ul><li>Paris</li><li>London</li><li>Berlin</li></ul></dd>
+        <dt>Feedback</dt><dd><ul><li>Correct.</li><li>London is in the UK.</li><li>Berlin is in Germany.</li></ul></dd>
+        <dt>Solution</dt><dd>Paris</dd>
+      </dl>
+    </tp-single-choice-question>
+  ```
+
 internal script
 : Use a child script of type `tp/single-choice-question` or `tp/tp-single-choice-question` containing a JSON question definition.
 

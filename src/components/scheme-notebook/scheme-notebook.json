@@ -147,6 +147,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-scheme-notebook></tp-scheme-notebook>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-scheme-notebook>\n    <script type=\"tp/scheme\">\n      (define (square x) (* x x))\n    </script>\n  </tp-scheme-notebook>\n  ```\n\n  The component also accepts `tp/scheme-notebook` and `tp/tp-scheme-notebook`.\n\nexternal file\n: ```html\n  <tp-scheme-notebook src=\"/docs/components/notebook/examples/introduction.json\"></tp-scheme-notebook>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/scheme-notebook/scheme-notebook.js\";\n\n  const component = document.createElement(\"tp-scheme-notebook\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/scheme\");\n  script.setAttribute(\"query\", \"(square 7)\");\n  script.textContent = \"(define (square x) (* x x))\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Scheme Notebook",
     "introduction": "The custom `<tp-scheme-notebook>` element combines written explanations and executable Scheme code in an interactive notebook.",

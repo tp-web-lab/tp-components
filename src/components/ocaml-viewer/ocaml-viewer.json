@@ -258,6 +258,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-ocaml-viewer></tp-ocaml-viewer>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-ocaml-viewer>\n    <script type=\"tp/ocaml\">\n      let square x = x * x;;\n    </script>\n  </tp-ocaml-viewer>\n  ```\n\n  The component also accepts `tp/ocaml-viewer` and `tp/tp-ocaml-viewer`.\n\nexternal file\n: ```html\n  <tp-ocaml-viewer src=\"/docs/components/_shared/intro-projects/ocaml.json\"></tp-ocaml-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/ocaml-viewer/ocaml-viewer.js\";\n\n  const component = document.createElement(\"tp-ocaml-viewer\");\n  component.setAttribute(\"src\", \"/docs/components/_shared/intro-projects/ocaml.json\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "OCaml Viewer",
     "introduction": "The custom `<tp-ocaml-viewer>` element displays and runs one OCaml example in a compact interface.",

@@ -283,6 +283,7 @@
       "summary": "XLSX workbook import and export."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-spreadsheet-editor></tp-spreadsheet-editor>\n  ```\n\nvalue attribute\n: ```html\n  <tp-spreadsheet-editor value='[[1,2,\"=SUM(A1:B1)\"]]'></tp-spreadsheet-editor>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/spreadsheet-editor` or `tp/tp-spreadsheet-editor` containing a JSON array of rows.\n\nexternal file\n: ```html\n  <tp-spreadsheet-editor src=\"/docs/components/spreadsheet-editor/examples/budget.csv\"></tp-spreadsheet-editor>\n  ```\n\n  JSON imports accept a two-dimensional array or `{ \"data\": [[...]] }`. XLSX imports use the first worksheet and preserve formulas.\n\nJavascript API\n: ```js\n  import \"/components/spreadsheet-editor/spreadsheet-editor.js\";\n\n  const component = document.createElement(\"tp-spreadsheet-editor\");\n  component.setAttribute(\"src\", \"/docs/components/spreadsheet-editor/examples/budget.csv\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Spreadsheet editor",
     "introduction": "The custom `<tp-spreadsheet-editor>` element provides an editable spreadsheet with Excel-style formulas, file import and export, cell selection and resizable columns.",

@@ -46,6 +46,9 @@ value attribute
   <tp-skeleton value="&lt;main>&#10;      &lt;nav>Home · Articles · About&lt;/nav>&#10;      &lt;h1>Building accessible interfaces&lt;/h1>&#10;      &lt;p>An introduction to the article.&lt;/p>&#10;      &lt;figure>&lt;img src=&quot;portrait.jpg&quot; alt=&quot;Portrait&quot;>&lt;figcaption>Caption&lt;/figcaption>&lt;/figure>&#10;      &lt;h2>Key ideas&lt;/h2>&#10;      &lt;ul>&lt;li>Clear structure&lt;/li>&lt;li>Consistent interactions&lt;/li>&lt;/ul>&#10;      &lt;table>&lt;tr>&lt;th>Feature&lt;/th>&lt;th>Status&lt;/th>&lt;/tr>&lt;tr>&lt;td>Keyboard&lt;/td>&lt;td>Ready&lt;/td>&lt;/tr>&lt;/table>&#10;      &lt;blockquote>A useful quotation.&lt;/blockquote>&#10;    &lt;/main>"></tp-skeleton>
   ```
 
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-skeleton label="Article layout preview">

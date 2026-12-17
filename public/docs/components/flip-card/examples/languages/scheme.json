@@ -10,7 +10,7 @@
     {
       "path": "/main.scm",
       "language": "scheme",
-      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-flip-card>\n<dl>\n  <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>\n  <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>\n</dl>\n</tp-flip-card>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-flip-card>\n  <ol>\n    <li>What is the capital of France?</li>\n    <li>Paris</li>\n  </ol>\n</tp-flip-card>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
     }
   ]
 }

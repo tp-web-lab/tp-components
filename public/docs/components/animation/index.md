@@ -31,14 +31,17 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-animation>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-animation>`** element.
 
   ```html
   <tp-animation in="shakeX" trigger="click" autoplay duration="1200ms" iterations="3">
     <tp-box>This box shakes three times on load. Click to replay.</tp-box>
   </tp-animation>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

@@ -34,13 +34,16 @@ no content
 value attribute
 : The draft takes its label from child text.
 
-internal script
-: This component does not read its initial content from an internal script. Place the content directly inside the **`<tp-draft>`** element.
+internal HTML
+: Place the content directly inside the **`<tp-draft>`** element.
 
   ```html
   <p id="draft-text">Workshop notes</p>
   <tp-draft for="draft-text">DRAFT</tp-draft>
   ```
+
+internal script
+: This component does not read its initial content from an internal script.
 
 external file
 : This component does not load its initial content from an external file.

@@ -61,6 +61,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-component-api></tp-component-api>\n  ```\n\n  Set `tag` to select a component to inspect.\n\n  ```html\n  <tp-component-api tag=\"tp-button\"></tp-component-api>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: The reference comes from the component manifest. Select a component with `tag`.\n\ninternal script\n: This component reads its reference from the manifest.\n\nexternal file\n: Set `api-src` to the URL of a custom JSON manifest.\n\nJavascript API\n: ```js\n  import \"/components/component-api/component-api.js\";\n\n  const component = document.createElement(\"tp-component-api\");\n  component.setAttribute(\"tag\", \"tp-button\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Component API",
     "introduction": "The custom `<tp-component-api>` element displays the generated TypeDoc page for a component.",

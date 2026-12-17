@@ -36,6 +36,13 @@ no content
 value attribute
 : This component does not use a `value` attribute for initial content.
 
+internal HTML
+: Place the HTML to preview directly inside `<tp-html-viewer>`.
+
+  ```html
+  <tp-html-viewer><p>Hello, world!</p></tp-html-viewer>
+  ```
+
 internal script
 : ```html
   <tp-html-viewer>

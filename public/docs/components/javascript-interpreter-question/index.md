@@ -38,6 +38,20 @@ value attribute
   <tp-javascript-interpreter-question value="function square(x) { return x * x; }"></tp-javascript-interpreter-question>
   ```
 
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-javascript-interpreter-question>`.
+
+  ```html
+  <tp-javascript-interpreter-question query="double(3)" open="" src="/docs/components/javascript-interpreter-question/examples/double.js">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/javascript-interpreter-question/examples/double.test.js</dd>
+      <dt>Solution</dt><dd>Return value * 2.</dd>
+    </dl>
+  </tp-javascript-interpreter-question>
+  ```
+
 internal script
 : ```html
   <tp-javascript-interpreter-question>
