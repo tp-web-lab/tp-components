@@ -12,7 +12,7 @@
   "attributes": [
     {
       "name": "for",
-      "description": "Exact ID, without #, of the tp-code-editor to annotate.",
+      "description": "ID of the code editor or markup viewer to annotate, without a leading #.",
       "reflected": true,
       "static": false,
       "inherited": false,

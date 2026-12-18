@@ -107,7 +107,7 @@ Javascript API
 
 The explanation list is hidden by default. Add the boolean `open` attribute to display it, or remove it to hide it again. Numbered code markers and their tooltips remain available in both states; hiding the list does not remove its content or its association with the editor. Configuration warnings remain visible. The `open` JavaScript property reflects this attribute.
 
-Set `for` to the exact ID of a `tp-code-editor`, without a leading `#`. Both components must be in the same document. The default is an empty string and displays a configuration warning until a matching editor is supplied. The editor may appear before or after the annotation list; changing its ID, replacing it or changing `for` updates the association.
+Set `for` to the ID of a `tp-code-editor` or a markup viewer such as `tp-asciidoc-viewer`, without a leading `#`. For a viewer, the markers follow the editable source pane. Use `show-code` to display it on page load. Both components must be in the same document. The default is an empty string and displays a configuration warning until a matching editor or viewer is supplied. The editor may appear before or after the annotation list; changing its ID, replacing it or changing `for` updates the association.
 
 Supply one direct ordered list. Its first item explains `<1>`, its second explains `<2>`, and so on, using sequential numbering from one. Keep standard list numbering rather than overriding start, reversed or individual item values. Rich inline content inside each item is preserved. The same number may appear more than once in the code, and several numbers may appear in one comment. Missing explanations leave unmatched markers as ordinary source text.
 

@@ -196,3 +196,26 @@ it("preserves SVG references without duplicating IDs or moving author nodes", as
 	expect(document.querySelectorAll("#shape-path")).toHaveLength(1);
 	expect(item.querySelector("path[id]")?.id).toBe("shape-path");
 });
+
+it("follows the source editor when a markup viewer hides and restores it", async () => {
+	const viewer = document.createElement("div");
+	viewer.className = "tp-markup-viewer";
+	viewer.id = "preview";
+	viewer.innerHTML = '<div class="tp-markup-viewer-source"></div>';
+	document.body.append(viewer);
+	const list = comments("preview");
+	const source = document.createElement("tp-code-editor") as TpCodeEditor;
+	source.language = "asciidoc";
+	source.setValue("// <1>\n== Title\n\n// <2>\nParagraph");
+	for (let i = 0; i < 2; i++) {
+		viewer.firstElementChild?.append(source);
+		await vi.waitFor(() =>
+			expect(source.querySelectorAll(".tp-code-comment-marker")).toHaveLength(
+				2,
+			),
+		);
+		source.remove();
+		await Promise.resolve();
+		expect(list.querySelector('[role="status"]')).toBeNull();
+	}
+});

@@ -31,7 +31,7 @@ import style from "./code-comment.css?inline";
  * @summary Associates an ordered annotation list with numbered comments in a code editor.
  * @tagname tp-code-comment
  * @cssprop [--tp-code-comment-marker-size=1.25em] Size of a numbered comment marker.
- * @attr {string} for = "" - Exact ID, without #, of the tp-code-editor to annotate.
+ * @attr {string} for = "" - ID of the code editor or markup viewer to annotate, without a leading #.
  * @attr {boolean} open = false - Show the explanation list; code markers and tooltips remain available when absent.
  * @accessibility Preserves the ordered-list semantics and names each code marker by its number.
  * @example
@@ -58,6 +58,8 @@ export class TpCodeComment extends TpRenderable {
 
 	/** Editor currently receiving this list's marker numbers. */
 	private target: TpCodeEditor | null = null;
+	/** The referenced viewer can exist before its source editor is mounted. */
+	private host: HTMLElement | null = null;
 	/** Original ordered-list entries, never cloned or replaced. */
 	private items: HTMLLIElement[] = [];
 	/** Generated icons owned by this component. */
@@ -70,7 +72,7 @@ export class TpCodeComment extends TpRenderable {
 	public static override get observedAttributes(): string[] {
 		return [...TpRenderable.observedAttributes, "for"];
 	}
-	/** Exact editor ID; this is not a CSS selector. */
+	/** Exact editor or markup viewer ID. */
 	public get htmlFor(): string {
 		return this.getAttribute("for") ?? "";
 	}
@@ -112,6 +114,7 @@ export class TpCodeComment extends TpRenderable {
 		this.observer.disconnect();
 		this.target?.setCodeCommentNumbers(this, []);
 		this.target = null;
+		this.host = null;
 		for (const icon of this.icons.values()) icon.remove();
 		this.icons.clear();
 		this.items = [];
@@ -120,9 +123,14 @@ export class TpCodeComment extends TpRenderable {
 	}
 	/** Resolves a possibly late editor and synchronizes only when entry identities change. */
 	protected override render(force = false): void {
-		const candidate = this.htmlFor
+		const host = this.htmlFor
 			? this.ownerDocument.getElementById(this.htmlFor)
 			: null;
+		// Markup viewers detach their source editor while only the output is shown.
+		const viewer = host?.classList.contains("tp-markup-viewer") ? host : null;
+		const candidate = viewer
+			? viewer.querySelector(".tp-markup-viewer-source > tp-code-editor")
+			: host;
 		const target =
 			candidate?.localName === "tp-code-editor" &&
 			typeof (candidate as TpCodeEditor).setCodeCommentNumbers === "function"
@@ -137,11 +145,13 @@ export class TpCodeComment extends TpRenderable {
 		if (
 			!force &&
 			target === this.target &&
+			host === this.host &&
 			items.length === this.items.length &&
 			items.every((item, index) => item === this.items[index])
 		)
 			return;
 		if (target !== this.target) this.target?.setCodeCommentNumbers(this, []);
+		this.host = host;
 		this.target = target;
 		this.items = items;
 		for (const [item, icon] of this.icons) {
@@ -172,8 +182,8 @@ export class TpCodeComment extends TpRenderable {
 		const message =
 			!list || !items.length
 				? "Provide an ordered list of code comments."
-				: !target
-					? `No tp-code-editor found with id "${this.htmlFor}".`
+				: !target && !viewer
+					? `No tp-code-editor or markup viewer found with id "${this.htmlFor}".`
 					: items.length > 99
 						? "Numbered icons are available for comments 1 to 99."
 						: "";

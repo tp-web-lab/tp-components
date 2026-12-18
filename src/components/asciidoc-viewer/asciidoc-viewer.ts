@@ -185,9 +185,11 @@ export class TpAsciidocViewer extends TpMarkupViewer<
 			container.classList.add("tp-asciidoc-output");
 			const iframe = document.createElement("iframe");
 			iframe.title = "AsciiDoc preview";
-			const needsRuntimeRenderer = /(?:stem:|latexmath:|\[stem(?:,|\]))/i.test(
-				source,
-			);
+			// The preview has its own custom element registry. Initialize nested
+			// viewers there so their source and output panes are populated.
+			const needsRuntimeRenderer =
+				/(?:stem:|latexmath:|\[stem(?:,|\]))/i.test(source) ||
+				/^\s*\[adocviewer(?:[,.%#\s]|\])/im.test(source);
 			const renderedSource = needsRuntimeRenderer
 				? `<tp-asciidoc><script type="tp/asciidoc">${source.replace(/<\/script/gi, "<\\/script")}</script></tp-asciidoc>`
 				: await renderAsciidocToHtml(source, sourceUrl);

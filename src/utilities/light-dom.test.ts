@@ -17,7 +17,11 @@ it("keeps every TP component implementation in light DOM", () => {
 });
 
 it("requires the render contract for every TP element with its own presentation", () => {
-	type Tag = Extract<keyof HTMLElementTagNameMap, `tp-${string}`>;
+	// tp-adocviewer belongs to the standalone @tp/tp-asciidoc package.
+	type Tag = Exclude<
+		Extract<keyof HTMLElementTagNameMap, `tp-${string}`>,
+		"tp-adocviewer"
+	>;
 	type WithoutRender = {
 		[K in Tag]: HTMLElementTagNameMap[K] extends TpRenderable ? never : K;
 	}[Tag];

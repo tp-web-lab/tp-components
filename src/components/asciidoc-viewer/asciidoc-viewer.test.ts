@@ -66,3 +66,30 @@ it("covers titled examples and every AsciiDoc output mode", async () => {
 	element.replaceChildren(document.createTextNode("Text source"));
 	expect(api.readInlineSource().source).toBe("Text source");
 });
+
+it("initializes the nested adocviewer source and result in the preview", async () => {
+	const viewer = document.createElement("tp-asciidoc-viewer");
+	const source = "[adocviewer]\n----\nA paragraph.\n\n- first\n- second\n----";
+	viewer.innerHTML = `<script type="tp/asciidoc">${source}</script>`;
+	viewer.setAttribute("lite", "");
+	document.body.append(viewer);
+	const frame = await vi.waitFor(() => {
+		const iframe = viewer.querySelector("iframe");
+		expect(iframe?.srcdoc).toContain("<tp-asciidoc>");
+		return iframe as HTMLIFrameElement;
+	});
+	// jsdom does not execute srcdoc. Mount the preview's component explicitly.
+	const preview = new DOMParser()
+		.parseFromString(frame.srcdoc, "text/html")
+		.querySelector("tp-asciidoc");
+	expect(preview).not.toBeNull();
+	document.body.append(preview as HTMLElement);
+	await vi.waitFor(() => {
+		expect(
+			preview?.querySelector(".tp-adocviewer-start code")?.textContent,
+		).toContain("- first");
+		expect(preview?.querySelectorAll(".tp-adocviewer-output li")).toHaveLength(
+			2,
+		);
+	});
+});

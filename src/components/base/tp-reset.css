@@ -438,7 +438,8 @@
     margin-inline: auto;
   }
 
-  figure pre {
+  figure pre,
+  figure > :where(ul, ol) {
     text-align: start;
   }
 
