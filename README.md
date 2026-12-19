@@ -1,6 +1,6 @@
 # TP Components
 
-`@tp/tp-components` provides **256 web components** for interactive technical and educational documents. The documentation includes **1,074 selectable examples**, and Vitest collects **5,383 test cases**.
+`@tp/tp-components` provides **256 web components** for interactive technical and educational documents. The documentation includes **1,074 selectable examples**, and Vitest collects **5,432 test cases**.
 
 Write a puzzle, a programming exercise or a complete course using standard HTML elements that render in the light DOM. The component loader also detects elements added by a running program.
 

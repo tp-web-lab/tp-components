@@ -17,7 +17,7 @@ Components <tp-divider orientation="vertical"></tp-divider> 256
 Examples <tp-divider orientation="vertical"></tp-divider> 1074
 ::::
 :::: tp-badge {variant=brand outlined}
-Tests <tp-divider orientation="vertical"></tp-divider> 5383
+Tests <tp-divider orientation="vertical"></tp-divider> 5432
 ::::
 :::::
 
@@ -95,7 +95,7 @@ footer
 ::::: center { intrinsic }
 Jacques Tisseau with Github Copilot and openAI GPT-6.3
 
-Update 2026/12/16
+Update 2026/12/19
 
 [European Union Public Licence v. 1.2](https://eupl.eu/1.2/en/)
 :::::
