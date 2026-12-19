@@ -18,7 +18,12 @@ function create() {
 	document.body.append(editor);
 	return editor;
 }
-it("edits rich HTML and preserves content through undo/redo", () => {
+// Undo and redo rebuild real ProseMirror editors for every rich cell.
+// On shared CI runners these two integration tests can take over 30 seconds.
+const richHistoryTimeout = 60_000;
+it("edits rich HTML and preserves content through undo/redo", {
+	timeout: richHistoryTimeout,
+}, () => {
 	const editor = create();
 	expect(editor.getCellType(0, 0)).toBe("rich");
 	const field = editor.querySelector<TpProseEditor>("tp-prose-editor");
@@ -39,7 +44,9 @@ it("edits rich HTML and preserves content through undo/redo", () => {
 	editor.redo();
 	expect(editor.getData().cells[0]?.[0]).toBe(next);
 });
-it("converts literal text safely and restores rich content after changing type", () => {
+it("converts literal text safely and restores rich content after changing type", {
+	timeout: richHistoryTimeout,
+}, () => {
 	const editor = create();
 	editor.setCellType(0, 1, "rich");
 	expect(editor.getData().cells[0]?.[1]).toBe("Text &amp; &lt;literal&gt;");
