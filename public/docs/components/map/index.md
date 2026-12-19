@@ -67,8 +67,7 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 ### Initial configuration
 
-- To display all tools, add `toolbar`. To show a subset, list groups separated by spaces or commas, e.g. `toolbar="navigation measure history"`. Omit the attribute to hide the toolbar.
-- Every visible toolbar includes **Fullscreen**. Use `toolbar="fullscreen"` for this button alone. The map fills the space below its controls and temporarily hides the elevation profile. With `fit-content` or `fit-markers`, the map refits on entry and exit. Call `map.toggleFullscreen()` from a user gesture or press **Escape** to exit.
+- To display all tools, add `toolbar`. To show a subset, list groups separated by spaces or commas, e.g. `toolbar="navigation measure history"`. Omit the attribute to hide the toolbar. Every visible toolbar includes **Fullscreen**. Use `toolbar="fullscreen"` for this button alone. The map fills the space below its controls and temporarily hides the elevation profile. With `fit-content` or `fit-markers`, the map refits on entry and exit. Call `map.toggleFullscreen()` from a user gesture or press **Escape** to exit.
 - To choose the route profile, set `routing` to `driving` (default), `cycling` or `walking`.
 - To use a custom Photon search endpoint, set `geocoder` to its search URL.
 - To use a custom OSRM endpoint, set `router` to its URL prefix up to the profile, without the coordinates. The optional `{profile}` token expands to `car`, `bike` or `foot`.
@@ -77,10 +76,10 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To fit the viewport to the markers when their locations change or fitting is enabled, add the boolean `fit-markers` attribute.
 - To position the map north or south, set `lat` to the latitude from −90 to 90.
 - To position the map east or west, set `lon` to the longitude from −180 to 180.
-- Use `marker-style="dot"` for compact points instead of standard pins. Click a point or call `openMarker(index)` with its zero-based position in the location list to show its title.
+- To display compact points instead of pins, set `marker-style` to `dot`. Click a point or call `openMarker(index)` with its zero-based position in the location list to show its title.
 - To show a marker at the configured coordinates when no location list is supplied, add the boolean `marker` attribute.
-- To hide all tiles and place regions on a plain background, set `basemap="silent"`. The default is `osm`. For built-in country outlines, choose `world`, `europe`, `africa`, `america`, `asia`, `oceania` or `middle-east`.
-- Add `selectable` to enable region selection initially. When regions are loaded, the **Select regions** button appears in toolbars with `basemap` or `navigation`. Use it or call `toggleSelectable()` to pause and resume selection without losing your choices. In Explore mode, click a region or press Enter or Space on a focused region to select or deselect it.
+- To hide all tiles and place regions on a plain background, set `basemap` to `silent`. The default is `osm`. For built-in country outlines, choose `world`, `europe`, `africa`, `america`, `asia`, `oceania` or `middle-east`.
+- To enable region selection initially, add `selectable`. When regions are loaded, the **Select regions** button appears in toolbars with `basemap` or `navigation`. Use it or call `toggleSelectable()` to pause and resume selection without losing your choices. In Explore mode, click a region or press Enter or Space on a focused region to select or deselect it.
 - To load a GPX track or GeoJSON regions, set `src` to its URL.
 - To name the map and its optional marker popup, set `title` to the location name.
 - To set the map zoom, set `zoom` to a level from 0 to 19.
@@ -88,6 +87,12 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
 - To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To display a globe, set `projection` to `globe`. The default is `flat`.
+- To start automatic rotation of the globe, add `rotating`.
+- To display a grid of meridians and parallels on the globe, add `graticule`.
+- To mark the equator, tropics, polar circles and meridians at 0° and 180°, add `parallels`.
+- To shade the night hemisphere at a solstice or equinox, set `season` to `march`, `june`, `september` or `december`.
+- To show selected region names and IDs on hover or focus, add `region-info`.
 
 ### Keyboard shortcuts
 

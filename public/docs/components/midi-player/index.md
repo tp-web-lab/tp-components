@@ -54,15 +54,23 @@ Javascript API
 
 ### Initial configuration
 
-- Set `src` to a MIDI file. Relative paths start in the source document’s directory.
-- Add `lite` to keep just the transport controls and time display.
-- Set `tempo="50"` to practise at half speed or `tempo="150"` to play at one and a half times the original speed. The range is 25–300 percent.
-- Set `transpose` to shift melodic notes by up to 48 semitones in either direction.
-- Leave `instrument` unset to follow program changes in the file. Select a local instrument to override them.
+- To load a score, set `src` to a MIDI file. Relative paths start in the source document’s directory.
+- To keep just the transport controls and time display, add `lite`.
+- To change playback speed, set `tempo` to `50` to practise at half speed or `tempo="150"` to play at one and a half times the original speed. The range is 25–300 percent.
+- To shift melodic notes, set `transpose` to a semitone offset from −48 to 48.
+- To follow program changes in the file, leave `instrument` unset. Select a local instrument to override them.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
 ### Keyboard shortcuts
 
-Use <kbd>Tab</kbd> to focus a control, <kbd>Enter</kbd> or <kbd>Space</kbd> to activate a button and the arrow keys to adjust the position.
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To focus the next control, press <kbd>Tab</kbd>.
+- To adjust the position on the focused timeline, press <kbd>↑</kbd>/<kbd>↓</kbd>/<kbd>←</kbd>/<kbd>→</kbd>.
+- To activate a focused player button, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Authoring
 

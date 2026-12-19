@@ -66,7 +66,14 @@ Javascript API
 
 ### Initial configuration
 
-Set `tag` to the component name. Use `api-src` to override the default manifest URL.
+- To select the component, set `tag` to the custom element name.
+- To override the default manifest, set `api-src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To load an external HTML example, set `src` to its URL.
+- To synchronize changes made in the preview, add `demo`.
 
 ### Keyboard shortcuts
 

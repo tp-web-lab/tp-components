@@ -77,7 +77,6 @@ Javascript API
 ### Initial configuration
 
 - To display checkbox choices inside a `tp-dropdown`, add the boolean `select` attribute (absent by default). Remove it, or set the JavaScript `select` property to `false`, to restore individual checkboxes.
-
 - To display a label for the group, set `label` to the label text.
 - To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
 - To name the field in form data, set `name` to the field name.

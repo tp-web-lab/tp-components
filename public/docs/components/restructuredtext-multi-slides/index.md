@@ -71,6 +71,7 @@ Javascript API
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
 - To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To make matching sections collapsible, set `data-tp-collapsible` to a heading selector such as `h2,h3`.
 
 ### Keyboard shortcuts
 

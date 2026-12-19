@@ -147,12 +147,16 @@ test("every component documents initial content modes and each configurable attr
 		expect(attributes.sort(), name).toEqual(await publicAttributes(name));
 		expect(initial.title, name).toBe("Initial content");
 
+		const programming = subsections.at(-1);
+		assert.ok(programming, `${name}: missing Programming subsection`);
+		expect(programming.title, name).toBe("Programming");
+		const programmingSections = sections(programming.text, 4);
 		expect(
-			subsections.filter((section) => section.title === "Importing"),
+			programmingSections.filter((section) => section.title === "Importing"),
 			name,
 		).toHaveLength(1);
-		const importing = subsections.at(-1);
-		assert.ok(importing, `${name}: missing final Usage subsection`);
+		const importing = programmingSections.at(-1);
+		assert.ok(importing, `${name}: missing final Programming subsection`);
 		expect(importing.title, name).toBe("Importing");
 		const template = document.createElement("template");
 		template.innerHTML = await renderMarkdownToHtml(importing.text);
@@ -167,6 +171,8 @@ test("every component documents initial content modes and each configurable attr
 			),
 			name,
 		).toEqual(["script", "import", "bundle"]);
+		const modulePath = `/components/${name}/${name}.js`;
+		expect(importing.text, name).toContain(modulePath);
 		template.innerHTML = await renderMarkdownToHtml(initial.text);
 		const tabs = template.content.querySelector("tp-tabs");
 		const siblings = Array.from(template.content.childNodes).filter(
@@ -185,7 +191,11 @@ test("every component documents initial content modes and each configurable attr
 			);
 			expect(siblings, name).toEqual([tabs, note]);
 		} else {
-			expect(siblings, name).toEqual([tabs]);
+			// Components may include authoring notes and examples around the tabs.
+			expect(
+				siblings.filter((node) => node.nodeName === "TP-TABS"),
+				name,
+			).toEqual([tabs]);
 		}
 		const labels = Array.from(tabs?.querySelectorAll(":scope > dl > dt") ?? []);
 		expect(
@@ -210,7 +220,7 @@ test("every component documents initial content modes and each configurable attr
 		const code = labels
 			.at(-1)
 			?.nextElementSibling?.querySelector("pre code")?.textContent;
-		expect(code, name).toContain(`/components/${name}/${name}.js`);
+		expect(code, name).toContain(modulePath);
 		expect(code, name).toContain(`document.createElement("tp-${name}")`);
 		expect(code, name).toContain("document.body.append(");
 	}

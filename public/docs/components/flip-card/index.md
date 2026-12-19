@@ -88,7 +88,8 @@ Javascript API
 <kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
 - To flip the focused card, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
-- With the slider focused, use the arrow keys to move one face at a time or <kbd>Home</kbd>/<kbd>End</kbd> to reach the first or last face.
+- To move one face at a time on the focused slider, press <kbd>←</kbd>/<kbd>→</kbd>.
+- To reach the first or last face, press <kbd>Home</kbd>/<kbd>End</kbd>.
 
 ### Authoring
 

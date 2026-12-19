@@ -51,6 +51,8 @@ External file
 
 JavaScript API
 : ```js
+  import "/components/abc-music/abc-music.js";
+
   const score = document.createElement("tp-abc-music");
   score.value = "X:1\nK:C\nC D E F G A B c|B A G F E D C2|\nw: c d e f g a b c b a g f e d c";
   score.play = true;
@@ -74,12 +76,17 @@ The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and *
 - To change the playback instrument, set **`instrument`** to a General MIDI program from `0` to `127`, such as `40` for violin. The default is `0` (acoustic grand piano), which also applies to invalid values. An explicit MIDI program in the score takes precedence. The local selector offers four synthesized instruments (piano, flute, violin and clarinet). Online it lists the 128 General MIDI programs. Playback automatically uses the local instruments when offline or when the sound library cannot be reached.
 - To shift the notation and sound together, set **`transpose`** to a whole number of semitones from `-48` to `48`. The default is `0`. The ABC source and lyrics stay unchanged.
 - To display fingerings below the staff, set **`tablature`** to `guitar`, `mandolin`, `violin`, `fiddle` or `string-quartet`. The bare attribute selects guitar. Omit it or use `none` to hide the tablature.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
 ### Keyboard shortcuts
 
-Focus the timeline and use the arrow keys to adjust the position.
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
-Focus either player button and press Enter or Space to activate it.
+- To adjust the position on the focused timeline, press <kbd>↑</kbd>/<kbd>↓</kbd>/<kbd>←</kbd>/<kbd>→</kbd>.
+- To activate a focused player button, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Authoring
 

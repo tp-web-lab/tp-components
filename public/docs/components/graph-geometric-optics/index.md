@@ -90,6 +90,30 @@ A water-drop experiment pairs a point source with a spherical water drop from th
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
 - To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To delete the selected graph elements, press <kbd>Delete</kbd>/<kbd>Backspace</kbd> outside text fields.
+- To copy the selected graph elements, press <kbd>Mod</kbd>+<kbd>C</kbd>.
+- To cut the selected graph elements, press <kbd>Mod</kbd>+<kbd>X</kbd>.
+- To paste graph elements, press <kbd>Mod</kbd>+<kbd>V</kbd>.
+- To undo a graph edit, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo a graph edit, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>/<kbd>Mod</kbd>+<kbd>Y</kbd>.
+- To save the graph title or a single-line label while editing it, press <kbd>Enter</kbd>.
+- To save a multiline graph label, press <kbd>Mod</kbd>+<kbd>Enter</kbd>.
+- To cancel inline editing, press <kbd>Escape</kbd>.
+- To move the selected nodes left by 1 drawing unit, press <kbd>ArrowLeft</kbd>.
+- To move the selected nodes left by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>.
+- To move the selected nodes up by 1 drawing unit, press <kbd>ArrowUp</kbd>.
+- To move the selected nodes up by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowUp</kbd>.
+- To move the selected nodes right by 1 drawing unit, press <kbd>ArrowRight</kbd>.
+- To move the selected nodes right by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd>.
+- To move the selected nodes down by 1 drawing unit, press <kbd>ArrowDown</kbd>.
+- To move the selected nodes down by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
+
+### Authoring
+
 The optical analysis panel starts closed. Use the table icon beside **Graph JSON** to open or close it.
 
 New point sources start with a 10° opening angle and a 10° orientation. Select an optical element to change its **Label**, **X** and **Y** below the bench. Drag a slider for a live preview or use its arrow keys for fine adjustments. The axes meet at the left end of the optical axis. X increases to the right and Y upwards. Both axes have ticks every 25 bench units and labels every 50. For example, Y = 50 places the element 50 units above the optical axis. The JSON graph keeps the editor’s downward-positive canvas coordinates: bench Y equals `data.axisY - node.y`.
@@ -116,30 +140,6 @@ The bench remains interactive when both toolbars are hidden. For example, `toolb
 | `parameters` | Lower bar with the selected element’s settings and the status message. |
 
 Set `bench.toolbar = ""` to restore all tools or `bench.toolbar = null` to hide both bars.
-
-### Keyboard shortcuts
-
-<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
-
-- To delete the selected graph elements, press <kbd>Delete</kbd>/<kbd>Backspace</kbd> outside text fields.
-- To copy the selected graph elements, press <kbd>Mod</kbd>+<kbd>C</kbd>.
-- To cut the selected graph elements, press <kbd>Mod</kbd>+<kbd>X</kbd>.
-- To paste graph elements, press <kbd>Mod</kbd>+<kbd>V</kbd>.
-- To undo a graph edit, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
-- To redo a graph edit, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>/<kbd>Mod</kbd>+<kbd>Y</kbd>.
-- To save the graph title or a single-line label while editing it, press <kbd>Enter</kbd>.
-- To save a multiline graph label, press <kbd>Mod</kbd>+<kbd>Enter</kbd>.
-- To cancel inline editing, press <kbd>Escape</kbd>.
-- To move the selected nodes left by 1 drawing unit, press <kbd>ArrowLeft</kbd>.
-- To move the selected nodes left by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>.
-- To move the selected nodes up by 1 drawing unit, press <kbd>ArrowUp</kbd>.
-- To move the selected nodes up by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowUp</kbd>.
-- To move the selected nodes right by 1 drawing unit, press <kbd>ArrowRight</kbd>.
-- To move the selected nodes right by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowRight</kbd>.
-- To move the selected nodes down by 1 drawing unit, press <kbd>ArrowDown</kbd>.
-- To move the selected nodes down by 10 drawing units, press <kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
-
-### Authoring
 
 Use `<tp-graph-geometric-optics>` as shown below.
 

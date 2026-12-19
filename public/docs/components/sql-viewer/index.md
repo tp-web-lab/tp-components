@@ -90,7 +90,7 @@ Javascript API
 
 ### Initial configuration
 
-- Add `query-first` to open the query tab first and keep the setup file in the second tab.
+- To open the query tab first and keep the setup file in the second tab, add `query-first`.
 - To open the compact interface when no mode is specified, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To load a project, set `repository` to the directory path.

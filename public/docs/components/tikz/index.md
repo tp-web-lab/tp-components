@@ -70,7 +70,6 @@ Javascript API
 ### Initial configuration
 
 - To load and compile immediately, even offscreen or inside a hidden panel, add the boolean `eager` attribute.
-
 - To provide an accessible name, set `label` to a short descriptive label.
 - To load additional TikZ libraries, set `libraries` to their comma-separated names.
 - To scale the complete drawing, set `scale` to a positive scale factor.

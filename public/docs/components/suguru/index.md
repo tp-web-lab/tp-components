@@ -115,12 +115,12 @@ Javascript API
 
 ### Keyboard shortcuts
 
-Mod means <kbd>Ctrl</kbd> on Windows and Linux or <kbd>Cmd</kbd> on macOS.
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
-- To enter a digit, focus an editable cell and press <kbd>1</kbd> through <kbd>5</kbd>.
-- To move to the next editable cell in a row or column, press <kbd>←</kbd>/<kbd>→</kbd>/<kbd>↑</kbd>/<kbd>↓</kbd>. Movement wraps at the edge and skips given digits.
-- To add or remove a candidate in an empty cell, switch to **Note** and press its digit again to toggle it.
-- To clear the answer in Game mode or the candidates in Note mode, press <kbd>Backspace</kbd>/<kbd>Delete</kbd>.
+- To enter a digit in an editable cell, press <kbd>1</kbd> through <kbd>5</kbd>.
+- To move to the next editable cell, press <kbd>←</kbd>/<kbd>→</kbd>/<kbd>↑</kbd>/<kbd>↓</kbd>. Movement wraps at the edge and skips given digits.
+- To toggle a candidate in an empty cell in **Note** mode, press <kbd>1</kbd> through <kbd>5</kbd>.
+- To clear the answer in **Game** mode or the candidates in **Note** mode, press <kbd>Backspace</kbd>/<kbd>Delete</kbd>.
 
 ### Authoring
 

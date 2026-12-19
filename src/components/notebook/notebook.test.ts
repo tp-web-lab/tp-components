@@ -211,8 +211,13 @@ describe("<tp-notebook>", () => {
 		);
 		const editor = notebook.querySelector<HTMLElement>("tp-code-editor");
 		expect(button?.hidden).toBe(false);
+		expect(editor?.hasAttribute("toolbar")).toBe(false);
+		button?.click();
+		expect(editor?.hasAttribute("toolbar")).toBe(true);
+		expect(button?.getAttribute("aria-pressed")).toBe("true");
 		button?.click();
 		expect(editor?.hasAttribute("toolbar")).toBe(false);
+		expect(button?.getAttribute("aria-pressed")).toBe("false");
 	});
 
 	it("renders AsciiDoc again in the final document so MathJax can initialize there", async () => {

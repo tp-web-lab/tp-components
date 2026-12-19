@@ -56,7 +56,14 @@ Javascript API
 
 ### Initial configuration
 
-Set `tag` to the component name. Use `api-src` to override the default manifest URL. A custom manifest can supply the Initial content tabs as Markdown in `initialContent`.
+- To select the component, set `tag` to the custom element name.
+- To override the default manifest, set `api-src` to its URL. A custom manifest can supply the Initial content tabs as Markdown in `initialContent`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To choose the first visible tab, set `initial-tab` to a tab name such as `attributes`.
+- To display one part of the reference, set `section` to its name, for example `initial-content`.
 
 ### Keyboard shortcuts
 

@@ -204,7 +204,8 @@ describe("question timing", () => {
 			).toContain("00:00:03");
 			expect(tab?.hasAttribute("disabled")).toBe(false);
 			expect(tab?.getAttribute("aria-disabled")).toBe("false");
-			expect(panel?.inert).toBe(false);
+			// Unlocking the tab leaves its panel inactive until it is selected.
+			expect(panel?.inert).toBe(true);
 			expect(panel?.hasAttribute("data-tp-question-solution-locked")).toBe(
 				false,
 			);
@@ -214,6 +215,7 @@ describe("question timing", () => {
 			expect(link?.disabled).toBe(false);
 			link?.click();
 			expect(tab?.closest("tp-tabs")?.getAttribute("selected")).toBe("1");
+			expect(panel?.inert).toBe(false);
 			vi.advanceTimersByTime(1000);
 			expect(q.querySelector("[data-tp-timer-display]")?.textContent).toBe(
 				"00:00:56",

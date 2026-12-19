@@ -1,3 +1,5 @@
+import { TextSelection } from "prosemirror-state";
+import type { EditorView } from "prosemirror-view";
 import { afterEach, beforeEach, vi } from "vitest";
 import { stubMathJaxRuntime } from "./mathjax.js";
 
@@ -83,4 +85,32 @@ export function setupProseEditorTests(): void {
 		vi.restoreAllMocks();
 		vi.unstubAllGlobals();
 	});
+}
+
+export function selectRange(
+	editor: HTMLElement,
+	from: number,
+	to: number,
+): void {
+	const view = (editor as unknown as { editorView: EditorView }).editorView;
+	view.dispatch(
+		view.state.tr.setSelection(TextSelection.create(view.state.doc, from, to)),
+	);
+}
+
+export function selectMenuCommand(editor: HTMLElement, command: string): void {
+	const item = editor.querySelector<HTMLElement>(
+		`li[data-menu-command="${command}"]`,
+	);
+
+	if (item === null) {
+		throw new Error(`Menu command not found: ${command}`);
+	}
+
+	item.dispatchEvent(
+		new CustomEvent("tp-menu-item-select", {
+			bubbles: true,
+			detail: { item },
+		}),
+	);
 }

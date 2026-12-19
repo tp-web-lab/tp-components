@@ -192,12 +192,12 @@ Javascript API
 
 ### Keyboard shortcuts
 
-Mod means <kbd>Ctrl</kbd> on Windows and Linux or <kbd>Cmd</kbd> on macOS.
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
-- To move between cells in either grid, press <kbd>↑</kbd>/<kbd>↓</kbd>/<kbd>←</kbd>/<kbd>→</kbd>. In both grids, the arrow keys skip cells blocked by furniture and wrap to the opposite end of the same row or column.
-- To place a person, focus an available tile and press its letter (<kbd>A</kbd> through <kbd>L</kbd>, or <kbd>V</kbd>).
-- To toggle a candidate, switch the notes grid to **Note** and press the character’s letter on an available cell.
-- To erase a placement or clear the candidates in Note mode, press <kbd>Backspace</kbd>/<kbd>Delete</kbd> on its tile.
+- To move between cells in either grid, press <kbd>↑</kbd>/<kbd>↓</kbd>/<kbd>←</kbd>/<kbd>→</kbd>. Movement skips furniture and wraps within the same row or column.
+- To place a person on the focused tile, press <kbd>A</kbd> through <kbd>L</kbd> or <kbd>V</kbd> for the corresponding person.
+- To toggle a candidate on an available cell in **Note** mode, press <kbd>A</kbd> through <kbd>L</kbd> or <kbd>V</kbd> for the corresponding person.
+- To erase a placement or clear the candidates in **Note** mode, press <kbd>Backspace</kbd>/<kbd>Delete</kbd>.
 
 ### Authoring
 

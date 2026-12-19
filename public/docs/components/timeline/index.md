@@ -188,7 +188,6 @@ Add `interactive` to browse the same events one at a time. Entries retain their 
 - To browse authored entries one at a time, add **`interactive`**.
 - To load a data file, set **`src`** to its URL.
 - To supply data directly, set **`value`** to a JSON or CSV string. Source priority is `src`, `value`, internal script, then description lists.
-
 - To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
@@ -199,7 +198,7 @@ Add `interactive` to browse the same events one at a time. Entries retain their 
 
 <kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
-- To select a date on the focused cursor or date strip, use the arrow keys or Home/End.
+- To select a date on the focused cursor or date strip, press <kbd>←</kbd>/<kbd>→</kbd> or <kbd>Home</kbd>/<kbd>End</kbd>.
 - To scroll the event list left, press <kbd>ArrowLeft</kbd> on the timeline.
 - To scroll the event list right, press <kbd>ArrowRight</kbd> on the timeline.
 
