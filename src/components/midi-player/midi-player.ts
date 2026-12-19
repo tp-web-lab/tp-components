@@ -180,6 +180,7 @@ export class TpMidiPlayer extends TpRenderable {
 		const settings = document.createElement("div");
 		settings.className = "tp-midi-settings";
 		const label = document.createElement("label");
+		this.programs.setAttribute("aria-label", "Instrument");
 		label.append("Instrument", this.programs);
 		this.programs.add(this.fileProgram);
 		for (const { program, name } of localPrograms.values())

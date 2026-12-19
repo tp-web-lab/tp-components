@@ -5,7 +5,7 @@ tp-icon-button {
   --tp-icon-button-border-color: var(--tp-brand-stroke-mid);
   --tp-icon-button-hover-background: var(--tp-brand-fill-soft);
   --tp-icon-button-hover-color: var(--tp-brand-text-on-soft);
-  --tp-icon-button-focus-ring: var(--tp-brand-stroke-mid);
+  --tp-icon-button-focus-ring: var(--tp-brand-text-on-soft);
 
   display: inline-flex;
   line-height: 1;

@@ -2,11 +2,12 @@
  * @module components/prolog-tracer/prolog-tracer-runtime
  */
 
-import TraceWorker from "./prolog-tracer-worker.js?worker";
-import { resolutionTree, parseResolutionTrace } from "./resolution-tree.js";
 import { chooseSaveTarget, saveBlob } from "../../utilities/save-file.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
+import TraceWorker from "./prolog-tracer-worker.js?worker";
+import { parseResolutionTrace, resolutionTree } from "./resolution-tree.js";
+
 let nextId = 0;
 /** Connects the tracer host and source reader to the execution recorder and playback controls. */
 export function createTraceRuntime(host, readSource) {
@@ -35,8 +36,8 @@ export function createTraceRuntime(host, readSource) {
  </tp-toolbar>
  <div data-role="source-panel" hidden><tp-code-editor data-role="source" language="prolog" toolbar line-numbers></tp-code-editor></div>
  <tp-textfield data-role="query" label="Query" label-position="start" clearable copy-code></tp-textfield>
- <p data-role="event" aria-live="polite"></p><div class="resolution-scroll" tabindex="0" aria-label="Explored resolution tree"><svg data-role="tree" role="img" aria-label="Explored Prolog resolution tree"></svg></div>
- <div class="resolution-details"><div class="resolution-column"><h2>Source</h2><pre data-role="recorded"></pre>
+ <p data-role="event" aria-live="polite"></p><div class="resolution-scroll" tabindex="0" aria-label="Explored resolution tree"><svg data-role="tree" role="group" aria-label="Explored Prolog resolution tree"></svg></div>
+ <div class="resolution-details"><div class="resolution-column"><h2>Source</h2><pre data-role="recorded" tabindex="0"></pre>
  <div class="resolution-controls">${buttons([
 		["run", "play", "Record resolution"],
 		["stop", "stop", "Stop recording"],
@@ -393,13 +394,22 @@ export function createTraceRuntime(host, readSource) {
 	});
 	const firstStep = () => goTo(-1);
 	const previousStep = () => goTo(position - 1);
-	const nextStep = () => { if (recording) goTo(position + 1); };
-	const lastStep = () => { if (recording) goTo(recording.events.length - 1); };
+	const nextStep = () => {
+		if (recording) goTo(position + 1);
+	};
+	const lastStep = () => {
+		if (recording) goTo(recording.events.length - 1);
+	};
 	const toggleJson = () => {
 		const details = root.querySelector(".resolution-json");
 		details.open = !details.open;
 	};
-	for (const [role, action] of Object.entries({first:firstStep, previous:previousStep, next:nextStep, last:lastStep}))
+	for (const [role, action] of Object.entries({
+		first: firstStep,
+		previous: previousStep,
+		next: nextStep,
+		last: lastStep,
+	}))
 		$(role).addEventListener("click", action);
 	$("query").addEventListener("keydown", (e) => {
 		if (e.key === "Enter") {
@@ -416,7 +426,13 @@ export function createTraceRuntime(host, readSource) {
 		stop: stopRecording,
 		saveAs,
 		getCode: () => (recording ? JSON.stringify(recording, null, 2) : ""),
-		goTo, firstStep, previousStep, nextStep, lastStep, loadTrace, toggleJson,
+		goTo,
+		firstStep,
+		previousStep,
+		nextStep,
+		lastStep,
+		loadTrace,
+		toggleJson,
 		destroy() {
 			++request;
 			abort?.abort();

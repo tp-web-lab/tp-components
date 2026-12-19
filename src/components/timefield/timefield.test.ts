@@ -10,9 +10,11 @@ describe("<tp-timefield>", () => {
 		field.setAttribute("min", "09:00");
 		field.setAttribute("max", "18:00");
 		field.setAttribute("step", "900");
+		field.setAttribute("aria-label", "Row 2, column 3");
 		document.body.append(field);
 		const input = field.querySelector("input");
 		if (!input) throw new Error("Missing input");
+		expect(input.getAttribute("aria-label")).toBe("Row 2, column 3");
 		expect(input.type).toBe("time");
 		expect(input.value).toBe("14:30");
 		expect(input.min).toBe("09:00");

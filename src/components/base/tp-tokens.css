@@ -591,7 +591,7 @@
     --tp-brand-fill-loud: light-dark(var(--tp-brand-800), var(--tp-brand-200));
     --tp-brand-fill-louder: light-dark(var(--tp-brand-900), var(--tp-brand-100));
     --tp-brand-text-on-soft: light-dark(var(--tp-brand-900), var(--tp-brand-100));
-    --tp-brand-text-on-mid: black;
+    --tp-brand-text-on-mid: white;
     --tp-brand-text-on-loud: light-dark(white, black);
     --tp-brand-text-colorful: light-dark(color-mix(in oklab, var(--tp-brand-600), black 12.5%), var(--tp-brand-500));
     --tp-brand-stroke-softer: light-dark(color-mix(in oklab, var(--tp-brand-100), black 3%), color-mix(in oklab, var(--tp-brand-900), white 7.5%));

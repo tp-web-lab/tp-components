@@ -9,9 +9,11 @@ describe("<tp-datefield>", () => {
 		field.setAttribute("value", "2026-09-03");
 		field.setAttribute("min", "2026-01-01");
 		field.setAttribute("max", "2026-12-31");
+		field.setAttribute("aria-label", "Row 2, column 3");
 		document.body.append(field);
 		const input = field.querySelector("input");
 		if (!input) throw new Error("Missing input");
+		expect(input.getAttribute("aria-label")).toBe("Row 2, column 3");
 		expect(input.type).toBe("date");
 		expect(input.value).toBe("2026-09-03");
 		expect(input.min).toBe("2026-01-01");

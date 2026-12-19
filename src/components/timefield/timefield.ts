@@ -299,6 +299,7 @@ export class TpTimefield extends TpRenderable {
 			this.pickerButton === null
 		)
 			return;
+		this.field.ariaLabel = this.getAttribute("aria-label");
 		const value = this.getStringAttribute("value");
 		if (this.field.value !== value) this.field.value = value;
 		this.field.min = this.min;

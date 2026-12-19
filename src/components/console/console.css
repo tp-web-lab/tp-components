@@ -102,7 +102,7 @@ tp-console {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--tp-console-kind-accent, var(--tp-text-muted));
+  color: var(--tp-console-kind-accent, var(--tp-neutral-text-on-soft));
   background: var(--tp-console-kind-background, var(--tp-neutral-fill-soft));}
 
 [data-tp-console-time] {

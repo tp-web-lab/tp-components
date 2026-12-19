@@ -2308,6 +2308,7 @@ export class TpTableEditor extends TpRenderable {
 			const pre = document.createElement("pre");
 			pre.setAttribute("theme", "dark");
 			const code = document.createElement("code");
+			code.tabIndex = 0;
 			code.className = `language-${format === "xlsx" ? "xml" : format === "csv" ? "plaintext" : "json"}`;
 			code.textContent = source;
 			pre.append(code);
@@ -2361,6 +2362,7 @@ export class TpTableEditor extends TpRenderable {
 				const pre = document.createElement("pre");
 				pre.setAttribute("theme", "dark");
 				const code = document.createElement("code");
+				code.tabIndex = 0;
 				code.className = `language-${this.format === "restructuredtext" ? "rst" : this.format}`;
 				code.textContent = source;
 				pre.append(code);

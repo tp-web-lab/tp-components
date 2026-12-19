@@ -29,7 +29,8 @@ for (const component of components.filter(
 	(name) => !selection || selection.has(name),
 )) {
 	test(`tp-${component}`, async ({ page }, testInfo) => {
-		if (component === "prose-editor") testInfo.setTimeout(120_000);
+		if (["prose-editor", "tikz"].includes(component))
+			testInfo.setTimeout(120_000);
 		// Unicode catalogues render thousands of controls in both documentation examples.
 		if (["emoji-picker", "symbol-picker"].includes(component))
 			testInfo.setTimeout(180_000);

@@ -119,6 +119,12 @@ function measureIframeContentHeight(iframe: HTMLIFrameElement): number {
 			style?.position === "fixed"
 		)
 			continue;
+		if (
+			element.matches("pre > code:not([tabindex])") &&
+			(element.scrollWidth > element.clientWidth ||
+				element.scrollHeight > element.clientHeight)
+		)
+			element.setAttribute("tabindex", "0");
 		const rect = element.getBoundingClientRect();
 		const marginBottom = Number.parseFloat(style?.marginBottom ?? "") || 0;
 		const visibleTop = Math.max(rect.top, clipTop);

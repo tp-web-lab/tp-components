@@ -18,7 +18,7 @@ export const traceTemplate = (
 <div class="tp-interpreter-source" id="source-panel" hidden><tp-code-editor id="source" language="${language}" toolbar line-numbers></tp-code-editor></div>
 <p id="event" aria-live="polite"></p>
 <div class="panels">
-<section class="source-output"><h2>Source</h2><p>The highlight follows the evaluated expression. Next moves to the next visible change.</p><pre id="recorded"></pre>
+<section class="source-output"><h2>Source</h2><p>The highlight follows the evaluated expression. Next moves to the next visible change.</p><pre id="recorded" tabindex="0"></pre>
 <div class="controls" aria-label="Trace controls">
 <input id="file" type="file" accept=".json,application/json" hidden>
 <div class="trace-actions" role="group" aria-label="Execution and navigation">
