@@ -9,9 +9,11 @@ The custom `<tp-python-notebook>` element combines written explanations and exec
 <!-- tp-docgen:introduction:start -->
 ``` raw html
 <tp-python-notebook>
-    <script type="tp/markdown"># Interactive Python
+    <script type="tp/markdown">
+      # Interactive Python
 
-Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>
+      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.
+    </script>
     <script type="tp/python" query="message">message = "Hello from Python"</script>
   </tp-python-notebook>
 ```

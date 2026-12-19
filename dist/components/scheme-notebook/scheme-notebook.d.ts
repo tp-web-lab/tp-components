@@ -20,15 +20,19 @@ import { TpNotebook } from "../notebook/notebook.js";
  * @keyboard {Shift+Enter} Reload changed source and execute the current cell query, or render the current markup cell.
  * @example
  * <tp-scheme-notebook>
- *   <script type="tp/markdown"># Scheme functions
+ *   <script type="tp/markdown">
+ *     # Scheme functions
  *
- * Run all cells in order. The second cell uses the function defined by the first.</script>
+ *     Run all cells in order. The second cell uses the function defined by the first.
+ *   </script>
  *   <script type="tp/scheme" filename="functions.scm" query="(square 3)">
  *     (define (square x) (* x x))
  *   </script>
- *   <script type="tp/markdown">## Use the function
+ *   <script type="tp/markdown">
+ *     ## Use the function
  *
- * This cell uses the definition from the preceding cell.</script>
+ *     This cell uses the definition from the preceding cell.
+ *   </script>
  *   <script type="tp/scheme" filename="example.scm" query="(square 7)">
  *   </script>
  * </tp-scheme-notebook>

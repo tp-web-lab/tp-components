@@ -43,7 +43,7 @@
 
             const element2 = document.createElement("script");
             element2.setAttribute("type", "tp/markdown");
-            element2.textContent = "# Interactive SQL\n\nSelect **Run all cells** to execute the program. Use the code button in a cell to edit its source.";
+            element2.textContent = "\n      # Interactive SQL\n\n      Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.\n    ";
             element1.append(element2);
             element1.append(document.createTextNode("\n    "));
 

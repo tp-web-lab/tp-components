@@ -2,9 +2,11 @@
 \documentclass{article}
 \begin{document}
 \wcTpSqlNotebook{
-  \wcScript[type=tp/markdown]|# Interactive SQL
+  \wcScript[type=tp/markdown]|
+      # Interactive SQL
 
-Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.|
+      Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.
+    |
   \wcScript[type=tp/sql,filename=tables.sql]|CREATE TABLE language (name TEXT);
 INSERT INTO language VALUES ('SQL');|
   \wcScript[type=tp/sql,filename=query.sql]|SELECT * FROM language;|
@@ -24,7 +26,7 @@ element1.append(document.createTextNode("\n    "));
 
 const element2 = document.createElement("script");
 element2.setAttribute("type", "tp/markdown");
-element2.textContent = "# Interactive SQL\n\nSelect **Run all cells** to execute the program. Use the code button in a cell to edit its source.";
+element2.textContent = "\n      # Interactive SQL\n\n      Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.\n    ";
 element1.append(element2);
 element1.append(document.createTextNode("\n    "));
 

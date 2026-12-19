@@ -17,7 +17,7 @@ Components <tp-divider orientation="vertical"></tp-divider> 256
 Examples <tp-divider orientation="vertical"></tp-divider> 1074
 ::::
 :::: tp-badge {variant=brand outlined}
-Tests <tp-divider orientation="vertical"></tp-divider> 5425
+Tests <tp-divider orientation="vertical"></tp-divider> 5432
 ::::
 :::::
 

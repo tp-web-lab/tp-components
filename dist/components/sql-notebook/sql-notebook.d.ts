@@ -18,9 +18,11 @@ import { TpNotebook } from "../notebook/notebook.js";
  * @keyboard {Shift+Enter} Execute or render only the current cell, including while editing its source.
  * @example
  * <tp-sql-notebook>
- *     <script type="tp/markdown"># Interactive SQL
+ *     <script type="tp/markdown">
+ *       # Interactive SQL
  *
- * Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.</script>
+ *       Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.
+ *     </script>
  *     <script type="tp/sql" filename="tables.sql">CREATE TABLE language (name TEXT);
  * INSERT INTO language VALUES ('SQL');</script>
  *     <script type="tp/sql" filename="query.sql">SELECT * FROM language;</script>

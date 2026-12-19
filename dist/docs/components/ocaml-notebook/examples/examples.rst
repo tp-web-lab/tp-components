@@ -50,7 +50,7 @@
 
             const element2 = document.createElement("script");
             element2.setAttribute("type", "tp/markdown");
-            element2.textContent = "# OCaml functions\n\nRun all cells in order. The second cell uses the function defined by the first.";
+            element2.textContent = "\n    # OCaml functions\n\n    Run all cells in order. The second cell uses the function defined by the first.\n  ";
             element1.append(element2);
             element1.append(document.createTextNode("\n  "));
 
@@ -64,7 +64,7 @@
 
             const element4 = document.createElement("script");
             element4.setAttribute("type", "tp/markdown");
-            element4.textContent = "## Use the function\n\nThis cell uses the definition from the preceding cell.";
+            element4.textContent = "\n    ## Use the function\n\n    This cell uses the definition from the preceding cell.\n  ";
             element1.append(element4);
             element1.append(document.createTextNode("\n  "));
 

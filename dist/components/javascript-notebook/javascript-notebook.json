@@ -6,7 +6,7 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-javascript-notebook>\n    <script type=\"tp/markdown\"># Interactive JavaScript\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>\n    <script type=\"tp/javascript\" query=\"message\">const message = 'Hello from JavaScript';</script>\n  </tp-javascript-notebook>"
+      "code": "<tp-javascript-notebook>\n    <script type=\"tp/markdown\">\n      # Interactive JavaScript\n\n      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.\n    </script>\n    <script type=\"tp/javascript\" query=\"message\">const message = 'Hello from JavaScript';</script>\n  </tp-javascript-notebook>"
     }
   ],
   "attributes": [],

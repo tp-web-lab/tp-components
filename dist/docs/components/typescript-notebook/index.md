@@ -9,9 +9,11 @@ The custom `<tp-typescript-notebook>` element combines written explanations and 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
 <tp-typescript-notebook>
-    <script type="tp/markdown"># Interactive TypeScript
+    <script type="tp/markdown">
+      # Interactive TypeScript
 
-Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>
+      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.
+    </script>
     <script type="tp/typescript" query="language">const language: string = 'TypeScript';
 </script>
   </tp-typescript-notebook>
