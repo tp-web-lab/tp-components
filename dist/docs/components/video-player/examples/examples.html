@@ -21,7 +21,17 @@
     </div>
 
     <div role="example" label="YouTube video" data-description="Play the author’s French virtual-reality introduction with the YouTube controls. Internet access and an embeddable video are required.">
-      <tp-video-player src="https://www.youtube.com/watch?v=4n0M4YRAVjc" controls="" label="Virtual reality introduction"></tp-video-player>
+      <button type="button" id="load-video">Load the video from YouTube</button>
+      <script type="module">
+        const button = document.getElementById("load-video");
+        button.addEventListener("click", () => {
+          const player = document.createElement("tp-video-player");
+          player.setAttribute("label", "Virtual reality introduction");
+          player.setAttribute("controls", "");
+          player.setAttribute("src", "https://www.youtube.com/watch?v=4n0M4YRAVjc");
+          button.replaceWith(player);
+        });
+      </script>
     </div>
   </template>
 </tp-html-viewer>
