@@ -1,6 +1,6 @@
 ### User interactions
 
-The header shows the game icon and name on the left. Rounded controls appear on the right, in this order: Reset, Undo, Redo, Help, chronometer, Color, Theme and Fullscreen. Additional game commands remain below the header.
+The header shows the game icon and name on the left. Rounded controls appear on the right, in this order: Reset, Undo, Redo, Help, chronometer, Color, Theme and Fullscreen.
 
 #### Mouse interactions
 
@@ -10,8 +10,8 @@ The header shows the game icon and name on the left. Rounded controls appear on 
 | :tp-icon:{name="undo"} Undo | Takes back the last move. |
 | :tp-icon:{name="redo"} Redo | Replays the next undone move. Disabled when there is no recorded continuation. |
 | :tp-icon:{name="help"} Help | Opens the dropdown of assistance actions specific to this game. |
-| Help → Show all incorrect assignments | Highlights incorrect assignments. |
-| Help → Clear the incorrect assignments | Clears incorrect assignments. |
+| Help → Show all incorrect letters | Highlights incorrect assignments. |
+| Help → Clear the incorrect letters | Clears incorrect assignments. |
 | Help → Show the letter | Reveals the selected letter’s digit. |
 | Help → Show the solution | Reveals all assignments. |
 | Help → Rules of the game | Opens a drawer with the rules of this game. |

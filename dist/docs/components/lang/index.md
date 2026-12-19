@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="lang" library="components" size="1.25em"></tp-icon> Language
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-lang>` element provides a documentation language selector.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-iframe src="/docs/components/lang/examples/introduction-frame.html" title="tp-lang — Basic usage" style="display: flow-root; inline-size: auto; height: 32rem;"></tp-iframe>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,55 @@ The custom `<tp-lang>` element provides a documentation language selector.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-lang></tp-lang>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/lang/lang.js";
+
+  const component = document.createElement("tp-lang");
+  component.setAttribute("langs", "en,fr");
+  component.setAttribute("repository", "/docs/components/lang/examples");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To disable the language trigger, add the boolean `disabled` attribute.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
+- To load the documentation, set `repository` to the directory path.
+- To change the control size, set `size` to a size preset such as `s` or `l`.
+- To choose the color treatment, set `variant` to a supported variant such as `brand`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To apply the focused language, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Authoring
 
@@ -46,7 +81,7 @@ The controller behaves like an icon button. Use `variant`, `size`, and
 <tp-lang langs="en,fr" disabled></tp-lang>
 ```
 
-### Fixed documentation repository
+#### Fixed documentation repository
 
 ```html
 <tp-lang langs="en,fr" repository="/docs"></tp-lang>
@@ -62,7 +97,7 @@ With `repository="/docs"` and `langs="en,fr"`:
 
 The component updates the `repository` attribute of the nearest `<tp-markup-multi-pages>`. If it is not inside one, it updates the first compatible multi-page documentation component found in the document.
 
-### Language modes
+#### Language modes
 
 The dropdown always exposes `auto` before the explicit languages. `auto` uses the browser language from `navigator.language`.
 
@@ -73,7 +108,7 @@ The dropdown always exposes `auto` before the explicit languages. `auto` uses th
 
 For example, with `langs="en,fr,es"` and `navigator.language` set to `fr-FR`, `auto` resolves to `fr`.
 
-### Inferred repository
+#### Inferred repository
 
 When `repository` is omitted, the base path is inferred from the directory that contains the current `index.html`.
 
@@ -84,7 +119,7 @@ When `repository` is omitted, the base path is inferred from the directory that 
 
 For a page served at `/guide/index.html`, French documentation is resolved as `/guide/fr`.
 
-### Directory layout
+#### Directory layout
 
 For `langs="en,fr"` and a default English documentation, a typical layout is:
 
@@ -106,7 +141,7 @@ docs/
 
 The translated tree should keep the same relative paths as the default documentation.
 
-### Current page
+#### Current page
 
 When `<tp-markup-multi-pages>` navigation uses hash URLs such as `#/components/callout/index.md`, changing the language keeps the current document path and only changes the repository.
 
@@ -115,7 +150,52 @@ When `<tp-markup-multi-pages>` navigation uses hash URLs such as `#/components/c
 /docs/fr + #/components/callout/index.md
 ```
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-lang`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -136,7 +216,7 @@ import
   import "/path/to/components/lang/lang.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/lang/lang.js";
   ```
@@ -145,30 +225,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Choose English or French and observe the translated message in this isolated example.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/lang/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

@@ -6,15 +6,30 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-graph-geometric-optics id=\"optics-example\" grid=\"\" grid-size=\"20\" message=\"Move the lens or screen and inspect the paraxial analysis.\" src=\"/docs/components/graph-geometric-optics/examples/converging-lens.json\"></tp-graph-geometric-optics>"
+      "code": "<tp-graph-geometric-optics id=\"optics-example\" toolbar=\"\" grid=\"\" grid-size=\"20\" message=\"Move the lens or screen and inspect the paraxial analysis.\" src=\"/docs/components/graph-geometric-optics/examples/converging-lens.json\"></tp-graph-geometric-optics>"
     }
   ],
-  "attributes": [],
+  "attributes": [
+    {
+      "name": "toolbar",
+      "description": "Omit to hide both toolbars, use an empty value for all tools, or list groups separated by spaces or commas.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string | null",
+      "default": "null"
+    }
+  ],
   "methods": [
     {
       "name": "addEdge(): TpGraphEdge",
       "inherited": false,
       "description": "Always throws TypeError: optical rays are computed from the scene and cannot be added as graph edges."
+    },
+    {
+      "name": "addMeasurement(edgeId: string, position = 0.5, label?: string): TpGraphMeasurement",
+      "inherited": true,
+      "description": "Adds a measurement marker to edgeId at a position clamped to 0..1 along the edge; returns its detached record. Throws for an unknown edge."
     },
     {
       "name": "addNode(type: string, point: TpGraphPoint, label?: string): TpGraphNode",
@@ -27,25 +42,371 @@
       "description": "Returns the ray-tracing analysis computed from the current optical scene without replacing the graph."
     },
     {
+      "name": "animateTransition(transition: TpGraphTransition): Promise<void>",
+      "inherited": true,
+      "description": "Applies node and edge patches to existing IDs, animates their appearance for transition.duration milliseconds (300 by default), then records the change. Resolves after that duration."
+    },
+    {
+      "name": "centerGraph(): void",
+      "inherited": true,
+      "description": "Centers the complete drawing in the current canvas and adjusts its zoom to fit."
+    },
+    {
+      "name": "collapsePalette(): Promise<void>",
+      "inherited": true,
+      "description": "Collapses all shape palette sections."
+    },
+    {
+      "name": "copy(): boolean",
+      "inherited": true,
+      "description": "Copies the selected graph elements and connecting edges into the editor-local clipboard. Returns false when nothing is selected; does not use the system clipboard."
+    },
+    {
+      "name": "cut(): boolean",
+      "inherited": true,
+      "description": "Copies the selection into the editor-local clipboard, then removes it and connected edges as an undoable change. Returns false when readonly or nothing is selected."
+    },
+    {
+      "name": "defineImpactPoint(impact: string): string | undefined",
+      "inherited": false,
+      "description": "Defines a named point attached to a traced impact, returning its identifier."
+    },
+    {
+      "name": "deleteSelection(): void",
+      "inherited": true,
+      "description": "Deletes the currently selected graph objects."
+    },
+    {
+      "name": "downloadJson(): Promise<void>",
+      "inherited": true,
+      "description": "Saves the complete graph as JSON."
+    },
+    {
+      "name": "expandPalette(): Promise<void>",
+      "inherited": true,
+      "description": "Expands all shape palette sections."
+    },
+    {
+      "name": "exportJson(pretty = true): string",
+      "inherited": true,
+      "description": "Returns the graph serialized as JSON; pretty uses two-space indentation, while false produces compact JSON."
+    },
+    {
+      "name": "exportSvg(): string",
+      "inherited": true,
+      "description": "Returns a standalone SVG of the graph with resolved styles, cropped to the selected area or the graph bounds; throws when the canvas is not ready."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "importJson(source: string): void",
+      "inherited": true,
+      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement."
+    },
+    {
+      "name": "moveMeasurement(id: string, position: number): void",
+      "inherited": true,
+      "description": "Moves the marker identified by id to a relative edge position clamped to 0..1; throws when the marker is unknown."
+    },
+    {
+      "name": "moveSelectionBy(dx: number, dy: number): boolean",
+      "inherited": true,
+      "description": "Moves selected nodes by canvas units and restores keyboard focus to the canvas."
+    },
+    {
+      "name": "openFile(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the graph JSON file chooser."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openLabelEditor(id: string): void",
+      "inherited": true,
+      "description": "Opens the label editor for the specified graph object."
+    },
+    {
+      "name": "openTitleEditor(): void",
+      "inherited": true,
+      "description": "Opens the graph title editor."
+    },
+    {
+      "name": "paste(): string | null",
+      "inherited": true,
+      "description": "Duplicates the editor-local clipboard with new IDs and an offset, then selects the copies. Returns the first pasted ID, or null when readonly or no clipboard content is available."
+    },
+    {
+      "name": "reconnectEdge(edgeId: string, endpoint: \"source\" | \"target\", nodeId: string, port: TpGraphPort): TpGraphEdge",
+      "inherited": true,
+      "description": "Moves the source or target endpoint of edgeId to nodeId and port after connection validation; returns a detached copy of the updated edge."
+    },
+    {
+      "name": "redo(): boolean",
+      "inherited": true,
+      "description": "Restores the next undone graph snapshot and returns true; returns false when redo history is empty."
+    },
+    {
+      "name": "registerPalette(palette: TpGraphPalette): void",
+      "inherited": true,
+      "description": "Registers or replaces a shape palette by its ID and refreshes the palette UI. Requires a nonempty ID and at least one shape."
+    },
+    {
+      "name": "registerSimulator(name: string, simulator: TpGraphSimulator): void",
+      "inherited": true,
+      "description": "Registers or replaces the simulator function associated with name for subsequent step(name) calls."
+    },
+    {
+      "name": "removeElement(id: string): void",
+      "inherited": true,
+      "description": "Removes the node, edge or measurement identified by id; removing a node also removes its connected edges. Updates selection and records an undoable change."
+    },
+    {
+      "name": "resetZoom(): void",
+      "inherited": true,
+      "description": "Restores magnification to 1 (100%) without changing graph data."
+    },
+    {
+      "name": "selectAngleImpact(key: string): void",
+      "inherited": false,
+      "description": "Selects a traced impact by its key from the impact selector."
+    },
+    {
+      "name": "selectCommentColor(value: string | undefined): void",
+      "inherited": true,
+      "description": "Selects the color of subsequently inserted comments, closes the palette and refreshes it."
+    },
+    {
+      "name": "selectConstructionSupport(key: string): void",
+      "inherited": false,
+      "description": "Selects a traced segment or a construction point as an operand of the active tool. Close an area by selecting its first vertex again."
+    },
+    {
+      "name": "selectMany(ids: readonly string[]): void",
+      "inherited": true,
+      "description": "Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection."
+    },
+    {
+      "name": "selectRay(key: string): void",
+      "inherited": false,
+      "description": "Highlights a traced ray segment. An empty key clears the selection."
+    },
+    {
+      "name": "selectShapeType(type: string): void",
+      "inherited": true,
+      "description": "Selects the palette shape for subsequent insertions; opens the color menu for comments."
+    },
+    {
+      "name": "setCommentColor(id: string, color: TpGraphCommentColor): void",
+      "inherited": true,
+      "description": "Changes the color of a comment node and records the change; throws for an unknown comment or unsupported color."
+    },
+    {
+      "name": "setConstructionPointLabel(id: string, label: string): void",
+      "inherited": false,
+      "description": "Renames a constructed point while preserving references from measurements."
+    },
+    {
+      "name": "setConstructionTool(tool: string): void",
+      "inherited": false,
+      "description": "Chooses a geometry tool and clears its unfinished selection."
+    },
+    {
+      "name": "setEdgeDirection(edgeId: string, direction: TpGraphEdgeDirection): void",
+      "inherited": true,
+      "description": "Changes an existing edge direction and the default for new edges; throws for an unknown edge or a direction unsupported by this editor."
+    },
+    {
+      "name": "setEdgeOrthogonal(edgeId: string, elbows: 1 | 2 | 3, departure: \"horizontal\" | \"vertical\", turns: \"alternating\" | \"same\" = \"alternating\"): void",
+      "inherited": true,
+      "description": "Uses orthogonal routing with 1, 2 or 3 elbows and a horizontal or vertical departure. The turns choice applies to two elbows; throws for an unknown edge."
+    },
+    {
+      "name": "setEdgeRouting(edgeId: string, routing: TpGraphEdgeRouting): void",
+      "inherited": true,
+      "description": "Changes an existing edge routing mode and the default for new edges; throws for an unknown edge."
+    },
+    {
+      "name": "setElementLabel(id: string, label: string): void",
+      "inherited": true,
+      "description": "Sets the trimmed label of a node, edge or measurement by ID; empty clears the label. Throws for an unknown element."
+    },
+    {
       "name": "setGraph(graph: TpGraphDocument): void",
       "inherited": false,
       "description": "Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph."
     },
     {
+      "name": "setMeasureLabelOffset(key: string, x: number, y: number): void",
+      "inherited": false,
+      "description": "Sets the displayed measurement label's offset from its calculated position, in bench units."
+    },
+    {
+      "name": "setNodeLabelOffset(id: string, x: number, y: number): void",
+      "inherited": false,
+      "description": "Moves an optical element's label relative to the element in bench units."
+    },
+    {
+      "name": "setTitle(title: string): void",
+      "inherited": true,
+      "description": "Trims and stores the graph title, then records an undoable change; an empty string removes visible title text."
+    },
+    {
+      "name": "setZoom(value: number): void",
+      "inherited": true,
+      "description": "Sets a positive finite magnification factor, clamped to the supported zoom range. A value of 1 means 100%; invalid inputs throw TypeError."
+    },
+    {
+      "name": "step(simulatorName: string): Promise<void>",
+      "inherited": true,
+      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator."
+    },
+    {
+      "name": "syncGraphCode(): void",
+      "inherited": true,
+      "description": "Applies edited graph JSON, or refreshes the JSON from the current graph when unchanged or read-only."
+    },
+    {
+      "name": "toggleAnalysis(): void",
+      "inherited": false,
+      "description": "Opens or closes the optical analysis panel beneath the bench."
+    },
+    {
+      "name": "toggleAngleMeasurement(): void",
+      "inherited": false,
+      "description": "Shows or hides the angle tool and its selectable ray impacts."
+    },
+    {
+      "name": "toggleAreaSelection(): Promise<void>",
+      "inherited": true,
+      "description": "Enables or disables rectangular graph selection."
+    },
+    {
+      "name": "toggleEditorToolbar(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the JSON editor toolbar."
+    },
+    {
+      "name": "toggleGrid(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the graph grid."
+    },
+    {
+      "name": "toggleJson(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the graph JSON panel."
+    },
+    {
+      "name": "togglePalette(): void",
+      "inherited": true,
+      "description": "Shows or hides the shape palette."
+    },
+    {
       "name": "trace(): void",
       "inherited": false,
-      "description": "Revalidates and redraws the current scene, then emits tp-optics-trace with its analysis and graph snapshot."
+      "description": "Revalidates and redraws the current scene, then emits tp-graph-geometric-optics-trace with its analysis and graph snapshot."
+    },
+    {
+      "name": "undo(): boolean",
+      "inherited": true,
+      "description": "Restores the preceding graph snapshot and returns true; returns false when undo history is empty."
+    },
+    {
+      "name": "unregisterPalette(id: string): void",
+      "inherited": true,
+      "description": "Removes the palette with the supplied ID and selects a remaining shape if needed; does not remove existing graph nodes."
+    },
+    {
+      "name": "updateCurvature(curvature: string): void",
+      "inherited": false,
+      "description": "Changes the curvature of the selected optical surface."
+    },
+    {
+      "name": "updateDispersion(dispersive: boolean): void",
+      "inherited": false,
+      "description": "Enables or disables wavelength-dependent refraction for the selected medium or interface."
+    },
+    {
+      "name": "updateGrinExpression(expression: string): void",
+      "inherited": false,
+      "description": "Updates the gradient-index expression for the selected optical element."
+    },
+    {
+      "name": "updateGrinProfile(profile: string): void",
+      "inherited": false,
+      "description": "Chooses a gradient-index profile for the selected optical element."
+    },
+    {
+      "name": "updateMirrorShape(shape: string): void",
+      "inherited": false,
+      "description": "Chooses the shape of the selected mirror."
+    },
+    {
+      "name": "updateObjectDirection(direction: string): void",
+      "inherited": false,
+      "description": "Sets the orientation of the selected optical object."
+    },
+    {
+      "name": "updateParameter(key: string, value: number): void",
+      "inherited": false,
+      "description": "Sets a numeric optical parameter on the selected object."
+    },
+    {
+      "name": "zoomIn(): void",
+      "inherited": true,
+      "description": "Increases magnification by the configured zoom factor, up to the supported maximum."
+    },
+    {
+      "name": "zoomOut(): void",
+      "inherited": true,
+      "description": "Decreases magnification by the configured zoom factor, down to the supported minimum."
     }
   ],
   "events": [
     {
-      "name": "tp-optics-trace",
+      "name": "tp-graph-geometric-optics-trace",
       "emitted": true,
       "description": "Emitted after trace recomputes the displayed ray paths; analysis contains the optical-system analysis and graph is the resulting snapshot.",
       "detail": "{ analysis: TpOpticsAnalysis; graph: TpGraphDocument }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-editor-edge-color",
+      "default": "var(--tp-neutral-text-colorful, #657084)",
+      "description": "Stroke color of graph edges."
+    },
+    {
+      "name": "--tp-graph-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-graph-editor-node-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-editor-node-stroke",
+      "default": "var(--tp-brand-stroke-mid, #5268d8)",
+      "description": "Outline color of graph nodes."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-graph-editor",
@@ -54,13 +415,22 @@
     {
       "name": "tp-markdown",
       "summary": "Markdown rendering component."
+    },
+    {
+      "name": "tp-numberfield",
+      "summary": "Numeric field with an optional native range slider."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-graph-geometric-optics></tp-graph-geometric-optics>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-geometric-optics>\n    <script type=\"tp/graph\">\n      {\"version\":1,\"nodes\":[],\"edges\":[]}\n    </script>\n  </tp-graph-geometric-optics>\n  ```\n\n  The component also accepts `tp/graph-geometric-optics` and `tp/tp-graph-geometric-optics`.\n\nexternal file\n: ```html\n  <tp-graph-geometric-optics src=\"/docs/components/graph-geometric-optics/examples/converging-lens.json\"></tp-graph-geometric-optics>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-geometric-optics/graph-geometric-optics.js\";\n\n  const component = document.createElement(\"tp-graph-geometric-optics\");\n  component.setAttribute(\"id\", \"optics-example\");\n  component.setAttribute(\"toolbar\", \"\");\n  component.setAttribute(\"grid\", \"\");\n  component.setAttribute(\"grid-size\", \"20\");\n  component.setAttribute(\"message\", \"Move the lens or screen and inspect the paraxial analysis.\");\n  component.setAttribute(\"src\", \"/docs/components/graph-geometric-optics/examples/converging-lens.json\");\n  document.body.append(component);\n  ```\n:::::\n\nSet `data.xRange` in the graph JSON to frame a horizontal interval on load and resize. For example, `\"xRange\": [0, 600]` centers the optical axis at x = 300 and leaves a small margin for the endpoint labels. The full bench remains available.\n\nIn a node’s `data`, use `\"locked\": true` to keep an element fixed and exclude it from selection. Use `\"moveAxis\": \"x\"` or `\"moveAxis\": \"y\"` to restrict movement to one axis. In the magnifying glass example, drag the arrow or its label horizontally. The lens stays fixed at x = 300.\n\nInterfaces and media can share a bench. For example, place an air–water plane interface (indices 1 and 1.33) before a glass slab (index 1.50). The ray then crosses air → water → glass → water. The interface table lists both faces of the slab with their surrounding indices.\n\nSelect a homogeneous medium, a GRIN medium, a plane or curved interface, a thick spherical lens or a water drop and toggle **Dispersive** to enable or disable spectral refraction. This setting is stored as the boolean `data.dispersive` on each graph node and supports undo/redo. It defaults to `true` for water drops and `false` for other elements. The public `updateDispersion(boolean)` method changes the selected element.\n\nDispersion traces five wavelengths (420, 470, 530, 585 and 650 nm). For other media, an illustrative Cauchy law adds `10000 × (1/λ² − 1/585²)` to the specified index, with λ in nm; an index of 1 stays unchanged. For GRIN media, this adjusts the base index. Water retains its illustrative law `1.32 + 10000/λ²`; disabling dispersion uses its 585 nm index for all rays. These are teaching models, not measured material data. Thin ideal lenses and mirrors have no dispersion setting. Analysis tables and focal markers retain the reference-index calculation.\n\nA water-drop experiment pairs a point source with a spherical water drop from the Media palette. Add a plane, convex or concave interface before or after the drop to refract the incident and emerging rays. Drag the drop across the beam or edit its radius. Five wavelengths show the directly transmitted rays and the rays emerging after one internal reflection. A centered beam emerges without angular dispersion.",
   "userHelp": {
     "displayName": "Geometric optics",
     "introduction": "The custom `<tp-graph-geometric-optics>` element edits and simulates a paraxial geometric-optics bench.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Drag | Drag optical components from the palette and move them along the bench. |\n| Select | Select the object to edit its height, a lens to edit its signed focal length, a homogeneous medium to edit its refractive index, or a plane interface to edit its left and right indices. |\n| Using the component | Rays are computed automatically and are not graph edges. |\n| Using the component | Each thin lens participates in the trace only while its center is on the optical axis. |\n| Using the component | Moving one lens vertically away from the axis hides only its own focal points and optical effect; aligned lenses and plane interfaces remain active. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"center\" size=\"2em\"} Center graph | Fit the entire drawing below the title. A predefined graph is fitted on first display and again on entering fullscreen. Leaving fullscreen restores the previous view. |\n| Drag | Drag optical components from the palette and move them along the bench. Click or drag inside a rectangular medium to select or move it; its outline is not the only target. Ray segments remain selectable. |\n| Select | Select any optical element to edit its X and Y coordinates using the sliders. Positive Y is above the optical axis. Lenses, interfaces, mirrors and screens start at a height of 400 bench units. Select one to adjust its height from 100 to 500. Curved surfaces increase their radius or lens thickness if needed to accommodate the aperture. Select the object to edit its height, a lens to edit its signed focal length, a homogeneous medium to edit its refractive index, or a plane interface to edit its left and right indices. |\n| :tp-icon:{library=\"geometry\" name=\"ray\" size=\"2em\"} Select ray | Click a traced segment to highlight it. Click it again to clear the selection. |\n| :tp-icon:{library=\"geometry\" name=\"intersection\" size=\"2em\"} Intersection point | Select an impact or two crossing ray segments to define a named point. |\n| :tp-icon:{library=\"geometry\" name=\"length\" size=\"2em\"} Length | Measure a segment or the distance between two points. |\n| :tp-icon:{library=\"geometry\" name=\"area\" size=\"2em\"} Area | Select the vertices in order, then select the first vertex again to close the polygon. |\n| :tp-icon:{library=\"geometry\" name=\"angle\" size=\"2em\"} Angle | Measure the angle between two intersecting segments or through three points with the vertex second. |\n| :tp-icon:{library=\"geometry\" name=\"perpendicular\" size=\"2em\"} Measure optical angles | Choose a marked impact on the bench or in the Impact list to see the local normal and the angles of incidence, reflection and refraction for the traced branches. |\n| Support | Choose between overlapping rays or points. |\n| Drag a measurement value | Reposition an angle, length or area label relative to its measurement. Undo restores its previous position. |\n| Dispersive | Enable or disable wavelength-dependent refraction for the selected medium, interface or thick lens. Water drops start with this option enabled. |\n| Parameter slider | Drag to adjust the selected optical element and watch the rays move. Use the arrow keys to adjust by one step. |\n| :tp-icon:{name=\"table\" size=\"2em\"} Optical analysis | Open or close the analysis panel below the bench. It starts closed. |\n| Using the component | Rays are computed automatically and are not graph edges. |\n| Using the component | Each thin lens participates in the trace only while its center is on the optical axis. |\n| Using the component | Moving one lens vertically away from the axis hides only its own focal points and optical effect; aligned lenses and plane interfaces remain active. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Toggle editor toolbar. |\n| :tp-icon:{name=\"sync\" size=\"2em\"} Synchronize graph and JSON | Synchronize graph and JSON. |\n| :tp-icon:{name=\"arrow-expand-vertical\" size=\"2em\"} Expand all | Expand all. |\n| :tp-icon:{name=\"arrow-collapse-vertical\" size=\"2em\"} Collapse all | Collapse all. |\n| :tp-icon:{name=\"menu-close\" size=\"2em\"} Show palette / :tp-icon:{name=\"menu-open\" size=\"2em\"} Hide palette | Show or hide the optical shape palette. |\n| :tp-icon:{name=\"undo\" size=\"2em\"} Undo | Undo. |\n| :tp-icon:{name=\"redo\" size=\"2em\"} Redo | Redo. |\n| :tp-icon:{name=\"select\" size=\"2em\"} Select area | Select area. |\n| :tp-icon:{name=\"content-copy\" size=\"2em\"} Copy | Copy. |\n| :tp-icon:{name=\"content-cut\" size=\"2em\"} Cut | Cut. |\n| :tp-icon:{name=\"content-paste\" size=\"2em\"} Paste | Paste. |\n| :tp-icon:{name=\"text-short\" size=\"2em\"} Label | Label. |\n| :tp-icon:{name=\"format-title\" size=\"2em\"} Graph title | Graph title. |\n| :tp-icon:{name=\"magnify-minus-outline\" size=\"2em\"} Zoom out | Zoom out. |\n| :tp-icon:{name=\"magnify-plus-outline\" size=\"2em\"} Zoom in | Zoom in. |\n| :tp-icon:{name=\"grid\" size=\"2em\"} Show or hide grid | Show or hide grid. |\n| :tp-icon:{name=\"file-upload\" size=\"2em\"} Import JSON | Import JSON. |\n| :tp-icon:{name=\"file-download\" size=\"2em\"} Export JSON | Export JSON. |\n| :tp-icon:{name=\"language-json\" size=\"2em\"} Show or hide graph JSON | Show or hide graph JSON. |\n| :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color | Choose an accent color. |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose the light, dark or automatic theme. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Expand the optical bench and its tools to fill the screen. The figure scales to fit. Leave fullscreen to return to the paraxial analysis. |\n| :tp-icon:{name=\"image-download\" size=\"2em\"} Save image | Save the content as an image. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>←</kbd> / <kbd>→</kbd> | Adjust a focused parameter slider by one step. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

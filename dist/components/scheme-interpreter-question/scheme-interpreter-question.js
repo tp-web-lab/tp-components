@@ -1,0 +1,2 @@
+import{TpScheme as e}from"../scheme/scheme.js";import{TpInterpreterQuestion as t}from"../interpreter-question/interpreter-question.js";import{TpSchemePlayground as n}from"../scheme-playground/scheme-playground.js";var r=class extends t{language=`scheme`;createInterpreter(){return new e}createTestRunner(){return new n}};customElements.get(`tp-scheme-interpreter-question`)||customElements.define(`tp-scheme-interpreter-question`,r);export{r as TpSchemeInterpreterQuestion};
+//# sourceMappingURL=scheme-interpreter-question.js.map

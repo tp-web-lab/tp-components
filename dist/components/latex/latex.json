@@ -1,7 +1,7 @@
 {
   "tagname": "tp-latex",
   "classname": "TpLatex",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders LaTeX documents, mathematical formulas and TikZ drawings.",
   "examples": [
     {
@@ -29,7 +29,18 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [
     {
       "name": "tp-latex-error",
@@ -44,15 +55,51 @@
       "detail": "{ html: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-latex-listing-tab-size",
+      "default": "2",
+      "description": "Width of a tab character in a LaTeX code listing, measured in spaces."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
     },
     {
+      "name": "tp-biblio",
+      "summary": "Defines a hidden bibliography entry for reference tooltips and generated lists."
+    },
+    {
+      "name": "tp-code-editor",
+      "summary": "CodeMirror-based code editor component."
+    },
+    {
+      "name": "tp-listof",
+      "summary": "Builds a list of reference entries or links to labelled document elements."
+    },
+    {
       "name": "tp-math",
-      "summary": "renders LaTeX or AsciiMath expressions as inline or display-style SVG."
+      "summary": "Displays mathematical expressions as inline formulas or separate equations."
+    },
+    {
+      "name": "tp-ref",
+      "summary": "Displays an inline reference with the corresponding HTML content in a tooltip."
+    },
+    {
+      "name": "tp-theorem",
+      "summary": "Theorems, definitions, examples, remarks and proofs."
     },
     {
       "name": "tp-tikz",
@@ -66,11 +113,17 @@
       "summary": "LaTeX.js conversion and patched TikZJax assets."
     },
     {
-      "name": "tp-latex",
-      "url": "https://www.npmjs.com/package/@tp/tp-latex",
-      "summary": "LaTeX.js conversion and patched TikZJax assets."
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
+      "name": "highlight.js",
+      "url": "https://highlightjs.org/",
+      "summary": "Source-code syntax highlighting."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-latex></tp-latex>\n  ```\n\nvalue attribute\n: Set `value` with a source string. An empty value clears the output.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: Use a `script` with `type=\"tp/latex\"` to preserve backslashes and literal source.\n\n  The component also accepts `tp/latex` and `tp/tp-latex`.\n\nexternal file\n: Set `src` to a `.tex` file. A nonempty `src` takes precedence over the other inputs.\n\nJavascript API\n: ```js\n  import \"/components/latex/latex.js\";\n\n  const component = document.createElement(\"tp-latex\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/latex\");\n  script.textContent = \"\\\\section{A first document}\\nThe area of a circle is $A=\\\\pi r^2$.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "LaTeX",
     "introduction": "The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas and TikZ drawings.",

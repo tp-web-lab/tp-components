@@ -1,0 +1,2 @@
+function e(){return typeof navigator<`u`&&navigator.onLine!==!1}async function t(e,t=5e3){let n;try{return await Promise.race([e,new Promise((e,r)=>{n=setTimeout(()=>r(Error(`Network request timed out`)),t)})])}finally{clearTimeout(n)}}export{e as isOnline,t as withNetworkTimeout};
+//# sourceMappingURL=web-access.js.map

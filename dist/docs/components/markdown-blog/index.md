@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="markdown-blog" library="components" size="1.25em"></tp-icon> Markdown blog
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-markdown-blog>` element lists dated articles with summaries, category and tag filters, pagination and a reader.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -79,12 +71,6 @@ The custom `<tp-markdown-blog>` element lists dated articles with summaries, cat
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -99,17 +85,58 @@ The custom `<tp-markdown-blog>` element lists dated articles with summaries, cat
 no content
 : Displays “No articles yet.”
 
-attribute
+value attribute
 : Set `value` to the markup index. Escape markup characters in HTML attribute values.
+
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
 
 internal script
 : Place the index in a `<script type="tp/markdown">` child, as in the introduction.
 
+  The component also accepts `tp/markdown-blog` and `tp/tp-markdown-blog`.
+
 external file
 : Use `src="articles.md"`. Article and image paths resolve relative to that file.
+
+Javascript API
+: ```js
+  import "/components/markdown-blog/markdown-blog.js";
+
+  const component = document.createElement("tp-markdown-blog");
+  component.setAttribute("page-size", "2");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/markdown");
+  script.textContent = "## A small garden\n\nId\n: garden\n\nDate\n: 2026-06-03\n\nSummary\n: Three ideas for a greener balcony.\n\nCategories\n: Life\n\nTags\n: plants, outdoors\n\nStart with herbs, choose a sunny spot, and water regularly.\n\n## Learning together\n\nId\n: learning\n\nDate\n: 2026-06-02\n\nSummary\n: Notes from our first workshop.\n\nCategories\n: Learning\n\nTags\n: community, ideas\n\nA short shared exercise makes a good starting point for discussion.\n\n## Welcome\n\nId\n: welcome\n\nDate\n: 2026-06-01\n\nSummary\n: What you will find in this blog.\n\nCategories\n: Life\n\nTags\n: community\n\nWe share practical ideas and small discoveries. Come back for the next article.";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
 
-### Article structure
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To open a specific article, set `article` to its identifier.
+- To filter articles by category, set `category` to the exact category.
+- To choose a fallback language for the index, set `language` to the markup language name.
+- To open a specific results page, set `page` to its 1-based page number.
+- To limit the number of articles per page, set `page-size` to a positive integer.
+- To load the article index, set `src` to its URL.
+- To filter articles by tag, set `tag` to the exact tag.
+- To supply markup index inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
+### Authoring
+
+#### Article structure
 
 Start each article with a level-two heading, followed by a native definition list and the article body. Use these terms:
 
@@ -125,11 +152,56 @@ Start each article with a level-two heading, followed by a native definition lis
 
 In reStructuredText, begin the index with a document title, then use second-level article headings. Dates and identifiers are validated; an error is displayed rather than silently dropping invalid articles.
 
-### Selection and pagination
+#### Selection and pagination
 
 Use `page-size` to set the number of articles per page. `category` and `tag` apply together. `page` selects a list page and `article` opens an article by its identifier. Returning to the list preserves the current page and filters. No browser URL or history is changed, so multiple blogs can coexist.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-markdown-blog`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -150,7 +222,7 @@ import
   import "/path/to/components/markdown-blog/markdown-blog.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/markdown-blog/markdown-blog.js";
   ```
@@ -159,33 +231,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Browse pages, combine the category and tag filters, and open an article before returning to the list.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-External articles
-: Open A small garden to load its complete article from a separate file relative to the index.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/markdown-blog/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -202,14 +249,14 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-markup-blog>`](#/components/markup-blog/index.md) : Paginated markup articles with category and tag filters.
 
+#### See also
+
+- [`<tp-markup-blog>`](#/components/markup-blog/index.md) : Mix article languages and share the blog index format.
+
 ### External
 
 <!--
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-markup-blog>`](#/components/markup-blog/index.md) : Mix article languages and share the blog index format.
 <!-- tp-docgen:dependencies:end -->

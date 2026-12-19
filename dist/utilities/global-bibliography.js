@@ -1,0 +1,1 @@
+import{GlobalDefinitionList as e}from"./global-definitions.js";export{e as GlobalBibliography};

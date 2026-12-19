@@ -1,7 +1,7 @@
 {
   "tagname": "tp-iframe",
   "classname": "TpIframe",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Embeds a web page or HTML content within the current page.",
   "examples": [
     {
@@ -66,7 +66,7 @@
     },
     {
       "name": "src",
-      "description": "URL of the document to embed; a nonempty srcdoc takes precedence.",
+      "description": "URL of the document to embed; takes precedence over inline HTML.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -75,7 +75,7 @@
     },
     {
       "name": "srcdoc",
-      "description": "Inline HTML document to embed, taking precedence over src.",
+      "description": "Inline HTML document to embed, when src is absent.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -106,6 +106,16 @@
       "name": "getContentHeight(): number",
       "inherited": false,
       "description": "Returns the maximum scroll/offset height of the embedded document in CSS pixels. Returns 0 if its document is unavailable, including inaccessible cross-origin content."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "resetZoom(value = 1): void",
@@ -139,6 +149,16 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-iframe-zoom",
       "default": "1",
       "description": "Unitless scale factor applied to iframe content (1 means 100%); synchronized with the zoom attribute."
@@ -151,6 +171,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-iframe></tp-iframe>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/iframe` or `tp/tp-iframe` containing HTML.\n\nexternal file\n: ```html\n  <tp-iframe src=\"/docs/components/iframe/examples/welcome.html\"></tp-iframe>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/iframe/iframe.js\";\n\n  const component = document.createElement(\"tp-iframe\");\n  component.setAttribute(\"src\", \"/docs/components/iframe/examples/welcome.html\");\n  component.setAttribute(\"title\", \"A document inside an iframe\");\n  component.setAttribute(\"style\", \"height: 12rem;\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Iframe",
     "introduction": "The custom `<tp-iframe>` element embeds a web page or HTML content within the current page.",

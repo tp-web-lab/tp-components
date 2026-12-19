@@ -1,0 +1,1 @@
+import{t as e}from"./adocviewer.js";export{e as defineAdocViewer};

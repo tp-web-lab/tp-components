@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-box>` element wraps content in a configurable bordered box.
  *
@@ -19,21 +19,18 @@ import { TpBase } from "../base/base.js";
  * @attr {string} padding = "1rem" - Padding applied inside the box. When absent, uses --tp-box-padding with a 1rem fallback.
  *
  *
- * @example
- * <tp-box>
- *       The custom HTML element <code>&lt;tp-box&gt;</code> wraps its content in various ways.
- *     </tp-box>
  *  @cssprop [--tp-box-background=var(--tp-paper-color, transparent)] Default box background.
  * @cssprop [--tp-box-border-radius=0px] Default border radius.
  * @cssprop [--tp-box-border-width=1px] Default border width.
  * @cssprop [--tp-box-color=var(--tp-text-body, inherit)] Default box text color.
  * @cssprop [--tp-box-padding=1rem] Default inner padding.
+ * @example
+ * <tp-box>
+ *       The custom HTML element <code>&lt;tp-box&gt;</code> wraps its content in various ways.
+ *     </tp-box>
  */
-export declare class TpBox extends TpBase {
-    /**
-     * Identifier of the global stylesheet injected once.
-     */
-    private static readonly styleId;
+export declare class TpBox extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * List of observed attributes.
      */
@@ -74,14 +71,10 @@ export declare class TpBox extends TpBase {
      */
     protected attributeChangedCallback(): void;
     /**
-     * Injects the global stylesheet once.
-     */
-    private ensureStyles;
-    /**
      * Updates the instance CSS variables.
      *
      * If an attribute is absent, the corresponding CSS variable is removed
      * so the default value defined in the stylesheet can apply.
      */
-    private updateStyles;
+    protected render(): void;
 }

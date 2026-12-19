@@ -2,7 +2,9 @@
  * @module components/markup-viewer
  * @summary Shared foundation for interactive markup viewers.
  */
-import { TpBase } from "../base/base.js";
+import "../toolbar/toolbar.js";
+import { type ViewerMode } from "../../utilities/viewer-mode.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import "../divider/divider.js";
 import "../icon/icon.js";
@@ -31,8 +33,19 @@ export interface MarkupViewerExample<TContext = undefined> {
  * rendering.
  *
  * @summary Shared implementation for markup viewer components.
+ * @attr {boolean} show-code = false - Initially displays the source code alongside the rendered output.
+ * @event tp-markup-viewer-run Cancelable request to render the edited source. A parent converter may handle it to update all formats.
+ * @event tp-markup-viewer-reset Cancelable request to restore the initial example. A parent converter may restore its original document instead.
  */
-export declare abstract class TpMarkupViewer<TMode extends string, TContext = undefined> extends TpBase {
+export declare abstract class TpMarkupViewer<TMode extends string, TContext = undefined> extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    private toggleCodeAction;
+    private toggleOutputAction;
+    private toggleEditorToolbarAction;
+    private selectOutputModeAction;
+    /** Selects the rendered, generated HTML or structural output supported by this viewer. */
+    selectOutputMode(value: string): Promise<void>;
+    private runAction;
     private renderToken;
     /** Current source editor, including while its pane is hidden. */
     private responseEditor;
@@ -41,6 +54,10 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     private renderResponse;
     /** Restores the selected example's initial source. */
     private resetResponse;
+    private pendingSource;
+    private updateResponse;
+    /** Replaces the editable source and refreshes the preview without replacing the editor. */
+    setValue(source: string): Promise<void>;
     /** Returns the current editable source, including unsaved preview changes. */
     getValue(): string;
     /** Restores the selected example and refreshes its preview. */
@@ -63,6 +80,9 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     protected abstract readonly viewerClassName: string;
     /** Whether initial source capture must wait for nested elements to initialize. */
     protected readonly deferInitialRender: boolean;
+    /** Controls the viewer presentation independently of its source language. */
+    get mode(): ViewerMode;
+    set mode(value: ViewerMode);
     static get observedAttributes(): string[];
     /** Uses the compact, single-example viewer interface. */
     get lite(): boolean;
@@ -70,8 +90,9 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     /** URL or comma-separated URLs of external source examples. */
     get src(): string;
     set src(value: string);
+    private readonly handleViewerRunShortcut;
     protected connectedCallback(): void;
-    protected attributeChangedCallback(): void;
+    protected attributeChangedCallback(name: string): void;
     /** Reads and normalizes source declared inside the component. */
     protected abstract readInlineSource(): Promise<MarkupViewerExample<TContext>> | MarkupViewerExample<TContext>;
     /**
@@ -82,6 +103,7 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     protected extractExamples(example: MarkupViewerExample<TContext>): MarkupViewerExample<TContext>[];
     /** Creates context associated with an externally loaded source file. */
     protected abstract createExternalContext(url: URL): Promise<TContext> | TContext;
+    private resolveIncludes;
     /** Renders one output mode into the output panel. */
     protected abstract renderOutput(source: string, mode: TMode, container: HTMLElement, context: TContext): Promise<void>;
     /** Called when the viewer is disconnected, for language-specific cleanup. */
@@ -94,7 +116,7 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     protected requestViewerRender(): void;
     private readonly pendingVisibility;
     protected disconnectedCallback(): void;
-    private renderViewer;
+    protected render(): Promise<void>;
     /**
      * Recreates rendered scripts so the browser executes them when explicitly
      * allowed. Scripts produced through `innerHTML` are otherwise inert.
@@ -106,5 +128,15 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     private disconnectIframeResizeObserver;
     private createViewerMarkup;
     private readMode;
+    private renderedFirstElement;
+    private initialInlineExampleSource?;
     protected loadExamples(): Promise<MarkupViewerExample<TContext>[]>;
+    /** Shows or hides the source while retaining a visible panel. */
+    toggleCode(): Promise<void>;
+    /** Shows or hides the output while retaining a visible panel. */
+    toggleOutput(): Promise<void>;
+    /** Shows or hides toolbars on the currently visible editors. */
+    toggleEditorToolbar(): Promise<void>;
+    /** Renders the edited source, unless the cancelable run event is handled by the parent. */
+    run(): Promise<void>;
 }

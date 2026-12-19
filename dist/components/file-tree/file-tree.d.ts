@@ -14,7 +14,7 @@
  * @tp-dependency tp-tree
  * @summary Generic tree component for interactive hierarchical editing.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../tree/tree.js";
 import "../icon/icon.js";
 /**
@@ -165,13 +165,6 @@ export interface TpFileTreeMoveRequestDetail {
  *
  *
  *
- * @example
- * <tp-box data-intro-action="file-tree" data-allow-script="">
- *   <p>Expand the folders and select a file in this in-memory example.</p>
- *   <tp-file-tree></tp-file-tree>
- *   <p data-demo-status="" role="status">Select a file to see its path.</p>
- *   <script src="/docs/components/_shared/introduction-actions.js"></script>
- * </tp-box>
  *  @cssprop [--tp-file-tree-active-color=inherit] Text color of the active file row.
  * @cssprop [--tp-file-tree-dirty-color=#d97706] Color of the dot marking a file with unsaved changes.
  * @cssprop [--tp-file-tree-icon-size=1rem] Width and height of file and directory icons.
@@ -197,15 +190,16 @@ export interface TpFileTreeMoveRequestDetail {
  * @event tp-file-tree-move-request Requests moving sourcePath relative to destinationPath at position; a null destination denotes the root. The consumer performs the move.
  * @eventdetail tp-file-tree-rename-request { path: string; newName: string }
  * @event tp-file-tree-rename-request Requests renaming the entry at path to newName; the consumer performs the rename.
+ * @example
+ * <tp-box data-intro-action="file-tree" data-allow-script="">
+ *   <p>Expand the folders and select a file in this in-memory example.</p>
+ *   <tp-file-tree></tp-file-tree>
+ *   <p data-demo-status="" role="status">Select a file to see its path.</p>
+ *   <script src="/docs/components/_shared/introduction-actions.js"></script>
+ * </tp-box>
  */
-export declare class TpFileTree extends TpBase {
-    /**
-     * Identifiant unique de la feuille de styles globale.
-     *
-     * @summary Identifiant du style injecté.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpFileTree extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Nœuds racine actuellement rendus sous `/`.
      *
@@ -297,16 +291,6 @@ export declare class TpFileTree extends TpBase {
      */
     beginRenamePath(path: string): void;
     /**
-     * Injecte la feuille de styles spécifique à `<tp-file-tree>` si nécessaire.
-     *
-     * Le style est ajouté une seule fois dans le document afin de conserver
-     * un rendu light DOM sans dupliquer les règles CSS à chaque instance.
-     *
-     * @summary Injecte le CSS du composant.
-     * @internal
-     */
-    private ensureStyles;
-    /**
      * Lie les événements internes.
      *
      * @summary Abonne l’arbre interne aux événements utiles.
@@ -331,6 +315,8 @@ export declare class TpFileTree extends TpBase {
      * @internal
      */
     private readonly handleTreeSelect;
+    /** Requests copying a file path through the same event as the context menu. */
+    copyPath(path: string): void;
     /**
      * Réagit aux actions du menu contextuel.
      *
@@ -396,7 +382,7 @@ export declare class TpFileTree extends TpBase {
      * @summary Reconstruit le `tp-tree` interne.
      * @internal
      */
-    private render;
+    protected render(): void;
     /**
      * Rend la racine logique `/`.
      *

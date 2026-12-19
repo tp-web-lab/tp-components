@@ -4,12 +4,14 @@
  */
 import "../badge/badge.js";
 import "../button-group/button-group.js";
+import "../button/button.js";
+import type { TpButton } from "../button/button.js";
 import "../callout/callout.js";
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
 import "../switcher/switcher.js";
 import "../tabs/tabs.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * Payload emitted when submit is triggered.
  *
@@ -33,6 +35,11 @@ export interface TpQuestionSubmitDetail {
  *
  * @summary Organizes a question’s prompt, response, feedback and solution.
  * @tagname tp-question
+ * @cssprop [--tp-question-panel-gap=1rem] Space between question panels.
+ * @cssprop [--tp-question-panel-threshold=48rem] Width below which question panels stack.
+ * @cssprop [--tp-question-title-icon-size=1.25em] Size of the question title icon.
+ * @cssprop --tp-details-radius Corner radius of the details panel.
+ * @cssprop --tp-toolbar-section-gap Spacing between controls in the toolbar section.
  * @attr {string} src = "" - URL of a JSON, HTML, Markdown, reStructuredText, or AsciiDoc question definition.
  * @attr {string} mode = "mixed" - Blank mode: opened, closed, or mixed local choices.
  * @attr {string} ai-explanation-src = "" - URL of a saved Markdown explanation; the companion .prompt.md must match the current prompt.
@@ -44,6 +51,8 @@ export interface TpQuestionSubmitDetail {
  * @attr {string} open = "" - Initial panels: both (also a bare attribute), input, or output. Absent or invalid values collapse the question.
  *
  *   `detail: { value: unknown }`
+ *  @event tp-question-submit Emitted after an answer passes submission validation and preparation. value is the response widget value, whose type depends on the question; invalid or blocked repeated submissions do not emit it.
+ * @eventdetail tp-question-submit { value: unknown }
  * @example
  * <tp-question>
  *     <dl>
@@ -54,10 +63,10 @@ export interface TpQuestionSubmitDetail {
  *       <dt>Solution</dt><dd>They package reusable behavior behind a custom element.</dd>
  *     </dl>
  *   </tp-question>
- *  @event tp-question-submit Emitted after an answer passes submission validation and preparation. value is the response widget value, whose type depends on the question; invalid or blocked repeated submissions do not emit it.
- * @eventdetail tp-question-submit { value: unknown }
  */
-export declare class TpQuestion extends TpBase {
+export declare class TpQuestion extends TpRenderable {
+    protected render(): void;
+    protected static readonly componentStyle: TpComponentStyle;
     private readonly questionTiming;
     private readonly questionAi;
     /** Whether numerical scores are displayed in feedback. */
@@ -88,13 +97,6 @@ export declare class TpQuestion extends TpBase {
     private applyOpenPanels;
     /** Synchronizes declarative visibility changes with the native disclosure. */
     protected attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
-    /**
-     * Global stylesheet identifier for the component.
-     *
-     * @summary Identifier of the question stylesheet.
-     * @internal
-     */
-    private static readonly styleId;
     /**
      * Reference to the reset action button.
      *
@@ -158,6 +160,8 @@ export declare class TpQuestion extends TpBase {
     private lastSubmittedValue;
     private sourceRevision;
     private inlineSourceLoaded;
+    private inlineDefinition;
+    private sourceContentUrl;
     /** Whether the question still needs its external definition. */
     protected get usesExternalData(): boolean;
     /**
@@ -176,7 +180,7 @@ export declare class TpQuestion extends TpBase {
      */
     protected fetchSrc(src: string): Promise<unknown | null>;
     /** Initializes parsed markup through the same lifecycle as an inline question. */
-    private applySourceMarkup;
+    protected applySourceMarkup(html: string, url: string): void;
     /**
      * Displays an error message inside the form section and logs it to the console.
      * Called automatically by `fetchSrc` on network failure; also available for
@@ -370,6 +374,7 @@ export declare class TpQuestion extends TpBase {
     private unbindActions;
     /** Toggles one panel while keeping at least one visible, as in the viewers. */
     private handlePanelToggle;
+    private togglePanel;
     /** Hides panels without recreating their content and synchronizes native button ARIA. */
     private updatePanelVisibility;
     private clearMessage;
@@ -447,14 +452,14 @@ export declare class TpQuestion extends TpBase {
      *
      * @summary Opens the Solution panel.
      */
-    protected openSolutionPanel(): void;
+    openSolutionPanel(): void;
     /**
      * Creates a button opening the Solution tab.
      *
      * @summary Builds a "See more in the solution…" CTA button.
      * @returns Ready-to-use button.
      */
-    protected createOpenSolutionButton(): HTMLButtonElement;
+    protected createOpenSolutionButton(): TpButton;
     /**
      * Builds the attempt metadata line with tries badge and current time.
      *
@@ -577,6 +582,20 @@ export declare class TpQuestion extends TpBase {
      * @internal
      */
     private moveChildren;
+    /** Resets the response and clears the submitted feedback. */
+    reset(): void;
+    /** Validates and submits the current response, respecting the same guards as Submit. */
+    submit(): Promise<void>;
+    /** Shows or hides the answer form, keeping at least one panel visible. */
+    toggleInput(): void;
+    /** Shows or hides feedback, keeping at least one panel visible. */
+    toggleOutput(): void;
+    /** Starts the timed question when its Start action is available. */
+    start(): void;
+    /** Reopens the question after its timer expires. */
+    continueAfterTimeout(): void;
+    /** Opens the AI explanation for an unlocked solution when AI assistance is available. */
+    explainSolution(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

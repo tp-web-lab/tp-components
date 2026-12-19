@@ -72,7 +72,7 @@ Playground components combine project files, source editing, execution and previ
 
 ## Further reading
 
-<tp-toc position="end" open expand-all></tp-toc>
+<tp-toc position="end" expand-all></tp-toc>
 
 Playgrounds are interactive workspaces for editing a small project and running it in an isolated preview.
 They all share the same structure: a file tree, file tabs, a code editor, a preview iframe and a console.
@@ -472,3 +472,15 @@ Markup playgrounds can declare extensions.
 6. Read runtime logs and errors in the console.
 
 The `refresh` button restores the initial project loaded in the playground.
+
+::: tp-center {intrinsic}
+:tp-icon:{name="scheme-playground" library="components" size="4em"}
+
+[tp-scheme-playground](scheme-playground/index.md)
+:::
+
+::: tp-center {intrinsic}
+:tp-icon:{name="ocaml-playground" library="components" size="4em"}
+
+[tp-ocaml-playground](ocaml-playground/index.md)
+:::

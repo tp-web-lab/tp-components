@@ -1,13 +1,14 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpTypescriptPlayground[src=/docs/components/_shared/intro-projects/typescript.json]{}
+\wcTpTypescriptPlayground[src={/docs/components/\_shared/intro-projects/typescript.json}]{}
 \end{document}
 
 % !tp-example Javascript API
 \documentclass{article}
 \begin{document}
 \wcScript[type=module]|
+import "/components/typescript/typescript.js";
 import "/components/typescript-playground/typescript-playground.js";
 
 const example = document.createDocumentFragment();
@@ -23,5 +24,11 @@ document.body.append(example);
 % !tp-example Single source file
 \documentclass{article}
 \begin{document}
-\wcTpTypescriptPlayground[src=/docs/components/_shared/single-source/example.ts]{}
+\wcTpTypescriptPlayground[src={/docs/components/\_shared/single-source/example.ts}]{}
+\end{document}
+
+% !tp-example Mocha and Chai results
+\documentclass{article}
+\begin{document}
+\wcTpTypescriptPlayground[src=/docs/components/typescript-playground/examples/framework-tests.json]{}
 \end{document}

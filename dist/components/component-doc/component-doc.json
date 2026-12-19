@@ -1,0 +1,105 @@
+{
+  "tagname": "tp-component-doc",
+  "classname": "TpComponentDoc",
+  "superclass": "TpRenderable",
+  "description": "Displays a component reference or one section from its manifest.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-component-doc tag=\"tp-button\"></tp-component-doc>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "api-src",
+      "description": "Override the component manifest URL.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "initial-tab",
+      "description": "Initially selected tab in the full reference (interactions, attributes, initial-content, methods, events or cssproperties).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"interactions\""
+    },
+    {
+      "name": "section",
+      "description": "Optional description, examples, interactions, attributes, initial-content, methods, events or cssproperties section.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "tag",
+      "description": "Documented component.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-markdown",
+      "summary": "Markdown rendering component."
+    },
+    {
+      "name": "tp-tabs",
+      "summary": "Accessible tabs component with keyboard and reorder support."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-component-doc></tp-component-doc>\n  ```\n\n  Set `tag` to select a component to inspect.\n\n  ```html\n  <tp-component-doc tag=\"tp-button\"></tp-component-doc>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: The reference comes from the component manifest. Select a component with `tag`.\n\ninternal script\n: This component reads its reference from the manifest.\n\nexternal file\n: Set `api-src` to the URL of a custom JSON manifest.\n\nJavascript API\n: ```js\n  import \"/components/component-doc/component-doc.js\";\n\n  const component = document.createElement(\"tp-component-doc\");\n  component.setAttribute(\"tag\", \"tp-button\");\n  document.body.append(component);\n  ```\n:::",
+  "userHelp": {
+    "displayName": "Component doc",
+    "introduction": "The custom `<tp-component-doc>` element displays the reference for a component or one selected section.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Documentation tabs | Select a reference table. |\n| Examples | Expand or collapse the example source when available. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Arrow keys / <kbd>Home</kbd> / <kbd>End</kbd> | Switch between documentation tabs. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component; <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

@@ -1,0 +1,535 @@
+<script>location.replace("../index.html#/classes/components_overlay.TpOverlayElement.html" + location.hash)</script><article class="tp-api-page"><tp-toc position="end" expand-all></tp-toc><div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="#/modules/components_overlay.html">components/overlay</a></li>
+<li><a href="#/classes/components_overlay.TpOverlayElement.html" aria-current="page">TpOverlayElement</a></li></ul>
+<h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Class"><use href="assets/icons.svg#icon-128"></use></svg>TpOverlayElement</h1><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">abstract</tp-badge></div></div><tp-accordion data-document-sections open-indexes="5"><dl><dt><h2 id="overview">Overview</h2></dt><dd><div class="tsd-typography"><p>Shared rendering contract for components that manage their own presentation.</p>
+</div><section class="tsd-panel tsd-hierarchy" data-refl="29048">
+<h3 id="hierarchy">Hierarchy (<a href="#/hierarchy.html#components/overlay.TpOverlayElement">View Summary</a>)</h3>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="#/classes/components_base.TpRenderable.html" class="tsd-signature-type tsd-kind-class">TpRenderable</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">TpOverlayElement</span>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="#/classes/components_drawer.TpDrawer.html" class="tsd-signature-type tsd-kind-class">TpDrawer</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_dropdown.TpDropdown.html" class="tsd-signature-type tsd-kind-class">TpDropdown</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_modal.TpModal.html" class="tsd-signature-type tsd-kind-class">TpModal</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_popover.TpPopover.html" class="tsd-signature-type tsd-kind-class">TpPopover</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_tooltip.TpTooltip.html" class="tsd-signature-type tsd-kind-class">TpTooltip</a></li></ul></li></ul></li></ul></section><section class="tsd-panel tsd-comment">
+</section><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L11">tp-components/src/components/overlay/overlay.ts:11</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#/classes/components_overlay.TpOverlayElement.html#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-external">
+<li class="tsd-is-external">
+<div class="tsd-signature tsd-anchor-link" id="constructortpoverlayelement"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">TpOverlayElement</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="#/classes/components_overlay.TpOverlayElement.html" class="tsd-signature-type tsd-kind-class">TpOverlayElement</a><a href="#/classes/components_overlay.TpOverlayElement.html#constructortpoverlayelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><a href="#/classes/components_overlay.TpOverlayElement.html" class="tsd-signature-type tsd-kind-class">TpOverlayElement</a></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#constructor">constructor</a></p>
+<ul>
+<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L11">tp-components/src/components/overlay/overlay.ts:11</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="backdroptagname">  <span>backdrop<wbr>Tag<wbr>Name</span><a href="#/classes/components_overlay.TpOverlayElement.html#backdroptagname" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">abstract</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge></div>
+<div class="tsd-signature"><span class="tsd-kind-property">backdropTagName</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>Nom du custom element backdrop.
+Exemple : <code>tp-modal-backdrop</code>, <code>tp-drawer-backdrop</code>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L59">tp-components/src/components/overlay/overlay.ts:59</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="ignoreoutsideclickfor"><span>ignore<wbr>Outside<wbr>Click<wbr>For</span><a href="#/classes/components_overlay.TpOverlayElement.html#ignoreoutsideclickfor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">ignoreOutsideClickFor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L16">tp-components/src/components/overlay/overlay.ts:16</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="overlayname">  <span>overlay<wbr>Name</span><a href="#/classes/components_overlay.TpOverlayElement.html#overlayname" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">abstract</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge></div>
+<div class="tsd-signature"><span class="tsd-kind-property">overlayName</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>Préfixe utilisé pour générer l’identifiant d’instance.
+Exemple : <code>tp-modal</code>, <code>tp-drawer</code>, <code>tp-popover</code>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L53">tp-components/src/components/overlay/overlay.ts:53</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="toggleeventname">  <span>toggle<wbr>Event<wbr>Name</span><a href="#/classes/components_overlay.TpOverlayElement.html#toggleeventname" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">abstract</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge></div>
+<div class="tsd-signature"><span class="tsd-kind-property">toggleEventName</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>Nom de l’événement émis quand l’état change.
+Exemple : <code>tp-modal-toggle</code>, <code>tp-drawer-toggle</code>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L65">tp-components/src/components/overlay/overlay.ts:65</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="componentstyle">   <span>component<wbr>Style</span><a href="#/classes/components_overlay.TpOverlayElement.html#componentstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">optional</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<div class="tsd-signature"><span class="tsd-kind-property">componentStyle</span><span class="tsd-signature-symbol">?:</span> <a href="#/types/components_base.TpComponentStyle.html" class="tsd-signature-type tsd-kind-type-alias">TpComponentStyle</a></div>
+<div class="tsd-comment tsd-typography"><p>Styles contributed by this class, after those of its ancestors.</p>
+</div><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#componentstyle">componentStyle</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L70">tp-components/src/components/base/base.ts:70</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="backdrop"><span>backdrop</span><a href="#/classes/components_overlay.TpOverlayElement.html#backdrop" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="backdropbackdrop"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">backdrop</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Active l’overlay visuel derrière le composant.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L100">tp-components/src/components/overlay/overlay.ts:100</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="backdropbackdrop-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">backdrop</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L104">tp-components/src/components/overlay/overlay.ts:104</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="closesonbackdropclick"><span>closes<wbr>On<wbr>Backdrop<wbr>Click</span><a href="#/classes/components_overlay.TpOverlayElement.html#closesonbackdropclick" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li>
+<div class="tsd-signature" id="closesonbackdropclickclosesonbackdropclick"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">closesOnBackdropClick</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Whether clicking the backdrop dismisses this overlay.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L77">tp-components/src/components/overlay/overlay.ts:77</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="open"><span>open</span><a href="#/classes/components_overlay.TpOverlayElement.html#open" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="openopen"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">open</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Indique si l’overlay est ouvert.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L84">tp-components/src/components/overlay/overlay.ts:84</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="openopen-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">open</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L88">tp-components/src/components/overlay/overlay.ts:88</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="outsideclick"><span>outside<wbr>Click</span><a href="#/classes/components_overlay.TpOverlayElement.html#outsideclick" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="outsideclickoutsideclick"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">outsideClick</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Active la fermeture au clic extérieur.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L116">tp-components/src/components/overlay/overlay.ts:116</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="outsideclickoutsideclick-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">outsideClick</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L120">tp-components/src/components/overlay/overlay.ts:120</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="usestoplayer"><span>uses<wbr>Top<wbr>Layer</span><a href="#/classes/components_overlay.TpOverlayElement.html#usestoplayer" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li>
+<div class="tsd-signature" id="usestoplayerusestoplayer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">usesTopLayer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Allows a floating overlay to escape clipping ancestors by using the
+browser top layer. Modal-like overlays keep their existing behaviour and
+anchored overlays opt in explicitly.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L72">tp-components/src/components/overlay/overlay.ts:72</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="observedattributes"><span>observed<wbr>Attributes</span><a href="#/classes/components_overlay.TpOverlayElement.html#observedattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="observedattributesobservedattributes"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">observedAttributes</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Attributes observed by <code>tp-base</code> itself.</p>
+<p>Subclasses that define their own <code>observedAttributes</code> should include
+these via spread when they also want to react to <code>dir</code> and <code>lang</code>:</p>
+<pre><code class="ts"><span class="hl-9">static</span><span class="hl-2"> </span><span class="hl-9">get</span><span class="hl-2"> </span><span class="hl-6">observedAttributes</span><span class="hl-2">() {</span><br><span class="hl-2">  </span><span class="hl-11">return</span><span class="hl-2"> [...</span><span class="hl-9">TpBase</span><span class="hl-2">.</span><span class="hl-9">observedAttributes</span><span class="hl-2">, </span><span class="hl-7">'my-attr'</span><span class="hl-2">];</span><br><span class="hl-2">}</span>
+</code><button type="button">Copy</button></pre>
+
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpRenderable.observedAttributes</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L147">tp-components/src/components/base/base.ts:147</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="afteroverlayupdate"><span>after<wbr>Overlay<wbr>Update</span><a href="#/classes/components_overlay.TpOverlayElement.html#afteroverlayupdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="afteroverlayupdate-1"><span class="tsd-kind-call-signature">afterOverlayUpdate</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#afteroverlayupdate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Hook appelé après mise à jour de l’état commun.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L193">tp-components/src/components/overlay/overlay.ts:193</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="attributechangedcallback"><span>attribute<wbr>Changed<wbr>Callback</span><a href="#/classes/components_overlay.TpOverlayElement.html#attributechangedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="attributechangedcallback-1"><span class="tsd-kind-call-signature">attributeChangedCallback</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">_name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">_oldValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">_newValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#attributechangedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Lifecycle callback invoked when an observed attribute changes.</p>
+<p>This base implementation is intentionally empty. Subclasses should
+override it — without calling <code>super</code> — to react to their own
+attribute changes.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">_name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Nom de l'attribut modifié.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">_oldValue</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span>
+<div class="tsd-comment tsd-typography"><p>Ancienne valeur (<code>null</code> si l'attribut était absent).</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">_newValue</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span>
+<div class="tsd-comment tsd-typography"><p>Nouvelle valeur (<code>null</code> si l'attribut a été supprimé).</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#attributechangedcallback">attributeChangedCallback</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L539">tp-components/src/components/base/base.ts:539</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="capturehelpsource"><span>capture<wbr>Help<wbr>Source</span><a href="#/classes/components_overlay.TpOverlayElement.html#capturehelpsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="capturehelpsource-1"><span class="tsd-kind-call-signature">captureHelpSource</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#capturehelpsource-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#capturehelpsource">captureHelpSource</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L1097">tp-components/src/components/base/base.ts:1097</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="connectedcallback"><span>connected<wbr>Callback</span><a href="#/classes/components_overlay.TpOverlayElement.html#connectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="connectedcallback-1"><span class="tsd-kind-call-signature">connectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#connectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Lifecycle callback called when the component is connected to the document.</p>
+<p>Cette implémentation :</p>
+<ul>
+<li>injects the base styles once</li>
+<li>automatically marks the host with <code>data-tp-base-host</code></li>
+</ul>
+<p>Subclasses must call <code>super.connectedCallback()</code>.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#connectedcallback">connectedCallback</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L129">tp-components/src/components/overlay/overlay.ts:129</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="disconnectedcallback"><span>disconnected<wbr>Callback</span><a href="#/classes/components_overlay.TpOverlayElement.html#disconnectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="disconnectedcallback-1"><span class="tsd-kind-call-signature">disconnectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#disconnectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L139">tp-components/src/components/overlay/overlay.ts:139</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ensurebasestyles"><span>ensure<wbr>Base<wbr>Styles</span><a href="#/classes/components_overlay.TpOverlayElement.html#ensurebasestyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ensurebasestyles-1"><span class="tsd-kind-call-signature">ensureBaseStyles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#ensurebasestyles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Injects the global base styles if needed.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurebasestyles">ensureBaseStyles</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L553">tp-components/src/components/base/base.ts:553</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ensurecomponentstyles"><span>ensure<wbr>Component<wbr>Styles</span><a href="#/classes/components_overlay.TpOverlayElement.html#ensurecomponentstyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ensurecomponentstyles-1"><span class="tsd-kind-call-signature">ensureComponentStyles</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#ensurecomponentstyles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Also usable when preparing a component before it connects.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurecomponentstyles">ensureComponentStyles</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L94">tp-components/src/components/base/base.ts:94</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ensureglobalstyle"><span>ensure<wbr>Global<wbr>Style</span><a href="#/classes/components_overlay.TpOverlayElement.html#ensureglobalstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ensureglobalstyle-1"><span class="tsd-kind-call-signature">ensureGlobalStyle</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">styleId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">cssText</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">refresh</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#ensureglobalstyle-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Injects a global stylesheet into <code>document.head</code>
+if it does not already exist.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">styleId</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Identifiant unique de la balise <code>&lt;style&gt;</code>.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">cssText</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Contenu CSS à injecter.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = ...</span></span></li>
+<li><span><span class="tsd-kind-parameter">refresh</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensureglobalstyle">ensureGlobalStyle</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L572">tp-components/src/components/base/base.ts:572</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="getbackdropparent"> <span>get<wbr>Backdrop<wbr>Parent</span><a href="#/classes/components_overlay.TpOverlayElement.html#getbackdropparent" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">abstract</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getbackdropparent-1"><span class="tsd-kind-call-signature">getBackdropParent</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_overlay.TpOverlayElement.html#getbackdropparent-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Retourne le parent dans lequel le backdrop doit être inséré.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L168">tp-components/src/components/overlay/overlay.ts:168</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getbooleanattribute"><span>get<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_overlay.TpOverlayElement.html#getbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getbooleanattribute-1"><span class="tsd-kind-call-signature">getBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#/classes/components_overlay.TpOverlayElement.html#getbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the boolean value of an HTML attribute.</p>
+<p>Rule used:</p>
+<ul>
+<li>attribute present → <code>true</code></li>
+<li>attribute absent → <code>false</code></li>
+</ul>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span><p>Boolean value of the attribute.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getbooleanattribute">getBooleanAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L608">tp-components/src/components/base/base.ts:608</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getclosestskippingcontainers"><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span><a href="#/classes/components_overlay.TpOverlayElement.html#getclosestskippingcontainers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getclosestskippingcontainers-1"><span class="tsd-kind-call-signature">getClosestSkippingContainers</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_overlay.TpOverlayElement.html#getclosestskippingcontainers-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Skips over container elements when searching upward with a selector.</p>
+<p>Like <code>closest()</code>, but does not traverse through container elements
+(toolbar, menu, dropdown, button-group, contextmenu).</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">selectors</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>CSS selector to match.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Matching ancestor, or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getclosestskippingcontainers">getClosestSkippingContainers</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L706">tp-components/src/components/base/base.ts:706</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getstringattribute"><span>get<wbr>String<wbr>Attribute</span><a href="#/classes/components_overlay.TpOverlayElement.html#getstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getstringattribute-1"><span class="tsd-kind-call-signature">getStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">fallback</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#/classes/components_overlay.TpOverlayElement.html#getstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the value of a text attribute with a default fallback.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">fallback</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = ""</span></span>
+<div class="tsd-comment tsd-typography"><p>Fallback value if the attribute is absent.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><p>Attribute value or fallback value.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getstringattribute">getStringAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L642">tp-components/src/components/base/base.ts:642</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="gettoggleeventdetail"> <span>get<wbr>Toggle<wbr>Event<wbr>Detail</span><a href="#/classes/components_overlay.TpOverlayElement.html#gettoggleeventdetail" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">abstract</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="gettoggleeventdetail-1"><span class="tsd-kind-call-signature">getToggleEventDetail</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_overlay.TpOverlayElement.html#gettoggleeventdetail-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Retourne les données spécifiques à inclure dans l’événement toggle.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L178">tp-components/src/components/overlay/overlay.ts:178</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="handlepointerdownoutside"> <span>handle<wbr>Pointer<wbr>Down<wbr>Outside</span><a href="#/classes/components_overlay.TpOverlayElement.html#handlepointerdownoutside" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="handlepointerdownoutside-1"><span class="tsd-kind-call-signature">handlePointerDownOutside</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">event</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">PointerEvent</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#handlepointerdownoutside-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">event</span>: <span class="tsd-signature-type">PointerEvent</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L25">tp-components/src/components/overlay/overlay.ts:25</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="help"><span>help</span><a href="#/classes/components_overlay.TpOverlayElement.html#help" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="help-1"><span class="tsd-kind-call-signature">help</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_overlay.TpOverlayElement.html#help-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens generated component help in a drawer.</p>
+<p>The method loads the component JSON generated beside its source file by
+the Vite component API plugin. A custom URL can be provided with
+<code>data-tp-help-src</code>.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#help">help</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L295">tp-components/src/components/base/base.ts:295</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hide"><span>hide</span><a href="#/classes/components_overlay.TpOverlayElement.html#hide" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="hide-1"><span class="tsd-kind-call-signature">hide</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#hide-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Closes the overlay and removes its backdrop.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L156">tp-components/src/components/overlay/overlay.ts:156</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="isbackdropcontained"> <span>is<wbr>Backdrop<wbr>Contained</span><a href="#/classes/components_overlay.TpOverlayElement.html#isbackdropcontained" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">abstract</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="isbackdropcontained-1"><span class="tsd-kind-call-signature">isBackdropContained</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#/classes/components_overlay.TpOverlayElement.html#isbackdropcontained-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Retourne si le backdrop doit être considéré comme "contained".</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L173">tp-components/src/components/overlay/overlay.ts:173</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="isinsideinteractiveboundary"><span>is<wbr>Inside<wbr>Interactive<wbr>Boundary</span><a href="#/classes/components_overlay.TpOverlayElement.html#isinsideinteractiveboundary" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="isinsideinteractiveboundary-1"><span class="tsd-kind-call-signature">isInsideInteractiveBoundary</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">target</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Node</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#/classes/components_overlay.TpOverlayElement.html#isinsideinteractiveboundary-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Permet aux sous-classes d’élargir la zone considérée comme "interne".</p>
+<p>Par défaut, seul le composant lui-même est considéré comme interne.
+Exemple : un popover peut y ajouter son ancre.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">target</span>: <span class="tsd-signature-type">Node</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L186">tp-components/src/components/overlay/overlay.ts:186</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="openhelphierarchy"><span>open<wbr>Help<wbr>Hierarchy</span><a href="#/classes/components_overlay.TpOverlayElement.html#openhelphierarchy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="openhelphierarchy-1"><span class="tsd-kind-call-signature">openHelpHierarchy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_overlay.TpOverlayElement.html#openhelphierarchy-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens the contextual help chooser for this component and its containing components.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#openhelphierarchy">openHelpHierarchy</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L314">tp-components/src/components/base/base.ts:314</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="queryelement"><span>query<wbr>Element</span><a href="#/classes/components_overlay.TpOverlayElement.html#queryelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="queryelement-1"><span class="tsd-kind-call-signature">queryElement</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_overlay.TpOverlayElement.html#queryelementt">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">root</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_overlay.TpOverlayElement.html#queryelement-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the first element matching the selector.</p>
+</div><dl><dt>Type Parameters</dt><dd><ul class="tsd-type-parameter-list">
+<li><span id="queryelementt"><span class="tsd-kind-type-parameter">T</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span></span></li></ul></dd><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">selectors</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>CSS selector.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">root</span>: <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>Search root. Defaults to the component itself.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Found element or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#queryelement">queryElement</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L687">tp-components/src/components/base/base.ts:687</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="removeattributes"><span>remove<wbr>Attributes</span><a href="#/classes/components_overlay.TpOverlayElement.html#removeattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="removeattributes-1"><span class="tsd-kind-call-signature">removeAttributes</span><span class="tsd-signature-symbol">(</span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">names</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#removeattributes-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Removes multiple attributes in a single operation.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">names</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>Names of the attributes to remove.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#removeattributes">removeAttributes</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L672">tp-components/src/components/base/base.ts:672</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="render"><span>render</span><a href="#/classes/components_overlay.TpOverlayElement.html#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="render-1"><span class="tsd-kind-call-signature">render</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#render-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Updates the light DOM when the component’s own lifecycle or state requires it.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#render">render</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L204">tp-components/src/components/overlay/overlay.ts:204</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setbooleanattribute"><span>set<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_overlay.TpOverlayElement.html#setbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setbooleanattribute-1"><span class="tsd-kind-call-signature">setBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#setbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Sets the boolean value of an HTML attribute.</p>
+<p>Rule used:</p>
+<ul>
+<li><code>true</code> → attribute present with an empty value</li>
+<li><code>false</code> → attribute removed</li>
+</ul>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>Value to apply.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setbooleanattribute">setBooleanAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L624">tp-components/src/components/base/base.ts:624</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setstringattribute"><span>set<wbr>String<wbr>Attribute</span><a href="#/classes/components_overlay.TpOverlayElement.html#setstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setstringattribute-1"><span class="tsd-kind-call-signature">setStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#setstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Sets or removes a text attribute.</p>
+<p>An empty string removes the attribute.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Value to apply.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setstringattribute">setStringAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L656">tp-components/src/components/base/base.ts:656</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="show"><span>show</span><a href="#/classes/components_overlay.TpOverlayElement.html#show" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="show-1"><span class="tsd-kind-call-signature">show</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#show-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens the overlay and synchronizes its backdrop.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L149">tp-components/src/components/overlay/overlay.ts:149</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="toggle"><span>toggle</span><a href="#/classes/components_overlay.TpOverlayElement.html#toggle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="toggle-1"><span class="tsd-kind-call-signature">toggle</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#toggle-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Switches between the open and closed overlay states.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L161">tp-components/src/components/overlay/overlay.ts:161</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="updateoverlaystate"><span>update<wbr>Overlay<wbr>State</span><a href="#/classes/components_overlay.TpOverlayElement.html#updateoverlaystate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="updateoverlaystate-1"><span class="tsd-kind-call-signature">updateOverlayState</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_overlay.TpOverlayElement.html#updateoverlaystate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Met à jour toute la logique commune de l’overlay.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/overlay/overlay.ts#L200">tp-components/src/components/overlay/overlay.ts:200</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#/classes/components_overlay.TpOverlayElement.html#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_overlay.TpOverlayElement.html#constructor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#/classes/components_overlay.TpOverlayElement.html#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_overlay.TpOverlayElement.html#backdroptagname" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="assets/icons.svg#icon-1024"></use></svg><span>backdrop<wbr>Tag<wbr>Name</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#ignoreoutsideclickfor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="assets/icons.svg#icon-1024"></use></svg><span>ignore<wbr>Outside<wbr>Click<wbr>For</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#overlayname" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="assets/icons.svg#icon-1024"></use></svg><span>overlay<wbr>Name</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#toggleeventname" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="assets/icons.svg#icon-1024"></use></svg><span>toggle<wbr>Event<wbr>Name</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#componentstyle" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="assets/icons.svg#icon-1024"></use></svg><span>component<wbr>Style?</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#/classes/components_overlay.TpOverlayElement.html#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_overlay.TpOverlayElement.html#backdrop" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>backdrop</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#closesonbackdropclick" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>closes<wbr>On<wbr>Backdrop<wbr>Click</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#open" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>open</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#outsideclick" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>outside<wbr>Click</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#usestoplayer" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>uses<wbr>Top<wbr>Layer</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#observedattributes" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>observed<wbr>Attributes</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#/classes/components_overlay.TpOverlayElement.html#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_overlay.TpOverlayElement.html#afteroverlayupdate" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>after<wbr>Overlay<wbr>Update</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#attributechangedcallback" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>attribute<wbr>Changed<wbr>Callback</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#capturehelpsource" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>capture<wbr>Help<wbr>Source</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#connectedcallback" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>connected<wbr>Callback</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#disconnectedcallback" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>disconnected<wbr>Callback</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#ensurebasestyles" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Base<wbr>Styles</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#ensurecomponentstyles" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Component<wbr>Styles</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#ensureglobalstyle" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Global<wbr>Style</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#getbackdropparent" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Backdrop<wbr>Parent</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#getbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Boolean<wbr>Attribute</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#getclosestskippingcontainers" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#getstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>String<wbr>Attribute</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#gettoggleeventdetail" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Toggle<wbr>Event<wbr>Detail</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#handlepointerdownoutside" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>handle<wbr>Pointer<wbr>Down<wbr>Outside</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#help" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>help</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#hide" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>hide</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#isbackdropcontained" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>is<wbr>Backdrop<wbr>Contained</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#isinsideinteractiveboundary" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>is<wbr>Inside<wbr>Interactive<wbr>Boundary</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#openhelphierarchy" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>open<wbr>Help<wbr>Hierarchy</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#queryelement" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>query<wbr>Element</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#removeattributes" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>remove<wbr>Attributes</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#render" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>render</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#setbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Boolean<wbr>Attribute</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#setstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>String<wbr>Attribute</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#show" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>show</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#toggle" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>toggle</span></a>
+<a href="#/classes/components_overlay.TpOverlayElement.html#updateoverlaystate" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>update<wbr>Overlay<wbr>State</span></a>
+</div></section></div></section></dd></dl></tp-accordion></article>

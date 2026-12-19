@@ -1,7 +1,7 @@
 {
   "tagname": "tp-sidebar",
   "classname": "TpSidebar",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Creates a two-column sidebar and content layout.",
   "examples": [
     {
@@ -47,9 +47,30 @@
       "default": "\"auto\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-sidebar-content-width",
       "default": "50%",
@@ -66,8 +87,14 @@
       "description": "Default sidebar column width."
     }
   ],
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-sidebar></tp-sidebar>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-sidebar>`** element.\n\n  ```html\n  <tp-sidebar side-width=\"12rem\" gap=\"1rem\">\n    <tp-box><h3>Navigation</h3><p>Overview</p><p>Examples</p></tp-box>\n    <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>\n  </tp-sidebar>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/sidebar/sidebar.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-sidebar\");\n  component.setAttribute(\"side-width\", \"12rem\");\n  component.setAttribute(\"gap\", \"1rem\");\n  const box = document.createElement(\"tp-box\");\n  const h3 = document.createElement(\"h3\");\n  h3.textContent = \"Navigation\";\n  box.append(h3);\n  const p = document.createElement(\"p\");\n  p.textContent = \"Overview\";\n  box.append(p);\n  const p2 = document.createElement(\"p\");\n  p2.textContent = \"Examples\";\n  box.append(p2);\n  component.append(box);\n  const box2 = document.createElement(\"tp-box\");\n  const h32 = document.createElement(\"h3\");\n  h32.textContent = \"Main content\";\n  box2.append(h32);\n  const p3 = document.createElement(\"p\");\n  p3.textContent = \"The sidebar stays beside this content while there is enough space.\";\n  box2.append(p3);\n  component.append(box2);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Sidebar",
     "introduction": "The custom `<tp-sidebar>` element creates a two-column sidebar and content layout.",

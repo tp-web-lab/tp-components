@@ -78,7 +78,7 @@ function e(e,t){if(!/^[0-9+\-*/().,\s_a-zA-Z]+$/.test(e))throw Error(`Forbidden 
               font-size="12"
             >${O(e)}</text>
           `).join(``);return`
-        <g data-xy-legend data-xy-object="${O(n.label)}">
+        <g data-xy-legend="" data-xy-object="${O(n.label)}">
           <title>${O(o)}</title>
           <line
             x1="${T.x}"

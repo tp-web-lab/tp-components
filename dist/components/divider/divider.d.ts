@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export type TpDividerOrientation = "horizontal" | "vertical";
 /**
  * The custom `<tp-divider>` element provides a visual separator.
@@ -25,8 +25,8 @@ export type TpDividerOrientation = "horizontal" | "vertical";
  *       <p>Secondary content group.</p>
  *     </tp-box>
  */
-export declare class TpDivider extends TpBase {
-    private static readonly styleId;
+export declare class TpDivider extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     /**
      * Returns the divider orientation.
@@ -43,7 +43,7 @@ export declare class TpDivider extends TpBase {
     set orientation(value: TpDividerOrientation);
     protected connectedCallback(): void;
     protected attributeChangedCallback(): void;
-    private updateDivider;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

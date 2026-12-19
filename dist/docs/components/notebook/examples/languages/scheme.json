@@ -1,0 +1,16 @@
+{
+  "name": "tp-notebook — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-notebook>\n  <script type=\\\"tp/markdown\\\">\n    # Notebook example\n    Here is a notebook that combines AsciiDoc, HTML, LaTeX, Markdown and reStructuredText as markup languages, and Python and JavaScript as programming languages.\n\n    ## Calculation\n    We perform a simple multiplication in Python to demonstrate the calculation.\n  </script>\n  <script type=\\\"tp/python\\\" query=\\\"x\\\">\n    x = 6 * 7\n  </script>\n  <script type=\\\"tp/restructuredtext\\\" doctest=\\\"\\\">\n    .. h2::\n\n       Verification\n\n    We use the doctest blocks in reStructuredText to verify the output of the Python code.\n\n    >>> print(6 * 7)\n    42\n  </script>\n  <script type=\\\"tp/html\\\">\n    In JavaScript, we would have written the following code:\n  </script>\n  <script type=\\\"tp/javascript\\\" query=\\\"x\\\">\n    const x = 6 * 7;\n  </script>\n  <script type=\\\"tp/asciidoc\\\">\n    == Result\n    The result of the multiplication is displayed using Asciidoc and Mathjax:\n\n    latexmath:[x = 6 * 7 = 42]\n  </script>\n  <script type=\\\"tp/latex\\\">\n    \\\\section*{LaTeX and TP styles}\n    The same result can be written in LaTeX: $6 \\\\times 7 = 42$.\n\n    \\\\begin{itemize}\n      \\\\item Ordinary lists use the shared TP styles.\n      \\\\item Nested lists keep their hierarchy.\n        \\\\begin{itemize}\n          \\\\item This is a nested item.\n        \\\\end{itemize}\n    \\\\end{itemize}\n\n    \\\\wcTpCallout[variant=info,heading=LaTeX inside a component]{\n      \\\\textbf{The component controls its appearance.}\n      \\\\begin{itemize}\n        \\\\item Keep the LaTeX source readable.\n        \\\\item Reuse the same TP typography and list styles.\n      \\\\end{itemize}\n    }\n  </script>\n</tp-notebook>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

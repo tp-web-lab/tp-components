@@ -14,7 +14,7 @@
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpVariantType } from "../base/base.types.js";
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
@@ -31,27 +31,24 @@ import "../icon-button/icon-button.js";
  * @attr {boolean} outlined = false - Removes the filled background.
  * @attr {string} title = "" - Native title text observed for authored callouts.
  * @method toast Displays the callout as a temporary toast notification in the top-right corner of the viewport.
- * @example
- * <tp-callout variant="info" heading="Information">
- *   The workshop starts at 9:00.
- * </tp-callout>
- *  @cssprop [--tp-callout-accent=var(--tp-neutral-text-colorful)] Color of the leading emphasis border; depends on variant.
+ * @cssprop [--tp-callout-accent=var(--tp-neutral-text-colorful)] Variant-dependent color of both inline borders.
  * @cssprop [--tp-callout-background=var(--tp-neutral-fill-softer)] Background color of the callout; depends on variant and appearance.
- * @cssprop [--tp-callout-border-color=var(--tp-neutral-stroke-soft)] Color of the thin outer border, excluding the leading emphasis border.
- * @cssprop [--tp-callout-border-width=4px] Thickness of the leading emphasis border.
+ * @cssprop [--tp-callout-border-color=var(--tp-neutral-stroke-soft)] Color of the thin block-start and block-end borders.
+ * @cssprop [--tp-callout-border-width=4px] Thickness of both inline borders.
  * @cssprop [--tp-callout-foreground=var(--tp-text-body)] Text color of the heading and body.
  * @cssprop [--tp-callout-heading-font-size=1rem] Font size of the callout heading.
  * @cssprop [--tp-callout-heading-gap=0.625rem] Space between the heading and body.
  * @cssprop [--tp-callout-padding-block=0.875rem] Inner spacing above and below the callout content.
  * @cssprop [--tp-callout-padding-inline=1rem] Inner spacing before and after the callout content.
  * @cssprop [--tp-callout-radius=0.75rem] Corner radius of the callout panel.
+ * @cssprop [--tp-callout-size=1.75em] Width and height of the heading icon.
+ * @example
+ * <tp-callout variant="info" heading="Information">
+ *   The workshop starts at 9:00.
+ * </tp-callout>
  */
-export declare class TpCallout extends TpBase {
-    /**
-     * @summary Component global style ID.
-     * @internal
-     */
-    private static readonly calloutStyleId;
+export declare class TpCallout extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary API documentation summary.
      * @internal
@@ -183,7 +180,7 @@ export declare class TpCallout extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private updateCallout;
+    protected render(): void;
     /**
      * @summary API documentation summary.
      * @internal
@@ -194,11 +191,8 @@ export declare class TpCallout extends TpBase {
      * @internal
      */
     private clearToastTimeout;
-    /**
-     * @summary Hides the callout.
-     * @internal
-     */
-    private closeCallout;
+    /** Dismisses the callout and emits its close notification. */
+    closeCallout(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

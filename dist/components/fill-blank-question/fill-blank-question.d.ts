@@ -2,6 +2,59 @@
  * @module components/fill-blank-question
  * @summary Fill-in-the-blank question component backed by tp-fill-blank.
  */
+/**
+ * @tp-dependency tp-blank
+ * @summary Provides an answer slot for text, images or drawings.
+ */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
+ * @tp-dependency tp-button-group
+ * @summary Button group component for organizing multiple buttons.
+ */
+/**
+ * @tp-dependency tp-callout
+ * @summary Callout component for highlighted contextual content.
+ */
+/**
+ * @tp-dependency tp-divider
+ * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
+/**
+ * @tp-dependency tp-dragdrop
+ * @summary Generic drag-and-drop controller for content.
+ */
+/**
+ * @tp-dependency tp-fill-blank
+ * @summary manages inline fields and rich blanks in the content.
+ */
+/**
+ * @tp-dependency tp-mathfield
+ * @summary Mathematical expression field with live LaTeX or AsciiMath rendering.
+ */
+/**
+ * @tp-dependency tp-question
+ * @summary Base description-list container for question components.
+ */
+/**
+ * @tp-dependency tp-sidebar
+ * @summary Sidebar layout component.
+ */
+/**
+ * @tp-dependency tp-textfield
+ * @summary Single-line and automatically growing multiline text field.
+ */
+/**
+ * @credit CortexJS Compute Engine https://mathlive.io/compute-engine/
+ * @summary Symbolic comparison of mathematical answers, loaded on demand.
+ */
+/**
+ * @credit Zod https://zod.dev/
+ * @summary Runtime schema validation.
+ */
+import type { TpComponentStyle } from "../base/base.js";
 import "../mathfield/mathfield.js";
 import { TpQuestion } from "../question/question.js";
 import "../fill-blank/fill-blank.js";
@@ -11,6 +64,7 @@ import "../textfield/textfield.js";
  *
  * @summary Presents and grades a fill-in-the-blank question.
  * @tagname tp-fill-blank-question
+ * @cssprop [--tp-fill-blank-question-answer-list-width=10rem] Preferred width of the closed-answer choices.
  *
  * @attr {boolean} case-sensitive = false - Requires matching uppercase and lowercase letters in answers.
  * @attr {string} mode = "mixed" - Blank mode: opened, closed, or mixed local choices.
@@ -40,6 +94,7 @@ import "../textfield/textfield.js";
  * </tp-fill-blank-question>
  */
 export declare class TpFillBlankQuestion extends TpQuestion {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     /** Expected values in blank order. */
     private answerValues;

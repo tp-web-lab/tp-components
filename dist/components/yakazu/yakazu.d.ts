@@ -29,14 +29,32 @@
  *   </ol>
  * </tp-yakazu>
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
+import { type YakazuLevel } from "./yakazu-presets.js";
+import { type YakazuEvaluation, type YakazuGrid } from "./yakazu-prolog.js";
+export { describeYakazuMove, paintYakazuFrame, yakazuTechniques, } from "./yakazu-playback.js";
+export type { YakazuLevel } from "./yakazu-presets.js";
+export { createYakazu, levels as yakazuLevels } from "./yakazu-presets.js";
+export type { YakazuEvaluation, YakazuGrid } from "./yakazu-prolog.js";
 /**
  * The custom `<tp-yakazu>` element presents a Yakazu number puzzle with pencil marks, validation and undo controls.
  *
  * @summary Presents a Yakazu number puzzle with pencil marks, validation and undo controls.
  * @element tp-yakazu
+ * @event tp-yakazu-playback-frame Fires after each Prolog playback frame. Only the final solved frame sets solved to true and lists the deduction techniques in order. Other frames report an empty list.
+ * @eventdetail tp-yakazu-playback-frame { solved: boolean; techniques: string[] }
+ * @attr {string} level = "basic" - Initial difficulty for puzzle generation. Accepts basic, intermediate, advanced or expert.
+ * @attr {boolean} player-disabled = false - Locks the Player menu to the configured player.
+ * @attr {boolean} playback-disabled = false - Disables built-in playback for an externally controlled board.
+ * @attr {string} player = "user" - Select user for manual play or prolog for automated solving.
  * @tagname tp-yakazu
+ * @cssprop [--tp-yakazu-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-yakazu-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
+ * @cssprop --tp-game-symbol-font-size Font size of the symbols inside game cells.
+ * @cssprop --tp-game-symbol-font-weight Font weight of the symbols inside game cells.
+ * @cssprop --tp-game-columns Number of columns in the game grid.
  * @example
  * <tp-yakazu>
  *       <ol>
@@ -52,16 +70,21 @@ import "../button/button.js";
  *       </ol>
  *       </tp-yakazu>
  */
-export declare class TpYakazu extends TpBase {
-    /**
-     * Global stylesheet identifier injected once per document.
-     */
-    private static readonly styleId;
+export declare class TpYakazu extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Core puzzle engine managing game logic and validation.
      * @private
      */
     private engine;
+    /** Enters a value at zero-based grid coordinates using the current entry mode. */
+    enterDigit(row: number, col: number, value: string): void;
+    /** Moves focus to the next editable square in the given cardinal direction. */
+    moveFocus(row: number, col: number, rowStep: number, colStep: number): void;
+    /** Erases a cell according to the active editing mode. */
+    eraseCell(row: number, col: number): void;
+    /** Focuses a grid cell by its zero-based row and column. */
+    selectCell(row: number, col: number): void;
     /**
      * Container element for the interactive game grid.
      * @private
@@ -103,6 +126,41 @@ export declare class TpYakazu extends TpBase {
      * Puzzle data is loaded from data-yakazu-puzzle attribute or parsed from light DOM.
      */
     protected connectedCallback(): void;
+    private readonly initialize;
+    private readonly menuId;
+    private level;
+    private puzzle;
+    private playback?;
+    /** Returns playback to the starting clues. */
+    restartPlayback(): void;
+    /** Displays the preceding solution frame. */
+    previousFrame(): void;
+    /** Displays the next solution frame. */
+    nextFrame(): void;
+    /** Starts automatic playback from the current frame. */
+    play(): void;
+    /** Pauses automatic playback at the current frame. */
+    pause(): void;
+    /** Sets the solution playback rate to 0.8, 1, 2, 4, 8 or 16 times normal speed. */
+    setPlaybackSpeed(rate: number): void;
+    private revision;
+    private creating?;
+    private get prologPlayer();
+    disconnectedCallback(): void;
+    private install;
+    private preparePlayback;
+    private attachPlayback;
+    /** Generates a unique puzzle with Prolog. Optionally requests an exact count of starting clues. */
+    create(level?: YakazuLevel | "any", target?: number): Promise<void>;
+    private requestCreation;
+    private readyPuzzle;
+    /** Counts solutions up to two and rates a unique puzzle from its starting clues using Prolog. */
+    evaluate(): Promise<YakazuEvaluation>;
+    /** Solves the current puzzle with Prolog and displays its completion, or starts playback paused at the clues. */
+    solve(fromBeginning?: boolean): Promise<YakazuGrid>;
+    /** Switches the current puzzle between user and Prolog play. */
+    setPlayer(player: "user" | "prolog"): void;
+    private bindMenus;
     /**
      * Parses puzzle definition from light DOM list structure.
      * Extracts row content from <ol> or <ul> and <li> elements.
@@ -118,7 +176,7 @@ export declare class TpYakazu extends TpBase {
      *
      * @private
      */
-    private render;
+    protected render(): void;
     /**
      * Attaches event listeners to interactive elements.
      * Handles mode button, undo/redo, assists menu, and cell focus tracking.
@@ -142,4 +200,30 @@ export declare class TpYakazu extends TpBase {
      * @private
      */
     private renderError;
+    /** Applies the reset game assistance action and updates the grid status. */
+    reset(): void;
+    /** Applies the show incorrect assistance action and updates the grid status. */
+    showIncorrect(): void;
+    /** Applies the clear incorrect assistance action and updates the grid status. */
+    clearIncorrect(): void;
+    /** Applies the show cell assistance action and updates the grid status. */
+    revealCell(): void;
+    /** Applies the show solution assistance action and updates the grid status. */
+    revealSolution(): void;
+    /** Restores the preceding grid state and updates the controls. */
+    undo(): void;
+    /** Restores the next grid state and updates the controls. */
+    redo(): void;
+    /** Switches between entering a value and entering notes. */
+    toggleEntryMode(): void;
+    private applyAssistance;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
+}
+declare global {
+    interface HTMLElementTagNameMap {
+        "tp-yakazu": TpYakazu;
+    }
 }

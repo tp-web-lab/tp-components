@@ -8,6 +8,8 @@ import { type TpBlogLanguage, TpMarkupBlog } from "../markup-blog/markup-blog.js
  * The custom `<tp-markdown-blog>` element lists dated articles with summaries, category and tag filters, pagination and a reader.
  *
  * @tagname tp-markdown-blog
+ * @accessibility Marks the article list busy while loading and labels the article pagination navigation.
+ * @accessibilityresponsibility Provide distinct article titles, descriptive summaries and meaningful category names.
  * @summary Lists dated articles with summaries, category and tag filters, pagination and a reader.
  * @attr {string} src = "" - URL of the markup index; relative article paths resolve against this file.
  * @attr {string} value = "" - Inline markup index, used when src is absent; takes precedence over the internal script.

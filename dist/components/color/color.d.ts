@@ -6,7 +6,7 @@ import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 import "../dropdown/dropdown.js";
 import "../divider/divider.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 /**
  * Built-in color presets exposed by the component.
@@ -20,6 +20,7 @@ import { type TpColorPreset } from "./color-presets.js";
  *
  * @summary Changes the color scheme of the surrounding content.
  * @tagname tp-color
+ * @cssprop [--tp-color-swatch-size=1.5em] Size of the color swatch.
  * @attr {string} preset = "tp-default" - Preset class name (e.g. `tp-default`, `tp-red`)
  * @attr {string} anchor = "" - CSS selector used as the explicit element that receives the selected preset.
  * @attr {string} ui-anchor = "" - CSS selector used only to anchor the dropdown UI.
@@ -30,14 +31,16 @@ import { type TpColorPreset } from "./color-presets.js";
  * @event tp-color-change Emitted when the selected brand preset is applied to a target.
  * @eventdetail tp-color-change { preset: string; brand: string; anchor: string; target: HTMLElement }
  * @example
- * <section>
- *       <tp-color></tp-color>
- *       <p>The selected brand color is scoped to this section.</p>
- *       <code>Inline code uses the selected brand colour.</code>
- *     </section>
+ * <p>Before the <code>tp-box</code>.</p>
+ * <tp-box>
+ *   <tp-color></tp-color>
+ *   <p>The selected brand color is scoped to this <code>tp-box</code>.</p>
+ *   <code>Inline code uses the selected brand colour.</code>
+ * </tp-box>
+ * <p>After the <code>tp-box</code>.</p>
  */
-export declare class TpColor extends TpBase {
-    private static readonly styleId;
+export declare class TpColor extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static readonly changeEventName;
     /**
      * Exposes the ordered list of built-in color presets.
@@ -137,7 +140,7 @@ export declare class TpColor extends TpBase {
      *
      * @summary Updates the color control UI.
      */
-    private updateControl;
+    protected render(): void;
     /**
      * Applies the current preset to the resolved target element.
      *
@@ -175,6 +178,10 @@ export declare class TpColor extends TpBase {
      * @returns Parent element, skipping containers, or `null` if none exist.
      */
     private getEffectiveParent;
+    /** Opens or closes the choices menu, unless this control is disabled. */
+    toggleMenu(): void;
+    /** Applies the chosen brand preset and closes its menu, unless the controller is disabled. */
+    selectPreset(preset: TpColorPreset): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

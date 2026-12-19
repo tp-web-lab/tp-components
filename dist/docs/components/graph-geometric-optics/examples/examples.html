@@ -1,10 +1,10 @@
-<tp-html-viewer label="tp-graph-geometric-optics" allow-script>
+<tp-html-viewer label="tp-graph-geometric-optics" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
-      <tp-graph-geometric-optics id="optics-example" grid="" grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
+    <div role="example" label="Basic usage" data-description="Inspect the supplied optical system and try the simulator’s available controls.">
+      <tp-graph-geometric-optics id="optics-example" toolbar="" grid="" grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json"></tp-graph-geometric-optics>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/graph-geometric-optics/graph-geometric-optics.js";
 
@@ -12,6 +12,7 @@
 
       const element1 = document.createElement("tp-graph-geometric-optics");
       element1.setAttribute("id", "optics-example");
+      element1.setAttribute("toolbar", "");
       element1.setAttribute("grid", "");
       element1.setAttribute("grid-size", "20");
       element1.setAttribute("message", "Move the lens or screen and inspect the paraxial analysis.");
@@ -20,6 +21,14 @@
 
       document.body.append(example);
       </script>
+    </div>
+
+    <div role="example" label="Glass slab in water" data-description="Follow the ray from air into water and through the glass slab. Open Optical analysis to compare the refractive indices at both faces of the slab.">
+      <tp-graph-geometric-optics toolbar="view measure analysis fullscreen" grid grid-size="20" src="/docs/components/graph-geometric-optics/examples/immersed-slab.json"></tp-graph-geometric-optics>
+    </div>
+
+    <div role="example" label="Magnifying glass" data-description="Start with the inverted image. Move the object along the axis to x = 200, where the emerging rays become parallel. Continue to x = 240 and follow the rays’ backward extensions to the upright, magnified virtual image.">
+      <tp-graph-geometric-optics toolbar="view parameters" grid grid-size="20" message="Select the object and change X from 0 to 200, then to 240. Keep Y at 0." src="/docs/components/graph-geometric-optics/examples/magnifying-glass.json"></tp-graph-geometric-optics>
     </div>
   </template>
 </tp-html-viewer>

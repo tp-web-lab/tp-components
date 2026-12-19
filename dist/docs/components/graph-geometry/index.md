@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="graph-geometry" library="components" size="1.25em"></tp-icon> Geometry
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-graph-geometry>` element creates interactive geometric constructions whose dependent objects follow changes to their defining objects.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-graph-geometry></tp-graph-geometry>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,20 +18,120 @@ The custom `<tp-graph-geometry>` element creates interactive geometric construct
 <!-- -->
 ## Usage
 
-### Shared points, vectors and title
+### Initial content
 
-Both plot components accept this exact source:
+::::: tp-tabs
+no content
+: ```html
+  <tp-graph-geometry></tp-graph-geometry>
+  ```
 
-```text
-label = "Points and vectors"
-point O = (0, 0)
-point A = (3, 4)
-vector u = vector(O, A)
-```
+value attribute
+: This component does not use a `value` attribute for initial content.
 
-Use `label = "..."` (or `title = "..."`) for the figure title. Applying a source title updates the figure label, as with other Geometry constructions. Points use `point NAME = (x, y)`; vectors use `vector NAME = vector(START, END)`. Each name must be unique. Editing an endpoint and applying the source recomputes its vectors. This first shared subset covers free points and vectors between points; attached points and geometric constructions remain specific to Geometry.
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
 
-Set `style="--tp-plot-height:440px"` to give the normal plot a fixed height, including its top and bottom controls. Both plot components support this property, so figures in cards can share the same height. Settings and other authoring panels remain outside this area; the enlarged view keeps its own dimensions. The code view scrolls within the available area. Omit the property to keep automatic sizing.
+internal script
+: ```html
+  <tp-graph-geometry>
+    <script type="tp/geometry">
+      point O = (0, 0)
+      circle c = circle(O, 5)
+    </script>
+  </tp-graph-geometry>
+  ```
+
+  The component also accepts `tp/graph-geometry` and `tp/tp-graph-geometry`.
+
+external file
+: ```html
+  <tp-graph-geometry src="/docs/components/graph-geometry/examples/circle.geometry"></tp-graph-geometry>
+  ```
+
+Javascript API
+: ```js
+  import "/components/graph-geometry/graph-geometry.js";
+
+  const component = document.createElement("tp-graph-geometry");
+  component.setAttribute("src", "/docs/components/graph-geometry/examples/circle.geometry");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To offer direct midpoint, perpendicular, parallel, perpendicular bisector, angle bisector, tangent, polygon and transformation tools, add the boolean `built-in` attribute.
+- To show the drawing canvas and tools without the object list, add the boolean `canvas-only` attribute.
+- To start two zoom steps closer without resizing the canvas, set `zoom-steps` to `2`. Negative values zoom out. **Fit** restores the configured view.
+- To show a light grid without axes or graduations, add the boolean `grid` attribute.
+- To title the drawing, set `label` to the title text.
+- To prevent changes to the construction, add the boolean `readonly` attribute.
+- To load a file of construction commands, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To open the inline name field for the selected object, press <kbd>F2</kbd> on the drawing.
+- To remove the selected object and its dependent constructions as one undoable action (except in readonly mode), press <kbd>Delete</kbd>.
+- To finish a pending irregular polygon with at least three vertices, press <kbd>Enter</kbd> on the drawing.
+- To cancel the pending selection, discard uncommitted polygon vertices and return to Move, press <kbd>Escape</kbd> on the drawing.
+- To select Move, press <kbd>V</kbd>.
+- To select Pan view, press <kbd>H</kbd>.
+- To select Point, press <kbd>P</kbd>.
+- To select Point on object, press <kbd>Shift</kbd>+<kbd>P</kbd>.
+- To select Segment, press <kbd>S</kbd>.
+- To select Line, press <kbd>L</kbd>.
+- To select Segment · length, press <kbd>Shift</kbd>+<kbd>S</kbd>.
+- To select Ray, press <kbd>R</kbd>.
+- To select Vector, press <kbd>W</kbd>.
+- To select Angular sector, press <kbd>E</kbd>.
+- To select Comment, press <kbd>T</kbd>.
+- To select Measure length, press <kbd>D</kbd>.
+- To select Measure area, press <kbd>A</kbd>.
+- To select Measure angle, press <kbd>Shift</kbd>+<kbd>A</kbd>.
+- To select Circle · radius, press <kbd>C</kbd>.
+- To select Circle · through point, press <kbd>Shift</kbd>+<kbd>C</kbd>.
+- To select Arc, press <kbd>B</kbd>.
+- To select Intersection, press <kbd>I</kbd>.
+- To select Midpoint (requires `built-in`), press <kbd>M</kbd>.
+- To select Perpendicular (requires `built-in`), press <kbd>Shift</kbd>+<kbd>L</kbd>.
+- To select Parallel (requires `built-in`), press <kbd>J</kbd>.
+- To select Perpendicular bisector · direct (requires `built-in`), press <kbd>Shift</kbd>+<kbd>M</kbd>.
+- To select Angle bisector (requires `built-in`), press <kbd>Shift</kbd>+<kbd>B</kbd>.
+- To select Tangents (requires `built-in`), press <kbd>Shift</kbd>+<kbd>T</kbd>.
+- To select Polygon (requires `built-in`), press <kbd>N</kbd>.
+- To select Regular polygon (requires `built-in`), press <kbd>Shift</kbd>+<kbd>N</kbd>.
+- To select Axial symmetry (requires `built-in`), press <kbd>X</kbd>.
+- To select Central symmetry (requires `built-in`), press <kbd>Shift</kbd>+<kbd>X</kbd>.
+- To select Homothety (requires `built-in`), press <kbd>K</kbd>.
+- To select Rotation (requires `built-in`), press <kbd>Shift</kbd>+<kbd>R</kbd>.
+- To select Translation (requires `built-in`), press <kbd>Shift</kbd>+<kbd>W</kbd>.
+- To apply the new name, press <kbd>Enter</kbd> in the inline name field.
+- To cancel renaming, press <kbd>Escape</kbd> in the inline name field.
+- To toggle the action palette, press <kbd>F1</kbd> outside the source editor.
+- To toggle the enlarged drawing, press <kbd>Z</kbd>.
+- To close the enlarged drawing, press <kbd>Escape</kbd> in the enlarged view.
+- To undo a construction change, press <kbd>Mod</kbd>+<kbd>Z</kbd>.
+- To redo a construction change, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.
+- To move the selection or pan the view when nothing is selected, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> in canvas-only mode.
+- To pan by 40 drawing pixels or move the selected object according to the active tool, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> on the drawing.
+- To pan by 8 drawing pixels or move a point by 0.02 units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>/<kbd>Shift</kbd>+<kbd>ArrowUp</kbd>/<kbd>Shift</kbd>+<kbd>ArrowRight</kbd>/<kbd>Shift</kbd>+<kbd>ArrowDown</kbd> on the drawing.
+- To zoom out, press <kbd>-</kbd> on the drawing.
+- To zoom in, press <kbd>+</kbd> on the drawing.
+- To fit the drawing, press <kbd>F</kbd> on the drawing.
+- To toggle the grid, press <kbd>G</kbd> on the drawing.
+- To zoom in on the drawing, press <kbd>=</kbd>.
+- To toggle the toolbar while editing Construction source, press <kbd>F1</kbd>.
+- To focus the first action in the open palette, press <kbd>Home</kbd>.
+- To focus the last action in the open palette, press <kbd>End</kbd>.
+- To navigate the open action palette, press <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd>.
+- To choose the focused action in the palette, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Authoring
 
@@ -68,7 +154,7 @@ Use `src` to load a UTF-8 text file containing these same commands (without an H
 <tp-graph-geometry src="/docs/components/graph-geometry/examples/circle.geometry"></tp-graph-geometry>
 ```
 
-A nonempty `src` takes precedence over inline content at initialization. Relative URLs resolve against the document base URL. Changing `src` loads a new construction and fits the view; removing or clearing it cancels a pending load and keeps the current figure. Successful loads can be undone. HTTP, network and syntax errors are announced and emit `tp-geometry-error`; the last valid figure remains intact. Files served from another origin require CORS permission. File contents are parsed as construction commands, never executed as JavaScript.
+A nonempty `src` takes precedence over inline content at initialization. Relative URLs resolve against the containing source document. Changing `src` loads a new construction and fits the view; removing or clearing it cancels a pending load and keeps the current figure. Successful loads can be undone. HTTP, network and syntax errors are announced and emit `tp-graph-geometry-error`; the last valid figure remains intact. Files served from another origin require CORS permission. File contents are parsed as construction commands, never executed as JavaScript.
 
 Angles in source accept `deg` (degrees), `rad` (radians), `grad` (gradians) and `turn` (turns). **An angle without a unit now means radians**: `angle=1.5707963267948966`, `angle=1.5707963267948966rad`, `angle=90deg`, `angle=100grad` and `angle=0.25turn` are equivalent. This applies to attached points, arcs, sectors and rotations. Older unitless angles interpreted as degrees must add `deg`. Interface fields and normalized source remain in degrees; expressions such as `pi/2` are not supported.
 
@@ -101,7 +187,22 @@ Append `hidden` to keep an object as a support without drawing it. Use one comma
 
 Undefined constructions and their dependents are hidden and listed with a diagnostic. They reappear when their supports permit the construction again. Arcs and sectors have distinct start/end angles and span less than a full turn. Arc endpoints defined by named points and equation plotting are not part of this initial version.
 
-### Object names and free comments
+#### Shared points, vectors and title
+
+Both plot components accept this exact source:
+
+```text
+label = "Points and vectors"
+point O = (0, 0)
+point A = (3, 4)
+vector u = vector(O, A)
+```
+
+Use `label = "..."` (or `title = "..."`) for the figure title. Applying a source title updates the figure label, as with other Geometry constructions. Points use `point NAME = (x, y)`; vectors use `vector NAME = vector(START, END)`. Each name must be unique. Editing an endpoint and applying the source recomputes its vectors. This first shared subset covers free points and vectors between points; attached points and geometric constructions remain specific to Geometry.
+
+Set `style="--tp-plot-height:440px"` to give the normal plot a fixed height, including its top and bottom controls. Both plot components support this property, so figures in cards can share the same height. Settings and other authoring panels remain outside this area; the enlarged view keeps its own dimensions. The code view scrolls within the available area. Omit the property to keep automatic sizing.
+
+#### Object names and free comments
 
 Select an object and activate **Hide name** in Construction objects to hide its name without hiding its geometry. Activate it again to restore the name at its saved position. The object list keeps the identifier and marks it as **name hidden**. This is saved with the `label-hidden` suffix (for example, `point A = (0, 0) label-hidden`), supports Undo/Redo and image export, and is disabled in readonly mode. Comment contents and measurement values remain visible; use the object’s hidden style to hide those annotations entirely.
 
@@ -117,7 +218,7 @@ comment attached = comment(A, "Follows A", dx=1, dy=0.5)
 comment free = comment((3, 2), "Independent annotation")
 ```
 
-### Step-by-step animation
+#### Step-by-step animation
 
 An animation is a named control object in Construction objects. Its list contains object identifiers without quotes; an inner list groups objects that appear simultaneously:
 
@@ -149,7 +250,7 @@ Lists may span multiple lines and contain source comments. Object names must exi
 
 Renaming an object updates animation references. Deleting objects removes their references and empty groups from every animation; Undo restores them. Deleting an animation keeps its objects. Applying or loading a construction, or Undo/Redo of construction edits, restarts at step zero. Stepping only changes the view: it does not modify source or create undo entries. Saved source retains animation declarations, while image export captures the current visible step.
 
-### Appearance and image export
+#### Appearance and image export
 
 In Move mode, select an object in the drawing or the object list. Its Style and Color menus edit that object. New objects start with a solid stroke and their normal automatic color. Hidden objects are still selectable in the list: choose solid, dotted or dashed to show them again. Changes are undoable, update the source and survive loading from `src`.
 
@@ -166,7 +267,7 @@ comment note = comment(A, "Reference point") color=green
 
 Save image uses `tp-save-image` and its `tp-dropdown`, with SVG offered first as the default, followed by PNG and WebP. It saves the current view at a width of 900 drawing units and its dynamically calculated height, including its background and optional grid, with colors resolved independently of the page stylesheet. Pan, zoom or Fit before saving to choose the framing. Selection highlights, invisible hit areas, menus and editing controls are excluded. Image export remains available in readonly mode; appearance editing does not. These files are images. Use Load, Save and Save as inside Construction source for editable UTF-8 `.txt` descriptions, including styles and measurement offsets. The file menu is opened with the file icon. F1 toggles the editor toolbar; Reset discards draft edits and restores the displayed construction source; Play applies the editor text. The suggested filename is the slugified figure label (for example, `Médiatrice de AB` becomes `mediatrice-de-ab.txt`), or `construction.txt` without a label. Save keeps reusing an existing destination; Save as proposes the current label, and Save as adds `.txt` when omitted. Save records the editor text without applying it; Play updates the drawing. Browsers with direct file access reuse the chosen save destination. Other browsers ask for a filename and download the file; they cannot overwrite a local file directly. After Load, the next Save asks for a destination because opening a file does not grant write access. New construction, the built-in example and changes to src reset the save destination. Save and Save as remain available in readonly mode.
 
-### Direct construction tools
+#### Direct construction tools
 
 Add the boolean `built-in` attribute to offer the direct construction and transformation tools in the toolbar. Adding or removing it updates the toolbar immediately and preserves the construction. Its absence keeps the ruler-and-compass tools available. As with other boolean attributes, `built-in="false"` still enables it; remove the attribute to disable it. `readonly` prevents the use of these tools as well.
 
@@ -189,7 +290,7 @@ All these constructions follow their supports. Tangent branch 0 touches the circ
 
 A sector is a filled annotation of part of a circle: attach points and construct intersections on its supporting circle or a matching arc. A comment is plain text, never HTML. It can follow an anchor point or be placed freely at coordinates. Drag it in Move mode to change its position without moving the anchor. Lengths and radii are numbers (or transferred distances for circles); there are no symbolic equations.
 
-### Polygons
+#### Polygons
 
 With `built-in`, Polygon creates an irregular polygon from successive clicks. Click empty space to create a vertex or select an existing point. A dashed preview shows the pending edges. Click the first vertex to close it, or use Finish polygon (Enter on the drawing). At least three distinct vertices are required. Escape, changing tools or removing `built-in` discards the unfinished polygon and its new points. Completion records the new points and polygon as one undoable change.
 
@@ -205,7 +306,7 @@ polygon pentagon = regularPolygon(A, B, sides=5) color=green
 
 Both polygon types have a closed outline and a light fill in the same color (15% opacity). The Color and Style menus, hidden state and image exports apply to the whole polygon. Irregular polygons follow their named vertices in order; concave and crossing outlines are allowed. Coincident consecutive vertices leave a polygon undefined until moved apart. Polygon edges are not individual segment objects or supports for attached points and intersections; create a segment between named vertices for those operations. Polygon commands load from source or `src` even without `built-in`; that attribute controls the tools offered in the interface.
 
-### Transformations
+#### Transformations
 
 With `built-in`, select a transformation tool, then the object to copy, then its reference (axis, centre or vector). Selection works in the drawing and in the object list, including hidden reference objects. Choose Create a copy (default) to add a new dependent image, or Transform the object to replace the selected object while preserving its name, appearance and visibility. Both modes record one undoable change. Move the source points or the transformation reference to update the image. Images can themselves be transformed or used as construction supports of their resulting kind. To move a transformed point, move its defining objects.
 
@@ -231,11 +332,11 @@ Applying another transformation nests another recipe. Source reload and Undo/Red
 
 The source object must have the declared result type. Axial symmetry uses the infinite supporting line of a line, segment, ray or vector. Translation requires a vector and follows its direction and length. Ratio and angle are fixed finite numbers recorded when the construction is created. Adjust them in Construction source to change an existing image. Source commands can be loaded with or without `built-in`, including through `src`. Deleting a source or reference removes dependent images; Undo restores them. Undefined supports temporarily hide their images. Exports include the visible transformed figures with their styles and fills.
 
-### Perpendicular bisector
+#### Perpendicular bisector
 
 The default example constructs four arcs with radius AB: two around A and two around B. Their intersections C and D define the bisector. All arc angles are relative to the oriented segment AB, so the construction also follows rotation. If A and B coincide, the dependent objects become undefined until the points separate.
 
-### Measurements
+#### Measurements
 
 The three measurement tools are standard: they do not require `built-in`. Their labels follow the supports and update when the construction changes. Lengths use construction units (`u`), areas use square units (`u²`), and angles use degrees. Displayed values are rounded to two decimal places; calculations retain full precision. Panning and zooming do not change measurements.
 
@@ -255,13 +356,58 @@ comment angleABC = angle(A, B, C)
 
 `length` accepts two points, or one segment, vector, circle, arc, polygon or sector. For a sector, the perimeter includes both radii. `area` accepts a circle, simple polygon (including concave polygons) or sector. `angle` accepts two linear sides (segments, lines, rays or vectors), or three points with the vertex second; a zero-length arm makes the measurement undefined. Crossing polygon edges make the area undefined until the polygon becomes simple again. Infinite lines and rays have no finite length and cannot be measured. Measurement labels support the same color, visibility, deletion and undo controls as comments and appear in image exports.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 The component extends `TpBase`. It has its own geometric dependency model rather than storing figures as generic graph edges. The module is exported by the library and discoverable by `tp-loader`.
 
 Set `value` or call `setConstruction(source)` to replace a construction atomically. Call `analyze()` for a detached snapshot containing `values` and `errors` maps. The pure `parseGeometry`, `evaluateGeometry`, and `serializeGeometry` functions are also exported. Programmatic source replacement is allowed in readonly mode; readonly blocks user editing, undo/redo and deletion.
 
-### Importing
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-graph-geometry`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -282,7 +428,7 @@ import
   import "/path/to/components/graph-geometry/graph-geometry.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/graph-geometry/graph-geometry.js";
   ```
@@ -291,66 +437,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Drag A or B and observe the arcs, intersections and perpendicular bisector follow the segment.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Attached points
-: Move the centre O and slide P around its circle or Q along its line. The fixed-radius circle and attached points keep their construction relationships.
-
-Arc only
-: Inspect a single visible arc with its circle hidden, then drag the centre to move the arc.
-
-From a file
-: Load a construction from a local text file, then move O or slide P along the circle. The file uses the same commands as the construction editor.
-
-Ruler primitives
-: Move A or B to compare a free segment with a fixed-length segment, a ray and a vector. The sector and comment follow their supports; use the toolbar to add another construction.
-
-Direct constructions
-: Use the extra built-in tools to add midpoints, perpendiculars, parallels, bisectors and tangents. Drag P inside and outside the circle to see its tangents disappear and reappear.
-
-Styles and export
-: Select an object in Move mode and change its stroke style or library color. Reveal the hidden circle from the object list, then use Save image to export the current view as SVG, PNG or WebP.
-
-Polygons
-: Move the defining points to reshape the irregular polygon or resize and rotate the regular pentagon. Use the built-in polygon tools to create more figures, then change their color and export the light fills with their outlines.
-
-Transformations
-: Move the source triangle points, the centre or the translation vector endpoint and observe the five dependent images. Use the built-in transformation tools to add another image, then edit its color independently.
-
-Transform in place
-: Choose Transform the object, select Rotation, then the circle c and centre O. The circle keeps its name and its attached point Q follows; Undo restores the original construction. Switch to Create a copy to compare both modes.
-
-Measurements
-: Drag A, B or C to update the length and marked angles: the right-angle square becomes an arc with its value when the sides are no longer perpendicular. Change the circle radius in Construction source to update its area. In Move mode, drag the measurement labels apart or select them and use the arrow keys. Use the three standard measurement tools to add distances, perimeters and areas without enabling built-in.
-
-Interactive figure
-: Drag O or slide P around its circle in canvas-only mode. Scroll to pan and use the corner theme switcher to change only this figure.
-
-Shared points and vectors
-: Open the source, change point A and press Play. The vector follows its endpoints; the same title, point and vector declarations work in both components.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/graph-geometry/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -363,6 +451,10 @@ All tp-components and external tools used by this component are loaded automatic
 <!--
 @tp-dependency tp-base
 @summary Shared base class for tp-* components.
+-->
+<!--
+@tp-dependency tp-button
+@summary Button component that supports native button and link rendering.
 -->
 <!--
 @tp-dependency tp-button-group
@@ -385,6 +477,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Dropdown menu component.
 -->
 <!--
+@tp-dependency tp-icon
+@summary SVG icon component with inline, URL, and registry sources.
+-->
+<!--
 @tp-dependency tp-icon-button
 @summary Accessible icon button component.
 -->
@@ -404,18 +500,25 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-button-group>`](#/components/button-group/index.md) : Button group component for organizing multiple buttons.
 - [`<tp-callout>`](#/components/callout/index.md) : Callout component for highlighted contextual content.
 - [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
+- [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-radio-list>`](#/components/radio-list/index.md) : Transforms a list into a group of radio buttons.
 - [`<tp-save-image>`](#/components/save-image/index.md) : Downloads an anchored image as SVG, PNG or WebP.
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
 
 ### External
 

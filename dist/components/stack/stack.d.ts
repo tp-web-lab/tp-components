@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-stack>` element arranges content vertically with consistent spacing.
  *
@@ -21,7 +21,7 @@ import { TpBase } from "../base/base.js";
  * @attr {number} split-after = "" - One-based child index after which the stack inserts a flexible split. Absent by default: no flexible split (the splitAfter property returns null). Requires available height to separate the groups.
  *
  *
- * @cssprop --stack-gap Gap inserted between stacked items.
+ * @cssprop --tp-stack-gap Gap inserted between stacked items.
  * @example
  * <tp-stack>
  *   <tp-box>Step 1: Write a draft.</tp-box>
@@ -29,14 +29,8 @@ import { TpBase } from "../base/base.js";
  *   <tp-box>Step 3: Publish the document.</tp-box>
  * </tp-stack>
  */
-export declare class TpStack extends TpBase {
-    /**
-     * Identifier of the global stylesheet injected once for all stack instances.
-     *
-     * @summary Global style element identifier.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpStack extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Per-instance style element used to implement `split-after`.
      *
@@ -93,8 +87,7 @@ export declare class TpStack extends TpBase {
      * @internal
      */
     disconnectedCallback(): void;
-    private ensureStyles;
     private ensureInstanceId;
-    private updateSplitStyle;
+    protected render(): void;
     private removeSplitStyle;
 }

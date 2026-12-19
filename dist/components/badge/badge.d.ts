@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 /**
  * The custom `<tp-badge>` element provides a compact status label.
@@ -18,10 +18,6 @@ import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
  * @attr {boolean} outlined = false - Removes the filled background and uses the accent color for the border and text.
  * @attr {boolean} pill = false - Uses a fully rounded badge shape.
  * @attr {boolean} pulse = false - Makes the badge pulse to attract attention.
- * @example
- * <p>
- *   Build status: <tp-badge variant="success" pulse>Ready</tp-badge>
- * </p>
  *  @cssprop [--tp-badge-accent=var(--tp-neutral-text-colorful)] Accent color.
  * @cssprop [--tp-badge-background=var(--tp-neutral-fill-softer)] Background color.
  * @cssprop [--tp-badge-border-color=var(--tp-neutral-stroke-soft)] Border color.
@@ -30,13 +26,13 @@ import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
  * @cssprop [--tp-badge-padding-block=0.35em] Block padding.
  * @cssprop [--tp-badge-padding-inline=0.7em] Inline padding.
  * @cssprop [--tp-badge-radius=0.5em] Border radius.
+ * @example
+ * <p>
+ *   Build status: <tp-badge variant="success" pulse="">Ready</tp-badge>
+ * </p>
  */
-export declare class TpBadge extends TpBase {
-    /**
-     * @summary Component global style ID.
-     * @internal
-     */
-    private static readonly badgeStyleId;
+export declare class TpBadge extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary Declares observed attributes.
      * @internal
@@ -114,7 +110,7 @@ export declare class TpBadge extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private updateBadge;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

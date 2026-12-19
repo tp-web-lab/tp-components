@@ -6,7 +6,9 @@ import type { TpExecutionDocument } from '../playground/playground.js';
 import type { TpRestructuredTextProject } from './restructuredtext-project.js';
 /** Options for building a reStructuredText execution document. */
 export interface BuildRestructuredTextExecutionDocumentOptions {
+    /** Project file to use as the entry point. */
     entry?: string;
+    /** Additional libraries requested by the preview. */
     libs?: string[];
 }
 /** Builds the reStructuredText execution document. */

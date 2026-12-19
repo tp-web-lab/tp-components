@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-cluster>` element arranges content in rows that wrap to fit the available width.
  *
@@ -28,11 +28,8 @@ import { TpBase } from "../base/base.js";
  *       </tp-cluster>
  *     </tp-box>
  */
-export declare class TpCluster extends TpBase {
-    /**
-     * Identifier of the global stylesheet injected once.
-     */
-    private static readonly styleId;
+export declare class TpCluster extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * List of observed attributes for the custom element.
      */
@@ -65,11 +62,7 @@ export declare class TpCluster extends TpBase {
      */
     disconnectedCallback(): void;
     /**
-     * Ensures a single global stylesheet is present in the document.
-     */
-    private ensureStyles;
-    /**
      * Updates the instance inline styles from the reactive attributes.
      */
-    private updateStyles;
+    protected render(): void;
 }

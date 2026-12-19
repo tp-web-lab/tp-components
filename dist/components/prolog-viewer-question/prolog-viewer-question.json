@@ -6,13 +6,196 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-prolog-viewer-question open=\"\" src=\"/docs/components/playground-question/examples/prolog/double.pl\" test=\"/docs/components/playground-question/examples/prolog/double.test.pl\">\n  <dl>\n    <dt>Title</dt><dd>Double a number</dd>\n    <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.</dd>\n    <dt>Solution</dt><dd>Use Result is Value * 2.</dd>\n  </dl>\n</tp-prolog-viewer-question>"
+      "code": "<tp-prolog-viewer-question open=\"\" src=\"/docs/components/playground-question/examples/prolog/double.pl\">\n  <dl>\n    <dt>Title</dt><dd>Double a number</dd>\n    <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.</dd>\n    <dt>Feedback</dt><dd>/docs/components/playground-question/examples/prolog/double.test.pl</dd>\n    <dt>Solution</dt><dd>Use Result is Value * 2.</dd>\n  </dl>\n</tp-prolog-viewer-question>"
     }
   ],
-  "attributes": [],
-  "methods": [],
+  "attributes": [
+    {
+      "name": "ai-api",
+      "description": "Allows sending AI prompts to the selected provider; without it, prompts are only copied.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "ai-assistant",
+      "description": "AI provider, optionally followed by /model; without a model, uses the server configuration. Providers: openai, anthropic, google, mistral.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"openai\""
+    },
+    {
+      "name": "ai-explanation-src",
+      "description": "URL of a saved Markdown explanation; the companion .prompt.md must match the current prompt.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "ai-help",
+      "description": "Optional AI assistance; solution and both enable solution explanations. Feedback assistance is reserved for a future release.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "\"none\"|\"feedback\"|\"solution\"|\"both\"",
+      "default": "\"none\""
+    },
+    {
+      "name": "mode",
+      "description": "Blank mode: opened, closed, or mixed local choices.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"mixed\""
+    },
+    {
+      "name": "open",
+      "description": "Initial panels: both (also a bare attribute), input, or output. Absent or invalid values collapse the question.\n *   `detail: { value: unknown }`",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "score",
+      "description": "Displays the numerical score in submission feedback.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Program, JSON project, or Markdown exercise defining Title, Prompt and Solution.",
+      "reflected": false,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "test",
+      "description": "Optional legacy test-file URL; a filename or link in Feedback takes precedence. Tests run against the submitted editor contents.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "timing",
+      "description": "Optional nonzero time limit in strict hh:mm:ss format.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "continueAfterTimeout(): void",
+      "inherited": true,
+      "description": "Reopens the question after its timer expires."
+    },
+    {
+      "name": "explainSolution(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the AI explanation for an unlocked solution when AI assistance is available."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openSolutionPanel(): void",
+      "inherited": true,
+      "description": "Opens the Solution panel."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Resets the response and clears the submitted feedback."
+    },
+    {
+      "name": "setExerciseTiming(exercise: HTMLElement, pending: boolean): void",
+      "inherited": true,
+      "description": "Sets an enclosing exercise's solution gate without displaying a local timer."
+    },
+    {
+      "name": "start(): void",
+      "inherited": true,
+      "description": "Starts the timed question when its Start action is available."
+    },
+    {
+      "name": "submit(): Promise<void>",
+      "inherited": true,
+      "description": "Validates and submits the current response, respecting the same guards as Submit."
+    },
+    {
+      "name": "toggleInput(): void",
+      "inherited": true,
+      "description": "Shows or hides the answer form, keeping at least one panel visible."
+    },
+    {
+      "name": "toggleOutput(): void",
+      "inherited": true,
+      "description": "Shows or hides feedback, keeping at least one panel visible."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-details-radius",
+      "default": "0.5rem",
+      "description": "Corner radius of the details panel."
+    },
+    {
+      "name": "--tp-question-panel-gap",
+      "default": "1rem",
+      "description": "Space between question panels."
+    },
+    {
+      "name": "--tp-question-panel-threshold",
+      "default": "48rem",
+      "description": "Width below which question panels stack."
+    },
+    {
+      "name": "--tp-question-title-icon-size",
+      "default": "1.25em",
+      "description": "Size of the question title icon."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-console",
@@ -32,6 +215,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-prolog-viewer-question></tp-prolog-viewer-question>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place a description list (`<dl>`) directly inside `<tp-prolog-viewer-question>`.\n\n  ```html\n  <tp-prolog-viewer-question open=\"\" src=\"/docs/components/playground-question/examples/prolog/double.pl\">\n    <dl>\n      <dt>Title</dt><dd>Double a number</dd>\n      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.</dd>\n      <dt>Feedback</dt><dd>/docs/components/playground-question/examples/prolog/double.test.pl</dd>\n      <dt>Solution</dt><dd>Use Result is Value * 2.</dd>\n    </dl>\n  </tp-prolog-viewer-question>\n  ```\n\ninternal script\n: ```html\n  <tp-prolog-viewer-question>\n    <script type=\"tp/prolog\">\n      square(X, Y) :- Y is X * X.\n    </script>\n  </tp-prolog-viewer-question>\n  ```\n\n  The component also accepts `tp/prolog-viewer-question` and `tp/tp-prolog-viewer-question`.\n\nexternal file\n: ```html\n  <tp-prolog-viewer-question src=\"/docs/components/playground-question/examples/prolog/double.pl\"></tp-prolog-viewer-question>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/prolog-viewer-question/prolog-viewer-question.js\";\n\n  const component = document.createElement(\"tp-prolog-viewer-question\");\n  component.setAttribute(\"open\", \"\");\n  component.setAttribute(\"src\", \"/docs/components/playground-question/examples/prolog/double.pl\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"Title\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.textContent = \"Double a number\";\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"Prompt\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  dd2.textContent = \"Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.\";\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"Feedback\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  dd3.textContent = \"/docs/components/playground-question/examples/prolog/double.test.pl\";\n  dl.append(dd3);\n  const dt4 = document.createElement(\"dt\");\n  dt4.textContent = \"Solution\";\n  dl.append(dt4);\n  const dd4 = document.createElement(\"dd\");\n  dd4.textContent = \"Use Result is Value * 2.\";\n  dl.append(dd4);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Prolog viewer question",
     "introduction": "The custom `<tp-prolog-viewer-question>` element presents and grades Prolog programming exercises.",

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-splitter",
   "classname": "TpSplitter",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Divides content into two resizable panels.",
   "examples": [
     {
@@ -40,9 +40,24 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
       "description": "Restores the divider to its initial position."
+    },
+    {
+      "name": "setPosition(percentage: number): void",
+      "inherited": false,
+      "description": "Positions the divider at a percentage within its interactive limits."
     }
   ],
   "events": [
@@ -54,6 +69,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-splitter-divider-color",
       "default": "var(--tp-brand-fill-mid, #2563eb)",
@@ -77,6 +102,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-splitter></tp-splitter>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the description list directly inside the **`<tp-splitter>`** element.\n\n  ```html\n  <tp-splitter position=\"40%\">\n    <dl>\n      <dt>start</dt><dd><tp-box>Drag the divider to resize this panel.</tp-box></dd>\n      <dt>end</dt><dd><tp-box>This panel uses the remaining space.</tp-box></dd>\n    </dl>\n  </tp-splitter>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/splitter/splitter.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-splitter\");\n  component.setAttribute(\"position\", \"40%\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"start\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  const box = document.createElement(\"tp-box\");\n  box.textContent = \"Drag the divider to resize this panel.\";\n  dd.append(box);\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"end\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  const box2 = document.createElement(\"tp-box\");\n  box2.textContent = \"This panel uses the remaining space.\";\n  dd2.append(box2);\n  dl.append(dd2);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Splitter",
     "introduction": "The custom `<tp-splitter>` element divides content into two resizable panels.",

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-card",
   "classname": "TpCard",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays a structured card.",
   "examples": [
     {
@@ -9,10 +9,41 @@
       "code": "<tp-card>\n        <dl>\n          <dt>header</dt><dd>content header</dd>\n          <dt>footer</dt><dd>content footer</dd>\n          <dt>main</dt><dd>content body</dd>\n        </dl>\n      </tp-card>"
     }
   ],
-  "attributes": [],
-  "methods": [],
+  "attributes": [
+    {
+      "name": "variant",
+      "description": "Color variant for the header and footer backgrounds.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "TpVariantType",
+      "default": "\"brand\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-card-background",
       "default": "var(--tp-paper-color, #fff)",
@@ -30,18 +61,23 @@
     },
     {
       "name": "--tp-card-footer-background",
-      "default": "var(--tp-neutral-fill-softer, #f5f6f8)",
+      "default": "var(--tp-card-section-background)",
       "description": "Footer background."
     },
     {
       "name": "--tp-card-header-background",
-      "default": "var(--tp-neutral-fill-softer, #f5f6f8)",
+      "default": "var(--tp-card-section-background)",
       "description": "Header background."
     },
     {
       "name": "--tp-card-padding",
       "default": "1rem",
       "description": "Section padding."
+    },
+    {
+      "name": "--tp-card-section-background",
+      "default": "var(--tp-brand-fill-softer)",
+      "description": "Header and footer background selected by the variant."
     }
   ],
   "dependencies": [
@@ -51,6 +87,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "Place the card title directly in the header entry. The component applies the `tp-h5` style without adding a heading to the document outline.\n\n::::: tp-tabs\nno content\n: ```html\n  <tp-card></tp-card>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the description list directly inside the **`<tp-card>`** element.\n\n  ```html\n  <tp-card>\n    <dl>\n      <dt>header</dt><dd>Workshop</dd>\n      <dt>main</dt><dd><p>Bring your laptop.</p></dd>\n      <dt>footer</dt><dd>Room 2</dd>\n    </dl>\n  </tp-card>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/card/card.js\";\n\n  const component = document.createElement(\"tp-card\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"header\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.textContent = \"content header\";\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"footer\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  dd2.textContent = \"content footer\";\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"main\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  dd3.textContent = \"content body\";\n  dl.append(dd3);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Card",
     "introduction": "The custom `<tp-card>` element displays a structured card.",

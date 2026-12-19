@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * Détail de sélection d’une action de menu contextuel.
  *
@@ -83,6 +83,8 @@ export interface TpContextmenuSelectDetail {
  * @cssprop --tp-contextmenu-item-padding-block Block padding for menu items.
  * @cssprop --tp-contextmenu-item-padding-inline Inline padding for menu items.
  * @cssprop --tp-contextmenu-z-index Stacking level of the context menu.
+ *  @event tp-contextmenu-select Emitted when a terminal menu item with data-action is activated. The detail contains its action identifier, li element and visible label.
+ * @eventdetail tp-contextmenu-select { action: string; item: HTMLLIElement; label: string }
  * @example
  * <tp-box data-intro-action="contextmenu" data-allow-script="">
  *   <tp-button id="intro-contextmenu-trigger" data-demo-trigger="">Right-click this button</tp-button>
@@ -90,17 +92,9 @@ export interface TpContextmenuSelectDetail {
  *   <p data-demo-status="" role="status">Try the contextmenu using its trigger.</p>
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
- *  @event tp-contextmenu-select Emitted when a terminal menu item with data-action is activated. The detail contains its action identifier, li element and visible label.
- * @eventdetail tp-contextmenu-select { action: string; item: HTMLLIElement; label: string }
  */
-export declare class TpContextmenu extends TpBase {
-    /**
-     * Identifiant de la feuille de styles globale injectée une seule fois.
-     *
-     * @summary Identifiant du style global du composant.
-     * @internal
-     */
-    private static readonly contextmenuStyleId;
+export declare class TpContextmenu extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Élément actuellement lié comme ancrage.
      *
@@ -303,7 +297,7 @@ export declare class TpContextmenu extends TpBase {
      * @summary Décore le menu et ses sous-menus.
      * @internal
      */
-    private updateMenu;
+    protected render(): void;
     /**
      * Décore un menu donné ainsi que ses éventuels sous-menus.
      *
@@ -312,17 +306,8 @@ export declare class TpContextmenu extends TpBase {
      * @internal
      */
     private decorateMenu;
-    /**
-     * Active un item terminal du menu.
-     *
-     * Si l’item porte `data-action`, le composant émet
-     * `tp-contextmenu-select` avant de se fermer.
-     *
-     * @summary Active un item de menu terminal.
-     * @param item Item activé.
-     * @internal
-     */
-    private handleItemActivation;
+    /** Selects an enabled leaf, emits its action and closes the menu. */
+    selectItem(item: HTMLLIElement): void;
     /**
      * Gère la navigation clavier au sein du menu.
      *
@@ -333,14 +318,10 @@ export declare class TpContextmenu extends TpBase {
      * @internal
      */
     private handleKey;
-    /**
-     * Donne le focus à un item donné et met à jour ses frères.
-     *
-     * @summary Déplace le focus vers un item du menu.
-     * @param item Item à focaliser.
-     * @internal
-     */
-    private focusItem;
+    /** Opens or closes a submenu and optionally focuses its first child. */
+    toggleSubmenu(item: HTMLLIElement, focusChild?: boolean, expanded?: boolean): void;
+    /** Focuses a menu item and updates the roving tab stop. */
+    focusItem(item: HTMLLIElement | undefined): void;
     /**
      * Positionne le menu dans la fenêtre en évitant les débordements.
      *

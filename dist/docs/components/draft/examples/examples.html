@@ -1,0 +1,50 @@
+<tp-html-viewer label="tp-draft" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="See the rotated DRAFT stamp centered across the full width of the placeholder text.">
+      <tp-box>
+        <tp-lorem-ipsum id="draft-preview" length="5" seed="42"></tp-lorem-ipsum>
+        <tp-draft for="draft-preview" rotate="-8" style="--tp-draft-width: 100%">DRAFT</tp-draft>
+      </tp-box>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the placeholder text and center the rotated stamp on it with JavaScript.">
+      <script type="module">
+      import "/components/box/box.js";
+      import "/components/draft/draft.js";
+      import "/components/lorem-ipsum/lorem-ipsum.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-box");
+      element1.append(document.createTextNode("\n  "));
+
+      const element2 = document.createElement("tp-lorem-ipsum");
+      element2.setAttribute("id", "draft-preview");
+      element2.setAttribute("length", "5");
+      element2.setAttribute("seed", "42");
+      element1.append(element2);
+      element1.append(document.createTextNode("\n  "));
+
+      const element3 = document.createElement("tp-draft");
+      element3.setAttribute("for", "draft-preview");
+      element3.setAttribute("rotate", "-8");
+      element3.setAttribute("style", "--tp-draft-width: 100%");
+      element3.append(document.createTextNode("DRAFT"));
+      element1.append(element3);
+      element1.append(document.createTextNode("\n"));
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+
+    <div role="example" label="Full-width stamp and export" data-description="Compare the full-width dashed frame with the compact stamp and save the transparent image.">
+      <tp-draft id="review-stamp" style="--tp-draft-width: 100%; --tp-draft-color: #853749; --tp-draft-border-width: 1px; --tp-draft-border-dasharray: 5 3">FOR REVIEW</tp-draft>
+      <tp-save-image anchor="#review-stamp" filename="for-review"></tp-save-image>
+    </div>
+
+    <div role="example" label="Scaled stamp" data-description="Display APPROVED at one and a half times its natural size.">
+      <tp-draft rotate="5" scale="1.5" style="--tp-draft-color: seagreen">APPROVED</tp-draft>
+    </div>
+  </template>
+</tp-html-viewer>

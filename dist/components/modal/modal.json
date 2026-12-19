@@ -65,15 +65,52 @@
       "default": "false"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "hide(): void",
+      "inherited": true,
+      "description": "Closes the overlay and removes its backdrop."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "show(): void",
+      "inherited": true,
+      "description": "Opens the overlay and synchronizes its backdrop."
+    },
+    {
+      "name": "toggle(): void",
+      "inherited": true,
+      "description": "Switches between the open and closed overlay states."
+    }
+  ],
   "events": [
     {
       "name": "tp-modal-toggle",
+      "emitted": true,
       "description": "Emitted when the modal open state changes.",
       "detail": "{ backdrop: boolean; open: boolean; outsideClick: boolean; breakout: boolean; fixed: boolean }"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-modal-margin",
       "default": "0px",
@@ -87,6 +124,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-modal></tp-modal>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-modal>`** element.\n\n  ```html\n  <tp-modal open aria-label=\"Workshop details\">\n    <p>Meet in room 2 at 9 a.m.</p>\n  </tp-modal>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/modal/modal.js\";\n  import \"/components/button/button.js\";\n\n  const component = document.createElement(\"tp-modal\");\n  component.setAttribute(\"backdrop\", \"\");\n  component.setAttribute(\"outside-click\", \"\");\n  component.setAttribute(\"aria-label\", \"Example modal\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"This panel contains additional information.\";\n  component.append(p);\n  const button = document.createElement(\"tp-button\");\n  button.textContent = \"Close\";\n  button.addEventListener(\"click\", () => component.hide());\n  component.append(button);\n  document.body.append(component);\n  component.show();\n  ```\n:::::",
   "userHelp": {
     "displayName": "Modal",
     "introduction": "The custom `<tp-modal>` element displays modal content above the page.",

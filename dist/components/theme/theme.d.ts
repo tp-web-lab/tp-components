@@ -6,7 +6,7 @@ import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 import "../dropdown/dropdown.js";
 import "../divider/divider.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 type TpThemeMode = "light" | "dark" | "auto";
 /**
@@ -30,17 +30,17 @@ type TpThemeMode = "light" | "dark" | "auto";
  *
  * @event tp-theme-change Emitted when the effective theme applied to a target changes.
  * @eventdetail tp-theme-change { mode: "light" | "dark" | "auto"; theme: "light" | "dark"; anchor: string; target: HTMLElement }
+ *  @event tp-theme-refresh Emitted when a controller asks other theme controllers to refresh their effective scope; source is the initiating controller and scope is its target element. This is a synchronization notification, distinct from tp-theme-change.
+ * @eventdetail tp-theme-refresh { source: TpTheme; scope: HTMLElement }
  * @example
  * <section>
  *       <tp-theme></tp-theme>
  *       <p>The selected theme is scoped to this section.</p>
  *       <code>Inline code follows the selected theme.</code>
  *     </section>
- *  @event tp-theme-refresh Emitted when a controller asks other theme controllers to refresh their effective scope; source is the initiating controller and scope is its target element. This is a synchronization notification, distinct from tp-theme-change.
- * @eventdetail tp-theme-refresh { source: TpTheme; scope: HTMLElement }
  */
-export declare class TpTheme extends TpBase {
-    private static readonly styleId;
+export declare class TpTheme extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static readonly refreshEventName;
     private static readonly changeEventName;
     private static nextControlId;
@@ -140,7 +140,7 @@ export declare class TpTheme extends TpBase {
      *
      * @summary Updates the theme control UI.
      */
-    private updateControl;
+    protected render(): void;
     /**
      * Applies the effective theme to the resolved target element.
      *
@@ -203,6 +203,10 @@ export declare class TpTheme extends TpBase {
      * @summary Tears down auto-mode media query listeners.
      */
     private teardownMediaQuery;
+    /** Opens or closes the choices menu, unless this control is disabled. */
+    toggleMenu(): void;
+    /** Applies the chosen mode and closes its menu, unless the controller is disabled. */
+    selectMode(mode: TpThemeMode): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

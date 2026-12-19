@@ -1,0 +1,16 @@
+{
+  "name": "tp-menu — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-menu>\n  <ul>\n    <li><a href=\\\"/#/components/button/index.md\\\">Buttons</a></li>\n    <li><a href=\\\"/#/components/tabs/index.md\\\">Tabs</a></li>\n    <li><a href=\\\"/#/components/tree/index.md\\\">Trees</a></li>\n  </ul>\n</tp-menu>\n<script src=\\\"/docs/components/menu/examples/navigation.js\\\"></script>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

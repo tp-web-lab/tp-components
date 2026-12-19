@@ -1,0 +1,87 @@
+<script>location.replace("index.html#/cover.html" + location.hash)</script><article class="tp-api-page"><tp-toc position="end" expand-all></tp-toc>
+<div class="tsd-page-title">
+<h1>@tp/tp-components API</h1></div>
+<div class="tsd-panel tsd-typography"><h1 id="tp-components" class="tsd-anchor-link">TP Components<a href="#/cover.html#tp-components" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p><code>@tp/tp-components</code> provides <strong>256 web components</strong> for interactive technical and educational documents. The documentation includes <strong>1,074 selectable examples</strong>, and Vitest collects <strong>5,424 test cases</strong>.</p>
+<p>Write a puzzle, a programming exercise or a complete course using standard HTML elements that render in the light DOM. The component loader also detects elements added by a running program.</p>
+<p><a href="https://tp-web-lab.github.io/tp-components/">Browse the documentation</a> · <a href="https://tp-web-lab.github.io/tp-components/api/">Explore the API</a></p>
+<h2 id="what-you-can-build" class="tsd-anchor-link">What you can build<a href="#/cover.html#what-you-can-build" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><strong>Documents and presentations.</strong> Author content in HTML, Markdown, AsciiDoc, reStructuredText or LaTeX. Assemble single pages, multi-page courses and slide decks with tables of contents, bibliographies, cross-references and annotations.</li>
+<li><strong>Executable programming examples.</strong> Embed interpreters, viewers, playgrounds, notebooks and execution tracers for JavaScript, OCaml, Prolog, Python, Scheme and TypeScript. SQL also has a viewer, a playground and a notebook.</li>
+<li><strong>Exercises and games.</strong> Combine choice, matching and fill-in-the-blank questions with programming exercises. Embed games such as Sudoku, Suguru and Yakazu. Sudoku and Yakazu expose methods to create, evaluate and solve a grid.</li>
+<li><strong>Diagrams and simulations.</strong> Plot mathematical functions, construct geometric figures, draw with turtle graphics or TikZ, and experiment with automata, Petri nets, circuits and geometric optics.</li>
+<li><strong>Interactive interfaces.</strong> Compose layouts, forms, toolbars and dialogs with editors for code, prose, graphs and spreadsheets. Shared design tokens control brand colors, spacing and light and dark themes.</li>
+</ul>
+<h2 id="try-a-component" class="tsd-anchor-link">Try a component<a href="#/cover.html#try-a-component" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>With the built library served from <code>dist/</code>, this HTML page displays a playable Sudoku. The loader imports the component and the empty element generates its own grid.</p>
+<pre><code class="html"><span class="hl-0">&lt;!</span><span class="hl-1">doctype</span><span class="hl-2"> </span><span class="hl-3">html</span><span class="hl-0">&gt;</span><br><span class="hl-0">&lt;</span><span class="hl-1">html</span><span class="hl-2"> </span><span class="hl-3">lang</span><span class="hl-2">=</span><span class="hl-4">"en"</span><span class="hl-0">&gt;</span><br><span class="hl-2">  </span><span class="hl-0">&lt;</span><span class="hl-1">meta</span><span class="hl-2"> </span><span class="hl-3">charset</span><span class="hl-2">=</span><span class="hl-4">"utf-8"</span><span class="hl-0">&gt;</span><br><span class="hl-2">  </span><span class="hl-0">&lt;</span><span class="hl-1">title</span><span class="hl-0">&gt;</span><span class="hl-2">Play Sudoku</span><span class="hl-0">&lt;/</span><span class="hl-1">title</span><span class="hl-0">&gt;</span><br><span class="hl-2">  </span><span class="hl-0">&lt;</span><span class="hl-1">script</span><span class="hl-5"> </span><span class="hl-3">type</span><span class="hl-5">=</span><span class="hl-4">"module"</span><span class="hl-5"> </span><span class="hl-3">src</span><span class="hl-5">=</span><span class="hl-4">"./dist/tp-loader.js"</span><span class="hl-0">&gt;&lt;/</span><span class="hl-1">script</span><span class="hl-0">&gt;</span><br><span class="hl-2">  </span><span class="hl-0">&lt;</span><span class="hl-1">h1</span><span class="hl-0">&gt;</span><span class="hl-2">Play Sudoku</span><span class="hl-0">&lt;/</span><span class="hl-1">h1</span><span class="hl-0">&gt;</span><br><span class="hl-2">  </span><span class="hl-0">&lt;</span><span class="hl-1">tp-sudoku</span><span class="hl-0">&gt;&lt;/</span><span class="hl-1">tp-sudoku</span><span class="hl-0">&gt;</span><br><span class="hl-0">&lt;/</span><span class="hl-1">html</span><span class="hl-0">&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Component guides include live examples, initial content and configuration options, and a <strong>From a programming language</strong> section with examples in all six programming languages. The Component viewer documents buttons, mouse actions, keyboard shortcuts, public methods, events and CSS properties. Open contextual help with <code>Ctrl+?</code> or use the TypeDoc class pages to follow a method to its source.</p>
+<h2 id="development" class="tsd-anchor-link">Development<a href="#/cover.html#development" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The project uses TypeScript, pnpm and Vite. Biome checks the source, Vitest runs unit tests and measures coverage, and Playwright runs browser tests and axe-core accessibility checks across Chromium, Firefox and WebKit.</p>
+<h3 id="browse-the-api-locally" class="tsd-anchor-link">Browse the API locally<a href="#/cover.html#browse-the-api-locally" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Run <code>pnpm dev:api</code> from the package directory to open the standalone TypeDoc API at <code>/api/index.html</code>. It uses the same Vite server setup as <code>pnpm dev</code> and refreshes the generated API at startup if needed.</p>
+<h3 id="build-from-source" class="tsd-anchor-link">Build from source<a href="#/cover.html#build-from-source" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Version <strong>1.0.0-rc.1</strong> is the first public release candidate. See the
+<a href="https://github.com/tp-web-lab/tp-components/blob/main/CHANGELOG.md">release notes</a>. The project uses the <strong>EUPL-1.2</strong> license.
+See <a href="https://github.com/tp-web-lab/tp-components/blob/main/LICENSE">LICENSE</a>. Third-party assets retain their own notices.</p>
+<p>Development requires the sibling <code>tp-utilities</code>, <code>tp-markdown</code>, <code>tp-asciidoc</code>,
+<code>tp-restructuredtext</code> and <code>tp-latex</code> packages in a pnpm workspace. The exact CI layout and
+pinned revisions are documented in <a href="https://github.com/tp-web-lab/tp-components/blob/main/.github/ci/README.md">.github/ci/README.md</a>.
+After installing and building the shared dependencies, run in <code>tp-components</code>:</p>
+<pre><code class="sh"><span class="hl-6">pnpm</span><span class="hl-2"> </span><span class="hl-7">build</span><br><span class="hl-6">pnpm</span><span class="hl-2"> </span><span class="hl-7">release:check</span><br><span class="hl-6">pnpm</span><span class="hl-2"> </span><span class="hl-7">preview</span>
+</code><button type="button">Copy</button></pre>
+
+<p>For browser use, serve the complete <code>dist/</code> directory and load <code>tp-loader.js</code>
+as a module. It discovers and loads <code>tp-*</code> components automatically:</p>
+<pre><code class="html"><span class="hl-0">&lt;</span><span class="hl-1">script</span><span class="hl-5"> </span><span class="hl-3">type</span><span class="hl-5">=</span><span class="hl-4">"module"</span><span class="hl-5"> </span><span class="hl-3">src</span><span class="hl-5">=</span><span class="hl-4">"./tp-loader.js"</span><span class="hl-0">&gt;&lt;/</span><span class="hl-1">script</span><span class="hl-0">&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The package root points to <code>dist/tp-lib.js</code>, with declarations in
+<code>dist/index.d.ts</code>. The <code>@tp/tp-components/tp-loader</code> and
+<code>@tp/tp-components/tp-loader.js</code> exports point to the same loader. npm publication
+is a separate step; this candidate does not imply registry availability.</p>
+<h2 id="publishing-the-documentation" class="tsd-anchor-link">Publishing the documentation<a href="#/cover.html#publishing-the-documentation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The <code>Documentation Pages</code> workflow builds and publishes the site at
+<code>https://tp-web-lab.github.io/tp-components/</code> on pushes to <code>main</code>. Manual runs on <code>main</code> can publish it too.</p>
+<p>Before the first deployment, select <strong>Settings → Pages → Build and deployment →
+Source → GitHub Actions</strong> in the repository. The workflow reuses the pinned CI
+workspace; shared packages do not need to be published on npm first.</p>
+<p>To prepare the same site locally, after building the workspace dependencies:</p>
+<pre><code class="sh"><span class="hl-6">pnpm</span><span class="hl-2"> </span><span class="hl-7">build</span><br><span class="hl-6">node</span><span class="hl-2"> </span><span class="hl-8">--test</span><span class="hl-2"> </span><span class="hl-7">scripts/prepare-pages.test.mjs</span><br><span class="hl-6">node</span><span class="hl-2"> </span><span class="hl-7">scripts/prepare-pages.mjs</span><span class="hl-2"> </span><span class="hl-7">/tp-components/</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Upload the contents of <code>.pages/</code>, not <code>public/docs/</code>. The generated site includes
+compiled components, documentation, examples and assets. Preparation rewrites
+known local asset URLs for the project subdirectory, maps development <code>/src/</code>
+URLs to built files and leaves <code>dist/</code> untouched for library consumers. Serve
+<code>.pages/</code> mounted at <code>/tp-components/</code> to test it locally; opening HTML through
+<code>file://</code> does not reproduce HTTP loading. A root-domain deployment can use <code>/</code>
+as the preparation argument instead (and must update the workflow accordingly).</p>
+<p>After publication, the workflow publishes the compiled library (without source
+maps) to the <code>runtime</code> branch and commits its revision to
+<code>tp-examples/.github/tp-components-revision</code>. This triggers publication of the
+examples home and derivatives course. Never merge runtime or gh-pages into main.</p>
+<p>The shared setup uses five repository-specific read-only deploy keys:
+<code>TP_UTILITIES_READ_KEY</code>, <code>TP_MARKDOWN_READ_KEY</code>, <code>TP_ASCIIDOC_READ_KEY</code>, <code>TP_LATEX_READ_KEY</code> and
+<code>TP_RESTRUCTUREDTEXT_READ_KEY</code>. Dependencies stay private and pinned. Fork pull
+requests skip jobs that need these credentials. <code>TP_EXAMPLES_UPDATE_KEY</code> grants
+write access only to tp-examples and is used to update its runtime revision.
+GitHub Pages must use GitHub Actions, not the historical gh-pages branch.</p>
+<p><code>pnpm build</code> also supplies <code>dist/renderers/markdown.js</code>, a publication-time
+Markdown converter sharing the browser component's source conversion. It is
+used with a DOM implementation by the examples build; it does not register web
+components or run their interactive rendering. Generated single-page documents
+can retain their author source with <code>data-tp-original-src</code>, used by the Code
+control and the annotation storage scope.</p>
+<p>For static multi-page publications, build tooling can add <code>data-tp-prerendered</code> to <code>tp-markup-multi-pages</code>: a JSON map of original document pathnames to generated HTML pathnames. Routes, navigation and annotation identities keep the original URLs. HTML is loaded for display; Code loads the original document only when requested. This is internal publication metadata, not required in authored pages. The Node renderer also exports <code>resolveMarkdownIncludes</code> so builds use the same recursive and raw include rules as <code>tp-markdown</code>.</p>
+<h2 id="accessibility-checks" class="tsd-anchor-link">Accessibility checks<a href="#/cover.html#accessibility-checks" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The Accessibility workflow audits changed components and their transitive consumers on pushes to <code>main</code> and pull requests. Selection includes component code and documentation examples; dependencies are collected from manifests, imports and custom-element references. Shared styles, utilities, dependency changes, workflow changes and unknown executable paths trigger the complete suite. Navigation-only documentation changes skip the browser audit. Renames include both old and new paths. If the comparison revision is unavailable, the workflow falls back to a complete audit.</p>
+<p>Use <strong>Run workflow</strong> in GitHub Actions to request a complete audit, including the shared color-token contract. Local <code>pnpm test:a11y</code> also remains a full audit. For example, to check only two components in all three browsers:</p>
+<pre><code class="sh"><span class="hl-9">TP_A11Y_COMPONENTS</span><span class="hl-2">=</span><span class="hl-7">'["console","color-picker"]'</span><span class="hl-2"> </span><span class="hl-6">pnpm</span><span class="hl-2"> </span><span class="hl-7">test:a11y</span><span class="hl-2"> </span><span class="hl-7">components.a11y.test.ts</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The run summary lists the selected components. The <code>accessibility-report</code> artifact contains <code>config/accessibility-run-results.json</code> for that execution, including scan errors, and failure contexts. Partial runs do not overwrite or claim to refresh the transversal accessibility report. A complete run still updates it. The emoji and symbol catalogues retain their full contents and all axe rules, with a 180-second test limit because they render thousands of controls; other components retain their existing limits.</p>
+</div></article>

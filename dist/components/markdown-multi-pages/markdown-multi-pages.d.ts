@@ -2,82 +2,12 @@
  * @module components/markdown-multi-pages
  * @summary Multi-page Markdown documentation.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-calculator
- * @summary Scientific calculator with an editable expression and degree/radian modes.
- */
-/**
- * @tp-dependency tp-clock
- * @summary Live clock component with digital or analogic display and date tooltip.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-lang
- * @summary Documentation language selector.
- */
-/**
- * @tp-dependency tp-markdown
- * @summary Markdown rendering component.
- */
-/**
- * @tp-dependency tp-post-it-editor
- * @summary creates and edits persistent personal annotations attached to document elements.
- */
-/**
- * @tp-dependency tp-screen
- * @summary Responsive page preview in selectable device viewports.
- */
-/**
- * @tp-dependency tp-source
- * @summary Source repository link button.
- */
-/**
- * @tp-dependency tp-splitter
- * @summary Splitter component with two resizable panels.
- */
-/**
- * @tp-dependency tp-textfield
- * @summary Single-line and automatically growing multiline text field.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-/**
- * @tp-dependency tp-toolbar
- * @summary Sticky toolbar with start / center / end sections,
- */
-/**
- * @tp-dependency tp-tree
- * @summary Generic tree component for interactive hierarchical editing.
- */
+import "../global-listof/global-listof.js";
+import { type GlobalListPage } from "../../utilities/global-listof.js";
 import "../button/button.js";
 import "../icon/icon.js";
 import "../calculator/calculator.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../toolbar/toolbar.js";
 import "../icon-button/icon-button.js";
 import "../clock/clock.js";
@@ -88,7 +18,6 @@ import "../fullscreen/fullscreen.js";
 import "../screen/screen.js";
 import "../theme/theme.js";
 import "../tree/tree.js";
-import "../splitter/splitter.js";
 import "../markdown/markdown.js";
 import type { TpMarkdownMultiPagesTheme } from "./markdown-multi-pages.types.js";
 /**
@@ -96,29 +25,48 @@ import type { TpMarkdownMultiPagesTheme } from "./markdown-multi-pages.types.js"
  *
  * @summary Presents Markdown documents with navigation between pages.
  * @tagname tp-markdown-multi-pages
+ * @cssprop [--tp-markdown-multi-pages-sidebar-level=2] Initial expansion depth of the sidebar tree.
+ * @cssprop [--tp-markdown-multi-pages-sidebar-position=20%] Initial sidebar width as a percentage of the document layout.
+ * @cssprop [--tp-markdown-multi-pages-brand=tp-default] Legacy brand preset name reflected from the brand attribute.
+ * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing sidebar.md, cover.md and the linked Markdown pages.
- * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @keyboard {Mod+K} Opens the documentation search.
+ * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @attr {string | null} data-tp-collapsible = null - Heading selector for collapsible sections on every page. A page template overrides this default.
+ * @attr {string | null} numbering = null - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
  * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
  * @attr {TpMarkdownMultiPagesTheme} theme = "" - Legacy light, dark or auto property. Attribute-driven styling is currently inactive; use the toolbar theme control.
  * @attr {string} brand = "tp-default" - Legacy brand preset property, such as tp-default. Attribute-driven styling is currently inactive; use the toolbar color control.
+ *  @cssprop [--tp-markdown-multi-pages-sidebar-width=12rem] Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter.
+ * @event tp-markdown-multi-pages-page-list-change Emitted after the sidebar links are refreshed and the global list cache is cleared. Read getGlobalListPages() for the current page list.
  * @example
  * <tp-markdown-multi-pages></tp-markdown-multi-pages>
- *  @cssprop [--tp-markdown-multi-pages-sidebar-width=12rem] Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter.
  */
-export declare class TpMarkdownMultiPages extends TpBase {
+export declare class TpMarkdownMultiPages extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    private toggleMenuAction;
+    private goToCoverAction;
+    private navigationHistory?;
+    private get documentHistory();
+    /** Navigates to a fragment in the current document while recording the preceding reading position. */
+    navigateToFragment(fragment: string, origin?: HTMLElement): void;
     static get observedAttributes(): string[];
     private sidebarElement;
+    private stopSidebarTracking;
     private contentElement;
     private currentHref;
     private annotations;
     private calculatorDrawer;
     private currentSource;
+    private readonly bookNumbering;
     private navigatingHref;
     private sourceMode;
     private pageLinks;
     private pageNavigationElement;
+    private stopFragmentScroll;
+    private stopReadingHistory;
     private stopOrientationObserver;
     protected connectedCallback(): void;
     disconnectedCallback(): void;
@@ -136,7 +84,7 @@ export declare class TpMarkdownMultiPages extends TpBase {
     get logoHref(): string;
     set logoHref(value: string);
     /**
-     * @summary Logo URL displayed at the start of the toolbar, at the default icon-button size. Empty hides the logo.
+     * @summary Icon name from the tp library or SVG URL displayed at the start of the toolbar, in a borderless button with a fixed height of 2em and proportional width. Empty hides the logo.
      * @attr logo
      * @default ""
      */
@@ -159,18 +107,27 @@ export declare class TpMarkdownMultiPages extends TpBase {
     private applyDocumentLocale;
     private resolveCurrentLang;
     private initialize;
-    private renderShell;
-    private toggleCalculator;
+    protected render(): void;
+    /** Saves the whole document, including chapters not yet visited, as a ZIP archive. */
+    saveArchive(): Promise<void>;
+    /** Shows or hides the document calculator. */
+    toggleCalculator(): void;
     private applyInitialSidebarState;
     private applyMenuState;
+    /** Pages available to global lists, in navigation order, without external links. */
+    getGlobalListPages(): GlobalListPage[];
+    /** Creates a route to a page and its local fragment. */
+    globalListHref(href: string): string;
     private loadSidebar;
     private wrapSidebarListWithTree;
     private createSidebarTreeControls;
-    private createSidebarTreeButton;
     private configureSidebarTree;
     private navigate;
     private renderNotFoundPage;
-    private toggleSourceMode;
+    /** Switches between the document and its editable source. */
+    toggleSourceMode(): Promise<void>;
+    /** Applies publication numbering before indexing a page's references. */
+    numberGlobalListPage(href: string, root: ParentNode): Promise<void>;
     private createMarkdownViewer;
     private extractSidebarPageLinks;
     private extractSidebarPageLinksFromMarkdown;
@@ -188,6 +145,8 @@ export declare class TpMarkdownMultiPages extends TpBase {
     private goToCurrentFragment;
     private handleHashChange;
     private handleContentClick;
+    /** Embedded guides navigate locally instead of consuming their parent's route. */
+    private get hasParentDocument();
     private readCurrentHref;
     private resolveDocumentHref;
     private stripRepository;
@@ -210,4 +169,26 @@ export declare class TpMarkdownMultiPages extends TpBase {
     private get sidebarHref();
     private get coverHref();
     private get notFoundHref();
+    /** Navigates to the introduction using the document history. */
+    goToCover(): Promise<void>;
+    private documentSearch?;
+    /** Opens or closes the toolbar search for pages and sections (Ctrl/Cmd+K). */
+    toggleDocumentSearch(): void;
+    private sidebarTools;
+    /** Widens the table of contents or restores its previous width. */
+    toggleSidebarWidth(): void;
+    /** Shows or hides the table-of-contents search field, clearing the query when hidden. */
+    toggleSidebarSearch(): void;
+    /** Reveals the previous title matching the sidebar search, wrapping to the last. */
+    previousSidebarSearchResult(): void;
+    /** Reveals the next title matching the sidebar search, wrapping to the first. */
+    nextSidebarSearchResult(): void;
+    /** Scrolls the current page to its beginning. */
+    scrollToTop(): void;
+    /** Shows or hides the navigation sidebar. */
+    toggleMenu(): Promise<void>;
+    /** Opens the preceding page in the navigation order. */
+    previousPage(): void;
+    /** Opens the following page in the navigation order. */
+    nextPage(): void;
 }

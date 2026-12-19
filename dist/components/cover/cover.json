@@ -1,7 +1,7 @@
 {
   "tagname": "tp-cover",
   "classname": "TpCover",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Creates a vertical cover layout with an optional centered heading element.",
   "examples": [
     {
@@ -47,9 +47,30 @@
       "default": "\"1rem\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-cover-gap",
       "default": "1rem",
@@ -73,6 +94,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-cover></tp-cover>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-cover>`** element.\n\n  ```html\n  <tp-cover min-height=\"16rem\" heading=\"h2\">\n    <p>A short introduction</p>\n    <h2>A heading centered in the cover</h2>\n    <p>Supporting information stays below.</p>\n  </tp-cover>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/cover/cover.js\";\n\n  const component = document.createElement(\"tp-cover\");\n  component.setAttribute(\"min-height\", \"16rem\");\n  component.setAttribute(\"heading\", \"h2\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"A short introduction\";\n  component.append(p);\n  const h2 = document.createElement(\"h2\");\n  h2.textContent = \"A heading centered in the cover\";\n  component.append(h2);\n  const p2 = document.createElement(\"p\");\n  p2.textContent = \"Supporting information stays below.\";\n  component.append(p2);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Cover",
     "introduction": "The custom `<tp-cover>` element creates a vertical cover layout with an optional centered heading element.",

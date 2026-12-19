@@ -1,2 +1,2 @@
-var e=`tp-csv-table,tp-list-table{min-inline-size:0;max-inline-size:100%;display:flow-root;overflow-x:auto}tp-csv-table :is(th,td){white-space:pre-wrap}`;export{e as t};
+var e=`tp-csv-table,tp-list-table{min-inline-size:0;max-inline-size:100%;display:flow-root;overflow-x:auto}tp-csv-table{box-sizing:border-box;inline-size:fit-content}tp-csv-table :is(th,td){white-space:pre-wrap}`;export{e as t};
 //# sourceMappingURL=content-table.js.map

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-tangram",
   "classname": "TpTangram",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a seven-piece puzzle for assembling a target silhouette.",
   "examples": [
     {
@@ -31,14 +31,39 @@
   ],
   "methods": [
     {
+      "name": "cancelInteraction(): void",
+      "inherited": false,
+      "description": "Cancels a drag and dismisses the selected piece controls."
+    },
+    {
       "name": "clearIncorrectPieces(): void",
       "inherited": false,
       "description": "Returns incorrect pieces outside the silhouette in one undoable operation."
     },
     {
+      "name": "flipSelected(id = this.selected): void",
+      "inherited": false,
+      "description": "Flips the selected parallelogram. Other pieces are unchanged."
+    },
+    {
       "name": "fullscreen(): Promise<void>",
       "inherited": false,
       "description": "Toggles the browser fullscreen view."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "movePieceBy(id: string, dx: number, dy: number): void",
+      "inherited": false,
+      "description": "Moves a piece by the given horizontal and vertical offsets in board units."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "place(id: string, x: number, y: number, angle?: number, flipped?: boolean): boolean",
@@ -56,6 +81,16 @@
       "description": "Restores the seven pieces around the target silhouette."
     },
     {
+      "name": "rotateLeft(id = this.selected): void",
+      "inherited": false,
+      "description": "Rotates the selected piece counterclockwise by 45 degrees."
+    },
+    {
+      "name": "rotateRight(id = this.selected): void",
+      "inherited": false,
+      "description": "Rotates the selected piece clockwise by 45 degrees."
+    },
+    {
       "name": "setSolution(solution: string | Placement[]): void",
       "inherited": false,
       "description": "Loads a validated solution; centers it and starts a fresh game."
@@ -71,9 +106,19 @@
       "description": "Reveals the selected piece in the supplied dissection without moving it."
     },
     {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the rules of this game in its drawer."
+    },
+    {
       "name": "showSolution(show = true): void",
       "inherited": false,
       "description": "Shows an isolated solution preview; hiding it restores the unchanged playing pieces."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the game assistance menu."
     },
     {
       "name": "undo(): void",
@@ -95,7 +140,28 @@
       "detail": "{ message: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-tangram-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-tangram-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -140,9 +206,14 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-tangram></tp-tangram>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-tangram>\n    <script type=\"tp/tangram\">\n      # Convex 01 — reference image, left to right, top to bottom\n      # Grid spacing is the leg length of a small triangle.\n      grid sqrt2\n\n      triangle (0, 0) (1, 0) (1, 1)\n      square (1, 0) (2, 0) (2, 1) (1, 1)\n      triangle (2, 0) (3, 0) (2, 1)\n      parallelogram (2, 1) (3, 0) (4, 0) (3, 1)\n      triangle (0, 0) (2, 2) (0, 2)\n      triangle (1, 1) (3, 1) (2, 2)\n      triangle (0, 2) (2, 2) (0, 4)\n    </script>\n  </tp-tangram>\n  ```\n\n  The component also accepts `tp/tangram` and `tp/tp-tangram`.\n\nexternal file\n: ```html\n  <tp-tangram src=\"/docs/components/tangram/examples/square.txt\"></tp-tangram>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/tangram/tangram.js\";\n\n  const component = document.createElement(\"tp-tangram\");\n  component.setAttribute(\"src\", \"/docs/components/tangram/examples/convex-01.txt\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Tangram",
     "introduction": "The custom `<tp-tangram>` element provides a seven-piece puzzle for assembling a target silhouette.",

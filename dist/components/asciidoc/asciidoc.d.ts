@@ -6,8 +6,12 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import type { TpAsciidocParser } from "@tp/tp-asciidoc";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /** A configured parser instance used by the component runtime. */
 type TpAsciidocParserInstance = InstanceType<typeof TpAsciidocParser>;
 /**
@@ -53,7 +57,9 @@ export declare function createTpAsciidocParser(): Promise<TpAsciidocParserInstan
  * @param source AsciiDoc source to convert.
  * @returns Generated semantic HTML.
  */
-export declare function renderAsciidocToHtml(source: string, sourceUrl?: URL): Promise<string>;
+export declare function renderAsciidocToHtml(source: string, sourceUrl?: URL, options?: {
+    pivot?: boolean;
+}): Promise<string>;
 /**
  * Parses AsciiDoc source into a JSON-safe abstract syntax tree.
  *
@@ -95,7 +101,8 @@ export declare function renderAsciidocRuntimeIn(root: ParentNode): Promise<void>
  *   </script>
  * </tp-asciidoc>
  */
-export declare class TpAsciidoc extends TpBase {
+export declare class TpAsciidoc extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Attributes that trigger a new source load and conversion. */
     static get observedAttributes(): string[];
     private readonly outputElement;
@@ -117,7 +124,7 @@ export declare class TpAsciidoc extends TpBase {
      */
     get src(): string;
     set src(value: string);
-    private renderAsciidoc;
+    protected render(): Promise<void>;
     private getAsciidocSource;
     private readInlineSource;
 }

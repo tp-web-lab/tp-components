@@ -1,8 +1,8 @@
-import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t as i}from"../../chunks/playground-build-utils.js";var a=`https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js`,o=`https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/`;function s(e){return e.replace(/<script\b[\s\S]*?<\/script>/gi,``)}function c(e){return e.trim().toLowerCase().replaceAll(/[^a-z0-9]+/g,`-`).replaceAll(/^-+|-+$/g,``)||`sql-project`}function l(e){return`tp-sql-db:${c(e.name??`sql-project`)}`}async function u(c,u={}){let d=t(c,{entry:u.entry,priorityPaths:[`/query.sql`,`/main.sql`],extensions:[`.sql`],fallbackToFirstFile:!1});if(d===void 0)throw Error(`No SQL entry file found.`);let f=c.getActiveDatabase()??null,p=(f?.type===`sql`?n(c,f.path):void 0)??(typeof c.setup==`string`&&c.setup!==``?n(c,c.setup):n(c,`/tables.sql`)??n(c,`/setup.sql`));if(typeof c.setup==`string`&&c.setup!==``&&p===void 0)throw Error(`SQL setup file not found: ${c.setup}`);let m=n(c,`/index.html`),h=m?s(m.content):`<div id="sql-output"></div>`,g=p?.content??``,_=d.content,v=typeof u.scope==`string`&&u.scope!==``?`tp-sql-notebook:${u.scope}`:typeof f?.storageKey==`string`?f.storageKey:l(c);return{html:`
+import{n as e}from"../../chunks/tool-loading.js";import{createCommonRuntimeScript as t,createConsoleBridgeScript as n,findProjectFile as r,resolveEntryFile as i}from"../playground/playground-build-utils.js";import{embeddedRuntime as a}from"../../utilities/embedded-runtime.js";var o=`https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js`,s=`https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/`;function c(e){return e.replace(/<script\b[\s\S]*?<\/script>/gi,``)}function l(e){return e.trim().toLowerCase().replaceAll(/[^a-z0-9]+/g,`-`).replaceAll(/^-+|-+$/g,``)||`sql-project`}function u(e){return`tp-sql-db:${l(e.name??`sql-project`)}`}async function d(l,d={}){let f=i(l,{entry:d.entry,priorityPaths:[`/query.sql`,`/main.sql`],extensions:[`.sql`],fallbackToFirstFile:!1});if(f===void 0)throw Error(`No SQL entry file found.`);let p=l.getActiveDatabase()??null,m=(p?.type===`sql`?r(l,p.path):void 0)??(typeof l.setup==`string`&&l.setup!==``?r(l,l.setup):r(l,`/tables.sql`)??r(l,`/setup.sql`));if(typeof l.setup==`string`&&l.setup!==``&&m===void 0)throw Error(`SQL setup file not found: ${l.setup}`);let h=r(l,`/index.html`),g=h?c(h.content):`<div id="sql-output"></div>`,_=m?.content??``,v=f.content,y=typeof d.scope==`string`&&d.scope!==``?`tp-sql-notebook:${d.scope}`:typeof p?.storageKey==`string`?p.storageKey:u(l);return{html:`
 <!doctype html>
 <html>
 <head>
-  <script src="${a}"><\/script>
+  <script src="${a(`sql`)??o}"><\/script>
   <style>
     #sql-output {
       display: grid;
@@ -81,11 +81,15 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
   </style>
 </head>
 <body>
-  ${h}
-  ${i()}
-  ${r()}
+  ${g}
+  ${t()}
+  ${n()}
 
 <script>
+// Sandboxed previews and some file URLs have no persistent storage.
+const storage = (() => {
+  try { return window.localStorage; } catch { return null; }
+})();
 function extractSchema(db) {
   const tables = db.exec(
     "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
@@ -125,11 +129,11 @@ function saveDb(db, key) {
     binary += String.fromCharCode(data[index]);
   }
 
-  localStorage.setItem(key, btoa(binary));
+  storage?.setItem(key, btoa(binary));
 }
 
 function loadDb(SQL, key) {
-  const saved = localStorage.getItem(key);
+  const saved = storage?.getItem(key);
 
   if (!saved) {
     return null;
@@ -219,23 +223,23 @@ function render(results) {
 }
 
 async function main() {
-  const storageKey = ${JSON.stringify(v)};
+  const storageKey = ${JSON.stringify(y)};
   const resetKey = storageKey + ':reset';
 
   try {
     const SQL = await initSqlJs({
-      locateFile: (file) => '${o}' + file,
+      locateFile: (file) => '${s}' + file,
     });
-    ${e(`sqljs`,`sql.js`,JSON.stringify(`1.13.0`))}
+    ${e(`sqljs`,`sql.js`,JSON.stringify(a(`sql`)?`1.14.1`:`1.13.0`))}
 
-    const shouldReset = localStorage.getItem(resetKey) === '1';
+    const shouldReset = storage?.getItem(resetKey) === '1';
 
     if (shouldReset) {
-      localStorage.removeItem(storageKey);
-      localStorage.removeItem(resetKey);
+      storage?.removeItem(storageKey);
+      storage?.removeItem(resetKey);
     }
 
-    const database = ${JSON.stringify(f)};
+    const database = ${JSON.stringify(p)};
     let db = loadDb(SQL, storageKey);
 
     if (!db && database?.type === 'sqlite') {
@@ -248,7 +252,7 @@ async function main() {
       db = new SQL.Database();
 
       if (database?.type !== 'sqlite') {
-        const setupSql = ${JSON.stringify(g)};
+        const setupSql = ${JSON.stringify(_)};
 
         if (setupSql.trim() !== '') {
           db.run(setupSql);
@@ -261,7 +265,7 @@ async function main() {
     const schema = extractSchema(db);
     postSchema(schema);
 
-    const querySql = ${JSON.stringify(_)};
+    const querySql = ${JSON.stringify(v)};
     const statements = querySql
       .split(';')
       .map((statement) => statement.trim())
@@ -293,5 +297,5 @@ void main();
 <\/script>
 </body>
 </html>
-`}}export{u as buildSqlExecutionDocument,l as createSqlStorageKey};
+`}}export{d as buildSqlExecutionDocument,u as createSqlStorageKey};
 //# sourceMappingURL=sql-execution-document.js.map

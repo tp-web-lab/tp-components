@@ -1,0 +1,16 @@
+{
+  "name": "tp-html-single-page — Basic usage",
+  "entry": "/main.py",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.py",
+      "language": "python",
+      "content": "from js import document\n\nmarkup = '''<tp-html-single-page>\n  <script type=\"tp/html\">\n<h2>A short guide</h2>\n<p>This document is rendered as a single page.</p>\n<h3>Getting started</h3>\n<ul><li>Read the introduction</li><li>Try a component</li></ul>\n  </script>\n</tp-html-single-page>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+    }
+  ]
+}

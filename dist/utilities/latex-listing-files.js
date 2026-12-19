@@ -1,0 +1,2 @@
+import{i as e,t}from"../chunks/tp-latex.js";function n(e,n,r){return t(e,async e=>{let t=await fetch(new URL(e,n),{signal:r});if(!t.ok)throw Error(`Unable to load listing ${e} (${t.status}).`);return t.text()})}function r(t,n,r){return e(t,async e=>{let t=await fetch(new URL(e,n),{signal:r});if(!t.ok)throw Error(`Unable to load bibliography ${e} (${t.status}).`);return t.text()})}export{r as fetchLatexBibliographyFiles,n as fetchLatexListingFiles};
+//# sourceMappingURL=latex-listing-files.js.map

@@ -1,7 +1,7 @@
-::::: tp-markdown-viewer { label="tp-map" allow-script }
+::::: tp-markdown-viewer { label="tp-map" allow-script preserve-source }
 :::: script { type="tp/markdown" }
 ``` example {label="Basic usage"}
-::: tp-map { lat="48.3904" lon="-4.4861" zoom="13" title="Brest, Brittany, France" marker }
+::: tp-map { lat="48.3904" lon="-4.4861" zoom="13" title="Brest, Brittany, France" marker toolbar }
 :::
 ```
 
@@ -17,6 +17,7 @@ element1.setAttribute("lon", "-4.4861");
 element1.setAttribute("zoom", "13");
 element1.setAttribute("title", "Brest, Brittany, France");
 element1.setAttribute("marker", "");
+element1.setAttribute("toolbar", "");
 example.append(element1);
 
 document.body.append(example);
@@ -24,7 +25,7 @@ document.body.append(example);
 ```
 
 ``` example {label="Multiple markers"}
-::: tp-map { title="Cities in Brittany" fit-markers }
+::: tp-map { title="Cities in Brittany" toolbar="navigation search routing markers history" fit-markers }
 Brest
 :
   48.3904, -4.4861

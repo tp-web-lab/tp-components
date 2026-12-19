@@ -8,6 +8,7 @@ export declare class QuestionTiming {
     private static readonly sessions;
     private startedAt;
     private pending;
+    private expired;
     private solved;
     private readonly exerciseLocks;
     private readonly notifiedQuestions;
@@ -21,7 +22,13 @@ export declare class QuestionTiming {
     private layout;
     private solutionPanel;
     private releaseSolution;
+    /** Associates the timing controller with a question or exercise. */
     constructor(host: HTMLElement, kind?: "question" | "exercise");
+    /** Starts a pending timed attempt when its controls are ready. */
+    start(): void;
+    /** Dismisses the timeout mask so the learner can continue. */
+    continueAfterTimeout(): void;
+    /** Updates timing controls from the host's timing attribute and current layout. */
     configure(): void;
     /** Returns elapsed time from the nearest started question or exercise timer. */
     static elapsedFor(host: HTMLElement): string | null;
@@ -30,5 +37,6 @@ export declare class QuestionTiming {
     private lockSolution;
     private message;
     private focusContent;
+    /** Clears the timing state and detaches notifications. */
     dispose(): void;
 }

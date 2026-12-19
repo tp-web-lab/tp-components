@@ -1,2 +1,2 @@
-import{TpPythonViewer as e}from"../python-viewer/python-viewer.js";import{TpPlaygroundQuestion as t}from"../playground-question/playground-question.js";var n=class extends t{createPlayground(){return new e}};customElements.get(`tp-python-viewer-question`)||customElements.define(`tp-python-viewer-question`,n);export{n as TpPythonViewerQuestion};
+import{TpPlaygroundQuestion as e}from"../playground-question/playground-question.js";import{TpPythonViewer as t}from"../python-viewer/python-viewer.js";var n=class extends e{createPlayground(){return new t}};customElements.get(`tp-python-viewer-question`)||customElements.define(`tp-python-viewer-question`,n);export{n as TpPythonViewerQuestion};
 //# sourceMappingURL=python-viewer-question.js.map

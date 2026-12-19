@@ -2,7 +2,36 @@
  * @module components/text-to-speech
  * @summary Reads textual component content aloud with the Web Speech API.
  */
-import { TpBase } from "../base/base.js";
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
+ * @tp-dependency tp-button-group
+ * @summary Button group component for organizing multiple buttons.
+ */
+/**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
+ */
+/**
+ * @tp-dependency tp-icon
+ * @summary SVG icon component with inline, URL, and registry sources.
+ */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+/**
+ * @tp-dependency tp-typewriting
+ * @summary Progressively reveals text one letter or one word at a time.
+ */
+import "../button/button.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button-group/button-group.js";
 import "../dropdown/dropdown.js";
 import "../icon-button/icon-button.js";
@@ -12,6 +41,8 @@ import "../typewriting/typewriting.js";
  * The custom `<tp-text-to-speech>` element reads text aloud.
  *
  * @tagname tp-text-to-speech
+ * @cssprop --tp-dropdown-available-height Available vertical space for the scrollable menu.
+ * @cssprop --tp-dropdown-padding Padding around the dropdown menu.
  * @summary Reads text aloud.
  * @attr {string} legend = "Text to speech" - Caption of the fieldset surrounding the controls.
  * @attr {string} src = "" - Text file loaded relative to the containing document.
@@ -56,7 +87,8 @@ import "../typewriting/typewriting.js";
  *   </script>
  * </tp-text-to-speech>
  */
-export declare class TpTextToSpeech extends TpBase {
+export declare class TpTextToSpeech extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Counter ensuring that each settings trigger has a distinct anchor. */
     private static settingsSequence;
     /** Stable identifier shared by the settings trigger and its dropdown. */

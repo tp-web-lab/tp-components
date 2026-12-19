@@ -1,4 +1,8 @@
 /**
+ * @module components/video-player
+ * @summary Plays video files and YouTube videos.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
@@ -8,9 +12,9 @@
  */
 /**
  * @tp-dependency tp-frame
- * @summary displays content in a fixed-aspect-ratio frame.
+ * @summary Displays content in a fixed-aspect-ratio frame.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../frame/frame.js";
 import "../button/button.js";
 /** Details shared by playback lifecycle events. */
@@ -28,6 +32,8 @@ export interface TpVideoPlayerErrorDetail extends TpVideoPlayerEventDetail {
  *
  * @summary Plays video files and YouTube videos.
  * @tagname tp-video-player
+ * @cssprop [--tp-video-player-embed-height=100%] Height of the embedded video frame.
+ * @cssprop [--tp-video-player-embed-width=100%] Width of the embedded video frame.
  * @attr {string} src = "" - Native media URL or YouTube watch, share, shorts, live or embed URL. Changing it loads the new video from the beginning.
  * @attr {string} poster = "" - Image shown before native video playback; YouTube supplies its own preview.
  * @attr {string} label = "Video" - Accessible name for the native video or YouTube iframe.
@@ -53,7 +59,8 @@ export interface TpVideoPlayerErrorDetail extends TpVideoPlayerEventDetail {
  * @example
  * <tp-video-player src="/docs/components/video-player/examples/clip-1.mp4" controls="" label="Moving shapes"></tp-video-player>
  */
-export declare class TpVideoPlayer extends TpBase {
+export declare class TpVideoPlayer extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private source;
     private video;
     private youtube;
@@ -106,7 +113,7 @@ export declare class TpVideoPlayer extends TpBase {
     private emit;
     private reportError;
     private release;
-    private render;
+    protected render(): void;
     private applyOptions;
     private renderNative;
     private renderYouTube;

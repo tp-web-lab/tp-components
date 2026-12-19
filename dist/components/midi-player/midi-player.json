@@ -1,0 +1,131 @@
+{
+  "tagname": "tp-midi-player",
+  "classname": "TpMidiPlayer",
+  "superclass": "TpRenderable",
+  "description": "Plays MIDI files in the browser with adjustable tempo, instrument and transposition.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-midi-player src=\"/docs/components/midi-player/examples/frere-jacques.mid\"></tp-midi-player>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "instrument",
+      "description": "General MIDI program from 0 to 127, or -1 to follow the file.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "-1"
+    },
+    {
+      "name": "lite",
+      "description": "Hide the instrument, tempo and transposition controls.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "URL of a Standard MIDI file in format 0 or 1.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "tempo",
+      "description": "Playback speed as a percentage of the original tempo, from 25 to 300.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "100"
+    },
+    {
+      "name": "transpose",
+      "description": "Pitch shift in semitones from -48 to 48.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "pause(): void",
+      "inherited": false,
+      "description": "Pause while retaining the current position."
+    },
+    {
+      "name": "play(): Promise<void>",
+      "inherited": false,
+      "description": "Start or resume playback from a user gesture."
+    },
+    {
+      "name": "rewind(): void",
+      "inherited": false,
+      "description": "Return to the beginning and stop playback."
+    },
+    {
+      "name": "seek(seconds: number): void",
+      "inherited": false,
+      "description": "Set the playhead in seconds relative to the original score."
+    },
+    {
+      "name": "togglePlayback(): Promise<void>",
+      "inherited": false,
+      "description": "Switch between playback and pause."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-numberfield",
+      "summary": "Numeric field with an optional native range slider."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: The controls stay disabled until a file is loaded.\n\n  ```html\n  <tp-midi-player></tp-midi-player>\n  ```\n\nvalue attribute\n: The player reads binary MIDI files from `src`.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read an internal script.\n\nexternal file\n: ```html\n  <tp-midi-player src=\"/docs/components/midi-player/examples/frere-jacques.mid\"></tp-midi-player>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/midi-player/midi-player.js\";\n\n  const player = document.createElement(\"tp-midi-player\");\n  player.src = \"/docs/components/midi-player/examples/frere-jacques.mid\";\n  document.body.append(player);\n  ```\n:::",
+  "userHelp": {
+    "displayName": "MIDI player",
+    "introduction": "The custom `<tp-midi-player>` element plays MIDI files in the browser with adjustable tempo, instrument and transposition.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"undo\" size=\"2em\"} Return to start | Stop playback and return to the first note. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Play | Start or resume playback. |\n| :tp-icon:{name=\"pause\" size=\"2em\"} Pause | Pause at the current position. |\n| Playback position | Drag to seek within the piece. |\n| Instrument | Choose a local sound or follow the MIDI file. |\n| Tempo (%) | Adjust playback speed while preserving the original tempo changes. |\n| Transpose (semitones) | Change the pitch of melodic notes. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| <kbd>←</kbd> / <kbd>→</kbd> | Seek on the focused slider. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

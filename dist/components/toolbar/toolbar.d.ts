@@ -8,8 +8,12 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+/**
+ * @tp-dependency tp-divider
+ * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
 import "../divider/divider.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /** Reading-axis orientation of the toolbar. */
 export type TpToolbarOrientation = "horizontal" | "vertical";
 /** Container edge to which the toolbar sticks within its containing element. */
@@ -34,6 +38,12 @@ export type TpToolbarPlacement = "top" | "bottom" | "start" | "end";
  * @attr {string} orientation = "horizontal" - `horizontal` (default) or `vertical`.
  * @attr {string} placement = "top (horizontal) / start (vertical)" - `top` (default for horizontal) | `bottom` | `start` | `end`.
  *
+ * @cssprop [--tp-toolbar-divider-size=2em] Height of the vertical dividers between toolbar sections and in the document navigation bar.
+ *  @cssprop [--tp-toolbar-gap=0.25rem] Space between the toolbar sections along its main axis.
+ * @cssprop [--tp-toolbar-padding=0.25rem 0.5rem] Inner spacing around the toolbar content.
+ * @cssprop [--tp-toolbar-section-gap=0.25rem] Space between controls within a section and around section separators.
+ * @cssprop [--tp-toolbar-size=3rem] Minimum toolbar thickness: height for a horizontal toolbar, width for a vertical toolbar.
+ * @cssprop [--tp-toolbar-z-index=100] Stacking level of the sticky toolbar relative to overlapping content.
  * @example
  * <tp-box padding="0">
  * <tp-toolbar>
@@ -46,15 +56,10 @@ export type TpToolbarPlacement = "top" | "bottom" | "start" | "end";
  * </tp-toolbar>
  *   <tp-box border-width="0" style="min-block-size: 5rem; display: grid; place-items: center">Document area</tp-box>
  * </tp-box>
- *  @cssprop [--tp-toolbar-gap=0.25rem] Space between the toolbar sections along its main axis.
- * @cssprop [--tp-toolbar-padding=0.25rem 0.5rem] Inner spacing around the toolbar content.
- * @cssprop [--tp-toolbar-section-gap=0.25rem] Space between controls within a section and around section separators.
- * @cssprop [--tp-toolbar-size=3rem] Minimum toolbar thickness: height for a horizontal toolbar, width for a vertical toolbar.
- * @cssprop [--tp-toolbar-z-index=100] Stacking level of the sticky toolbar relative to overlapping content.
  */
-export declare class TpToolbar extends TpBase {
-    /** Identifier used for the injected component stylesheet. */
-    private static readonly styleId;
+export declare class TpToolbar extends TpRenderable {
+    protected render(): void;
+    protected static readonly componentStyle: TpComponentStyle;
     /** MutationObserver that distributes children added after connect. */
     private childObserver;
     /** Container for `section="start"` children. */

@@ -1,8 +1,12 @@
 /**
+ * @module components/cover
+ * @summary Cover layout component.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-cover>` element creates a vertical cover layout with an optional centered heading element.
  *
@@ -25,8 +29,8 @@ import { TpBase } from "../base/base.js";
  *   <p>Supporting information stays below.</p>
  * </tp-cover>
  */
-export declare class TpCover extends TpBase {
-    private static readonly styleId;
+export declare class TpCover extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private headingStyleEl;
     private instanceId;
     static get observedAttributes(): string[];
@@ -41,9 +45,8 @@ export declare class TpCover extends TpBase {
     protected connectedCallback(): void;
     protected attributeChangedCallback(name: string): void;
     disconnectedCallback(): void;
-    private ensureStyles;
     private ensureInstanceId;
-    private updateStyles;
+    protected render(): void;
     private updateHeadingStyle;
     private removeHeadingStyle;
 }

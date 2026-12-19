@@ -1,0 +1,2 @@
+import{t as e}from"../../chunks/prolog2.js";import{TpPrologPlayground as t}from"../prolog-playground/prolog-playground.js";import{TpInterpreterQuestion as n}from"../interpreter-question/interpreter-question.js";var r=class extends n{language=`prolog`;createInterpreter(){return new e}createTestRunner(){return new t}};customElements.get(`tp-prolog-interpreter-question`)||customElements.define(`tp-prolog-interpreter-question`,r);export{r as TpPrologInterpreterQuestion};
+//# sourceMappingURL=prolog-interpreter-question.js.map

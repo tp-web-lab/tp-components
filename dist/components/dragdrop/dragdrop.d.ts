@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * Logical drop position relative to a target.
  *
@@ -100,6 +100,12 @@ export interface TpDragDropDropDetail {
  * @keyboard {Enter / Space} Grabs the focused item, then drops it at the selected position.
  * @keyboard {Arrow keys} Selects the previous or next item as the drop target.
  * @keyboard {Escape} Cancels the current keyboard drag.
+ *  @event tp-dragdrop-start Emitted when an item is grabbed by pointer or keyboard; source is the dragged HTML element.
+ * @eventdetail tp-dragdrop-start { source: HTMLElement }
+ * @event tp-dragdrop-over Emitted when the proposed target or relative insertion position changes; source and target identify HTML elements.
+ * @eventdetail tp-dragdrop-over { source: HTMLElement; target: HTMLElement | null; position: "before" | "inside" | "after" | null }
+ * @event tp-dragdrop-drop Emitted when a drop is requested by pointer or keyboard. The consumer must move source relative to target at position; the component does not move it automatically.
+ * @eventdetail tp-dragdrop-drop { source: HTMLElement; target: HTMLElement | null; position: "before" | "inside" | "after" | null }
  * @example
  * <tp-box id="dragdrop-board" data-dragdrop-demo="" data-allow-script="">
  *   <p>Drag a task to <strong>To do</strong> or <strong>Done</strong>, including an empty column. The Move button sends a task to the other column without dragging.</p>
@@ -123,27 +129,15 @@ export interface TpDragDropDropDetail {
  *   <tp-dragdrop root="#dragdrop-board" items="[data-task]"></tp-dragdrop>
  *   <script src="/docs/components/dragdrop/examples/task-board.js"></script>
  * </tp-box>
- *  @event tp-dragdrop-start Emitted when an item is grabbed by pointer or keyboard; source is the dragged HTML element.
- * @eventdetail tp-dragdrop-start { source: HTMLElement }
- * @event tp-dragdrop-over Emitted when the proposed target or relative insertion position changes; source and target identify HTML elements.
- * @eventdetail tp-dragdrop-over { source: HTMLElement; target: HTMLElement | null; position: "before" | "inside" | "after" | null }
- * @event tp-dragdrop-drop Emitted when a drop is requested by pointer or keyboard. The consumer must move source relative to target at position; the component does not move it automatically.
- * @eventdetail tp-dragdrop-drop { source: HTMLElement; target: HTMLElement | null; position: "before" | "inside" | "after" | null }
  */
-export declare class TpDragdrop extends TpBase {
+export declare class TpDragdrop extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Optional owning-component integration; standalone selector behavior is unchanged. */
     private integration;
     /** Returns the component-owned pointer adapter, if configured. */
     get adapter(): TpDragDropAdapter | null;
     /** Installs a pointer adapter; the owner retains item attributes and keyboard handling. */
     set adapter(value: TpDragDropAdapter | null);
-    /**
-     * Shared stylesheet identifier.
-     *
-     * @summary Identifies the component's shared stylesheet.
-     * @internal
-     */
-    private static readonly styleId;
     /**
      * Observed root element.
      *
@@ -246,7 +240,7 @@ export declare class TpDragdrop extends TpBase {
      * @summary Prepares the configured draggable elements.
      * @internal
      */
-    private updateItems;
+    protected render(): void;
     /** Creates the polite live region next to the managed items. */
     private ensureStatus;
     /** Returns the item itself or its configured keyboard handle. */
@@ -326,6 +320,14 @@ export declare class TpDragdrop extends TpBase {
     private readonly handleDragEnd;
     /** Implements the keyboard equivalent of the pointer drag workflow. */
     private readonly handleKeyDown;
+    /** Grabs a managed item and starts the standalone keyboard move workflow. */
+    beginMove(item: HTMLElement): void;
+    /** Chooses a managed drop target and announces the requested position. */
+    targetMove(target: HTMLElement, position: TpDragDropPosition): void;
+    /** Emits the pending drop and ends the standalone move. */
+    dropMove(): void;
+    /** Cancels the active standalone move and announces its end. */
+    cancelMove(): void;
     /**
      * Emits the drag-over event.
      *

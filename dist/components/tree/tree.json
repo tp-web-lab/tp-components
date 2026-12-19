@@ -1,7 +1,7 @@
 {
   "tagname": "tp-tree",
   "classname": "TpTree",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an interactive hierarchical tree.",
   "examples": [
     {
@@ -58,6 +58,16 @@
   ],
   "methods": [
     {
+      "name": "addBranch(node: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Adds a branch inside a node when permitted, emitting the context-menu request events."
+    },
+    {
+      "name": "addLeaf(node: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Adds a leaf inside a node when permitted, emitting the context-menu request events."
+    },
+    {
       "name": "beginRename(node: HTMLLIElement): void",
       "inherited": false,
       "description": "Starts inline rename for a tree node."
@@ -78,6 +88,16 @@
       "description": "Collapses a tree item that has children."
     },
     {
+      "name": "deleteNode(node: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Deletes a node when permitted, emitting the context-menu request events."
+    },
+    {
+      "name": "duplicateNode(node: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Duplicates a node when permitted, emitting the context-menu request events."
+    },
+    {
       "name": "expandAll(): void",
       "inherited": false,
       "description": "Expands every tree item that has children."
@@ -88,9 +108,34 @@
       "description": "Expands a tree item that has children."
     },
     {
+      "name": "focusChild(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Expands the branch or focuses its first child."
+    },
+    {
+      "name": "focusNextItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Focuses the following visible tree item."
+    },
+    {
+      "name": "focusParent(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Collapses the branch or focuses its parent."
+    },
+    {
+      "name": "focusPreviousItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Focuses the preceding visible tree item."
+    },
+    {
       "name": "getSelectedItem(): HTMLLIElement | null",
       "inherited": false,
       "description": "Returns the selected tree item."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "openGlobalContextMenuAt(x: number, y: number): void",
@@ -98,9 +143,19 @@
       "description": "Opens the global context menu at viewport coordinates."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "openNodeContextMenuAt(node: HTMLLIElement, x: number, y: number): void",
       "inherited": false,
       "description": "Opens the context menu for a tree node at viewport coordinates."
+    },
+    {
+      "name": "selectItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Selects a node belonging to this tree and emits the selection event."
     },
     {
       "name": "setContextMenuConfig(config: TpTreeContextMenuConfig | null): void",
@@ -181,13 +236,23 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-tree-guide-inline-start",
       "default": "calc(-0.8rem + 1px)",
       "description": "Inline position of guide lines."
     },
     {
       "name": "--tp-tree-guide-midline",
-      "default": "calc( var(--tp-tree-row-padding-block, 0.125rem) + max(14px, var(--tp-tree-toggle-half-size, 0.5rem)) - 1.5px )",
+      "default": "calc( var(--tp-tree-row-padding-block, 0.125rem) + var(--tp-tree-toggle-half-size, 0.5rem) )",
       "description": "Block position of guide midlines."
     },
     {
@@ -221,10 +286,28 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-tree></tp-tree>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the unordered list directly inside the **`<tp-tree>`** element.\n\n  ```html\n  <tp-tree selectable=\"\" guides=\"\" level=\"2\">\n    <ul>\n      <li>Project\n        <ul>\n          <li>Documentation\n            <ul><li>Getting started</li><li>Examples</li></ul>\n          </li>\n          <li>Source code</li>\n          <li>README.md</li>\n        </ul>\n      </li>\n    </ul>\n  </tp-tree>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/tree/tree.js\";\n\n  const component = document.createElement(\"tp-tree\");\n  component.setAttribute(\"selectable\", \"\");\n  component.setAttribute(\"guides\", \"\");\n  component.setAttribute(\"level\", \"2\");\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  li.append(\"Project \");\n  const ul2 = document.createElement(\"ul\");\n  const li2 = document.createElement(\"li\");\n  li2.append(\"Documentation \");\n  const ul3 = document.createElement(\"ul\");\n  const li3 = document.createElement(\"li\");\n  li3.textContent = \"Getting started\";\n  ul3.append(li3);\n  const li4 = document.createElement(\"li\");\n  li4.textContent = \"Examples\";\n  ul3.append(li4);\n  li2.append(ul3);\n  ul2.append(li2);\n  const li5 = document.createElement(\"li\");\n  li5.textContent = \"Source code\";\n  ul2.append(li5);\n  const li6 = document.createElement(\"li\");\n  li6.textContent = \"README.md\";\n  ul2.append(li6);\n  li.append(ul2);\n  ul.append(li);\n  component.append(ul);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Tree",
     "introduction": "The custom `<tp-tree>` element provides an interactive hierarchical tree.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Expand or collapse branches to inspect nested items. |\n| Select | Select available links or entries to use the actions provided by the surrounding page. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
-    "keyboard": []
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Expand or collapse branches to inspect nested items. |\n| Horizontal scrolling | Read long item labels without wrapping them onto multiple lines. |\n| Select | Select available links or entries to use the actions provided by the surrounding page. |\n| :tp-icon:{name=\"plus\" library=\"tp\" size=\"2em\"} / :tp-icon:{name=\"minus\" library=\"tp\" size=\"2em\"} Expand/Collapse branch | Expand a closed branch or collapse an open branch. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> | Move focus to the previous or next visible item. |\n| <kbd>ArrowRight</kbd> | Expand the focused branch or move to its first visible child. |\n| <kbd>ArrowLeft</kbd> | Collapse the focused branch or move to its parent. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Select a focused row in a selectable tree. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "ArrowUp / ArrowDown",
+        "description": "Move focus to the previous or next visible item."
+      },
+      {
+        "key": "ArrowRight",
+        "description": "Expand the focused branch or move to its first visible child."
+      },
+      {
+        "key": "ArrowLeft",
+        "description": "Collapse the focused branch or move to its parent."
+      },
+      {
+        "key": "Enter / Space",
+        "description": "Select a focused row in a selectable tree."
+      }
+    ]
   }
 }

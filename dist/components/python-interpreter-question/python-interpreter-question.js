@@ -1,0 +1,2 @@
+import{TpPython as e}from"../python/python.js";import{TpPythonPlayground as t}from"../python-playground/python-playground.js";import{TpInterpreterQuestion as n}from"../interpreter-question/interpreter-question.js";var r=class extends n{language=`python`;createInterpreter(){return new e}createTestRunner(){return new t}};customElements.get(`tp-python-interpreter-question`)||customElements.define(`tp-python-interpreter-question`,r);export{r as TpPythonInterpreterQuestion};
+//# sourceMappingURL=python-interpreter-question.js.map

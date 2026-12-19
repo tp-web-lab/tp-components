@@ -1,0 +1,16 @@
+{
+  "name": "tp-markdown-blog — Basic usage",
+  "entry": "/main.py",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.py",
+      "language": "python",
+      "content": "from js import document\n\nmarkup = '''<tp-markdown-blog page-size=\"2\">\n  <script type=\"tp/markdown\">\n    ## A small garden\n\n    Id\n    : garden\n\n    Date\n    : 2026-06-03\n\n    Summary\n    : Three ideas for a greener balcony.\n\n    Categories\n    : Life\n\n    Tags\n    : plants, outdoors\n\n    Start with herbs, choose a sunny spot, and water regularly.\n\n    ## Learning together\n\n    Id\n    : learning\n\n    Date\n    : 2026-06-02\n\n    Summary\n    : Notes from our first workshop.\n\n    Categories\n    : Learning\n\n    Tags\n    : community, ideas\n\n    A short shared exercise makes a good starting point for discussion.\n\n    ## Welcome\n\n    Id\n    : welcome\n\n    Date\n    : 2026-06-01\n\n    Summary\n    : What you will find in this blog.\n\n    Categories\n    : Life\n\n    Tags\n    : community\n\n    We share practical ideas and small discoveries. Come back for the next article.\n  </script>\n</tp-markdown-blog>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+    }
+  ]
+}

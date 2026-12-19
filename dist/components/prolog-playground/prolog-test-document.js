@@ -1,58 +1,18 @@
-import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t as i}from"../../chunks/playground-build-utils.js";import{PROLOG_DOM_MODULE_SOURCE as a,flattenLocalPrologModules as o,getLocalPrologModuleNames as s,usesPrologDomModule as c}from"./prolog-source.js";var l=`https://esm.sh/scryer`;function u(e,r){return typeof e.test==`string`&&e.test!==``?n(e,e.test):t(e,{entry:r,priorityPaths:[`/test.pl`,`/program.test.pl`],extensions:[`.test.pl`,`.tests.pl`,`.spec.pl`],fallbackToFirstFile:!1,ignoreProjectEntry:!0})}async function d(d,f={}){let p=u(d,f.defaultTest);if(p===void 0)throw Error(`No Prolog test file found.`);let m=t(d,{entry:d.entry,priorityPaths:[`/program.pl`,`/main.pl`],extensions:[`.pl`],fallbackToFirstFile:!1});if(m===void 0)throw Error(`No Prolog entry file found.`);let h=n(d,`/index.html`),g=d.files.filter(e=>e.path.endsWith(`.pl`)&&e.path!==p.path&&e.path!==d.query),_=[...g.filter(e=>e.path!==m.path),m],v=s(g),y=g.some(e=>c(e.content)),b=JSON.stringify([...y?[{path:`/library/dom.pl`,content:a}]:[],..._.map(e=>({path:e.path,content:o(e.content,v)}))]),x=JSON.stringify(p.content);return{html:`
+import{createCommonRuntimeScript as e,createConsoleBridgeScript as t,findProjectFile as n,resolveEntryFile as r}from"../playground/playground-build-utils.js";import{createTestReporter as i,testResultsHead as a}from"../playground/test-results.js";import{createSwiplRuntimeScript as o,serializePrologData as s}from"./prolog-runtime.js";function c(e,t){return typeof e.test==`string`&&e.test!==``?n(e,e.test):r(e,{entry:t,priorityPaths:[`/test.pl`,`/program.test.pl`],extensions:[`.test.pl`,`.tests.pl`,`.spec.pl`],fallbackToFirstFile:!1,ignoreProjectEntry:!0})}async function l(l,u={}){let d=c(l,u.defaultTest);if(d===void 0)throw Error(`No Prolog test file found.`);let f=r(l,{entry:l.entry,priorityPaths:[`/program.pl`,`/main.pl`],extensions:[`.pl`],fallbackToFirstFile:!1});if(f===void 0)throw Error(`No Prolog entry file found.`);let p=n(l,`/index.html`),m=s([...l.files.filter(e=>e.path.endsWith(`.pl`)&&e.path!==d.path&&e.path!==l.query).filter(e=>e.path!==f.path),f].map(({path:e,content:t})=>({path:e,content:t}))),h=s(d.content),g=p?.content??`<main id="prolog-test-output"></main>`;return{html:`
 <!doctype html>
 <html>
 <head>
-  <style>
-    body {
-      box-sizing: border-box;
-      font-family: system-ui, sans-serif;
-      margin: 0;
-      padding: 1rem;
-    }
-
-    pre[data-tp-prolog-test-output] {
-      background: #111827;
-      border-radius: 0.375rem;
-      color: #f9fafb;
-      margin-block: 0;
-      overflow: auto;
-      padding: 0.75rem;
-      white-space: pre-wrap;
-    }
-  </style>
+  ${a()}
 </head>
 <body>
-  ${h?.content??`<main id="prolog-test-output"></main>`}
-  ${i()}
-  ${r()}
+  ${g}
+  ${e()}
+  ${t()}
   <script type="module">
-    const sources = ${b};
-    const testSource = ${x};
-    const scryerModuleUrl = ${JSON.stringify(l)};
-    const scryerInitWarning =
-      'using deprecated parameters for the initialization function; pass a single object instead';
-
-    async function loadScryer() {
-      const originalWarn = console.warn;
-
-      console.warn = (...args) => {
-        if (args.some((arg) => String(arg).includes(scryerInitWarning))) {
-          return;
-        }
-
-        originalWarn.apply(console, args);
-      };
-
-      try {
-        const scryer = await import(scryerModuleUrl);
-        await scryer.init();
-        ${e(`scryer`,`Scryer Prolog`)}
-        return scryer;
-      } finally {
-        console.warn = originalWarn;
-      }
-    }
-
+    const sources = ${m};
+    const testSource = ${h};
+    const testPath = ${s(d.path)};
+    ${o()}
 
     function ensureOutput() {
       let output = document.querySelector('[data-tp-prolog-test-output]');
@@ -67,68 +27,6 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
       output.setAttribute('data-tp-prolog-test-output', '');
       target.append(output);
       return output;
-    }
-
-    function stringifyTerm(value) {
-      if (value === null || value === undefined) {
-        return String(value);
-      }
-
-      if (typeof value === 'string') {
-        return value;
-      }
-
-      if (typeof value === 'number' || typeof value === 'boolean') {
-        return String(value);
-      }
-
-      if (typeof value.toString === 'function') {
-        return value.toString();
-      }
-
-      try {
-        return JSON.stringify(value);
-      } catch {
-        return String(value);
-      }
-    }
-
-    function formatBindings(bindings) {
-      if (bindings === null || bindings === undefined) {
-        return 'true';
-      }
-
-      const entries =
-        bindings instanceof Map
-          ? Array.from(bindings.entries())
-          : Object.entries(bindings);
-      const visibleEntries = entries.filter(
-        ([name]) => name !== 'TpPlaygroundResult',
-      );
-
-      if (visibleEntries.length === 0) {
-        return 'true';
-      }
-
-      return visibleEntries
-        .map(([name, value]) => name + ' = ' + stringifyTerm(value))
-        .join(', ');
-    }
-
-    function formatPrologError(error) {
-      if (error === null || error === undefined) {
-        return 'Unknown Prolog error';
-      }
-
-      if (typeof error.toProlog === 'function') {
-        return error.toProlog();
-      }
-
-      if (typeof error.toString === 'function') {
-        return error.toString();
-      }
-
-      return String(error);
     }
 
     function stripComments(source) {
@@ -298,25 +196,55 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
       return tests;
     }
 
-    function normalizeGoal(goal) {
-      const normalized = goal.trim().replace(/\\.\\s*$/, '');
-      return '(' + normalized + '), TpPlaygroundResult = true.';
-    }
-
+    const reporter = (${i.toString()})(document.body, 'PlUnit');
     async function main() {
       const output = ensureOutput();
-      output.textContent = 'Loading Scryer Prolog...';
+      reporter.attachLog(output);
+      output.textContent = 'Loading SWI-Prolog WASM...';
 
-      const { Prolog } = await loadScryer();
-      const prolog = new Prolog();
-
+      const transcript = [];
+      const { prolog, FS } = await loadSwipl([], text => { transcript.push(text); }, false);
+      await prolog.load_string(":- dynamic tp_test_load_error/1. :- multifile user:message_hook/3. user:message_hook(T,error,_) :- assertz(tp_test_load_error(T)), fail.", '/tp-test-errors.pl');
       for (const source of sources) {
-        prolog.consultText(source.content);
+        const path = source.path.startsWith('/') ? source.path : '/' + source.path;
+        const directory = path.slice(0, path.lastIndexOf('/'));
+        if (directory) FS.mkdirTree(directory);
+        FS.writeFile(path, source.content);
+      }
+      for (const source of sources) await prolog.forEach('load_files(File, [if(not_loaded)])', {File:source.path});
+      async function checkLoading() {
+        const errors = await prolog.forEach('tp_test_load_error(T), term_string(T,Error)');
+        if (errors.length) throw new Error(errors.map(row=>row.Error).join('\\n'));
+      }
+      await checkLoading();
+      if (/:-\\s*begin_tests\\s*\\(/.test(stripComments(testSource))) {
+        await prolog.load_string(testSource, testPath);
+        await checkLoading();
+        await prolog.forEach('use_module(library(plunit))');
+        const results = await prolog.forEach('run_tests(all, [cleanup(false)])');
+        // The pinned SWI distribution stores completed PlUnit cases here.
+        // Read outcomes after run_tests so fixtures, forall and options stay native.
+        const rows = await prolog.forEach("(plunit:passed(U,N,_,_,_), Status=passed, D=''; plunit:failed(U,N,_,Reason,_), Status=failed, term_string(Reason,D); plunit:blocked(U,N,_,Reason), Status=skipped, term_string(Reason,D)), term_string(U,Suite), term_string(N,Name)");
+        for (const row of rows) {
+          reporter.add({suite:row.Suite,name:row.Name,status:row.Status,details:row.D});
+          const label = (row.Status === 'passed' ? '✓ ' : row.Status === 'failed' ? '✗ ' : '– ') + row.Suite + '.' + row.Name + ' [' + row.Status + ']';
+          const line = (label + (row.D ? ' — ' + row.D : '')).replace(/\\s+/g, ' ');
+          (row.Status === 'failed' ? console.error : console.info)(line);
+        }
+        if (!results.length && !rows.some(row=>row.Status==='failed')) reporter.error(transcript.join('') || 'PlUnit failed');
+        reporter.finish();
+        const ok = results.length > 0 && !reporter.results.some(row=>row.status==='failed');
+        transcript.push(ok ? 'PlUnit: passed' : 'PlUnit: failed');
+        output.textContent = transcript.join('');
+        output.dataset.testResult = ok ? 'passed' : 'failed';
+        window.tpPlaygroundReportHeight?.();
+        return;
       }
 
       const tests = parseTestDirectives(testSource);
 
       if (tests.length === 0) {
+        reporter.finish();
         output.textContent = 'No Prolog test directive found.';
         return;
       }
@@ -324,7 +252,6 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
       const lines = [];
       let passed = 0;
 
-      console.group('Prolog tests');
 
       for (const test of tests) {
         let answers = [];
@@ -332,10 +259,10 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
         let errorMessage = '';
 
         try {
-          answers = Array.from(prolog.query(normalizeGoal(test.goal)));
-          actual = answers.map((answer) => formatBindings(answer.bindings));
+          answers = await prolog.forEach('tp_runtime:run(Source, Text)', {Source:test.goal});
+          actual = answers.map(answer => answer.Text);
         } catch (error) {
-          errorMessage = formatPrologError(error);
+          errorMessage = prologErrorMessage(error);
         }
 
         const ok =
@@ -344,10 +271,11 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
             ? answers.length > 0
             : test.expected.every((expected) => actual.includes(expected)));
 
+        reporter.add({suite:'Legacy directives',name:test.name,status:ok?'passed':'failed',details:ok?'':('Expected: '+(test.expected.join('; ')||'success')+'; actual: '+(errorMessage||actual.join('; ')||'false'))});
         if (ok) {
           passed += 1;
           lines.push('✓ ' + test.name);
-          console.info('✓ ' + test.name);
+          console.info(('✓ ' + test.name + ' [passed]').replace(/\\s+/g, ' '));
         } else {
           lines.push('✗ ' + test.name);
           lines.push('  goal: ' + test.goal);
@@ -355,16 +283,12 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
           lines.push(
             '  actual: ' + (errorMessage || actual.join('; ') || 'false'),
           );
-          console.error('✗ ' + test.name, {
-            goal: test.goal,
-            expected: test.expected.length === 0 ? ['success'] : test.expected,
-            actual: errorMessage || actual,
-          });
+          console.error(('✗ ' + test.name + ' [failed] — expected: ' + (test.expected.join('; ') || 'success') + '; actual: ' + (errorMessage || actual.join('; ') || 'false')).replace(/\\s+/g, ' '));
         }
       }
 
-      console.groupEnd();
 
+      reporter.finish();
       lines.push('');
       lines.push('Tests: ' + passed + '/' + tests.length + ' passed');
       output.textContent = lines.join('\\n');
@@ -373,6 +297,7 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
 
     main().catch((error) => {
       const output = ensureOutput();
+      reporter.error(error);
       output.textContent = error?.message ?? String(error);
       console.error(error);
       window.tpPlaygroundReportHeight?.();
@@ -380,5 +305,5 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
   <\/script>
 </body>
 </html>
-`}}export{d as buildPrologTestDocument};
+`}}export{l as buildPrologTestDocument};
 //# sourceMappingURL=prolog-test-document.js.map

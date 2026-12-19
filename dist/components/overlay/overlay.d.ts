@@ -1,9 +1,12 @@
 /**
+ * @module components/overlay
+ */
+/**
  * Base commune pour les composants d’overlay comme `<tp-modal>`, superpositions
  * `<tp-drawer>` et `<tp-popover>`.
  */
-import { TpBase } from "../base/base.js";
-export declare abstract class TpOverlayElement extends TpBase {
+import { TpRenderable } from "../base/base.js";
+export declare abstract class TpOverlayElement extends TpRenderable {
     private backdropEl;
     private instanceId;
     private lastOpenState;
@@ -52,13 +55,14 @@ export declare abstract class TpOverlayElement extends TpBase {
     protected connectedCallback(): void;
     disconnectedCallback(): void;
     /**
-     * Ouvre l’overlay.
+     * Opens the overlay and synchronizes its backdrop.
      */
     show(): void;
     /**
-     * Ferme l’overlay.
+     * Closes the overlay and removes its backdrop.
      */
     hide(): void;
+    /** Switches between the open and closed overlay states. */
     toggle(): void;
     /**
      * Retourne le parent dans lequel le backdrop doit être inséré.
@@ -87,6 +91,7 @@ export declare abstract class TpOverlayElement extends TpBase {
      * Met à jour toute la logique commune de l’overlay.
      */
     protected updateOverlayState(): void;
+    protected render(): void;
     private setupTopLayer;
     private syncTopLayer;
     private hideFromTopLayer;

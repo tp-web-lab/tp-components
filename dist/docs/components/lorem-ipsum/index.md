@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="lorem-ipsum" library="components" size="1.25em"></tp-icon> Lorem ipsum
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-lorem-ipsum>` element generates placeholder sentences, titles, paragraphs or lists.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-lorem-ipsum length="1" words-per-sentence="8" sentences-per-paragraph="2" seed="42"></tp-lorem-ipsum>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,51 @@ The custom `<tp-lorem-ipsum>` element generates placeholder sentences, titles, p
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::: tp-tabs
+no content
+: ```html
+  <tp-lorem-ipsum></tp-lorem-ipsum>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/lorem-ipsum/lorem-ipsum.js";
+
+  const component = document.createElement("tp-lorem-ipsum");
+  document.body.append(component);
+  ```
+:::
+
+### Initial configuration
+
+- To choose the number of paragraphs or list entries, set `length` to a count or inclusive range.
+- To generate the same text on each run, set `seed` to an integer seed.
+- To choose the number of sentences per paragraph, set `sentences-per-paragraph` to a count or inclusive range.
+- To choose the structure of the generated text, set `type` to the output type.
+- To choose the number of words per sentence, set `words-per-sentence` to a count or inclusive range.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -44,11 +75,56 @@ Counts accept a fixed integer or an inclusive range such as `2-4`; reversed boun
 
 The dictionary and generation functions are copied from the `lorem-ipsum` extension of `@tp/tp-markdown`. The component does not invoke a Markdown parser: it generates the native HTML directly and reuses the library's paragraph and list styles. Tests compare seeded results with the extension for all six output types. Placeholder text is pseudo-Latin regardless of `lang`; replace it with meaningful content before publishing. Child content is replaced by the generated output.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 Set `type`, `length`, `wordsPerSentence`, `sentencesPerParagraph` or `seed` to update the content. Consecutive attribute changes are grouped into one render. Call `regenerate()` for an immediate refresh; with a fixed seed, the same output is reproduced.
 
-### Importing
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-lorem-ipsum`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -69,7 +145,7 @@ import
   import "/path/to/components/lorem-ipsum/lorem-ipsum.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/lorem-ipsum/lorem-ipsum.js";
   ```
@@ -78,30 +154,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read a generated paragraph with two eight-word sentences. The fixed seed makes the output repeatable in all four markup languages.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/lorem-ipsum/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

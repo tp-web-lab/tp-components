@@ -1,7 +1,7 @@
 {
   "tagname": "tp-timeline",
   "classname": "TpTimeline",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Arranges chronological events on a vertical or horizontal timeline.",
   "examples": [
     {
@@ -11,22 +11,110 @@
   ],
   "attributes": [
     {
+      "name": "interactive",
+      "description": "Displays definition-list entries one at a time with a date navigator.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "orientation",
-      "description": "Timeline orientation (`vertical` or `horizontal`).",
+      "description": "Explicit axis. The player defaults to vertical when the viewport or component is 768 px wide or narrower.",
       "reflected": true,
       "static": false,
       "inherited": false,
       "type": "string",
-      "default": "\"vertical\""
+      "default": "\"horizontal\""
+    },
+    {
+      "name": "src",
+      "description": "URL of TimelineJS JSON or CSV data, or HTML, AsciiDoc, LaTeX, Markdown or reStructuredText timeline entries.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Inline TimelineJS JSON or CSV data.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "nextEvent(): void",
+      "inherited": false,
+      "description": "Selects the following slide when available."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "previousEvent(): void",
+      "inherited": false,
+      "description": "Selects the preceding slide when available."
+    },
+    {
+      "name": "scrollPage(direction: 1 | -1): void",
+      "inherited": false,
+      "description": "Scrolls the horizontal timeline by one keyboard step."
+    },
+    {
+      "name": "selectEvent(index: number): void",
+      "inherited": false,
+      "description": "Selects a data slide by its chronological index."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-timeline-offset",
+      "default": "-.65rem",
+      "description": "Initial horizontal displacement of incoming content when navigating between events."
+    },
+    {
+      "name": "--tp-timeline-position",
+      "default": "unset",
+      "description": "Position of the active event marker along the timeline axis."
+    },
+    {
+      "name": "--tp-timeline-tick",
+      "default": "unset",
+      "description": "Position of an individual date tick along the horizontal or vertical axis."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
     },
     {
       "name": "tp-callout",
@@ -35,21 +123,44 @@
     {
       "name": "tp-icon",
       "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-slider",
+      "summary": "Arranges content in a horizontally or vertically scrollable strip."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "DOMPurify",
+      "url": "https://github.com/cure53/DOMPurify",
+      "summary": "HTML sanitization."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-timeline></tp-timeline>\n  ```\n\nvalue attribute\n: Set `value` to TimelineJS JSON or TL3 CSV to activate the data player.\n\ninternal HTML\n: Place a description list (`<dl>`) directly inside `<tp-timeline>`.\n\n  ```html\n  <tp-timeline>\n    <dl>\n      <dt>Time</dt><dd>09:00</dd>\n      <dt>Icon</dt><dd><tp-icon name=\"home\"></tp-icon></dd>\n      <dt>Title</dt><dd>Welcome</dd>\n      <dt>Content</dt><dd>Meet the team and explore the project.</dd>\n    </dl>\n    <dl>\n      <dt>Time</dt><dd>10:00</dd>\n      <dt>Title</dt><dd>Workshop</dd>\n      <dt>Content</dt><dd>Build your first component together.</dd>\n    </dl>\n    <dl>\n      <dt>Time</dt><dd>12:00</dd>\n      <dt>Title</dt><dd>Closing session</dd>\n    </dl>\n  </tp-timeline>\n  ```\n\ninternal script\n: Use a script of type `tp/timeline` for data. For a static timeline, place the description list directly inside the **`<tp-timeline>`** element.\n\n  ```html\n  <tp-timeline>\n    <dl>\n      <dt>Time</dt><dd>09:00</dd>\n      <dt>Icon</dt><dd><tp-icon name=\"home\"></tp-icon></dd>\n      <dt>Title</dt><dd>Welcome</dd>\n      <dt>Content</dt><dd>Meet the team and explore the project.</dd>\n    </dl>\n    <dl>\n      <dt>Time</dt><dd>10:00</dd>\n      <dt>Title</dt><dd>Workshop</dd>\n      <dt>Content</dt><dd>Build your first component together.</dd>\n    </dl>\n    <dl>\n      <dt>Time</dt><dd>12:00</dd>\n      <dt>Title</dt><dd>Closing session</dd>\n    </dl>\n  </tp-timeline>\n  ```\n\nexternal file\n: Set `src` to a TimelineJS JSON or TL3 CSV file, or to a timeline written in HTML (.html), AsciiDoc (.adoc), LaTeX (.tex), Markdown (.md) or reStructuredText (.rst). In markup files, provide definition lists with **Time** and **Title** for each event, and optional **Icon** and **Content** fields. The player retains their authored order. Relative image URLs resolve against the source file.\n\nJavascript API\n: ```js\n  import \"/components/timeline/timeline.js\";\n  import \"/components/icon/icon.js\";\n\n  const component = document.createElement(\"tp-timeline\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"Time\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.textContent = \"09:00\";\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"Icon\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  const icon = document.createElement(\"tp-icon\");\n  icon.setAttribute(\"name\", \"home\");\n  dd2.append(icon);\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"Title\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  dd3.textContent = \"Welcome\";\n  dl.append(dd3);\n  const dt4 = document.createElement(\"dt\");\n  dt4.textContent = \"Content\";\n  dl.append(dt4);\n  const dd4 = document.createElement(\"dd\");\n  dd4.textContent = \"Meet the team and explore the project.\";\n  dl.append(dd4);\n  component.append(dl);\n  const dl2 = document.createElement(\"dl\");\n  const dt5 = document.createElement(\"dt\");\n  dt5.textContent = \"Time\";\n  dl2.append(dt5);\n  const dd5 = document.createElement(\"dd\");\n  dd5.textContent = \"10:00\";\n  dl2.append(dd5);\n  const dt6 = document.createElement(\"dt\");\n  dt6.textContent = \"Title\";\n  dl2.append(dt6);\n  const dd6 = document.createElement(\"dd\");\n  dd6.textContent = \"Workshop\";\n  dl2.append(dd6);\n  const dt7 = document.createElement(\"dt\");\n  dt7.textContent = \"Content\";\n  dl2.append(dt7);\n  const dd7 = document.createElement(\"dd\");\n  dd7.textContent = \"Build your first component together.\";\n  dl2.append(dd7);\n  component.append(dl2);\n  const dl3 = document.createElement(\"dl\");\n  const dt8 = document.createElement(\"dt\");\n  dt8.textContent = \"Time\";\n  dl3.append(dt8);\n  const dd8 = document.createElement(\"dd\");\n  dd8.textContent = \"12:00\";\n  dl3.append(dd8);\n  const dt9 = document.createElement(\"dt\");\n  dt9.textContent = \"Title\";\n  dl3.append(dt9);\n  const dd9 = document.createElement(\"dd\");\n  dd9.textContent = \"Closing session\";\n  dl3.append(dd9);\n  component.append(dl3);\n  document.body.append(component);\n  ```\n:::::\n\n#### Interactive chronology\n\n<tp-timeline interactive>\n  <dl>\n    <dt>Time</dt><dd><time datetime=\"1665\">1665</time></dd>\n    <dt>Title</dt><dd>Grimaldi</dd>\n    <dt>Content</dt><dd><p>Diffraction of light.</p></dd>\n  </dl>\n  <dl>\n    <dt>Time</dt><dd><time datetime=\"1704\">1704</time></dd>\n    <dt>Title</dt><dd>Newton</dd>\n    <dt>Content</dt><dd><p>Publication of <em>Opticks</em>.</p></dd>\n  </dl>\n</tp-timeline>\n\nAdd `interactive` to browse the same events one at a time. Entries retain their authored order and HTML in both views. In the interactive view, the optional Icon appears immediately before the title text. To place the title inside a custom layout, put `<slot name=\"title\"></slot>` in the Content field where the Title should appear. The date strip accepts any Time label. Recognizable chronological values in ascending order produce a proportional axis. Other labels use evenly spaced markers. An optional HTML time element can supply a machine-readable value independently of the visible label. Click the axis or drag its circular cursor to select the nearest event. Navigate with `selectEvent(index)`, `previousEvent()` and `nextEvent()`, and read `selectedIndex` for the current position. Indices start at zero.",
   "userHelp": {
     "displayName": "Timeline",
     "introduction": "The custom `<tp-timeline>` element arranges chronological events on a vertical or horizontal timeline.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Events | Read events in order. Vertical layouts place time beside the title; horizontal layouts place time above it. |\n| Horizontal scrolling | Scroll to reach events outside the visible area. |\n| Links and controls | Use embedded event controls normally. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Focuses the horizontal event list and any interactive event content. |\n| <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Scrolls the focused horizontal event list left or right. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Previous / Next | Select the adjacent dated event. |\n| Axis or circular cursor | Click the axis or drag the cursor to select the nearest event. |\n| Date | Display the corresponding event and highlight its marker. |\n| Events | Read events in order. Vertical layouts place time beside the title; horizontal layouts place time above it. |\n| Horizontal scrolling | Scroll to reach events outside the visible area. |\n| Links and controls | Use embedded event controls normally. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Arrow keys on the cursor or a date | Select the adjacent event along the axis (Left / Right horizontally, Up / Down vertically). |\n| <kbd>Home</kbd> / <kbd>End</kbd> on the cursor or a date | Select the first or last event. |\n| <kbd>Tab</kbd> | Focuses the horizontal event list and any interactive event content. |\n| <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Scrolls the focused horizontal event list left or right. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": [
+      {
+        "key": "ArrowUp / ArrowDown",
+        "description": "Selects the previous or next date in a vertical player."
+      },
+      {
+        "key": "Home / End",
+        "description": "Selects the first or last event on the date strip or the focused axis."
+      },
       {
         "key": "Tab",
         "description": "Focuses the horizontal event list and any interactive event content."
       },
       {
         "key": "ArrowLeft / ArrowRight",
-        "description": "Scrolls the focused horizontal event list left or right."
+        "description": "Selects an adjacent event on the horizontal player axis or scrolls the focused static horizontal list."
       }
     ]
   }

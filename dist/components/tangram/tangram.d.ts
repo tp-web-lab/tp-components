@@ -1,49 +1,5 @@
 /** @module components/tangram */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-button-group
- * @summary Button group component for organizing multiple buttons.
- */
-/**
- * @tp-dependency tp-chronometer
- * @summary Chronometer component with play, pause and stop controls.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../button-group/button-group.js";
 import "../dropdown/dropdown.js";
@@ -54,6 +10,8 @@ export type { Placement as TangramPlacement } from "./geometry.js";
  *
  * @summary Provides a seven-piece puzzle for assembling a target silhouette.
  * @tagname tp-tangram
+ * @cssprop [--tp-tangram-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-tangram-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} src = "" - Text or JSON file containing the seven solution placements.
  * @attr {boolean} exact-orientation = false - Starts every piece in its solution orientation, including reflection; changing it restarts the puzzle.
  *
@@ -63,15 +21,16 @@ export type { Placement as TangramPlacement } from "./geometry.js";
  * @keyboard Escape Cancel a drag and close the selected piece controls.
  * @keyboard F Flip the selected parallelogram.
  * @keyboard Ctrl+Z / Ctrl+Shift+Z Undo / redo (Command also supported).
- * @example
- * <tp-tangram></tp-tangram>
  *  @event tp-tangram-change Emitted after an accepted piece edit; placements contains each piece ID, x/y position, angle and flip state, and solved reports whether the target is matched.
  * @eventdetail tp-tangram-change { placements: Placement[]; solved: boolean }
  * @accessibility Names the puzzle board and exposes playing pieces as labelled focusable SVG buttons; keyboard commands support moving, rotating, flipping, undoing and redoing placements.
  * @accessibility Groups and labels toolbar and selected-piece controls, announces game status politely, and removes playing pieces from keyboard navigation during solution preview.
  * @accessibilityresponsibility Provide a text description of the target and a suitable alternative activity when spatial visual manipulation is not usable; piece colors alone must not carry essential instructions.
+ * @example
+ * <tp-tangram></tp-tangram>
  */
-export declare class TpTangram extends TpBase {
+export declare class TpTangram extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private source;
     private target;
     private state;
@@ -138,9 +97,13 @@ export declare class TpTangram extends TpBase {
     private dismissSelectionTools;
     private positionSelectionTools;
     private iconButton;
-    private render;
+    protected render(): void;
     private points;
     private handleClick;
+    /** Cancels a drag and dismisses the selected piece controls. */
+    cancelInteraction(): void;
+    /** Moves a piece by the given horizontal and vertical offsets in board units. */
+    movePieceBy(id: string, dx: number, dy: number): void;
     private key;
     private position;
     private down;
@@ -148,6 +111,16 @@ export declare class TpTangram extends TpBase {
     private move;
     private up;
     private cancel;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
+    /** Rotates the selected piece counterclockwise by 45 degrees. */
+    rotateLeft(id?: string): void;
+    /** Rotates the selected piece clockwise by 45 degrees. */
+    rotateRight(id?: string): void;
+    /** Flips the selected parallelogram. Other pieces are unchanged. */
+    flipSelected(id?: string): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

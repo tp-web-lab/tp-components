@@ -1,0 +1,2 @@
+var e={balance:`Digit quota reached`,pair:`Adjacent pair`,gap:`Gap between equal digits`,search:`Prolog search`};function t([t,n,r,i]){return`${e[t]}. Place ${i} at row ${n}, column ${r}.`}export{t as describeBinaryMove};
+//# sourceMappingURL=binary-playback.js.map

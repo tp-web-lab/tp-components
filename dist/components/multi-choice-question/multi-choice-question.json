@@ -67,13 +67,104 @@
   ],
   "methods": [
     {
+      "name": "continueAfterTimeout(): void",
+      "inherited": true,
+      "description": "Reopens the question after its timer expires."
+    },
+    {
+      "name": "explainSolution(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the AI explanation for an unlocked solution when AI assistance is available."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openSolutionPanel(): void",
+      "inherited": true,
+      "description": "Opens the Solution panel."
+    },
+    {
       "name": "randomize(): void",
       "inherited": false,
       "description": "Randomizes the order of answer items."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Resets the response and clears the submitted feedback."
+    },
+    {
+      "name": "setExerciseTiming(exercise: HTMLElement, pending: boolean): void",
+      "inherited": true,
+      "description": "Sets an enclosing exercise's solution gate without displaying a local timer."
+    },
+    {
+      "name": "start(): void",
+      "inherited": true,
+      "description": "Starts the timed question when its Start action is available."
+    },
+    {
+      "name": "submit(): Promise<void>",
+      "inherited": true,
+      "description": "Validates and submits the current response, respecting the same guards as Submit."
+    },
+    {
+      "name": "toggleInput(): void",
+      "inherited": true,
+      "description": "Shows or hides the answer form, keeping at least one panel visible."
+    },
+    {
+      "name": "toggleOutput(): void",
+      "inherited": true,
+      "description": "Shows or hides feedback, keeping at least one panel visible."
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-details-radius",
+      "default": "0.5rem",
+      "description": "Corner radius of the details panel."
+    },
+    {
+      "name": "--tp-question-panel-gap",
+      "default": "1rem",
+      "description": "Space between question panels."
+    },
+    {
+      "name": "--tp-question-panel-threshold",
+      "default": "48rem",
+      "description": "Width below which question panels stack."
+    },
+    {
+      "name": "--tp-question-title-icon-size",
+      "default": "1.25em",
+      "description": "Size of the question title icon."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-checkbox-list",
@@ -95,10 +186,11 @@
       "summary": "Runtime schema validation."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-multi-choice-question></tp-multi-choice-question>\n  ```\n\nvalue attribute\n: Set `value` to a comma-separated list of 1-based option indexes to preselect answers.\n\ninternal HTML\n: Place a description list (`<dl>`) directly inside `<tp-multi-choice-question>`.\n\n  ```html\n  <tp-multi-choice-question answer=\"1,3,5\" random=\"\">\n    <dl>\n      <dt>Title</dt><dd>Web languages</dd>\n      <dt>Prompt</dt><dd>Select the styling languages, including CSS preprocessors.</dd>\n      <dt>Form</dt><dd><ul><li>CSS</li><li>HTML</li><li>Sass</li><li>JavaScript</li><li>Less</li></ul></dd>\n      <dt>Feedback</dt><dd><ul><li>Correct. CSS describes presentation.</li><li>HTML structures content.</li><li>Correct. Sass is a CSS preprocessor.</li><li>JavaScript is a programming language.</li><li>Correct. Less is a CSS preprocessor.</li></ul></dd>\n      <dt>Solution</dt><dd>CSS, Sass and Less are used to define styles.</dd>\n    </dl>\n  </tp-multi-choice-question>\n  ```\n\ninternal script\n: Use a child script of type `tp/multi-choice-question` or `tp/tp-multi-choice-question` containing a JSON question definition.\n\nexternal file\n: ```html\n  <tp-multi-choice-question src=\"/docs/components/multi-choice-question/examples/attributes-src-file1.json\"></tp-multi-choice-question>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/multi-choice-question/multi-choice-question.js\";\n\n  const component = document.createElement(\"tp-multi-choice-question\");\n  component.setAttribute(\"answer\", \"1,3,5\");\n  component.setAttribute(\"random\", \"\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"Title\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.textContent = \"Web languages\";\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"Prompt\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  dd2.textContent = \"Select the styling languages, including CSS preprocessors.\";\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"Form\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  li.textContent = \"CSS\";\n  ul.append(li);\n  const li2 = document.createElement(\"li\");\n  li2.textContent = \"HTML\";\n  ul.append(li2);\n  const li3 = document.createElement(\"li\");\n  li3.textContent = \"Sass\";\n  ul.append(li3);\n  const li4 = document.createElement(\"li\");\n  li4.textContent = \"JavaScript\";\n  ul.append(li4);\n  const li5 = document.createElement(\"li\");\n  li5.textContent = \"Less\";\n  ul.append(li5);\n  dd3.append(ul);\n  dl.append(dd3);\n  const dt4 = document.createElement(\"dt\");\n  dt4.textContent = \"Feedback\";\n  dl.append(dt4);\n  const dd4 = document.createElement(\"dd\");\n  const ul2 = document.createElement(\"ul\");\n  const li6 = document.createElement(\"li\");\n  li6.textContent = \"Correct. CSS describes presentation.\";\n  ul2.append(li6);\n  const li7 = document.createElement(\"li\");\n  li7.textContent = \"HTML structures content.\";\n  ul2.append(li7);\n  const li8 = document.createElement(\"li\");\n  li8.textContent = \"Correct. Sass is a CSS preprocessor.\";\n  ul2.append(li8);\n  const li9 = document.createElement(\"li\");\n  li9.textContent = \"JavaScript is a programming language.\";\n  ul2.append(li9);\n  const li10 = document.createElement(\"li\");\n  li10.textContent = \"Correct. Less is a CSS preprocessor.\";\n  ul2.append(li10);\n  dd4.append(ul2);\n  dl.append(dd4);\n  const dt5 = document.createElement(\"dt\");\n  dt5.textContent = \"Solution\";\n  dl.append(dt5);\n  const dd5 = document.createElement(\"dd\");\n  dd5.textContent = \"CSS, Sass and Less are used to define styles.\";\n  dl.append(dd5);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Multi-choice question",
     "introduction": "The custom `<tp-multi-choice-question>` element presents and grades a question with multiple selectable answers.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Select every answer you consider correct, or leave all boxes unchecked if none applies, then submit. |\n| Using the component | Review Feedback to understand the result or open Solution for the explanation. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Space</kbd> | Select the focused answer; in a multiple-choice question, toggle its checkbox. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Submit | Submit the current selection, including no checked boxes. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Select every answer you consider correct, or leave all boxes unchecked if none applies, then submit. |\n| Using the component | Review Feedback to understand the result or open Solution for the explanation. |\n| :tp-icon:{name=\"input\" size=\"2em\"} Input button | Input button. |\n| :tp-icon:{name=\"output\" size=\"2em\"} Output button | Output button. |\n| :tp-icon:{name=\"refresh\" size=\"2em\"} Reset response | Reset response. |\n| :tp-icon:{name=\"play-arrow\" size=\"2em\"} Submit response | Submit response. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Space</kbd> | Select the focused answer; in a multiple-choice question, toggle its checkbox. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Submit | Submit the current selection, including no checked boxes. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

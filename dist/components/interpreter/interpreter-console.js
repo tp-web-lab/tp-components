@@ -1,0 +1,2 @@
+function e(e){let t=Object.create(console);for(let n of[`log`,`info`,`warn`,`error`,`debug`])t[n]=(...t)=>e(`${t.map(e=>{if(typeof e==`string`)return e;if(Object.prototype.toString.call(e)===`[object Error]`)return String(e);try{return JSON.stringify(e)??String(e)}catch{return String(e)}}).join(` `)}\n`);return t}export{e as interpreterConsole};
+//# sourceMappingURL=interpreter-console.js.map

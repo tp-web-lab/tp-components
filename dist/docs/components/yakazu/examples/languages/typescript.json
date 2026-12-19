@@ -1,0 +1,16 @@
+{
+  "name": "Display the Basic usage Yakazu",
+  "entry": "/main.ts",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"board\" style=\"min-block-size: 1em\">Loading Yakazu…</main>\n<script>\n  // Load the documentation site's TP components in this preview as well.\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ts",
+      "language": "typescript",
+      "content": "const board = document.createElement(\"tp-yakazu\");\nboard.insertAdjacentHTML(\"beforeend\", `<ol>\n  <li>25431#9#4!</li>\n  <li>1#1524673</li>\n  <li>#13!2#12#2</li>\n  <li>2#563274!1</li>\n  <li>12674385!#</li>\n  <li>34!21!5#1!2#</li>\n  <li>#1#412563</li>\n  <li>2!31#2!#312</li>\n  <li>1#21#2431</li>\n</ol>`);\ndocument.getElementById(\"board\")?.replaceChildren(board);\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Display the Basic usage Sudoku",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"board\" style=\"min-block-size: 1em\">Loading Sudoku…</main>\n<script>\n  // Load the documentation site's TP components in this preview as well.\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let ((board (document.createElement \"tp-sudoku\"))\n      (host (document.getElementById \"board\")))\n  (board.setAttribute \"puzzle\" \"36!518927!4!\n18472!36!59\n729!65!43!18\n93281!7546!\n5!4!1936827!\n876245!9!31\n2!1!7368!495!\n4!98!57!2163\n6534!9!1782\")\n  (host.replaceChildren board)\n  (values))\n"
+    }
+  ]
+}

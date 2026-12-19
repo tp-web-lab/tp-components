@@ -1,7 +1,7 @@
 {
   "tagname": "tp-post-it",
   "classname": "TpPostIt",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays a movable floating paper note that folds into a pushpin.",
   "examples": [
     {
@@ -63,9 +63,19 @@
       "description": "Attaches the pin using pixel offsets from the target's top-left corner."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "moveTo(x: number, y: number): void",
       "inherited": false,
       "description": "Places the note in viewport pixels and attaches its pin to the underlying element."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "resetPosition(): void",
@@ -93,6 +103,21 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-post-it-inline-offset",
+      "default": "0px",
+      "description": "Horizontal displacement of the open note from its inline pin to keep the paper within the viewport."
+    },
     {
       "name": "--tp-post-it-padding",
       "default": "0.75rem",
@@ -138,10 +163,11 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-post-it></tp-post-it>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-post-it>`** element.\n\n  ```html\n  <tp-post-it heading=\"Remember\">\n    <p>Keep examples <strong>simple and meaningful</strong>.</p>\n    <ul>\n      <li>Show a useful result.</li>\n      <li>Try the keyboard controls.</li>\n    </ul>\n  </tp-post-it>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/post-it/post-it.js\";\n\n  const component = document.createElement(\"tp-post-it\");\n  component.setAttribute(\"heading\", \"Remember\");\n  const p = document.createElement(\"p\");\n  p.append(\"Keep examples \");\n  const strong = document.createElement(\"strong\");\n  strong.textContent = \"simple and meaningful\";\n  p.append(strong);\n  p.append(\".\");\n  component.append(p);\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  li.textContent = \"Show a useful result.\";\n  ul.append(li);\n  const li2 = document.createElement(\"li\");\n  li2.textContent = \"Try the keyboard controls.\";\n  ul.append(li2);\n  component.append(ul);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Post-it",
     "introduction": "The custom `<tp-post-it>` element displays a movable floating paper note that folds into a pushpin.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Read the note and use any links or components inside it normally. |\n| Dragging the folded pin | Move the folded note without opening it; movements under 4 pixels remain clicks. |\n| Header | Drag anywhere on the header except its buttons, using a mouse, pen or touch. Pin and Reset keep their normal actions. In lite mode, drag the pin instead. |\n| Note surface | Read, select text or use controls without moving the note accidentally. The note does not block interaction with the rest of the page. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the pin, reset, header and interactive content in the expanded note. In lite mode, only the pin remains in keyboard navigation. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused reset or pin button. Reset restores the initial document position; the pin folds or expands the note. |\n| <kbd>←</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>/<kbd>↓</kbd> on the header, or on the pin in lite mode | Move the note by 10 pixels. Hold <kbd>Shift</kbd> for 1-pixel steps. |\n| <kbd>Escape</kbd> during a drag | Cancel the movement and restore the starting position. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Reading | Read the note and use any links or components inside it normally. |\n| Dragging the folded pin | Move the folded note without opening it; movements under 4 pixels remain clicks. |\n| Header | Drag anywhere on the header except its buttons, using a mouse, pen or touch. Pin and Reset keep their normal actions. In lite mode, drag the pin instead. |\n| Note surface | Read, select text or use controls without moving the note accidentally. The note does not block interaction with the rest of the page. |\n| :tp-icon:{name=\"pin\" library=\"components\" size=\"2em\"} Toggle postit | Pushpin folds or opens the postit. |\n| :tp-icon:{name=\"refresh\" size=\"2em\"} Reset position | Restore the initial attachment without changing content or folded state. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the pin, reset, header and interactive content in the expanded note. In lite mode, only the pin remains in keyboard navigation. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused reset or pin button. Reset restores the initial document position; the pin folds or expands the note. |\n| <kbd>←</kbd>/<kbd>↑</kbd>/<kbd>→</kbd>/<kbd>↓</kbd> on the header, or on the pin in lite mode | Move the note by 10 pixels. Hold <kbd>Shift</kbd> for 1-pixel steps. |\n| <kbd>Escape</kbd> during a drag | Cancel the movement and restore the starting position. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

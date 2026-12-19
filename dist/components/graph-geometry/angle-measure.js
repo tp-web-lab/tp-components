@@ -1,0 +1,2 @@
+function e(e,t){let n=Math.atan2(e.x*t.y-e.y*t.x,e.x*t.x+e.y*t.y),r=Math.abs(n)*180/Math.PI;return{start:Math.atan2(e.y,e.x),sweep:n,degrees:r,right:Math.abs(r-90)<1e-7}}function t(e,t,n,r,i){let a=e.x+i*Math.cos(t),o=e.y+i*Math.sin(t),s=e.x+i*Math.cos(t+n),c=e.y+i*Math.sin(t+n);return r?`M ${a} ${o} L ${a+s-e.x} ${o+c-e.y} L ${s} ${c}`:`M ${a} ${o} A ${i} ${i} 0 0 ${+(n>0)} ${s} ${c}`}export{t as angleMarkPath,e as measureAngleArms};
+//# sourceMappingURL=angle-measure.js.map

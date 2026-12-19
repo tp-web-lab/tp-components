@@ -4,7 +4,7 @@
 ----
 .Basic usage
 ======
-[tp-map%marker,lat="48.3904",lon="-4.4861",zoom="13",title="Brest, Brittany, France"]
+[tp-map%marker%toolbar,lat="48.3904",lon="-4.4861",zoom="13",title="Brest, Brittany, France"]
 ====
 ====
 ======
@@ -23,6 +23,7 @@ element1.setAttribute("lon", "-4.4861");
 element1.setAttribute("zoom", "13");
 element1.setAttribute("title", "Brest, Brittany, France");
 element1.setAttribute("marker", "");
+element1.setAttribute("toolbar", "");
 example.append(element1);
 
 document.body.append(example);
@@ -31,7 +32,7 @@ document.body.append(example);
 
 .Multiple markers
 ======
-[tp-map%fit-markers,title="Cities in Brittany"]
+[tp-map%fit-markers,title="Cities in Brittany",toolbar="navigation search routing markers history"]
 ====
 Brest::
 +

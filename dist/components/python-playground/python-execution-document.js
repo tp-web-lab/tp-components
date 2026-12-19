@@ -1,11 +1,49 @@
-import{t as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t as i}from"../../chunks/playground-build-utils.js";import{createPyodideRuntimeScript as a}from"./python-runtime-script.js";async function o(o,s={}){let c=t(o,{entry:s.entry,priorityPaths:[`/main.py`],extensions:[`.py`],fallbackToFirstFile:!1});if(c===void 0)throw Error(`No Python entry file found.`);let l=n(o,`/index.html`)?.content??``,u=JSON.stringify(Object.fromEntries(o.files.map(e=>[e.path,e.content]))),d=JSON.stringify(c.path),f=JSON.stringify(s.libs??[]),p=JSON.stringify(s.scope??`default`);return{html:`
+import{t as e}from"../../chunks/tool-loading.js";import{createCommonRuntimeScript as t,createConsoleBridgeScript as n,findProjectFile as r,resolveEntryFile as i}from"../playground/playground-build-utils.js";import{createPyodideRuntimeScript as a}from"./python-runtime-script.js";async function o(o,s={}){let c=i(o,{entry:s.entry,priorityPaths:[`/main.py`],extensions:[`.py`],fallbackToFirstFile:!1});if(c===void 0)throw Error(`No Python entry file found.`);let l=r(o,`/index.html`)?.content??``,u=e=>JSON.stringify(e).replaceAll(`<`,`\\u003c`),d=u(Object.fromEntries(o.files.map(e=>[e.path,e.content]))),f=u(c.path),p=u(s.libs??[]),m=u(s.scope??`default`),h=`exec(${JSON.stringify(`
+from io import StringIO
+from weakref import WeakKeyDictionary
+import matplotlib
+
+matplotlib.use("svg", force=True)
+import matplotlib.pyplot as plt
+
+plots = WeakKeyDictionary()
+
+def tp_show_matplotlib(*args, **kwargs):
+    keep_open = kwargs.get("block") is False or (kwargs.get("block") is None and plt.isinteractive())
+    container = None
+    for figure_number in plt.get_fignums():
+        figure = plt.figure(figure_number)
+        buffer = StringIO()
+        figure.savefig(buffer, format="svg")
+        plot = plots.get(figure)
+        if plot is None or not plot.isConnected:
+            if container is None:
+                container = tp_window.document.createElement("div")
+                container.setAttribute("data-tp-python-plots", "")
+                tp_window.document.body.appendChild(container)
+            plot = tp_window.document.createElement("div")
+            plot.setAttribute("data-tp-python-plot", "")
+            plot.setAttribute("role", "img")
+            container.append(plot)
+            plots[figure] = plot
+        label = next((ax.get_title() for ax in figure.axes if ax.get_title()), "Matplotlib figure")
+        plot.setAttribute("aria-label", label)
+        plot.innerHTML = buffer.getvalue()
+        svg = plot.querySelector("svg")
+        svg.style.maxWidth = "100%"
+        svg.style.height = "auto"
+        if not keep_open:
+            plt.close(figure)
+
+plt.show = tp_show_matplotlib
+`)}, {"tp_window": tp_window})`;return{html:`
 <!doctype html>
 <html>
 <head></head>
 <body>
   ${l}
-  ${i()}
-  ${r()}
+  ${t()}
+  ${n()}
   ${a()}
 
   <script>
@@ -85,7 +123,7 @@ import{t as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
       const pyodide = await window.tpLoadPyodide();
 
       await window.tpRunWithPyodide(async () => {
-        const libs = ${f};
+        const libs = ${p};
 
         if (libs.length > 0) {
           await window.tpLoadPyodidePackages(pyodide, libs);
@@ -96,14 +134,14 @@ import{t as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
         resetProjectDirectory(pyodide);
         pyodide.FS.chdir('/project');
 
-        const files = ${u};
-        const entryPath = ${d}.replace(/^\\//, '');
+        const files = ${d};
+        const entryPath = ${f}.replace(/^\\//, '');
 
         try {
           writeProjectFiles(pyodide, files);
 
           pyodide.globals.set('tp_entry_path', entryPath);
-          pyodide.globals.set('tp_execution_scope', ${p});
+          pyodide.globals.set('tp_execution_scope', ${m});
           pyodide.globals.set('tp_project_paths', Object.keys(files));
           pyodide.globals.set('tp_window', window);
 
@@ -170,31 +208,7 @@ for module_name in project_modules:
  }
 
           if (/(?:from|import)\\s+matplotlib(?:\\.|\\s|$)/m.test(source)) {
-            pyodide.runPython(${JSON.stringify(`
-from io import StringIO
-import matplotlib
-
-matplotlib.use("svg", force=True)
-import matplotlib.pyplot as plt
-
-def tp_show_matplotlib(*args, **kwargs):
-    container = tp_window.document.createElement("div")
-    container.setAttribute("data-tp-python-plots", "")
-    tp_window.document.body.appendChild(container)
-
-    for figure_number in plt.get_fignums():
-        figure = plt.figure(figure_number)
-        buffer = StringIO()
-        figure.savefig(buffer, format="svg")
-        plot = tp_window.document.createElement("div")
-        plot.setAttribute("data-tp-python-plot", "")
-        plot.innerHTML = buffer.getvalue()
-        container.append(plot)
-
-    plt.close("all")
-
-plt.show = tp_show_matplotlib
-`)});
+            pyodide.runPython(${JSON.stringify(h)});
           }
 
           await pyodide.runPythonAsync(${JSON.stringify(`
@@ -214,7 +228,7 @@ exec(compile(entry.read_text(), str(entry), "exec"), namespace, namespace)
       });
     }
 
-    void main();
+    void main().catch(error => console.error(error?.message ?? error));
   <\/script>
 </body>
 </html>

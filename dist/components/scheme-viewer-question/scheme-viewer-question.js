@@ -1,0 +1,2 @@
+import{TpPlaygroundQuestion as e}from"../playground-question/playground-question.js";import{TpSchemeViewer as t}from"../scheme-viewer/scheme-viewer.js";var n=class extends e{createPlayground(){return new t}};customElements.get(`tp-scheme-viewer-question`)||customElements.define(`tp-scheme-viewer-question`,n);export{n as TpSchemeViewerQuestion};
+//# sourceMappingURL=scheme-viewer-question.js.map

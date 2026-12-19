@@ -1,0 +1,84 @@
+<script>location.replace("../index.html#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html" + location.hash)</script><article class="tp-api-page"><tp-toc position="end" expand-all></tp-toc><div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="#/modules/utilities_components_declarative-text-source.html">utilities/components/declarative-text-source</a></li>
+<li><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html" aria-current="page">TpDeclarativeTextSource</a></li></ul>
+<h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Class"><use href="assets/icons.svg#icon-128"></use></svg>TpDeclarativeTextSource</h1></div><tp-accordion data-document-sections open-indexes="4"><dl><dt><h2 id="overview">Overview</h2></dt><dd><div class="tsd-typography"><p>Reads and preserves textual component content declared either in an inline
+script or through <code>src</code>. The observer handles custom elements upgraded while
+the HTML parser is still adding their children.</p>
+</div><section class="tsd-panel tsd-comment">
+</section><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/declarative-text-source.ts#L29">tp-components/src/utilities/declarative-text-source.ts:29</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructortpdeclarativetextsource"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">TpDeclarativeTextSource</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">host</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">:</span> <a href="#/types/utilities_components_declarative-text-source.TpDeclarativeTextSourceOptions.html" class="tsd-signature-type tsd-kind-type-alias">TpDeclarativeTextSourceOptions</a><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html" class="tsd-signature-type tsd-kind-class">TpDeclarativeTextSource</a><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#constructortpdeclarativetextsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Associates a host with its inline source policy and validates the script types.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">host</span>: <span class="tsd-signature-type">HTMLElement</span></span></li>
+<li><span><span class="tsd-kind-parameter">options</span>: <a href="#/types/utilities_components_declarative-text-source.TpDeclarativeTextSourceOptions.html" class="tsd-signature-type tsd-kind-type-alias">TpDeclarativeTextSourceOptions</a></span></li></ul></dd><dt>Returns</dt><dd><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html" class="tsd-signature-type tsd-kind-class">TpDeclarativeTextSource</a></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/declarative-text-source.ts#L39">tp-components/src/utilities/declarative-text-source.ts:39</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="inlinesource"><span>inline<wbr>Source</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#inlinesource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="inlinesourceinlinesource"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">inlineSource</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the preserved inline source, if one has been captured.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/declarative-text-source.ts#L100">tp-components/src/utilities/declarative-text-source.ts:100</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="capture"><span>capture</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#capture" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="capture-1"><span class="tsd-kind-call-signature">capture</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#capture-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Captures author content before the host replaces its light DOM.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/declarative-text-source.ts#L63">tp-components/src/utilities/declarative-text-source.ts:63</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="disconnect"><span>disconnect</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#disconnect" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="disconnect-1"><span class="tsd-kind-call-signature">disconnect</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#disconnect-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Stops observing inline content and releases the change callback.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/declarative-text-source.ts#L123">tp-components/src/utilities/declarative-text-source.ts:123</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="observe"><span>observe</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#observe" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="observe-1"><span class="tsd-kind-call-signature">observe</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">onInlineSource</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#observe-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Starts watching for an inline script that the HTML parser may add later.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">onInlineSource</span>: <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/declarative-text-source.ts#L51">tp-components/src/utilities/declarative-text-source.ts:51</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="read"><span>read</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#read" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="read-1"><span class="tsd-kind-call-signature">read</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">init</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">RequestInit</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#read-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Reads the host using the common <code>src</code>, <code>value</code>, script, text precedence.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">init</span> <tp-badge variant="brand" outlined="">optional</tp-badge>: <span class="tsd-signature-type">RequestInit</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/declarative-text-source.ts#L106">tp-components/src/utilities/declarative-text-source.ts:106</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#inlinesource" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>inline<wbr>Source</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#capture" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>capture</span></a>
+<a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#disconnect" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>disconnect</span></a>
+<a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#observe" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>observe</span></a>
+<a href="#/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html#read" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>read</span></a>
+</div></section></div></section></dd></dl></tp-accordion></article>

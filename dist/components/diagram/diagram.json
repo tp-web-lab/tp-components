@@ -1,7 +1,7 @@
 {
   "tagname": "tp-diagram",
   "classname": "TpDiagram",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders flowcharts, sequence diagrams, class diagrams and the other diagram types supported by [Mermaid](https://mermaid.js.org/).",
   "examples": [
     {
@@ -38,7 +38,18 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [
     {
       "name": "tp-diagram-rendered",
@@ -47,7 +58,18 @@
       "detail": "{ src: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -61,6 +83,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-diagram></tp-diagram>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-diagram label=\"Request flow\">\n    <script type=\"tp/diagram\">\n      flowchart LR\n        Browser --> Server\n        Server --> Database\n    </script>\n  </tp-diagram>\n  ```\n\n  The component also accepts `tp/diagram` and `tp/tp-diagram`.\n\nexternal file\n: ```html\n  <tp-diagram src=\"/docs/components/diagram/examples/initial-content.txt\"></tp-diagram>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/diagram/diagram.js\";\n\n  const component = document.createElement(\"tp-diagram\");\n  component.setAttribute(\"label\", \"Request flow\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/diagram\");\n  script.textContent = \"flowchart LR\\n  Browser --> Server\\n  Server --> Database\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Diagram",
     "introduction": "The custom `<tp-diagram>` element renders flowcharts, sequence diagrams, class diagrams and the other diagram types supported by [Mermaid](https://mermaid.js.org/).",

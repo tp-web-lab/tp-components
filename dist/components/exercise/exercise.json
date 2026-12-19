@@ -1,7 +1,7 @@
 {
   "tagname": "tp-exercise",
   "classname": "TpExercise",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Groups a shared context and an ordered list of questions, with an optional countdown for the whole activity.",
   "examples": [
     {
@@ -20,6 +20,15 @@
       "default": "false"
     },
     {
+      "name": "src",
+      "description": "External HTML, Markdown, LaTeX, reStructuredText or AsciiDoc exercise definition.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "timing",
       "description": "Optional nonzero time limit in strict hh:mm:ss format.",
       "reflected": true,
@@ -29,9 +38,46 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "continueAfterTimeout(): void",
+      "inherited": false,
+      "description": "Reopens the exercise after its timer expires."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "start(): void",
+      "inherited": false,
+      "description": "Starts the timed exercise when its Start action is available."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-details-radius",
+      "default": ".5rem",
+      "description": "Corner radius of the details panel."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -59,10 +105,11 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-exercise></tp-exercise>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the description list directly inside the **`<tp-exercise>`** element.\n\n  ```html\n  <tp-exercise open=\"\">\n    <dl>\n      <dt>Title</dt><dd>A day at the museum</dd>\n      <dt>Context</dt><dd>The museum opens at 9 a.m. Admission costs 8 euros.</dd>\n      <dt>Questions</dt><dd><ol class=\"questions\">\n        <li><tp-question open=\"input\"><dl>\n          <dt>Title</dt><dd>Opening time</dd>\n          <dt>Prompt</dt><dd>When does the museum open?</dd>\n          <dt>Form</dt><dd><tp-textfield label=\"Your answer\"></tp-textfield></dd>\n          <dt>Feedback</dt><dd>Compare your answer with the opening time in the context.</dd>\n          <dt>Solution</dt><dd>At 9 a.m.</dd>\n        </dl></tp-question></li>\n        <li><tp-question open=\"input\"><dl>\n          <dt>Title</dt><dd>Admission</dd>\n          <dt>Prompt</dt><dd>How much do two tickets cost?</dd>\n          <dt>Form</dt><dd><tp-textfield label=\"Your answer\"></tp-textfield></dd>\n          <dt>Feedback</dt><dd>Multiply the price of one ticket by two.</dd>\n          <dt>Solution</dt><dd>16 euros.</dd>\n        </dl></tp-question></li>\n      </ol></dd>\n    </dl>\n  </tp-exercise>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: Use `src` to load an HTML, Markdown, LaTeX, reStructuredText or AsciiDoc file. Provide the same definition list as for an inline exercise (Title, Context and Questions), optionally wrapped in `tp-exercise`. Set `open` and `timing` on the host.\n\n  ```html\n  <tp-exercise src=\"./exercises/reflection.md\" open></tp-exercise>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/exercise/exercise.js\";\n\n  const component = document.createElement(\"tp-exercise\");\n  component.setAttribute(\"open\", \"\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"Title\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.textContent = \"At the museum\";\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"Context\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  dd2.textContent = \"Admission costs 8 euros.\";\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"Questions\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  const ol = document.createElement(\"ol\");\n  const li = document.createElement(\"li\");\n  li.textContent = \"How much do two tickets cost?\";\n  ol.append(li);\n  dd3.append(ol);\n  dl.append(dd3);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Exercise",
     "introduction": "The custom `<tp-exercise>` element groups a shared context and an ordered list of questions, with an optional countdown for the whole activity.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Exercise title | Expand or collapse the context and questions. |\n| Start | Reveal the context and questions and begin the shared countdown. |\n| Continue | Reveal the context and questions after expiry, preserving answers. |\n\nQuestion controls belong to each question and have their own User help.\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Expand or collapse the focused summary, or activate the focused Start or Continue button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. <kbd>Shift</kbd> may be needed to type ?. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n\nSuccessful automatically graded answers also show “Bonne réponse trouvée en hh:mm:ss.” in Feedback. Elapsed time is measured from Start on the question timer, or on the nearest enclosing exercise timer when the question has none.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Exercise title | Expand or collapse the context and questions. |\n| <!-- button --> Start | Reveal the context and questions and begin the shared countdown. |\n| <!-- button --> Continue | Reveal the context and questions after expiry, preserving answers. |\n\nQuestion controls belong to each question and have their own User help.\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Expand or collapse the focused summary, or activate the focused Start or Continue button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. <kbd>Shift</kbd> may be needed to type ?. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n\nSuccessful automatically graded answers also show “Bonne réponse trouvée en hh:mm:ss.” in Feedback. Elapsed time is measured from Start on the question timer, or on the nearest enclosing exercise timer when the question has none.",
     "keyboard": []
   }
 }

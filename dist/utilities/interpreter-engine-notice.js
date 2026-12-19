@@ -1,0 +1,2 @@
+var e=new WeakMap;function t(t,n){let r=e.get(t.ownerDocument);return r||(r=new Set,e.set(t.ownerDocument,r)),r.has(n)?!1:(r.add(n),!0)}export{t as claimInterpreterEngineNotice};
+//# sourceMappingURL=interpreter-engine-notice.js.map

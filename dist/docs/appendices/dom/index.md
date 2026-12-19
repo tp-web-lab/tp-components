@@ -1,6 +1,6 @@
 # Document Object Model
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all brand></tp-toc>
 
 The **D**ocument **O**bject **M**odel ([DOM](https://developer.mozilla.org/en/docs/Web/API/Document_Object_Model)) represents a document as a logical tree. Each branch of the tree ends in a node, and each node contains objects. The [DOM’s methods](https://developer.mozilla.org/en-US/docs/Web/API/Document) allow the tree to be accessed programmatically. They enable the structure, style or content of the document to be modified.
 

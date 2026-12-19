@@ -1,51 +1,8 @@
 /** @module components/wari
  * @summary Interactive Oware Abapa positions, sowing and endgames.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
- */
-/**
- * @tp-dependency tp-chronometer
- * @summary Chronometer component with play, pause and stop controls.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-import { TpBase } from "../base/base.js";
+import "../toolbar/toolbar.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../icon-button/icon-button.js";
 import { type WariPlayMode, type WariPosition, type WariSide } from "./wari-model.js";
@@ -55,6 +12,8 @@ export type { WariMove, WariPlayMode, WariPosition, WariSide, } from "./wari-mod
  *
  * @summary Displays Oware Abapa positions and plays out games and endgames.
  * @tagname tp-wari
+ * @cssprop [--tp-wari-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-wari-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} position = "S:4,4,4,4,4,4,4,4,4,4,4,4:0,0" - Side to move, twelve pit counts in sowing order, and South/North scores.
  * @attr {"south" | "north"} orientation = "south" - Side displayed at the bottom.
  * @attr {boolean} interactive = false - Enables human moves by clicking, tapping or keyboard.
@@ -74,7 +33,8 @@ export type { WariMove, WariPlayMode, WariPosition, WariSide, } from "./wari-mod
  * @example
  * <tp-wari interactive=""></tp-wari>
  */
-export declare class TpWari extends TpBase {
+export declare class TpWari extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private game;
     private initialPosition;
@@ -151,9 +111,17 @@ export declare class TpWari extends TpBase {
     private build;
     private order;
     private describe;
-    private render;
+    protected render(): void;
     private mark;
+    /** Plays a pit on a human turn and retains it as the board focus. */
+    activatePit(pit: number): void;
     private key;
+    /** Moves focus one pit along the displayed board. */
+    moveFocus(vertical: number, horizontal: number, pit?: number): void;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

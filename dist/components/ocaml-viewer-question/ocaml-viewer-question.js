@@ -1,0 +1,2 @@
+import{TpPlaygroundQuestion as e}from"../playground-question/playground-question.js";import{TpOCamlViewer as t}from"../ocaml-viewer/ocaml-viewer.js";var n=class extends e{createPlayground(){return new t}};customElements.get(`tp-ocaml-viewer-question`)||customElements.define(`tp-ocaml-viewer-question`,n);export{n as TpOCamlViewerQuestion};
+//# sourceMappingURL=ocaml-viewer-question.js.map

@@ -11,7 +11,7 @@
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../radio-list/radio-list.js";
 export type TpBlogLanguage = "html" | "markdown" | "asciidoc" | "restructuredtext";
@@ -19,6 +19,8 @@ export type TpBlogLanguage = "html" | "markdown" | "asciidoc" | "restructuredtex
  * The custom `<tp-markup-blog>` element lists dated articles with summaries, category and tag filters, pagination and a reader.
  *
  * @tagname tp-markup-blog
+ * @accessibility Marks the article list busy while loading and labels the article pagination navigation.
+ * @accessibilityresponsibility Provide distinct article titles, descriptive summaries and meaningful category names.
  * @summary Lists dated articles with summaries, category and tag filters, pagination and a reader.
  * @attr {string} src = "" - URL of the markup index; relative article paths resolve against this file.
  * @attr {string} value = "" - Inline markup index, used when src is absent; takes precedence over the internal script.
@@ -100,7 +102,8 @@ export type TpBlogLanguage = "html" | "markdown" | "asciidoc" | "restructuredtex
  *   </script>
  * </tp-markup-blog>
  */
-export declare class TpMarkupBlog extends TpBase {
+export declare class TpMarkupBlog extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     protected get fixedLanguage(): TpBlogLanguage | null;
     private readonly source;
@@ -113,6 +116,7 @@ export declare class TpMarkupBlog extends TpBase {
     private controller;
     private reflecting;
     private lastArticle;
+    private pageCount;
     protected connectedCallback(): void;
     /** @internal Releases pending loads and source observers. */
     disconnectedCallback(): void;
@@ -124,8 +128,16 @@ export declare class TpMarkupBlog extends TpBase {
     private parseArticles;
     private button;
     private filter;
-    private render;
+    protected render(): Promise<void>;
     private showError;
+    /** Opens the article with the supplied identifier in the reader. */
+    openArticle(id: string): void;
+    /** Returns to the filtered article list at its current page. */
+    showArticles(): void;
+    /** Displays the preceding page of articles unless already on the first page. */
+    previousPage(): void;
+    /** Displays the next page of articles unless already on the last page. */
+    nextPage(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

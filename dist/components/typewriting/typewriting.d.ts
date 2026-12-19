@@ -3,7 +3,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-typewriting>` element progressively reveals text one letter or one word at a time.
  *
@@ -21,11 +21,16 @@ import { TpBase } from "../base/base.js";
  *   <p>Welcome to <strong>tp-components</strong>. Make your words appear progressively.</p>
  * </tp-typewriting>
  */
-export declare class TpTypewriting extends TpBase {
+export declare class TpTypewriting extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Text fragments in document order; opacity preserves layout and accessible text. */
     private units;
     /** Pending reveal or initialization task. */
     private timer;
+    private hovered;
+    private pendingReveal;
+    private revealDeadline;
+    private revealRemaining;
     /** Number of fragments already revealed. */
     private position;
     /** Original author tab position, restored after the animation. */
@@ -46,6 +51,18 @@ export declare class TpTypewriting extends TpBase {
     private speechDismissed;
     /** Watches late or replaced author content, never individual reveal attributes. */
     private readonly observer;
+    /** Visibility of the component's enclosing panels. */
+    private hiddenByContainer;
+    /** Restarts content that was initialized inside a hidden tab or panel. */
+    private readonly visibilityObserver;
+    private isContainerHidden;
+    private observeVisibility;
+    /** Pauses the local reveal clock without changing visible fragments. */
+    private readonly mouseEntered;
+    /** Resumes the suspended clock, including initial and inter-cycle delays. */
+    private readonly mouseLeft;
+    private queueReveal;
+    private resumeReveal;
     /** Ends animation when the reader interacts with this content. */
     private readonly finish;
     /** Restarts when the operating-system motion preference changes. */
@@ -101,7 +118,7 @@ export declare class TpTypewriting extends TpBase {
     /** Restores the author's focus policy after finishing. */
     private restoreFocus;
     /** Builds visual fragments without duplicating semantic or interactive content. */
-    private prepare;
+    protected render(speech?: boolean): void;
     /** Reveals one fragment, then optionally starts a new cycle after a readable pause. */
     private tick;
 }

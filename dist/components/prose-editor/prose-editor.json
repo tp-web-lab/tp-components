@@ -1,7 +1,7 @@
 {
   "tagname": "tp-prose-editor",
   "classname": "TpProseEditor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Edits rich text with formatting, lists, tables and embedded media.",
   "examples": [
     {
@@ -10,6 +10,15 @@
     }
   ],
   "attributes": [
+    {
+      "name": "cdn-base",
+      "description": "Distribution root for CDN exports. Defaults to the TP Components runtime on jsDelivr.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
     {
       "name": "placeholder",
       "description": "Text displayed while the editor is empty.",
@@ -49,6 +58,11 @@
   ],
   "methods": [
     {
+      "name": "addTableCaption(): boolean",
+      "inherited": false,
+      "description": "Adds or edits the selected table caption, respecting readonly mode."
+    },
+    {
       "name": "addTableColumnAfter(): boolean",
       "inherited": false,
       "description": "Adds a column after the selected table column; returns true when the command applies, or false when unavailable for the current editor state."
@@ -57,6 +71,51 @@
       "name": "addTableRowAfter(): boolean",
       "inherited": false,
       "description": "Adds a row after the selected table row; returns true when the command applies, or false when unavailable for the current editor state."
+    },
+    {
+      "name": "applySelectedIconOptions(): void",
+      "inherited": false,
+      "description": "Updates the selected inline icon from the picker without replacing surrounding text."
+    },
+    {
+      "name": "clearSearch(): void",
+      "inherited": false,
+      "description": "Clears the search query and matches."
+    },
+    {
+      "name": "clearSelectionFormatting(): void",
+      "inherited": false,
+      "description": "Removes formatting from the current selection."
+    },
+    {
+      "name": "closeComponentDialog(action: \"apply\" | \"cancel\" | \"unwrap\" | \"after\" = \"cancel\"): Promise<void>",
+      "inherited": false,
+      "description": "Closes the component editor, discarding pending changes unless an action is specified."
+    },
+    {
+      "name": "closeHtmlCode(): void",
+      "inherited": false,
+      "description": "Discards pending source changes and returns to visual editing."
+    },
+    {
+      "name": "closeLayoutDialog(action: \"apply\" | \"cancel\" | \"remove\" | \"after\" = \"cancel\"): void",
+      "inherited": false,
+      "description": "Applies or cancels a layout edit, unwraps the container or adds a paragraph after it."
+    },
+    {
+      "name": "closeTableMenu(): void",
+      "inherited": false,
+      "description": "Closes the table commands dropdown."
+    },
+    {
+      "name": "copy(): Promise<void>",
+      "inherited": false,
+      "description": "Copies the current selection."
+    },
+    {
+      "name": "cut(): Promise<void>",
+      "inherited": false,
+      "description": "Cuts the current selection when editing is allowed."
     },
     {
       "name": "deleteTable(): boolean",
@@ -74,6 +133,31 @@
       "description": "Deletes the selected table row; returns true when the command applies, or false when unavailable for the current editor state."
     },
     {
+      "name": "downloadHTML(filename: string, mode: HtmlExportMode = \"local\"): Promise<void>",
+      "inherited": false,
+      "description": "Downloads the current editor document in the requested HTML mode."
+    },
+    {
+      "name": "downloadHTMLAs(mode: HtmlExportMode = \"local\"): Promise<void>",
+      "inherited": false,
+      "description": "Shows the prepared file size before choosing a standalone export destination."
+    },
+    {
+      "name": "downloadMarkup(language: MarkupBlockLanguage): Promise<void>",
+      "inherited": false,
+      "description": "Saves the document in the requested markup language."
+    },
+    {
+      "name": "editLink(): void",
+      "inherited": false,
+      "description": "Applies the link action to the current editing selection."
+    },
+    {
+      "name": "exitContainer(position: \"before\" | \"after\" = \"after\"): boolean",
+      "inherited": false,
+      "description": "Moves the caret into a new paragraph before or after the innermost layout or button."
+    },
+    {
       "name": "findNext(value?: string): boolean",
       "inherited": false,
       "description": "Finds and selects the next matching text, optionally replacing the current query with value. Returns whether a match was selected."
@@ -89,9 +173,84 @@
       "description": "Focuses the active editing surface, forwarding optional browser FocusOptions."
     },
     {
+      "name": "getCSS(): string",
+      "inherited": false,
+      "description": "Returns the page stylesheet without its style tags."
+    },
+    {
+      "name": "getHead(): string",
+      "inherited": false,
+      "description": "Returns the head markup excluding the separately edited style and script."
+    },
+    {
       "name": "getHTML(): string",
       "inherited": false,
       "description": "Returns the current HTML from the active source, rendered or rich-text mode; before initialization, returns the configured initial HTML."
+    },
+    {
+      "name": "getHTMLDocument(mode: \"local\" | \"cdn\" = \"local\"): string",
+      "inherited": false,
+      "description": "Returns a complete HTML page with its head, stylesheet, body and scripts."
+    },
+    {
+      "name": "getJavaScript(): string",
+      "inherited": false,
+      "description": "Returns the page script without its script tags."
+    },
+    {
+      "name": "getMarkup(language: MarkupBlockLanguage = \"html\"): Promise<string>",
+      "inherited": false,
+      "description": "Converts the document to one of the five markup languages, preferring native syntax."
+    },
+    {
+      "name": "getStandaloneHTMLDocument(onDependencies?: StandaloneReport): Promise<string>",
+      "inherited": false,
+      "description": "Collects the page assets and JavaScript modules in a single HTML file."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "insertDefinitionListCommand(): void",
+      "inherited": false,
+      "description": "Applies the format list text action to the current editing selection."
+    },
+    {
+      "name": "insertHorizontalRuleCommand(): void",
+      "inherited": false,
+      "description": "Applies the insert horizontal rule action to the current editing selection."
+    },
+    {
+      "name": "insertInlineIcon(value: string): void",
+      "inherited": false,
+      "description": "Inserts an inline icon at the current selection."
+    },
+    {
+      "name": "insertInlineMathCommand(): void",
+      "inherited": false,
+      "description": "Applies the format math action to the current editing selection."
+    },
+    {
+      "name": "insertListItem(): void",
+      "inherited": false,
+      "description": "Inserts an empty item after the current ordered or unordered list item, including from a nested layout."
+    },
+    {
+      "name": "insertMarkup(language: MarkupBlockLanguage): void",
+      "inherited": false,
+      "description": "Inserts an editable block in the requested markup language."
+    },
+    {
+      "name": "insertMathBlockCommand(): void",
+      "inherited": false,
+      "description": "Applies the insert math block action to the current editing selection."
+    },
+    {
+      "name": "insertPickerText(value: string): void",
+      "inherited": false,
+      "description": "Inserts the selected symbol or emoji at the current selection."
     },
     {
       "name": "insertTable(rows = 3, columns = 3): boolean",
@@ -99,14 +258,284 @@
       "description": "Replaces the current selection with a table of rows by columns and focuses it. Returns false if no editor or valid table can be created."
     },
     {
+      "name": "openAudioDialog(): void",
+      "inherited": false,
+      "description": "Applies the insert audio action to the current editing selection."
+    },
+    {
+      "name": "openButtonDialog(): void",
+      "inherited": false,
+      "description": "Opens the component viewer for the current button or creates a button from the paragraph."
+    },
+    {
+      "name": "openComponentDialog(tag?: string): void",
+      "inherited": false,
+      "description": "Inserts a component by tag, or edits the component at the selection when no tag is supplied."
+    },
+    {
+      "name": "openComponents(): void",
+      "inherited": false,
+      "description": "Opens the categorized TP component menu."
+    },
+    {
+      "name": "openEmojiPicker(): void",
+      "inherited": false,
+      "description": "Applies the emoji picker action to the current editing selection."
+    },
+    {
+      "name": "openFiles(): void",
+      "inherited": false,
+      "description": "Applies the files action to the current editing selection."
+    },
+    {
+      "name": "openFormat(): void",
+      "inherited": false,
+      "description": "Applies the format action to the current editing selection."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openIconPicker(): void",
+      "inherited": false,
+      "description": "Applies the icon picker action to the current editing selection."
+    },
+    {
+      "name": "openImageDialog(): void",
+      "inherited": false,
+      "description": "Applies the insert image action to the current editing selection."
+    },
+    {
+      "name": "openImport(language: MarkupBlockLanguage): void",
+      "inherited": false,
+      "description": "Opens the file chooser for the requested markup language."
+    },
+    {
+      "name": "openLayoutDialog(): void",
+      "inherited": false,
+      "description": "Wraps selected blocks or edits a container around the cursor."
+    },
+    {
+      "name": "openLists(): void",
+      "inherited": false,
+      "description": "Applies the list action to the current editing selection."
+    },
+    {
+      "name": "openMarkupBlocks(): void",
+      "inherited": false,
+      "description": "Opens the markup block language menu on the secondary toolbar."
+    },
+    {
+      "name": "openMedia(): void",
+      "inherited": false,
+      "description": "Applies the media action to the current editing selection."
+    },
+    {
+      "name": "openSymbolPicker(): void",
+      "inherited": false,
+      "description": "Applies the symbol picker action to the current editing selection."
+    },
+    {
+      "name": "openTableMenu(): void",
+      "inherited": false,
+      "description": "Opens or closes the table insertion and editing menu."
+    },
+    {
+      "name": "openTypes(): void",
+      "inherited": false,
+      "description": "Applies the types action to the current editing selection."
+    },
+    {
+      "name": "openVideoDialog(): void",
+      "inherited": false,
+      "description": "Applies the insert video action to the current editing selection."
+    },
+    {
+      "name": "paste(): Promise<void>",
+      "inherited": false,
+      "description": "Pastes clipboard content at the current selection."
+    },
+    {
+      "name": "redo(): void",
+      "inherited": false,
+      "description": "Applies the redo action to the current editing selection."
+    },
+    {
+      "name": "resetHtmlCode(): void",
+      "inherited": false,
+      "description": "Restores the active source to its initial value."
+    },
+    {
+      "name": "runHtmlCode(): void",
+      "inherited": false,
+      "description": "Applies the active source. JavaScript opens the isolated preview."
+    },
+    {
+      "name": "selectAllContent(): void",
+      "inherited": false,
+      "description": "Selects the complete editable document."
+    },
+    {
+      "name": "setCodeBlock(): void",
+      "inherited": false,
+      "description": "Applies the format code block action to the current editing selection."
+    },
+    {
+      "name": "setCSS(value: string): void",
+      "inherited": false,
+      "description": "Replaces the page stylesheet and updates the scoped editing styles."
+    },
+    {
+      "name": "setHead(value: string): void",
+      "inherited": false,
+      "description": "Sets the title, metadata, links and other head markup."
+    },
+    {
+      "name": "setHeading(level: 1 | 2 | 3 | 4 | 5 | 6): void",
+      "inherited": false,
+      "description": "Applies or removes the requested heading level."
+    },
+    {
       "name": "setHTML(value: string): void",
       "inherited": false,
       "description": "Replaces the document from HTML, synchronizes active source/rendered views and reflects the supplied text in value."
     },
     {
+      "name": "setHTMLDocument(value: string): void",
+      "inherited": false,
+      "description": "Loads a complete HTML page, replacing previous page resources."
+    },
+    {
+      "name": "setJavaScript(value: string): void",
+      "inherited": false,
+      "description": "Replaces the page script. It runs only in the isolated preview or exported page."
+    },
+    {
+      "name": "setParagraph(): void",
+      "inherited": false,
+      "description": "Applies the format text action to the current editing selection."
+    },
+    {
       "name": "setSearchQuery(value: string, options: Omit<ConstructorParameters<typeof SearchQuery>[0], \"search\"> = {}): void",
       "inherited": false,
       "description": "Sets the search text and optional matching options on the rich-text editor; does nothing before initialization."
+    },
+    {
+      "name": "showCSS(): void",
+      "inherited": false,
+      "description": "Opens the page stylesheet editor."
+    },
+    {
+      "name": "showEditor(): void",
+      "inherited": false,
+      "description": "Returns from the HTML preview to editing."
+    },
+    {
+      "name": "showHead(): void",
+      "inherited": false,
+      "description": "Opens the page head editor."
+    },
+    {
+      "name": "showHtmlCode(): void",
+      "inherited": false,
+      "description": "Shows the generated HTML source."
+    },
+    {
+      "name": "showJavaScript(): void",
+      "inherited": false,
+      "description": "Opens the page JavaScript editor."
+    },
+    {
+      "name": "showRenderedHtml(): void",
+      "inherited": false,
+      "description": "Shows the rendered HTML document."
+    },
+    {
+      "name": "toggleBold(): void",
+      "inherited": false,
+      "description": "Applies the format bold action to the current editing selection."
+    },
+    {
+      "name": "toggleCode(): void",
+      "inherited": false,
+      "description": "Applies the format code action to the current editing selection."
+    },
+    {
+      "name": "toggleComponentDoc(): void",
+      "inherited": false,
+      "description": "Shows or hides the reference for the component being edited."
+    },
+    {
+      "name": "toggleHtml(): void",
+      "inherited": false,
+      "description": "Applies the html action to the current editing selection."
+    },
+    {
+      "name": "toggleItalic(): void",
+      "inherited": false,
+      "description": "Applies the format italic action to the current editing selection."
+    },
+    {
+      "name": "toggleSearch(): void",
+      "inherited": false,
+      "description": "Opens or closes search."
+    },
+    {
+      "name": "toggleSecondaryToolbar(): void",
+      "inherited": false,
+      "description": "Minimizes or restores the secondary toolbar."
+    },
+    {
+      "name": "toggleStrikethrough(): void",
+      "inherited": false,
+      "description": "Applies the format strikethrough action to the current editing selection."
+    },
+    {
+      "name": "toggleStructure(): void",
+      "inherited": false,
+      "description": "Shows or hides dashed HTML block outlines and container names in the visual editor."
+    },
+    {
+      "name": "toggleSubscript(): void",
+      "inherited": false,
+      "description": "Applies the format subscript action to the current editing selection."
+    },
+    {
+      "name": "toggleSuperscript(): void",
+      "inherited": false,
+      "description": "Applies the format superscript action to the current editing selection."
+    },
+    {
+      "name": "toggleToolbar(): Promise<void>",
+      "inherited": false,
+      "description": "Minimizes or restores all editing tools without changing the document."
+    },
+    {
+      "name": "toggleUnderline(): void",
+      "inherited": false,
+      "description": "Applies the format underline action to the current editing selection."
+    },
+    {
+      "name": "undo(): void",
+      "inherited": false,
+      "description": "Applies the undo action to the current editing selection."
+    },
+    {
+      "name": "wrapBlockquote(): void",
+      "inherited": false,
+      "description": "Applies the format quote open action to the current editing selection."
+    },
+    {
+      "name": "wrapOrderedList(): void",
+      "inherited": false,
+      "description": "Applies the format list numbered action to the current editing selection."
+    },
+    {
+      "name": "wrapUnorderedList(): void",
+      "inherited": false,
+      "description": "Applies the format list bulleted action to the current editing selection."
     }
   ],
   "events": [
@@ -117,14 +546,55 @@
       "detail": "{ value: string }"
     },
     {
+      "name": "tp-prose-editor-error",
+      "emitted": true,
+      "description": "Emitted when a markup file import or export fails. The error is available in detail.error.",
+      "detail": "{ error: unknown }"
+    },
+    {
       "name": "tp-prose-editor-input",
       "emitted": true,
       "description": "Emitted after an editing transaction or editor command updates the document. value contains the current HTML serialization.",
       "detail": "{ value: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-icon-size",
+      "default": "1em",
+      "description": "Size of the icon inside the control."
+    },
+    {
+      "name": "--tp-prose-editor-button-fill",
+      "default": "var(--tp-neutral-fill-loud)",
+      "description": "Background and border color of the button in the editable document."
+    },
+    {
+      "name": "--tp-prose-editor-button-text",
+      "default": "var(--tp-neutral-text-on-loud)",
+      "description": "Label color of the filled button in the editable document."
+    },
+    {
+      "name": "--tp-prose-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    }
+  ],
   "dependencies": [
+    {
+      "name": "tp-accordion",
+      "summary": "Collapsible multi-panels element."
+    },
     {
       "name": "tp-asciidoc",
       "summary": "Semantic AsciiDoc rendering component."
@@ -132,6 +602,10 @@
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
     },
     {
       "name": "tp-checkbox-list",
@@ -144,6 +618,22 @@
     {
       "name": "tp-color",
       "summary": "Brand color preset controller scoped to the containing element."
+    },
+    {
+      "name": "tp-component-doc",
+      "summary": "Standalone documentation for a TP component."
+    },
+    {
+      "name": "tp-component-editor",
+      "summary": "Configure an example using its component manifest and an isolated live preview."
+    },
+    {
+      "name": "tp-dialog",
+      "summary": "Displays a confirm/cancel dialog."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
     },
     {
       "name": "tp-dropdown",
@@ -174,8 +664,20 @@
       "summary": "Markdown rendering component."
     },
     {
+      "name": "tp-math",
+      "summary": "Displays mathematical expressions as inline formulas or separate equations."
+    },
+    {
+      "name": "tp-mathfield",
+      "summary": "Mathematical expression field with live LaTeX or AsciiMath rendering."
+    },
+    {
       "name": "tp-menu",
       "summary": "Accessible menu component."
+    },
+    {
+      "name": "tp-radio-list",
+      "summary": "Transforms a list into a group of radio buttons."
     },
     {
       "name": "tp-restructuredtext",
@@ -184,6 +686,10 @@
     {
       "name": "tp-symbol-picker",
       "summary": "HTML named-character symbol picker."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
     },
     {
       "name": "tp-theme",
@@ -195,6 +701,11 @@
     }
   ],
   "credits": [
+    {
+      "name": "tp-latex",
+      "url": "https://www.npmjs.com/package/@tp/tp-latex",
+      "summary": "LaTeX.js conversion and patched TikZJax assets."
+    },
     {
       "name": "tp-utilities",
       "url": "https://www.npmjs.com/package/@tp/tp-utilities",
@@ -211,10 +722,11 @@
       "summary": "Mathematical notation rendering."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-prose-editor></tp-prose-editor>\n  ```\n\nvalue attribute\n: ```html\n  <tp-prose-editor value=\"<p>Editable prose</p>\"></tp-prose-editor>\n  ```\n\n  When `value` is omitted, child markup supplies the initial document.\n\n  ```html\n  <tp-prose-editor><p>Editable prose</p></tp-prose-editor>\n  ```\n\ninternal HTML\n: Place the editable document directly inside `<tp-prose-editor>`.\n\n  ```html\n  <tp-prose-editor>\n    <h2>Introduction</h2>\n    <p>Edit this paragraph.</p>\n  </tp-prose-editor>\n  ```\n\ninternal script\n: Use a child script of type `tp/prose-editor` or `tp/tp-prose-editor` containing HTML.\n\nexternal file\n: ```html\n  <tp-prose-editor src=\"./prose.html\"></tp-prose-editor>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/prose-editor/prose-editor.js\";\n\n  const component = document.createElement(\"tp-prose-editor\");\n  const h2 = document.createElement(\"h2\");\n  h2.textContent = \"A short editable document\";\n  component.append(h2);\n  const p = document.createElement(\"p\");\n  p.append(\"Select a word and use the toolbar to change its \");\n  const strong = document.createElement(\"strong\");\n  strong.textContent = \"formatting\";\n  p.append(strong);\n  p.append(\".\");\n  component.append(p);\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  li.textContent = \"Write a draft\";\n  ul.append(li);\n  const li2 = document.createElement(\"li\");\n  li2.textContent = \"Review the content\";\n  ul.append(li2);\n  component.append(ul);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Prose-editor",
     "introduction": "The custom `<tp-prose-editor>` element edits rich text with formatting, lists, tables and embedded media.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Edit the document directly and use the toolbar to format text, insert content, undo or redo changes. |\n| :tp-icon:{name=\"file\" size=\"1.25em\"} Files | Creates, loads, saves, or exports the document. |\n| :tp-icon:{name=\"format-title\" size=\"1.25em\"} Types | Inserts paragraphs, headings, quotations, code, markup, math, and horizontal rules. |\n| :tp-icon:{name=\"letter-f\" size=\"1.25em\"} Format | Applies inline text, math, and link formatting. |\n| :tp-icon:{name=\"list-down\" size=\"1.25em\"} :tp-icon:{name=\"table\" size=\"1.25em\"} :tp-icon:{name=\"multimedia\" size=\"1.25em\"} Lists / Table / Media | Inserts and edits structured or media content. |\n| :tp-icon:{name=\"emoticon-happy-outline\" size=\"1.25em\"} :tp-icon:{name=\"shapes\" size=\"1.25em\"} :tp-icon:{name=\"symbol\" size=\"1.25em\"} Emoji / Icon / Symbol | Opens a compact picker and inserts the selected item inline. |\n| :tp-icon:{name=\"undo\" size=\"1.25em\"} :tp-icon:{name=\"redo\" size=\"1.25em\"} Undo / Redo | Navigates the editing history. |\n| :tp-icon:{name=\"copy\" size=\"1.25em\"} :tp-icon:{name=\"cut\" size=\"1.25em\"} :tp-icon:{name=\"paste\" size=\"1.25em\"} :tp-icon:{name=\"select-all\" size=\"1.25em\"} Copy / Cut / Paste / Select all | Applies the corresponding clipboard or selection operation. |\n| :tp-icon:{name=\"format-clear\" size=\"1.25em\"} Clear formatting | Removes formatting from the selection. |\n| :tp-icon:{name=\"language-html\" size=\"1.25em\"} HTML | Opens the HTML source and rendered views. |\n| :tp-icon:{name=\"search\" size=\"1.25em\"} Search | Finds and highlights matching text. |\n| :tp-icon:{name=\"dots-vertical\" size=\"1.25em\"} More | Shows or hides the secondary formatting toolbar. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the toolbar of the visible code or markup block editor. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"menu\" size=\"1.25em\"} Minimize / Restore toolbar | Hides or restores all editing tools, keeping the menu button accessible and the document editable. |\n| Using the component | Edit the document directly and use the toolbar to format text, insert content, undo or redo changes. |\n| :tp-icon:{name=\"file\" size=\"1.25em\"} Files | Opens Import and Export as submenus for AsciiDoc, HTML, LaTeX, Markdown and reStructuredText. Import inserts the rendered file at the selection; Export as saves the whole document with a chosen filename. |\n| :tp-icon:{name=\"format-title\" size=\"1.25em\"} Types | Inserts paragraphs, headings, quotations, code, AsciiDoc/HTML/LaTeX/Markdown/reStructuredText blocks, math, and horizontal rules. |\n| :tp-icon:{name=\"view-grid-outline\" size=\"1.25em\"} Types → Layout | Wrap selected blocks in `div`, `main`, `article`, `section`, `aside`, `header`, `hgroup`, `nav`, `footer`, `figure` or `details`. Choose `figure` and fill in **Caption** to add an editable `figcaption` below the content. Leave it blank for a figure without a caption. Use `aside` for related content and `hgroup` for a heading with a subtitle or tagline. For details, enter a **Summary** and click **Apply**. Edit the title and body directly in the open disclosure. Use **HTML → Rendered HTML** to test folding. Every layout accepts an optional **ID**. Clear it to remove the attribute. Choose an existing container to change its element, ID or CSS classes, unwrap its contents or add a paragraph after it. |\n| :tp-icon:{name=\"logo-tp\" size=\"1.25em\"} TP components | Choose a category and a component. Configure the preview in the component editor. Apply inserts the component. Cancel leaves the document unchanged. |\n| Double-click a third-party element | Edit its attributes and content. For example, import an HTML fragment with `<sl-button>` or insert one using **HTML → HTML code → Run**. The component library is loaded separately by the host page. |\n| :tp-icon:{name=\"help\" size=\"1.25em\"} Component documentation | Open the selected component’s reference on the Attributes tab. Drag the drawer edge to resize it. Close the drawer or press <kbd>Escape</kbd> to return to the pending edits. |\n| :tp-icon:{name=\"close\" size=\"1.25em\"} Close / Cancel | Close the component editor without applying changes. |\n| Apply | Insert or update the configured component. |\n| Unwrap | Remove the selected wrapper and retain its contents. |\n| Paragraph after | Insert a paragraph immediately after the selected block. |\n| List → Add list item | Insert a new item after the current ordered or unordered list item, even from a nested layout. |\n| TP components → Edit component | Edit a selected component or choose its enclosing TP container. Double-click a button or widget to open its settings. Single-click a button to edit the label directly. |\n| :tp-icon:{name=\"letter-f\" size=\"1.25em\"} Format | Applies inline text, math, and link formatting. |\n| :tp-icon:{name=\"list-down\" size=\"1.25em\"} :tp-icon:{name=\"table\" size=\"1.25em\"} :tp-icon:{name=\"multimedia\" size=\"1.25em\"} Lists / Table / Media | Inserts and edits structured or media content. |\n| :tp-icon:{name=\"emoticon-happy-outline\" size=\"1.25em\"} :tp-icon:{name=\"shapes\" size=\"1.25em\"} :tp-icon:{name=\"symbol\" size=\"1.25em\"} Emoji / Icon / Symbol | Opens a compact picker and inserts the selected item inline. |\n| Select an inline icon, then open Icon | Change size, color, scale, rotation, flips or animation. Choose **Apply to selected icon** to keep the current symbol, or choose another symbol to replace it. |\n| :tp-icon:{name=\"undo\" size=\"1.25em\"} :tp-icon:{name=\"redo\" size=\"1.25em\"} Undo / Redo | Navigates the editing history. |\n| :tp-icon:{name=\"copy\" size=\"1.25em\"} :tp-icon:{name=\"cut\" size=\"1.25em\"} :tp-icon:{name=\"paste\" size=\"1.25em\"} :tp-icon:{name=\"select-all\" size=\"1.25em\"} Copy / Cut / Paste / Select all | Applies the corresponding clipboard or selection operation. |\n| :tp-icon:{name=\"format-clear\" size=\"1.25em\"} Clear formatting | Removes formatting from the selection. |\n| :tp-icon:{name=\"file-tree\" size=\"1.25em\"} Show HTML structure | Toggle dashed outlines around blocks. Nested blocks are inset. Hover over a block, custom element or inline icon to see its tag in the upper-right corner. Generated controls inside a component are excluded. These guides are off by default and appear only in the visual editor. They are excluded from rendered and exported HTML. |\n| :tp-icon:{name=\"language-html\" size=\"1.25em\"} HTML | Opens the body, CSS, JavaScript, head and preview views. |\n| :tp-icon:{name=\"search\" size=\"1.25em\"} Search | Finds and highlights matching text. |\n| :tp-icon:{name=\"dots-vertical\" size=\"1.25em\"} More | Shows or hides the secondary formatting toolbar. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the toolbar of the visible code or markup block editor. |\n| :tp-icon:{name=\"close\" size=\"2em\"} Clear search | Clear the search query and highlights. |\n| :tp-icon:{name=\"paragraph\" size=\"2em\"} Paragraph | Insert a paragraph at the selection. |\n| :tp-icon:{name=\"format-quote-open\" size=\"2em\"} Blockquote | Insert a blockquote at the selection. |\n| :tp-icon:{name=\"format-header-1\" size=\"2em\"} Heading 1 | Change the current block to heading 1. |\n| :tp-icon:{name=\"format-header-2\" size=\"2em\"} Heading 2 | Change the current block to heading 2. |\n| :tp-icon:{name=\"format-header-3\" size=\"2em\"} Heading 3 | Change the current block to heading 3. |\n| :tp-icon:{name=\"code-block\" size=\"2em\"} Code block | Open a full-width code editor at the selection. |\n| :tp-icon:{name=\"function-block\" size=\"2em\"} Math block | Open a full-width multiline math field with the selected expression. Double-click an existing formula to edit it. |\n| :tp-icon:{name=\"horizontal-line\" size=\"2em\"} Horizontal rule | Insert a horizontal rule at the selection. |\n| :tp-icon:{name=\"format-list-bulleted\" size=\"2em\"} Unordered list | Insert an unordered list at the selection. |\n| :tp-icon:{name=\"format-list-numbered\" size=\"2em\"} Ordered list | Insert an ordered list at the selection. |\n| :tp-icon:{name=\"format-list-text\" size=\"2em\"} Definition list | Insert a definition list at the selection. |\n| :tp-icon:{name=\"image-plus\" size=\"2em\"} Image | Insert an image at the selection. |\n| :tp-icon:{name=\"video-plus\" size=\"2em\"} Video | Insert a video at the selection. |\n| :tp-icon:{name=\"music-note-plus\" size=\"2em\"} Audio | Insert an audio at the selection. |\n| :tp-icon:{name=\"format-bold\" size=\"2em\"} Bold | Apply bold formatting to the selection. |\n| :tp-icon:{name=\"format-italic\" size=\"2em\"} Italic | Apply italic formatting to the selection. |\n| :tp-icon:{name=\"format-underline\" size=\"2em\"} Underline | Apply underline formatting to the selection. |\n| :tp-icon:{name=\"format-strikethrough\" size=\"2em\"} Strikethrough | Apply strikethrough formatting to the selection. |\n| :tp-icon:{name=\"format-subscript\" size=\"2em\"} Subscript | Apply subscript formatting to the selection. |\n| :tp-icon:{name=\"format-superscript\" size=\"2em\"} Superscript | Apply superscript formatting to the selection. |\n| :tp-icon:{name=\"format-code\" size=\"2em\"} Code | Apply code formatting to the selection. |\n| :tp-icon:{name=\"function\" size=\"2em\"} Math | Apply math formatting to the selection. |\n| :tp-icon:{name=\"link\" size=\"2em\"} Link | Apply link formatting to the selection. |\n| :tp-icon:{name=\"file\" size=\"2em\"} Code file | Import or export the selected code block. |\n| :tp-icon:{name=\"code\" size=\"2em\"} Code language | Choose the language of the selected code block. |\n| :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color | Choose an accent color. |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose the light, dark or automatic theme. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Enter or leave fullscreen. |\n| :tp-icon:{name=\"file_type_asciidoc\" library=\"languages\" size=\"2em\"} Files → Import → AsciiDoc | Import the document in AsciiDoc format. |\n| :tp-icon:{name=\"file_type_asciidoc\" library=\"languages\" size=\"2em\"} Files → Export as → AsciiDoc | Export the document in AsciiDoc format. |\n| :tp-icon:{name=\"file_type_html\" library=\"languages\" size=\"2em\"} Files → Import → HTML | Import the document in HTML format. |\n| :tp-icon:{name=\"file\"} Files → Export as → HTML → Local | Load TP modules from the adjacent distribution. |\n| :tp-icon:{name=\"link\"} Files → Export as → HTML → CDN | Load TP modules from the configured CDN. |\n| :tp-icon:{name=\"file-download\"} Files → Export as → HTML → Standalone | Review the file size, **TP components** and **External dependencies**, then choose Confirm to save or Cancel to stop. |\n| :tp-icon:{name=\"file_type_latex\" library=\"languages\" size=\"2em\"} Files → Import → LaTeX | Import the document in LaTeX format. |\n| :tp-icon:{name=\"file_type_latex\" library=\"languages\" size=\"2em\"} Files → Export as → LaTeX | Export the document in LaTeX format. |\n| :tp-icon:{name=\"file_type_markdown\" library=\"languages\" size=\"2em\"} Files → Import → Markdown | Import the document in Markdown format. |\n| :tp-icon:{name=\"file_type_markdown\" library=\"languages\" size=\"2em\"} Files → Export as → Markdown | Export the document in Markdown format. |\n| :tp-icon:{name=\"file_type_restructuredtext\" library=\"languages\" size=\"2em\"} Files → Import → reStructuredText | Import the document in reStructuredText format. |\n| :tp-icon:{name=\"file_type_restructuredtext\" library=\"languages\" size=\"2em\"} Files → Export as → reStructuredText | Export the document in reStructuredText format. |\n| :tp-icon:{name=\"file-import\" size=\"2em\"} Import | Open the import choices. |\n| :tp-icon:{name=\"file-upload-as\" size=\"2em\"} Export as | Open the export as choices. |\n| :tp-icon:{name=\"format-heading-hash\" size=\"2em\"} Headings | Open the headings choices. |\n| :tp-icon:{name=\"text-block\" size=\"2em\"} Markup block | Choose AsciiDoc, HTML, LaTeX, Markdown or reStructuredText in either toolbar to open a full-width source editor. |\n| :tp-icon:{name=\"table-settings\" size=\"2em\"} Insert table | Insert table. |\n| :tp-icon:{name=\"text-short\" size=\"2em\"} Add caption | Add a caption to the selected table. |\n| :tp-icon:{name=\"table-row-plus-after\" size=\"2em\"} Insert row | Insert row. |\n| :tp-icon:{name=\"table-column-plus-after\" size=\"2em\"} Insert column | Insert column. |\n| :tp-icon:{name=\"table-row-remove\" size=\"2em\"} Delete row | Delete row. |\n| :tp-icon:{name=\"table-column-remove\" size=\"2em\"} Delete column | Delete column. |\n| :tp-icon:{name=\"table-remove\" size=\"2em\"} Delete table | Delete table. |\n| :tp-icon:{name=\"application-edit-outline\" size=\"2em\"} Editor | Apply any pending HTML edits and return to visual editing. |\n| :tp-icon:{name=\"cellphone-screenshot\" size=\"2em\"} Rendered HTML | Try links, buttons and embedded components. Return to Editor to continue writing. Runtime controls are excluded from the HTML source. |\n| :tp-icon:{name=\"code\" size=\"2em\"} HTML code | Edit the body fragment in a full-width `tp-code-editor`. |\n| :tp-icon:{name=\"language-css\" size=\"2em\"} CSS styles | Edit the stylesheet applied to the writing surface and the exported page. |\n| :tp-icon:{name=\"language-javascript\" size=\"2em\"} JavaScript | Edit the page script. Run opens the isolated preview. |\n| :tp-icon:{name=\"cog\" size=\"2em\"} Head | Edit metadata, the title and external dependencies. |\n| :tp-icon:{name=\"reset\" size=\"2em\"} Reset | Restore the source shown when the panel opened. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Run | Apply changes and return to visual editing, or open the preview for JavaScript. |\n| :tp-icon:{name=\"close\" size=\"2em\"} Close | Discard pending source changes and return to visual editing. |\n| :tp-icon:{name=\"file_type_asciidoc\" library=\"languages\" size=\"2em\"} Types → Markup block → AsciiDoc | Insert an AsciiDoc block. |\n| :tp-icon:{name=\"file_type_html\" library=\"languages\" size=\"2em\"} Types → Markup block → HTML | Insert an HTML block. |\n| :tp-icon:{name=\"file_type_latex\" library=\"languages\" size=\"2em\"} Types → Markup block → LaTeX | Insert a LaTeX block. |\n| :tp-icon:{name=\"file_type_markdown\" library=\"languages\" size=\"2em\"} Types → Markup block → Markdown | Insert a Markdown block. |\n| :tp-icon:{name=\"file_type_restructuredtext\" library=\"languages\" size=\"2em\"} Types → Markup block → reStructuredText | Insert a reStructuredText block. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

@@ -6,6 +6,12 @@
  * @tp-dependency tp-graph-editor
  * @summary Extensible interactive graph editor.
  */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+import "../icon-button/icon-button.js";
+import type { TpComponentStyle } from "../base/base.js";
 import { type TpGraphDocument, type TpGraphEdge, type TpGraphEdgeDirection, TpGraphEditor, type TpGraphNode, type TpGraphPoint, type TpGraphPort, type TpGraphTransition } from "../graph-editor/graph-editor.js";
 export declare const TP_PETRI_PLACE = "petri-place";
 export declare const TP_PETRI_TRANSITION = "petri-transition";
@@ -38,25 +44,29 @@ export declare function getPetriReachabilityGraph(graph: Readonly<TpGraphDocumen
  *
  * @summary Edits and simulates place/transition Petri nets.
  * @tagname tp-graph-petri
+ * @cssprop --tp-graph-petri-place-fill Fill color of places.
+ * @cssprop --tp-graph-petri-transition-fill Fill color of transitions.
+ * @cssprop --tp-graph-petri-fired-color Fill color of a fired transition.
+ * @cssprop --tp-graph-petri-enabled-color Outline color of an enabled transition.
+ * @cssprop --tp-graph-petri-token-color Fill color of tokens inside a place.
  *
  *
  * @accessibility Exposes enabled transition controls as focusable buttons.
  * @keyboard {Enter / Space} Fires the focused enabled transition.
+ *  @event tp-graph-petri-change Emitted after adding a token. reason identifies the operation and graph contains the resulting snapshot.
+ * @eventdetail tp-graph-petri-change { reason: "add-token"; graph: TpGraphDocument }
+ * @event tp-graph-petri-error Emitted if adding a token from the UI fails. operation identifies the failed action.
+ * @eventdetail tp-graph-petri-error { error: unknown; operation: "add-token" }
+ * @event tp-graph-petri-fire Emitted after a transition fires and its animation finishes; marking maps each place ID to its remaining token count.
+ * @eventdetail tp-graph-petri-fire { transitionId: string; marking: Record<string, number>; graph: TpGraphDocument }
+ * @event tp-graph-petri-reset Emitted after the initial marking is restored; marking maps each place ID to its reset token count.
+ * @eventdetail tp-graph-petri-reset { marking: Record<string, number>; graph: TpGraphDocument }
  * @example
  * <tp-graph-petri id="petri-intro" grid="" grid-size="20" src="/docs/components/graph-petri/examples/petri-intro.json"></tp-graph-petri>
- *  @event tp-graph-change Emitted after adding a token, as well as for inherited graph mutations. reason identifies the operation and graph contains the resulting snapshot.
- * @eventdetail tp-graph-change { reason: string; graph: TpGraphDocument }
- * @event tp-graph-error Emitted if adding a token from the UI fails, or for an inherited graph loading or edge-editing failure. operation identifies the failed action.
- * @eventdetail tp-graph-error { error: unknown; operation: "add-token" | "load-src" | "reconnect-edge" | "add-edge"; src?: string }
- * @event tp-petri-fire Emitted after a transition fires and its animation finishes; marking maps each place ID to its remaining token count.
- * @eventdetail tp-petri-fire { transitionId: string; marking: Record<string, number>; graph: TpGraphDocument }
- * @event tp-petri-reset Emitted after the initial marking is restored; marking maps each place ID to its reset token count.
- * @eventdetail tp-petri-reset { marking: Record<string, number>; graph: TpGraphDocument }
  */
 export declare class TpGraphPetri extends TpGraphEditor {
-    private static readonly petriStyleId;
+    protected static readonly componentStyle: TpComponentStyle;
     constructor();
-    protected connectedCallback(): void;
     /**
      * @summary Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph.
      */
@@ -93,7 +103,7 @@ export declare class TpGraphPetri extends TpGraphEditor {
     protected bindExtensionEvents(): void;
     protected handlePaletteDrop(type: string, point: TpGraphPoint, target: Element | null): void;
     /**
-     * @summary Fires the enabled transition identified by transitionId, animates for duration milliseconds and emits tp-petri-fire. Resolves after animation; invalid or disabled transitions reject.
+     * @summary Fires the enabled transition identified by transitionId, animates for duration milliseconds and emits tp-graph-petri-fire. Resolves after animation; invalid or disabled transitions reject.
      */
     fire(transitionId: string, duration?: number): Promise<void>;
     /**
@@ -101,7 +111,7 @@ export declare class TpGraphPetri extends TpGraphEditor {
      */
     fireNext(duration?: number): Promise<string | null>;
     /**
-     * @summary Restores each place to its initial token count, clears fired-transition highlights and emits tp-petri-reset.
+     * @summary Restores each place to its initial token count, clears fired-transition highlights and emits tp-graph-petri-reset.
      */
     resetMarking(): void;
     get marking(): Record<string, number>;

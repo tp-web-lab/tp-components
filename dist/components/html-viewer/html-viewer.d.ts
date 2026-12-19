@@ -2,6 +2,7 @@
  * @module components/html-viewer
  * @summary Interactive HTML viewer with editable source, live rendering, and DOM inspection.
  */
+import type { TpComponentStyle } from "../base/base.js";
 import type { MarkupViewerExample, MarkupViewerMode } from "../markup-viewer/markup-viewer.js";
 import { TpMarkupViewer } from "../markup-viewer/markup-viewer.js";
 import "../object-tree/object-tree.js";
@@ -24,15 +25,26 @@ type HtmlViewerExample = MarkupViewerExample<HtmlViewerContext>;
  * @returns Complete HTML document.
  */
 export declare function buildIframeDocument(source: string, baseHref: string | null, loadTpComponents?: boolean): string;
+/** Reads the named HTML fragments without applying viewer-specific formatting. */
+export declare function extractHtmlExamples(source: string): {
+    label: string;
+    source: string;
+    description: string | undefined;
+}[];
 /**
  * The custom `<tp-html-viewer>` element provides an interactive HTML viewer with editable source, live rendering, and DOM inspection.
  *
  * @summary Provides an interactive HTML viewer with editable source, live rendering, and DOM inspection.
  * @tagname tp-html-viewer
+ * @cssprop [--tp-html-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-html-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-html-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @attr {boolean} allow-script = false - Allows executable scripts in the rendered example.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {boolean} no-loader = false - Disables automatic tp-loader injection when the example manages its own imports.
  * @attr {string} src = "" - URL of the HTML file to load into the viewer.
+ * @keyboard {Shift+Enter} Run the current source.
+ * @attr {"default" | "lite" | "simple"} mode = "default" - Viewer presentation: full controls, compact controls, or only source editor and rendered output.
  * @example
  * <tp-html-viewer>
  *   <script type="tp/html">
@@ -42,6 +54,7 @@ export declare function buildIframeDocument(source: string, baseHref: string | n
  * </tp-html-viewer>
  */
 export declare class TpHtmlViewer extends TpMarkupViewer<HtmlViewerMode, HtmlViewerContext> {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     protected readonly sourceLanguage = "html";
     protected readonly outputModes: readonly MarkupViewerMode<HtmlViewerMode>[];

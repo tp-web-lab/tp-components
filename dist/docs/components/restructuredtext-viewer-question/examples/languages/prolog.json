@@ -1,0 +1,22 @@
+{
+  "name": "tp-restructuredtext-viewer-question — Basic usage",
+  "entry": "/main.pl",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.pl",
+      "language": "prolog",
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-restructuredtext-viewer-question open=\\\"\\\" src=\\\"/docs/components/markup-viewer-question/examples/emphasis.rst\\\" test=\\\"/docs/components/markup-viewer-question/examples/emphasis.test.js\\\">\n  <dl>\n    <dt>Title</dt><dd>Semantic emphasis</dd>\n    <dt>Prompt</dt><dd>Mark Hello with strong emphasis. Open Code to edit, then submit.</dd>\n    <dt>Solution</dt><dd>Use the language's strong-emphasis syntax.</dd>\n  </dl>\n</tp-restructuredtext-viewer-question>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+    },
+    {
+      "path": "/query.pl",
+      "language": "prolog",
+      "content": "show_example."
+    }
+  ],
+  "query": "/query.pl"
+}

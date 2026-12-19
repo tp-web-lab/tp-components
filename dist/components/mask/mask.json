@@ -1,7 +1,7 @@
 {
   "tagname": "tp-mask",
   "classname": "TpMask",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Hides an anchored element and displays its own message in its place while active.",
   "examples": [
     {
@@ -29,9 +29,31 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -39,6 +61,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-mask></tp-mask>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-mask>`** element.\n\n  ```html\n  <tp-textfield id=\"mask-answer\" label=\"Answer\" value=\"Thursday\" clearable=\"\"></tp-textfield>\n  <tp-mask anchor=\"#mask-answer\" active=\"\">The answer is hidden until the review.</tp-mask>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/textfield/textfield.js\";\n  import \"/components/mask/mask.js\";\n\n  const textfield = document.createElement(\"tp-textfield\");\n  textfield.setAttribute(\"id\", \"mask-answer\");\n  textfield.setAttribute(\"label\", \"Answer\");\n  textfield.setAttribute(\"value\", \"Thursday\");\n  textfield.setAttribute(\"clearable\", \"\");\n  const component = document.createElement(\"tp-mask\");\n  component.setAttribute(\"anchor\", \"#mask-answer\");\n  component.setAttribute(\"active\", \"\");\n  component.textContent = \"The answer is hidden until the review.\";\n  document.body.append(textfield, component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Mask",
     "introduction": "The custom `<tp-mask>` element hides an anchored element and displays its own message in its place while active.",

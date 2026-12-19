@@ -1,7 +1,7 @@
 {
   "tagname": "tp-dragdrop",
   "classname": "TpDragdrop",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Enables content to be dragged and dropped between locations.",
   "examples": [
     {
@@ -38,7 +38,38 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "beginMove(item: HTMLElement): void",
+      "inherited": false,
+      "description": "Grabs a managed item and starts the standalone keyboard move workflow."
+    },
+    {
+      "name": "cancelMove(): void",
+      "inherited": false,
+      "description": "Cancels the active standalone move and announces its end."
+    },
+    {
+      "name": "dropMove(): void",
+      "inherited": false,
+      "description": "Emits the pending drop and ends the standalone move."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "targetMove(target: HTMLElement, position: TpDragDropPosition): void",
+      "inherited": false,
+      "description": "Chooses a managed drop target and announces the requested position."
+    }
+  ],
   "events": [
     {
       "name": "tp-dragdrop-drop",
@@ -65,7 +96,18 @@
       "detail": "{ source: HTMLElement }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -73,6 +115,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-dragdrop></tp-dragdrop>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/dragdrop/dragdrop.js\";\n\n  const section = document.createElement(\"section\");\n  section.setAttribute(\"id\", \"tasks\");\n  const p = document.createElement(\"p\");\n  p.setAttribute(\"data-task\", \"\");\n  p.textContent = \"Draft\";\n  section.append(p);\n  const p2 = document.createElement(\"p\");\n  p2.setAttribute(\"data-task\", \"\");\n  p2.textContent = \"Review\";\n  section.append(p2);\n  const component = document.createElement(\"tp-dragdrop\");\n  component.setAttribute(\"root\", \"#tasks\");\n  component.setAttribute(\"items\", \"[data-task]\");\n  section.append(component);\n  document.body.append(section);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Drag and drop",
     "introduction": "The custom `<tp-dragdrop>` element enables content to be dragged and dropped between locations.",

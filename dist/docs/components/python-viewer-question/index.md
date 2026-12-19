@@ -2,33 +2,20 @@
 <!-- -->
 # <tp-icon name="python-viewer-question" library="components" size="1.25em"></tp-icon> Python viewer question
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-python-viewer-question>` element presents and grades Python programming exercises.
 
-<div class="tp-component-doc-example">
-
 <!-- tp-docgen:introduction:start -->
-<tp-python-viewer-question open="" src="/docs/components/playground-question/examples/python/double.py" test="/docs/components/playground-question/examples/python/double.test.py">
+<tp-python-viewer-question open="" src="/docs/components/playground-question/examples/python/double.py">
   <dl>
     <dt>Title</dt><dd>Double a number</dd>
     <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.</dd>
+    <dt>Feedback</dt><dd>/docs/components/playground-question/examples/python/double.test.py</dd>
     <dt>Solution</dt><dd>Return value * 2.</dd>
   </dl>
 </tp-python-viewer-question>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -38,23 +25,200 @@ The custom `<tp-python-viewer-question>` element presents and grades Python prog
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-python-viewer-question></tp-python-viewer-question>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-python-viewer-question>`.
+
+  ```html
+  <tp-python-viewer-question open="" src="/docs/components/playground-question/examples/python/double.py">
+    <dl>
+      <dt>Title</dt><dd>Double a number</dd>
+      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.</dd>
+      <dt>Feedback</dt><dd>/docs/components/playground-question/examples/python/double.test.py</dd>
+      <dt>Solution</dt><dd>Return value * 2.</dd>
+    </dl>
+  </tp-python-viewer-question>
+  ```
+
+internal script
+: ```html
+  <tp-python-viewer-question>
+    <script type="tp/python">
+      def square(x):
+          return x * x
+    </script>
+  </tp-python-viewer-question>
+  ```
+
+  The component also accepts `tp/python-viewer-question` and `tp/tp-python-viewer-question`.
+
+external file
+: ```html
+  <tp-python-viewer-question src="/docs/components/playground-question/examples/python/double.py"></tp-python-viewer-question>
+  ```
+
+Javascript API
+: ```js
+  import "/components/python-viewer-question/python-viewer-question.js";
+
+  const component = document.createElement("tp-python-viewer-question");
+  component.setAttribute("open", "");
+  component.setAttribute("src", "/docs/components/playground-question/examples/python/double.py");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "Double a number";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Prompt";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "Complete double so it returns twice its argument. Open Code to edit, then submit to run the tests.";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Feedback";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  dd3.textContent = "/docs/components/playground-question/examples/python/double.test.py";
+  dl.append(dd3);
+  const dt4 = document.createElement("dt");
+  dt4.textContent = "Solution";
+  dl.append(dt4);
+  const dd4 = document.createElement("dd");
+  dd4.textContent = "Return value * 2.";
+  dl.append(dd4);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To allow sending AI prompts to the selected provider, add the boolean `ai-api` attribute.
+- To choose an AI provider and model, set `ai-assistant` to a provider name or a `provider/model` pair.
+- To load a saved Markdown explanation, set `ai-explanation-src` to its URL.
+- To enable AI explanations for solutions, set `ai-help` to a supported assistance mode such as `solution`.
+- To choose how blanks accept answers, set `mode` to `opened`, `closed` or `mixed`.
+- To open the question’s input or output panel, set `open` to `input`, `output` or `both`.
+- To display the numerical score in submission feedback, add the boolean `score` attribute.
+- To load a program, JSON project or Markdown exercise, set `src` to its URL.
+- To supply a legacy test file, set `test` to its URL.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To expand or collapse the question, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the question title.
+
 ### Authoring
 
 The inherited `timing="hh:mm:ss"` attribute enables the [timed-question flow](../question/index.md). Start begins the countdown; Continue restores access after expiry without clearing the response.
 
 The language and interface are fixed by the tag: this component always creates [`tp-python-viewer`](../python-viewer/index.md). There are no `language` or `mode` attributes. For the other interface, use [`tp-python-playground-question`](../python-playground-question/index.md).
 
-Inherit `src` and `test` from [TpPlaygroundQuestion](../playground-question/index.md): `src` is a Python source file or JSON project, and `test` is a Python test file. Both default to an empty string. Inherited `open` controls the initial disclosure state (closed when absent). Declare Title, Prompt and optional Solution with a definition list; Form and test Feedback are generated.
+Inherit `src` and `test` from [TpPlaygroundQuestion](../playground-question/index.md): `src` is a Python source file or JSON project, and `test` is a Python test file. Both default to an empty string. Inherited `open` controls the initial disclosure state (closed when absent). Declare Title, Prompt, an optional Feedback test filename and optional Solution with a definition list; the response editor and test report are generated.
 
 Tests use unittest; import the learner module by its filename without `.py`. The introductory source intentionally adds 1 instead of multiplying by 2: correct it and submit again to compare failing and passing reports.
 
 Each submission fetches fresh tests and executes a project snapshot without replacing the learner's source or preview. Changing src or test recreates the form and discards unsaved edits. Reset, reconfiguration and disconnection invalidate pending reports. These are browser-side formative tests, not secure grading; use trusted sources. There is no execution-time limit for infinite loops.
 
-### Programming notes
+#### External source (`src`)
+
+`src` is the URL of a source file or a JSON project to edit. It is forwarded to the embedded playground or viewer. `test` is the separate test file used when submitting the current program.
+
+The default is an empty string. Relative URLs are resolved from the containing document. Changing `src` loads a new exercise source and cancels the previous test report. It does not load the question’s Title, Prompt or Solution: these remain in the question’s description list.
+
+#### Optional test feedback
+
+The Basic usage and Explicit Feedback file examples start with the same deliberate error in all six languages: `double(x)` computes `x + 1`. The tests check `double(3) = 6`, `double(0) = 0` and `double(-2) = -4`: all three initially fail, including zero. Change the calculation to `x * 2` and submit again; all three pass.
+
+The **Explicit Feedback file** example provides the editable program directly in a `script` with its `tp/` language type. Its **Feedback** entry gives the test filename or path. It uses neither `src` nor a `test` attribute. Submit, correct `double`, then submit again to compare failing and passing results.
+
+In the question's definition list, **Feedback** can contain the filename or path of an external test file. The file is optional. The existing `test` attribute and **Test** field are also accepted; the Feedback field takes precedence.
+
+```html
+<dt>Feedback</dt>
+<dd>double.test.py</dd>
+```
+
+In a Markdown exercise loaded with `src`:
+
+```markdown
+Feedback
+: double.test.py
+```
+
+Links are also accepted for compatibility. Relative filenames and links resolve from the document containing the question, or from the exercise file when it is loaded with `src`. Submit fetches the tests and runs them on a snapshot of the learner's current editor contents, including unsaved changes. It does not reload the initial program or use the Solution. Edits made while tests are loading belong to the next submission. Every submission starts a fresh test execution and replaces the previous report; Reset cancels an unfinished run.
+
+Feedback displays the test results and final summary in the console, without an additional table. Each test occupies one console line: its name, status and a concise failure reason when applicable. A single final line summarizes the suite. Loading or execution errors are reported in Feedback. Without a test file, Submit displays “No tests provided.” and does not mark the answer as correct.
+
+### Programming
+
+#### Programming notes
 
 This class extends `TpPlaygroundQuestion<TpPythonViewer>` and implements only the factory for its response control. Test loading, repeated submission, Feedback and cleanup are shared by the generic base. The inherited `tp-question-submit` event exposes a project snapshot in `detail.value`.
 
-### Importing
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-python-viewer-question`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -75,7 +239,7 @@ import
   import "/path/to/components/python-viewer-question/python-viewer-question.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/python-viewer-question/python-viewer-question.js";
   ```
@@ -84,30 +248,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit double and submit to inspect failing tests, then correct addition to multiplication and submit again. Reset restores the initial code.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/python-viewer-question/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -138,6 +280,10 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-iframe>`](#/components/iframe/index.md) : Controlled iframe component.
 - [`<tp-python-viewer>`](#/components/python-viewer/index.md) : Compact Python code viewer and runner.
 - [`<tp-question>`](#/components/question/index.md) : Base description-list container for question components.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 

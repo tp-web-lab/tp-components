@@ -1,7 +1,7 @@
 {
   "tagname": "tp-formula-picker",
   "classname": "TpFormulaPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Browses and selects spreadsheet functions.",
   "examples": [
     {
@@ -10,7 +10,18 @@
     }
   ],
   "attributes": [],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [
     {
       "name": "tp-formula-picker-select",
@@ -19,7 +30,18 @@
       "detail": "{ name: string; formula: string; selectionStart: number; selectionEnd: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -33,6 +55,7 @@
       "summary": "Excel-compatible formula functions."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-formula-picker></tp-formula-picker>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/formula-picker/formula-picker.js\";\n\n  const component = document.createElement(\"tp-formula-picker\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Formula picker",
     "introduction": "The custom `<tp-formula-picker>` element browses and selects spreadsheet functions.",

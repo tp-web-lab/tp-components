@@ -1,3 +1,7 @@
+/**
+ * @module components/playground/playground-build-utils
+ * @summary Shared utilities for building playground execution documents.
+ */
 import type { ImportMap } from "../../utilities/importmap/importmap-types.js";
 import type { TpFile } from "../filesystem/filesystem.types.js";
 import type { TpProject } from "./project.js";
@@ -6,7 +10,7 @@ import type { TpProject } from "./project.js";
  *
  * @summary Represents a simple source-file family.
  */
-export type TpSourceKind = "javascript" | "typescript" | "python" | "html" | "css" | "json" | "markdown" | "latex" | "prolog" | "text";
+export type TpSourceKind = "javascript" | "typescript" | "python" | "scheme" | "ocaml" | "html" | "css" | "json" | "markdown" | "latex" | "prolog" | "text";
 /**
  * Returns whether a module specifier should be left untouched.
  *

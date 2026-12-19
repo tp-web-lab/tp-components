@@ -1,3 +1,6 @@
+/**
+ * @module components/fill-blank/fields
+ */
 import type { TpBlank } from "../blank/blank.js";
 import type { TpMathfield } from "../mathfield/mathfield.js";
 /** Supported stored-answer controls; tp-textfield contributes its native input or textarea. */

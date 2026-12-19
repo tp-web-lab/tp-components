@@ -1,0 +1,51 @@
+/** @module components/map/map-planner */
+import type { Map as LeafletMap } from "leaflet";
+import "../button/button.js";
+import "../radio-list/radio-list.js";
+import { type MapPoint } from "./drawings.js";
+import { type MapLocation } from "./gpx.js";
+import type { TpMap } from "./map.js";
+import { type MapRoute } from "./map-services.js";
+type Panel = "search" | "routing";
+/** Per-map asynchronous state and Leaflet overlays, independent of the drawing history. */
+export declare class MapPlanner {
+    private readonly host;
+    private panel;
+    private mode;
+    private matches;
+    private stops;
+    private route;
+    private result;
+    private searchRequest;
+    private routeRequest;
+    private layer;
+    private map;
+    private L;
+    private query;
+    private searchMessage;
+    private routeMessage;
+    constructor(host: TpMap);
+    get routing(): boolean;
+    get waypoints(): MapLocation[];
+    get hasLocations(): boolean;
+    private displayPoint;
+    private routePoints;
+    fitPoints(): MapPoint[];
+    get itinerary(): MapRoute | null;
+    attach(L: typeof import("leaflet"), map: LeafletMap): void;
+    detach(): void;
+    close(): void;
+    private reflectMode;
+    toggle(mode: Panel): void;
+    private showMatches;
+    clearSearch(): void;
+    search(query: string): Promise<MapLocation[]>;
+    select(index: number): void;
+    invalidate(): void;
+    replace(stops: MapLocation[]): void;
+    private refresh;
+    private draw;
+    calculate(): Promise<MapRoute | null>;
+    save(): Promise<void>;
+}
+export {};

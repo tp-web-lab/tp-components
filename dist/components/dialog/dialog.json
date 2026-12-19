@@ -1,7 +1,7 @@
 {
   "tagname": "tp-dialog",
   "classname": "TpDialog",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays a confirm/cancel dialog.",
   "examples": [
     {
@@ -15,6 +15,16 @@
       "name": "close(action: \"confirm\" | \"cancel\" = \"cancel\"): void",
       "inherited": false,
       "description": "Closes the dialog with action confirm or cancel and emits tp-dialog-close carrying that action; defaults to cancel."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "setContent(options: {\n\t\ttitle?: string;\n\t\tbody?: Node[];\n\t\tconfirmText?: string;\n\t\tcancelText?: string;\n\t}): void",
@@ -35,9 +45,30 @@
       "detail": "{ action: \"confirm\" | \"cancel\" }"
     }
   ],
-  "cssproperties": [],
-  "dependencies": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    }
+  ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-dialog></tp-dialog>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/dialog/dialog.js\";\n\n  const component = document.createElement(\"tp-dialog\");\n  document.body.append(component);\n  const message = document.createElement(\"p\");\n  message.textContent = \"Save your changes?\";\n  component.setContent({ title: \"Confirm\", body: [message] });\n  component.show();\n  ```\n:::::",
   "userHelp": {
     "displayName": "Dialog",
     "introduction": "The custom `<tp-dialog>` element displays a confirm/cancel dialog.",

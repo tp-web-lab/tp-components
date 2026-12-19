@@ -1,3 +1,7 @@
+/**
+ * @module utilities/components/choice-label
+ * @summary Label placement and shared styles for choice controls.
+ */
 export { default as choiceLabelStyle } from "./choice-label.css?inline";
 /** Logical positions shared by radio and checkbox group labels. */
 export type TpChoiceLabelPosition = "top" | "bottom" | "start" | "end";

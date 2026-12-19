@@ -1,7 +1,7 @@
 {
   "tagname": "tp-code-comment",
   "classname": "TpCodeComment",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Associates an ordered annotation list with numbered comments in a code editor.",
   "examples": [
     {
@@ -12,7 +12,7 @@
   "attributes": [
     {
       "name": "for",
-      "description": "Exact ID, without #, of the tp-code-editor to annotate.",
+      "description": "ID of the code editor or markup viewer to annotate, without a leading #.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -29,9 +29,36 @@
       "default": "false"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-code-comment-marker-size",
+      "default": "1.25em",
+      "description": "Size of a numbered comment marker."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -51,6 +78,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-code-comment></tp-code-comment>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the ordered list directly inside the **`<tp-code-comment>`** element.\n\n  ```html\n  <tp-code-editor id=\"sum\" language=\"javascript\" value=\"const sum = a + b; // &lt;1&gt;\"></tp-code-editor>\n  <tp-code-comment for=\"sum\">\n    <ol><li>Add the two numbers.</li></ol>\n  </tp-code-comment>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/code-editor/code-editor.js\";\n  import \"/components/code-comment/code-comment.js\";\n\n  const codeEditor = document.createElement(\"tp-code-editor\");\n  codeEditor.setAttribute(\"id\", \"commented-function\");\n  codeEditor.setAttribute(\"language\", \"typescript\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/typescript\");\n  script.textContent = \"function f(x: number): number {\\n  if (x > 0) { return 2 * x; } // <1>\\n  else { return 4 * x; } // <2>\\n}\";\n  codeEditor.append(script);\n  const component = document.createElement(\"tp-code-comment\");\n  component.setAttribute(\"for\", \"commented-function\");\n  const ol = document.createElement(\"ol\");\n  const li = document.createElement(\"li\");\n  li.textContent = \"Positive values are doubled.\";\n  ol.append(li);\n  const li2 = document.createElement(\"li\");\n  li2.textContent = \"Zero and negative values are multiplied by four.\";\n  ol.append(li2);\n  component.append(ol);\n  document.body.append(codeEditor, component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Code comments",
     "introduction": "The custom `<tp-code-comment>` element associates an ordered annotation list with numbered comments in a code editor.",

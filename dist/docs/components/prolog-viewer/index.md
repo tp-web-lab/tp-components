@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="prolog-viewer" library="components" size="1.25em"></tp-icon> Prolog Viewer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-prolog-viewer>` element displays and runs one Prolog example in a compact interface.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-prolog-viewer src="/docs/components/_shared/intro-projects/prolog.json"></tp-prolog-viewer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -41,7 +27,13 @@ no content
   ```
   Without explicit content, the viewer opens two empty editors: `program.pl` and `query.pl`.
 
-script without filename
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
+internal script
 : ```html
   <tp-prolog-viewer>
     <script type="tp/prolog">
@@ -56,8 +48,7 @@ script without filename
   ```
   A single script without `filename` initializes `program.pl`; the viewer creates an empty `query.pl` editor so the user can enter a query.
 
-scripts with filename
-: ```html
+  ```html
   <tp-prolog-viewer>
     <script type="tp/prolog" filename="program.pl">
       parent(ada, byron).
@@ -75,7 +66,9 @@ scripts with filename
   Internal scripts may use `type="tp/prolog"` (recommended) or `type="tp/prolog-viewer"`.
   Use `filename="program.pl"` and `filename="query.pl"` to initialize the two editors. Their content is dedented before it is added to the project.
 
-external project
+  The component also accepts `tp/prolog-viewer` and `tp/tp-prolog-viewer`.
+
+external file
 : ```html
   <tp-prolog-viewer src="./example.json"></tp-prolog-viewer>
   ```
@@ -103,8 +96,7 @@ external project
   }
   ```
 
-project directory
-: ```html
+  ```html
   <tp-prolog-viewer repository="./example/"></tp-prolog-viewer>
   ```
   The `repository` directory contains the project metadata and files.
@@ -146,11 +138,38 @@ project directory
   ```prolog
   grandparent(ada, Grandchild).
   ```
+
+Javascript API
+: ```js
+  import "/components/prolog-viewer/prolog-viewer.js";
+
+  const component = document.createElement("tp-prolog-viewer");
+  component.setAttribute("src", "/docs/components/_shared/intro-projects/prolog.json");
+  document.body.append(component);
+  ```
 :::
 
-The Prolog viewer displays `program.pl` and `query.pl` in two labeled editors. Edit either file, then use **Run** to execute the current query against the current program.
+### Initial configuration
+
+- To open the compact interface when no mode is specified, add the boolean `lite` attribute.
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To load a project, set `repository` to the directory path.
+- To load a JSON project or a source file, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To run the current source from the viewer, including while editing code, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+- To run the current project, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
 ### Authoring
+
+Use **Run** to execute the current query in `query.pl` against the program in `program.pl`.
 
 The `src` attribute accepts either a JSON project or a single prolog source file (`.pl`). For a source file, the component creates a project using its filename as the entry point and adds an `index.html` containing `<main id="app"></main>`.
 
@@ -158,9 +177,78 @@ The `src` attribute accepts either a JSON project or a single prolog source file
 <tp-prolog-viewer src="/docs/components/_shared/single-source/example.pl"></tp-prolog-viewer>
 ```
 
-Source contents are preserved. URL query parameters do not affect extension detection. Dependencies and companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files produce a console error. Existing JSON sources, including extensionless URLs, remain supported.
+Source contents are preserved. URL query parameters do not affect extension detection. Dependencies and companion files are not fetched automatically: use a JSON project or `repository` for multiple files. Source priority remains `src`, then `repository`, then internal content. Missing or incompatible files display an error in the output. Existing JSON sources, including extensionless URLs, remain supported.
 
-### Importing
+#### Configuration
+
+Results, printed messages, JavaScript `console.log`/`console.info`/`console.warn`/`console.error` calls and errors appear in the rendered output. There is no separate console or Console button. This also applies to executable cells in exported HTML notebooks.
+
+Engine versions and documentation links are displayed only in the Prolog interpreter, once per page.
+
+#### SWI-Prolog runtime
+
+Prolog runs on demand with SWI-Prolog WASM (distribution `swipl-wasm` 8.3.1). Execution uses the same runtime in viewers, playgrounds, notebooks, questions and exported HTML notebooks. Prolog source files retain their modules and relative `use_module`/`include` paths.
+
+Use `library(clpfd)` for integer constraints, including `ins`, `#=` and `labeling/2`; `library(clpq)` and `library(clpr)` provide rational and real constraints. Unlabelled answers retain their residual constraints. Programs written for the previous runtime should replace `library(clpz)` with `library(clpfd)`.
+
+`library(wasm)` provides direct JavaScript and DOM access through `:=/2`. `library(dom)` provides HTML creation and event bindings; its DOM is the execution iframe's document. This is SWI-Prolog's native DOM library, not the former TP DOM simulation. For Tau-style predicates such as `get_by_id/2` and `set_html/2`, use `library(dialect/tau/dom)` where supported. See the [SWI-Prolog WASM manual](https://www.swi-prolog.org/pldoc/man?section=wasm-version).
+
+Tests can use [PlUnit](https://www.swi-prolog.org/pldoc/package/plunit.html): load `library(plunit)`, declare a suite with `begin_tests/1` and `end_tests/1`, and write `test/1` or `test/2` clauses. The test command runs `run_tests/0` and reports success or failure. Existing TP `:- test(Name, Goal[, Expected]).` directives remain supported in files without a PlUnit suite.
+
+#### Presentation mode
+
+Set `mode="default"` for the standard viewer, `mode="lite"` for the compact presentation, or `mode="simple"` for only the source editor and rendered output. Simple mode always shows both panes, hides the viewer toolbar and uses <kbd>Shift</kbd>+<kbd>Enter</kbd> to run the edited source. The panes adapt to the available width.
+
+The historical boolean `lite` attribute remains an alias for `mode="lite"` when `mode` is absent. An explicit `mode` takes precedence; unsupported values use `default`. Changing the mode preserves the current editable source.
+
+Programming viewers already use a compact toolbar, so `lite` retains their standard controls. In all three modes, messages and errors appear directly in the output.
+
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-prolog-viewer`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -181,7 +269,7 @@ import
   import "/path/to/components/prolog-viewer/prolog-viewer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/prolog-viewer/prolog-viewer.js";
   ```
@@ -190,45 +278,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the rendered output of the supplied prolog example and open the source panel to compare it with the code.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-src
-: Inspect the output produced by loading the external source file.
-
-script without filename
-: Inspect the output produced from the embedded source script.
-
-scripts with filename
-: Inspect the output produced from embedded scripts with explicit filenames.
-
-error
-: Run the intentionally failing example and inspect the reported error.
-
-Single source file
-: Load the standalone prolog file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/prolog-viewer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

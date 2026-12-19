@@ -1,7 +1,7 @@
 {
   "tagname": "tp-box",
   "classname": "TpBox",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Wraps content in a configurable bordered box.",
   "examples": [
     {
@@ -47,9 +47,30 @@
       "default": "\"1rem\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-box-background",
       "default": "var(--tp-paper-color, transparent)",
@@ -83,6 +104,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-box></tp-box>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-box>`** element.\n\n  ```html\n  <tp-box>\n    <p>The workshop starts at <strong>9 a.m.</strong></p>\n  </tp-box>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-box\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"Installation instructions\";\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Box",
     "introduction": "The custom `<tp-box>` element wraps content in a configurable bordered box.",

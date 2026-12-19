@@ -1,0 +1,5 @@
+function e(e){let t=document.createElement(`template`);t.innerHTML=e;let n=/^(address|article|aside|blockquote|caption|col|colgroup|dd|details|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)$/,r=e=>[...e.childNodes].every(e=>e.nodeType===Node.TEXT_NODE?!e.textContent?.trim():e instanceof Element&&n.test(e.localName)),i=(e,t)=>{let n=`  `.repeat(t);if(!e.children.length||!r(e)||e.matches(`pre,script,style,textarea,code,svg,math,[style]`))return n+e.outerHTML;let a=e.cloneNode(!1),o=`</${e.localName}>`;return`${n}${a.outerHTML.slice(0,-o.length)}\n${[...e.children].map(e=>i(e,t+1)).join(`
+`)}\n${n}${o}`};return r(t.content)?[...t.content.children].map(e=>i(e,0)).join(`
+
+`):e}export{e as formatMarkupHtml};
+//# sourceMappingURL=format-markup-html.js.map

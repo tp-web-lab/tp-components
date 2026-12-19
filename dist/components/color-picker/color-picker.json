@@ -1,7 +1,7 @@
 {
   "tagname": "tp-color-picker",
   "classname": "TpColorPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Browses and selects colors from the available palettes.",
   "examples": [
     {
@@ -10,7 +10,28 @@
     }
   ],
   "attributes": [],
-  "methods": [],
+  "methods": [
+    {
+      "name": "copyToken(tokenName: string): Promise<void>",
+      "inherited": false,
+      "description": "Copies a CSS token reference and emits the same selection event as a swatch click."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "scrollToSection(targetId: string): void",
+      "inherited": false,
+      "description": "Scrolls to a palette section or token card by its element identifier."
+    }
+  ],
   "events": [
     {
       "name": "tp-color-picker-copy-error",
@@ -25,7 +46,18 @@
       "detail": "{ token: string; value: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -33,6 +65,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-color-picker></tp-color-picker>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/color-picker/color-picker.js\";\n\n  const component = document.createElement(\"tp-color-picker\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Color picker",
     "introduction": "The custom `<tp-color-picker>` element browses and selects colors from the available palettes.",

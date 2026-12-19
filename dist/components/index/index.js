@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/index.js";export{e as TpIndex};

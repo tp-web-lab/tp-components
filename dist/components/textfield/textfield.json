@@ -1,7 +1,7 @@
 {
   "tagname": "tp-textfield",
   "classname": "TpTextfield",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a single-line and automatically growing multiline text field.",
   "examples": [
     {
@@ -31,6 +31,15 @@
     {
       "name": "clearable",
       "description": "Shows the clear button; it is disabled when empty, readonly or disabled.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "copy-code",
+      "description": "Shows a button to copy the current value.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -168,7 +177,7 @@
     {
       "name": "clear(): void",
       "inherited": false,
-      "description": "Clears the field and emits `input`, `change`, and `tp-clear`."
+      "description": "Clears the field and emits `input`, `change`, and `tp-textfield-clear`."
     },
     {
       "name": "focus(options?: FocusOptions): void",
@@ -179,6 +188,16 @@
       "name": "getValue(): string",
       "inherited": false,
       "description": "Returns the current text for clipboard integration."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "select(): void",
@@ -200,13 +219,23 @@
       "detail": "void"
     },
     {
-      "name": "tp-clear",
+      "name": "tp-textfield-clear",
       "emitted": true,
       "description": "Emitted after the embedded button clears the value.",
       "detail": "void"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-textfield-background",
       "default": "var(--tp-paper-color)",
@@ -248,6 +277,11 @@
       "description": "Inner spacing before and after the input value; additional space is reserved for action buttons."
     },
     {
+      "name": "--tp-textfield-prefix-icon-size",
+      "default": "1.25em",
+      "description": "Size of the field prefix icon."
+    },
+    {
       "name": "--tp-textfield-radius",
       "default": "var(--tp-border-radius-sm)",
       "description": "Corner radius of the input control."
@@ -258,9 +292,19 @@
       "description": "Color of the asterisk marking a required field."
     },
     {
+      "name": "--tp-textfield-type-icon-size",
+      "default": "1.25em",
+      "description": "Size of the field type marker."
+    },
+    {
       "name": "--tp-textfield-value-font-weight",
       "default": "400",
       "description": "Font weight of the displayed input value."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
     }
   ],
   "dependencies": [
@@ -282,10 +326,11 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-textfield></tp-textfield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-textfield value=\"Ada\"></tp-textfield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/textfield/textfield.js\";\n\n  const component = document.createElement(\"tp-textfield\");\n  component.setAttribute(\"label\", \"Name\");\n  component.setAttribute(\"value\", \"Ada\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Text field",
     "introduction": "The custom `<tp-textfield>` element provides a single-line and automatically growing multiline text field.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Type or edit text in the field. |\n| Copy code | Copy the current text to the clipboard. |\n| Using the component | The trailing clear button removes its contents when clearing is available. |\n| Using the component | A required-field marker means you must provide a value before submitting the form. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Typing | <kbd>Enter</kbd> or edit the value using the field controls; read-only and disabled fields cannot be edited. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Copy code | Copy the current text to the clipboard. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Clear | Activate the clear button when available. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Type or edit text in the field. |\n| :tp-icon:{name=\"copy\" size=\"2em\"} Copy code (when enabled) | Copy the current text to the clipboard. |\n| Using the component | The trailing clear button removes its contents when clearing is available. |\n| Using the component | A required-field marker means you must provide a value before submitting the form. |\n| :tp-icon:{name=\"close\" size=\"2em\"} Clear | Clear. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Typing | <kbd>Enter</kbd> or edit the value using the field controls; read-only and disabled fields cannot be edited. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Copy code | Copy the current text to the clipboard. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Clear | Activate the clear button when available. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

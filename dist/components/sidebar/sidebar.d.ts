@@ -1,4 +1,13 @@
-import { TpBase } from "../base/base";
+/**
+ * @module components/sidebar
+ * @summary Sidebar layout component.
+ */
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
+import { TpRenderable } from "../base/base";
+import type { TpComponentStyle } from "../base/base.js";
 /**
  * The custom `<tp-sidebar>` element creates a two-column sidebar and content layout.
  *
@@ -20,11 +29,8 @@ import { TpBase } from "../base/base";
  *   <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>
  * </tp-sidebar>
  */
-export declare class TpSidebar extends TpBase {
-    /**
-     * Identifiant de la feuille de styles globale injectée une seule fois.
-     */
-    private static readonly styleId;
+export declare class TpSidebar extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Liste des attributs observés.
      */
@@ -64,11 +70,7 @@ export declare class TpSidebar extends TpBase {
      */
     disconnectedCallback(): void;
     /**
-     * Injecte la feuille de styles globale une seule fois.
-     */
-    private ensureStyles;
-    /**
      * Met à jour les variables CSS et styles inline de l'instance.
      */
-    private updateStyles;
+    protected render(): void;
 }

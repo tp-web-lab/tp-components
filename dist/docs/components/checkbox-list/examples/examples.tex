@@ -1,9 +1,13 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-checkbox-list name="topics" value="1,3">
-    <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-  </tp-checkbox-list>|
+\wcTpCheckboxList[name=topics,value={1,3}]{
+  \begin{itemize}
+    \item HTML
+    \item CSS
+    \item JavaScript
+  \end{itemize}
+}
 \end{document}
 
 % !tp-example Javascript API
@@ -38,4 +42,17 @@ example.append(element1);
 
 document.body.append(example);
 |
+\end{document}
+
+% !tp-example Selection dropdown
+\documentclass{article}
+\begin{document}
+\wcTpCheckboxList[select,label=Topics,name=topics,value={1,3}]{
+  \wcUl{
+    \wcLi{HTML}
+    \wcLi[disabled]{CSS (unavailable)}
+    \wcLi{JavaScript}
+    \wcLi{Python}
+  }
+}
 \end{document}

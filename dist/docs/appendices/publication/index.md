@@ -1,6 +1,6 @@
 # Publishing the documentation
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all brand></tp-toc>
 
 The documentation is published at [tp-web-lab.github.io/tp-components](https://tp-web-lab.github.io/tp-components/). A push to `main` starts the **Documentation Pages** workflow: it builds the library and documentation, prepares the site for its public URL, and deploys it through GitHub Pages. Publishing to npm is a separate operation and is not required for this site.
 

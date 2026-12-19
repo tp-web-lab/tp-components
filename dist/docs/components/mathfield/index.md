@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="mathfield" library="components" size="1.25em"></tp-icon> Math field
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-mathfield>` element provides a mathematical expression field with live LaTeX or AsciiMath rendering.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-mathfield label="Formula" value="E = mc^2" clearable=""></tp-mathfield>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,17 +18,79 @@ The custom `<tp-mathfield>` element provides a mathematical expression field wit
 <!-- -->
 ## Usage
 
-### Configuration
+### Initial content
 
-Click the mathfield mark to choose `latexmath` or `asciimath`. A check marks the active notation. Changing notation updates `mode` and the preview without converting the expression source; the selector is disabled when the field is readonly or disabled.
+::::: tp-tabs
+no content
+: ```html
+  <tp-mathfield></tp-mathfield>
+  ```
+
+value attribute
+: ```html
+  <tp-mathfield value="E = mc^2"></tp-mathfield>
+  ```
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/mathfield/mathfield.js";
+
+  const component = document.createElement("tp-mathfield");
+  component.setAttribute("label", "Formula");
+  component.setAttribute("value", "E = mc^2");
+  component.setAttribute("clearable", "");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To suggest an autofill category to the browser, set `autocomplete` to a native autocomplete token.
+- To show the clear button, add the boolean `clearable` attribute.
+- To show copy buttons for the current value (and rendered SVG for mathematical fields), add the boolean `copy-code` attribute.
+- To disable the field, add the boolean `disabled` attribute.
+- To display a label for the field, set `label` to the label text.
+- To position the label, set `label-position` to `top`, `bottom`, `start` or `end`.
+- To offer a visual MathLive editor in LaTeX mode, loaded on first opening, add the boolean `mathlive` attribute.
+- To choose mathematical notation, set `mode` to `latexmath` or `asciimath`.
+- To use a multiline editor and display-style rendering, add the boolean `multiline` attribute.
+- To name the field in form data, set `name` to the field name.
+- To show a hint when the field is empty, set `placeholder` to the hint text.
+- To open the rendered MathJax preview panel, add the boolean `preview` attribute.
+- To prevent value editing, add the boolean `readonly` attribute.
+- To mark the field as required, add the boolean `required` attribute.
+- To keep a minimum number of lines visible, set `rows` to the row count.
+- To supply a formula inline, set `value` to the expression.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To close the visual editor when its menus are closed, press <kbd>Escape</kbd> in the visual editor.
+- To open the visual LaTeX editor, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the pencil.
+- To clear the expression using its focused clear button, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To open the notation menu from the focused field mark, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Authoring
 
 All fields use the same inline convention: ``:tp-mathfield:`identifier`{value="E = mc^2" placeholder="…"}``. The inline content initializes `name` only; it never sets `id`, `label` or `value`. An explicit `name` takes precedence. Use `value` for initial content and `placeholder` for a hint; omitting `value` keeps the component's normal default. The HTML equivalent is `<tp-mathfield name="identifier" value="E = mc^2" placeholder="…"></tp-mathfield>`.
 
-The `mathfield-mark` icon on the right is a button that opens a `tp-dropdown` notation menu. Its `latexmath` and `asciimath` entries show a check before the active mode. The check also follows programmatic changes to `mode`. Add `clearable` to show its clear button; without this attribute the button is hidden. When visible, the button is disabled if the expression is empty, readonly or disabled. Preview and copy controls remain available alongside these markers.
+The `mathfield-mark` icon on the right is a button that opens a `tp-dropdown` notation menu. Its `latexmath` and `asciimath` entries show a check before the active mode. The check also follows programmatic changes to `mode`. Add `clearable` to show its clear button; without this attribute the button is hidden. When visible, the button is disabled if the expression is empty, readonly or disabled. Preview remains available alongside these markers; add `copy-code` to show copy controls.
 
-The default `mode="latexmath"` interprets the value as LaTeX and displays the placeholder `Type LaTeX formula...`. Set `mode="asciimath"` to enter an AsciiMath expression and use the corresponding default placeholder. The source remains editable in a `tp-textfield`. A `tp-copy-code` action copies the formula source between the optional Clear button and the always-visible Eye button. Select Eye, or set `preview`, to reveal a MathJax rendering prepared in advance through `tp-markdown`; its own copy action copies the generated SVG. The preview shows the formula and its copy action, without a notation prefix. With `multiline`, the panel appears below the field.
+The default `mode="latexmath"` interprets the value as LaTeX and displays the placeholder `Type LaTeX formula...`. Set `mode="asciimath"` to enter an AsciiMath expression and use the corresponding default placeholder. The source remains editable in a `tp-textfield`. With `copy-code`, a `tp-copy-code` action copies the formula source between the optional Clear button and the always-visible Eye button. Select Eye, or set `preview`, to reveal a MathJax rendering prepared in advance through `tp-markdown`; when `copy-code` is present, its own copy action copies the generated SVG. The preview shows the formula and its copy action, without a notation prefix. With `multiline`, the panel appears below the field.
 
 Add `mathlive` to offer a pencil icon button between source copy and Eye in LaTeX mode. It opens a MathLive `<math-field>` with a virtual keyboard; edits update the LaTeX source and preview immediately, and source edits update the visual editor. MathLive and its fonts load locally on the first opening. The icon changes to a crossed-out pencil while the editor is open. Close it using that icon or Escape. Changing to AsciiMath, removing `mathlive`, or making the field readonly or disabled closes it.
 
@@ -52,7 +100,17 @@ Without `multiline`, the editor is single-line, the formula is rendered inline, 
 
 The field also supports `label`, `label-position`, `placeholder`, `required`, `readonly`, `disabled`, and `clearable` in the same way as `tp-textfield`.
 
-### Events and programmatic interactions
+#### Configuration
+
+Add the boolean attribute `copy-code` to show a `tp-copy-code` button that copies the current value. Copy buttons are hidden by default. The JavaScript property `copyCode` also enables or disables them dynamically. For `tp-mathfield`, this controls both source and rendered SVG copy buttons.
+
+#### Configuration
+
+Click the mathfield mark to choose `latexmath` or `asciimath`. A check marks the active notation. Changing notation updates `mode` and the preview without converting the expression source; the selector is disabled when the field is readonly or disabled.
+
+### Programming
+
+#### Events and programmatic interactions
 
 | Interaction | Result |
 | --- | --- |
@@ -60,13 +118,56 @@ The field also supports `label`, `label-position`, `placeholder`, `required`, `r
 | Commit the expression | Emits `change`. |
 | Choose a different notation in the menu | Updates `mode`, refreshes the placeholder and preview, and emits `change`. The source in `value` is preserved; no LaTeX/AsciiMath conversion is performed. |
 | Set `mode` programmatically | Updates the menu check, default placeholder and preview without emitting `change`. An explicit `placeholder` is preserved. |
-| Select the clear button | Clears the expression and emits `input`, `change`, and `tp-clear`. |
+| Select the clear button | Clears the expression and emits `input`, `change`, and `tp-mathfield-clear`. |
 | Select the formula copy button | Copies the mathematical source. |
 | Select the Eye button | Opens or closes the rendered preview panel. Inline formulas are aligned to the start; multiline formulas are centered. |
 | Select the rendered copy button | Copies the generated MathJax SVG. |
-| MathJax finishes rendering | Emits `tp-math-rendered`. |
+| MathJax finishes rendering | Emits `tp-mathfield-rendered`. |
 
-### Importing
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-mathfield`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -87,7 +188,7 @@ import
   import "/path/to/components/mathfield/mathfield.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/mathfield/mathfield.js";
   ```
@@ -96,36 +197,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Edit the expression, open the mathfield mark menu and choose latexmath or asciimath. Observe the active check and open the preview; changing notation preserves the source text.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Inline in prose
-: Edit the mathematical field embedded directly in a sentence.
-
-Inline named field
-: Edit the inline field. Its role content supplies the form name, while value supplies the initial data; inspect the source to compare the shared convention across markup languages.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/mathfield/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -161,6 +234,10 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 

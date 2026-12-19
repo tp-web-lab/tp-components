@@ -1,0 +1,16 @@
+{
+  "name": "tp-toc — Basic usage",
+  "entry": "/main.py",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.py",
+      "language": "python",
+      "content": "from js import document\n\nmarkup = '''<tp-box data-tp-toc-scope=\"\">\n  <tp-toc label=\"On this page\" open=\"\" expand-all=\"\"></tp-toc>\n  <h2>Getting started</h2>\n  <p>Choose a heading in the table of contents to jump to its section.</p>\n  <h3>Installation</h3><p>Install the library in your project.</p>\n  <h3>First component</h3><p>Add your first interactive component.</p>\n</tp-box>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import{TpOCamlPlayground as e}from"../ocaml-playground/ocaml-playground.js";var t=class extends e{get viewerMode(){return!0}};customElements.get(`tp-ocaml-viewer`)||customElements.define(`tp-ocaml-viewer`,t);export{t as TpOCamlViewer};
+//# sourceMappingURL=ocaml-viewer.js.map

@@ -6,6 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 /**
  * The custom `<tp-modal>` element displays modal content above the page.
@@ -44,10 +45,10 @@ import { TpOverlayElement } from "../overlay/overlay.js";
  * </tp-box>
  */
 export declare class TpModal extends TpOverlayElement {
+    protected static readonly componentStyle: TpComponentStyle;
     protected readonly overlayName = "tp-modal";
     protected readonly backdropTagName = "tp-modal-backdrop";
     protected readonly toggleEventName = "tp-modal-toggle";
-    private static readonly styleId;
     private previouslyFocusedElement;
     private readonly inertedElements;
     private modalStateInitialized;
@@ -112,5 +113,4 @@ export declare class TpModal extends TpOverlayElement {
     private makeBackgroundInert;
     private restoreBackground;
     private restoreTemporaryTabIndex;
-    private ensureStyles;
 }

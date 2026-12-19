@@ -1,0 +1,2 @@
+import{TpJavascript as e}from"../javascript/javascript.js";import{TpJavascriptPlayground as t}from"../javascript-playground/javascript-playground.js";import{TpInterpreterQuestion as n}from"../interpreter-question/interpreter-question.js";var r=class extends n{language=`javascript`;createInterpreter(){return new e}createTestRunner(){return new t}};customElements.get(`tp-javascript-interpreter-question`)||customElements.define(`tp-javascript-interpreter-question`,r);export{r as TpJavascriptInterpreterQuestion};
+//# sourceMappingURL=javascript-interpreter-question.js.map

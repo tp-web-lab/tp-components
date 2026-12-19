@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-skeleton>` element displays a simplified placeholder representation of content.
  *
@@ -32,7 +32,8 @@ import { TpBase } from "../base/base.js";
  *   </script>
  * </tp-skeleton>
  */
-export declare class TpSkeleton extends TpBase {
+export declare class TpSkeleton extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Shared source acquisition with src, value and script precedence. */
     private readonly source;
     /** Cancels source and iframe requests when rendering becomes obsolete. */
@@ -79,7 +80,7 @@ export declare class TpSkeleton extends TpBase {
     /** Displays a readable status inside the same shaded rectangle as a heading. */
     private showMessage;
     /** Resolves the source and atomically publishes only the latest completed preview. */
-    private render;
+    protected render(): Promise<void>;
 }
 declare global {
     /** Typed DOM creation and queries for skeleton previews. */

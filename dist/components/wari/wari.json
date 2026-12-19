@@ -1,7 +1,7 @@
 {
   "tagname": "tp-wari",
   "classname": "TpWari",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays Oware Abapa positions and plays out games and endgames.",
   "examples": [
     {
@@ -40,6 +40,11 @@
   ],
   "methods": [
     {
+      "name": "activatePit(pit: number): void",
+      "inherited": false,
+      "description": "Plays a pit on a human turn and retains it as the board focus."
+    },
+    {
       "name": "clear(): void",
       "inherited": false,
       "description": "Empties the board and scores and stops play."
@@ -48,6 +53,11 @@
       "name": "flip(): void",
       "inherited": false,
       "description": "Reverses the view without changing the active or human side."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "highlightLegalMove(show = true): number[]",
@@ -70,9 +80,19 @@
       "description": "Sows one pit and applies captures and end-of-game collection. Returns false for illegal input."
     },
     {
+      "name": "moveFocus(vertical: number, horizontal: number, pit = this.focusPit): void",
+      "inherited": false,
+      "description": "Moves focus one pit along the displayed board."
+    },
+    {
       "name": "nextMove(): boolean",
       "inherited": false,
       "description": "Replays one recorded move, or chooses one random legal move at the end of the recording."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "pause(): void",
@@ -110,6 +130,11 @@
       "description": "Loads a serialized position or an object with twelve pits, two scores and a turn. Invalid input preserves the previous game."
     },
     {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the rules of this game in its drawer."
+    },
+    {
       "name": "start(): void",
       "inherited": false,
       "description": "Loads the standard four-seeds-per-pit starting position."
@@ -118,31 +143,61 @@
       "name": "stop(): void",
       "inherited": false,
       "description": "Stops automatic play while preserving the current board and recorded continuation."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the game assistance menu."
     }
   ],
   "events": [
     {
       "name": "tp-wari-change",
+      "emitted": true,
       "description": "Emitted after loading, playing or navigating a position.",
       "detail": "{ position: string; pits: number[]; scores: number[]; turn: string }"
     },
     {
       "name": "tp-wari-end",
+      "emitted": true,
       "description": "Emitted when a played move ends the game.",
       "detail": "{ position: string; result: string }"
     },
     {
       "name": "tp-wari-error",
+      "emitted": true,
       "description": "Emitted for invalid positions or play parameters; the previous game remains unchanged.",
       "detail": "{ message: string }"
     },
     {
       "name": "tp-wari-move",
+      "emitted": true,
       "description": "Emitted after a complete sowing turn and its captures.",
       "detail": "{ number: number; side: string; from: number; to: number; seeds: number; path: number[]; captures: { pit: number; seeds: number }[]; grandSlam: boolean; collected: number[]; before: string; after: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-wari-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-wari-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -187,9 +242,14 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-wari></tp-wari>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/wari/wari.js\";\n\n  const component = document.createElement(\"tp-wari\");\n  component.setAttribute(\"position\", \"S:4,4,4,4,4,4,4,4,4,4,4,4:0,0\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Wari",
     "introduction": "The custom `<tp-wari>` element displays Oware Abapa positions and plays out games and endgames.",

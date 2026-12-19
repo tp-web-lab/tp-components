@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/standalone-runtimes.js";import"./standalone-modules.js";export{e as embedRuntimes};

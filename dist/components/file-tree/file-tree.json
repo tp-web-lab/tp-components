@@ -1,7 +1,7 @@
 {
   "tagname": "tp-file-tree",
   "classname": "TpFileTree",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays folders and files as an expandable tree.",
   "examples": [
     {
@@ -22,6 +22,11 @@
       "description": "Collapses every directory in the displayed tree; has no effect before the internal tree is created."
     },
     {
+      "name": "copyPath(path: string): void",
+      "inherited": false,
+      "description": "Requests copying a file path through the same event as the context menu."
+    },
+    {
       "name": "expandAll(): void",
       "inherited": false,
       "description": "Expands every directory in the displayed tree; has no effect before the internal tree is created."
@@ -30,6 +35,16 @@
       "name": "getNodes(): TpFileTreeNode[]",
       "inherited": false,
       "description": "Returns a detached, recursively sorted copy of the root nodes, with directories before files."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "setActivePath(path: string | null): void",
@@ -126,6 +141,16 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-file-tree-active-color",
       "default": "inherit",
       "description": "Text color of the active file row."
@@ -166,6 +191,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-file-tree></tp-file-tree>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/file-tree/file-tree.js\";\n\n  const component = document.createElement(\"tp-file-tree\");\n  document.body.append(component);\n  component.setNodes([{ kind: \"file\", name: \"notes.txt\", path: \"/notes.txt\", children: [] }]);\n  ```\n:::::",
   "userHelp": {
     "displayName": "File Tree",
     "introduction": "The custom `<tp-file-tree>` element displays folders and files as an expandable tree.",

@@ -1,13 +1,16 @@
 /**
- * Initialise les contrôles tp-iframe sur un root donné.
+ * @module components/iframe/iframe-controls
+ */
+/**
+ * Installs iframe controls on the supplied root.
  *
- * - idempotent : plusieurs appels sur le même root n’ajoutent qu’un seul listener
- * - supporte document, shadowRoot, ou n’importe quel conteneur
+ * - Repeated calls on the same root install a single listener.
+ * - Accepts a document, shadow root or element containing controls.
  */
 export declare function setupTpIframeControls(root?: ParentNode): void;
 /**
- * Nettoie les contrôles pour un root donné.
+ * Removes the iframe controls installed on the supplied root.
  *
- * Utile pour tests ou teardown d’app.
+ * Use during application teardown or between tests.
  */
 export declare function teardownTpIframeControls(root?: ParentNode): void;

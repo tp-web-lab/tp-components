@@ -1,4 +1,8 @@
 /**
+ * @module components/blank
+ * @summary Provides an answer slot for text, images or drawings.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
@@ -26,7 +30,7 @@
  * @tp-dependency tp-timefield
  * @summary Native time field with labels, constraints, picker access, and clearing.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import { TpDatefield } from "../datefield/datefield.js";
 import { TpMathfield } from "../mathfield/mathfield.js";
@@ -53,6 +57,14 @@ type BlankType = keyof typeof fieldClasses;
  * @attr {string} placeholder = "…" - Text displayed while the blank is empty.
  * @attr {boolean} disabled = false - Disables interaction.
  *
+ *  @cssprop [--tp-blank-filled-border-color=var(--tp-brand-stroke-mid)] Bottom border color of a blank after an answer has been filled in.
+ * @event input Emitted when an answer is assigned or cleared; read the updated answer from value.
+ * @eventdetail input void
+ * @event tp-blank-mode-change Emitted when closed or type changes while connected, after the blank has been rendered in its new mode.
+ * @eventdetail tp-blank-mode-change void
+ * @accessibility Editable blanks delegate to the field matching their type and forward accessible naming attributes; closed blanks expose a named focusable group with aria-disabled reflecting availability.
+ * @accessibility Delete and Backspace clear an enabled focused closed blank; its clear control is disabled when clearing is unavailable.
+ * @accessibilityresponsibility Supply a descriptive label or aria-label for each answer location and text alternatives for image or SVG answers; do not rely on answer color or position alone.
  * @example
  * <tp-fill-blank-question mode="closed">
  *   <dl>
@@ -74,16 +86,9 @@ type BlankType = keyof typeof fieldClasses;
  *     <dt>Solution</dt><dd>Paris; the triangle; the tp-components logo.</dd>
  *   </dl>
  * </tp-fill-blank-question>
- *  @cssprop [--tp-blank-filled-border-color=var(--tp-brand-stroke-mid)] Bottom border color of a blank after an answer has been filled in.
- * @event input Emitted when an answer is assigned or cleared; read the updated answer from value.
- * @eventdetail input void
- * @event tp-blank-mode-change Emitted when closed or type changes while connected, after the blank has been rendered in its new mode.
- * @eventdetail tp-blank-mode-change void
- * @accessibility Editable blanks delegate to the field matching their type and forward accessible naming attributes; closed blanks expose a named focusable group with aria-disabled reflecting availability.
- * @accessibility Delete and Backspace clear an enabled focused closed blank; its clear control is disabled when clearing is unavailable.
- * @accessibilityresponsibility Supply a descriptive label or aria-label for each answer location and text alternatives for image or SVG answers; do not rely on answer color or position alone.
  */
-export declare class TpBlank extends TpBase {
+export declare class TpBlank extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private editor;
     private renderedType;
     private renderedClosed;
@@ -133,7 +138,7 @@ export declare class TpBlank extends TpBase {
     /** Clears without treating the close click as a new answer assignment. */
     private readonly onClearClick;
     /** Places answer nodes directly in the host, preserving SVG semantics and host focus. */
-    private render;
+    protected render(): void;
 }
 /** Recognizes registered blanks even when hot reload creates a new module constructor. */
 export declare function isTpBlank(element: Element): element is TpBlank;

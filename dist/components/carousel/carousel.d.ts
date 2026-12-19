@@ -1,4 +1,8 @@
 /**
+ * @module components/carousel
+ * @summary Displays images one at a time in a horizontal or vertical carousel.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
@@ -10,7 +14,7 @@
  * @tp-dependency tp-slider
  * @summary Arranges content in a horizontally or vertically scrollable strip.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../slider/slider.js";
 /**
@@ -18,9 +22,14 @@ import "../slider/slider.js";
  *
  * @summary Displays images one at a time in a horizontal or vertical carousel.
  * @tagname tp-carousel
+ * @cssprop [--tp-carousel-slide-gap=0px] Space between carousel slides.
  * @attr {"horizontal" | "vertical"} orientation = "horizontal" - Direction of image navigation.
  * @attr {string} height = "20rem" - Height of the image viewport, in CSS units.
  * @attr {number} index = 0 - Zero-based index of the selected image, clamped to the available images.
+ * @attr {string} bg-color = "transparent" - Viewport background: a CSS color, brand, neutral or a CSS variable.
+ * @attr {"none" | "start-to-end" | "end-to-start"} transition = "none" - Full slide travel direction; follows reading direction horizontally and runs top/bottom vertically.
+ * @attr {boolean} hide-controls = false - Hides both navigation buttons and the image counter.
+ * @attr {number} auto = 0 - Automatic looping interval in milliseconds; zero disables automatic navigation.
  * @attr {boolean} loop = false - Lets Previous and Next wrap between the first and last images.
  * @event tp-carousel-change Emitted when the selected image changes.
  * @eventdetail tp-carousel-change { index: number; count: number }
@@ -38,7 +47,8 @@ import "../slider/slider.js";
  *   <img src="/docs/medias/images/walking-shoe.svg" alt="Walking shoe">
  * </tp-carousel>
  */
-export declare class TpCarousel extends TpBase {
+export declare class TpCarousel extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private viewport;
     private controls;
     private previousButton;
@@ -50,6 +60,11 @@ export declare class TpCarousel extends TpBase {
     private mutationObserver;
     private layoutFrame;
     private scrollFrame;
+    private transitionAnimation;
+    private hovered;
+    private autoDeadline;
+    private autoRemaining;
+    private autoTimer;
     static get observedAttributes(): string[];
     get orientation(): "horizontal" | "vertical";
     set orientation(value: "horizontal" | "vertical");
@@ -59,6 +74,25 @@ export declare class TpCarousel extends TpBase {
     set index(value: number);
     get loop(): boolean;
     set loop(value: boolean);
+    /** Background color of the image viewport. */
+    get bgColor(): string;
+    set bgColor(value: string);
+    /** Direction of the full traversal animation. */
+    get transition(): "none" | "start-to-end" | "end-to-start";
+    set transition(value: "none" | "start-to-end" | "end-to-start");
+    private cancelTransition;
+    private animateSelection;
+    /** Whether navigation buttons and the counter are hidden. */
+    get hideControls(): boolean;
+    set hideControls(value: boolean);
+    /** Automatic looping interval in milliseconds, or zero when disabled. */
+    get auto(): number;
+    set auto(value: number);
+    private stopAuto;
+    private scheduleAuto;
+    private syncAuto;
+    private readonly handleMouseEnter;
+    private readonly handleMouseLeave;
     /** Number of images in the carousel. */
     get count(): number;
     private get slides();
@@ -74,7 +108,7 @@ export declare class TpCarousel extends TpBase {
     private step;
     private ensureControls;
     private collectImages;
-    private sync;
+    protected render(): void;
     private select;
     private updateControls;
     private readonly scheduleLayout;

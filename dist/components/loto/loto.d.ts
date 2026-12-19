@@ -2,7 +2,8 @@
  * @module components/loto
  * @summary French loto game with a random ticket and number draw.
  */
-import { TpBase } from "../base/base.js";
+import "../button/button.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../chronometer/chronometer.js";
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
@@ -16,6 +17,10 @@ export interface TpLotoDrawDetail {
  *
  * @summary Displays a playable French loto game.
  * @tagname tp-loto
+ * @cssprop [--tp-loto-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-loto-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-loto-history-gap=0.4rem] Space between drawn numbers.
+ * @cssprop [--tp-loto-number-icon-size=100%] Size of the drawn-number icons.
  * @attr {number} cards = 1 - Number of loto tickets displayed, from 1 to 4.
  * @event tp-loto-draw Emitted after a number is drawn.
  * @eventdetail tp-loto-draw { number: number }
@@ -25,8 +30,8 @@ export interface TpLotoDrawDetail {
  * @example
  * <tp-loto></tp-loto>
  */
-export declare class TpLoto extends TpBase {
-    private static readonly styleId;
+export declare class TpLoto extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private tickets;
     private drawPile;
     private drawnNumbers;
@@ -50,7 +55,11 @@ export declare class TpLoto extends TpBase {
     private get chronometer();
     private get ticketNumbers();
     private renderShell;
-    private renderGame;
+    protected render(): void;
     private createTicket;
     private shuffle;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }

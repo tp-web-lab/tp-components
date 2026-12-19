@@ -1,4 +1,4 @@
-import{E as e,f as t,n,t as r}from"../../chunks/playground-build-utils.js";function i(e){return JSON.stringify(e).replaceAll(`<\/script`,`<\\/script`)}function a(e){return e.replace(/<script(?![^>]*\bsrc=)[\s\S]*?<\/script>/gi,``)}async function o(o,s={}){let c=e(o,{entry:s.entry,priorityPaths:[`/index.rst`,`/main.rst`],extensions:[`.rst`,`.rest`,`.txt`],fallbackToFirstFile:!1});if(c===void 0)throw Error(`No reStructuredText entry file found.`);let l=t(o,`/index.html`),u=l===void 0?`<main id="app"></main>`:a(l.content),d=i(Object.fromEntries(o.files.map(e=>[e.path,e.content]))),f=i(c.path),p=i((o.extensions??[]).filter(e=>e.enabled!==!1));return{html:`
+import{createCommonRuntimeScript as e,createConsoleBridgeScript as t,findProjectFile as n,resolveEntryFile as r}from"../playground/playground-build-utils.js";function i(e){return JSON.stringify(e).replaceAll(`<\/script`,`<\\/script`)}function a(e){return e.replace(/<script(?![^>]*\bsrc=)[\s\S]*?<\/script>/gi,``)}async function o(o,s={}){let c=r(o,{entry:s.entry,priorityPaths:[`/index.rst`,`/main.rst`],extensions:[`.rst`,`.rest`,`.txt`],fallbackToFirstFile:!1});if(c===void 0)throw Error(`No reStructuredText entry file found.`);let l=n(o,`/index.html`),u=l===void 0?`<main id="app"></main>`:a(l.content),d=i(Object.fromEntries(o.files.map(e=>[e.path,e.content]))),f=i(c.path),p=i((o.extensions??[]).filter(e=>e.enabled!==!1));return{html:`
 <!doctype html>
 <html>
 <head>
@@ -24,8 +24,8 @@ import{E as e,f as t,n,t as r}from"../../chunks/playground-build-utils.js";funct
     id="tp-restructuredtext-playground-document"
     src=${f}
   ></tp-restructuredtext>
-  ${r()}
-  ${n()}
+  ${e()}
+  ${t()}
 
   <script type="module">
     const tpRestructuredTextPlaygroundFiles = ${d};

@@ -35,7 +35,7 @@ document.body.append(example);
 % !tp-example English voices
 \documentclass{article}
 \begin{document}
-\wcTpTextToSpeech[id=voice-comparison,value=Welcome to tp-components. You can pause this reading and resume it whenever you want.,lang=en-US,show-text]{}
+\wcTpTextToSpeech[id=voice-comparison,value={Welcome to tp-components. You can pause this reading and resume it whenever you want.},lang=en-US,show-text]{}
 
 \wcScript[type=module,src=/docs/components/text-to-speech/examples/voice-comparison.js]||
 \end{document}
@@ -43,7 +43,7 @@ document.body.append(example);
 % !tp-example French voices
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-text-to-speech id="voice-comparison" value="Bienvenue dans tp-components. Vous pouvez mettre cette lecture en pause, puis la reprendre à votre rythme." lang="fr-FR" show-text=""></tp-text-to-speech>|
+\wcTpTextToSpeech[id=voice-comparison,value={Bienvenue dans tp-components. Vous pouvez mettre cette lecture en pause, puis la reprendre à votre rythme.},lang=fr-FR,show-text]{}
 
 \wcScript[type=module,src=/docs/components/text-to-speech/examples/voice-comparison.js]||
 \end{document}

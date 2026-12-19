@@ -1,5 +1,5 @@
 [tp-asciidoc-viewer%allow-script,label="tp-radio-list"]
-========
+=========
 [script,type="tp/asciidoc"]
 ----
 .Basic usage
@@ -7,9 +7,7 @@
 [tp-radio-list,name="theme",value="2",orientation="horizontal"]
 ====
 * Light
-
 * Automatic
-
 * Dark
 ====
 ======
@@ -48,5 +46,63 @@ example.append(element1);
 document.body.append(example);
 ====
 ======
-----
+
+.Native select
 ========
+[tp-radio-list%select,label="Topics",name="topics",value="1"]
+======
+[ul]
+=====
+[li]
+====
+HTML
+====
+
+[li%disabled]
+====
+CSS (unavailable)
+====
+
+[li]
+====
+JavaScript
+====
+
+[li]
+====
+Python
+====
+=====
+======
+========
+
+.Selection dropdown
+========
+[tp-radio-list%select,label="Topics",name="topics",value="1"]
+======
+[ul]
+=====
+[li]
+====
+HTML
+====
+
+[li%disabled]
+====
+CSS (unavailable)
+====
+
+[li]
+====
+JavaScript
+====
+
+[li]
+====
+Python
+====
+=====
+======
+========
+----
+=========

@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
@@ -96,10 +100,15 @@ export { type TpSqlDatabase, type TpSqlDatabaseType, TpSqlProject, } from "./sql
  *
  * @summary Edits and runs a SQL project.
  * @tagname tp-sql-playground
+ * @cssprop [--tp-sql-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-sql-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-sql-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-sql-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a SQL playground project to load at initialization.
  * @attr {string} src = "" - JSON project or sql source file to load.
  *
+ * @keyboard {Shift+Enter} Run the current project.
  * @example
  * <tp-box>
  *   <p>The query lists three European capitals. Expand the query in the result panel to see its rows.</p>
@@ -107,6 +116,8 @@ export { type TpSqlDatabase, type TpSqlDatabaseType, TpSqlProject, } from "./sql
  * </tp-box>
  */
 export declare class TpSqlPlayground extends TpPlayground<TpSqlProject> {
+    protected get supportsTestExecution(): boolean;
+    protected buildTestDocument(project: TpSqlProject): Promise<TpExecutionDocument>;
     protected createEmptyProject(): TpSqlProject;
     protected createNewProject(): TpSqlProject;
     protected createClearProject(): TpSqlProject;
@@ -119,7 +130,8 @@ export declare class TpSqlPlayground extends TpPlayground<TpSqlProject> {
     protected handleAdditionalToolbarAction(action: string): boolean;
     protected createProjectFromExample(metadata: TpExampleProjectMetadata, files: readonly TpFile[]): TpSqlProject;
     protected buildExecutionDocument(project: TpSqlProject): Promise<TpExecutionDocument>;
-    private resetActiveDatabase;
+    /** Restores the active database to its initial contents. */
+    resetActiveDatabase(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

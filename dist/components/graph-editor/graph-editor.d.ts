@@ -2,7 +2,9 @@
  * @module components/graph-editor
  * @summary Extensible interactive graph editor.
  */
-import { TpBase } from "../base/base.js";
+import "../divider/divider.js";
+import "../toolbar/toolbar.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../fullscreen/fullscreen.js";
 import "../color/color.js";
@@ -81,6 +83,12 @@ export interface TpGraphTransition {
     duration?: number;
 }
 export type TpGraphSimulator = (graph: Readonly<TpGraphDocument>) => TpGraphTransition | Promise<TpGraphTransition>;
+type GraphBounds = Readonly<{
+    minX: number;
+    minY: number;
+    maxX: number;
+    maxY: number;
+}>;
 export declare const TP_GRAPH_COMMENT = "comment";
 export declare const TP_GRAPH_MEASUREMENT = "measurement";
 export declare const TP_GRAPH_HUB = "hub";
@@ -91,6 +99,11 @@ export declare function graphEdgeMeasurements(edge: Readonly<TpGraphEdge>): TpGr
  *
  * @summary Edits and animates domain-specific graphs.
  * @tagname tp-graph-editor
+ * @cssprop [--tp-graph-editor-menu-offset=4px] Distance between the dropdown and its anchor.
+ * @cssprop --tp-graph-editor-node-stroke Outline color of graph nodes.
+ * @cssprop --tp-graph-editor-node-fill Fill color of graph nodes.
+ * @cssprop --tp-graph-editor-edge-color Stroke color of graph edges.
+ * @attr {boolean} palette = false - Opens the shape palette beside the canvas.
  * @attr {string} src = "" - URL of a tp/graph JSON document loaded at initialization.
  * @attr {boolean} readonly = false - Prevents graph editing while keeping navigation available.
  * @attr {boolean} grid = false - Displays and uses the snapping grid.
@@ -100,23 +113,29 @@ export declare function graphEdgeMeasurements(edge: Readonly<TpGraphEdge>): TpGr
  *
  *
  *
+ *  @event tp-graph-editor-change Emitted after a recorded graph mutation, JSON edit, undo or redo. reason identifies the operation and graph contains the resulting snapshot.
+ * @eventdetail tp-graph-editor-change { reason: string; graph: TpGraphDocument }
+ * @event tp-graph-editor-error Emitted when loading src or creating/reconnecting an edge fails. operation identifies the failed action; src is included only for load-src.
+ * @eventdetail tp-graph-editor-error { error: unknown; operation: "load-src" | "reconnect-edge" | "add-edge"; src?: string }
+ * @event tp-graph-editor-export Emitted after the graph export has been saved; graph contains the exported graph snapshot.
+ * @eventdetail tp-graph-editor-export { graph: TpGraphDocument }
+ * @event tp-graph-editor-import Emitted after importJSON validates and installs a graph; graph contains the imported snapshot.
+ * @eventdetail tp-graph-editor-import { graph: TpGraphDocument }
+ * @event tp-graph-editor-selection-change Emitted when the selection is synchronized. id is the primary selection or null, and ids lists all selected element identifiers.
+ * @eventdetail tp-graph-editor-selection-change { id: string | null; ids: string[] }
+ * @event tp-graph-editor-simulation-step Emitted after a registered simulator step and its transition animation complete; simulator is its registered name and graph is the resulting snapshot.
+ * @eventdetail tp-graph-editor-simulation-step { simulator: string; graph: TpGraphDocument }
  * @example
  * <tp-graph-editor grid="" grid-size="20" message="Graph message area" src="/docs/components/graph-editor/examples/graph-example.json"></tp-graph-editor>
- *  @event tp-graph-change Emitted after a recorded graph mutation, JSON edit, undo or redo. reason identifies the operation and graph contains the resulting snapshot.
- * @eventdetail tp-graph-change { reason: string; graph: TpGraphDocument }
- * @event tp-graph-error Emitted when loading src or creating/reconnecting an edge fails. operation identifies the failed action; src is included only for load-src.
- * @eventdetail tp-graph-error { error: unknown; operation: "load-src" | "reconnect-edge" | "add-edge"; src?: string }
- * @event tp-graph-export Emitted after the graph export has been saved; graph contains the exported graph snapshot.
- * @eventdetail tp-graph-export { graph: TpGraphDocument }
- * @event tp-graph-import Emitted after importJSON validates and installs a graph; graph contains the imported snapshot.
- * @eventdetail tp-graph-import { graph: TpGraphDocument }
- * @event tp-graph-selection-change Emitted when the selection is synchronized. id is the primary selection or null, and ids lists all selected element identifiers.
- * @eventdetail tp-graph-selection-change { id: string | null; ids: string[] }
- * @event tp-graph-simulation-step Emitted after a registered simulator step and its transition animation complete; simulator is its registered name and graph is the resulting snapshot.
- * @eventdetail tp-graph-simulation-step { simulator: string; graph: TpGraphDocument }
  */
-export declare class TpGraphEditor extends TpBase {
-    private static readonly styleId;
+export declare class TpGraphEditor extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    private toggleAreaSelectionAction;
+    private expandPaletteAction;
+    private collapsePaletteAction;
+    private toggleJsonAction;
+    private toggleGridAction;
+    private openFileAction;
     private static editorCounter;
     private graphValue;
     private readonly palettes;
@@ -124,6 +143,7 @@ export declare class TpGraphEditor extends TpBase {
     private selectedId;
     private selectedIds;
     private selectionMode;
+    private selectedArea;
     private selectionDraft;
     private activeShapeType;
     private drag;
@@ -135,12 +155,17 @@ export declare class TpGraphEditor extends TpBase {
     private edgeDrag;
     private idCounter;
     private initialized;
+    private initialFitPending;
     private initializationScheduled;
     private initializationObserver;
     private interactionBound;
     private initialGraphSourceSnapshot;
     private sourceFilename;
     private zoomValue;
+    private sceneScale;
+    private fullscreenFrame;
+    private viewBeforeFullscreen;
+    private fullscreenViewport;
     private commentPaletteColor;
     protected activeEdgeDirection: TpGraphEdgeDirection;
     private activeEdgeRouting;
@@ -165,6 +190,12 @@ export declare class TpGraphEditor extends TpBase {
     private static readonly maximumZoom;
     private static readonly zoomFactor;
     static get observedAttributes(): string[];
+    /** Whether the shape palette is visible. */
+    get palette(): boolean;
+    set palette(visible: boolean);
+    /** Shows or hides the shape palette. */
+    togglePalette(): void;
+    private syncPaletteVisibility;
     constructor();
     get value(): TpGraphDocument;
     set value(graph: TpGraphDocument);
@@ -180,7 +211,7 @@ export declare class TpGraphEditor extends TpBase {
     set message(value: string);
     protected connectedCallback(): void;
     disconnectedCallback(): void;
-    protected attributeChangedCallback(): void;
+    protected attributeChangedCallback(name?: string): void;
     private scheduleInitialization;
     private initializeEditor;
     /**
@@ -231,6 +262,9 @@ export declare class TpGraphEditor extends TpBase {
      * @summary Decreases magnification by the configured zoom factor, down to the supported minimum.
      */
     zoomOut(): void;
+    private fittedScale;
+    /** Centers the complete drawing in the current canvas and adjusts its zoom to fit. */
+    centerGraph(): void;
     /**
      * @summary Restores magnification to 1 (100%) without changing graph data.
      */
@@ -240,12 +274,13 @@ export declare class TpGraphEditor extends TpBase {
      */
     exportJson(pretty?: boolean): string;
     /**
-     * @summary Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready.
+     * @summary Returns a standalone SVG of the graph with resolved styles, cropped to the selected area or the graph bounds; throws when the canvas is not ready.
      */
     exportSvg(): string;
-    private exportContentBounds;
+    private framingBounds;
+    private contentBounds;
     /**
-     * @summary Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement.
+     * @summary Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement.
      */
     importJson(source: string): void;
     /**
@@ -298,7 +333,7 @@ export declare class TpGraphEditor extends TpBase {
      */
     removeElement(id: string): void;
     /**
-     * @summary Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator.
+     * @summary Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator.
      */
     step(simulatorName: string): Promise<void>;
     /**
@@ -310,24 +345,25 @@ export declare class TpGraphEditor extends TpBase {
     private validateGraph;
     private normalizeSelfLinks;
     private normalizeSelfLink;
-    private render;
+    protected render(): void;
+    /** Fit an optional horizontal interval without changing the editable world or export bounds. */
+    private fitHorizontalRange;
     private observeCanvasViewport;
     private ensureGraphCodeEditor;
     private writeGraphCode;
-    private syncGraphCode;
+    /** Applies edited graph JSON, or refreshes the JSON from the current graph when unchanged or read-only. */
+    syncGraphCode(): void;
     private applyGraphCode;
+    /** Updates a node during a continuous edit while keeping the active toolbar control mounted. */
+    protected applyNodeData(updated: TpGraphNode, startEdit: boolean): boolean;
     private renderNode;
     private renderPortOverlay;
     private renderPaletteItem;
     protected edgeDirections(): readonly TpGraphEdgeDirection[];
-    protected graphWorldBounds(): Readonly<{
-        minX: number;
-        minY: number;
-        maxX: number;
-        maxY: number;
-    }> | null;
+    protected graphWorldBounds(): GraphBounds | null;
     private renderPalettes;
     private renderMinimap;
+    private draftBounds;
     private renderSelectionDraft;
     private renderEdgePalette;
     private renderPaletteShape;
@@ -340,30 +376,46 @@ export declare class TpGraphEditor extends TpBase {
     private orthogonalLabelPoint;
     private selfLinkGeometry;
     private edgePoints;
+    /** Selects the palette shape for subsequent insertions; opens the color menu for comments. */
+    selectShapeType(type: string): void;
+    /** Selects the color of subsequently inserted comments, closes the palette and refreshes it. */
+    selectCommentColor(value: string | undefined): void;
     private bindEvents;
     protected renderToolbarActions(): string;
     protected renderResults(): string;
     protected bindExtensionEvents(): void;
     protected handlePaletteDrop(type: string, point: TpGraphPoint, target: Element | null): void;
     private bindCanvasInteraction;
+    /** Apply the same position constraints to pointer and keyboard moves. */
+    private moveNodeTo;
+    /** Moves selected nodes by canvas units and restores keyboard focus to the canvas. */
+    moveSelectionBy(dx: number, dy: number): boolean;
     private onPointerDown;
     private onPointerMove;
-    private svgPoint;
+    protected svgPoint(event: Pick<MouseEvent, "clientX" | "clientY">, svg: SVGSVGElement): TpGraphPoint;
     private setPan;
     private startConnection;
     private finishEdgeReconnect;
     private cancelEdgeReconnect;
     private finishConnection;
     private cancelConnection;
-    private openLabelEditor;
-    private openTitleEditor;
-    private downloadJson;
+    /** Opens the label editor for the specified graph object. */
+    openLabelEditor(id: string): void;
+    /** Edits a label at a scene coordinate using the graph's inline editor. */
+    protected editLabelAt(id: string, label: string, graphPoint: TpGraphPoint, multiline: boolean, saveLabel: (value: string) => void): void;
+    /** Opens the graph title editor. */
+    openTitleEditor(): void;
+    /** Saves the complete graph as JSON. */
+    downloadJson(): Promise<void>;
     private filenameFromSource;
     private jsonExportFilename;
     private select;
-    protected selectMany(ids: readonly string[]): void;
+    /** Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection. */
+    selectMany(ids: readonly string[]): void;
+    private updateSelection;
     private finishAreaSelection;
-    private deleteSelection;
+    /** Deletes the currently selected graph objects. */
+    deleteSelection(): void;
     private changed;
     private restoreHistoryGraph;
     private node;
@@ -372,4 +424,19 @@ export declare class TpGraphEditor extends TpBase {
     private findShape;
     private nextId;
     private snap;
+    /** Expands all shape palette sections. */
+    expandPalette(): Promise<void>;
+    /** Collapses all shape palette sections. */
+    collapsePalette(): Promise<void>;
+    /** Shows or hides the graph JSON panel. */
+    toggleJson(): Promise<void>;
+    /** Shows or hides the JSON editor toolbar. */
+    toggleEditorToolbar(): Promise<void>;
+    /** Shows or hides the graph grid. */
+    toggleGrid(): Promise<void>;
+    /** Opens the graph JSON file chooser. */
+    openFile(): Promise<void>;
+    /** Enables or disables rectangular graph selection. */
+    toggleAreaSelection(): Promise<void>;
 }
+export {};

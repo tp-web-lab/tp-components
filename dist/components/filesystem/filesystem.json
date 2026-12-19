@@ -1,7 +1,7 @@
 {
   "tagname": "tp-filesystem",
   "classname": "TpFilesystem",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Organizes project files and folders in an editable tree.",
   "examples": [
     {
@@ -47,6 +47,11 @@
       "description": "Returns a snapshot of copied files and the current active, open and dirty paths."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "moveFile(oldPath: string, newPath: string): void",
       "inherited": false,
       "description": "Renames oldPath to newPath using renameFile(), then emits a move notification with the normalized paths."
@@ -55,6 +60,11 @@
       "name": "openFile(path: string, emitEvent = true): void",
       "inherited": false,
       "description": "Marks an existing file as open and active. Set emitEvent to false to suppress open/active notifications."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "readFile(path: string): string | null",
@@ -144,6 +154,16 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-font-family",
       "default": "system-ui, sans-serif",
       "description": "Font family used by the file system."
@@ -170,6 +190,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-filesystem></tp-filesystem>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/filesystem/filesystem.js\";\n\n  const component = document.createElement(\"tp-filesystem\");\n  document.body.append(component);\n  component.setFiles([{ path: \"/notes.txt\", language: \"text\", content: \"Meeting notes\" }]);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Filesystem",
     "introduction": "The custom `<tp-filesystem>` element organizes project files and folders in an editable tree.",

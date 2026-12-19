@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="frame" library="components" size="1.25em"></tp-icon> Frame
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-frame>` element displays content in a fixed-aspect-ratio frame.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-frame aspect-ratio="16:9" style="max-width: 24rem;">
   <img src="/docs/medias/logos/logo-tp.svg" alt="tp-components logo">
 </tp-frame>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -33,6 +19,59 @@ The custom `<tp-frame>` element displays content in a fixed-aspect-ratio frame.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-frame></tp-frame>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place the image directly inside the **`<tp-frame>`** element.
+
+  ```html
+  <tp-frame aspect-ratio="16:9" style="max-width: 24rem;">
+    <img src="/docs/medias/logos/logo-tp.svg" alt="tp-components logo">
+  </tp-frame>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/frame/frame.js";
+
+  const component = document.createElement("tp-frame");
+  component.setAttribute("aspect-ratio", "16:9");
+  component.setAttribute("style", "max-width: 24rem;");
+  const img = document.createElement("img");
+  img.setAttribute("src", "/docs/medias/logos/logo-tp.svg");
+  img.setAttribute("alt", "tp-components logo");
+  component.append(img);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the frame proportions, set `aspect-ratio` to a ratio such as `16:9`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -46,7 +85,52 @@ Set `aspect-ratio` with the `width:height` syntax. Direct image and video childr
 </tp-frame>
 ```
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-frame`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -67,7 +151,7 @@ import
   import "/path/to/components/frame/frame.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/frame/frame.js";
   ```
@@ -76,30 +160,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect how the image fits inside a frame with a fixed aspect ratio.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/frame/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

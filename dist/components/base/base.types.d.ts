@@ -1,52 +1,52 @@
 /**
- * @module base/types
- * @summary Types partagés par les composants `tp-*`.
+ * @module components/base/types
+ * @summary Shared types for TP components.
  */
 /**
- * Variantes visuelles communes aux composants de statut et d’action.
+ * Visual variants supported by status and action components.
  *
- * @summary Représente une variante visuelle standardisée.
+ * @summary Standard visual variant for a TP component.
  */
 export type TpVariantType = 'success' | 'danger' | 'warning' | 'info' | 'neutral' | 'brand';
 /**
- * Tailles communes aux composants de la bibliothèque.
+ * Size tokens shared by TP components.
  *
- * Les valeurs sont ordonnées de la plus petite à la plus grande.
+ * Values run from the smallest size to the largest.
  *
- * @summary Représente une taille standardisée.
+ * @summary Standard component size.
  */
 export type TpSizeType = 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl';
 /**
- * Vérifie si une chaîne correspond à une variante valide.
+ * Checks whether a string is a supported visual variant.
  *
- * @summary Vérifie une variante visuelle.
- * @param value Valeur à tester.
- * @returns `true` si la valeur est une variante valide.
+ * @summary Tests a visual variant token.
+ * @param value String to validate.
+ * @returns True if the value is a supported variant.
  */
 export declare function isTpVariantType(value: string): value is TpVariantType;
 /**
- * Vérifie si une chaîne correspond à une taille valide.
+ * Checks whether a string is a supported size.
  *
- * @summary Vérifie une taille standardisée.
- * @param value Valeur à tester.
- * @returns `true` si la valeur est une taille valide.
+ * @summary Tests a component size token.
+ * @param value String to validate.
+ * @returns True if the value is a supported size.
  */
 export declare function isTpSizeType(value: string): value is TpSizeType;
 /**
- * Modes de sens de lecture gérés par `<tp-dir>`.
+ * Text direction modes accepted by the direction control.
  *
- * - `ltr` — gauche à droite
- * - `rtl` — droite à gauche
- * - `auto` — détection automatique depuis `lang` ou `dir` de la racine du document
+ * - `ltr` reads from left to right.
+ * - `rtl` reads from right to left.
+ * - `auto` derives the direction from the document root's language or direction.
  *
- * @summary Mode de direction textuelle.
+ * @summary Text direction mode.
  */
 export type TpDirType = 'ltr' | 'rtl' | 'auto';
 /**
- * Vérifie si une chaîne correspond à un mode de direction valide.
+ * Checks whether a string is a supported direction mode.
  *
- * @summary Vérifie un mode de direction.
- * @param value Valeur à tester.
- * @returns `true` si la valeur est un mode valide.
+ * @summary Tests a direction token.
+ * @param value String to validate.
+ * @returns True if the value is a supported direction mode.
  */
 export declare function isTpDirType(value: string): value is TpDirType;

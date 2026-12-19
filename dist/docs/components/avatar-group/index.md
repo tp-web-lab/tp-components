@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="avatar-group" library="components" size="1.25em"></tp-icon> Avatar group
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-avatar-group>` element groups avatars into a compact visual collection.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-avatar-group>
@@ -22,12 +14,6 @@ The custom `<tp-avatar-group>` element groups avatars into a compact visual coll
 </tp-avatar-group>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -35,6 +21,70 @@ The custom `<tp-avatar-group>` element groups avatars into a compact visual coll
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-avatar-group></tp-avatar-group>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place the content directly inside the **`<tp-avatar-group>`** element.
+
+  ```html
+  <tp-avatar-group>
+    <tp-avatar initials="AL" label="Ada Lovelace"></tp-avatar>
+    <tp-avatar initials="GH" label="Grace Hopper"></tp-avatar>
+    <tp-avatar initials="KT" label="Katherine Johnson"></tp-avatar>
+  </tp-avatar-group>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/avatar-group/avatar-group.js";
+  import "/components/avatar/avatar.js";
+
+  const component = document.createElement("tp-avatar-group");
+  const avatar = document.createElement("tp-avatar");
+  avatar.setAttribute("initials", "AL");
+  avatar.setAttribute("label", "Ada Lovelace");
+  component.append(avatar);
+  const avatar2 = document.createElement("tp-avatar");
+  avatar2.setAttribute("initials", "GH");
+  avatar2.setAttribute("label", "Grace Hopper");
+  component.append(avatar2);
+  const avatar3 = document.createElement("tp-avatar");
+  avatar3.setAttribute("initials", "KT");
+  avatar3.setAttribute("label", "Katherine Johnson");
+  component.append(avatar3);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To adjust the overlap between avatars, set `offset` to a nonnegative CSS length.
+- To choose the avatar stacking order, set `order` to `ltr` or `rtl`.
+- To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -46,7 +96,52 @@ Place `tp-avatar` elements directly inside the group. Each avatar keeps its own 
 
 In a right-to-left document, the horizontal row follows the inherited text direction. The `order` attribute still describes stacking relative to author order, independently of text direction. The group does not wrap.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-avatar-group`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -67,7 +162,7 @@ import
   import "/path/to/components/avatar-group/avatar-group.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/avatar-group/avatar-group.js";
   ```
@@ -76,30 +171,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Compare three overlapping avatars. Later avatars cover earlier ones while names remain in their original reading order.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/avatar-group/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

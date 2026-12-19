@@ -9,7 +9,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export type TpAccordionAppearance = "default" | "outlined" | "filled";
 /**
  * The custom `<tp-accordion>` element organizes content into sections that readers can expand and collapse.
@@ -60,11 +60,8 @@ export type TpAccordionAppearance = "default" | "outlined" | "filled";
  *     </dl>
  *     </tp-accordion>
  */
-export declare class TpAccordion extends TpBase {
-    /**
-     * Global style element ID injected once in `document.head`.
-     */
-    private static readonly accordionStyleId;
+export declare class TpAccordion extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Unique ID assigned to this accordion instance.
      */
@@ -128,6 +125,8 @@ export declare class TpAccordion extends TpBase {
      * Finds and stores the first `<dl>` child used as data source.
      */
     private ensureDl;
+    /** Moves focus to the header at the given zero-based section index. */
+    focusHeader(index: number): void;
     /**
      * Returns direct `<dt>` children from the source `<dl>`.
      *
@@ -143,7 +142,7 @@ export declare class TpAccordion extends TpBase {
     /**
      * Recomputes ARIA roles, states, IDs, handlers, and panel visibility.
      */
-    private update;
+    protected render(): void;
     /**
      * Handles keyboard navigation and activation on accordion headers.
      *

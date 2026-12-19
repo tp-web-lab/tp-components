@@ -11,12 +11,12 @@
  * @summary Shared base class for tp-* components.
  */
 /**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../animation/animation.js";
-import "../icon/icon.js";
+import "../icon-button/icon-button.js";
 /**
  * The custom `<tp-copy-code>` element copies the textual content of a target component to the clipboard.
  *
@@ -37,6 +37,7 @@ import "../icon/icon.js";
  * @tagname tp-copy-code
  *
  * @attr {string} for = "" - ID of the element whose source text is copied, without a leading #.
+ * @attr {string} size = "s" - Size preset for the copy button and its feedback icons. Accepts xxs, xs, s, m, l, xl or xxl.
  * @attr {string} icon = "copy" - Icon name displayed before copying; defaults to copy.
  * @attr {string} success-icon = "check" - Icon name displayed after a successful copy; defaults to check.
  * @attr {string} error-icon = "warning" - Icon name displayed after a failed clipboard copy; defaults to warning.
@@ -45,26 +46,20 @@ import "../icon/icon.js";
  *
  *
  *
+ *  @cssprop [--tp-copy-code-error-color=var(--tp-danger-text-colorful)] Color of the copy control while reporting a failed clipboard operation.
+ * @cssprop [--tp-copy-code-success-color=var(--tp-success-text-colorful)] Color of the copy control while confirming a successful clipboard operation.
+ * @event tp-copy-code-success Emitted after clipboard writing succeeds. The detail gives the copied text length in UTF-16 code units and the source element.
+ * @eventdetail tp-copy-code-success { length: number; target: HTMLElement }
+ * @event tp-copy-code-error Emitted when the target cannot be resolved or its contents cannot be copied; message explains the failure.
+ * @eventdetail tp-copy-code-error { message: string }
  * @example
  * <tp-box>
  *   <tp-box id="intro-copy-code"><pre><code>const answer = 6 * 7;</code></pre></tp-box>
  *   <tp-copy-code for="intro-copy-code"></tp-copy-code>
  * </tp-box>
- *  @cssprop [--tp-copy-code-error-color=red] Color of the copy control while reporting a failed clipboard operation.
- * @cssprop [--tp-copy-code-success-color=green] Color of the copy control while confirming a successful clipboard operation.
- * @event tp-copy-code-success Emitted after clipboard writing succeeds. The detail gives the copied text length in UTF-16 code units and the source element.
- * @eventdetail tp-copy-code-success { length: number; target: HTMLElement }
- * @event tp-copy-code-error Emitted when the target cannot be resolved or its contents cannot be copied; message explains the failure.
- * @eventdetail tp-copy-code-error { message: string }
  */
-export declare class TpCopyCode extends TpBase {
-    /**
-     * Identifiant unique de la feuille de styles injectée globalement.
-     *
-     * @summary Identifiant du style global du composant.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpCopyCode extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Référence directe éventuelle vers la cible.
      *
@@ -75,7 +70,7 @@ export declare class TpCopyCode extends TpBase {
     /**
      * Référence vers l’icône interne.
      *
-     * @summary Référence vers le composant `tp-icon`.
+     * @summary Référence vers le composant `tp-icon-button`.
      * @internal
      */
     private iconEl;
@@ -249,7 +244,7 @@ export declare class TpCopyCode extends TpBase {
      * <tp-copy-code>
      *   <span id="...">
      *     <tp-animation target="[data-tp-copy-code-icon]">
-     *       <tp-icon data-tp-copy-code-icon name="copy"></tp-icon>
+     *       <tp-icon-button data-tp-copy-code-icon name="copy" label="Copy code"></tp-icon-button>
      *     </tp-animation>
      *   </span>
      * </tp-copy-code>
@@ -259,14 +254,6 @@ export declare class TpCopyCode extends TpBase {
      * @internal
      */
     private ensureDom;
-    /**
-     * Injecte la feuille de styles du composant dans `document.head`
-     * si elle n’existe pas encore.
-     *
-     * @summary Injecte la feuille de styles globale du composant.
-     * @internal
-     */
-    private ensureStyles;
     /**
      * Retourne l’élément cible effectif.
      *
@@ -299,7 +286,7 @@ export declare class TpCopyCode extends TpBase {
      * @summary Synchronise l’icône affichée.
      * @internal
      */
-    private syncIcon;
+    protected render(): void;
     /**
      * Met à jour la configuration de l’animation interne.
      *

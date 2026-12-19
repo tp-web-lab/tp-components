@@ -1,12 +1,15 @@
 /**
- * Initialise les triggers externes de tp-splitter sur un root donné.
+ * @module components/splitter/splitter-triggers
+ */
+/**
+ * Installs delegated splitter triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-splitter-action="reset"`
- * - `data-tp-splitter-target="<sélecteur CSS>"`
+ * - `data-tp-splitter-target="<CSS selector>"`
  */
 export declare function setupTpSplitterTriggers(root?: ParentNode): void;
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export declare function teardownTpSplitterTriggers(root?: ParentNode): void;

@@ -4,9 +4,8 @@
 
 | Control or gesture | Result |
 | --- | --- |
-| Using the component | View the drawing and use the available replay and download controls. |
-| Replay | Runs the drawing program again. |
-| Save SVG | Saves the generated drawing as SVG. |
+| :tp-icon:{name="reset" size="2em"} Replay | Restart the drawing from the beginning. |
+| :tp-icon:{name="image-download" size="2em"} Save image | Choose SVG, PNG or WebP to save the complete drawing. |
 
 #### Keyboard interactions
 

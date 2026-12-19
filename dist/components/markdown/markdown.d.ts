@@ -1,6 +1,12 @@
+/**
+ * @module components/markdown
+ * @summary Markdown rendering component.
+ */
 export { createTpMarkdownParser, parseMarkdownToTokens, renderMarkdownToHtml, } from "../../utilities/markdown-source.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export declare function renderMarkdownInto(source: string, root: HTMLElement, path?: string): Promise<void>;
+/** Prepares external Markdown fields, including math, without activating custom elements. */
+export declare function renderMarkdownFragment(source: string, path?: string): Promise<DocumentFragment>;
 export declare function renderMarkdownRuntimeIn(root: ParentNode, path?: string): Promise<void>;
 /**
  * The custom `<tp-markdown>` element renders Markdown documents.
@@ -8,6 +14,8 @@ export declare function renderMarkdownRuntimeIn(root: ParentNode, path?: string)
  * @summary Renders Markdown documents.
  * @tagname tp-markdown
  * @attr {string} src = "" - URL of a Markdown source file to fetch and render; relative paths resolve against the containing source document when available.
+ *  @event tp-markdown-rendered Emitted after Markdown and its runtime extensions are rendered, or after a source/conversion error is displayed. This event alone does not indicate successful conversion.
+ * @eventdetail tp-markdown-rendered void
  * @example
  * <tp-markdown>
  *   <script type="tp/markdown">
@@ -20,10 +28,9 @@ export declare function renderMarkdownRuntimeIn(root: ParentNode, path?: string)
  * - Publish the page
  *   </script>
  * </tp-markdown>
- *  @event tp-markdown-rendered Emitted after Markdown and its runtime extensions are rendered, or after a source/conversion error is displayed. This event alone does not indicate successful conversion.
- * @eventdetail tp-markdown-rendered void
  */
-export declare class TpMarkdown extends TpBase {
+export declare class TpMarkdown extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private readonly outputElement;
     private renderToken;
@@ -37,7 +44,7 @@ export declare class TpMarkdown extends TpBase {
     set src(value: string);
     private readonly pendingVisibility;
     protected disconnectedCallback(): void;
-    private renderMarkdown;
+    protected render(): Promise<void>;
     private getMarkdownSource;
     private resolveSourceUrl;
     private readInlineSource;

@@ -1,15 +1,24 @@
 {
   "tagname": "tp-animation",
   "classname": "TpAnimation",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Animates a target element and provides playback controls.",
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-animation in=\"fadeIn\" trigger=\"load\" duration=\"800ms\">\n    <tp-box>Animated content</tp-box>\n  </tp-animation>"
+      "code": "<tp-animation in=\"shakeX\" trigger=\"click\" autoplay duration=\"1200ms\" iterations=\"3\">\n  <tp-box>This box shakes three times on load. Click to replay.</tp-box>\n</tp-animation>"
     }
   ],
   "attributes": [
+    {
+      "name": "autoplay",
+      "description": "Plays the entrance on connection while retaining the selected interaction trigger for replay.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
     {
       "name": "delay",
       "description": "Wait before each animation, with an explicit time unit such as 200ms or 0.5s.",
@@ -135,6 +144,16 @@
       "description": "Cancels the current animation, clears its playback reference and emits tp-animation-cancel when an animation existed."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "pause(): void",
       "inherited": false,
       "description": "Pauses the current animation at its current time; does nothing when no animation exists."
@@ -158,6 +177,11 @@
       "name": "restart(): Promise<void>",
       "inherited": false,
       "description": "Starts the configured entrance animation again from the beginning; returns the same completion promise as playIn()."
+    },
+    {
+      "name": "resume(): void",
+      "inherited": false,
+      "description": "Resumes a paused animation at its current time; does nothing when no paused animation exists."
     }
   ],
   "events": [
@@ -180,7 +204,18 @@
       "detail": "{ in: string; out: string; phase: \"in\" | \"out\" }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -188,6 +223,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-animation></tp-animation>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-animation>`** element.\n\n  ```html\n  <tp-animation in=\"shakeX\" trigger=\"click\" autoplay duration=\"1200ms\" iterations=\"3\">\n    <tp-box>This box shakes three times on load. Click to replay.</tp-box>\n  </tp-animation>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/animation/animation.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-animation\");\n  component.setAttribute(\"in\", \"shakeX\");\n  component.setAttribute(\"trigger\", \"click\");\n  component.setAttribute(\"autoplay\", \"\");\n  component.setAttribute(\"duration\", \"1200ms\");\n  component.setAttribute(\"iterations\", \"3\");\n  const box = document.createElement(\"tp-box\");\n  box.textContent = \"This box shakes three times on load. Click to replay.\";\n  component.append(box);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Animation",
     "introduction": "The custom `<tp-animation>` element animates a target element and provides playback controls.",

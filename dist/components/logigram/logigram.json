@@ -1,7 +1,7 @@
 {
   "tagname": "tp-logigram",
   "classname": "TpLogigram",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Solves logic-grid puzzles by matching items across categories using written clues.",
   "examples": [
     {
@@ -54,6 +54,31 @@
       "description": "Checks all marked cells and counts correct matches. Unknown negatives need not be filled."
     },
     {
+      "name": "clearIncorrect(): void",
+      "inherited": false,
+      "description": "Clears incorrect marks from the grid."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "markCell(index: number, mark: LogigramMark): void",
+      "inherited": false,
+      "description": "Marks a cell by its zero-based index and applies the configured automatic exclusions."
+    },
+    {
+      "name": "moveFocus(index: number, vertical: number, horizontal: number): void",
+      "inherited": false,
+      "description": "Focuses the neighbouring box in the same category pair."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "redo(): void",
       "inherited": false,
       "description": "Reapplies an undone move."
@@ -62,6 +87,31 @@
       "name": "reset(): void",
       "inherited": false,
       "description": "Clears the grid; the reset can be undone."
+    },
+    {
+      "name": "revealBlock(): void",
+      "inherited": false,
+      "description": "Reveals the selected category pair."
+    },
+    {
+      "name": "revealCell(): void",
+      "inherited": false,
+      "description": "Reveals the selected grid box."
+    },
+    {
+      "name": "revealSolution(): void",
+      "inherited": false,
+      "description": "Reveals the complete grid and checks the result."
+    },
+    {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the rules of this game in its drawer."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the game assistance menu."
     },
     {
       "name": "undo(): void",
@@ -83,7 +133,28 @@
       "detail": "{ correct: number; total: number; errors: number[]; complete: boolean }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-logigram-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-logigram-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -132,9 +203,14 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-logigram></tp-logigram>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place a description list (`<dl>`) directly inside `<tp-logigram>`.\n\n  ```html\n  <tp-logigram label=\"The reading club\">\n    <dl>\n      <dt>Prompt</dt>\n      <dd><p>Three readers chose different books and drinks. Find every match.</p></dd>\n      <dt>Categories</dt>\n      <dd>\n    <ul>\n      <li>Readers<ul><li>Ada</li><li>Ben</li><li>Cleo</li></ul></li>\n      <li>Books<ul><li>Poetry</li><li>History</li><li>Science</li></ul></li>\n      <li>Drinks<ul><li>Tea</li><li>Juice</li><li>Water</li></ul></li>\n    </ul>\n    </dd>\n      <dt>Clues</dt>\n      <dd>\n    <ol>\n      <li>Ada chose Poetry.</li>\n      <li>The History reader drank Juice.</li>\n      <li>Ben drank Water.</li>\n      <li>Cleo did not choose Poetry.</li>\n    </ol>\n    </dd>\n      <dt>Solution</dt>\n      <dd>\n    <ol>\n      <li><ul><li>Ada</li><li>Poetry</li><li>Tea</li></ul></li>\n      <li><ul><li>Ben</li><li>Science</li><li>Water</li></ul></li>\n      <li><ul><li>Cleo</li><li>History</li><li>Juice</li></ul></li>\n    </ol>\n  </dd>\n    </dl>\n  </tp-logigram>\n  ```\n\ninternal script\n: Use a child script of type `tp/logigram` or `tp/tp-logigram` containing the HTML lists defining the puzzle.\n\nexternal file\n: ```html\n  <tp-logigram src=\"/docs/components/logigram/examples/attributes-src-file1.md\"></tp-logigram>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/logigram/logigram.js\";\n\n  const component = document.createElement(\"tp-logigram\");\n  component.setAttribute(\"label\", \"Visitors and drinks\");\n  component.setAttribute(\"src\", \"/docs/components/logigram/examples/attributes-src-file1.md\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Logigram",
     "introduction": "The custom `<tp-logigram>` element solves logic-grid puzzles by matching items across categories using written clues.",

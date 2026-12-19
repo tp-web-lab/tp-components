@@ -1,3 +1,7 @@
+/**
+ * @module components/lorem-ipsum/generator
+ */
+/** Kind of placeholder text or list to generate. */
 export type LoremType = "sentence" | "title" | "p" | "dl" | "ol" | "ul";
 /**
  * Parsed options for lorem generation.

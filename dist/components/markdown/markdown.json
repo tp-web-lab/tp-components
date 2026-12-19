@@ -1,7 +1,7 @@
 {
   "tagname": "tp-markdown",
   "classname": "TpMarkdown",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders Markdown documents.",
   "examples": [
     {
@@ -22,6 +22,16 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "setSafeMarkdown(source: string): Promise<void>",
       "inherited": false,
       "description": "Renders generated Markdown with restricted formatting and source-backed formulas only."
@@ -35,7 +45,18 @@
       "detail": "void"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -47,8 +68,14 @@
       "name": "tp-markdown",
       "url": "https://www.npmjs.com/package/@tp/tp-markdown",
       "summary": "Markdown parsing and rendering."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-markdown></tp-markdown>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-markdown>\n    <script type=\"tp/markdown\">\n      # Document title\n\n      Hello, **Markdown**!\n    </script>\n  </tp-markdown>\n  ```\n\n  The component also accepts `tp/markdown` and `tp/tp-markdown`.\n\nexternal file\n: ```html\n  <tp-markdown src=\"./example.md\"></tp-markdown>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/markdown/markdown.js\";\n\n  const component = document.createElement(\"tp-markdown\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/markdown\");\n  script.textContent = \"## A short document\\n\\nThis paragraph uses **Markdown**.\\n\\n- Write content\\n- Add components\\n- Publish the page\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Markdown component",
     "introduction": "The custom `<tp-markdown>` element renders Markdown documents.",

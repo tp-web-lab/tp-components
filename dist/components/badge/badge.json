@@ -1,12 +1,12 @@
 {
   "tagname": "tp-badge",
   "classname": "TpBadge",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a compact status label.",
   "examples": [
     {
       "label": "Example 1",
-      "code": "<p>\n  Build status: <tp-badge variant=\"success\" pulse>Ready</tp-badge>\n</p>"
+      "code": "<p>\n  Build status: <tp-badge variant=\"success\" pulse=\"\">Ready</tp-badge>\n</p>"
     }
   ],
   "attributes": [
@@ -56,7 +56,18 @@
       "default": "neutral"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
     {
@@ -98,6 +109,16 @@
       "name": "--tp-badge-radius",
       "default": "0.5em",
       "description": "Border radius."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
     }
   ],
   "dependencies": [
@@ -107,6 +128,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-badge></tp-badge>\n  ```\n\n  Without child text the badge has no label.\n\nvalue attribute\n: The badge takes its label from child text.\n\ninternal HTML\n: Place the content directly inside the **`<tp-badge>`** element.\n\n  ```html\n  <tp-badge variant=\"success\" pulse=\"\">Ready</tp-badge>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/badge/badge.js\";\n\n  const component = document.createElement(\"tp-badge\");\n  component.setAttribute(\"variant\", \"success\");\n  component.setAttribute(\"pulse\", \"\");\n  component.textContent = \"Ready\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Badge",
     "introduction": "The custom `<tp-badge>` element provides a compact status label.",

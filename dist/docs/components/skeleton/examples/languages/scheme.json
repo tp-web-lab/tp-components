@@ -1,0 +1,16 @@
+{
+  "name": "tp-skeleton — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-skeleton label=\\\"Article layout preview\\\">\n  <script type=\\\"tp/html\\\">\n    <main>\n      <nav>Home · Articles · About</nav>\n      <h1>Building accessible interfaces</h1>\n      <p>An introduction to the article.</p>\n      <figure><img src=\\\"portrait.jpg\\\" alt=\\\"Portrait\\\"><figcaption>Caption</figcaption></figure>\n      <h2>Key ideas</h2>\n      <ul><li>Clear structure</li><li>Consistent interactions</li></ul>\n      <table><tr><th>Feature</th><th>Status</th></tr><tr><td>Keyboard</td><td>Ready</td></tr></table>\n      <blockquote>A useful quotation.</blockquote>\n    </main>\n  </script>\n</tp-skeleton>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

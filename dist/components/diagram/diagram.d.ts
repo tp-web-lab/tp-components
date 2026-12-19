@@ -1,4 +1,8 @@
-import { TpBase } from "../base/base.js";
+/**
+ * @module components/diagram
+ * @summary Accessible Mermaid diagram renderer.
+ */
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-diagram>` element renders flowcharts, sequence diagrams, class diagrams and the other diagram types supported by [Mermaid](https://mermaid.js.org/).
  *
@@ -21,7 +25,8 @@ import { TpBase } from "../base/base.js";
  *   </script>
  * </tp-diagram>
  */
-export declare class TpDiagram extends TpBase {
+export declare class TpDiagram extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private readonly source;
     private renderToken;
@@ -36,7 +41,7 @@ export declare class TpDiagram extends TpBase {
     protected connectedCallback(): void;
     protected disconnectedCallback(): void;
     protected attributeChangedCallback(): void;
-    private renderDiagram;
+    protected render(): Promise<void>;
     private storeInlineAuthorSource;
 }
 declare global {

@@ -3,7 +3,8 @@
  * @summary Table of contents component rendered with `<tp-tree>`.
  */
 import "../tree/tree.js";
-import { TpBase } from "../base/base.js";
+import "../icon-button/icon-button.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 type TpTocPosition = "start" | "end" | "center";
 /**
  * The custom `<tp-toc>` element provides a table of contents generated from page headings.
@@ -15,6 +16,9 @@ type TpTocPosition = "start" | "end" | "center";
  * @attr {boolean} open = false - Opens the table of contents panel.
  * @attr {boolean} expand-all = false - Expands every table of contents subtree.
  * @attr {boolean} brand = false - Uses the soft brand background and contrasting brand text colors.
+ *  @cssprop [--tp-toc-background=color-mix(in srgb, Canvas 94%, CanvasText 6%)] Panel background color.
+ * @cssprop [--tp-toc-border-color=color-mix(in srgb, CanvasText 12%, transparent)] Panel border color.
+ * @cssprop [--tp-toc-color=inherit] Panel text color.
  * @example
  * <tp-box data-tp-toc-scope="">
  *   <tp-toc label="On this page" open="" expand-all=""></tp-toc>
@@ -23,12 +27,19 @@ type TpTocPosition = "start" | "end" | "center";
  *   <h3>Installation</h3><p>Install the library in your project.</p>
  *   <h3>First component</h3><p>Add your first interactive component.</p>
  * </tp-box>
- *  @cssprop [--tp-toc-background=color-mix(in srgb, Canvas 94%, CanvasText 6%)] Panel background color.
- * @cssprop [--tp-toc-border-color=color-mix(in srgb, CanvasText 12%, transparent)] Panel border color.
- * @cssprop [--tp-toc-color=inherit] Panel text color.
  */
-export declare class TpToc extends TpBase {
-    private static readonly styleId;
+export declare class TpToc extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    private tools?;
+    /** Expands every branch of the local table of contents. */
+    expandTree(): void;
+    /** Collapses every branch of the local table of contents. */
+    collapseTree(): void;
+    /** Widens the local table of contents or restores its usual width. */
+    toggleSidebarWidth(): void;
+    /** Shows or hides the local heading search. */
+    toggleSidebarSearch(): void;
+    private authoredOutline;
     private observer;
     private observedScope;
     private renderQueued;
@@ -45,11 +56,11 @@ export declare class TpToc extends TpBase {
     set expandAll(value: boolean);
     protected connectedCallback(): void;
     disconnectedCallback(): void;
-    protected attributeChangedCallback(): void;
+    protected attributeChangedCallback(name: string): void;
     private syncPositionAttribute;
     private observeScope;
     private scheduleRender;
-    private render;
+    protected render(): void;
     private collectHeadings;
     private ensureHeadingId;
     private renderTreeList;

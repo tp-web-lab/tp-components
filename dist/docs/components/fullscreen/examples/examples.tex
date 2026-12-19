@@ -59,8 +59,8 @@ document.body.append(example);
 \documentclass{article}
 \begin{document}
 \wcTpBox[id=fullscreen-event-target]{
-  \rawhtml|<tp-fullscreen anchor="#fullscreen-event-target"></tp-fullscreen>|
-  Enter or exit fullscreen to emit \rawhtml*|<code>tp-fullscreen-change</code>|.
+  \wcTpFullscreen[anchor={\#fullscreen-event-target}]{}
+  Enter or exit fullscreen to emit \verb|tp-fullscreen-change|.
 
 }
 

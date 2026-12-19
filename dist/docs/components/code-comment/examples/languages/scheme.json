@@ -1,0 +1,16 @@
+{
+  "name": "tp-code-comment — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-code-editor id=\\\"commented-function\\\" language=\\\"typescript\\\">\n  <script type=\\\"tp/typescript\\\">\n    function f(x: number): number {\n      if (x > 0) { return 2 * x; } // <1>\n      else { return 4 * x; } // <2>\n    }\n  </script>\n</tp-code-editor>\n<tp-code-comment for=\\\"commented-function\\\">\n  <ol>\n    <li>Positive values are doubled.</li>\n    <li>Zero and negative values are multiplied by four.</li>\n  </ol>\n</tp-code-comment>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

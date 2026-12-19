@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="video-player" library="components" size="1.25em"></tp-icon> Video player
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-video-player>` element plays video files and YouTube videos.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-video-player src="/docs/components/video-player/examples/clip-1.mp4" controls="" label="Moving shapes"></tp-video-player>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -31,6 +17,59 @@ The custom `<tp-video-player>` element plays video files and YouTube videos.
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-video-player></tp-video-player>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: ```html
+  <tp-video-player src="/docs/components/video-player/examples/clip-1.mp4"></tp-video-player>
+  ```
+
+Javascript API
+: ```js
+  import "/components/video-player/video-player.js";
+
+  const component = document.createElement("tp-video-player");
+  component.setAttribute("src", "/docs/components/video-player/examples/clip-1.mp4");
+  component.setAttribute("controls", "");
+  component.setAttribute("label", "Moving shapes");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To request playback when the source loads, add the boolean `autoplay` attribute.
+- To show the provider's playback controls, add the boolean `controls` attribute.
+- To provide an accessible name, set `label` to a short descriptive label.
+- To repeat the video, add the boolean `loop` attribute.
+- To mute the video, add the boolean `muted` attribute.
+- To display an image before video playback, set `poster` to the poster image URL.
+- To control how much native video loads in advance, set `preload` to a preload hint.
+- To load a video or YouTube clip, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -44,7 +83,7 @@ Autoplay and scripted playback can require an additional user gesture. Native `p
 
 Use public or unlisted YouTube videos with embedding enabled. The page requires network access to YouTube and a normal HTTP(S) origin/referrer. Local files must be served by a web server or supplied as blob URLs; a file-system path is not a public media URL. The Open video / Watch on YouTube link remains available if embedding fails. Provide captions or an accompanying transcript appropriate to your source.
 
-### React to the end of a video
+#### React to the end of a video
 
 Keep application-specific navigation outside the player. Change the source and request playback from a click handler; show your own menu after the ended event.
 
@@ -64,11 +103,56 @@ nextButton.addEventListener('click', async () => {
 
 `currentTime`, `duration`, `paused` and `provider` expose the active provider's state. `seekTo(seconds)` queues a seek if metadata or the YouTube player is not ready. Unsupported or unavailable sources emit `tp-video-player-error` with a message and, when available, a provider error code. Playback events bubble and include the configured `src` and inferred `provider`.
 
-### Credits
+#### Credits
 
 The two three-second MP4 fixtures were generated for this library from simple moving shapes. The YouTube example is the author's French introduction to virtual reality. YouTube is an external service.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-video-player`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -89,7 +173,7 @@ import
   import "/path/to/components/video-player/video-player.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/video-player/video-player.js";
   ```
@@ -98,33 +182,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Play the three-second moving-shapes clip, pause it and seek with the native video controls.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-YouTube video
-: Play the author’s French virtual-reality introduction with the YouTube controls. Internet access and an embeddable video are required.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/video-player/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -144,12 +203,12 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 <!--
 @tp-dependency tp-frame
-@summary Component `<tp-frame>`.
+@summary Displays content in a fixed-aspect-ratio frame.
 -->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
-- [`<tp-frame>`](#/components/frame/index.md) : Component `<tp-frame>`.
+- [`<tp-frame>`](#/components/frame/index.md) : Displays content in a fixed-aspect-ratio frame.
 
 ### External
 

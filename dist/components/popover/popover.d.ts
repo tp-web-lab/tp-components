@@ -6,6 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 type TpPopoverPlacement = "top" | "end" | "bottom" | "start";
 /**
@@ -52,11 +53,11 @@ type TpPopoverPlacement = "top" | "end" | "bottom" | "start";
  * </tp-box>
  */
 export declare class TpPopover extends TpOverlayElement {
+    protected static readonly componentStyle: TpComponentStyle;
     protected readonly overlayName = "tp-popover";
     protected readonly backdropTagName = "tp-popover-backdrop";
     protected readonly toggleEventName = "tp-popover-toggle";
     protected get usesTopLayer(): boolean;
-    private static readonly styleId;
     private resizeObserver;
     private readonly handleViewportChange;
     protected readonly handlePointerDownOutside: (event: PointerEvent) => void;
@@ -127,7 +128,6 @@ export declare class TpPopover extends TpOverlayElement {
     protected isBackdropContained(): boolean;
     protected getToggleEventDetail(): Record<string, unknown>;
     protected afterOverlayUpdate(): void;
-    private ensureStyles;
     private observeLayout;
     private getAnchorElement;
     private getOffsetInPixels;

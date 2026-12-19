@@ -10,7 +10,7 @@
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../radio-list/radio-list.js";
 export type TpSymbolPickerItem = {
     symbol: string;
@@ -39,15 +39,15 @@ export declare function parseHtmlSymbols(source: string): TpSymbolPickerItem[];
  * @attr {boolean} compact = false - Shows only the title, filters, and a compact 2em symbol grid.
  *
  *
- * @example
- * <tp-symbol-picker></tp-symbol-picker>
  *  @event tp-symbol-picker-select Emitted when a symbol is selected. The detail contains the selection metadata and requested clipboard text; this event does not confirm clipboard success. value is null when the selected copy format has no representation.
  * @eventdetail tp-symbol-picker-select { symbol: string; name: string; group: string; entities: string[]; codepoints: string[]; copy: TpSymbolPickerCopyFormat; value: string | null }
  * @event tp-symbol-picker-copy-error Emitted when copying the selected symbol fails. The detail contains the requested clipboard text, selection metadata and the caught error.
  * @eventdetail tp-symbol-picker-copy-error { symbol: string; name: string; group: string; entities: string[]; codepoints: string[]; copy: TpSymbolPickerCopyFormat; value: string; error: unknown }
+ * @example
+ * <tp-symbol-picker></tp-symbol-picker>
  */
-export declare class TpSymbolPicker extends TpBase {
-    private static readonly styleId;
+export declare class TpSymbolPicker extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextId;
     private readonly items;
     private searchInput;
@@ -72,8 +72,9 @@ export declare class TpSymbolPicker extends TpBase {
     protected attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void;
     private ensureStructure;
     private getFilteredItems;
-    private render;
-    private selectItem;
+    protected render(): void;
+    /** Selects the supplied item, updates its preview, requests copying in the chosen format and emits the selection event. */
+    selectItem(item: TpSymbolPickerItem): void;
     private getClipboardValue;
 }
 declare global {

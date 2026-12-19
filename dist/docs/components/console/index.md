@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="console" library="components" size="1.25em"></tp-icon> Console
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-console>` element provides a visual console for playground output.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -25,12 +17,6 @@ The custom `<tp-console>` element provides a visual console for playground outpu
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -38,6 +24,48 @@ The custom `<tp-console>` element provides a visual console for playground outpu
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-console></tp-console>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/console/console.js";
+
+  const component = document.createElement("tp-console");
+  document.body.append(component);
+  component.log("Ready");
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -57,7 +85,62 @@ Use `<tp-console>` when you need a visual console. You can write entries directl
 
 The component can also redirect global `console.log`, `console.info`, `console.warn`, `console.error`, and `console.clear` calls to itself while keeping the native browser console behavior.
 
-### Importing
+#### Presentation modes
+
+| Mode | Toolbar | Level labels and timestamps |
+| --- | --- | --- |
+| `default` (default) | Visible | Visible |
+| `lite` | Hidden | Visible |
+| `simple` | Hidden | Hidden: only results remain |
+
+Changing `mode` preserves messages, groups and expanded objects. In `simple` mode, strings are displayed without added quotation marks; quotes and line breaks contained in the original message are preserved. Missing or invalid values use `default`. The console starts with a light theme only in `simple` mode; `default` and `lite` start with a dark theme. Changing modes applies the corresponding initial theme. The Theme control in default mode can change it. A programming viewer automatically applies its own presentation mode to its console, including notebook cells and exported notebooks. Automatic opening on a message or error is unchanged.
+
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-console`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -78,7 +161,7 @@ import
   import "/path/to/components/console/console.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/console/console.js";
   ```
@@ -87,42 +170,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the sample messages and use Clear to empty the console.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Values and tables
-: Inspect how the console displays structured values and tabular data.
-
-Groups and timers
-: Inspect grouped console output and timing information.
-
-Redirect global console
-: Observe global console messages redirected into the component.
-
-Message levels
-: Compare standard, informative, warning and error messages in the console, then clear its output.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/console/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

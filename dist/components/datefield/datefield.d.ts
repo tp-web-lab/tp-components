@@ -3,7 +3,7 @@
  * @summary Native date field with labels, constraints, picker access, and clearing.
  */
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export type TpDatefieldLabelPosition = "top" | "bottom" | "start" | "end";
 /**
  * The custom `<tp-datefield>` element collects a date within optional limits.
@@ -22,12 +22,11 @@ export type TpDatefieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @attr {boolean} required = false - Marks the field as required.
  * @attr {boolean} readonly = false - Prevents value editing.
  * @attr {boolean} disabled = false - Disables the field and its action buttons.
+ * @attr {boolean} copy-code = false - Shows a button to copy the current value.
  * @attr {boolean} clearable = false - Shows an embedded clear button while the field has a value.
  * @event input Emitted when the selected date changes while editing.
  * @event change Emitted when the selected date is committed.
- * @event tp-clear Emitted after the embedded button clears the value.
- * @example
- * <tp-datefield label="Date" value="2026-09-03" clearable=""></tp-datefield>
+ * @event tp-datefield-clear Emitted after the embedded button clears the value.
  *  @cssprop [--tp-datefield-background=var(--tp-paper-color)] Background of the input control, excluding its label.
  * @cssprop [--tp-datefield-border-color=var(--tp-neutral-stroke-soft)] Border color of the input control when it is not focused.
  * @cssprop [--tp-datefield-focus-color=var(--tp-brand-text-colorful)] Border color and translucent outline tint while focus is inside the control.
@@ -39,12 +38,19 @@ export type TpDatefieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @cssprop [--tp-datefield-radius=var(--tp-border-radius-sm)] Corner radius of the input control.
  * @cssprop [--tp-datefield-required-color=var(--tp-danger-text-colorful)] Color of the asterisk marking a required field.
  * @cssprop [--tp-datefield-value-font-weight=400] Font weight of the displayed input value.
+ * @example
+ * <tp-datefield label="Date" value="2026-09-03" clearable=""></tp-datefield>
  */
-export declare class TpDatefield extends TpBase {
-    private static readonly styleId;
+export declare class TpDatefield extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private field;
     private clearButton;
     private pickerButton;
+    /** Whether copy buttons are shown. */
+    get copyCode(): boolean;
+    set copyCode(value: boolean);
+    /** Return the current value for clipboard actions. */
+    getValue(): string;
     static get observedAttributes(): string[];
     /** Visible label associated with the native date input. */
     get label(): string;
@@ -91,9 +97,9 @@ export declare class TpDatefield extends TpBase {
     focus(options?: FocusOptions): void;
     /** Opens the native date picker when supported by the browser. */
     showPicker(): void;
-    /** Clears the selected date and emits `input`, `change`, and `tp-clear`. */
+    /** Clears the selected date and emits `input`, `change`, and `tp-datefield-clear`. */
     clear(): void;
-    private render;
+    protected render(): void;
     private createButton;
     private sync;
     private readonly handleInput;

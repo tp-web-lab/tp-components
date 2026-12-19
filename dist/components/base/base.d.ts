@@ -2,6 +2,15 @@
  * @module components/base
  * @summary Shared base class for tp-* components.
  */
+/** A stylesheet installed in the document containing a TP element. */
+interface TpStyleSheet {
+    readonly id: string;
+    readonly cssText: string;
+    /** Restore the declared CSS if an existing stylesheet has been modified. */
+    readonly refresh?: boolean;
+}
+/** One component stylesheet, or several in cascade order. */
+export type TpComponentStyle = TpStyleSheet | readonly TpStyleSheet[];
 /**
  * The custom `<tp-base>` element provides shared styling, attributes and contextual help for the component library.
  *
@@ -17,6 +26,8 @@
  *
  * @summary Provides shared styling, attributes and contextual help for the component library.
  * @tagname tp-base
+ * @cssprop [--tp-base-help-check-size=1em] Size of the selected entry checkmark in contextual help.
+ * @cssprop [--tp-base-help-drawer-width=75%] Width of the contextual help drawer.
  * @attr {string} dir = "" - Text direction (`ltr`, `rtl`, or `auto`).
  * @attr {string} lang = "" - Language tag used by the component content.
  * @attr {string} data-tp-help-src = "" - URL of the component API manifest used by the help system.
@@ -25,6 +36,12 @@
  * <tp-base>This element provides the common tp-components foundation.</tp-base>
  */
 export declare class TpBase extends HTMLElement {
+    /** Styles contributed by this class, after those of its ancestors. */
+    protected static readonly componentStyle?: TpComponentStyle;
+    private static readonly stylesByClass;
+    private static stylesFor;
+    /** Also usable when preparing a component before it connects. */
+    protected ensureComponentStyles(): void;
     /**
      * Unique identifier of the globally injected stylesheet.
      *
@@ -87,6 +104,8 @@ export declare class TpBase extends HTMLElement {
      * @summary Opens generated component help.
      */
     help(): Promise<void>;
+    /** Opens the contextual help chooser for this component and its containing components. */
+    openHelpHierarchy(): Promise<void>;
     private static helpPresenter;
     /** Chooses the target before opening help, without losing the original hover. */
     private static showHelpHierarchy;
@@ -122,7 +141,7 @@ export declare class TpBase extends HTMLElement {
      * @param cssText Contenu CSS à injecter.
      * @internal
      */
-    protected ensureGlobalStyle(styleId: string, cssText: string, targetDocument?: Document): void;
+    protected ensureGlobalStyle(styleId: string, cssText: string, targetDocument?: Document, refresh?: boolean): void;
     /**
      * Returns the boolean value of an HTML attribute.
      *
@@ -232,6 +251,11 @@ export declare class TpBase extends HTMLElement {
     private isInternalGeneratedElement;
     private isUserFacingDataAttribute;
     private getUserFacingAttributeValue;
+}
+/** Shared rendering contract for components that manage their own presentation. */
+export declare abstract class TpRenderable extends TpBase {
+    /** Updates the light DOM when the component’s own lifecycle or state requires it. */
+    protected abstract render(): void | Promise<void>;
 }
 export { ensureTpBaseStyles } from "./base-styles.js";
 declare global {

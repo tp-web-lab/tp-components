@@ -2,29 +2,15 @@
 <!-- -->
 # <tp-icon name="callout" library="components" size="1.25em"></tp-icon> Callout
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-callout>` element highlights a short message with an optional heading, icon and close button.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-callout variant="info" heading="Information">
   The workshop starts at 9:00.
 </tp-callout>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -34,19 +20,120 @@ The custom `<tp-callout>` element highlights a short message with an optional he
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-callout></tp-callout>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: To highlight a fragment of HTML, simply wrap it in the **`<tp-callout>`** element.
+
+  ```html
+  <tp-callout>
+    <p>Here is a paragraph enclosed within the <code>tp-callout</code> element.</p>
+  </tp-callout>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/callout/callout.js";
+
+  const component = document.createElement("tp-callout");
+  component.setAttribute("variant", "info");
+  component.setAttribute("heading", "Information");
+  component.textContent = "The workshop starts at 9:00.";
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To show a close button, add the boolean `closable` attribute.
+- To add a heading above the content, set `heading` to the heading text.
+- To display an icon before the label, set `icon` to its registered name.
+- To choose the icon library, set `library` to its registered name.
+- To remove the filled background, add the boolean `outlined` attribute.
+- To supply the callout title, set `title` to the title text.
+- To choose the color treatment, set `variant` to a supported variant such as `brand`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To dismiss the callout, press <kbd>Enter</kbd>/<kbd>Space</kbd> on its close button.
+
 ### Authoring
 
-To highlight a fragment of HTML, simply wrap it in the `<tp-callout>` element.
+Add the following markup to your document.
 
-``` html
-<p>Here is a paragraph.</p>
-
-<tp-callout>
-  <p>Here is a paragraph enclosed within the <code>tp-callout</code> element.</p>
+```html
+<tp-callout variant="info" heading="Information">
+  The workshop starts at 9:00.
 </tp-callout>
 ```
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-callout`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -67,7 +154,7 @@ import
   import "/path/to/components/callout/callout.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/callout/callout.js";
   ```
@@ -76,36 +163,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the highlighted workshop notice and its heading.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Dismissible notice
-: Dismiss the saved confirmation with its Close button.
-
-Outlined warning
-: Compare the outlined warning with the filled introductory notice.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/callout/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

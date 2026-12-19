@@ -10,7 +10,7 @@
  * @tp-dependency tp-button
  * @summary Button component that supports native button and link rendering.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 /**
  * @summary API documentation summary.
@@ -24,6 +24,7 @@ export type TpButtonGroupOrientation = "horizontal" | "vertical";
  * @attr {string} orientation = "horizontal" - Arrangement of buttons: horizontal in a row, or vertical in a column.
  * @attr {boolean} attached = false - Joins adjacent buttons without gaps and removes their inner corner rounding.
  * @attr {boolean} stretch = false - Expands the group to the available width and gives its buttons equal flexible space.
+ *  @cssprop [--tp-button-group-gap=0] Space between adjacent buttons in the group.
  * @example
  * <tp-box data-page-navigation="" data-allow-script="">
  *   <p>Use the grouped buttons to change the current page.</p>
@@ -34,14 +35,9 @@ export type TpButtonGroupOrientation = "horizontal" | "vertical";
  *   <p data-page-status="" role="status">Page 1 of 5</p>
  *   <script src="/docs/components/button-group/examples/page-navigation.js"></script>
  * </tp-box>
- *  @cssprop [--tp-button-group-gap=0] Space between adjacent buttons in the group.
  */
-export declare class TpButtonGroup extends TpBase {
-    /**
-     * @summary Global style ID.
-     * @internal
-     */
-    private static readonly buttonGroupStyleId;
+export declare class TpButtonGroup extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary Declares observed attributes.
      * @internal
@@ -87,7 +83,7 @@ export declare class TpButtonGroup extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private updateButtonGroup;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

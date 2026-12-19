@@ -1,2 +1,2 @@
-import{TpPrologViewer as e}from"../prolog-viewer/prolog-viewer.js";import{TpPlaygroundQuestion as t}from"../playground-question/playground-question.js";var n=class extends t{createPlayground(){return new e}};customElements.get(`tp-prolog-viewer-question`)||customElements.define(`tp-prolog-viewer-question`,n);export{n as TpPrologViewerQuestion};
+import{TpPlaygroundQuestion as e}from"../playground-question/playground-question.js";import{TpPrologViewer as t}from"../prolog-viewer/prolog-viewer.js";var n=class extends e{createPlayground(){return new t}};customElements.get(`tp-prolog-viewer-question`)||customElements.define(`tp-prolog-viewer-question`,n);export{n as TpPrologViewerQuestion};
 //# sourceMappingURL=prolog-viewer-question.js.map

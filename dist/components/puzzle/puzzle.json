@@ -1,7 +1,7 @@
 {
   "tagname": "tp-puzzle",
   "classname": "TpPuzzle",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an image puzzle with movable and rotatable pieces.",
   "examples": [
     {
@@ -58,6 +58,31 @@
   ],
   "methods": [
     {
+      "name": "cancelInteraction(): void",
+      "inherited": false,
+      "description": "Cancels a drag, dismisses the rotation menu and restores piece focus."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "movePieceBy(id: number, dx: number, dy: number): void",
+      "inherited": false,
+      "description": "Moves a piece by the given horizontal and vertical offsets in board units."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openRotationMenu(id: number, x: number, y: number): void",
+      "inherited": false,
+      "description": "Opens the rotation menu for a piece at viewport coordinates."
+    },
+    {
       "name": "place(id: number, x: number, y: number, angle?: number): boolean",
       "inherited": false,
       "description": "Places a piece in SVG cell units; angles must be multiples of the shape’s rotation step (90° or 60°). Snaps near its solution and clamps to the board."
@@ -73,9 +98,24 @@
       "description": "Shuffles pieces into the tray and starts a fresh move history."
     },
     {
+      "name": "rotate(angle: number, id = this.selected): void",
+      "inherited": false,
+      "description": "Rotates the selected piece by the given angle in degrees."
+    },
+    {
       "name": "showImage(show = true): void",
       "inherited": false,
       "description": "Displays or hides the reference image in the target frame without changing placements."
+    },
+    {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the rules of this game in its drawer."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the game assistance menu."
     },
     {
       "name": "undo(): void",
@@ -109,7 +149,33 @@
       "detail": "{ pieces: number; rows: number; columns: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-puzzle-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-puzzle-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    },
+    {
+      "name": "--tp-puzzle-menu-offset",
+      "default": "2px",
+      "description": "Distance between the dropdown and its anchor."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -154,9 +220,14 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [],
+  "initialContent": ":::: tp-tabs\nno content\n: ```html\n  <tp-puzzle></tp-puzzle>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the image directly inside the **`<tp-puzzle>`** element.\n\n  ```html\n  <tp-puzzle pieces=\"12\">\n    <img src=\"/docs/components/puzzle/examples/landscape.svg\" alt=\"Mountain lake at sunrise\">\n  </tp-puzzle>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: Set `src` to an SVG, PNG, WebP or JPEG image. Relative URLs resolve against the containing source document.\n\n  Provide an initial `img` child. Its `src` and `alt` are captured before the game is rendered; explicit component attributes take precedence.\n\nJavascript API\n: ```js\n  import \"/components/puzzle/puzzle.js\";\n\n  const component = document.createElement(\"tp-puzzle\");\n  component.setAttribute(\"src\", \"/docs/components/puzzle/examples/landscape.svg\");\n  component.setAttribute(\"pieces\", \"12\");\n  component.setAttribute(\"alt\", \"Mountain lake at sunrise\");\n  document.body.append(component);\n  ```\n::::",
   "userHelp": {
     "displayName": "Puzzle",
     "introduction": "The custom `<tp-puzzle>` element provides an image puzzle with movable and rotatable pieces.",

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-audio-playlist",
   "classname": "TpAudioPlaylist",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an audio playlist with playback controls and an elapsed-time seek bar.",
   "examples": [
     {
@@ -29,13 +29,69 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "nextTrack(): void",
+      "inherited": false,
+      "description": "Plays the following track in the current order."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "play(random = false): void",
+      "inherited": false,
+      "description": "Starts the playlist from the beginning, optionally in shuffled order."
+    },
+    {
+      "name": "previousTrack(): void",
+      "inherited": false,
+      "description": "Plays the preceding track in the current order."
+    },
+    {
+      "name": "selectTrack(index: number, play = true): void",
+      "inherited": false,
+      "description": "Selects a track by zero-based source order and optionally starts playback. Invalid indices leave playback unchanged."
+    },
+    {
+      "name": "toggleMute(): Promise<void>",
+      "inherited": false,
+      "description": "Mutes or restores the current audio."
+    },
+    {
+      "name": "togglePlayback(): Promise<void>",
+      "inherited": false,
+      "description": "Pauses or resumes the current track."
+    }
+  ],
   "events": [],
   "cssproperties": [
     {
       "name": "--tp-audio-playlist-progress",
       "default": "0%",
-      "description": "Controls the progress."
+      "description": "Filled portion of the playback or volume slider track. Each slider sets its own percentage from the current playback position or volume."
+    },
+    {
+      "name": "--tp-audio-playlist-title-delay",
+      "default": "1500",
+      "description": "Delay in milliseconds before the track title animation starts or repeats."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
     }
   ],
   "dependencies": [
@@ -44,19 +100,24 @@
       "summary": "Shared base class for tp-* components."
     },
     {
+      "name": "tp-button-group",
+      "summary": "Button group component for organizing multiple buttons."
+    },
+    {
       "name": "tp-icon-button",
       "summary": "Accessible icon button component."
     },
     {
-      "name": "tp-button-group",
-      "summary": "Button group component for organizing multiple buttons."
+      "name": "tp-typewriting",
+      "summary": "Progressively reveals text one letter or one word at a time."
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-audio-playlist></tp-audio-playlist>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place a numbered list (`<ol>`) directly inside `<tp-audio-playlist>`.\n\n  ```html\n  <tp-audio-playlist>\n  <ol>\n  <li>\n  <a href=\"/docs/components/audio-playlist/examples/track-1.wav\">Morning melody</a>\n  </li>\n  <li>\n  <a href=\"/docs/components/audio-playlist/examples/track-2.wav\">Evening melody</a>\n  </li>\n  </ol>\n  </tp-audio-playlist>\n  ```\n\ninternal script\n: Use a child script of type `tp/audio-playlist` or `tp/tp-audio-playlist` containing an HTML playlist.\n\nexternal file\n: ```html\n  <tp-audio-playlist src=\"/docs/components/audio-playlist/examples/playlist-1.html\"></tp-audio-playlist>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/audio-playlist/audio-playlist.js\";\n\n  const component = document.createElement(\"tp-audio-playlist\");\n  const ol = document.createElement(\"ol\");\n  const li = document.createElement(\"li\");\n  const a = document.createElement(\"a\");\n  a.setAttribute(\"href\", \"/docs/components/audio-playlist/examples/track-1.wav\");\n  a.textContent = \"Morning melody\";\n  li.append(a);\n  ol.append(li);\n  const li2 = document.createElement(\"li\");\n  const a2 = document.createElement(\"a\");\n  a2.setAttribute(\"href\", \"/docs/components/audio-playlist/examples/track-2.wav\");\n  a2.textContent = \"Evening melody\";\n  li2.append(a2);\n  ol.append(li2);\n  component.append(ol);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Audio playlist",
     "introduction": "The custom `<tp-audio-playlist>` element provides an audio playlist with playback controls and an elapsed-time seek bar.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Play | Start from the first track in list order. |\n| Random | Start a newly shuffled playlist without repeating tracks. |\n| Track link | Play the selected track from the beginning. |\n| Previous / Next | Play the adjacent track in the current playback order. Disabled at the ends. |\n| Resume / Pause | Resume or pause the current track. |\n| Playback position | Seek within the current track. Dark indicates elapsed time; light indicates remaining time, independently of buffering. |\n| Mute / Unmute and Volume | Toggle sound or adjust its volume. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between track links and playback controls. |\n| <kbd>Enter</kbd> on a track | Play that track. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on a button | Activate Play, Random, Previous or Next. Use the arrow keys on the position and volume sliders; Home and End select their minimum and maximum. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Play | Start from the first track in list order. |\n| Random | Start a newly shuffled playlist without repeating tracks. |\n| Track link | Play the selected track from the beginning. |\n| Previous / Next | Play the adjacent track in the current playback order. Disabled at the ends. |\n| :tp-icon:{name=\"play\" size=\"2em\"} :tp-icon:{name=\"pause\" size=\"2em\"} Resume / Pause | Resume or pause the current track. |\n| Playback position | Seek within the current track. Dark indicates elapsed time; light indicates remaining time, independently of buffering. |\n| :tp-icon:{name=\"volume-off\" size=\"2em\"} :tp-icon:{name=\"volume-high\" size=\"2em\"} Mute / Unmute and Volume | Toggle sound or adjust its volume. |\n| :tp-icon:{name=\"volume-off\" size=\"2em\"} :tp-icon:{name=\"volume-high\" size=\"2em\"} Unmute | Unmute. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between track links and playback controls. |\n| <kbd>Enter</kbd> on a track | Play that track. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on a button | Activate Play, Random, Previous or Next. Use the arrow keys on the position and volume sliders; Home and End select their minimum and maximum. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

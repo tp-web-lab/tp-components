@@ -50,7 +50,7 @@ function e(e){return e.trim().toUpperCase().replace(/\s+/g,` `).replace(/\s*\+\s
   flex: 0 0 auto;
 }
 
-.tp-cryptarithm button {
+.tp-cryptarithm-controls > button {
   appearance: none;
   height: 2.25rem;
   padding: 0 0.9rem;
@@ -62,12 +62,12 @@ function e(e){return e.trim().toUpperCase().replace(/\s+/g,` `).replace(/\s*\+\s
   font: inherit;
 }
 
-.tp-cryptarithm button:disabled {
+.tp-cryptarithm-controls > button:disabled {
   background: #c3c7cf;
   cursor: not-allowed;
 }
 
-.tp-cryptarithm select {
+.tp-cryptarithm-controls > select {
   width: auto;
   min-width: 0;
   max-width: none;

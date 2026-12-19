@@ -1,11 +1,12 @@
-<tp-html-viewer label="tp-python-viewer" allow-script>
+<tp-html-viewer label="tp-python-viewer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the rendered output of the supplied python example and open the source panel to compare it with the code.">
       <tp-python-viewer src="/docs/components/_shared/intro-projects/python.json"></tp-python-viewer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
+      import "/components/python/python.js";
       import "/components/python-viewer/python-viewer.js";
 
       const example = document.createDocumentFragment();
@@ -18,11 +19,23 @@
       </script>
     </div>
 
-    <div role="example" label="src">
+    <div role="example" label="Automatic NumPy loading" data-description="Load NumPy automatically from an external Python file. The console shows mean 5, total 20 and maximum 8. Edit samples to [10, 20, 30] and rerun to obtain 20, 60 and 30.">
+      <p>The external Python file imports NumPy directly. No package list or manual loading code is needed.</p>
+      <p>The initial output is mean 5, total 20 and maximum 8. Open the source editor, change samples to [10, 20, 30], then press <kbd>Shift</kbd>+<kbd>Enter</kbd> to run again.</p>
+      <tp-python-viewer src="/docs/components/_shared/single-source/numpy-statistics.py"></tp-python-viewer>
+    </div>
+
+    <div role="example" label="Automatic Matplotlib loading" data-description="Load Matplotlib and NumPy automatically and display a sine wave with plt.show(). Edit the final call from plot(1) to plot(2) and rerun: the amplitude doubles on the same vertical scale.">
+      <p>Matplotlib and NumPy load from the Python imports. The graph is displayed by <code>plt.show()</code>; no package list or manual loading code is needed.</p>
+      <p>Open the source editor, change the final call from <code>plot(1)</code> to <code>plot(2)</code>, then press <kbd>Shift</kbd>+<kbd>Enter</kbd>. The amplitude doubles on the same vertical scale.</p>
+      <tp-python-viewer src="/docs/components/_shared/single-source/matplotlib-sine.py"></tp-python-viewer>
+    </div>
+
+    <div role="example" label="src" data-description="Inspect the output produced by loading the external source file.">
       <tp-python-viewer src="/docs/components/python-viewer/examples/example.json"></tp-python-viewer>
     </div>
 
-    <div role="example" label="script">
+    <div role="example" label="script" data-description="Inspect the output produced from the embedded source script.">
       <tp-python-viewer>
             <script type="tp/python">
               message = "Hello Python viewer"
@@ -31,11 +44,11 @@
           </tp-python-viewer>
     </div>
 
-    <div role="example" label="matplotlib">
+    <div role="example" label="matplotlib" data-description="Run the Python example and inspect the plot produced by Matplotlib.">
       <tp-python-viewer src="/docs/components/python-viewer/examples/matplotlib.json"></tp-python-viewer>
     </div>
 
-    <div role="example" label="error">
+    <div role="example" label="error" data-description="Run the intentionally failing example and inspect the reported error.">
       <tp-python-viewer>
             <script type="tp/python">
               raise RuntimeError("Intentional Python error")
@@ -43,8 +56,53 @@
           </tp-python-viewer>
     </div>
 
-    <div role="example" label="Single source file">
+    <div role="example" label="Single source file" data-description="Load the standalone python file through src and inspect its output. Open the source editor to inspect the file used as the generated project's entry point.">
       <tp-python-viewer src="/docs/components/_shared/single-source/example.py"></tp-python-viewer>
+    </div>
+
+    <div role="example" label="Compare presentation modes" data-description="Run the message and intentional error to open the console automatically. Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Enter&lt;/kbd> (Return) from the editor to update only that viewer.">
+      <section>
+      <h3>mode="default" — Standard controls</h3>
+      <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>
+      <p>Run to print a console message followed by an intentional error. In simple mode the console opens automatically. Comment out the message statements and run again to check that the error alone opens it; remove the error statement to try a successful run.</p>
+      <tp-python-viewer mode="default">
+        <script type="tp/python" filename="main.py">
+      from js import document
+      document.body.innerHTML = "<p>The program ran.</p>"
+      print("Console message before the intentional error.")
+      raise RuntimeError("Intentional error: the simple-mode console opens automatically.")
+        </script>
+      </tp-python-viewer>
+      </section>
+
+      <section>
+      <h3>mode="lite" — Compact controls</h3>
+      <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>
+      <p>Run to print a console message followed by an intentional error. In simple mode the console opens automatically. Comment out the message statements and run again to check that the error alone opens it; remove the error statement to try a successful run.</p>
+      <tp-python-viewer mode="lite">
+        <script type="tp/python" filename="main.py">
+      from js import document
+      document.body.innerHTML = "<p>The program ran.</p>"
+      print("Console message before the intentional error.")
+      raise RuntimeError("Intentional error: the simple-mode console opens automatically.")
+        </script>
+      </tp-python-viewer>
+      </section>
+
+      <section>
+      <h3>mode="simple" — Editor and rendered output only</h3>
+      <p>Edit the code below, keep the cursor in the editor and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) to run it. This viewer has no Run button.</p>
+      <p>Run to print a console message followed by an intentional error. In simple mode the console opens automatically. Comment out the message statements and run again to check that the error alone opens it; remove the error statement to try a successful run.</p>
+      <tp-python-viewer mode="simple">
+        <script type="tp/python" filename="main.py">
+      from js import document
+      document.body.innerHTML = "<p>The program ran.</p>"
+      print("Console message before the intentional error.")
+      raise RuntimeError("Intentional error: the simple-mode console opens automatically.")
+        </script>
+      </tp-python-viewer>
+      </section>
+      <p>Programming viewers already have compact controls, so default and lite look alike. The first run may load the language engine.</p>
     </div>
   </template>
 </tp-html-viewer>

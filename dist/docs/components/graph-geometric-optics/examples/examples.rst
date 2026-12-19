@@ -9,6 +9,7 @@
 
          .. tp-graph-geometric-optics::
             :id: optics-example
+            :toolbar:
             :grid:
             :grid-size: 20
             :message: Move the lens or screen and inspect the paraxial analysis.
@@ -25,6 +26,7 @@
 
             const element1 = document.createElement("tp-graph-geometric-optics");
             element1.setAttribute("id", "optics-example");
+            element1.setAttribute("toolbar", "");
             element1.setAttribute("grid", "");
             element1.setAttribute("grid-size", "20");
             element1.setAttribute("message", "Move the lens or screen and inspect the paraxial analysis.");

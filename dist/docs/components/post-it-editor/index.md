@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="post-it-editor" library="components" size="1.25em"></tp-icon> Post-it editor
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-post-it-editor>` element creates and edits persistent personal annotations attached to document elements.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box id="post-it-editor-example">
@@ -22,12 +14,6 @@ The custom `<tp-post-it-editor>` element creates and edits persistent personal a
 <tp-post-it-editor for="#post-it-editor-example" page="post-it-editor-example"></tp-post-it-editor>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -36,15 +22,65 @@ The custom `<tp-post-it-editor>` element creates and edits persistent personal a
 <!-- -->
 ## Usage
 
-### Markup language
+### Initial content
 
-Use `markup="html|markdown|asciidoc|restructuredtext|none"` to choose the language for new notes. The default, `none`, displays literal text. Unknown values also fall back to `none`. For example, `markup="markdown"` renders `**Important**` as bold text after saving.
+::::: tp-tabs
+no content
+: ```html
+  <tp-post-it-editor></tp-post-it-editor>
+  ```
 
-The header’s language icon opens a `tp-dropdown` containing the five languages, with a check beside the current choice. Choosing a language updates `markup` and the active draft; changing the attribute also updates the dropdown without discarding typed text. Each saved note retains its own language. Opening an older note restores that language; notes without stored language remain plain text. Rendering occurs on Save, while the editor always keeps the original source.
+value attribute
+: This component does not use a `value` attribute for initial content.
 
-### Mathematical formulas
+internal HTML
+: This component does not use child HTML for its initial content.
 
-Choose Markdown in the language menu and write, for example, ``:tp-math:`x^2`{}``. After Save, the note renders the formula with MathJax. HTML notes can use `<tp-math value="x^2"></tp-math>`; add `displaystyle` for a centered block or `mode="asciimath"` for AsciiMath. Parser-generated LaTeX and AsciiMath placeholders are also rendered. Plain text (`markup="none"`) keeps the source literal.
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/box/box.js";
+  import "/components/post-it-editor/post-it-editor.js";
+
+  const box = document.createElement("tp-box");
+  box.setAttribute("id", "post-it-editor-example");
+  const p = document.createElement("p");
+  p.textContent = "Select this first paragraph to attach a note about the introduction.";
+  box.append(p);
+  const p2 = document.createElement("p");
+  p2.textContent = "Or select this second paragraph to attach a different note. Reload this page to restore saved notes.";
+  box.append(p2);
+  const component = document.createElement("tp-post-it-editor");
+  component.setAttribute("for", "#post-it-editor-example");
+  component.setAttribute("page", "post-it-editor-example");
+  document.body.append(box, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the document container to annotate, set `for` to its CSS selector.
+- To choose the markup language for new notes, set `markup` to the language name.
+- To store annotations for a particular document, set `page` to a stable document identifier.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To cancel target selection while keeping the editor open, or close the language dropdown, press <kbd>Escape</kbd>.
+- To apply the chosen language, press <kbd>Enter</kbd> in the language menu.
+- To attach the annotation to the focused target during target selection, press <kbd>Enter</kbd>.
+- To choose the focused language, press <kbd>Enter</kbd>/<kbd>Space</kbd> in the language menu.
+- To move focus between available annotation targets, press <kbd>Tab</kbd> during target selection.
 
 ### Authoring
 
@@ -58,7 +94,62 @@ In the Attributes example, enter `#post-it-editor-example` in the `for` field to
 
 Notes are stored only in this browser's localStorage, not on a server. Clearing browser data removes them. The original source and chosen language are retained when editing. Existing annotations without a language remain plain text (`txt`). The editor uses the library's Markdown, AsciiDoc and reStructuredText parsers; HTML and parser output are sanitized before display. Scripts, event handlers, embedded frames and custom elements other than `tp-math` are not executed. Formula source URLs are not loaded. If conversion fails, the source remains visible with an error message.
 
-### Importing
+#### Markup language
+
+Use `markup="html|markdown|asciidoc|restructuredtext|none"` to choose the language for new notes. The default, `none`, displays literal text. Unknown values also fall back to `none`. For example, `markup="markdown"` renders `**Important**` as bold text after saving.
+
+The header’s language icon opens a `tp-dropdown` containing the five languages, with a check beside the current choice. Choosing a language updates `markup` and the active draft; changing the attribute also updates the dropdown without discarding typed text. Each saved note retains its own language. Opening an older note restores that language; notes without stored language remain plain text. Rendering occurs on Save, while the editor always keeps the original source.
+
+#### Mathematical formulas
+
+Choose Markdown in the language menu and write, for example, ``:tp-math:`x^2`{}``. After Save, the note renders the formula with MathJax. HTML notes can use `<tp-math value="x^2"></tp-math>`; add `displaystyle` for a centered block or `mode="asciimath"` for AsciiMath. Parser-generated LaTeX and AsciiMath placeholders are also rendered. Plain text (`markup="none"`) keeps the source literal.
+
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-post-it-editor`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -79,7 +170,7 @@ import
   import "/path/to/components/post-it-editor/post-it-editor.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/post-it-editor/post-it-editor.js";
   ```
@@ -88,30 +179,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Open Personal annotations, use + and choose either paragraph inside the box. The for attribute limits the selectable area, while your click chooses the individual target; write and save a note, then reload to restore it.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/post-it-editor/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -163,7 +232,7 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 <!--
 @tp-dependency tp-post-it
-@summary Component `<tp-post-it>`.
+@summary Displays a movable floating paper note that folds into a pushpin.
 -->
 <!--
 @tp-dependency tp-stack
@@ -184,9 +253,16 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
-- [`<tp-post-it>`](#/components/post-it/index.md) : Component `<tp-post-it>`.
+- [`<tp-post-it>`](#/components/post-it/index.md) : Displays a movable floating paper note that folds into a pushpin.
 - [`<tp-stack>`](#/components/stack/index.md) : Vertical stack layout component.
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
+| [`<tp-math>`](#/components/math/index.md) | Displays mathematical expressions as inline formulas or separate equations. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

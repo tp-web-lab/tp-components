@@ -50,12 +50,17 @@
  *  </dl>
  * </tp-crossword>
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-crossword>` element displays an interactive crossword puzzle.
  *
  * @summary Displays an interactive crossword puzzle.
  * @tagname tp-crossword
+ * @cssprop [--tp-crossword-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-crossword-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
+ * @cssprop --tp-game-symbol-font-size Font size of the symbols inside game cells.
+ * @cssprop --tp-game-symbol-font-weight Font weight of the symbols inside game cells.
  *
  * @attr {string} data-crossword-puzzle = "" - Crossword puzzle definition.
  * @attr {string} data-crossword-silent = false - Enables silent mode when set to `true`.
@@ -70,16 +75,19 @@ import { TpBase } from "../base/base.js";
  *   </dl>
  * </tp-crossword>
  */
-export declare class TpCrossword extends TpBase {
-    /**
-     * Global stylesheet identifier injected once per document.
-     */
-    private static readonly styleId;
+export declare class TpCrossword extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Core puzzle engine managing game logic and word tracking.
      * @private
      */
     private engine;
+    /** Enters a value at zero-based grid coordinates using the current entry mode. */
+    enterLetter(row: number, col: number, value: string): void;
+    /** Moves focus to the next editable square in the given cardinal direction. */
+    moveFocus(row: number, col: number, rowStep: number, colStep: number): void;
+    /** Erases a cell according to the active editing mode. */
+    eraseCell(row: number, col: number, backward?: boolean): void;
     /**
      * Container element for the interactive crossword grid.
      * @private
@@ -152,7 +160,7 @@ export declare class TpCrossword extends TpBase {
      *
      * @private
      */
-    private render;
+    protected render(): void;
     /**
      * Attaches event listeners to interactive elements.
      * Sets up undo/redo buttons, assists menu, and cell focus tracking.
@@ -271,4 +279,32 @@ export declare class TpCrossword extends TpBase {
      * @private
      */
     private renderError;
+    /** Switches between across and down entry and restores grid focus. */
+    toggleOrientation(): void;
+    /** Focuses a crossword cell by its zero-based row and column. */
+    selectCell(row: number, col: number): void;
+    /** Clears the active clue and cell highlights. */
+    clearSelection(): void;
+    private cellInput;
+    /** Applies the reset game assistance action and updates the grid status. */
+    reset(): void;
+    /** Applies the show incorrect assistance action and updates the grid status. */
+    showIncorrect(): void;
+    /** Applies the clear incorrect assistance action and updates the grid status. */
+    clearIncorrect(): void;
+    /** Applies the show cell assistance action and updates the grid status. */
+    revealCell(): void;
+    /** Applies the show solution assistance action and updates the grid status. */
+    revealSolution(): void;
+    /** Applies the show word assistance action and updates the grid status. */
+    revealWord(): void;
+    /** Restores the preceding grid state and updates the controls. */
+    undo(): void;
+    /** Restores the next grid state and updates the controls. */
+    redo(): void;
+    private applyAssistance;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }

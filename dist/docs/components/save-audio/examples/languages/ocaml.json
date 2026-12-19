@@ -1,0 +1,16 @@
+{
+  "name": "tp-save-audio — Basic usage",
+  "entry": "/main.ml",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ml",
+      "language": "ocaml",
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<p>Listen to the sound of breaking glass, then save the MP3 file.</p>\n<audio id=\"save-audio-example\" controls=\"\" preload=\"metadata\" aria-label=\"Sound of breaking glass\">\n  <source src=\"/docs/medias/audios/glass-break.mp3\" type=\"audio/mpeg\">\n</audio>\n<tp-save-audio anchor=\"#save-audio-example\" filename=\"glass-break\"></tp-save-audio>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+    }
+  ]
+}

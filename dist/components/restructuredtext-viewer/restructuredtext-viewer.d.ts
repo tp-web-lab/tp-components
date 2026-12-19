@@ -15,9 +15,14 @@ type RstViewerExample = MarkupViewerExample<URL>;
  *
  * @summary Provides an interactive reStructuredText viewer with editable source and parser outputs.
  * @tagname tp-restructuredtext-viewer
+ * @cssprop [--tp-restructuredtext-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-restructuredtext-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-restructuredtext-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {boolean} doctest = false - Runs standard Python doctest blocks in rendered output.
  * @attr {string} src = "" - Comma-separated URLs of external reStructuredText example files.
+ * @keyboard {Shift+Enter} Run the current source.
+ * @attr {"default" | "lite" | "simple"} mode = "default" - Viewer presentation: full controls, compact controls, or only source editor and rendered output.
  * @example
  * <tp-restructuredtext-viewer>
  *         <script type="tp/restructuredtext">

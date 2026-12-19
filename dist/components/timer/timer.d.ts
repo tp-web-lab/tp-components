@@ -4,7 +4,7 @@
  */
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-timer>` element counts down a duration and signals when it expires.
  *
@@ -17,16 +17,16 @@ import { TpBase } from "../base/base.js";
  * @attr {boolean} no-controls = false - Hides duration editing and buttons; displays hh:mm:ss.
  * @event tp-timer-elapsed Emitted when the countdown reaches zero.
  * @eventdetail tp-timer-elapsed void
- * @example
- * <tp-timer></tp-timer>
  *  @cssprop [--tp-timer-alert=var(--tp-danger-text-on-soft)] Text color of the time display when the countdown has elapsed.
  * @cssprop [--tp-timer-alert-bg=var(--tp-danger-fill-softer)] Background color of the elapsed portion of the countdown and of the whole timer once elapsed.
  * @cssprop [--tp-timer-muted=var(--tp-neutral-text-on-soft)] Text color of the time display while stopped.
  * @cssprop [--tp-timer-progress=0%] Elapsed portion of the countdown, as a percentage from 0% to 100%; updated internally as time passes.
  * @cssprop [--tp-timer-size=1rem] Icon and text size.
+ * @example
+ * <tp-timer></tp-timer>
  */
-export declare class TpTimer extends TpBase {
-    private static readonly styleId;
+export declare class TpTimer extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static readonly ringCount;
     private static readonly ringGapMs;
     private countdownTimer;
@@ -167,7 +167,9 @@ export declare class TpTimer extends TpBase {
      *
      * @summary Updates the timer UI state.
      */
-    private updateDisplay;
+    protected render(): void;
+    /** Stops the countdown and restores its initial duration. */
+    stop(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

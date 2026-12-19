@@ -12,6 +12,9 @@ import { TpMarkupMultiSlides } from "../markup-multi-slides/markup-multi-slides.
  * The custom `<tp-latex-multi-slides>` element presents LaTeX documents as a slide deck.
  *
  * @tagname tp-latex-multi-slides
+ * @accessibility The slide reader supports keyboard navigation outside editing controls and manual progression through slide steps.
+ * @accessibilityresponsibility Provide transcripts for narrated slides and keep essential content available in manual mode.
+ * @keyboard {ArrowRight / ArrowLeft} Advance or go back one step outside editing controls.
  * @summary Presents LaTeX documents as a slide deck.
  * @example
  * <tp-latex-multi-slides repository="/docs/components/_shared/intro-documents/latex" label="A small guide"></tp-latex-multi-slides>

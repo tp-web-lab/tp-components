@@ -1,4 +1,18 @@
-import { TpBase } from "../base/base";
+/**
+ * @module components/dialog
+ * @summary Displays a confirm/cancel dialog.
+ */
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+import "../button/button.js";
+import { TpRenderable } from "../base/base";
+import type { TpComponentStyle } from "../base/base.js";
 /**
  * Detail emitted when `<tp-dialog>` closes.
  *
@@ -28,7 +42,8 @@ export interface TpDialogCloseDetail {
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export declare class TpDialog extends TpBase {
+export declare class TpDialog extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private dialogEl;
     private headerEl;
     private bodyEl;
@@ -59,8 +74,7 @@ export declare class TpDialog extends TpBase {
      */
     close(action?: "confirm" | "cancel"): void;
     private setButtonText;
-    private ensureStyles;
-    private render;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

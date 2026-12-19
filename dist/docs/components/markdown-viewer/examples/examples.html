@@ -1,6 +1,6 @@
-<tp-html-viewer label="tp-markdown-viewer" allow-script>
+<tp-html-viewer label="tp-markdown-viewer" allow-script preserve-source>
   <template>
-    <div role="example" label="Basic usage">
+    <div role="example" label="Basic usage" data-description="Inspect the rendered output of the supplied markdown example and open the source panel to compare it with the code.">
       <tp-markdown-viewer>
             <script type="tp/markdown">
               # Live Markdown
@@ -10,7 +10,7 @@
           </tp-markdown-viewer>
     </div>
 
-    <div role="example" label="Javascript API">
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
       <script type="module">
       import "/components/markdown/markdown.js";
       import "/components/markdown-viewer/markdown-viewer.js";
@@ -31,7 +31,7 @@
       </script>
     </div>
 
-    <div role="example" label="Multiple examples">
+    <div role="example" label="Multiple examples" data-description="Switch between the named examples and compare their source and rendered output.">
       <tp-markdown-viewer>
             <script type="tp/markdown">
               ``` example {label="Paragraph and list"}
@@ -49,6 +49,44 @@
               ```
             </script>
           </tp-markdown-viewer>
+    </div>
+
+    <div role="example" label="Compare presentation modes" data-description="Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Enter&lt;/kbd> (Return) from the editor to update only that viewer.">
+      <section>
+      <h3>mode="default" — Standard controls</h3>
+      <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>
+      <tp-markdown-viewer mode="default">
+        <script type="tp/markdown">
+      ## Viewer modes
+
+      Change this **message**, then run the source.
+        </script>
+      </tp-markdown-viewer>
+      </section>
+
+      <section>
+      <h3>mode="lite" — Compact controls</h3>
+      <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>
+      <tp-markdown-viewer mode="lite">
+        <script type="tp/markdown">
+      ## Viewer modes
+
+      Change this **message**, then run the source.
+        </script>
+      </tp-markdown-viewer>
+      </section>
+
+      <section>
+      <h3>mode="simple" — Editor and rendered output only</h3>
+      <p>Edit the code below, keep the cursor in the editor and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) to run it. This viewer has no Run button.</p>
+      <tp-markdown-viewer mode="simple">
+        <script type="tp/markdown">
+      ## Viewer modes
+
+      Change this **message**, then run the source.
+        </script>
+      </tp-markdown-viewer>
+      </section>
     </div>
   </template>
 </tp-html-viewer>

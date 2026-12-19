@@ -1,0 +1,16 @@
+{
+  "name": "tp-sql-notebook — Basic usage",
+  "entry": "/main.py",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.py",
+      "language": "python",
+      "content": "from js import document\n\nmarkup = '''<tp-sql-notebook>\n    <script type=\"tp/markdown\"># Interactive SQL\n\nSelect **Run all cells** to execute the program. Use the code button in a cell to edit its source.</script>\n    <script type=\"tp/sql\" filename=\"tables.sql\">CREATE TABLE language (name TEXT);\nINSERT INTO language VALUES (\\'SQL\\');</script>\n    <script type=\"tp/sql\" filename=\"query.sql\">SELECT * FROM language;</script>\n  </tp-sql-notebook>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+    }
+  ]
+}

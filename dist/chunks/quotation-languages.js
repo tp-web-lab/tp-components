@@ -1,0 +1,2 @@
+var e={fr:`french`,en:`english`,de:`ngerman`,es:`spanish`,it:`italian`,pt:`portuguese`,nl:`dutch`};function t(e,t){let n={fr:[[`«\xA0`,`\xA0»`],[`“`,`”`]],en:[[`“`,`”`],[`‘`,`’`]],de:[[`„`,`“`],[`‚`,`‘`]],es:[[`«`,`»`],[`“`,`”`]],it:[[`«`,`»`],[`“`,`”`]],pt:[[`«`,`»`],[`“`,`”`]],nl:[[`‘`,`’`],[`“`,`”`]]}[e];if(!n)throw SyntaxError(`Unsupported quotation language: ${e}`);return n[+!!t]}export{t as n,e as t};
+//# sourceMappingURL=quotation-languages.js.map

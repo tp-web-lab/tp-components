@@ -2,6 +2,7 @@
  * @module components/playground
  * @summary Shared playground base for interactive execution components.
  */
+import { type ViewerMode } from "../../utilities/viewer-mode.js";
 import "../base/base.js";
 import "../button/button.js";
 import "../console/console.js";
@@ -13,11 +14,10 @@ import "../icon/icon.js";
 import "../icon-button/icon-button.js";
 import "../iframe/iframe.js";
 import "../menu/menu.js";
-import "../splitter/splitter.js";
 import "../switcher/switcher.js";
 import "../tabs/tabs.js";
 import "../toolbar/toolbar.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import type { TpConsole } from "../console/console.js";
 import type { TpDrawer } from "../drawer/drawer.js";
@@ -41,8 +41,8 @@ export interface TpPlaygroundRepositoryLoadDetail<TProject extends TpProject = T
     repository: string;
     project: TProject;
 }
-export declare abstract class TpPlayground<TProject extends TpProject = TpProject> extends TpBase {
-    private static readonly styleId;
+export declare abstract class TpPlayground<TProject extends TpProject = TpProject> extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private isSyncingEditor;
     /** Invalidates source requests when a newer configuration is selected. */
     private configuredProjectRevision;
@@ -68,6 +68,9 @@ export declare abstract class TpPlayground<TProject extends TpProject = TpProjec
     private viewerConsoleVisible;
     protected openFiles: string[];
     protected activeFile: string | null;
+    /** Controls the viewer presentation independently of its source language. */
+    get mode(): ViewerMode;
+    set mode(value: ViewerMode);
     static get observedAttributes(): string[];
     get repository(): string;
     set repository(value: string);
@@ -76,6 +79,10 @@ export declare abstract class TpPlayground<TProject extends TpProject = TpProjec
     protected getLanguageIconName(): string;
     /** Use the compact, single-project viewer interface instead of the IDE interface. */
     protected get viewerMode(): boolean;
+    /** Scheme, OCaml and Prolog keep all output in the rendered result. */
+    protected get inlineConsoleOutput(): boolean;
+    private executionHtml;
+    private appendInlineOutput;
     protected getViewerLanguageLabel(): string;
     /** Additional project files displayed as editors below the entry file. */
     protected getViewerAdditionalFilePaths(_project: TProject): readonly string[];
@@ -92,19 +99,28 @@ export declare abstract class TpPlayground<TProject extends TpProject = TpProjec
     private getExampleLoader;
     protected afterProjectLoaded(): void;
     private syncExamplesMenu;
-    protected loadExample(id: string): Promise<void>;
+    /** Loads a bundled example by identifier, clears output and runs it. */
+    loadExample(id: string): Promise<void>;
     protected handleAdditionalToolbarAction(_action: string): boolean;
     constructor();
+    private readonly handleViewerRunShortcut;
     protected connectedCallback(): void;
     disconnectedCallback(): void;
+    /** Returns an independent copy of the current project and its files. */
     getProject(): TProject;
+    /** Replaces the project, records its reset state and opens its entry file. */
     setProject(project: TProject): void;
+    /** Restores the initially loaded project and clears the console. */
     reset(): void;
+    /** Executes the current edited project and replaces the output document. */
     run(): Promise<void>;
+    /** Runs the current project tests and displays their output or an unsupported-test error. */
     test(): Promise<void>;
     /** Builds an isolated test run from the current edits without changing the project or preview. */
     createTestDocument(testFile: TpFile): Promise<TpExecutionDocument>;
+    /** Opens the project file at the given path and selects its editor tab. */
     openFile(path: string): void;
+    /** Closes the editor tab for the given path without deleting the project file. */
     closeFile(path: string): void;
     protected abstract createEmptyProject(): TProject;
     protected attributeChangedCallback(name: string, _oldValue: string | null, _newValue: string | null): void;
@@ -124,7 +140,7 @@ export declare abstract class TpPlayground<TProject extends TpProject = TpProjec
     protected syncToolbar(): void;
     protected syncFilesystemFromProject(): void;
     protected createConsoleBridgeScript(): string;
-    private ensureLayout;
+    protected render(): void;
     private ensureViewerLayout;
     private syncViewerAdditionalEditors;
     private createViewerAdditionalEditor;
@@ -155,16 +171,47 @@ export declare abstract class TpPlayground<TProject extends TpProject = TpProjec
     private readonly handleTabsSelect;
     private readonly handleTabsClose;
     private readonly handleToolbarMenuSelect;
-    /** Opens a JSON project or wraps a local source exactly as the src loader does. */
-    private openLocalProject;
-    /** Saves the active file, reusing only a destination selected for this project. */
-    private saveActiveFile;
-    /** Exports every project file and its language-specific metadata as JSON. */
-    private exportLocalProject;
+    /** Saves the current project in browser storage for this language and refreshes its menu entry. */
+    saveInMemory(): void;
+    /** Restores this language's saved project from browser storage without running it. */
+    loadFromMemory(): void;
+    /** Removes this language's saved project while retaining the current project. */
+    clearMemory(): void;
+    private refreshMemoryMenu;
+    /** Replaces the current project with the language's starter project and clears its console. */
+    newProject(): void;
+    /** Replaces the current project with an empty project and clears its console. */
+    clearProject(): void;
+    /** Opens a local source chooser and creates a project from the selected file. */
+    openSourceFile(): Promise<void>;
+    /** Opens a JSON project chooser and replaces the current project with the selected project. */
+    importProject(): Promise<void>;
+    /** Saves the active source file, reusing its previously chosen destination when available. */
+    saveFile(): Promise<void>;
+    /** Prompts for a new destination for the active source file. */
+    saveFileAs(): Promise<void>;
+    /** Saves all files and language settings as a JSON project. */
+    exportProject(): Promise<void>;
+    /** Opens the language reference drawer for this playground. */
+    showLanguageHelp(): void;
+    /** Opens a local project chooser; true selects project JSON. */
+    openLocalProject(jsonProject: boolean): Promise<void>;
+    /** Saves the active file; true requests a new destination. */
+    saveActiveFile(saveAs: boolean): Promise<void>;
+    /** Downloads the complete project. */
+    exportLocalProject(): Promise<void>;
     private syncEditorFromActiveFile;
     private syncTabs;
     private readonly handleWindowMessage;
     private reportError;
+    /** Shows or hides the code panel while retaining at least one visible panel. */
+    toggleCode(): void;
+    /** Shows or hides the output panel while retaining at least one visible panel. */
+    toggleOutput(): void;
+    /** Shows or hides the console panel. */
+    toggleConsole(): void;
+    /** Shows or hides the active editor toolbar. */
+    toggleEditorToolbar(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

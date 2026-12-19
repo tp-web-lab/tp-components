@@ -1,7 +1,7 @@
 {
   "tagname": "tp-markup-blog",
   "classname": "TpMarkupBlog",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Lists dated articles with summaries, category and tag filters, pagination and a reader.",
   "examples": [
     {
@@ -83,25 +83,70 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "nextPage(): void",
+      "inherited": false,
+      "description": "Displays the next page of articles unless already on the last page."
+    },
+    {
+      "name": "openArticle(id: string): void",
+      "inherited": false,
+      "description": "Opens the article with the supplied identifier in the reader."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "previousPage(): void",
+      "inherited": false,
+      "description": "Displays the preceding page of articles unless already on the first page."
+    },
+    {
+      "name": "showArticles(): void",
+      "inherited": false,
+      "description": "Returns to the filtered article list at its current page."
+    }
+  ],
   "events": [
     {
       "name": "tp-markup-blog-error",
+      "emitted": true,
       "description": "Emitted when loading or parsing fails; message describes the failure.",
       "detail": "{ message: string }"
     },
     {
       "name": "tp-markup-blog-load",
+      "emitted": true,
       "description": "Emitted after the index is parsed successfully; count is the number of articles.",
       "detail": "{ count: number }"
     },
     {
       "name": "tp-markup-blog-open",
+      "emitted": true,
       "description": "Emitted after an article is displayed; id identifies the article.",
       "detail": "{ id: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -117,6 +162,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: Displays “No articles yet.”\n\nvalue attribute\n: Set `value` to the markup index. Escape markup characters in HTML attribute values.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Place the index in a `<script type=\"tp/markdown\">` child, as in the introduction.\n\n  The component also accepts `tp/markup-blog` and `tp/tp-markup-blog`.\n\nexternal file\n: Use `src=\"articles.md\"`. Article and image paths resolve relative to that file.\n\nJavascript API\n: ```js\n  import \"/components/markup-blog/markup-blog.js\";\n\n  const component = document.createElement(\"tp-markup-blog\");\n  component.setAttribute(\"page-size\", \"2\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/markdown\");\n  script.textContent = \"## A small garden\\n\\nId\\n: garden\\n\\nDate\\n: 2026-06-03\\n\\nSummary\\n: Three ideas for a greener balcony.\\n\\nCategories\\n: Life\\n\\nTags\\n: plants, outdoors\\n\\nStart with herbs, choose a sunny spot, and water regularly.\\n\\n## Learning together\\n\\nId\\n: learning\\n\\nDate\\n: 2026-06-02\\n\\nSummary\\n: Notes from our first workshop.\\n\\nCategories\\n: Learning\\n\\nTags\\n: community, ideas\\n\\nA short shared exercise makes a good starting point for discussion.\\n\\n## Welcome\\n\\nId\\n: welcome\\n\\nDate\\n: 2026-06-01\\n\\nSummary\\n: What you will find in this blog.\\n\\nCategories\\n: Life\\n\\nTags\\n: community\\n\\nWe share practical ideas and small discoveries. Come back for the next article.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Markup blog",
     "introduction": "The custom `<tp-markup-blog>` element lists dated articles with summaries, category and tag filters, pagination and a reader.",

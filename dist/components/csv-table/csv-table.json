@@ -1,7 +1,7 @@
 {
   "tagname": "tp-csv-table",
   "classname": "TpCsvTable",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Creates an HTML table from CSV text or a CSV file.",
   "examples": [
     {
@@ -38,9 +38,31 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -52,6 +74,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-csv-table></tp-csv-table>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-csv-table heading=\"\">\n    <script type=\"tp/csv-table\">\n      Country,Capital\n      Estonia,Tallinn\n      Latvia,Riga\n      Lithuania,Vilnius\n    </script>\n  </tp-csv-table>\n  ```\n\n  The component also accepts `tp/csv-table` and `tp/tp-csv-table`.\n\nexternal file\n: ```html\n  <tp-csv-table src=\"/docs/components/csv-table/examples/initial-content.csv\"></tp-csv-table>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/csv-table/csv-table.js\";\n\n  const component = document.createElement(\"tp-csv-table\");\n  component.setAttribute(\"heading\", \"\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/csv-table\");\n  script.textContent = \"Country,Capital\\nEstonia,Tallinn\\nLatvia,Riga\\nLithuania,Vilnius\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "CSV table",
     "introduction": "The custom `<tp-csv-table>` element creates an HTML table from CSV text or a CSV file.",

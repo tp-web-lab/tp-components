@@ -7,7 +7,7 @@
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
 /** Full rectangle containment also rejects concave notches crossing between its corners. */
 export declare function fitsCloud(x: number, y: number, w: number, h: number, shape: string): boolean;
@@ -18,6 +18,8 @@ export declare function insideCloud(x: number, y: number, shape: string): boolea
  *
  * @summary Generates a responsive SVG word cloud inside a chosen silhouette.
  * @tagname tp-word-cloud
+ * @cssprop [--tp-word-cloud-font-weight=600] Font weight of words in the cloud.
+ * @cssprop [--tp-word-cloud-icon-size=100%] Size of an icon inside its allocated cloud cell.
  * @attr {"circle"|"triangle"|"square"|"pentagon"|"hexagon"|"cloud"|"heart"|"puzzle"} shape = "circle" - Outer silhouette, using English names only.
  * @attr {"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} color = "glaz" - Brand palette, with varied levels for individual words.
  * @attr {""|"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} bg-color = "glaz" - Brand palette for the shape background at level 100; an explicit empty value leaves it transparent.
@@ -40,7 +42,8 @@ export declare function insideCloud(x: number, y: number, shape: string): boolea
  *   </ol>
  * </tp-word-cloud>
  */
-export declare class TpWordCloud extends TpBase {
+export declare class TpWordCloud extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private observer;
     private measuredWidth;
     private resize;
@@ -50,10 +53,11 @@ export declare class TpWordCloud extends TpBase {
     protected connectedCallback(): void;
     disconnectedCallback(): void;
     protected attributeChangedCallback(): void;
+    private onImageLoad;
     private observe;
     private schedule;
     private number;
-    private render;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

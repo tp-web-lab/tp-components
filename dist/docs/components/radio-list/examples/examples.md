@@ -1,11 +1,9 @@
-::::: tp-markdown-viewer { label="tp-radio-list" allow-script }
-:::: script { type="tp/markdown" }
+::::::: tp-markdown-viewer { label="tp-radio-list" allow-script preserve-source }
+:::::: script { type="tp/markdown" }
 ``` example {label="Basic usage"}
 ::: tp-radio-list { name="theme" value="2" orientation="horizontal" }
 - Light
-
 - Automatic
-
 - Dark
 :::
 ```
@@ -42,5 +40,49 @@ example.append(element1);
 document.body.append(example);
 :::
 ```
+
+``` example {label="Native select"}
+::::: tp-radio-list { select label="Topics" name="topics" value="1" }
+:::: ul
+::: li
+HTML
+:::
+
+::: li { disabled }
+CSS (unavailable)
+:::
+
+::: li
+JavaScript
+:::
+
+::: li
+Python
+:::
 ::::
 :::::
+```
+
+``` example {label="Selection dropdown"}
+::::: tp-radio-list { select label="Topics" name="topics" value="1" }
+:::: ul
+::: li
+HTML
+:::
+
+::: li { disabled }
+CSS (unavailable)
+:::
+
+::: li
+JavaScript
+:::
+
+::: li
+Python
+:::
+::::
+:::::
+```
+::::::
+:::::::

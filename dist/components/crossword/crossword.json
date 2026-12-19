@@ -1,7 +1,7 @@
 {
   "tagname": "tp-crossword",
   "classname": "TpCrossword",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays an interactive crossword puzzle.",
   "examples": [
     {
@@ -38,9 +38,136 @@
       "default": "false"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "clearIncorrect(): void",
+      "inherited": false,
+      "description": "Applies the clear incorrect assistance action and updates the grid status."
+    },
+    {
+      "name": "clearSelection(): void",
+      "inherited": false,
+      "description": "Clears the active clue and cell highlights."
+    },
+    {
+      "name": "enterLetter(row: number, col: number, value: string): void",
+      "inherited": false,
+      "description": "Enters a value at zero-based grid coordinates using the current entry mode."
+    },
+    {
+      "name": "eraseCell(row: number, col: number, backward = false): void",
+      "inherited": false,
+      "description": "Erases a cell according to the active editing mode."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "moveFocus(row: number, col: number, rowStep: number, colStep: number): void",
+      "inherited": false,
+      "description": "Moves focus to the next editable square in the given cardinal direction."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "redo(): void",
+      "inherited": false,
+      "description": "Restores the next grid state and updates the controls."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": false,
+      "description": "Applies the reset game assistance action and updates the grid status."
+    },
+    {
+      "name": "revealCell(): void",
+      "inherited": false,
+      "description": "Applies the show cell assistance action and updates the grid status."
+    },
+    {
+      "name": "revealSolution(): void",
+      "inherited": false,
+      "description": "Applies the show solution assistance action and updates the grid status."
+    },
+    {
+      "name": "revealWord(): void",
+      "inherited": false,
+      "description": "Applies the show word assistance action and updates the grid status."
+    },
+    {
+      "name": "selectCell(row: number, col: number): void",
+      "inherited": false,
+      "description": "Focuses a crossword cell by its zero-based row and column."
+    },
+    {
+      "name": "showIncorrect(): void",
+      "inherited": false,
+      "description": "Applies the show incorrect assistance action and updates the grid status."
+    },
+    {
+      "name": "showRules(): void",
+      "inherited": false,
+      "description": "Opens the rules of this game in its drawer."
+    },
+    {
+      "name": "toggleHelp(): void",
+      "inherited": false,
+      "description": "Opens or closes the game assistance menu."
+    },
+    {
+      "name": "toggleOrientation(): void",
+      "inherited": false,
+      "description": "Switches between across and down entry and restores grid focus."
+    },
+    {
+      "name": "undo(): void",
+      "inherited": false,
+      "description": "Restores the preceding grid state and updates the controls."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-crossword-clock-size",
+      "default": "0.85rem",
+      "description": "Font size of the game chronometer."
+    },
+    {
+      "name": "--tp-crossword-game-icon-size",
+      "default": "2em",
+      "description": "Size of the game icon in the header and rules drawer."
+    },
+    {
+      "name": "--tp-game-cell-size",
+      "default": "3rem",
+      "description": "Size of each game cell."
+    },
+    {
+      "name": "--tp-game-symbol-font-size",
+      "default": "1.5rem",
+      "description": "Font size of the symbols inside game cells."
+    },
+    {
+      "name": "--tp-game-symbol-font-weight",
+      "default": "800",
+      "description": "Font weight of the symbols inside game cells."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -81,6 +208,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [
@@ -90,6 +221,7 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-crossword></tp-crossword>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the description list directly inside the **`<tp-crossword>`** element.\n\n  ```html\n  <tp-crossword>\n    <dl>\n      <dt>solution</dt><dd><ol><li>BALL</li><li>AREA</li><li>LEAD</li><li>LADY</li></ol></dd>\n      <dt>across</dt><dd><ol><li>A. A round toy used in many sports</li><li>B. The size of a surface</li><li>C. A heavy metal</li><li>D. A polite word for a woman</li></ol></dd>\n      <dt>down</dt><dd><ol><li>1. A round toy used in many sports</li><li>2. The size of a surface</li><li>3. A heavy metal</li><li>4. A polite word for a woman</li></ol></dd>\n    </dl>\n  </tp-crossword>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/crossword/crossword.js\";\n\n  const component = document.createElement(\"tp-crossword\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"solution\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  const ol = document.createElement(\"ol\");\n  const li = document.createElement(\"li\");\n  li.textContent = \"BALL\";\n  ol.append(li);\n  const li2 = document.createElement(\"li\");\n  li2.textContent = \"AREA\";\n  ol.append(li2);\n  const li3 = document.createElement(\"li\");\n  li3.textContent = \"LEAD\";\n  ol.append(li3);\n  const li4 = document.createElement(\"li\");\n  li4.textContent = \"LADY\";\n  ol.append(li4);\n  dd.append(ol);\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"across\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  const ol2 = document.createElement(\"ol\");\n  const li5 = document.createElement(\"li\");\n  li5.textContent = \"A. A round toy used in many sports\";\n  ol2.append(li5);\n  const li6 = document.createElement(\"li\");\n  li6.textContent = \"B. The size of a surface\";\n  ol2.append(li6);\n  const li7 = document.createElement(\"li\");\n  li7.textContent = \"C. A heavy metal\";\n  ol2.append(li7);\n  const li8 = document.createElement(\"li\");\n  li8.textContent = \"D. A polite word for a woman\";\n  ol2.append(li8);\n  dd2.append(ol2);\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"down\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  const ol3 = document.createElement(\"ol\");\n  const li9 = document.createElement(\"li\");\n  li9.textContent = \"1. A round toy used in many sports\";\n  ol3.append(li9);\n  const li10 = document.createElement(\"li\");\n  li10.textContent = \"2. The size of a surface\";\n  ol3.append(li10);\n  const li11 = document.createElement(\"li\");\n  li11.textContent = \"3. A heavy metal\";\n  ol3.append(li11);\n  const li12 = document.createElement(\"li\");\n  li12.textContent = \"4. A polite word for a woman\";\n  ol3.append(li12);\n  dd3.append(ol3);\n  dl.append(dd3);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Crossword",
     "introduction": "The custom `<tp-crossword>` element displays an interactive crossword puzzle.",

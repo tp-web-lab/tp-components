@@ -3,7 +3,7 @@
  * @summary Fullscreen controller button.
  */
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 /**
  * The custom `<tp-fullscreen>` element switches content between fullscreen and its normal display.
@@ -24,7 +24,8 @@ import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
  *       <p>Press Esc to exit fullscreen mode.</p>
  *     </tp-box>
  */
-export declare class TpFullscreen extends TpBase {
+export declare class TpFullscreen extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static readonly changeEventName;
     static get observedAttributes(): string[];
     private controlEl;
@@ -47,9 +48,10 @@ export declare class TpFullscreen extends TpBase {
     protected disconnectedCallback(): void;
     protected attributeChangedCallback(): void;
     private ensureControl;
-    private updateControl;
+    protected render(): void;
     private hasScreenFullscreen;
-    private toggleFullscreen;
+    /** Enters or leaves fullscreen for the configured target. */
+    toggleFullscreen(): Promise<void>;
     private resolveFullscreenTarget;
     private resolveAnchoredTarget;
     private resolveContainingTarget;

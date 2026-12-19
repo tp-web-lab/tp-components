@@ -24,7 +24,8 @@
  *   </ol>
  * </tp-binary>
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import "../button/button.js";
 /**
  * The custom `<tp-binary>` element displays an interactive Binary puzzle.
  *
@@ -34,6 +35,11 @@ import { TpBase } from "../base/base.js";
  *
  * @summary Displays an interactive Binary puzzle.
  * @tagname tp-binary
+ * @cssprop [--tp-binary-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-binary-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop --tp-game-cell-size Size of each game cell.
+ * @cssprop --tp-game-symbol-font-size Font size of the symbols inside game cells.
+ * @cssprop --tp-game-symbol-font-weight Font weight of the symbols inside game cells.
  *
  * @attr {string} puzzle = "" - Puzzle rows separated by newlines.
  *
@@ -51,20 +57,42 @@ import { TpBase } from "../base/base.js";
  *         </ol>
  *       </tp-binary>
  */
-export declare class TpBinary extends TpBase {
-    /**
-     * Global stylesheet identifier injected once per document.
-     */
-    private static readonly styleId;
+export declare class TpBinary extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Core puzzle engine managing game logic and validation.
      * @private
      */
     private engine;
+    private readonly menuId;
+    private currentPuzzle;
+    private player;
+    private revision;
+    private playback?;
+    /** Enters a value at zero-based grid coordinates using the current entry mode. */
+    enterDigit(row: number, col: number, value: string): void;
+    /** Moves focus to the next editable square in the given cardinal direction. */
+    moveFocus(row: number, col: number, rowStep: number, colStep: number): void;
+    /** Erases a cell according to the active editing mode. */
+    eraseCell(row: number, col: number, backward?: boolean): void;
+    /** Focuses a grid cell by its zero-based row and column. */
+    selectCell(row: number, col: number): void;
     /**
      * Container element for the interactive game grid.
      * @private
      */
+    /** Returns playback to the starting clues. */
+    restartPlayback(): void;
+    /** Displays the preceding solution frame. */
+    previousFrame(): void;
+    /** Displays the next solution frame. */
+    nextFrame(): void;
+    /** Starts automatic playback from the current frame. */
+    play(): void;
+    /** Pauses automatic playback at the current frame. */
+    pause(): void;
+    /** Sets the solution playback rate to 0.8, 1, 2, 4, 8 or 16 times normal speed. */
+    setPlaybackSpeed(rate: number): void;
     private gridElement;
     /**
      * Element displaying game status and progress information.
@@ -113,7 +141,17 @@ export declare class TpBinary extends TpBase {
      *
      * @private
      */
-    private render;
+    protected render(): void;
+    private bindMenus;
+    /** Switches between entering digits and entering notes on the player's board. */
+    toggleEntryMode(): void;
+    /** Generates and displays a puzzle of the requested supported size. */
+    create(size: number): Promise<void>;
+    /** Switches between human play and the Prolog solution player. */
+    setPlayer(player: "user" | "prolog"): Promise<void>;
+    private configure;
+    protected disconnectedCallback(): void;
+    private preparePlayback;
     /**
      * Attaches event listeners to interactive elements.
      * Sets up undo/redo button handlers and assists menu actions.
@@ -138,4 +176,23 @@ export declare class TpBinary extends TpBase {
      * @private
      */
     private renderError;
+    /** Applies the reset game assistance action and updates the grid status. */
+    reset(): void;
+    /** Applies the show incorrect assistance action and updates the grid status. */
+    showIncorrect(): void;
+    /** Applies the clear incorrect assistance action and updates the grid status. */
+    clearIncorrect(): void;
+    /** Applies the show cell assistance action and updates the grid status. */
+    revealCell(): void;
+    /** Applies the show solution assistance action and updates the grid status. */
+    revealSolution(): void;
+    /** Restores the preceding grid state and updates the controls. */
+    undo(): void;
+    /** Restores the next grid state and updates the controls. */
+    redo(): void;
+    private applyAssistance;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }

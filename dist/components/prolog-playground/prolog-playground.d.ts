@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
@@ -75,7 +79,11 @@
  * @summary Web-component examples and import maps.
  */
 /**
- * @credit Scryer Prolog https://www.scryer.pl/
+ * @credit PlUnit https://www.swi-prolog.org/pldoc/package/plunit
+ * @summary Native SWI-Prolog test suites and assertions.
+ */
+/**
+ * @credit SWI-Prolog WASM https://www.swi-prolog.org/
  * @summary Prolog execution in the browser.
  */
 /**
@@ -93,14 +101,19 @@ export { TpPrologProject } from "./prolog-project.js";
 /**
  * The custom `<tp-prolog-playground>` element edits and runs Prolog projects.
  *
- * Provides a file-based playground that executes Prolog in the browser with Scryer Prolog.
+ * Provides a file-based playground that executes Prolog in the browser with SWI-Prolog WASM.
  *
  * @summary Edits and runs Prolog projects.
  * @tagname tp-prolog-playground
+ * @cssprop [--tp-prolog-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-prolog-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-prolog-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-prolog-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a Prolog playground project to load at initialization.
  * @attr {string} src = "" - JSON project or prolog source file to load.
  *
+ * @keyboard {Shift+Enter} Run the current project.
  * @example
  * <tp-prolog-playground src="/docs/components/_shared/intro-projects/prolog.json"></tp-prolog-playground>
  */

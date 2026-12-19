@@ -1,5 +1,6 @@
 /** @module components/graph-editor/graph-schema @summary Runtime schema for tp/graph documents. */
 import { z } from 'zod';
+/** Validates the version and contents of a serialized graph editor document. */
 export declare const TpGraphDocumentSchema: z.ZodObject<{
     version: z.ZodLiteral<1>;
     title: z.ZodOptional<z.ZodString>;
@@ -64,4 +65,5 @@ export declare const TpGraphDocumentSchema: z.ZodObject<{
     }, z.core.$loose>>;
     data: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
 }, z.core.$loose>;
+/** Formats schema validation issues with the paths of the invalid graph fields. */
 export declare function formatGraphSchemaError(error: z.ZodError): string;

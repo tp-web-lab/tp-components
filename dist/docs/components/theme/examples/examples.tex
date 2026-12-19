@@ -5,7 +5,7 @@
   \wcTpTheme{}
   The selected theme is scoped to this section.
 
-  \rawhtml*|<code>Inline code follows the selected theme.</code>|
+  \verb|Inline code follows the selected theme.|
 }
 \end{document}
 
@@ -52,8 +52,8 @@ document.body.append(example);
 \documentclass{article}
 \begin{document}
 \wcSection[id=theme-event-target]{
-  \rawhtml|<tp-theme anchor="#theme-event-target"></tp-theme>|
-  Choose a different theme mode to emit \rawhtml*|<code>tp-theme-change</code>|.
+  \wcTpTheme[anchor={\#theme-event-target}]{}
+  Choose a different theme mode to emit \verb|tp-theme-change|.
 
   \wcTpCallout{This callout follows the selected theme.}
 }

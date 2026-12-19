@@ -1,7 +1,7 @@
 {
   "tagname": "tp-console",
   "classname": "TpConsole",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a visual console for playground output.",
   "examples": [
     {
@@ -9,7 +9,17 @@
       "code": "<tp-box data-intro-action=\"console\" data-allow-script=\"\">\n  <p>Inspect these example messages, then use Clear to empty the console.</p>\n  <tp-console></tp-console>\n  <p data-demo-status=\"\" role=\"status\"></p>\n  <script src=\"/docs/components/_shared/introduction-actions.js\"></script>\n</tp-box>"
     }
   ],
-  "attributes": [],
+  "attributes": [
+    {
+      "name": "mode",
+      "description": "Presentation: full console, no toolbar, or results without toolbar, level labels and timestamps.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    }
+  ],
   "methods": [
     {
       "name": "addEntry(kind: TpConsoleEntryKind, values: TpConsoleValue[]): TpConsoleEntry",
@@ -67,6 +77,11 @@
       "description": "Ends the current group."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "info(...values: TpConsoleValue[]): void",
       "inherited": false,
       "description": "Writes an informational entry."
@@ -75,6 +90,11 @@
       "name": "log(...values: TpConsoleValue[]): void",
       "inherited": false,
       "description": "Writes a standard entry."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "redirectConsoleToSelf(): () => void",
@@ -107,6 +127,11 @@
       "description": "Displays elapsed milliseconds for label with any additional values, without stopping the timer."
     },
     {
+      "name": "toggleGroup(id: number): void",
+      "inherited": false,
+      "description": "Expands or collapses the existing console group identified by its entry id."
+    },
+    {
       "name": "warn(...values: TpConsoleValue[]): void",
       "inherited": false,
       "description": "Writes a warning entry."
@@ -128,18 +153,28 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-console-bg",
       "default": "var(--tp-paper-color)",
       "description": "Console background."
     },
     {
       "name": "--tp-console-bigint-color",
-      "default": "#bc8cff",
+      "default": "var(--tp-brand-text-colorful)",
       "description": "BigInt value color."
     },
     {
       "name": "--tp-console-boolean-color",
-      "default": "#ffa657",
+      "default": "var(--tp-warning-text-colorful)",
       "description": "Boolean value color."
     },
     {
@@ -149,7 +184,7 @@
     },
     {
       "name": "--tp-console-circular-color",
-      "default": "#f2cc60",
+      "default": "var(--tp-warning-text-colorful)",
       "description": "Text color of circular-reference markers in expanded objects."
     },
     {
@@ -159,7 +194,7 @@
     },
     {
       "name": "--tp-console-date-color",
-      "default": "#7ee787",
+      "default": "var(--tp-success-text-colorful)",
       "description": "Text color of Date values in expanded objects."
     },
     {
@@ -169,7 +204,7 @@
     },
     {
       "name": "--tp-console-empty-color",
-      "default": "#8b949e",
+      "default": "var(--tp-text-muted)",
       "description": "Empty state text color."
     },
     {
@@ -184,27 +219,32 @@
     },
     {
       "name": "--tp-console-error-color",
-      "default": "#ff7b72",
+      "default": "var(--tp-danger-text-colorful)",
       "description": "Text color of Error values in expanded objects."
     },
     {
       "name": "--tp-console-function-color",
-      "default": "#d2a8ff",
+      "default": "var(--tp-brand-text-colorful)",
       "description": "Text color of function summaries in expanded objects."
     },
     {
       "name": "--tp-console-kind-accent",
-      "default": "#8b949e",
+      "default": "var(--tp-neutral-text-on-soft)",
       "description": "Text color and background tint of the log-level badge; assigned by the entry level."
     },
     {
+      "name": "--tp-console-kind-background",
+      "default": "var(--tp-neutral-fill-soft)",
+      "description": "Background of the log-level badge. Log entries use the neutral fill. Info, warning and error entries use the info, warning and danger soft fills respectively."
+    },
+    {
       "name": "--tp-console-nullish-color",
-      "default": "#8b949e",
+      "default": "var(--tp-text-muted)",
       "description": "Null and undefined value color."
     },
     {
       "name": "--tp-console-number-color",
-      "default": "#79c0ff",
+      "default": "var(--tp-info-text-colorful)",
       "description": "Number value color."
     },
     {
@@ -244,12 +284,12 @@
     },
     {
       "name": "--tp-console-string-color",
-      "default": "#a5d6ff",
+      "default": "var(--tp-success-text-colorful)",
       "description": "String value color."
     },
     {
       "name": "--tp-console-time-color",
-      "default": "#8b949e",
+      "default": "var(--tp-text-muted)",
       "description": "Timestamp color."
     }
   ],
@@ -276,10 +316,11 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-console></tp-console>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/console/console.js\";\n\n  const component = document.createElement(\"tp-console\");\n  document.body.append(component);\n  component.log(\"Ready\");\n  ```\n:::::",
   "userHelp": {
     "displayName": "Console",
     "introduction": "The custom `<tp-console>` element provides a visual console for playground output.",
-    "interactions": "The console starts in dark mode. Its Theme button selects light, dark or automatic appearance for this console only.\n\n#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Messages | Read output and errors. |\n| Structured values | Expand or collapse values to inspect their contents. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "The console starts with a dark theme in default and lite modes, and a light theme in simple mode. Its Theme button selects light, dark or automatic appearance for this console only. The toolbar is available in default mode; lite hides it, and simple also hides level labels and timestamps.\n\n#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Messages | Read output and errors. |\n| Structured values | Expand or collapse values to inspect their contents. |\n| :tp-icon:{name=\"close\" size=\"2em\"} Clear console | Remove all displayed messages and reset counters and timers. |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose the light, dark or automatic theme. |\n| :tp-icon:{name=\"copy\" size=\"2em\"} Copy code | Copy the associated code. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

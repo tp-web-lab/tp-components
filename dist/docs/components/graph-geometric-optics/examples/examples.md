@@ -1,7 +1,7 @@
-::::: tp-markdown-viewer { label="tp-graph-geometric-optics" allow-script }
+::::: tp-markdown-viewer { label="tp-graph-geometric-optics" allow-script preserve-source }
 :::: script { type="tp/markdown" }
 ``` example {label="Basic usage"}
-::: tp-graph-geometric-optics { id="optics-example" grid grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json" }
+::: tp-graph-geometric-optics { id="optics-example" toolbar grid grid-size="20" message="Move the lens or screen and inspect the paraxial analysis." src="/docs/components/graph-geometric-optics/examples/converging-lens.json" }
 :::
 ```
 
@@ -13,6 +13,7 @@ const example = document.createDocumentFragment();
 
 const element1 = document.createElement("tp-graph-geometric-optics");
 element1.setAttribute("id", "optics-example");
+element1.setAttribute("toolbar", "");
 element1.setAttribute("grid", "");
 element1.setAttribute("grid-size", "20");
 element1.setAttribute("message", "Move the lens or screen and inspect the paraxial analysis.");

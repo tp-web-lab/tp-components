@@ -3,7 +3,7 @@
  * @summary Live clock component with digital or analogic display and date tooltip.
  */
 import "../tooltip/tooltip.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-clock>` element displays the current time as a digital or analog clock.
  *
@@ -13,14 +13,22 @@ import { TpBase } from "../base/base.js";
  *
  * @summary Displays the current time as a digital or analog clock.
  * @tagname tp-clock
+ * @accessibility Keeps the current time in a time element in both modes. The analog SVG is decorative and updates do not trigger live announcements.
+ * @accessibilityresponsibility Use the digital display when the available space makes the dial difficult to read.
+ * @cssprop [--tp-clock-center-radius=3px] Radius of the central dot.
+ * @cssprop [--tp-clock-dial-font-size=12px] Font size of the dial numerals.
+ * @cssprop [--tp-clock-face-stroke-width=4] Stroke width of the clock face.
+ * @cssprop [--tp-clock-hour-stroke-width=4] Stroke width of the hour hand.
+ * @cssprop [--tp-clock-minute-stroke-width=3] Stroke width of the minute hand.
+ * @cssprop [--tp-clock-second-stroke-width=2] Stroke width of the second hand.
  * @attr {string} type = "digital" - Display type (`digital` or `analogic`).
  * @attr {string} size = "1rem" - Base CSS font size used by the display and its icons, for example 16px, 1rem or 1.5em.
+ *  @cssprop [--tp-clock-size=1rem] Font size of the clock display, updated from the size attribute.
  * @example
  * <tp-clock></tp-clock>
- *  @cssprop [--tp-clock-size=1rem] Font size of the clock display, updated from the size attribute.
  */
-export declare class TpClock extends TpBase {
-    private static readonly styleId;
+export declare class TpClock extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private tickTimer;
     private timeEl;
     private tooltipEl;
@@ -105,7 +113,7 @@ export declare class TpClock extends TpBase {
      *
      * @summary Updates the clock UI state.
      */
-    private updateClock;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

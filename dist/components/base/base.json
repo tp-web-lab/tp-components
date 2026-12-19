@@ -52,16 +52,39 @@
       "name": "help(): Promise<void>",
       "inherited": false,
       "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": false,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [],
-  "credits": [],
+  "credits": [
+    {
+      "name": "highlight.js",
+      "url": "https://highlightjs.org/",
+      "summary": "Source-code syntax highlighting."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-base></tp-base>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-base>`** element.\n\n  ```html\n  <tp-base>This element provides the common tp-components foundation.</tp-base>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/base/base.js\";\n\n  const component = document.createElement(\"tp-base\");\n  component.textContent = \"This element provides the common tp-components foundation.\";\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Base",
     "introduction": "The custom `<tp-base>` element provides shared styling, attributes and contextual help for the component library.",
-    "interactions": "Help lists only this component’s own commands. Functional subcomponents expose their internal commands through their own <kbd>Ctrl</kbd>+<kbd>?</kbd> help.\n\nThe user-help button legend groups commands by their location in the component and describes their effect briefly. Detailed gestures and keyboard behavior remain in the interaction tables below.\n\n#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Pointer over a component | Identifies the component whose help opens with <kbd>Ctrl</kbd>+<kbd>?</kbd>. This also works for non-focusable content such as boxes. |\n\n| User help | Show the selected component’s independent preview and interaction instructions. |\n| Author help | Show the selected component’s author documentation in the same drawer. |\n| Developer help | Show the selected component’s TypeDoc class reference in the same drawer. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between help-view buttons and other drawer controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on a help-view button | Display that view for the selected component. |",
+    "interactions": "Help lists only this component’s own commands. Functional subcomponents expose their internal commands through their own <kbd>Ctrl</kbd>+<kbd>?</kbd> help.\n\nThe user-help button legend groups commands by their location in the component and describes their effect briefly. Detailed gestures and keyboard behavior remain in the interaction tables below.\n\n#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Pointer over a component | Identifies the component whose help opens with <kbd>Ctrl</kbd>+<kbd>?</kbd>. This also works for non-focusable content such as boxes. |\n\n| User help | Show the selected component’s independent preview and interaction instructions. |\n| Author help | Show the selected component’s author documentation in the same drawer. |\n| Developer help | Show the selected component’s TypeDoc class reference in the same drawer. |\n| :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color | Choose an accent color. |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose the light, dark or automatic theme. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between help-view buttons and other drawer controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on a help-view button | Display that view for the selected component. |",
     "keyboard": []
   }
 }

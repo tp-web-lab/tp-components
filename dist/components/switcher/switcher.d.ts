@@ -1,8 +1,12 @@
 /**
+ * @module components/switcher
+ * @summary Switches between horizontal and vertical layouts based on available space.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-switcher>` element switches between horizontal and vertical layouts based on available space.
  *
@@ -14,6 +18,8 @@ import { TpBase } from "../base/base.js";
  * @attr {string} threshold = "30rem" - Available-width threshold below which the items stack vertically, using --tp-switcher-threshold when absent.
  *
  *
+ *  @cssprop [--tp-switcher-gap=1rem] Default gap between switcher items.
+ * @cssprop [--tp-switcher-threshold=30rem] Container width below which items switch from a shared row to separate rows.
  * @example
  * <tp-switcher threshold="35rem" gap="1rem">
  *   <tp-box>1. Plan the content.</tp-box>
@@ -22,14 +28,9 @@ import { TpBase } from "../base/base.js";
  *   <tp-box>4. Add illustrations.</tp-box>
  *   <tp-box>5. Publish the result.</tp-box>
  * </tp-switcher>
- *  @cssprop [--tp-switcher-gap=1rem] Default gap between switcher items.
- * @cssprop [--tp-switcher-threshold=30rem] Container width below which items switch from a shared row to separate rows.
  */
-export declare class TpSwitcher extends TpBase {
-    /**
-     * Identifiant de la feuille de styles globale injectée une seule fois.
-     */
-    private static readonly styleId;
+export declare class TpSwitcher extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Élément `<style>` propre à l'instance, utilisé pour la règle `max-horizontal`.
      */
@@ -76,17 +77,13 @@ export declare class TpSwitcher extends TpBase {
      */
     disconnectedCallback(): void;
     /**
-     * Injecte la feuille de styles globale une seule fois.
-     */
-    private ensureStyles;
-    /**
      * Garantit qu'un identifiant d'instance existe.
      */
     private ensureInstanceId;
     /**
      * Met à jour les variables CSS de l'instance.
      */
-    private updateStyles;
+    protected render(): void;
     /**
      * Met à jour la règle CSS spécifique à l'instance pour `max-horizontal`.
      */

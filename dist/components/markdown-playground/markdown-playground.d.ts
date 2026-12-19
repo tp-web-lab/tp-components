@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
@@ -80,6 +84,7 @@
  */
 import "../playground/playground.js";
 import type { TpFile } from "../filesystem/filesystem.types.js";
+import type { TpMarkupExtensionId } from "../markup-playground/markup-extension.types.js";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import { TpPlayground } from "../playground/playground.js";
 import type { TpExampleProjectMetadata } from "../playground/playground-example-loader.js";
@@ -92,10 +97,15 @@ export { type TpMarkdownExtension, TpMarkdownProject, } from "./markdown-project
  *
  * @summary Edits and renders a Markdown project.
  * @tagname tp-markdown-playground
+ * @cssprop [--tp-markdown-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-markdown-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-markdown-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-markdown-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a Markdown playground project to load at initialization.
  * @attr {string} src = "" - JSON project or markdown source file to load.
  *
+ * @keyboard {Shift+Enter} Run the current project.
  * @example
  * <tp-markdown-playground src="/docs/components/_shared/intro-projects/markdown.json"></tp-markdown-playground>
  */
@@ -116,7 +126,8 @@ export declare class TpMarkdownPlayground extends TpPlayground<TpMarkdownProject
     protected get exampleGroup(): string;
     protected afterProjectLoaded(): void;
     private getActiveMarkupExtensionIds;
-    private applyMarkupExtensions;
+    /** Replaces the enabled Markdown extensions, retaining current file edits. */
+    setExtensions(activeIds: ReadonlySet<TpMarkupExtensionId>): Promise<void>;
     private syncToolbarExtensionChecks;
 }
 declare global {

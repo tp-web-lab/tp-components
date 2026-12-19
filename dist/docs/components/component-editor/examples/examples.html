@@ -1,0 +1,21 @@
+<tp-html-viewer label="tp-component-editor" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Change the button attributes and inspect the live preview.">
+      <tp-component-editor tag="tp-button"></tp-component-editor>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/component-editor/component-editor.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-component-editor");
+      element1.setAttribute("tag", "tp-button");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

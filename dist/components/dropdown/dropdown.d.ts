@@ -6,6 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 type TpDropdownPlacement = "top" | "end" | "bottom" | "start";
 /**
@@ -42,6 +43,7 @@ type TpDropdownPlacement = "top" | "end" | "bottom" | "start";
  *
  * @summary Displays an anchored dropdown menu.
  * @tagname tp-dropdown
+ * @cssprop [--tp-dropdown-available-height=unset] Available height in pixels, measured when the menu opens.
  *
  * @attr {string} anchor = "" - CSS selector of the anchor element.
  * @attr {"top" | "end" | "bottom" | "start"} placement = "bottom" - Dropdown placement relative to the anchor.
@@ -72,11 +74,11 @@ type TpDropdownPlacement = "top" | "end" | "bottom" | "start";
  * </tp-box>
  */
 export declare class TpDropdown extends TpOverlayElement {
+    protected static readonly componentStyle: TpComponentStyle;
     protected readonly overlayName = "tp-dropdown";
     protected readonly backdropTagName = "tp-dropdown-backdrop";
     protected readonly toggleEventName = "tp-dropdown-toggle";
     protected get usesTopLayer(): boolean;
-    private static readonly styleId;
     private resizeObserver;
     private anchorEl;
     private readonly handleViewportChange;
@@ -151,7 +153,6 @@ export declare class TpDropdown extends TpOverlayElement {
     protected getToggleEventDetail(): Record<string, unknown>;
     protected isInsideInteractiveBoundary(target: Node): boolean;
     protected afterOverlayUpdate(): void;
-    private ensureStyles;
     private syncAnchor;
     private observeLayout;
     private getAnchorElement;
@@ -163,7 +164,10 @@ export declare class TpDropdown extends TpOverlayElement {
     private updateMenu;
     private decorateMenu;
     private handleKey;
-    private focusItem;
+    /** Opens or closes a submenu and optionally focuses its first child. */
+    toggleSubmenu(item: HTMLLIElement, focusChild?: boolean, expanded?: boolean): void;
+    /** Focuses a menu item and updates the roving tab stop. */
+    focusItem(item: HTMLLIElement | undefined): void;
     /** Repositions an open menu after its anchor moves without resizing. */
     reposition(): void;
     private positionDropdown;

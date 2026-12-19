@@ -1,7 +1,7 @@
 {
   "tagname": "tp-icon-picker",
   "classname": "TpIconPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Browses and selects icons from the available libraries.",
   "examples": [
     {
@@ -47,7 +47,33 @@
       "default": "\"all\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "applyIconOptionsTo(icon: Element): void",
+      "inherited": false,
+      "description": "Applies the current presentation settings without changing the icon identity."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectIcon(name: string, library = \"tp\"): Promise<void>",
+      "inherited": false,
+      "description": "Selects an icon, copies it using the current copy format, and emits tp-icon-picker-select. Clipboard access may require a user gesture."
+    },
+    {
+      "name": "setIconOptionsFrom(icon: Element | null, defaultSize = \"1em\"): void",
+      "inherited": false,
+      "description": "Initializes the presentation controls from an inline icon or insertion defaults."
+    }
+  ],
   "events": [
     {
       "name": "tp-icon-picker-copy-error",
@@ -62,7 +88,18 @@
       "detail": "{ name: string; library: string; sourcePath: string; format: TpIconPickerCopyFormat; value: string }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -78,10 +115,11 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-icon-picker></tp-icon-picker>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/icon-picker/icon-picker.js\";\n\n  const component = document.createElement(\"tp-icon-picker\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Icon picker",
     "introduction": "The custom `<tp-icon-picker>` element browses and selects icons from the available libraries.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Browse or search the available items, then select one to copy it in the chosen format. |\n| Using the component | Use the displayed filters and format selector, when available, to narrow the list or change the copied representation. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| <!-- button --> Icon tile | Browse or search the available items, then select one to copy it in the chosen format. |\n| Using the component | Use the displayed filters and format selector, when available, to narrow the list or change the copied representation. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

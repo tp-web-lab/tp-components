@@ -1,7 +1,7 @@
 {
   "tagname": "tp-emoji-picker",
   "classname": "TpEmojiPicker",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Lets readers browse and select Unicode emoji.",
   "examples": [
     {
@@ -47,7 +47,23 @@
       "default": "\"all\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectItem(item: TpEmojiPickerItem): void",
+      "inherited": false,
+      "description": "Selects the supplied item, updates its preview, requests copying in the chosen format and emits the selection event."
+    }
+  ],
   "events": [
     {
       "name": "tp-emoji-picker-copy-error",
@@ -62,7 +78,18 @@
       "detail": "{ emoji: string; name: string; group: string; subgroup: string; version: string; codepoints: string[]; copy: TpEmojiPickerCopyFormat; value: string | null }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -74,6 +101,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-emoji-picker></tp-emoji-picker>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/emoji-picker/emoji-picker.js\";\n\n  const component = document.createElement(\"tp-emoji-picker\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Emoji picker",
     "introduction": "The custom `<tp-emoji-picker>` element lets readers browse and select Unicode emoji.",

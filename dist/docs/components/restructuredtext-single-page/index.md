@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="restructuredtext-single-page" library="components" size="1.25em"></tp-icon> reStructuredText single-page
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-restructuredtext-single-page>` element displays a single reStructuredText document.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -33,12 +25,6 @@ Getting started
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -54,6 +40,12 @@ no content
 : ```html
   <tp-restructuredtext-single-page></tp-restructuredtext-single-page>
   ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
 
 internal script
 : ```html
@@ -73,11 +65,46 @@ internal script
   </tp-restructuredtext-single-page>
   ```
 
+  The component also accepts `tp/restructuredtext-single-page` and `tp/tp-restructuredtext-single-page`.
+
 external file
 : ```html
   <tp-restructuredtext-single-page src="/docs/components/restructuredtext-single-page/examples/initial-content.rst"></tp-restructuredtext-single-page>
   ```
+
+Javascript API
+: ```js
+  import "/components/restructuredtext-single-page/restructuredtext-single-page.js";
+
+  const component = document.createElement("tp-restructuredtext-single-page");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/restructuredtext");
+  script.textContent = "A short guide\n========================================\n\nThis document is rendered as a single page.\n\nGetting started\n----------------------------------------\n\n* Read the introduction\n* Try a component";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+### Initial configuration
+
+- To link the toolbar to the source repository, set `git` to the repository URL.
+- To title the toolbar, set `label` to the title text.
+- To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To choose where the toolbar logo links, set `logo-href` to the destination URL.
+- To load a document using its file extension to select the renderer, set `src` to its URL.
+- To choose the toolbar controls, set `toolbar` to a comma-separated list of control names.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To select the focused annotation target, press <kbd>Enter</kbd> in target selection mode.
+- To cancel annotation target selection, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -91,11 +118,17 @@ The toolbar is hidden by default. Add `toolbar` (or `toolbar=""`) to display all
 
 Set `git="https://github.com/owner/repository"` to add a repository button at the start of the toolbar, before Code. It opens the repository in a new tab. This button is independent of the selection in `toolbar`; an absent or empty `git` hides it. Without a toolbar, no repository button is displayed.
 
-The left group contains `code`, `calc`, `postit`; the right group contains `clock`, `lang`, `color`, `theme`, `fullscreen`, in that order regardless of the order in the attribute. Code displays the original source as text; Calculator opens a separate drawer.
+The left group contains `zip`, `code`, `calc`, `postit`; the right group contains `clock`, `lang`, `color`, `theme`, `fullscreen`, in that order regardless of the order in the attribute. Code opens the source editor. Calculator opens a separate drawer.
+
+Use `toolbar="zip"` to show only **Save as ZIP**, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
+
+**Recommended layout.** Keep all authored content under `public/docs/`, including pages, translations, `figures/`, `data/`, styles and attachments. Use relative links between files. Keep the application entry point `index.html` at the project root.
+
+Add `documentArchive()` from `@tp/tp-components/document-archive` to the Vite plugins to include every file under `public/docs/`, even if no page links to it. For existing layouts, `include` lists top-level public paths and `extraFiles` lists additional published files. Without this inventory the reader follows known document pages and recognizable resource references.
 
 For translated external documents, provide `langs="en,fr,es"`. The first language uses the source directory (for example `guide.md`); the others use subdirectories with the same filename (`fr/guide.md`, `es/guide.md`). With no `langs`, only `en` is assumed and no translation requests are made. The language control is shown only when `lang` is selected and at least two versions are available. It is hidden for inline documents. A static server must return 404 for missing translation files instead of serving a fallback page.
 
-### Local navigation bar
+#### Local navigation bar
 
 An optional `navbar` file supplies a list of links displayed directly as buttons on the right of the main toolbar, before the vertical `tp-divider` and global controls. Authored `tp-button` and `tp-icon-button` elements are preserved; ordinary links become `tp-button` elements. No menu or list wrapper is added to the toolbar. Use `navbar.md`, `navbar.adoc`, `navbar.rst` or `navbar.html`, matching the document format. Both ordered and unordered lists are accepted. A missing file or a file without a list adds no controls.
 
@@ -108,11 +141,56 @@ For a Markdown navbar:
 - [Scores](partitions/partitions.md)
 ```
 
-### Linked toolbar logo
+#### Linked toolbar logo
 
-Use `logo="logo.svg"` with `logo-href="https://example.org/"` to display the logo as a `tp-icon-button` that opens the associated website in the current tab. Relative destinations resolve against the page URL. When `logo-href` is omitted or empty, it defaults to `./` (the current directory). An invalid or non-HTTP(S) destination leaves the logo visible but inactive. Both attributes update immediately. Single-page documents also require `toolbar` to display the toolbar.
+Use `logo="logo.svg"` with `logo-href="https://example.org/"` to display the logo as a borderless `tp-button`, with a fixed height of `2em` and a width that follows the logo’s proportions, that opens the associated website in the current tab. Relative destinations resolve against the page URL. When `logo-href` is omitted or empty, it defaults to `./` (the current directory). An invalid or non-HTTP(S) destination leaves the logo visible but inactive. Both attributes update immediately. Single-page documents also require `toolbar` to display the toolbar.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-restructuredtext-single-page`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -133,7 +211,7 @@ import
   import "/path/to/components/restructuredtext-single-page/restructuredtext-single-page.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/restructuredtext-single-page/restructuredtext-single-page.js";
   ```
@@ -142,30 +220,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the rendered restructuredtext document. The toolbar is hidden unless explicitly enabled.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/restructuredtext-single-page/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

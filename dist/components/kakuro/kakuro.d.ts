@@ -1,57 +1,17 @@
 /** @module components/kakuro
  * @summary Interactive cross-sum puzzle with notes, history and assistance.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
- */
-/**
- * @tp-dependency tp-chronometer
- * @summary Chronometer component with play, pause and stop controls.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-import { TpBase } from "../base/base.js";
+import "../toolbar/toolbar.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 /**
  * The custom `<tp-kakuro>` element displays an interactive Kakuro puzzle.
  *
  * @summary Displays an interactive Kakuro puzzle.
  * @tagname tp-kakuro
+ * @cssprop [--tp-kakuro-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-kakuro-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-kakuro-columns=grid.columns] Column count assigned from the current puzzle.
  * @attr {string} puzzle = "" - Whitespace-separated cells in newline-separated rows: #, ., fixed digits or down/across clues. Overrides the initial list.
  * @event tp-kakuro-change Emitted after a move, assistance action, reset or history change.
  * @eventdetail tp-kakuro-change { values: number[][], complete: boolean }
@@ -81,7 +41,8 @@ import "../button/button.js";
  *   </ol>
  * </tp-kakuro>
  */
-export declare class TpKakuro extends TpBase {
+export declare class TpKakuro extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private grid;
     private values;
@@ -102,15 +63,36 @@ export declare class TpKakuro extends TpBase {
     protected connectedCallback(): void;
     protected attributeChangedCallback(): void;
     private initialize;
-    private render;
+    protected render(): void;
     private updateSelection;
     private snapshot;
     private change;
-    private enter;
+    /** Enters a digit at a zero-based board index using the current mode. Zero clears the cell. */
+    enterDigit(index: number, digit: number): void;
     private history;
     private assist;
     private keydown;
+    /** Focuses the next editable square in a cardinal direction from a cell index. */
+    moveFocus(index: number, vertical: number, horizontal: number): void;
     private update;
+    /** Restores the preceding cell values and notes. */
+    undo(): void;
+    /** Restores the next cell values and notes. */
+    redo(): void;
+    /** Switches between entering a value and entering notes. */
+    toggleEntryMode(): void;
+    /** Shows or hides incorrect cell values. */
+    toggleErrors(): void;
+    /** Reveals the selected or next empty cell. */
+    revealCell(): void;
+    /** Reveals the complete solution. */
+    revealSolution(): void;
+    /** Restores the givens and clears notes and error highlighting. */
+    reset(): void;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

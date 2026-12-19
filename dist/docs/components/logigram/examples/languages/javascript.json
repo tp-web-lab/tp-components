@@ -1,0 +1,16 @@
+{
+  "name": "tp-logigram — Basic usage",
+  "entry": "/main.js",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.js",
+      "language": "javascript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-logigram label=\"The reading club\">\n  <dl>\n    <dt>Prompt</dt>\n    <dd><p>Three readers chose different books and drinks. Find every match.</p></dd>\n    <dt>Categories</dt>\n    <dd>\n  <ul>\n    <li>Readers<ul><li>Ada</li><li>Ben</li><li>Cleo</li></ul></li>\n    <li>Books<ul><li>Poetry</li><li>History</li><li>Science</li></ul></li>\n    <li>Drinks<ul><li>Tea</li><li>Juice</li><li>Water</li></ul></li>\n  </ul>\n  </dd>\n    <dt>Clues</dt>\n    <dd>\n  <ol>\n    <li>Ada chose Poetry.</li>\n    <li>The History reader drank Juice.</li>\n    <li>Ben drank Water.</li>\n    <li>Cleo did not choose Poetry.</li>\n  </ol>\n  </dd>\n    <dt>Solution</dt>\n    <dd>\n  <ol>\n    <li><ul><li>Ada</li><li>Poetry</li><li>Tea</li></ul></li>\n    <li><ul><li>Ben</li><li>Science</li><li>Water</li></ul></li>\n    <li><ul><li>Cleo</li><li>History</li><li>Juice</li></ul></li>\n  </ol>\n</dd>\n  </dl>\n</tp-logigram>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+    }
+  ]
+}

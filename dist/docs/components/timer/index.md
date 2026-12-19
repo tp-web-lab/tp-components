@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="timer" library="components" size="1.25em"></tp-icon> Timer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-timer>` element counts down a duration and signals when it expires.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-timer></tp-timer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,9 +18,51 @@ The custom `<tp-timer>` element counts down a duration and signals when it expir
 <!-- -->
 ## Usage
 
-### Configuration
+### Initial content
 
-The timer starts with the theme’s green `success` background. As time elapses, the red `danger` color fills it from left to right while the green portion shrinks. At zero, the background is fully red. Stop or reset restores green; the numerical countdown remains visible throughout. This also applies to timers embedded in questions and exercises.
+::::: tp-tabs
+no content
+: ```html
+  <tp-timer></tp-timer>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/timer/timer.js";
+
+  const component = document.createElement("tp-timer");
+  component.setAttribute("duration", "60");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To set the countdown length, set `duration` to the duration in seconds.
+- To wait for an explicit call to `start()` before starting, add the boolean `manual` attribute.
+- To hide duration editing and buttons, add the boolean `no-controls` attribute.
+- To disable sound playback, add the boolean `silent` attribute.
+- To resize the display and its icons, set `size` to a CSS font size such as `1.5rem`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -48,7 +76,56 @@ Use `<tp-timer>` as shown below.
 <tp-timer></tp-timer>
 ```
 
-### Importing
+#### Configuration
+
+The timer starts with the theme’s green `success` background. As time elapses, the red `danger` color fills it from left to right while the green portion shrinks. At zero, the background is fully red. Stop or reset restores green; the numerical countdown remains visible throughout. This also applies to timers embedded in questions and exercises.
+
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-timer`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -69,7 +146,7 @@ import
   import "/path/to/components/timer/timer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/timer/timer.js";
   ```
@@ -78,30 +155,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Use the timer controls and observe the countdown.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/timer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

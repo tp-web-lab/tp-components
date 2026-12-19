@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/typescript2.js";export{e as TpTypescript};

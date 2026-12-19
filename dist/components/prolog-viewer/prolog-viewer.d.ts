@@ -1,12 +1,3 @@
-/**
- * @module components/prolog-viewer
- * @summary Compact Prolog code viewer and runner.
- *
- */
-/**
- * @tp-dependency tp-prolog-playground
- * @summary Prolog playground component.
- */
 import "../prolog-playground/prolog-playground.js";
 import { TpPrologPlayground } from "../prolog-playground/prolog-playground.js";
 import { TpPrologProject } from "../prolog-playground/prolog-project.js";
@@ -14,6 +5,9 @@ import { TpPrologProject } from "../prolog-playground/prolog-project.js";
  * The custom `<tp-prolog-viewer>` element displays and runs one Prolog example in a compact interface.
  *
  * @tagname tp-prolog-viewer
+ * @cssprop [--tp-prolog-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-prolog-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-prolog-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one Prolog example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or prolog source file to load.
@@ -21,6 +15,8 @@ import { TpPrologProject } from "../prolog-playground/prolog-project.js";
  * @eventdetail tp-playground-src-load { src: string; project: TpProject }
  * @event tp-playground-repository-load Emitted after a project configured with `repository` has loaded.
  * @eventdetail tp-playground-repository-load { repository: string; project: TpProject }
+ * @keyboard {Shift+Enter} Run the current source.
+ * @attr {"default" | "lite" | "simple"} mode = "default" - Viewer presentation: full controls, compact controls, or only source editor and rendered output.
  * @example
  * <tp-prolog-viewer src="/docs/components/_shared/intro-projects/prolog.json"></tp-prolog-viewer>
  */

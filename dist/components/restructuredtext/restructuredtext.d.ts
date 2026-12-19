@@ -19,7 +19,7 @@
  * @summary Source-code syntax highlighting.
  */
 import { type TpRestructuredTextNode, type TpRestructuredTextOptions, TpRestructuredTextParser } from "@tp/tp-restructuredtext";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /** Configured parser instance used by the component runtime. */
 export type TpRestructuredTextParserInstance = InstanceType<typeof TpRestructuredTextParser>;
 /**
@@ -37,7 +37,7 @@ export declare function createTpRestructuredTextParser(options?: TpRestructuredT
  * @param source reStructuredText source to convert.
  * @returns Generated HTML.
  */
-export declare function renderRestructuredTextToHtml(source: string): Promise<string>;
+export declare function renderRestructuredTextToHtml(source: string, options?: TpRestructuredTextOptions): Promise<string>;
 /**
  * Parses reStructuredText into a JSON-compatible Docutils tree.
  *
@@ -65,7 +65,7 @@ export declare function renderRestructuredTextInto(source: string, root: HTMLEle
  * @event tp-restructuredtext-rendered Emitted after conversion completes.
  * @eventdetail tp-restructuredtext-rendered void
  * @event tp-restructuredtext-doctest Emitted after the document doctests have run.
- * @eventdetail tp-restructuredtext-doctest TpRestructuredTextDoctestResult
+ * @eventdetail tp-restructuredtext-doctest { attempted: number; passed: number; failed: number; blocks: { index: number; attempted: number; passed: number; failed: number; output: string }[] }
  * @example
  * <tp-restructuredtext>
  *   <script type="tp/restructuredtext">
@@ -73,7 +73,8 @@ export declare function renderRestructuredTextInto(source: string, root: HTMLEle
  *   </script>
  * </tp-restructuredtext>
  */
-export declare class TpRestructuredText extends TpBase {
+export declare class TpRestructuredText extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Attributes that trigger a new source load and conversion. */
     static get observedAttributes(): string[];
     private readonly outputElement;
@@ -95,7 +96,7 @@ export declare class TpRestructuredText extends TpBase {
     /** Whether standard Python doctest blocks are executed after rendering. */
     get doctest(): boolean;
     set doctest(value: boolean);
-    private renderRestructuredText;
+    protected render(): Promise<void>;
     private renderDoctestResults;
     private getRestructuredTextSource;
     private readInlineSource;

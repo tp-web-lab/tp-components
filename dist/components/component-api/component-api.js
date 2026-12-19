@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/component-api2.js";export{e as TpComponentApi};

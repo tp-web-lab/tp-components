@@ -1,0 +1,584 @@
+<script>location.replace("../index.html#/classes/components_python-notebook.TpPythonNotebook.html" + location.hash)</script><article class="tp-api-page"><tp-toc position="end" expand-all></tp-toc><div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="#/modules/components_python-notebook.html">components/python-notebook</a></li>
+<li><a href="#/classes/components_python-notebook.TpPythonNotebook.html" aria-current="page">TpPythonNotebook</a></li></ul>
+<h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Class"><use href="assets/icons.svg#icon-128"></use></svg>TpPythonNotebook</h1></div><tp-accordion data-document-sections open-indexes="5"><dl><dt><h2 id="overview">Overview</h2></dt><dd><div class="tsd-typography"><p>The custom <code>&lt;tp-python-notebook&gt;</code> element combines written explanations and executable Python code in an interactive notebook.</p>
+</div><section class="tsd-panel tsd-hierarchy" data-refl="33977">
+<h3 id="hierarchy">Hierarchy (<a href="#/hierarchy.html#components/python-notebook.TpPythonNotebook">View Summary</a>)</h3>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="#/classes/components_notebook.TpNotebook.html" class="tsd-signature-type tsd-kind-class">TpNotebook</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">TpPythonNotebook</span></li></ul></li></ul></section><section class="tsd-panel tsd-comment">
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h3 class="tsd-anchor-link" id="example">Example<a href="#/classes/components_python-notebook.TpPythonNotebook.html#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><pre><code class="ts"><span class="hl-2">&lt;</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">python</span><span class="hl-2">-</span><span class="hl-9">notebook</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-9">script</span><span class="hl-2"> </span><span class="hl-9">type</span><span class="hl-2">=</span><span class="hl-7">"tp/markdown"</span><span class="hl-2">&gt;# </span><span class="hl-9">Interactive</span><span class="hl-2"> </span><span class="hl-9">Python</span><br><br><span class="hl-9">Select</span><span class="hl-2"> **</span><span class="hl-9">Run</span><span class="hl-2"> </span><span class="hl-9">all</span><span class="hl-2"> </span><span class="hl-9">cells</span><span class="hl-2">** </span><span class="hl-9">to</span><span class="hl-2"> </span><span class="hl-9">execute</span><span class="hl-2"> </span><span class="hl-9">the</span><span class="hl-2"> </span><span class="hl-9">program</span><span class="hl-2">. </span><span class="hl-9">Edit</span><span class="hl-2"> </span><span class="hl-9">the</span><span class="hl-2"> </span><span class="hl-9">program</span><span class="hl-2"> </span><span class="hl-9">directly</span><span class="hl-2"> </span><span class="hl-8">in</span><span class="hl-2"> </span><span class="hl-9">each</span><span class="hl-2"> </span><span class="hl-9">cell</span><span class="hl-2">; </span><span class="hl-9">its</span><span class="hl-2"> </span><span class="hl-9">query</span><span class="hl-2"> </span><span class="hl-9">is</span><span class="hl-2"> </span><span class="hl-9">prefilled</span><span class="hl-2">.&lt;/</span><span class="hl-9">script</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-9">script</span><span class="hl-2"> </span><span class="hl-9">type</span><span class="hl-2">=</span><span class="hl-7">"tp/python"</span><span class="hl-2"> </span><span class="hl-9">query</span><span class="hl-2">=</span><span class="hl-7">"message"</span><span class="hl-2">&gt;</span><span class="hl-9">message</span><span class="hl-2"> = </span><span class="hl-7">"Hello from Python"</span><span class="hl-2">&lt;/</span><span class="hl-9">script</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;/</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">python</span><span class="hl-2">-</span><span class="hl-9">notebook</span><span class="hl-2">&gt;</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div>
+<h3 id="component-documentation">Component documentation</h3><tp-component-doc tag="tp-python-notebook"></tp-component-doc>
+<section>
+<h3 id="from-a-programming-language">From a programming language</h3>
+<p>All six languages run entirely in your browser. Select a language to try the Basic usage example.</p><tp-tabs><dl><dt>JavaScript</dt><dd><tp-javascript-viewer src="../../docs/components/python-notebook/examples/languages/javascript.json"></tp-javascript-viewer></dd><dt>OCaml</dt><dd><tp-ocaml-viewer src="../../docs/components/python-notebook/examples/languages/ocaml.json"></tp-ocaml-viewer></dd><dt>Prolog</dt><dd><tp-prolog-viewer src="../../docs/components/python-notebook/examples/languages/prolog.json"></tp-prolog-viewer></dd><dt>Python</dt><dd><tp-python-viewer src="../../docs/components/python-notebook/examples/languages/python.json"></tp-python-viewer></dd><dt>Scheme</dt><dd><tp-scheme-viewer src="../../docs/components/python-notebook/examples/languages/scheme.json"></tp-scheme-viewer></dd><dt>TypeScript</dt><dd><tp-typescript-viewer src="../../docs/components/python-notebook/examples/languages/typescript.json"></tp-typescript-viewer></dd></dl></tp-tabs></section></section><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/python-notebook/python-notebook.ts#L31">tp-components/src/components/python-notebook/python-notebook.ts:31</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-external">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-external">
+<li class="tsd-is-external">
+<div class="tsd-signature tsd-anchor-link" id="constructortppythonnotebook"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">TpPythonNotebook</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="#/classes/components_python-notebook.TpPythonNotebook.html" class="tsd-signature-type tsd-kind-class">TpPythonNotebook</a><a href="#/classes/components_python-notebook.TpPythonNotebook.html#constructortppythonnotebook" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><a href="#/classes/components_python-notebook.TpPythonNotebook.html" class="tsd-signature-type tsd-kind-class">TpPythonNotebook</a></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#constructor">constructor</a></p>
+<ul>
+<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/python-notebook/python-notebook.ts#L31">tp-components/src/components/python-notebook/python-notebook.ts:31</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="componentstyle">  <span>component<wbr>Style</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#componentstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<div class="tsd-signature"><span class="tsd-kind-property">componentStyle</span><span class="tsd-signature-symbol">:</span> <a href="#/types/components_base.TpComponentStyle.html" class="tsd-signature-type tsd-kind-type-alias">TpComponentStyle</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>Styles contributed by this class, after those of its ancestors.</p>
+</div><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#componentstyle">componentStyle</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L338">tp-components/src/components/notebook/notebook.ts:338</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="label"><span>label</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#label" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="labellabel"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">label</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Title displayed in the center of the exported HTML toolbar.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.label</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L376">tp-components/src/components/notebook/notebook.ts:376</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="labellabel-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">label</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.label</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L392">tp-components/src/components/notebook/notebook.ts:392</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="language"><span>language</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#language" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="languagelanguage"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">language</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">NotebookLanguage</span></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">NotebookLanguage</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.language</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L368">tp-components/src/components/notebook/notebook.ts:368</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="logo"><span>logo</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#logo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="logologo"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">logo</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Exported toolbar icon; defaults to the notebook type, with empty hiding it.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.logo</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L397">tp-components/src/components/notebook/notebook.ts:397</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="logologo-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">logo</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.logo</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L403">tp-components/src/components/notebook/notebook.ts:403</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="readonly"><span>readonly</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#readonly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="readonlyreadonly"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">readonly</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.readonly</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L407">tp-components/src/components/notebook/notebook.ts:407</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="readonlyreadonly-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">readonly</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.readonly</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L411">tp-components/src/components/notebook/notebook.ts:411</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="observedattributes"><span>observed<wbr>Attributes</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#observedattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="observedattributesobservedattributes"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">observedAttributes</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Attributes observed by <code>tp-base</code> itself.</p>
+<p>Subclasses that define their own <code>observedAttributes</code> should include
+these via spread when they also want to react to <code>dir</code> and <code>lang</code>:</p>
+<pre><code class="ts"><span class="hl-9">static</span><span class="hl-2"> </span><span class="hl-9">get</span><span class="hl-2"> </span><span class="hl-6">observedAttributes</span><span class="hl-2">() {</span><br><span class="hl-2">  </span><span class="hl-11">return</span><span class="hl-2"> [...</span><span class="hl-9">TpBase</span><span class="hl-2">.</span><span class="hl-9">observedAttributes</span><span class="hl-2">, </span><span class="hl-7">'my-attr'</span><span class="hl-2">];</span><br><span class="hl-2">}</span>
+</code><button type="button">Copy</button></pre>
+
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpNotebook.observedAttributes</p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L358">tp-components/src/components/notebook/notebook.ts:358</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="addcell"><span>add<wbr>Cell</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#addcell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="addcell-1"><span class="tsd-kind-call-signature">addCell</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">"code"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"markup"</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">language</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#addcell-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Adds and selects a markup or code cell in the requested language.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">type</span>: <span class="tsd-signature-type">"code"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"markup"</span></span></li>
+<li><span><span class="tsd-kind-parameter">language</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#addcell">addCell</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1500">tp-components/src/components/notebook/notebook.ts:1500</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="addcodecell"><span>add<wbr>Code<wbr>Cell</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#addcodecell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="addcodecell-1"><span class="tsd-kind-call-signature">addCodeCell</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#addcodecell-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the add language notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#addcodecell">addCodeCell</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1719">tp-components/src/components/notebook/notebook.ts:1719</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="addmarkupcell"><span>add<wbr>Markup<wbr>Cell</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#addmarkupcell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="addmarkupcell-1"><span class="tsd-kind-call-signature">addMarkupCell</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#addmarkupcell-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the add markup notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#addmarkupcell">addMarkupCell</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1714">tp-components/src/components/notebook/notebook.ts:1714</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="attributechangedcallback"><span>attribute<wbr>Changed<wbr>Callback</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#attributechangedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="attributechangedcallback-1"><span class="tsd-kind-call-signature">attributeChangedCallback</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">oldValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#attributechangedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Lifecycle callback invoked when an observed attribute changes.</p>
+<p>This base implementation is intentionally empty. Subclasses should
+override it — without calling <code>super</code> — to react to their own
+attribute changes.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span></li>
+<li><span><span class="tsd-kind-parameter">oldValue</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#attributechangedcallback">attributeChangedCallback</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L444">tp-components/src/components/notebook/notebook.ts:444</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="capturehelpsource"><span>capture<wbr>Help<wbr>Source</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#capturehelpsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="capturehelpsource-1"><span class="tsd-kind-call-signature">captureHelpSource</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#capturehelpsource-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#capturehelpsource">captureHelpSource</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L1097">tp-components/src/components/base/base.ts:1097</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="choosenotebookfile"><span>choose<wbr>Notebook<wbr>File</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#choosenotebookfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="choosenotebookfile-1"><span class="tsd-kind-call-signature">chooseNotebookFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">format</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">"html"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"json"</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#choosenotebookfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens the file chooser for a saved JSON notebook or exported HTML notebook.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">format</span>: <span class="tsd-signature-type">"html"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"json"</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#choosenotebookfile">chooseNotebookFile</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L693">tp-components/src/components/notebook/notebook.ts:693</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="connectedcallback"><span>connected<wbr>Callback</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#connectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">internal</tp-badge></div>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="connectedcallback-1"><span class="tsd-kind-call-signature">connectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#connectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Lifecycle callback called when the component is connected to the document.</p>
+<p>Cette implémentation :</p>
+<ul>
+<li>injects the base styles once</li>
+<li>automatically marks the host with <code>data-tp-base-host</code></li>
+</ul>
+<p>Subclasses must call <code>super.connectedCallback()</code>.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Overrides <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#connectedcallback">connectedCallback</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/python-notebook/python-notebook.ts#L32">tp-components/src/components/python-notebook/python-notebook.ts:32</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="deletecell"><span>delete<wbr>Cell</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#deletecell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="deletecell-1"><span class="tsd-kind-call-signature">deleteCell</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#deletecell-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the delete notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#deletecell">deleteCell</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1704">tp-components/src/components/notebook/notebook.ts:1704</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="disconnectedcallback"><span>disconnected<wbr>Callback</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#disconnectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="disconnectedcallback-1"><span class="tsd-kind-call-signature">disconnectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#disconnectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#disconnectedcallback">disconnectedCallback</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L434">tp-components/src/components/notebook/notebook.ts:434</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="duplicatecell"><span>duplicate<wbr>Cell</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#duplicatecell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="duplicatecell-1"><span class="tsd-kind-call-signature">duplicateCell</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#duplicatecell-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the duplicate notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#duplicatecell">duplicateCell</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1699">tp-components/src/components/notebook/notebook.ts:1699</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ensurebasestyles"><span>ensure<wbr>Base<wbr>Styles</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensurebasestyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ensurebasestyles-1"><span class="tsd-kind-call-signature">ensureBaseStyles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensurebasestyles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Injects the global base styles if needed.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#ensurebasestyles">ensureBaseStyles</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L553">tp-components/src/components/base/base.ts:553</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ensurecomponentstyles"><span>ensure<wbr>Component<wbr>Styles</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensurecomponentstyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ensurecomponentstyles-1"><span class="tsd-kind-call-signature">ensureComponentStyles</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensurecomponentstyles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Also usable when preparing a component before it connects.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#ensurecomponentstyles">ensureComponentStyles</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L94">tp-components/src/components/base/base.ts:94</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ensureglobalstyle"><span>ensure<wbr>Global<wbr>Style</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensureglobalstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ensureglobalstyle-1"><span class="tsd-kind-call-signature">ensureGlobalStyle</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">styleId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">cssText</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">refresh</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensureglobalstyle-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Injects a global stylesheet into <code>document.head</code>
+if it does not already exist.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">styleId</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Identifiant unique de la balise <code>&lt;style&gt;</code>.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">cssText</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Contenu CSS à injecter.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = ...</span></span></li>
+<li><span><span class="tsd-kind-parameter">refresh</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#ensureglobalstyle">ensureGlobalStyle</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L572">tp-components/src/components/base/base.ts:572</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="exporthtml"><span>export<wbr>Html</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#exporthtml" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="exporthtml-1"><span class="tsd-kind-call-signature">exportHtml</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#exporthtml-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Exports a standalone interactive HTML notebook.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#exporthtml">exportHtml</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1088">tp-components/src/components/notebook/notebook.ts:1088</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getbooleanattribute"><span>get<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getbooleanattribute-1"><span class="tsd-kind-call-signature">getBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the boolean value of an HTML attribute.</p>
+<p>Rule used:</p>
+<ul>
+<li>attribute present → <code>true</code></li>
+<li>attribute absent → <code>false</code></li>
+</ul>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span><p>Boolean value of the attribute.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#getbooleanattribute">getBooleanAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L608">tp-components/src/components/base/base.ts:608</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getclosestskippingcontainers"><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getclosestskippingcontainers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getclosestskippingcontainers-1"><span class="tsd-kind-call-signature">getClosestSkippingContainers</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getclosestskippingcontainers-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Skips over container elements when searching upward with a selector.</p>
+<p>Like <code>closest()</code>, but does not traverse through container elements
+(toolbar, menu, dropdown, button-group, contextmenu).</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">selectors</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>CSS selector to match.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Matching ancestor, or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#getclosestskippingcontainers">getClosestSkippingContainers</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L706">tp-components/src/components/base/base.ts:706</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getruntimeinformation"><span>get<wbr>Runtime<wbr>Information</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getruntimeinformation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getruntimeinformation-1"><span class="tsd-kind-call-signature">getRuntimeInformation</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getruntimeinformation-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Optional runtime information shared with the standalone HTML export.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#getruntimeinformation">getRuntimeInformation</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L581">tp-components/src/components/notebook/notebook.ts:581</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getstringattribute"><span>get<wbr>String<wbr>Attribute</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getstringattribute-1"><span class="tsd-kind-call-signature">getStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">fallback</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#getstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the value of a text attribute with a default fallback.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">fallback</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = ""</span></span>
+<div class="tsd-comment tsd-typography"><p>Fallback value if the attribute is absent.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><p>Attribute value or fallback value.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#getstringattribute">getStringAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L642">tp-components/src/components/base/base.ts:642</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="help"><span>help</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#help" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="help-1"><span class="tsd-kind-call-signature">help</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#help-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens generated component help in a drawer.</p>
+<p>The method loads the component JSON generated beside its source file by
+the Vite component API plugin. A custom URL can be provided with
+<code>data-tp-help-src</code>.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#help">help</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L295">tp-components/src/components/base/base.ts:295</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="loadnotebookfile"><span>load<wbr>Notebook<wbr>File</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#loadnotebookfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="loadnotebookfile-1"><span class="tsd-kind-call-signature">loadNotebookFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">file</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">File</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#loadnotebookfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Imports a notebook file and replaces the current cells.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">file</span>: <span class="tsd-signature-type">File</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#loadnotebookfile">loadNotebookFile</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L716">tp-components/src/components/notebook/notebook.ts:716</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="movecelldown"><span>move<wbr>Cell<wbr>Down</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#movecelldown" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="movecelldown-1"><span class="tsd-kind-call-signature">moveCellDown</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#movecelldown-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the down notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#movecelldown">moveCellDown</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1694">tp-components/src/components/notebook/notebook.ts:1694</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="movecellup"><span>move<wbr>Cell<wbr>Up</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#movecellup" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="movecellup-1"><span class="tsd-kind-call-signature">moveCellUp</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#movecellup-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the up notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#movecellup">moveCellUp</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1689">tp-components/src/components/notebook/notebook.ts:1689</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="openhelphierarchy"><span>open<wbr>Help<wbr>Hierarchy</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#openhelphierarchy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="openhelphierarchy-1"><span class="tsd-kind-call-signature">openHelpHierarchy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#openhelphierarchy-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens the contextual help chooser for this component and its containing components.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#openhelphierarchy">openHelpHierarchy</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L314">tp-components/src/components/base/base.ts:314</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="queryelement"><span>query<wbr>Element</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#queryelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="queryelement-1"><span class="tsd-kind-call-signature">queryElement</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_python-notebook.TpPythonNotebook.html#queryelementt">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">root</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#queryelement-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the first element matching the selector.</p>
+</div><dl><dt>Type Parameters</dt><dd><ul class="tsd-type-parameter-list">
+<li><span id="queryelementt"><span class="tsd-kind-type-parameter">T</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span></span></li></ul></dd><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">selectors</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>CSS selector.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">root</span>: <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>Search root. Defaults to the component itself.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Found element or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#queryelement">queryElement</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L687">tp-components/src/components/base/base.ts:687</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="removeattributes"><span>remove<wbr>Attributes</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#removeattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="removeattributes-1"><span class="tsd-kind-call-signature">removeAttributes</span><span class="tsd-signature-symbol">(</span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">names</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#removeattributes-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Removes multiple attributes in a single operation.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">names</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>Names of the attributes to remove.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#removeattributes">removeAttributes</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L672">tp-components/src/components/base/base.ts:672</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="render"><span>render</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="render-1"><span class="tsd-kind-call-signature">render</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#render-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Updates the light DOM when the component’s own lifecycle or state requires it.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#render">render</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1281">tp-components/src/components/notebook/notebook.ts:1281</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="reset"><span>reset</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#reset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="reset-1"><span class="tsd-kind-call-signature">reset</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#reset-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the reset notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#reset">reset</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1684">tp-components/src/components/notebook/notebook.ts:1684</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="runall"><span>run<wbr>All</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#runall" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="runall-1"><span class="tsd-kind-call-signature">runAll</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#runall-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the run all notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#runall">runAll</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1679">tp-components/src/components/notebook/notebook.ts:1679</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="savenotebook"><span>save<wbr>Notebook</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#savenotebook" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="savenotebook-1"><span class="tsd-kind-call-signature">saveNotebook</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">saveAs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#savenotebook-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Saves the notebook; true requests a new destination.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">saveAs</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#savenotebook">saveNotebook</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L785">tp-components/src/components/notebook/notebook.ts:785</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="selectcell"><span>select<wbr>Cell</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#selectcell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="selectcell-1"><span class="tsd-kind-call-signature">selectCell</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#selectcell-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Selects a notebook cell by zero-based index and updates its available commands.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#selectcell">selectCell</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1529">tp-components/src/components/notebook/notebook.ts:1529</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setbooleanattribute"><span>set<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#setbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setbooleanattribute-1"><span class="tsd-kind-call-signature">setBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#setbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Sets the boolean value of an HTML attribute.</p>
+<p>Rule used:</p>
+<ul>
+<li><code>true</code> → attribute present with an empty value</li>
+<li><code>false</code> → attribute removed</li>
+</ul>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>Value to apply.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#setbooleanattribute">setBooleanAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L624">tp-components/src/components/base/base.ts:624</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setstringattribute"><span>set<wbr>String<wbr>Attribute</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#setstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setstringattribute-1"><span class="tsd-kind-call-signature">setStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#setstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Sets or removes a text attribute.</p>
+<p>An empty string removes the attribute.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Attribute name.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Value to apply.</p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#setstringattribute">setStringAttribute</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L656">tp-components/src/components/base/base.ts:656</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="toggleeditortoolbar"><span>toggle<wbr>Editor<wbr>Toolbar</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#toggleeditortoolbar" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="toggleeditortoolbar-1"><span class="tsd-kind-call-signature">toggleEditorToolbar</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#toggleeditortoolbar-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Runs the editor toolbar notebook action on the selected cell or notebook, respecting readonly mode.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#toggleeditortoolbar">toggleEditorToolbar</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1709">tp-components/src/components/notebook/notebook.ts:1709</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="togglepreview"><span>toggle<wbr>Preview</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#togglepreview" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="togglepreview-1"><span class="tsd-kind-call-signature">togglePreview</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_python-notebook.TpPythonNotebook.html#togglepreview-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Switches between editing and previewing the notebook.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_notebook.TpNotebook.html">TpNotebook</a>.<a href="#/classes/components_notebook.TpNotebook.html#togglepreview">togglePreview</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/notebook/notebook.ts#L1045">tp-components/src/components/notebook/notebook.ts:1045</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#/classes/components_python-notebook.TpPythonNotebook.html#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_python-notebook.TpPythonNotebook.html#constructor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#/classes/components_python-notebook.TpPythonNotebook.html#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_python-notebook.TpPythonNotebook.html#componentstyle" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="assets/icons.svg#icon-1024"></use></svg><span>component<wbr>Style</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#/classes/components_python-notebook.TpPythonNotebook.html#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_python-notebook.TpPythonNotebook.html#label" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>label</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#language" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>language</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#logo" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>logo</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#readonly" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>readonly</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#observedattributes" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>observed<wbr>Attributes</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#/classes/components_python-notebook.TpPythonNotebook.html#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_python-notebook.TpPythonNotebook.html#addcell" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>add<wbr>Cell</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#addcodecell" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>add<wbr>Code<wbr>Cell</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#addmarkupcell" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>add<wbr>Markup<wbr>Cell</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#attributechangedcallback" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>attribute<wbr>Changed<wbr>Callback</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#capturehelpsource" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>capture<wbr>Help<wbr>Source</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#choosenotebookfile" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>choose<wbr>Notebook<wbr>File</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#connectedcallback" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>connected<wbr>Callback</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#deletecell" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>delete<wbr>Cell</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#disconnectedcallback" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>disconnected<wbr>Callback</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#duplicatecell" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>duplicate<wbr>Cell</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensurebasestyles" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Base<wbr>Styles</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensurecomponentstyles" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Component<wbr>Styles</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#ensureglobalstyle" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Global<wbr>Style</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#exporthtml" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>export<wbr>Html</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#getbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Boolean<wbr>Attribute</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#getclosestskippingcontainers" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#getruntimeinformation" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Runtime<wbr>Information</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#getstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>String<wbr>Attribute</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#help" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>help</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#loadnotebookfile" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>load<wbr>Notebook<wbr>File</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#movecelldown" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>move<wbr>Cell<wbr>Down</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#movecellup" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>move<wbr>Cell<wbr>Up</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#openhelphierarchy" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>open<wbr>Help<wbr>Hierarchy</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#queryelement" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>query<wbr>Element</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#removeattributes" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>remove<wbr>Attributes</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#render" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>render</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#reset" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>reset</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#runall" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>run<wbr>All</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#savenotebook" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>save<wbr>Notebook</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#selectcell" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>select<wbr>Cell</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#setbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Boolean<wbr>Attribute</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#setstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>String<wbr>Attribute</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#toggleeditortoolbar" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>toggle<wbr>Editor<wbr>Toolbar</span></a>
+<a href="#/classes/components_python-notebook.TpPythonNotebook.html#togglepreview" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>toggle<wbr>Preview</span></a>
+</div></section></div></section></dd></dl></tp-accordion></article>

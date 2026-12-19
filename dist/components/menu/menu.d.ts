@@ -1,12 +1,12 @@
 /**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-import { TpBase } from "../base/base.js";
-/**
  * @module components/menu
  * @summary Accessible menu component.
  */
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 type TpMenuOrientation = "horizontal" | "vertical";
 /**
  * The custom `<tp-menu>` element turns a nested list into a keyboard-accessible menu.
@@ -53,8 +53,8 @@ type TpMenuOrientation = "horizontal" | "vertical";
  * </tp-menu>
  * <script src="/docs/components/menu/examples/navigation.js"></script>
  */
-export declare class TpMenu extends TpBase {
-    private static readonly styleId;
+export declare class TpMenu extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     /**
      * Orientation of the root menu.
@@ -78,16 +78,20 @@ export declare class TpMenu extends TpBase {
      * @summary Refreshes the menu structure after content changes.
      */
     refresh(): void;
-    private ensureStyles;
     private getRootMenu;
     private getDirectMenuItems;
     private getMenuItems;
     private getSubmenu;
     private readonly handleDocumentPointerDown;
-    private updateMenu;
+    protected render(): void;
     private decorateMenu;
+    /** Selects a leaf item and emits its selection event. */
+    selectItem(item: HTMLLIElement): void;
+    /** Opens or closes a submenu, optionally focusing its first child on opening. */
+    toggleSubmenu(item: HTMLLIElement, focusChild?: boolean, expanded?: boolean): void;
     private closeSiblingSubmenus;
     private handleKey;
-    private focusItem;
+    /** Moves keyboard focus to a menu item and updates the roving tab stop. */
+    focusItem(item: HTMLLIElement | undefined): void;
 }
 export {};

@@ -1,0 +1,16 @@
+{
+  "name": "tp-binary — Basic usage",
+  "entry": "/main.ts",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ts",
+      "language": "typescript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-binary>\n        <ol>\n          <li>1010110!0</li>\n          <li>01!01!0011!</li>\n          <li>0010101!1!</li>\n          <li>11!01!0100</li>\n          <li>10011001!</li>\n          <li>0!110!1010</li>\n          <li>0110!0!101</li>\n          <li>10!0101!10</li>\n        </ol>\n      </tp-binary>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
+    }
+  ]
+}

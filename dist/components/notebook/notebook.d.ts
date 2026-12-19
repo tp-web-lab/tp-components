@@ -19,85 +19,18 @@
  * @summary Displays editable Markdown code and its rendered result.
  * @tp-dependency tp-restructuredtext-viewer
  * @summary Displays editable reStructuredText code and its rendered result.
- * @tp-dependency tp-javascript-viewer
+ * @tp-dependency tp-javascript
  * @summary Displays and runs one JavaScript example in a compact interface.
- * @tp-dependency tp-typescript-viewer
+ * @tp-dependency tp-typescript
  * @summary Displays and runs one TypeScript example in a compact interface.
- * @tp-dependency tp-python-viewer
+ * @tp-dependency tp-python
  * @summary Displays and runs one Python example in a compact interface.
- * @tp-dependency tp-prolog-viewer
+ * @tp-dependency tp-prolog
  * @summary Displays and runs one Prolog example in a compact interface.
  * @tp-dependency tp-sql-viewer
  * @summary Displays and runs one SQL example in a compact interface.
  */
-/**
- * @tp-dependency tp-asciidoc-viewer
- * @summary Interactive AsciiDoc viewer with editable source and parser outputs.
- */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
- */
-/**
- * @tp-dependency tp-html-viewer
- * @summary Interactive HTML viewer with editable source, live rendering, and DOM inspection.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-javascript-viewer
- * @summary Compact JavaScript code viewer and runner.
- */
-/**
- * @tp-dependency tp-latex
- * @summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
- */
-/**
- * @tp-dependency tp-latex-viewer
- * @summary Editable LaTeX documents with rendered HTML and generated source views.
- */
-/**
- * @tp-dependency tp-markdown-viewer
- * @summary Interactive Markdown viewer with editable source and parser outputs.
- */
-/**
- * @tp-dependency tp-prolog-viewer
- * @summary Compact Prolog code viewer and runner.
- */
-/**
- * @tp-dependency tp-python-viewer
- * @summary Compact Python code viewer and runner.
- */
-/**
- * @tp-dependency tp-restructuredtext-viewer
- * @summary Interactive reStructuredText viewer with editable source and parser outputs.
- */
-/**
- * @tp-dependency tp-sql-viewer
- * @summary Compact SQL code viewer and runner.
- */
-/**
- * @tp-dependency tp-typescript-viewer
- * @summary Compact TypeScript code viewer and runner.
- */
+import "../toolbar/toolbar.js";
 import "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../button/button.js";
@@ -110,30 +43,38 @@ import "../latex-viewer/latex-viewer.js";
 import "../latex/latex.js";
 import "../markdown-viewer/markdown-viewer.js";
 import "../restructuredtext-viewer/restructuredtext-viewer.js";
-import "../javascript-viewer/javascript-viewer.js";
-import "../typescript-viewer/typescript-viewer.js";
-import "../python-viewer/python-viewer.js";
-import "../prolog-viewer/prolog-viewer.js";
+import "../javascript/javascript.js";
+import "../typescript/typescript.js";
+import "../python/python.js";
+import "../scheme/scheme.js";
+import "../ocaml/ocaml.js";
+import "../prolog/prolog.js";
 import "../sql-viewer/sql-viewer.js";
-import { TpBase } from "../base/base.js";
-type NotebookLanguage = "javascript" | "typescript" | "python" | "prolog" | "sql";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+type NotebookLanguage = "javascript" | "typescript" | "python" | "scheme" | "ocaml" | "prolog" | "sql";
 /** Resolves the loader used by a standalone notebook preview. */
 export declare function getNotebookLoaderUrl(moduleHref?: string): string;
 /**
  * The custom `<tp-notebook>` element combines editable markup cells and executable programming-language cells.
  *
  * @tagname tp-notebook
+ * @cssprop [--tp-notebook-add-icon-size=1.25rem] Size of the add-cell icon.
+ * @cssprop [--tp-notebook-language-icon-size=1.25em] Size of language icons in cell controls.
+ * @cssprop [--tp-notebook-menu-offset=4px] Distance between the dropdown and its anchor.
+ * @cssprop [--tp-notebook-title-icon-size=1.75em] Size of the component title icon.
+ * @cssprop [--tp-notebook-export-brand=unset] Brand seed captured from the computed --tp-brand-seed when exporting standalone HTML. Written on the exported body only when a seed is available, as a fallback for its color theme.
  * @summary Combines editable markup cells and executable programming-language cells.
  * @attr {string} language = "javascript" - Programming language enforced by a specialized notebook.
  * @attr {string} src = "" - JSON notebook file.
- * @attr {string} label - Title displayed in the center of the exported HTML toolbar. Defaults to the notebook type name; an empty value hides it.
- * @attr {string} logo - Icon name displayed at the start of the exported HTML toolbar. Defaults to the notebook type icon; an empty value hides it.
+ * @attr {string} label = "Generic Notebook" - Title displayed in the center of the exported HTML toolbar. Defaults to the notebook type name; an empty value hides it.
+ * @attr {string} logo = "notebook" - TP icon name or SVG URL displayed in a borderless button at the start of the exported HTML toolbar, with a fixed height of 2em and proportional width. Defaults to the notebook type icon; an empty value hides it.
  * @attr {string} repository = "" - Directory containing project.json and .files.json.
  * @attr {boolean} readonly = false - Makes all notebook editors read-only and disables structural changes.
  * @event tp-notebook-load Emitted after inline, src, or repository cells are loaded.
  * @eventdetail tp-notebook-load { source: "inline" | "src" | "repository" | "file"; cells: number }
  * @event tp-notebook-change Emitted after the cell collection changes.
  * @eventdetail tp-notebook-change { cells: number }
+ * @keyboard {Shift+Enter} Reload changed source and execute the current cell query, or render the current markup cell.
  * @example
  * <tp-notebook>
  *   <script type="tp/markdown">
@@ -143,9 +84,8 @@ export declare function getNotebookLoaderUrl(moduleHref?: string): string;
  *     ## Calculation
  *     We perform a simple multiplication in Python to demonstrate the calculation.
  *   </script>
- *   <script type="tp/python">
+ *   <script type="tp/python" query="x">
  *     x = 6 * 7
- *     print(x)
  *   </script>
  *   <script type="tp/restructuredtext" doctest="">
  *     .. h2::
@@ -160,9 +100,8 @@ export declare function getNotebookLoaderUrl(moduleHref?: string): string;
  *   <script type="tp/html">
  *     In JavaScript, we would have written the following code:
  *   </script>
- *   <script type="tp/javascript">
+ *   <script type="tp/javascript" query="x">
  *     const x = 6 * 7;
- *     console.log(x)
  *   </script>
  *   <script type="tp/asciidoc">
  *     == Result
@@ -192,8 +131,8 @@ export declare function getNotebookLoaderUrl(moduleHref?: string): string;
  *   </script>
  * </tp-notebook>
  */
-export declare class TpNotebook extends TpBase {
-    private static readonly styleId;
+export declare class TpNotebook extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextId;
     private cells;
     private initialCells;
@@ -204,6 +143,7 @@ export declare class TpNotebook extends TpBase {
     private notebookName;
     private fileHandle;
     private viewerObservers;
+    private runningAll;
     private previewing;
     private markupLanguage;
     private codeLanguage;
@@ -217,26 +157,35 @@ export declare class TpNotebook extends TpBase {
     set logo(value: string);
     get readonly(): boolean;
     set readonly(value: boolean);
+    private readonly handleRunShortcut;
     connectedCallback(): void;
     disconnectedCallback(): void;
     protected attributeChangedCallback(name: string, oldValue: string | null, value: string | null): void;
+    private loadRevision;
     private load;
     private fetchJson;
     private loadRepository;
     private readInlineCells;
+    /** Optional runtime information shared with the standalone HTML export. */
+    protected getRuntimeInformation(): HTMLElement | null;
     private renderShell;
     private filesMenu;
-    private chooseNotebookFile;
-    private loadNotebookFile;
+    /** Opens the file chooser for a saved JSON notebook or exported HTML notebook. */
+    chooseNotebookFile(format: "json" | "html"): void;
+    /** Imports a notebook file and replaces the current cells. */
+    loadNotebookFile(file: File): Promise<void>;
     private importHtmlFile;
     private notebookBlob;
-    private saveNotebook;
+    /** Saves the notebook; true requests a new destination. */
+    saveNotebook(saveAs: boolean): Promise<void>;
     private standaloneHtml;
     private createRenderedCell;
     private htmlBlob;
-    private togglePreview;
+    /** Switches between editing and previewing the notebook. */
+    togglePreview(): void;
     private updatePreviewButton;
-    private exportHtml;
+    /** Exports a standalone interactive HTML notebook. */
+    exportHtml(): Promise<void>;
     private configureDropdownTrigger;
     private menuTrigger;
     private languageControls;
@@ -244,20 +193,41 @@ export declare class TpNotebook extends TpBase {
     private languageMenu;
     private restrictedLanguageButton;
     private button;
-    private renderCells;
+    protected render(): void;
     private renderCell;
     private createViewer;
     private observeViewer;
     private handleAction;
-    private addCell;
+    private performAction;
+    /** Adds and selects a markup or code cell in the requested language. */
+    addCell(type: "markup" | "code", language: string): void;
     private get executionScope();
-    private selectCell;
+    /** Selects a notebook cell by zero-based index and updates its available commands. */
+    selectCell(index: number): void;
     private syncSelection;
     private syncEditorToolbarButton;
     private syncReadonly;
     private captureAllCells;
     private captureCell;
     private emitChange;
+    /** Runs the run all notebook action on the selected cell or notebook, respecting readonly mode. */
+    runAll(): Promise<void>;
+    /** Runs the reset notebook action on the selected cell or notebook, respecting readonly mode. */
+    reset(): Promise<void>;
+    /** Runs the up notebook action on the selected cell or notebook, respecting readonly mode. */
+    moveCellUp(): Promise<void>;
+    /** Runs the down notebook action on the selected cell or notebook, respecting readonly mode. */
+    moveCellDown(): Promise<void>;
+    /** Runs the duplicate notebook action on the selected cell or notebook, respecting readonly mode. */
+    duplicateCell(): Promise<void>;
+    /** Runs the delete notebook action on the selected cell or notebook, respecting readonly mode. */
+    deleteCell(): Promise<void>;
+    /** Runs the editor toolbar notebook action on the selected cell or notebook, respecting readonly mode. */
+    toggleEditorToolbar(): Promise<void>;
+    /** Runs the add markup notebook action on the selected cell or notebook, respecting readonly mode. */
+    addMarkupCell(): Promise<void>;
+    /** Runs the add language notebook action on the selected cell or notebook, respecting readonly mode. */
+    addCodeCell(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/component-editor2.js";export{e as TpComponentEditor};

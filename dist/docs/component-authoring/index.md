@@ -1,6 +1,6 @@
 # Creating a component
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all brand></tp-toc>
 
 This procedure turns a component idea into a documented, testable and accessible public `tp-*` element. It is exercised with two new components: `tp-text-to-speech`, and `tp-abc-music-viewer`.
 
@@ -711,7 +711,7 @@ abcjs renders the score synchronously. Audio is separate: `CreateSynth.init({ vi
 
 #### Content
 
-Custom elements can be connected before the HTML parser has added their children. Capture declarative content before replacing light DOM and observe late parser additions. Do not implement source selection locally: use [`TpDeclarativeTextSource`](/api/classes/utilities_declarative-text-source.TpDeclarativeTextSource.html), which enforces the common `src` → `value` → internal `script` → direct-text precedence, rejects script types outside the `tp/` namespace, resolves contextual URLs and prevents parser timing from losing inline content.
+Custom elements can be connected before the HTML parser has added their children. Capture declarative content before replacing light DOM and observe late parser additions. Do not implement source selection locally: use [`TpDeclarativeTextSource`](/api/classes/utilities_components_declarative-text-source.TpDeclarativeTextSource.html), which enforces the common `src` → `value` → internal `script` → direct-text precedence, rejects script types outside the `tp/` namespace, resolves contextual URLs and prevents parser timing from losing inline content.
 
 <details>
 <summary><code>tp-text-to-speech</code>: author content</summary>

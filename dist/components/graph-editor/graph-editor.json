@@ -1,7 +1,7 @@
 {
   "tagname": "tp-graph-editor",
   "classname": "TpGraphEditor",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Edits and animates domain-specific graphs.",
   "examples": [
     {
@@ -36,6 +36,15 @@
       "inherited": false,
       "type": "string",
       "default": "\"\""
+    },
+    {
+      "name": "palette",
+      "description": "Opens the shape palette beside the canvas.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
     },
     {
       "name": "ports-visible",
@@ -87,6 +96,16 @@
       "description": "Applies node and edge patches to existing IDs, animates their appearance for transition.duration milliseconds (300 by default), then records the change. Resolves after that duration."
     },
     {
+      "name": "centerGraph(): void",
+      "inherited": false,
+      "description": "Centers the complete drawing in the current canvas and adjusts its zoom to fit."
+    },
+    {
+      "name": "collapsePalette(): Promise<void>",
+      "inherited": false,
+      "description": "Collapses all shape palette sections."
+    },
+    {
       "name": "copy(): boolean",
       "inherited": false,
       "description": "Copies the selected graph elements and connecting edges into the editor-local clipboard. Returns false when nothing is selected; does not use the system clipboard."
@@ -97,6 +116,21 @@
       "description": "Copies the selection into the editor-local clipboard, then removes it and connected edges as an undoable change. Returns false when readonly or nothing is selected."
     },
     {
+      "name": "deleteSelection(): void",
+      "inherited": false,
+      "description": "Deletes the currently selected graph objects."
+    },
+    {
+      "name": "downloadJson(): Promise<void>",
+      "inherited": false,
+      "description": "Saves the complete graph as JSON."
+    },
+    {
+      "name": "expandPalette(): Promise<void>",
+      "inherited": false,
+      "description": "Expands all shape palette sections."
+    },
+    {
       "name": "exportJson(pretty = true): string",
       "inherited": false,
       "description": "Returns the graph serialized as JSON; pretty uses two-space indentation, while false produces compact JSON."
@@ -104,17 +138,47 @@
     {
       "name": "exportSvg(): string",
       "inherited": false,
-      "description": "Returns a standalone SVG of the graph with resolved styles and content bounds; throws when the canvas is not ready."
+      "description": "Returns a standalone SVG of the graph with resolved styles, cropped to the selected area or the graph bounds; throws when the canvas is not ready."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
     },
     {
       "name": "importJson(source: string): void",
       "inherited": false,
-      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-import. Invalid JSON or graph data throws before replacement."
+      "description": "Parses and validates a JSON graph, replaces the current graph and emits tp-graph-editor-import. Invalid JSON or graph data throws before replacement."
     },
     {
       "name": "moveMeasurement(id: string, position: number): void",
       "inherited": false,
       "description": "Moves the marker identified by id to a relative edge position clamped to 0..1; throws when the marker is unknown."
+    },
+    {
+      "name": "moveSelectionBy(dx: number, dy: number): boolean",
+      "inherited": false,
+      "description": "Moves selected nodes by canvas units and restores keyboard focus to the canvas."
+    },
+    {
+      "name": "openFile(): Promise<void>",
+      "inherited": false,
+      "description": "Opens the graph JSON file chooser."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openLabelEditor(id: string): void",
+      "inherited": false,
+      "description": "Opens the label editor for the specified graph object."
+    },
+    {
+      "name": "openTitleEditor(): void",
+      "inherited": false,
+      "description": "Opens the graph title editor."
     },
     {
       "name": "paste(): string | null",
@@ -150,6 +214,21 @@
       "name": "resetZoom(): void",
       "inherited": false,
       "description": "Restores magnification to 1 (100%) without changing graph data."
+    },
+    {
+      "name": "selectCommentColor(value: string | undefined): void",
+      "inherited": false,
+      "description": "Selects the color of subsequently inserted comments, closes the palette and refreshes it."
+    },
+    {
+      "name": "selectMany(ids: readonly string[]): void",
+      "inherited": false,
+      "description": "Selects graph elements by identifier and emits the same selection change as the canvas. Pass an empty list to clear the selection."
+    },
+    {
+      "name": "selectShapeType(type: string): void",
+      "inherited": false,
+      "description": "Selects the palette shape for subsequent insertions; opens the color menu for comments."
     },
     {
       "name": "setCommentColor(id: string, color: TpGraphCommentColor): void",
@@ -194,7 +273,37 @@
     {
       "name": "step(simulatorName: string): Promise<void>",
       "inherited": false,
-      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-simulation-step. Throws for an unknown simulator."
+      "description": "Runs the simulator registered as simulatorName on a graph snapshot, awaits its animated transition and emits tp-graph-editor-simulation-step. Throws for an unknown simulator."
+    },
+    {
+      "name": "syncGraphCode(): void",
+      "inherited": false,
+      "description": "Applies edited graph JSON, or refreshes the JSON from the current graph when unchanged or read-only."
+    },
+    {
+      "name": "toggleAreaSelection(): Promise<void>",
+      "inherited": false,
+      "description": "Enables or disables rectangular graph selection."
+    },
+    {
+      "name": "toggleEditorToolbar(): Promise<void>",
+      "inherited": false,
+      "description": "Shows or hides the JSON editor toolbar."
+    },
+    {
+      "name": "toggleGrid(): Promise<void>",
+      "inherited": false,
+      "description": "Shows or hides the graph grid."
+    },
+    {
+      "name": "toggleJson(): Promise<void>",
+      "inherited": false,
+      "description": "Shows or hides the graph JSON panel."
+    },
+    {
+      "name": "togglePalette(): void",
+      "inherited": false,
+      "description": "Shows or hides the shape palette."
     },
     {
       "name": "undo(): boolean",
@@ -219,43 +328,74 @@
   ],
   "events": [
     {
-      "name": "tp-graph-change",
+      "name": "tp-graph-editor-change",
       "emitted": true,
       "description": "Emitted after a recorded graph mutation, JSON edit, undo or redo. reason identifies the operation and graph contains the resulting snapshot.",
       "detail": "{ reason: string; graph: TpGraphDocument }"
     },
     {
-      "name": "tp-graph-error",
+      "name": "tp-graph-editor-error",
       "emitted": true,
       "description": "Emitted when loading src or creating/reconnecting an edge fails. operation identifies the failed action; src is included only for load-src.",
       "detail": "{ error: unknown; operation: \"load-src\" | \"reconnect-edge\" | \"add-edge\"; src?: string }"
     },
     {
-      "name": "tp-graph-export",
+      "name": "tp-graph-editor-export",
       "emitted": true,
       "description": "Emitted after the graph export has been saved; graph contains the exported graph snapshot.",
       "detail": "{ graph: TpGraphDocument }"
     },
     {
-      "name": "tp-graph-import",
+      "name": "tp-graph-editor-import",
       "emitted": true,
       "description": "Emitted after importJSON validates and installs a graph; graph contains the imported snapshot.",
       "detail": "{ graph: TpGraphDocument }"
     },
     {
-      "name": "tp-graph-selection-change",
+      "name": "tp-graph-editor-selection-change",
       "emitted": true,
       "description": "Emitted when the selection is synchronized. id is the primary selection or null, and ids lists all selected element identifiers.",
       "detail": "{ id: string | null; ids: string[] }"
     },
     {
-      "name": "tp-graph-simulation-step",
+      "name": "tp-graph-editor-simulation-step",
       "emitted": true,
       "description": "Emitted after a registered simulator step and its transition animation complete; simulator is its registered name and graph is the resulting snapshot.",
       "detail": "{ simulator: string; graph: TpGraphDocument }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-graph-editor-edge-color",
+      "default": "var(--tp-neutral-text-colorful, #657084)",
+      "description": "Stroke color of graph edges."
+    },
+    {
+      "name": "--tp-graph-editor-menu-offset",
+      "default": "4px",
+      "description": "Distance between the dropdown and its anchor."
+    },
+    {
+      "name": "--tp-graph-editor-node-fill",
+      "default": "var(--tp-paper-color, Canvas)",
+      "description": "Fill color of graph nodes."
+    },
+    {
+      "name": "--tp-graph-editor-node-stroke",
+      "default": "var(--tp-brand-stroke-mid, #5268d8)",
+      "description": "Outline color of graph nodes."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-accordion",
@@ -278,6 +418,10 @@
       "summary": "Brand color preset controller scoped to the containing element."
     },
     {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
       "name": "tp-dropdown",
       "summary": "Dropdown menu component."
     },
@@ -296,6 +440,10 @@
     {
       "name": "tp-theme",
       "summary": "Parent-scoped light/dark/auto theme controller with embedded UI."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [
@@ -305,10 +453,11 @@
       "summary": "Runtime schema validation."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-graph-editor></tp-graph-editor>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content; assign a graph object to the JavaScript `value` property.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-editor>\n    <script type=\"tp/graph\">{\"nodes\":[],\"edges\":[]}</script>\n  </tp-graph-editor>\n  ```\n\n  The component also accepts `tp/graph-editor` and `tp/tp-graph-editor`.\n\nexternal file\n: ```html\n  <tp-graph-editor src=\"./graph.json\"></tp-graph-editor>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-editor/graph-editor.js\";\n\n  const component = document.createElement(\"tp-graph-editor\");\n  document.body.append(component);\n  component.value = { version: 1, nodes: [{ id: \"start\", type: \"node\", x: 80, y: 80, label: \"Start\" }], edges: [] };\n  ```\n:::",
   "userHelp": {
     "displayName": "Graph editor",
     "introduction": "The custom `<tp-graph-editor>` element edits and animates domain-specific graphs.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Drag | Drag a shape from the palette onto the canvas to create a node. |\n| Select | Select and move nodes, connect their ports, and select links to edit them. |\n| Using the component | Use the toolbar for undo, redo, zoom, import and export. |\n| Using the component | The `language-json` toolbar button shows or hides a source editor below the palette and canvas. |\n| Graph JSON | Synchronization is explicit: after editing the JSON, use the `sync` button at the end of the **Graph JSON** header to apply it to the graph. |\n| Using the component | If the code has not been edited, the same button copies the current graph into the code editor. |\n| Using the component | Invalid JSON leaves the canvas unchanged and displays a validation message. |\n| Drag | Drag a shape from the palette and drop it on the canvas to create a node. |\n| Click | Clicking an empty part of the canvas only clears the selection. |\n| Drag | Drag a node by its body to move it. |\n| Using the component | When an existing link is selected, choosing another link mode in the palette changes that link immediately. |\n| Using the component | Without a selected link, the choice applies to the next link created. |\n| Hover | Hover or select a node to reveal its four attachment ports. |\n| Drag | Drag from the exact source port to the exact target port to create an edge. |\n| Using the component | A dashed preview follows the pointer, but releasing it over the node body does not create a connection. |\n| Hover | Hover or select an edge to reveal a handle at each endpoint. |\n| Drag | Drag either handle onto the exact destination port to reconnect that endpoint. |\n| Using the component | Domain rules are applied again, so an invalid endpoint is rejected without changing the edge. |\n| Drag | Drag the body of an edge to move the complete segment. |\n| Using the component | This disconnects both endpoints. |\n| Using the component | The endpoint handles can then reconnect the floating edge wherever needed. |\n| Measurement | Drag **Measurement** from the annotation palette and drop its small square directly on a link. |\n| Using the component | The point remains attached while nodes and bends move. |\n| Drag | Drag the square along the link to reposition it, then double-click it to give it a name. |\n| Using the component | Removing a node also removes its incident edges. |\n| Cut | The **Cut** button provides the equivalent toolbar action while retaining the element in the editor clipboard. |\n| Copy | Use **Copy**, **Cut**, and **Paste** on the selected element. |\n| Undo | A pasted node is offset from its source, with a larger offset for each consecutive paste. **Undo** and **Redo** navigate up to 100 graph changes. |\n| :tp-icon:{name=\"arrow-expand-vertical\" size=\"1.25em\"} :tp-icon:{name=\"arrow-collapse-vertical\" size=\"1.25em\"} Expand / Collapse | Expands or collapses every palette group. |\n| :tp-icon:{name=\"undo\" size=\"1.25em\"} :tp-icon:{name=\"redo\" size=\"1.25em\"} Undo / Redo | Navigates graph changes. |\n| :tp-icon:{name=\"select\" size=\"1.25em\"} Select area | Toggles rectangular multi-selection. |\n| :tp-icon:{name=\"content-copy\" size=\"1.25em\"} :tp-icon:{name=\"content-cut\" size=\"1.25em\"} :tp-icon:{name=\"content-paste\" size=\"1.25em\"} Copy / Cut / Paste | Copies, removes, or pastes selected graph elements. |\n| :tp-icon:{name=\"text-short\" size=\"1.25em\"} :tp-icon:{name=\"format-title\" size=\"1.25em\"} Label / Graph title | Edits the selected label or document title. |\n| :tp-icon:{name=\"magnify-minus-outline\" size=\"1.25em\"} :tp-icon:{name=\"magnify-plus-outline\" size=\"1.25em\"} Zoom out / Zoom in | Changes the canvas scale. |\n| :tp-icon:{name=\"grid\" size=\"1.25em\"} Grid | Shows or hides the snapping grid. |\n| :tp-icon:{name=\"file-upload\" size=\"1.25em\"} :tp-icon:{name=\"file-download\" size=\"1.25em\"} Import / Export | Loads or downloads the graph as JSON. |\n| :tp-icon:{name=\"language-json\" size=\"1.25em\"} Graph JSON | Shows or hides the JSON editor. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the JSON code editor toolbar. |\n| :tp-icon:{name=\"sync\" size=\"1.25em\"} Synchronize | Applies edited JSON or copies the graph into the JSON editor. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Delete</kbd> / <kbd>Backspace</kbd> | Remove the selected node, edge or measurement point. |\n| <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>C</kbd> | Copy the selected element. |\n| <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>X</kbd> | Cut the selected element. |\n| <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>V</kbd> | Paste the copied or cut element. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"center\" size=\"2em\"} Center graph | Fit the entire drawing below the title. A predefined graph is fitted on first display and again on entering fullscreen. Leaving fullscreen restores the previous view. |\n| :tp-icon:{name=\"menu-close\" size=\"2em\"} Show palette / :tp-icon:{name=\"menu-open\" size=\"2em\"} Hide palette | Show or hide the shape palette beside the canvas. |\n| Drag | Drag a shape from the palette onto the canvas to create a node. |\n| Select | Select and move nodes, connect their ports, and select links to edit them. |\n| Using the component | Use the toolbar for undo, redo, zoom, import and export. |\n| Using the component | The `language-json` toolbar button shows or hides a source editor below the palette and canvas. |\n| Using the component | If the code has not been edited, the same button copies the current graph into the code editor. |\n| Using the component | Invalid JSON leaves the canvas unchanged and displays a validation message. |\n| Drag | Drag a shape from the palette and drop it on the canvas to create a node. |\n| Click | Clicking an empty part of the canvas only clears the selection. |\n| Drag | Drag a node by its body to move it. |\n| Using the component | When an existing link is selected, choosing another link mode in the palette changes that link immediately. |\n| Using the component | Without a selected link, the choice applies to the next link created. |\n| Hover | Hover or select a node to reveal its four attachment ports. |\n| Drag | Drag from the exact source port to the exact target port to create an edge. |\n| Using the component | A dashed preview follows the pointer, but releasing it over the node body does not create a connection. |\n| Hover | Hover or select an edge to reveal a handle at each endpoint. |\n| Drag | Drag either handle onto the exact destination port to reconnect that endpoint. |\n| Using the component | Domain rules are applied again, so an invalid endpoint is rejected without changing the edge. |\n| Drag | Drag the body of an edge to move the complete segment. |\n| Using the component | This disconnects both endpoints. |\n| Using the component | The endpoint handles can then reconnect the floating edge wherever needed. |\n| Measurement | Drag **Measurement** from the annotation palette and drop its small square directly on a link. |\n| Using the component | The point remains attached while nodes and bends move. |\n| Drag | Drag the square along the link to reposition it, then double-click it to give it a name. |\n| Using the component | Removing a node also removes its incident edges. |\n| :tp-icon:{name=\"content-cut\" size=\"2em\"} Cut | The **Cut** button provides the equivalent toolbar action while retaining the element in the editor clipboard. |\n| :tp-icon:{name=\"content-copy\" size=\"2em\"} Copy | Use **Copy**, **Cut**, and **Paste** on the selected element. |\n| :tp-icon:{name=\"undo\" size=\"2em\"} Undo | A pasted node is offset from its source, with a larger offset for each consecutive paste. **Undo** and **Redo** navigate up to 100 graph changes. |\n| :tp-icon:{name=\"arrow-expand-vertical\" size=\"1.25em\"} :tp-icon:{name=\"arrow-collapse-vertical\" size=\"1.25em\"} Expand / Collapse | Expands or collapses every palette group. |\n| :tp-icon:{name=\"undo\" size=\"1.25em\"} :tp-icon:{name=\"redo\" size=\"1.25em\"} Undo / Redo | Navigates graph changes. |\n| :tp-icon:{name=\"select\" size=\"1.25em\"} Select area | Toggles rectangular multi-selection. |\n| :tp-icon:{name=\"content-copy\" size=\"1.25em\"} :tp-icon:{name=\"content-cut\" size=\"1.25em\"} :tp-icon:{name=\"content-paste\" size=\"1.25em\"} Copy / Cut / Paste | Copies, removes, or pastes selected graph elements. |\n| :tp-icon:{name=\"text-short\" size=\"1.25em\"} :tp-icon:{name=\"format-title\" size=\"1.25em\"} Label / Graph title | Edits the selected label or document title. |\n| :tp-icon:{name=\"magnify-minus-outline\" size=\"1.25em\"} :tp-icon:{name=\"magnify-plus-outline\" size=\"1.25em\"} Zoom out / Zoom in | Changes the canvas scale. |\n| :tp-icon:{name=\"grid\" size=\"1.25em\"} Grid | Shows or hides the snapping grid. |\n| :tp-icon:{name=\"file-upload\" size=\"1.25em\"} :tp-icon:{name=\"file-download\" size=\"1.25em\"} Import / Export | Loads or downloads the graph as JSON. |\n| :tp-icon:{name=\"language-json\" size=\"1.25em\"} Graph JSON | Shows or hides the JSON editor. Synchronization is explicit: after editing the JSON, use the `sync` button at the end of the **Graph JSON** header to apply it to the graph. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the JSON code editor toolbar. |\n| :tp-icon:{name=\"sync\" size=\"1.25em\"} Synchronize | Applies edited JSON or copies the graph into the JSON editor. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Toggle editor toolbar. |\n| :tp-icon:{name=\"sync\" size=\"2em\"} Synchronize graph and JSON | Synchronize graph and JSON. |\n| :tp-icon:{name=\"arrow-expand-vertical\" size=\"2em\"} Expand all | Expand all. |\n| :tp-icon:{name=\"arrow-collapse-vertical\" size=\"2em\"} Collapse all | Collapse all. |\n| :tp-icon:{name=\"grid\" size=\"2em\"} Show or hide grid | Show or hide grid. |\n| :tp-icon:{name=\"file-upload\" size=\"2em\"} Import JSON | Import JSON. |\n| :tp-icon:{name=\"file-download\" size=\"2em\"} Export JSON | Export JSON. |\n| :tp-icon:{name=\"language-json\" size=\"2em\"} Show or hide graph JSON | Show or hide graph JSON. |\n| :tp-icon:{name=\"palette-swatch\" size=\"2em\"} Color | Choose an accent color. |\n| :tp-icon:{name=\"theme-light-dark\" size=\"2em\"} Theme | Choose the light, dark or automatic theme. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Expand the drawing and its tools to fill the screen. The graph scales to fit, and the zoom controls adjust its magnification. |\n| :tp-icon:{name=\"image-download\" size=\"2em\"} Save image | Save the content as an image. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Delete</kbd> / <kbd>Backspace</kbd> | Remove the selected node, edge or measurement point. |\n| <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>C</kbd> | Copy the selected element. |\n| <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>X</kbd> | Cut the selected element. |\n| <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>V</kbd> | Paste the copied or cut element. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

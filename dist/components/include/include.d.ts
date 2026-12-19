@@ -1,20 +1,21 @@
 /**
  * @module components/include
- * @summary Remote HTML include component.
+ * @summary Remote markup inclusion with automatic HTML conversion.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 type TpIncludeFetchMode = "cors" | "no-cors" | "same-origin";
 type TpIncludeMode = "auto" | "raw";
 /**
- * The custom `<tp-include>` element loads remote HTML content.
+ * The custom `<tp-include>` element loads remote markup content and displays it as HTML.
  *
  * Handling:
- * - document HTML complet → injecte uniquement `<body>`
- * - fragment HTML → injecte tel quel
+ * - Recognized markup extensions are converted to HTML before insertion.
+ * - Full HTML documents contribute their body; fragments are inserted directly.
  *
- * @summary Loads remote HTML content.
+ * @summary Loads remote markup content and displays it as HTML.
  * @tagname tp-include
- * @attr {string} src = "" - HTML source URL.
+ * @attr {string} src = "" - Source URL; the extension determines its markup language.
+ * @attr {boolean} eager = false - Loads content immediately, even offscreen or inside a hidden panel.
  * @attr {string} mode = "auto" - Inclusion mode (`auto` or `raw`).
  * @attr {string} fetch-mode = "cors" - Fetch mode (`cors`, `no-cors`, or `same-origin`).
  * @attr {boolean} allow-scripts = false - Allows included scripts to run.
@@ -29,9 +30,10 @@ type TpIncludeMode = "auto" | "raw";
  * @example
  * <tp-include src="/docs/components/include/examples/welcome.html" loading="Loading the shared notice…"></tp-include>
  */
-export declare class TpInclude extends TpBase {
-    private static readonly styleId;
+export declare class TpInclude extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private requestId;
+    private inlineHtml;
     private readonly pendingVisibility;
     protected disconnectedCallback(): void;
     static get observedAttributes(): string[];
@@ -40,6 +42,9 @@ export declare class TpInclude extends TpBase {
      */
     get src(): string;
     set src(value: string);
+    /** Loads immediately instead of waiting for visibility. @attr eager */
+    get eager(): boolean;
+    set eager(value: boolean);
     /** Whether the response is interpreted as HTML or displayed as raw text. */
     get mode(): TpIncludeMode;
     set mode(value: TpIncludeMode);
@@ -92,8 +97,7 @@ export declare class TpInclude extends TpBase {
      * @summary Reloads the included content.
      */
     reload(): Promise<void>;
-    private ensureStyles;
-    private loadContent;
+    protected render(): Promise<void>;
     private injectHtml;
     private injectRaw;
     private processStyles;

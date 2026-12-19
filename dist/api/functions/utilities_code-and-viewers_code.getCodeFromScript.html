@@ -1,0 +1,27 @@
+<script>location.replace("../index.html#/functions/utilities_code-and-viewers_code.getCodeFromScript.html" + location.hash)</script><article class="tp-api-page"><tp-toc position="end" expand-all></tp-toc><div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="#/modules/utilities_code-and-viewers_code.html">utilities/code-and-viewers/code</a></li>
+<li><a href="#/functions/utilities_code-and-viewers_code.getCodeFromScript.html" aria-current="page">getCodeFromScript</a></li></ul>
+<h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Function"><use href="assets/icons.svg#icon-64"></use></svg>getCodeFromScript</h1></div><tp-accordion data-document-sections open-indexes="0"><dl><dt><h2 id="overview">Overview</h2></dt><dd><section class="tsd-panel">
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getcodefromscript"><span class="tsd-kind-call-signature">getCodeFromScript</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">language</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">root</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">host</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="#/types/utilities_code-and-viewers_code.TpResolvedCode.html" class="tsd-signature-type tsd-kind-type-alias">TpResolvedCode</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/functions/utilities_code-and-viewers_code.getCodeFromScript.html#getcodefromscript" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Searches for a <code>&lt;script type="tp/&lt;language&gt;"&gt;</code> in a container and returns
+its dedented content, logical name, and resolved language.</p>
+<p>Rules:</p>
+<ul>
+<li>if <code>language</code> is provided, searches for <code>script[type="tp/&lt;language&gt;"]</code></li>
+<li>otherwise searches for the first <code>script[type^="tp/"]</code></li>
+<li>if the script has a <code>filename</code>, the language may be inferred from that name</li>
+<li>if no language is known, returns <code>plaintext</code></li>
+</ul>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">language</span> <tp-badge variant="brand" outlined="">optional</tp-badge>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>Desired or expected language.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">root</span>: <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol"> = document</span></span>
+<div class="tsd-comment tsd-typography"><p>Search root element. Defaults to <code>document</code>.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">host</span>: <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = ...</span></span></li></ul></dd><dt>Returns</dt><dd><a href="#/types/utilities_code-and-viewers_code.TpResolvedCode.html" class="tsd-signature-type tsd-kind-type-alias">TpResolvedCode</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Resolved script data, or <code>null</code> if no matching script is found.</p></dd></dl><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/utilities/code.ts#L330">tp-components/src/utilities/code.ts:330</a></li></ul></aside></div></li></ul></section></dd></dl></tp-accordion></article>

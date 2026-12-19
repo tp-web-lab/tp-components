@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="save-image" library="components" size="1.25em"></tp-icon> Save image
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-save-image>` element saves an anchored image in several formats.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-box>
@@ -22,12 +14,6 @@ The custom `<tp-save-image>` element saves an anchored image in several formats.
 </tp-box>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -36,13 +22,112 @@ The custom `<tp-save-image>` element saves an anchored image in several formats.
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-save-image></tp-save-image>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/icon/icon.js";
+  import "/components/save-image/save-image.js";
+
+  const icon = document.createElement("tp-icon");
+  icon.setAttribute("id", "heart");
+  icon.setAttribute("name", "heart");
+  const component = document.createElement("tp-save-image");
+  component.setAttribute("anchor", "#heart");
+  component.setAttribute("filename", "heart");
+  document.body.append(icon, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose the image or component to export, set `anchor` to its CSS selector.
+- To disable the trigger, add the boolean `disabled` attribute.
+- To suggest a download filename, set `filename` to the base name without a file extension.
+- To choose the icon to display, set `name` to its registered name.
+- To change the control size, set `size` to a size preset such as `s` or `l`.
+- To choose the color treatment, set `variant` to a supported variant such as `brand`.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To save the image in the focused format, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+
 ### Authoring
 
 `anchor` can reference an SVG, canvas, image, an element containing one of these images, or a component exposing an `exportSvg(): string` method. Use `name`, `variant`, `size`, and `disabled` to configure the internal icon button.
 
 The component emits `tp-save-image-save` after preparing a download and `tp-save-image-error` when conversion fails.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-save-image`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -63,7 +148,7 @@ import
   import "/path/to/components/save-image/save-image.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/save-image/save-image.js";
   ```
@@ -72,30 +157,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Use the save control to export the heart icon in one of the offered image formats.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/save-image/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

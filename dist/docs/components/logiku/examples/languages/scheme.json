@@ -1,0 +1,16 @@
+{
+  "name": "tp-logiku — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-logiku>\n  <dl>\n    <dt>Zones</dt>\n    <dd>\n      <dl>\n        <dt>Study</dt>\n        <dd>a1a2c2c1</dd>\n        <dt>Gallery</dt>\n        <dd>a3c3</dd>\n      </dl>\n    </dd>\n    <dt>Permitted</dt>\n    <dd>\n      <dl>\n        <dt>Armchair</dt>\n        <dd>a1</dd>\n        <dt>Rug</dt>\n        <dd>b2</dd>\n      </dl>\n    </dd>\n    <dt>Blocked</dt>\n    <dd>\n      <dl>\n        <dt>Plant</dt>\n        <dd>a2</dd>\n        <dt>Table</dt>\n        <dd>b3</dd>\n      </dl>\n    </dd>\n    <dt>Clues</dt>\n    <dd>\n      <dl>\n        <dt>A</dt>\n        <dd>I was sitting in the armchair.</dd>\n        <dt>B</dt>\n        <dd>I was in the gallery.</dd>\n      </dl>\n    </dd>\n    <dt>Openings</dt>\n    <dd>\n      <dl>\n        <dt>Door</dt>\n        <dd>b2:E</dd>\n        <dt>Window</dt>\n        <dd>a1:N</dd>\n      </dl>\n    </dd>\n    <dt>Solution</dt>\n    <dd>\n      <ul>\n        <li>a1</li>\n        <li>c3</li>\n        <li>b2</li>\n      </ul>\n    </dd>\n  </dl>\n</tp-logiku>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

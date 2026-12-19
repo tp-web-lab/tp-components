@@ -1,7 +1,7 @@
 {
   "tagname": "tp-typewriting",
   "classname": "TpTypewriting",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Progressively reveals text one letter or one word at a time.",
   "examples": [
     {
@@ -74,13 +74,34 @@
       "description": "Returns the exact readable text, including separators between block elements."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "revealSpeech(controller: HTMLElement, charIndex: number): void",
       "inherited": false,
       "description": "Reveals through the word at a Web Speech UTF-16 character offset."
     }
   ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -88,10 +109,11 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-typewriting></tp-typewriting>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-typewriting>`** element.\n\n  ```html\n  <tp-typewriting speed=\"20\">\n    <p>Welcome to <strong>tp-components</strong>. Make your words appear progressively.</p>\n  </tp-typewriting>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/typewriting/typewriting.js\";\n\n  const component = document.createElement(\"tp-typewriting\");\n  component.setAttribute(\"speed\", \"20\");\n  const p = document.createElement(\"p\");\n  p.append(\"Welcome to \");\n  const strong = document.createElement(\"strong\");\n  strong.textContent = \"tp-components\";\n  p.append(strong);\n  p.append(\". Make your words appear progressively.\");\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Typewriting",
     "introduction": "The custom `<tp-typewriting>` element progressively reveals text one letter or one word at a time.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Animated text | Watch the text appear progressively. Space is reserved for the complete content to avoid layout shifts. |\n| Click the component | Reveal all text immediately and stop repetition. Embedded links and controls retain their own actions. |\n| Linked speech controls | Speak starts the spoken reveal; Pause and Resume freeze and continue it. Stop shows all text. Clicking the text shows it without interrupting the audio. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Focus the animated component or a control inside it to reveal all text and stop repetition. No extra focus stop remains after completion. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Animated text | Watch the text appear progressively. Space is reserved for the complete content to avoid layout shifts. |\n| Hover / Move the pointer away | Pause the timed reveal at the current letter or word / Resume from the same position with the remaining delay. |\n| Click the component | Reveal all text immediately and stop repetition. Embedded links and controls retain their own actions. |\n| Linked speech controls | Speak starts the spoken reveal; Pause and Resume freeze and continue it. Stop shows all text. Clicking the text shows it without interrupting the audio. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Focus the animated component or a control inside it to reveal all text and stop repetition. No extra focus stop remains after completion. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": [
       {
         "key": "Tab",

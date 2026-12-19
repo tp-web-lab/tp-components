@@ -1,0 +1,2 @@
+var e=new WeakSet;function t(t,n){return e.add(t),r=>{r.key!==`Enter`||!r.shiftKey||r.ctrlKey||r.metaKey||r.altKey||r.isComposing||r.defaultPrevented||r.composedPath().find(t=>t instanceof HTMLElement&&e.has(t))===t&&(r.preventDefault(),r.stopPropagation(),r.repeat||n(r))}}export{t as createViewerRunShortcut};
+//# sourceMappingURL=viewer-run-shortcut.js.map

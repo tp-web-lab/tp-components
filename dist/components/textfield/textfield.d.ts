@@ -4,7 +4,7 @@
  */
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export type TpTextfieldType = "text" | "email" | "password" | "search" | "tel" | "url";
 export type TpTextfieldLabelPosition = "top" | "bottom" | "start" | "end";
 /**
@@ -12,6 +12,9 @@ export type TpTextfieldLabelPosition = "top" | "bottom" | "start" | "end";
  *
  * @summary Provides a single-line and automatically growing multiline text field.
  * @tagname tp-textfield
+ * @cssprop [--tp-textfield-prefix-icon-size=1.25em] Size of the field prefix icon.
+ * @cssprop [--tp-textfield-type-icon-size=1.25em] Size of the field type marker.
+ * @cssprop --tp-toolbar-section-gap Spacing between controls in the toolbar section.
  * @attr {string} aria-label = "" - Accessible name forwarded to the editing control; use it when the field has no visible label.
  * @attr {string} type = "text" - Input type (`text`, `email`, `password`, `search`, `tel`, or `url`).
  * @attr {boolean} multiline = false - Uses an automatically growing textarea instead of an input.
@@ -26,14 +29,13 @@ export type TpTextfieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @attr {boolean} required = false - Marks the field as required.
  * @attr {boolean} readonly = false - Prevents value editing.
  * @attr {boolean} disabled = false - Disables the field and its clear button.
+ * @attr {boolean} copy-code = false - Shows a button to copy the current value.
  * @attr {boolean} clearable = false - Shows the clear button; it is disabled when empty, readonly or disabled.
  * @attr {string} icon = "" - Prefix icon name.
  * @attr {string} icon-library = "tp" - Prefix icon library.
  * @event input Emitted when the value changes while editing.
  * @event change Emitted when the edited value is committed.
- * @event tp-clear Emitted after the embedded button clears the value.
- * @example
- * <tp-textfield label="Single line" placeholder="Type some text..." clearable=""></tp-textfield>
+ * @event tp-textfield-clear Emitted after the embedded button clears the value.
  *  @cssprop [--tp-textfield-background=var(--tp-paper-color)] Background of the input control, excluding its label.
  * @cssprop [--tp-textfield-border-color=var(--tp-neutral-stroke-soft)] Border color of the input control when it is not focused.
  * @cssprop [--tp-textfield-focus-color=var(--tp-brand-text-colorful)] Border color and translucent outline tint while focus is inside the control.
@@ -45,15 +47,20 @@ export type TpTextfieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @cssprop [--tp-textfield-radius=var(--tp-border-radius-sm)] Corner radius of the input control.
  * @cssprop [--tp-textfield-required-color=var(--tp-danger-text-colorful)] Color of the asterisk marking a required field.
  * @cssprop [--tp-textfield-value-font-weight=400] Font weight of the displayed input value.
+ * @example
+ * <tp-textfield label="Single line" placeholder="Type some text..." clearable=""></tp-textfield>
  */
-export declare class TpTextfield extends TpBase {
-    private static readonly textfieldStyleId;
+export declare class TpTextfield extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private field;
     private sizeObserver;
     private lastWidth;
     private resizeFrame;
     private prefixIcon;
     private clearButton;
+    /** Whether copy buttons are shown. */
+    get copyCode(): boolean;
+    set copyCode(value: boolean);
     static get observedAttributes(): string[];
     /** Optional regular expression used by an open question to grade the whole answer. */
     get regexp(): string;
@@ -112,9 +119,9 @@ export declare class TpTextfield extends TpBase {
     focus(options?: FocusOptions): void;
     /** Selects the complete field value. */
     select(): void;
-    /** Clears the field and emits `input`, `change`, and `tp-clear`. */
+    /** Clears the field and emits `input`, `change`, and `tp-textfield-clear`. */
     clear(): void;
-    private render;
+    protected render(): void;
     private sync;
     private readonly handleInput;
     private readonly handleChange;

@@ -1,0 +1,2 @@
+function e(e,t,n){for(let[r,i]of[[`scrollLeft`,t],[`scrollTop`,n]]){if(e[r]===i)continue;e[r]=i;let t=i-e[r];t!==0&&Math.abs(t)<=2&&(e[r]=i+t)}}export{e as restoreElementScroll};
+//# sourceMappingURL=restore-element-scroll.js.map

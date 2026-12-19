@@ -1,0 +1,2 @@
+function e(e=navigator.userAgent){for(let[t,n]of[[`Edge`,/(?:Edg|EdgA|EdgiOS)\/([\d.]+)/],[`Opera`,/(?:OPR|OPiOS)\/([\d.]+)/],[`Firefox`,/(?:Firefox|FxiOS)\/([\d.]+)/],[`Chrome`,/(?:HeadlessChrome|Chrome|CriOS)\/([\d.]+)/],[`Safari`,/Version\/([\d.]+).*Safari\//]]){let r=n.exec(e)?.[1];if(r)return`JavaScript · Browser: ${t} ${r}`}return`JavaScript · Browser version unavailable`}export{e as javascriptEngineDescription};
+//# sourceMappingURL=javascript-engine-info.js.map

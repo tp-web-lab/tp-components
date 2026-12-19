@@ -1,0 +1,2 @@
+import{t as e}from"../../chunks/typescript2.js";import{TpTypescriptPlayground as t}from"../typescript-playground/typescript-playground.js";import{TpInterpreterQuestion as n}from"../interpreter-question/interpreter-question.js";var r=class extends n{language=`typescript`;createInterpreter(){return new e}createTestRunner(){return new t}};customElements.get(`tp-typescript-interpreter-question`)||customElements.define(`tp-typescript-interpreter-question`,r);export{r as TpTypescriptInterpreterQuestion};
+//# sourceMappingURL=typescript-interpreter-question.js.map

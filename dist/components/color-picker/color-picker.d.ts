@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-color-picker>` element browses and selects colors from the available palettes.
  *
@@ -17,21 +17,15 @@ import { TpBase } from "../base/base.js";
  * @tagname tp-color-picker
  *
  *
- * @example
- * <tp-color-picker></tp-color-picker>
  *  @event tp-color-picker-select Emitted when a color token is selected. The detail contains the selection metadata and requested clipboard text; this event does not confirm clipboard success.
  * @eventdetail tp-color-picker-select { token: string; value: string }
  * @event tp-color-picker-copy-error Emitted when copying the selected color token fails. The detail contains the requested clipboard text, selection metadata and the caught error.
  * @eventdetail tp-color-picker-copy-error { token: string; value: string; error: unknown }
+ * @example
+ * <tp-color-picker></tp-color-picker>
  */
-export declare class TpColorPicker extends TpBase {
-    /**
-     * Global stylesheet identifier for the component.
-     *
-     * @summary Identifier of the color-picker stylesheet.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpColorPicker extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Connects and renders the component.
      *
@@ -44,7 +38,7 @@ export declare class TpColorPicker extends TpBase {
      * @summary Builds the viewer UI from token definitions.
      * @internal
      */
-    private render;
+    protected render(): void;
     /**
      * Creates top navigation controls used to jump between sections.
      *
@@ -63,6 +57,8 @@ export declare class TpColorPicker extends TpBase {
      * @internal
      */
     private createJumpSelect;
+    /** Scrolls to a palette section or token card by its element identifier. */
+    scrollToSection(targetId: string): void;
     /**
      * Handles a jump select change by scrolling to the selected target.
      *
@@ -133,6 +129,8 @@ export declare class TpColorPicker extends TpBase {
      * @internal
      */
     private createClassSwatch;
+    /** Copies a CSS token reference and emits the same selection event as a swatch click. */
+    copyToken(tokenName: string): Promise<void>;
     private addCopyInteraction;
     /**
      * Computes and applies best text contrast for each `.tp-COLOR` scale chip.

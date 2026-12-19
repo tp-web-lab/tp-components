@@ -16,6 +16,10 @@
  * @summary CodeMirror-based code editor component.
  */
 /**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
+ */
+/**
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
@@ -27,9 +31,15 @@
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
+/**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+import "../toolbar/toolbar.js";
+import "../dropdown/dropdown.js";
 import { type TpSlopeProfiles } from "./profiles.js";
 export type { TpSlopeProfile, TpSlopeProfiles } from "./profiles.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../numberfield/numberfield.js";
 import "../radio-list/radio-list.js";
 import "../button/button.js";
@@ -48,13 +58,15 @@ import "../graph-geometry/geometry-actions.js";
  * @keyboard ArrowLeft / ArrowRight Move the focused point with slope-dependent effort.
  * @keyboard Escape End the current drag.
  * @keyboard F1 Toggle the toolbar while editing profile JSON.
- * @example
- * <tp-slope-simulator></tp-slope-simulator>
  *  @accessibility Represents each movable point as a labelled horizontal slider with current value and descriptive value text; Left and Right arrows provide a keyboard alternative to dragging.
  * @accessibility Hides decorative route SVGs, labels the profile editor and controls, exposes the grid toggle state with aria-pressed and reports source failures in an alert region.
  * @accessibilityresponsibility Provide clear profile labels and units, and a textual explanation of the route and effort relationship so the lesson does not depend only on the visual curve.
+ * @example
+ * <tp-slope-simulator></tp-slope-simulator>
  */
-export declare class TpSlopeSimulator extends TpBase {
+export declare class TpSlopeSimulator extends TpRenderable {
+    protected render(): void;
+    protected static readonly componentStyle: TpComponentStyle;
     private ui?;
     private source;
     private available;
@@ -106,12 +118,34 @@ export declare class TpSlopeSimulator extends TpBase {
     /** Grid coordinates use the original kilometres and absolute elevations. */
     private renderGrid;
     private stopSpeed;
-    private travel;
+    /** Moves a route point by signed effort, accounting for the local slope. */
+    movePoint(track: number, effort: number): void;
     private key;
     private down;
     private move;
     private end;
-    private finish;
+    /** Ends point movement and releases any captured pointer. */
+    endMovement(): void;
+    /** Selects a cycling stage by zero-based index and restarts its point. */
+    selectProfile(index: number): void;
+    /** Shows or hides distance and elevation grid lines. */
+    toggleGrid(): void;
+    /** Restores the original profile in the editor. */
+    resetSource(): void;
+    /** Applies the profile currently edited. */
+    applySource(): void;
+    /** Shows or hides the profile editor toolbar. */
+    toggleEditorToolbar(): void;
+    /** Opens or closes the profile file menu. */
+    openFiles(): void;
+    /** Restarts the selected cyclist from its initial position. */
+    restart(track: 0 | 1): void;
+    /** Opens a file chooser and loads the selected source. Requires a user gesture in browsers that restrict file dialogs. */
+    loadFile(): Promise<void>;
+    /** Saves the current source to its file, asking for a destination when needed. */
+    save(): Promise<void>;
+    /** Asks for a destination and saves the current source. Requires a user gesture in browsers that restrict file dialogs. */
+    saveAs(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

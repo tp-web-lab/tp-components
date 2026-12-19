@@ -15,7 +15,7 @@
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
 import "../radio-list/radio-list.js";
 /**
@@ -39,21 +39,15 @@ export type TpIconPickerCopyFormat = "name" | "svg" | "tp-icon" | "tp-icon-butto
  * @attr {boolean} compact = false - Shows only the title, filters, and a compact 2em icon grid.
  *
  *
- * @example
- * <tp-icon-picker></tp-icon-picker>
  *  @event tp-icon-picker-select Emitted when a icon is selected. The detail contains the selection metadata and requested clipboard text; this event does not confirm clipboard success.
  * @eventdetail tp-icon-picker-select { name: string; library: string; sourcePath: string; format: TpIconPickerCopyFormat; value: string }
  * @event tp-icon-picker-copy-error Emitted when copying the selected icon fails. The detail contains the requested clipboard text, selection metadata and the caught error.
  * @eventdetail tp-icon-picker-copy-error { name: string; library: string; format: TpIconPickerCopyFormat; value: string; error: unknown }
+ * @example
+ * <tp-icon-picker></tp-icon-picker>
  */
-export declare class TpIconPicker extends TpBase {
-    /**
-     * Identifier used for the injected component stylesheet.
-     *
-     * @summary Global style identifier for the picker component.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpIconPicker extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextSearchInputId;
     /**
      * All known icon entries rendered by the picker.
@@ -268,6 +262,10 @@ export declare class TpIconPicker extends TpBase {
      * @internal
      */
     private getIconOptions;
+    /** Initializes the presentation controls from an inline icon or insertion defaults. */
+    setIconOptionsFrom(icon: Element | null, defaultSize?: string): void;
+    /** Applies the current presentation settings without changing the icon identity. */
+    applyIconOptionsTo(icon: Element): void;
     /**
      * Applies configured presentation options only to the selected `<tp-icon>`.
      *
@@ -304,7 +302,7 @@ export declare class TpIconPicker extends TpBase {
      * @summary Renders the icon picker UI from current state.
      * @internal
      */
-    private render;
+    protected render(): void;
     /**
      * Renders library options in the select control.
      *
@@ -343,6 +341,8 @@ export declare class TpIconPicker extends TpBase {
      * @internal
      */
     private copyToClipboard;
+    /** Selects an icon, copies it using the current copy format, and emits tp-icon-picker-select. Clipboard access may require a user gesture. */
+    selectIcon(name: string, library?: string): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

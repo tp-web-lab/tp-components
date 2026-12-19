@@ -1,0 +1,16 @@
+{
+  "name": "tp-fill-blank-question — Basic usage",
+  "entry": "/main.ml",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ml",
+      "language": "ocaml",
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-fill-blank-question case-sensitive=\"\">\n  <dl>\n    <dt>Answers</dt><dd><ol><li>Paris</li><li>Rome</li></ol></dd>\n    <dt>Title</dt><dd>Geography</dd>\n    <dt>Prompt</dt><dd>Complete both sentences.</dd>\n    <dt>Form</dt>\n    <dd>\n      <p>The capital of France is <tp-blank name=\"france-capital\" placeholder=\"Capital\" aria-label=\"Capital of France\" clearable=\"\"></tp-blank>.</p>\n      <p>The capital of Italy is <tp-blank name=\"italy-capital\" placeholder=\"Capital\" aria-label=\"Capital of Italy\" clearable=\"\"></tp-blank>.</p>\n    </dd>\n    <dt>Feedback</dt>\n    <dd>\n      <p>Check the spelling of each capital.</p>\n      <ul>\n        <li>The capital of France is home to the Eiffel Tower.</li>\n        <li>The capital of Italy is home to the Colosseum.</li>\n      </ul>\n    </dd>\n    <dt>Solution</dt><dd>The capital of France is Paris. The capital of Italy is Rome.</dd>\n  </dl>\n</tp-fill-blank-question>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+    }
+  ]
+}

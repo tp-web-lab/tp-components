@@ -10,7 +10,7 @@
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../radio-list/radio-list.js";
 export type TpEmojiPickerItem = {
     emoji: string;
@@ -47,16 +47,16 @@ export declare function parseEmojiTestData(source: string): TpEmojiPickerItem[];
  * @attr {boolean} compact = false - Shows only the title, filters, and a compact 2em glyph grid.
  *
  *
- * @example
- * <tp-emoji-picker></tp-emoji-picker>
  *  @event tp-emoji-picker-select Emitted when a emoji is selected. The detail contains the selection metadata and requested clipboard text; this event does not confirm clipboard success. value is null when the selected copy format has no representation.
  * @eventdetail tp-emoji-picker-select { emoji: string; name: string; group: string; subgroup: string; version: string; codepoints: string[]; copy: TpEmojiPickerCopyFormat; value: string | null }
  * @event tp-emoji-picker-copy-error Emitted when copying the selected emoji fails. The detail contains the requested clipboard text, selection metadata and the caught error.
  * @eventdetail tp-emoji-picker-copy-error { emoji: string; name: string; group: string; subgroup: string; version: string; codepoints: string[]; copy: TpEmojiPickerCopyFormat; value: string; error: unknown }
+ * @example
+ * <tp-emoji-picker></tp-emoji-picker>
  */
-export declare class TpEmojiPicker extends TpBase {
+export declare class TpEmojiPicker extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static readonly unicodeVersion = "17.0";
-    private static readonly styleId;
     private static nextId;
     private readonly items;
     private searchInput;
@@ -81,8 +81,9 @@ export declare class TpEmojiPicker extends TpBase {
     protected attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void;
     private ensureStructure;
     private getFilteredItems;
-    private render;
-    private selectItem;
+    protected render(): void;
+    /** Selects the supplied item, updates its preview, requests copying in the chosen format and emits the selection event. */
+    selectItem(item: TpEmojiPickerItem): void;
     private getClipboardValue;
 }
 declare global {

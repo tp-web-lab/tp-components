@@ -7,9 +7,15 @@
  * @summary Extensible interactive graph editor.
  */
 /**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+/**
  * @tp-dependency tp-markdown
  * @summary Markdown rendering component.
  */
+import "../icon-button/icon-button.js";
+import type { TpComponentStyle } from "../base/base.js";
 import { type TpGraphDocument, type TpGraphEdge, type TpGraphEdgeDirection, TpGraphEditor, type TpGraphNode, type TpGraphPoint, type TpGraphPort } from "../graph-editor/graph-editor.js";
 import "../markdown/markdown.js";
 export declare const TP_LOGIC_INPUT = "logic-input";
@@ -44,19 +50,18 @@ export type TpLogicGateRepresentation = "iso" | "ansi";
  * @tagname tp-graph-logical-circuit
  * @accessibility Makes logical input and output terminals operable by pointer and keyboard.
  * @keyboard {Enter / Space} Toggles the focused input or output terminal.
+ *  @event tp-graph-logical-circuit-toggle Emitted after an input node is toggled; id identifies the input, value is its new Boolean level, and graph contains the resulting snapshot.
+ * @eventdetail tp-graph-logical-circuit-toggle { id: string; value: boolean; graph: TpGraphDocument }
+ * @event tp-graph-logical-circuit-evaluate Emitted after combinational outputs are recomputed; graph contains the resulting snapshot.
+ * @eventdetail tp-graph-logical-circuit-evaluate { graph: TpGraphDocument }
  * @example
  * <tp-graph-logical-circuit id="logic-example" grid="" grid-size="20" src="/docs/components/graph-logical-circuit/examples/xor.json"></tp-graph-logical-circuit>
- *  @event tp-logic-toggle Emitted after an input node is toggled; id identifies the input, value is its new Boolean level, and graph contains the resulting snapshot.
- * @eventdetail tp-logic-toggle { id: string; value: boolean; graph: TpGraphDocument }
- * @event tp-logic-evaluate Emitted after combinational outputs are recomputed; graph contains the resulting snapshot.
- * @eventdetail tp-logic-evaluate { graph: TpGraphDocument }
  */
 export declare class TpGraphLogicalCircuit extends TpGraphEditor {
-    private static readonly logicStyleId;
+    protected static readonly componentStyle: TpComponentStyle;
     private gateRepresentation;
     private logicalEquationNotation;
     constructor();
-    protected connectedCallback(): void;
     protected isSupportedLogicNode(type: string): boolean;
     protected validateLogicGraph(graph: Readonly<TpGraphDocument>): void;
     /**
@@ -82,7 +87,7 @@ export declare class TpGraphLogicalCircuit extends TpGraphEditor {
      */
     toggle(id: string, propagate?: boolean): boolean;
     /**
-     * @summary Recomputes combinational logic, replaces the displayed graph and emits tp-logic-evaluate.
+     * @summary Recomputes combinational logic, replaces the displayed graph and emits tp-graph-logical-circuit-evaluate.
      */
     evaluate(): void;
     get representation(): TpLogicGateRepresentation;

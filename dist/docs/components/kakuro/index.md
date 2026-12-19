@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="kakuro" library="components" size="1.25em"></tp-icon> Kakuro
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-kakuro>` element displays an interactive Kakuro puzzle.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-kakuro>
@@ -29,12 +21,6 @@ The custom `<tp-kakuro>` element displays an interactive Kakuro puzzle.
 </tp-kakuro>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -45,15 +31,80 @@ The custom `<tp-kakuro>` element displays an interactive Kakuro puzzle.
 
 ### Initial content
 
-::: tp-tabs
-List
-: Provide an ordered or unordered list with one row per item, as in Basic usage.
+:::: tp-tabs
+no content
+: ```html
+  <tp-kakuro></tp-kakuro>
+  ```
 
-Attribute
-: Set `puzzle` to rows separated by newlines. In an HTML attribute, use `&#10;` for each newline. This attribute takes precedence over the initial list.
-:::
+value attribute
+: To supply puzzle rows as an attribute, use `puzzle`. Separate rows with `&#10;` in HTML. This attribute takes precedence over an ordered or unordered child list with one row per item.
 
-### Puzzle notation
+internal HTML
+: Place the ordered list directly inside the **`<tp-kakuro>`** element.
+
+  ```html
+  <tp-kakuro>
+    <ol>
+      <li><code># 23/0 30/0 # # 27/0 12/0 16/0</code></li>
+      <li><code>0/16 . . # 17/24 . . .</code></li>
+      <li><code>0/17 . . 15/29 . . . .</code></li>
+      <li><code>0/35 . . . . . 12/0 #</code></li>
+      <li><code># 0/7 . . 7/8 . . 7/0</code></li>
+      <li><code># 11/0 10/16 . . . . .</code></li>
+      <li><code>0/21 . . . . 0/5 . .</code></li>
+      <li><code>0/6 . . . # 0/3 . .</code></li>
+    </ol>
+  </tp-kakuro>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/kakuro/kakuro.js";
+
+  const puzzle = document.createElement("tp-kakuro");
+  const rows = [
+    "# 23/0 30/0 # # 27/0 12/0 16/0",
+    "0/16 . . # 17/24 . . .",
+    "0/17 . . 15/29 . . . .",
+    "0/35 . . . . . 12/0 #",
+    "# 0/7 . . 7/8 . . 7/0",
+    "# 11/0 10/16 . . . . .",
+    "0/21 . . . . 0/5 . .",
+    "0/6 . . . # 0/3 . .",
+  ];
+  puzzle.puzzle = rows.join("\n");
+  document.body.append(puzzle);
+  ```
+::::
+
+### Initial configuration
+
+- To supply the Kakuro puzzle, set `puzzle` to newline-separated rows of clues and cells.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To move to the next white cell in the indicated direction, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> in the grid.
+- To enter a digit or toggle its pencil note, press <kbd>1–9</kbd> on an editable cell.
+- To clear the selected cell and its notes, press <kbd>Backspace</kbd>/<kbd>Delete</kbd>/<kbd>0</kbd>.
+- To undo a move, press <kbd>Mod</kbd>+<kbd>Z</kbd> on a cell.
+- To redo a move, press <kbd>Mod</kbd>+<kbd>Y</kbd>/<kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> on a cell.
+
+### Authoring
+
+#### Puzzle notation
 
 Separate cells with whitespace and rows with newlines. All rows must have the same width. Grids can range from 3 × 3 to 30 × 30 cells, including clue cells.
 
@@ -68,7 +119,7 @@ For example, `23/0` gives a downward sum of 23, `0/16` gives an across sum of 16
 
 Each white cell must belong to an across run and a down run. Each run contains 2 to 9 digits, from 1 to 9 without repetition, summing to its clue. Invalid shapes, missing clues, impossible sums and contradictory fixed digits display an error.
 
-### Rules and assistance
+#### Rules and assistance
 
 Fill every white cell so both crossing sums are correct. Notes are pencil marks and do not count as entered digits. Check highlights all cells in a run whose entered digits cannot be completed to the required sum without repetition; it does not compare the grid against a hidden answer.
 
@@ -76,17 +127,62 @@ Reveal cell fills the selected editable cell, or the first empty cell when none 
 
 Undo and Redo include notes, reveal actions and Reset. Reset restores the original fixed digits and removes all notes. Changing `puzzle` starts a new game and clears its history. Removing that attribute restores the initial list, if one was supplied.
 
-### JavaScript and events
+#### Example source
+
+The introductory puzzle is transcribed from the grid illustrated in [Wikipedia's Kakuro article](https://fr.wikipedia.org/wiki/Kakuro). The [original diagram](https://commons.wikimedia.org/wiki/File:Kakuro_black_box.svg) and [solution](https://commons.wikimedia.org/wiki/File:Kakuro_black_box_solution.svg) are by Octahedron80, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This interactive transcription preserves the clues and changes the presentation. The transcribed example data is distributed under the same license.
+
+### Programming
+
+#### JavaScript and events
 
 Assign `element.puzzle` to replace the puzzle. Listen for `tp-kakuro-change` after edits and history actions, and `tp-kakuro-complete` when a move completes the grid. Their `detail` contains `values` (a row-by-row array, with zero for empty and blocked cells) and `complete`. Events bubble; editing the event data does not change the game.
 
 Set `--tp-kakuro-cell-size` to adjust the maximum square width (3rem by default). The grid shrinks to fit its container and the controls wrap. Colors follow the inherited TP brand and theme.
 
-### Example source
+#### From a programming language
 
-The introductory puzzle is transcribed from the grid illustrated in [Wikipedia's Kakuro article](https://fr.wikipedia.org/wiki/Kakuro). The [original diagram](https://commons.wikimedia.org/wiki/File:Kakuro_black_box.svg) and [solution](https://commons.wikimedia.org/wiki/File:Kakuro_black_box_solution.svg) are by Octahedron80, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This interactive transcription preserves the clues and changes the presentation. The transcribed example data is distributed under the same license.
+Each program displays the **Basic usage** example for `tp-kakuro`. Select **Code** to see or edit the program.
 
-### Importing
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -107,7 +203,7 @@ import
   import "/path/to/components/kakuro/kakuro.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/kakuro/kakuro.js";
   ```
@@ -116,30 +212,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Complete the Wikipedia cross-sum grid with digits from 1 to 9, without repeating a digit within a run. Try Game/Note mode, Check and the reveal actions.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/kakuro/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -193,6 +267,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
@@ -205,6 +283,12 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+#### See also
+
+- [`<tp-crossword>`](#/components/crossword/index.md) : A word-based across and down puzzle.
+- [`<tp-sudoku>`](#/components/sudoku/index.md) : Another numeric grid puzzle with pencil marks.
 
 ### External
 
@@ -212,9 +296,4 @@ All tp-components and external tools used by this component are loaded automatic
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-crossword>`](#/components/crossword/index.md) : A word-based across and down puzzle.
-- [`<tp-sudoku>`](#/components/sudoku/index.md) : Another numeric grid puzzle with pencil marks.
 <!-- tp-docgen:dependencies:end -->

@@ -6,7 +6,8 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import { type TpVariantType } from "../base/base.types.js";
 /**
  * The custom `<tp-card>` element displays a structured card.
  *
@@ -16,6 +17,8 @@ import { TpBase } from "../base/base.js";
  * @summary Displays a structured card.
  * @tagname tp-card
  *
+ * @attr {TpVariantType} variant = "brand" - Color variant for the header and footer backgrounds.
+ * @cssprop --tp-card-section-background Header and footer background selected by the variant.
  * @cssprop --tp-card-background Card background.
  * @cssprop --tp-card-border-color Card border color.
  * @cssprop --tp-card-border-radius Card border radius.
@@ -31,10 +34,13 @@ import { TpBase } from "../base/base.js";
  *         </dl>
  *       </tp-card>
  */
-export declare class TpCard extends TpBase {
-    private static readonly styleId;
+export declare class TpCard extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    /** Color variant for the header and footer backgrounds. */
+    get variant(): TpVariantType;
+    set variant(value: TpVariantType);
     protected connectedCallback(): void;
-    private renderFromDefinitionList;
+    protected render(): void;
     private findOnlyMedia;
     private renderError;
 }

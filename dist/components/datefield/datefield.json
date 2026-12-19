@@ -1,7 +1,7 @@
 {
   "tagname": "tp-datefield",
   "classname": "TpDatefield",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Collects a date within optional limits.",
   "examples": [
     {
@@ -22,6 +22,15 @@
     {
       "name": "clearable",
       "description": "Shows an embedded clear button while the field has a value.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "copy-code",
+      "description": "Shows a button to copy the current value.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -132,12 +141,27 @@
     {
       "name": "clear(): void",
       "inherited": false,
-      "description": "Clears the selected date and emits `input`, `change`, and `tp-clear`."
+      "description": "Clears the selected date and emits `input`, `change`, and `tp-datefield-clear`."
     },
     {
       "name": "focus(options?: FocusOptions): void",
       "inherited": false,
       "description": "Focuses the native date input."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": false,
+      "description": "Return the current value for clipboard actions."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "showPicker(): void",
@@ -159,13 +183,23 @@
       "detail": "void"
     },
     {
-      "name": "tp-clear",
+      "name": "tp-datefield-clear",
       "emitted": true,
       "description": "Emitted after the embedded button clears the value.",
       "detail": "void"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-datefield-background",
       "default": "var(--tp-paper-color)",
@@ -228,15 +262,20 @@
       "summary": "Shared base class for tp-* components."
     },
     {
+      "name": "tp-copy-code",
+      "summary": "Copy-to-clipboard button component."
+    },
+    {
       "name": "tp-icon-button",
       "summary": "Accessible icon button component."
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-datefield></tp-datefield>\n  ```\n\nvalue attribute\n: ```html\n  <tp-datefield value=\"2026-09-03\"></tp-datefield>\n  ```\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/datefield/datefield.js\";\n\n  const component = document.createElement(\"tp-datefield\");\n  component.setAttribute(\"label\", \"Date\");\n  component.setAttribute(\"value\", \"2026-09-03\");\n  component.setAttribute(\"clearable\", \"\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Date field",
     "introduction": "The custom `<tp-datefield>` element collects a date within optional limits.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Type a date or use the browser's date picker. |\n| Using the component | The display follows your locale. |\n| Using the component | Use the clear control when available to remove the selected date. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Typing | <kbd>Enter</kbd> or edit the value using the field controls; read-only and disabled fields cannot be edited. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Clear | Activate the clear button when available. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Type a date or use the browser's date picker. |\n| Using the component | The display follows your locale. |\n| Using the component | Use the clear control when available to remove the selected date. |\n| :tp-icon:{name=\"copy\" size=\"2em\"} Copy code (when enabled) | Copy the current value to the clipboard. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Typing | <kbd>Enter</kbd> or edit the value using the field controls; read-only and disabled fields cannot be edited. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Clear | Activate the clear button when available. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

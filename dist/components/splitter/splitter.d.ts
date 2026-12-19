@@ -6,11 +6,13 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * @summary API documentation summary.
  */
 type TpSplitterAxis = "horizontal" | "vertical";
+/** Reads a parent's initial split percentage before the divider becomes interactive. */
+export declare function initialSplitterPosition(host: HTMLElement, property: string, fallback: string): string;
 /**
  * The custom `<tp-splitter>` element divides content into two resizable panels.
  *
@@ -26,6 +28,9 @@ type TpSplitterAxis = "horizontal" | "vertical";
  * @accessibilityresponsibility Give the surrounding content headings or labels that identify both panels.
  * @keyboard {Arrow keys} Moves the divider by 1%, or by 10% while Shift is held.
  * @keyboard {Home / End} Moves the divider to its minimum or maximum position.
+ *  @cssprop [--tp-splitter-divider-color=var(--tp-brand-fill-mid, #2563eb)] Color of the divider grip and tint of its draggable track.
+ * @cssprop [--tp-splitter-divider-size=0.75rem] Thickness of the draggable divider track along the split axis.
+ * @cssprop [--tp-splitter-position=50%] Size of the first panel along the split axis, usually a percentage; synchronized with position and pointer or keyboard interaction.
  * @example
  * <tp-splitter position="40%">
  *   <dl>
@@ -33,16 +38,9 @@ type TpSplitterAxis = "horizontal" | "vertical";
  *     <dt>end</dt><dd><tp-box>This panel uses the remaining space.</tp-box></dd>
  *   </dl>
  * </tp-splitter>
- *  @cssprop [--tp-splitter-divider-color=var(--tp-brand-fill-mid, #2563eb)] Color of the divider grip and tint of its draggable track.
- * @cssprop [--tp-splitter-divider-size=0.75rem] Thickness of the draggable divider track along the split axis.
- * @cssprop [--tp-splitter-position=50%] Size of the first panel along the split axis, usually a percentage; synchronized with position and pointer or keyboard interaction.
  */
-export declare class TpSplitter extends TpBase {
-    /**
-     * @summary Component global style ID.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpSplitter extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary API documentation summary.
      * @internal
@@ -135,11 +133,6 @@ export declare class TpSplitter extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private ensureStyles;
-    /**
-     * @summary API documentation summary.
-     * @internal
-     */
     private ensureInstanceId;
     /**
      * @summary API documentation summary.
@@ -160,7 +153,7 @@ export declare class TpSplitter extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private update;
+    protected render(): void;
     /**
      * @summary Normalizes `axis` to a valid value and reflects default when omitted.
      * @returns True when normalization changed the attribute.
@@ -173,6 +166,8 @@ export declare class TpSplitter extends TpBase {
      * @internal
      */
     private updatePositionFromPointer;
+    /** Positions the divider at a percentage within its interactive limits. */
+    setPosition(percentage: number): void;
     /**
      * @summary Updates the divider position from a keyboard command.
      * @param event Keyboard event emitted by the divider.

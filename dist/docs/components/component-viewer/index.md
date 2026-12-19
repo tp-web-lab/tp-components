@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="component-viewer" library="components" size="1.25em"></tp-icon> Component viewer
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-component-viewer tag="tp-button"></tp-component-viewer>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -35,10 +21,22 @@ The custom `<tp-component-viewer>` element documents a component and lets reader
 ### Initial content
 
 ::: tp-tabs
-`tag` attribute
+no content
 : ```html
+  <tp-component-viewer></tp-component-viewer>
+  ```
+
+  Set `tag` to select a component to inspect.
+
+  ```html
   <tp-component-viewer tag="tp-button"></tp-component-viewer>
   ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: To supply an HTML example, use the internal script or external file shown in the following tabs.
 
 internal script
 : ```html
@@ -49,25 +47,59 @@ internal script
   </tp-component-viewer>
   ```
 
+  The component also accepts `tp/component-viewer` and `tp/tp-component-viewer`.
+
 external file
 : ```html
   <tp-component-viewer src="/docs/components/component-viewer/examples/button.html"></tp-component-viewer>
   ```
+
+Javascript API
+: ```js
+  import "/components/component-viewer/component-viewer.js";
+
+  const component = document.createElement("tp-component-viewer");
+  component.setAttribute("tag", "tp-button");
+  document.body.append(component);
+  ```
 :::
 
-### Documentation and preview
+### Initial configuration
 
-Choose Doc, Demo or API; switching panels preserves the demo configuration. Doc groups User interactions, Attributes, Methods, Events and CSS Properties. Events lists only custom events emitted by the component itself. API loads the generated TypeDoc page on first selection.
+- To load a different component API manifest, set `api-src` to its URL.
+- To load an HTML example, set `src` to its URL.
+- To choose the component to inspect, set `tag` to its custom element name.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To show just the demo controls and preview, add `editor`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
+### Authoring
+
+Use [Component doc](../component-doc/index.md), [Component editor](../component-editor/index.md) or [Component API](../component-api/index.md) to embed one panel independently.
+
+#### External source (`src`)
+
+`src` is the URL of the HTML example used by the Demo panel. It is resolved relative to the author document. Use `tag` to identify the component; `api-src` separately selects an API manifest when needed. The default is an empty string.
+
+#### Documentation and preview
+
+Choose Doc, Demo or API; switching panels preserves the demo configuration. Doc groups User interactions, Attributes, Initial content, Methods, Events and CSS Properties. Open **Initial content → internal HTML** to see how to write content directly inside the component. Events lists only custom events emitted by the component itself. API loads the generated TypeDoc page on first selection.
 
 With `tag`, the viewer uses the component's introductory example. Script and file modes preserve the supplied content and attributes, and infer the first `tp-*` tag. Set `tag` explicitly to select a different component within a composed example. Relative resources resolve from the example file or author document; `api-src` selects another API manifest.
 
-Demo controls are ordered as booleans, enumerated choices, then text, numeric, date and time fields on a wrapping row. Inherited settings belong to the documentation of their declaring component.
+Demo controls show booleans first, followed by enumerated choices and text, numeric, date and time fields on a shared wrapping row. Enumerated choices use `tp-radio-list select`: each compact button opens its choices in a dropdown. Several attribute controls fit on the same line when space permits. Inherited settings belong to the documentation of their declaring component.
 
-### Reading the demo source
+#### Reading the demo source
 
 In Demo, use the `</>` button beneath the preview to show HTML, tp-asciidoc, tp-latex, tp-markdown and tp-restructuredtext in tabs with readonly code editors. The source preserves the supplied content and reflects the current public attributes, without the internal DOM generated by the component.
 
-### Metadata and interactions
+#### Metadata and interactions
 
 `resetDefaults()` restores the documented attribute defaults and restarts the preview.
 
@@ -77,11 +109,56 @@ The User interactions tab displays the complete Mouse interactions and Keyboard 
 
 Command metadata comes from the `Shortcut` column in the Mouse interactions table in `interactions.md`. Use an explicit shortcut for a command with a key binding, `—` for a command without one, and an empty cell for an ordinary gesture or indicator. Keep toolbar buttons and palette commands distinct. A component without specific commands, such as `tp-button`, has no command rows.
 
-### Documentation and live example
+#### Documentation and live example
 
 Doc describes the component's general API and documented controls, independently of the example's current state. Optional commands remain documented even when the example does not display them. Demo uses the supplied example and reflects changes made to its attributes and content. Its preview height follows the rendered content, including asynchronous updates and changes in width.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-component-viewer`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -102,7 +179,7 @@ import
   import "/path/to/components/component-viewer/component-viewer.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/component-viewer/component-viewer.js";
   ```
@@ -111,33 +188,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the button documentation, then select Demo to change its configuration.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Custom content
-: Load an outlined button from an HTML file, then change its variant or size while preserving its label.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/component-viewer/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -152,77 +204,32 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
-@tp-dependency tp-button
-@summary Button component that supports native button and link rendering.
+@tp-dependency tp-component-api
+@summary Standalone TypeDoc API panel.
 -->
 <!--
-@tp-dependency tp-checkbox-list
-@summary Transforms a list into a group of checkboxes.
+@tp-dependency tp-component-doc
+@summary Standalone documentation for a TP component.
 -->
 <!--
-@tp-dependency tp-cluster
-@summary Flexible cluster layout component.
--->
-<!--
-@tp-dependency tp-code-editor
-@summary CodeMirror-based code editor component.
--->
-<!--
-@tp-dependency tp-datefield
-@summary Native date field with labels, constraints, picker access, and clearing.
--->
-<!--
-@tp-dependency tp-html-viewer
-@summary Interactive HTML viewer with editable source, live rendering, and DOM inspection.
+@tp-dependency tp-component-editor
+@summary Configure an example using its component manifest and an isolated live preview.
 -->
 <!--
 @tp-dependency tp-icon
 @summary SVG icon component with inline, URL, and registry sources.
 -->
 <!--
-@tp-dependency tp-icon-button
-@summary Accessible icon button component.
--->
-<!--
-@tp-dependency tp-markdown
-@summary Markdown rendering component.
--->
-<!--
-@tp-dependency tp-numberfield
-@summary Numeric field with an optional native range slider.
--->
-<!--
 @tp-dependency tp-radio-list
 @summary Transforms a list into a group of radio buttons.
 -->
-<!--
-@tp-dependency tp-tabs
-@summary Accessible tabs component with keyboard and reorder support.
--->
-<!--
-@tp-dependency tp-textfield
-@summary Single-line and automatically growing multiline text field.
--->
-<!--
-@tp-dependency tp-timefield
-@summary Native time field with labels, constraints, picker access, and clearing.
--->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
-- [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
-- [`<tp-checkbox-list>`](#/components/checkbox-list/index.md) : Transforms a list into a group of checkboxes.
-- [`<tp-cluster>`](#/components/cluster/index.md) : Flexible cluster layout component.
-- [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
-- [`<tp-datefield>`](#/components/datefield/index.md) : Native date field with labels, constraints, picker access, and clearing.
-- [`<tp-html-viewer>`](#/components/html-viewer/index.md) : Interactive HTML viewer with editable source, live rendering, and DOM inspection.
+- [`<tp-component-api>`](#/components/component-api/index.md) : Standalone TypeDoc API panel.
+- [`<tp-component-doc>`](#/components/component-doc/index.md) : Standalone documentation for a TP component.
+- [`<tp-component-editor>`](#/components/component-editor/index.md) : Configure an example using its component manifest and an isolated live preview.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
-- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
-- [`<tp-markdown>`](#/components/markdown/index.md) : Markdown rendering component.
-- [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
 - [`<tp-radio-list>`](#/components/radio-list/index.md) : Transforms a list into a group of radio buttons.
-- [`<tp-tabs>`](#/components/tabs/index.md) : Accessible tabs component with keyboard and reorder support.
-- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
-- [`<tp-timefield>`](#/components/timefield/index.md) : Native time field with labels, constraints, picker access, and clearing.
 
 ### External
 

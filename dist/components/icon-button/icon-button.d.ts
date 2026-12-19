@@ -3,7 +3,7 @@
  * @summary Accessible icon button component.
  */
 import "../icon/icon.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 import type { TpButtonLoadingMode } from "../button/button.js";
 /**
@@ -15,6 +15,12 @@ export type TpIconButtonNativeType = "button" | "submit" | "reset";
  *
  * @summary Provides an icon action button with an accessible text label.
  * @tagname tp-icon-button
+ * @cssprop --tp-icon-button-brand Foreground color of the brand button variant.
+ * @cssprop --tp-icon-button-danger Foreground color of the danger button variant.
+ * @cssprop --tp-icon-button-info Foreground color of the info button variant.
+ * @cssprop --tp-icon-button-neutral Foreground color of the neutral button variant.
+ * @cssprop --tp-icon-button-success Foreground color of the success button variant.
+ * @cssprop --tp-icon-button-warning Foreground color of the warning button variant.
  * @attr {boolean} outlined = false - Uses an outlined appearance instead of a filled background.
  * @attr {boolean} pill = false - Rounds the button ends to form a pill.
  * @attr {boolean} loading = false - Displays a loading spinner and prevents activation while present.
@@ -26,7 +32,8 @@ export type TpIconButtonNativeType = "button" | "submit" | "reset";
  * @attr {string} name = "" - Identifier of the icon displayed inside the button, resolved in library.
  * @attr {string} src = "" - Image or SVG URL forwarded to the icon; takes precedence over name.
  * @attr {string} library = "" - Icon registry used to resolve name, for example tp, components, languages or a custom registered library.
- * @attr {string} label = "" - Accessible button name and hover title. Provide the action, such as Close or Search, because the control has no visible text label.
+ * @attr {string} label = "" - Accessible name for the action, such as Close or Search. Also used as the tooltip when title is absent.
+ * @attr {string} title = "" - Tooltip for the button or link. Also provides its accessible name when label is empty.
  * @attr {string} type = "button" - Native button action: button, submit or reset; ignored when href is set.
  * @attr {string} variant = "neutral" - Color variant: neutral, brand, success, danger, warning or info.
  * @attr {string} size = "m" - Button and icon size preset: xxs, xs, s, m, l, xl or xxl.
@@ -41,6 +48,15 @@ export type TpIconButtonNativeType = "button" | "submit" | "reset";
  * @accessibility Uses a native button or link and hides the decorative icon from the accessible name.
  * @accessibilityresponsibility Set `label` to a concise name that describes the action.
  * @keyboard {Enter / Space} Uses native button activation; links activate with Enter.
+ * @cssprop [--tp-icon-button-border-color=var(--tp-brand-stroke-mid)] Color of the circular border.
+ * @cssprop [--tp-icon-button-focus-ring=var(--tp-brand-stroke-mid)] Color of the outline shown when the button receives keyboard focus.
+ * @cssprop [--tp-icon-button-hover-background=var(--tp-brand-fill-soft)] Background color of the button on hover.
+ * @cssprop [--tp-icon-button-hover-color=var(--tp-brand-text-on-soft)] Foreground color on hover and when pressed.
+ * @cssprop [--tp-icon-button-icon-size=1em] Width and height of the icon inside the button; distinct from the clickable area.
+ * @cssprop [--tp-icon-button-radius=999rem] Corner radius of the clickable button.
+ * @cssprop [--tp-icon-button-size=1.75em] Minimum width and height of the clickable button; size presets also update this value.
+ * @event click Native click event bubbling from the inner button when activated by pointer or keyboard; disabled controls suppress activation. This is not a CustomEvent, so there is no custom detail payload.
+ * @eventdetail click void
  * @example
  * <tp-box data-intro-action="counter" data-allow-script="">
  *   <p>Activate the heart button to add a like.</p>
@@ -48,20 +64,9 @@ export type TpIconButtonNativeType = "button" | "submit" | "reset";
  *   <p data-demo-status="" role="status">Likes: 0</p>
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
- *  @cssprop [--tp-icon-button-focus-ring=currentColor] Color of the outline shown when the button receives keyboard focus.
- * @cssprop [--tp-icon-button-hover-background=color-mix( in srgb, currentColor 10%, transparent )] Background color of the button on hover.
- * @cssprop [--tp-icon-button-icon-size=1em] Width and height of the icon inside the button; distinct from the clickable area.
- * @cssprop [--tp-icon-button-radius=999rem] Corner radius of the clickable button.
- * @cssprop [--tp-icon-button-size=1.75em] Minimum width and height of the clickable button; size presets also update this value.
- * @event click Native click event bubbling from the inner button when activated by pointer or keyboard; disabled controls suppress activation. This is not a CustomEvent, so there is no custom detail payload.
- * @eventdetail click void
  */
-export declare class TpIconButton extends TpBase {
-    /**
-     * @summary Global style ID.
-     * @internal
-     */
-    private static readonly iconButtonStyleId;
+export declare class TpIconButton extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary API documentation summary.
      * @internal
@@ -221,7 +226,9 @@ export declare class TpIconButton extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private updateIconButton;
+    protected render(): void;
+    /** Activates the icon button or follows its link unless disabled or loading. Browser permissions may still require a user gesture. */
+    activate(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

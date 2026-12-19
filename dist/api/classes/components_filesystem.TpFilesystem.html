@@ -1,188 +1,79 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>TpFilesystem | @tp/tp-components API</title><meta name="description" content="Documentation for @tp/tp-components API"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script defer src="../assets/custom.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
-<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@tp/tp-components API</a>
-<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
-<ul role="listbox" id="tsd-search-results"></ul>
-<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
-<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
-<div class="container container-main">
-<div class="col-content">
-<div class="tsd-page-title">
+<script>location.replace("../index.html#/classes/components_filesystem.TpFilesystem.html" + location.hash)</script><article class="tp-api-page"><tp-toc position="end" expand-all></tp-toc><div class="tsd-page-title">
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
-<li><a href="../modules/components_filesystem.html">components/filesystem</a></li>
-<li><a href="" aria-current="page">TpFilesystem</a></li></ul>
-<h1>Class TpFilesystem</h1></div>
-<section class="tsd-panel tsd-comment">
-<div class="tsd-comment tsd-typography"><p>The custom <code>&lt;tp-filesystem&gt;</code> element organizes project files and folders in an editable tree.</p>
-</div>
+<li><a href="#/modules/components_filesystem.html">components/filesystem</a></li>
+<li><a href="#/classes/components_filesystem.TpFilesystem.html" aria-current="page">TpFilesystem</a></li></ul>
+<h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Class"><use href="assets/icons.svg#icon-128"></use></svg>TpFilesystem</h1></div><tp-accordion data-document-sections open-indexes="5"><dl><dt><h2 id="overview">Overview</h2></dt><dd><div class="tsd-typography"><p>The custom <code>&lt;tp-filesystem&gt;</code> element organizes project files and folders in an editable tree.</p>
+</div><section class="tsd-panel tsd-hierarchy" data-refl="9130">
+<h3 id="hierarchy">Hierarchy (<a href="#/hierarchy.html#components/filesystem.TpFilesystem">View Summary</a>)</h3>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="#/classes/components_base.TpRenderable.html" class="tsd-signature-type tsd-kind-class">TpRenderable</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">TpFilesystem</span></li></ul></li></ul></section><section class="tsd-panel tsd-comment">
+
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
-<h4 class="tsd-anchor-link" id="example">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">&lt;</span><span class="hl-9">tp</span><span class="hl-1">-</span><span class="hl-9">box</span><span class="hl-1"> </span><span class="hl-9">data</span><span class="hl-1">-</span><span class="hl-9">intro</span><span class="hl-1">-</span><span class="hl-9">action</span><span class="hl-1">=</span><span class="hl-2">&quot;filesystem&quot;</span><span class="hl-1"> </span><span class="hl-9">data</span><span class="hl-1">-</span><span class="hl-9">allow</span><span class="hl-1">-</span><span class="hl-9">script</span><span class="hl-1">=</span><span class="hl-2">&quot;&quot;</span><span class="hl-1">&gt;</span><br/><span class="hl-1">  &lt;</span><span class="hl-10">p</span><span class="hl-1">&gt;</span><span class="hl-9">Expand</span><span class="hl-1"> </span><span class="hl-9">the</span><span class="hl-1"> </span><span class="hl-9">folders</span><span class="hl-1"> </span><span class="hl-9">and</span><span class="hl-1"> </span><span class="hl-9">select</span><span class="hl-1"> </span><span class="hl-9">a</span><span class="hl-1"> </span><span class="hl-9">file</span><span class="hl-1"> </span><span class="hl-8">in</span><span class="hl-1"> </span><span class="hl-8">this</span><span class="hl-1"> </span><span class="hl-8">in</span><span class="hl-1">-</span><span class="hl-9">memory</span><span class="hl-1"> </span><span class="hl-9">example</span><span class="hl-1">.&lt;/</span><span class="hl-9">p</span><span class="hl-1">&gt;</span><br/><span class="hl-1">  &lt;</span><span class="hl-9">tp</span><span class="hl-1">-</span><span class="hl-9">filesystem</span><span class="hl-1">&gt;&lt;/</span><span class="hl-10">tp</span><span class="hl-1">-</span><span class="hl-10">filesystem</span><span class="hl-1">&gt;</span><br/><span class="hl-1">  &lt;</span><span class="hl-9">p</span><span class="hl-1"> </span><span class="hl-9">data</span><span class="hl-1">-</span><span class="hl-9">demo</span><span class="hl-1">-</span><span class="hl-9">status</span><span class="hl-1">=</span><span class="hl-2">&quot;&quot;</span><span class="hl-1"> </span><span class="hl-9">role</span><span class="hl-1">=</span><span class="hl-2">&quot;status&quot;</span><span class="hl-1">&gt;</span><span class="hl-9">Select</span><span class="hl-1"> </span><span class="hl-9">a</span><span class="hl-1"> </span><span class="hl-9">file</span><span class="hl-1"> </span><span class="hl-9">to</span><span class="hl-1"> </span><span class="hl-9">see</span><span class="hl-1"> </span><span class="hl-9">its</span><span class="hl-1"> </span><span class="hl-9">path</span><span class="hl-1">.&lt;/</span><span class="hl-9">p</span><span class="hl-1">&gt;</span><br/><span class="hl-1">  &lt;</span><span class="hl-9">script</span><span class="hl-1"> </span><span class="hl-9">src</span><span class="hl-1">=</span><span class="hl-2">&quot;/docs/components/_shared/introduction-actions.js&quot;</span><span class="hl-1">&gt;&lt;/</span><span class="hl-10">script</span><span class="hl-1">&gt;</span><br/><span class="hl-1">&lt;/</span><span class="hl-9">tp</span><span class="hl-1">-</span><span class="hl-9">box</span><span class="hl-1">&gt;</span>
+<h3 class="tsd-anchor-link" id="example">Example<a href="#/classes/components_filesystem.TpFilesystem.html#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><pre><code class="ts"><span class="hl-2">&lt;</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">box</span><span class="hl-2"> </span><span class="hl-9">data</span><span class="hl-2">-</span><span class="hl-9">intro</span><span class="hl-2">-</span><span class="hl-9">action</span><span class="hl-2">=</span><span class="hl-7">"filesystem"</span><span class="hl-2"> </span><span class="hl-9">data</span><span class="hl-2">-</span><span class="hl-9">allow</span><span class="hl-2">-</span><span class="hl-9">script</span><span class="hl-2">=</span><span class="hl-7">""</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;</span><span class="hl-10">p</span><span class="hl-2">&gt;</span><span class="hl-9">Expand</span><span class="hl-2"> </span><span class="hl-9">the</span><span class="hl-2"> </span><span class="hl-9">folders</span><span class="hl-2"> </span><span class="hl-9">and</span><span class="hl-2"> </span><span class="hl-9">select</span><span class="hl-2"> </span><span class="hl-9">a</span><span class="hl-2"> </span><span class="hl-9">file</span><span class="hl-2"> </span><span class="hl-8">in</span><span class="hl-2"> </span><span class="hl-8">this</span><span class="hl-2"> </span><span class="hl-8">in</span><span class="hl-2">-</span><span class="hl-9">memory</span><span class="hl-2"> </span><span class="hl-9">example</span><span class="hl-2">.&lt;/</span><span class="hl-9">p</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">filesystem</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">tp</span><span class="hl-2">-</span><span class="hl-10">filesystem</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;</span><span class="hl-9">p</span><span class="hl-2"> </span><span class="hl-9">data</span><span class="hl-2">-</span><span class="hl-9">demo</span><span class="hl-2">-</span><span class="hl-9">status</span><span class="hl-2">=</span><span class="hl-7">""</span><span class="hl-2"> </span><span class="hl-9">role</span><span class="hl-2">=</span><span class="hl-7">"status"</span><span class="hl-2">&gt;</span><span class="hl-9">Select</span><span class="hl-2"> </span><span class="hl-9">a</span><span class="hl-2"> </span><span class="hl-9">file</span><span class="hl-2"> </span><span class="hl-9">to</span><span class="hl-2"> </span><span class="hl-9">see</span><span class="hl-2"> </span><span class="hl-9">its</span><span class="hl-2"> </span><span class="hl-9">path</span><span class="hl-2">.&lt;/</span><span class="hl-9">p</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;</span><span class="hl-9">script</span><span class="hl-2"> </span><span class="hl-9">src</span><span class="hl-2">=</span><span class="hl-7">"/docs/components/_shared/introduction-actions.js"</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">script</span><span class="hl-2">&gt;</span><br><span class="hl-2">&lt;/</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">box</span><span class="hl-2">&gt;</span>
 </code><button type="button">Copy</button></pre>
 
-</div>
-<div class="tsd-tag-tagname">
-<h4 class="tsd-anchor-link" id="tagname">Tagname<a href="#tagname" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem</p>
-</div>
-<div class="tsd-tag-cssprop">
-<h4 class="tsd-anchor-link" id="cssprop">Cssprop<a href="#cssprop" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>--tp-font-family Font family used by the file system.</p>
-</div>
-<div class="tsd-tag-cssprop">
-<h4 class="tsd-anchor-link" id="cssprop-1">Cssprop<a href="#cssprop-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>--tp-font-size Font size used by the file system.</p>
-</div>
-<div class="tsd-tag-cssprop">
-<h4 class="tsd-anchor-link" id="cssprop-2">Cssprop<a href="#cssprop-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>--tp-line-height Line height used by the file system.
-tp-filesystem-active Emitted when the active file changes.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail">Eventdetail<a href="#eventdetail" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-active { path: string }
-tp-filesystem-add Emitted when a file is added.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail-1">Eventdetail<a href="#eventdetail-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-add { path: string }
-tp-filesystem-change Emitted when the file list changes.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail-2">Eventdetail<a href="#eventdetail-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-change { files: TpFile[] }
-tp-filesystem-delete Emitted when a file is deleted.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail-3">Eventdetail<a href="#eventdetail-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-delete { path: string }
-tp-filesystem-move Emitted when a file is moved.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail-4">Eventdetail<a href="#eventdetail-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-move { oldPath: string; newPath: string }
-tp-filesystem-open Emitted when a file is opened.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail-5">Eventdetail<a href="#eventdetail-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-open { path: string }
-tp-filesystem-rename Emitted when a file or directory is renamed.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail-6">Eventdetail<a href="#eventdetail-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-rename { oldPath: string; newPath: string }
-tp-filesystem-write Emitted when file content is written.</p>
-</div>
-<div class="tsd-tag-eventdetail">
-<h4 class="tsd-anchor-link" id="eventdetail-7">Eventdetail<a href="#eventdetail-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>tp-filesystem-write { path: string; content: string }</p>
-</div></div></section>
-<section class="tsd-panel tsd-hierarchy" data-refl="6913">
-<h4>Hierarchy (<a href="../hierarchy.html#components/filesystem.TpFilesystem">View Summary</a>)</h4>
-<ul class="tsd-hierarchy">
-<li class="tsd-hierarchy-item"><a href="components_base.TpBase.html" class="tsd-signature-type tsd-kind-class">TpBase</a>
-<ul class="tsd-hierarchy">
-<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">TpFilesystem</span></li></ul></li></ul></section><aside class="tsd-sources">
-<ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L181">tp-components/src/components/filesystem/filesystem.ts:181</a></li></ul></aside>
-<section class="tsd-panel-group tsd-index-group">
-<section class="tsd-panel tsd-index-panel">
-<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
-<h5 class="tsd-index-heading uppercase">Index</h5></summary>
-<div class="tsd-accordion-details">
-<section class="tsd-index-section">
-<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
-</div></section>
-<section class="tsd-index-section">
-<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#observedattributes" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>observed<wbr/>Attributes</span></a>
-</div></section>
-<section class="tsd-index-section">
-<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#addfile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>File</span></a>
-<a href="#attributechangedcallback" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>attribute<wbr/>Changed<wbr/>Callback</span></a>
-<a href="#capturehelpsource" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>capture<wbr/>Help<wbr/>Source</span></a>
-<a href="#closefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>close<wbr/>File</span></a>
-<a href="#connectedcallback" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>connected<wbr/>Callback</span></a>
-<a href="#deletefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>delete<wbr/>File</span></a>
-<a href="#disconnectedcallback" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>disconnected<wbr/>Callback</span></a>
-<a href="#ensurebasestyles" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr/>Base<wbr/>Styles</span></a>
-<a href="#ensureglobalstyle" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr/>Global<wbr/>Style</span></a>
-<a href="#getactivepath" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Active<wbr/>Path</span></a>
-<a href="#getbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Boolean<wbr/>Attribute</span></a>
-<a href="#getclosestskippingcontainers" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Closest<wbr/>Skipping<wbr/>Containers</span></a>
-<a href="#getdirtypaths" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Dirty<wbr/>Paths</span></a>
-<a href="#getfiles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Files</span></a>
-<a href="#getstate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>State</span></a>
-<a href="#getstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>String<wbr/>Attribute</span></a>
-<a href="#help" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>help</span></a>
-<a href="#movefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>move<wbr/>File</span></a>
-<a href="#openfile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>open<wbr/>File</span></a>
-<a href="#queryelement" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>query<wbr/>Element</span></a>
-<a href="#readfile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>read<wbr/>File</span></a>
-<a href="#removeattributes" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Attributes</span></a>
-<a href="#renamefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>rename<wbr/>File</span></a>
-<a href="#setactivepath" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Active<wbr/>Path</span></a>
-<a href="#setbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Boolean<wbr/>Attribute</span></a>
-<a href="#setdirtypaths" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Dirty<wbr/>Paths</span></a>
-<a href="#setfiles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Files</span></a>
-<a href="#setstate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>State</span></a>
-<a href="#setstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>String<wbr/>Attribute</span></a>
-<a href="#writefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>write<wbr/>File</span></a>
-</div></section></div></details></section></section>
-<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
-<h2 class="tsd-anchor-link" id="constructors-1">Constructors<a href="#constructors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+</div></div>
+<h3 id="component-documentation">Component documentation</h3><tp-component-doc tag="tp-filesystem"></tp-component-doc>
 <section>
+<h3 id="from-a-programming-language">From a programming language</h3>
+<p>All six languages run entirely in your browser. Select a language to try the Basic usage example.</p><tp-tabs><dl><dt>JavaScript</dt><dd><tp-javascript-viewer src="../../docs/components/filesystem/examples/languages/javascript.json"></tp-javascript-viewer></dd><dt>OCaml</dt><dd><tp-ocaml-viewer src="../../docs/components/filesystem/examples/languages/ocaml.json"></tp-ocaml-viewer></dd><dt>Prolog</dt><dd><tp-prolog-viewer src="../../docs/components/filesystem/examples/languages/prolog.json"></tp-prolog-viewer></dd><dt>Python</dt><dd><tp-python-viewer src="../../docs/components/filesystem/examples/languages/python.json"></tp-python-viewer></dd><dt>Scheme</dt><dd><tp-scheme-viewer src="../../docs/components/filesystem/examples/languages/scheme.json"></tp-scheme-viewer></dd><dt>TypeScript</dt><dd><tp-typescript-viewer src="../../docs/components/filesystem/examples/languages/typescript.json"></tp-typescript-viewer></dd></dl></tp-tabs></section></section><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L181">tp-components/src/components/filesystem/filesystem.ts:181</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-external">
-<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#/classes/components_filesystem.TpFilesystem.html#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
 <li class="tsd-is-external">
-<div class="tsd-signature tsd-anchor-link" id="constructortpfilesystem"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">TpFilesystem</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">TpFilesystem</a><a href="#constructortpfilesystem" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">TpFilesystem</a></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#constructor">constructor</a></p>
+<div class="tsd-signature tsd-anchor-link" id="constructortpfilesystem"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">TpFilesystem</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="#/classes/components_filesystem.TpFilesystem.html" class="tsd-signature-type tsd-kind-class">TpFilesystem</a><a href="#/classes/components_filesystem.TpFilesystem.html#constructortpfilesystem" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><a href="#/classes/components_filesystem.TpFilesystem.html" class="tsd-signature-type tsd-kind-class">TpFilesystem</a></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#constructor">constructor</a></p>
 <ul>
-<li>Defined in node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/lib.dom.d.ts:17894</li></ul></aside></div></li></ul></section></section></details>
-<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
-<h2 class="tsd-anchor-link" id="accessors-1">Accessors<a href="#accessors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
-<section>
+<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L181">tp-components/src/components/filesystem/filesystem.ts:181</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="componentstyle">  <span>component<wbr>Style</span><a href="#/classes/components_filesystem.TpFilesystem.html#componentstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge></div>
+<div class="tsd-signature"><span class="tsd-kind-property">componentStyle</span><span class="tsd-signature-symbol">:</span> <a href="#/types/components_base.TpComponentStyle.html" class="tsd-signature-type tsd-kind-type-alias">TpComponentStyle</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>Styles contributed by this class, after those of its ancestors.</p>
+</div><aside class="tsd-sources">
+<p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#componentstyle">componentStyle</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L182">tp-components/src/components/filesystem/filesystem.ts:182</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="observedattributes"><code class="tsd-tag">Static</code><span>observed<wbr/>Attributes</span><a href="#observedattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="observedattributes"><span>observed<wbr>Attributes</span><a href="#/classes/components_filesystem.TpFilesystem.html#observedattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
 <li>
 <div class="tsd-signature" id="observedattributesobservedattributes"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">observedAttributes</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Attributes observed by <code>tp-base</code> itself.</p>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Attributes observed by <code>tp-base</code> itself.</p>
 <p>Subclasses that define their own <code>observedAttributes</code> should include
 these via spread when they also want to react to <code>dir</code> and <code>lang</code>:</p>
-<pre><code class="ts"><span class="hl-9">static</span><span class="hl-1"> </span><span class="hl-9">get</span><span class="hl-1"> </span><span class="hl-0">observedAttributes</span><span class="hl-1">() {</span><br/><span class="hl-1">  </span><span class="hl-12">return</span><span class="hl-1"> [...</span><span class="hl-9">TpBase</span><span class="hl-1">.</span><span class="hl-9">observedAttributes</span><span class="hl-1">, </span><span class="hl-2">&#39;my-attr&#39;</span><span class="hl-1">];</span><br/><span class="hl-1">}</span>
+<pre><code class="ts"><span class="hl-9">static</span><span class="hl-2"> </span><span class="hl-9">get</span><span class="hl-2"> </span><span class="hl-6">observedAttributes</span><span class="hl-2">() {</span><br><span class="hl-2">  </span><span class="hl-11">return</span><span class="hl-2"> [...</span><span class="hl-9">TpBase</span><span class="hl-2">.</span><span class="hl-9">observedAttributes</span><span class="hl-2">, </span><span class="hl-7">'my-attr'</span><span class="hl-2">];</span><br><span class="hl-2">}</span>
 </code><button type="button">Copy</button></pre>
 
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
-<p>Inherited from TpBase.observedAttributes</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from TpRenderable.observedAttributes</p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L97">tp-components/src/components/base/base.ts:97</a></li></ul></aside></div></li></ul></section></section></details>
-<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
-<h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
-<section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L147">tp-components/src/components/base/base.ts:147</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="addfile"><span>add<wbr/>File</span><a href="#addfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="addfile"><span>add<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#addfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="addfile-1"><span class="tsd-kind-call-signature">addFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">file</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">TpFile</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#addfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Adds a copied file record and refreshes the tree; a duplicate normalized path is ignored.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">file</span>: <span class="tsd-signature-type">TpFile</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="addfile-1"><span class="tsd-kind-call-signature">addFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">file</span><span class="tsd-signature-symbol">:</span> <a href="#/interfaces/components_filesystem_types.TpFile.html" class="tsd-signature-type tsd-kind-interface">TpFile</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#addfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Adds a copied file record and refreshes the tree; a duplicate normalized path is ignored.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">file</span>: <a href="#/interfaces/components_filesystem_types.TpFile.html" class="tsd-signature-type tsd-kind-interface">TpFile</a></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L306">tp-components/src/components/filesystem/filesystem.ts:306</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L308">tp-components/src/components/filesystem/filesystem.ts:308</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="attributechangedcallback"><code class="tsd-tag">Protected</code><span>attribute<wbr/>Changed<wbr/>Callback</span><a href="#attributechangedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="attributechangedcallback"><span>attribute<wbr>Changed<wbr>Callback</span><a href="#/classes/components_filesystem.TpFilesystem.html#attributechangedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="attributechangedcallback-1"><span class="tsd-kind-call-signature">attributeChangedCallback</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">_name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">_oldValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">_newValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#attributechangedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Lifecycle callback invoked when an observed attribute changes.</p>
+<div class="tsd-signature tsd-anchor-link" id="attributechangedcallback-1"><span class="tsd-kind-call-signature">attributeChangedCallback</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">_name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">_oldValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">_newValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#attributechangedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Lifecycle callback invoked when an observed attribute changes.</p>
 <p>This base implementation is intentionally empty. Subclasses should
 override it — without calling <code>super</code> — to react to their own
 attribute changes.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">_name</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Nom de l'attribut modifié.</p>
 </div></li>
@@ -191,494 +82,424 @@ attribute changes.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">_newValue</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span>
 <div class="tsd-comment tsd-typography"><p>Nouvelle valeur (<code>null</code> si l'attribut a été supprimé).</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#attributechangedcallback">attributeChangedCallback</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#attributechangedcallback">attributeChangedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L472">tp-components/src/components/base/base.ts:472</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L539">tp-components/src/components/base/base.ts:539</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="capturehelpsource"><code class="tsd-tag">Protected</code><span>capture<wbr/>Help<wbr/>Source</span><a href="#capturehelpsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="capturehelpsource"><span>capture<wbr>Help<wbr>Source</span><a href="#/classes/components_filesystem.TpFilesystem.html#capturehelpsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="capturehelpsource-1"><span class="tsd-kind-call-signature">captureHelpSource</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#capturehelpsource-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#capturehelpsource">captureHelpSource</a></p>
+<div class="tsd-signature tsd-anchor-link" id="capturehelpsource-1"><span class="tsd-kind-call-signature">captureHelpSource</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#capturehelpsource-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#capturehelpsource">captureHelpSource</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L1022">tp-components/src/components/base/base.ts:1022</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L1097">tp-components/src/components/base/base.ts:1097</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="closefile"><span>close<wbr/>File</span><a href="#closefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="closefile"><span>close<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#closefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="closefile-1"><span class="tsd-kind-call-signature">closeFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#closefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Removes path from the open files; if it was active, activates another open file or clears the active path.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="closefile-1"><span class="tsd-kind-call-signature">closeFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#closefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Removes path from the open files; if it was active, activates another open file or clears the active path.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L461">tp-components/src/components/filesystem/filesystem.ts:461</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L463">tp-components/src/components/filesystem/filesystem.ts:463</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
-<h3 class="tsd-anchor-link" id="connectedcallback"><code class="tsd-tag">Protected</code><span>connected<wbr/>Callback</span><a href="#connectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="connectedcallback"><span>connected<wbr>Callback</span><a href="#/classes/components_filesystem.TpFilesystem.html#connectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="connectedcallback-1"><span class="tsd-kind-call-signature">connectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#connectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Initializes the file system component.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Overrides <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#connectedcallback">connectedCallback</a></p>
+<div class="tsd-signature tsd-anchor-link" id="connectedcallback-1"><span class="tsd-kind-call-signature">connectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#connectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Initializes the file system component.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#connectedcallback">connectedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L198">tp-components/src/components/filesystem/filesystem.ts:198</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L201">tp-components/src/components/filesystem/filesystem.ts:201</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="deletefile"><span>delete<wbr/>File</span><a href="#deletefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="deletefile"><span>delete<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#deletefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="deletefile-1"><span class="tsd-kind-call-signature">deleteFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#deletefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Deletes an existing writable file and clears its open/dirty state; missing or readonly files are unchanged.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="deletefile-1"><span class="tsd-kind-call-signature">deleteFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#deletefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Deletes an existing writable file and clears its open/dirty state; missing or readonly files are unchanged.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L331">tp-components/src/components/filesystem/filesystem.ts:331</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L333">tp-components/src/components/filesystem/filesystem.ts:333</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="disconnectedcallback"><span>disconnected<wbr/>Callback</span><a href="#disconnectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="disconnectedcallback"><span>disconnected<wbr>Callback</span><a href="#/classes/components_filesystem.TpFilesystem.html#disconnectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">internal</tp-badge></div>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="disconnectedcallback-1"><span class="tsd-kind-call-signature">disconnectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#disconnectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Disconnects tree event listeners.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="disconnectedcallback-1"><span class="tsd-kind-call-signature">disconnectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#disconnectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Disconnects tree event listeners.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L209">tp-components/src/components/filesystem/filesystem.ts:209</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L211">tp-components/src/components/filesystem/filesystem.ts:211</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="ensurebasestyles"><code class="tsd-tag">Protected</code><span>ensure<wbr/>Base<wbr/>Styles</span><a href="#ensurebasestyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="ensurebasestyles"><span>ensure<wbr>Base<wbr>Styles</span><a href="#/classes/components_filesystem.TpFilesystem.html#ensurebasestyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="ensurebasestyles-1"><span class="tsd-kind-call-signature">ensureBaseStyles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#ensurebasestyles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Injects the global base styles if needed.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#ensurebasestyles">ensureBaseStyles</a></p>
+<div class="tsd-signature tsd-anchor-link" id="ensurebasestyles-1"><span class="tsd-kind-call-signature">ensureBaseStyles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#ensurebasestyles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Injects the global base styles if needed.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurebasestyles">ensureBaseStyles</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L486">tp-components/src/components/base/base.ts:486</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L553">tp-components/src/components/base/base.ts:553</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="ensureglobalstyle"><code class="tsd-tag">Protected</code><span>ensure<wbr/>Global<wbr/>Style</span><a href="#ensureglobalstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="ensurecomponentstyles"><span>ensure<wbr>Component<wbr>Styles</span><a href="#/classes/components_filesystem.TpFilesystem.html#ensurecomponentstyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="ensureglobalstyle-1"><span class="tsd-kind-call-signature">ensureGlobalStyle</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">styleId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">cssText</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#ensureglobalstyle-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Injects a global stylesheet into <code>document.head</code>
+<div class="tsd-signature tsd-anchor-link" id="ensurecomponentstyles-1"><span class="tsd-kind-call-signature">ensureComponentStyles</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#ensurecomponentstyles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Also usable when preparing a component before it connects.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurecomponentstyles">ensureComponentStyles</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L94">tp-components/src/components/base/base.ts:94</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ensureglobalstyle"><span>ensure<wbr>Global<wbr>Style</span><a href="#/classes/components_filesystem.TpFilesystem.html#ensureglobalstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ensureglobalstyle-1"><span class="tsd-kind-call-signature">ensureGlobalStyle</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">styleId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">cssText</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">targetDocument</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">refresh</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#ensureglobalstyle-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Injects a global stylesheet into <code>document.head</code>
 if it does not already exist.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">styleId</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Identifiant unique de la balise <code>&lt;style&gt;</code>.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">cssText</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Contenu CSS à injecter.</p>
 </div></li>
-<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#ensureglobalstyle">ensureGlobalStyle</a></p>
+<li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = ...</span></span></li>
+<li><span><span class="tsd-kind-parameter">refresh</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensureglobalstyle">ensureGlobalStyle</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L505">tp-components/src/components/base/base.ts:505</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L572">tp-components/src/components/base/base.ts:572</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getactivepath"><span>get<wbr/>Active<wbr/>Path</span><a href="#getactivepath" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getactivepath"><span>get<wbr>Active<wbr>Path</span><a href="#/classes/components_filesystem.TpFilesystem.html#getactivepath" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getactivepath-1"><span class="tsd-kind-call-signature">getActivePath</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getactivepath-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Returns the active file path, or null when no file is active.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="getactivepath-1"><span class="tsd-kind-call-signature">getActivePath</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_filesystem.TpFilesystem.html#getactivepath-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the active file path, or null when no file is active.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L501">tp-components/src/components/filesystem/filesystem.ts:501</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L503">tp-components/src/components/filesystem/filesystem.ts:503</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="getbooleanattribute"><code class="tsd-tag">Protected</code><span>get<wbr/>Boolean<wbr/>Attribute</span><a href="#getbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getbooleanattribute"><span>get<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_filesystem.TpFilesystem.html#getbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="getbooleanattribute-1"><span class="tsd-kind-call-signature">getBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#getbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Returns the boolean value of an HTML attribute.</p>
+<div class="tsd-signature tsd-anchor-link" id="getbooleanattribute-1"><span class="tsd-kind-call-signature">getBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#/classes/components_filesystem.TpFilesystem.html#getbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the boolean value of an HTML attribute.</p>
 <p>Rule used:</p>
 <ul>
 <li>attribute present → <code>true</code></li>
 <li>attribute absent → <code>false</code></li>
 </ul>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Attribute name.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p>Boolean value of the attribute.</p>
-<aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#getbooleanattribute">getBooleanAttribute</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span><p>Boolean value of the attribute.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getbooleanattribute">getBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L532">tp-components/src/components/base/base.ts:532</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L608">tp-components/src/components/base/base.ts:608</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="getclosestskippingcontainers"><code class="tsd-tag">Protected</code><span>get<wbr/>Closest<wbr/>Skipping<wbr/>Containers</span><a href="#getclosestskippingcontainers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getclosestskippingcontainers"><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span><a href="#/classes/components_filesystem.TpFilesystem.html#getclosestskippingcontainers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="getclosestskippingcontainers-1"><span class="tsd-kind-call-signature">getClosestSkippingContainers</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getclosestskippingcontainers-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Skips over container elements when searching upward with a selector.</p>
+<div class="tsd-signature tsd-anchor-link" id="getclosestskippingcontainers-1"><span class="tsd-kind-call-signature">getClosestSkippingContainers</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_filesystem.TpFilesystem.html#getclosestskippingcontainers-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Skips over container elements when searching upward with a selector.</p>
 <p>Like <code>closest()</code>, but does not traverse through container elements
 (toolbar, menu, dropdown, button-group, contextmenu).</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">selectors</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>CSS selector to match.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>Matching ancestor, or <code>null</code>.</p>
-<aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#getclosestskippingcontainers">getClosestSkippingContainers</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Matching ancestor, or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getclosestskippingcontainers">getClosestSkippingContainers</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L630">tp-components/src/components/base/base.ts:630</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L706">tp-components/src/components/base/base.ts:706</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getdirtypaths"><span>get<wbr/>Dirty<wbr/>Paths</span><a href="#getdirtypaths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getdirtypaths"><span>get<wbr>Dirty<wbr>Paths</span><a href="#/classes/components_filesystem.TpFilesystem.html#getdirtypaths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getdirtypaths-1"><span class="tsd-kind-call-signature">getDirtyPaths</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><a href="#getdirtypaths-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Returns a new array of paths currently marked as modified.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="getdirtypaths-1"><span class="tsd-kind-call-signature">getDirtyPaths</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><a href="#/classes/components_filesystem.TpFilesystem.html#getdirtypaths-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns a new array of paths currently marked as modified.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L521">tp-components/src/components/filesystem/filesystem.ts:521</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L523">tp-components/src/components/filesystem/filesystem.ts:523</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getfiles"><span>get<wbr/>Files</span><a href="#getfiles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getfiles"><span>get<wbr>Files</span><a href="#/classes/components_filesystem.TpFilesystem.html#getfiles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getfiles-1"><span class="tsd-kind-call-signature">getFiles</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">TpFile</span><span class="tsd-signature-symbol">[]</span><a href="#getfiles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Returns copies of all in-memory file records; modifying the returned array does not update the component.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">TpFile</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="getfiles-1"><span class="tsd-kind-call-signature">getFiles</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="#/interfaces/components_filesystem_types.TpFile.html" class="tsd-signature-type tsd-kind-interface">TpFile</a><span class="tsd-signature-symbol">[]</span><a href="#/classes/components_filesystem.TpFilesystem.html#getfiles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns copies of all in-memory file records; modifying the returned array does not update the component.</p>
+</div><dl><dt>Returns</dt><dd><a href="#/interfaces/components_filesystem_types.TpFile.html" class="tsd-signature-type tsd-kind-interface">TpFile</a><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L226">tp-components/src/components/filesystem/filesystem.ts:226</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L228">tp-components/src/components/filesystem/filesystem.ts:228</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="getstate"><span>get<wbr/>State</span><a href="#getstate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getstate"><span>get<wbr>State</span><a href="#/classes/components_filesystem.TpFilesystem.html#getstate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="getstate-1"><span class="tsd-kind-call-signature">getState</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">TpFilesystemState</span><a href="#getstate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Returns a snapshot of copied files and the current active, open and dirty paths.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">TpFilesystemState</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="getstate-1"><span class="tsd-kind-call-signature">getState</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="#/interfaces/components_filesystem_types.TpFilesystemState.html" class="tsd-signature-type tsd-kind-interface">TpFilesystemState</a><a href="#/classes/components_filesystem.TpFilesystem.html#getstate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns a snapshot of copied files and the current active, open and dirty paths.</p>
+</div><dl><dt>Returns</dt><dd><a href="#/interfaces/components_filesystem_types.TpFilesystemState.html" class="tsd-signature-type tsd-kind-interface">TpFilesystemState</a></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L255">tp-components/src/components/filesystem/filesystem.ts:255</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L257">tp-components/src/components/filesystem/filesystem.ts:257</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="getstringattribute"><code class="tsd-tag">Protected</code><span>get<wbr/>String<wbr/>Attribute</span><a href="#getstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="getstringattribute"><span>get<wbr>String<wbr>Attribute</span><a href="#/classes/components_filesystem.TpFilesystem.html#getstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="getstringattribute-1"><span class="tsd-kind-call-signature">getStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">fallback</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#getstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Returns the value of a text attribute with a default fallback.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="getstringattribute-1"><span class="tsd-kind-call-signature">getStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">fallback</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#/classes/components_filesystem.TpFilesystem.html#getstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the value of a text attribute with a default fallback.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Attribute name.</p>
 </div></li>
-<li><span><span class="tsd-kind-parameter">fallback</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &quot;&quot;</span></span>
+<li><span><span class="tsd-kind-parameter">fallback</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = ""</span></span>
 <div class="tsd-comment tsd-typography"><p>Fallback value if the attribute is absent.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><p>Attribute value or fallback value.</p>
-<aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#getstringattribute">getStringAttribute</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><p>Attribute value or fallback value.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getstringattribute">getStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L566">tp-components/src/components/base/base.ts:566</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L642">tp-components/src/components/base/base.ts:642</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="help"><span>help</span><a href="#help" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="help"><span>help</span><a href="#/classes/components_filesystem.TpFilesystem.html#help" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="help-1"><span class="tsd-kind-call-signature">help</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#help-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Opens generated component help in a drawer.</p>
+<div class="tsd-signature tsd-anchor-link" id="help-1"><span class="tsd-kind-call-signature">help</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_filesystem.TpFilesystem.html#help-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens generated component help in a drawer.</p>
 <p>The method loads the component JSON generated beside its source file by
 the Vite component API plugin. A custom URL can be provided with
 <code>data-tp-help-src</code>.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#help">help</a></p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#help">help</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L250">tp-components/src/components/base/base.ts:250</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L295">tp-components/src/components/base/base.ts:295</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="movefile"><span>move<wbr/>File</span><a href="#movefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="movefile"><span>move<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#movefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="movefile-1"><span class="tsd-kind-call-signature">moveFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">oldPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">newPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#movefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Renames oldPath to newPath using renameFile(), then emits a move notification with the normalized paths.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="movefile-1"><span class="tsd-kind-call-signature">moveFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">oldPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">newPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#movefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Renames oldPath to newPath using renameFile(), then emits a move notification with the normalized paths.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">oldPath</span>: <span class="tsd-signature-type">string</span></span></li>
-<li><span><span class="tsd-kind-parameter">newPath</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<li><span><span class="tsd-kind-parameter">newPath</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L412">tp-components/src/components/filesystem/filesystem.ts:412</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L414">tp-components/src/components/filesystem/filesystem.ts:414</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="openfile"><span>open<wbr/>File</span><a href="#openfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="openfile"><span>open<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#openfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="openfile-1"><span class="tsd-kind-call-signature">openFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">emitEvent</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#openfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Marks an existing file as open and active. Set emitEvent to false to suppress open/active notifications.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="openfile-1"><span class="tsd-kind-call-signature">openFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">emitEvent</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#openfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Marks an existing file as open and active. Set emitEvent to false to suppress open/active notifications.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li>
-<li><span><span class="tsd-kind-parameter">emitEvent</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<li><span><span class="tsd-kind-parameter">emitEvent</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L432">tp-components/src/components/filesystem/filesystem.ts:432</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L434">tp-components/src/components/filesystem/filesystem.ts:434</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="openhelphierarchy"><span>open<wbr>Help<wbr>Hierarchy</span><a href="#/classes/components_filesystem.TpFilesystem.html#openhelphierarchy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="openhelphierarchy-1"><span class="tsd-kind-call-signature">openHelpHierarchy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#/classes/components_filesystem.TpFilesystem.html#openhelphierarchy-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens the contextual help chooser for this component and its containing components.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#openhelphierarchy">openHelpHierarchy</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L314">tp-components/src/components/base/base.ts:314</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="queryelement"><code class="tsd-tag">Protected</code><span>query<wbr/>Element</span><a href="#queryelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="queryelement"><span>query<wbr>Element</span><a href="#/classes/components_filesystem.TpFilesystem.html#queryelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="queryelement-1"><span class="tsd-kind-call-signature">queryElement</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#queryelementt">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">root</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="components_accordion.TpAccordion.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#queryelement-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Returns the first element matching the selector.</p>
-</div>
-<section class="tsd-panel">
-<h4>Type Parameters</h4>
-<ul class="tsd-type-parameter-list">
-<li><span id="queryelementt"><span class="tsd-kind-type-parameter">T</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span></span></li></ul></section>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="queryelement-1"><span class="tsd-kind-call-signature">queryElement</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_filesystem.TpFilesystem.html#queryelementt">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selectors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">root</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_filesystem.TpFilesystem.html#queryelement-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the first element matching the selector.</p>
+</div><dl><dt>Type Parameters</dt><dd><ul class="tsd-type-parameter-list">
+<li><span id="queryelementt"><span class="tsd-kind-type-parameter">T</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span></span></li></ul></dd><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">selectors</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>CSS selector.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">root</span>: <span class="tsd-signature-type">ParentNode</span><span class="tsd-signature-symbol"> = ...</span></span>
 <div class="tsd-comment tsd-typography"><p>Search root. Defaults to the component itself.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <a class="tsd-signature-type tsd-kind-type-parameter" href="components_accordion.TpAccordion.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>Found element or <code>null</code>.</p>
-<aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#queryelement">queryElement</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Found element or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#queryelement">queryElement</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L611">tp-components/src/components/base/base.ts:611</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L687">tp-components/src/components/base/base.ts:687</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="readfile"><span>read<wbr/>File</span><a href="#readfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="readfile"><span>read<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#readfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="readfile-1"><span class="tsd-kind-call-signature">readFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#readfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Returns the content of the normalized file path, or null when no file exists at that path.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="readfile-1"><span class="tsd-kind-call-signature">readFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#/classes/components_filesystem.TpFilesystem.html#readfile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the content of the normalized file path, or null when no file exists at that path.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L267">tp-components/src/components/filesystem/filesystem.ts:267</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L269">tp-components/src/components/filesystem/filesystem.ts:269</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="removeattributes"><code class="tsd-tag">Protected</code><span>remove<wbr/>Attributes</span><a href="#removeattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="removeattributes"><span>remove<wbr>Attributes</span><a href="#/classes/components_filesystem.TpFilesystem.html#removeattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="removeattributes-1"><span class="tsd-kind-call-signature">removeAttributes</span><span class="tsd-signature-symbol">(</span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">names</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#removeattributes-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Removes multiple attributes in a single operation.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="removeattributes-1"><span class="tsd-kind-call-signature">removeAttributes</span><span class="tsd-signature-symbol">(</span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">names</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#removeattributes-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Removes multiple attributes in a single operation.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">names</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span>
 <div class="tsd-comment tsd-typography"><p>Names of the attributes to remove.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#removeattributes">removeAttributes</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#removeattributes">removeAttributes</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L596">tp-components/src/components/base/base.ts:596</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L672">tp-components/src/components/base/base.ts:672</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="renamefile"><span>rename<wbr/>File</span><a href="#renamefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="renamefile"><span>rename<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#renamefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="renamefile-1"><span class="tsd-kind-call-signature">renameFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">oldPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">newPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#renamefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Changes the normalized path of a writable file and updates its tracked states. Missing, readonly or unchanged source paths are ignored.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="renamefile-1"><span class="tsd-kind-call-signature">renameFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">oldPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">newPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#renamefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Changes the normalized path of a writable file and updates its tracked states. Missing, readonly or unchanged source paths are ignored.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">oldPath</span>: <span class="tsd-signature-type">string</span></span></li>
-<li><span><span class="tsd-kind-parameter">newPath</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<li><span><span class="tsd-kind-parameter">newPath</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L363">tp-components/src/components/filesystem/filesystem.ts:363</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L365">tp-components/src/components/filesystem/filesystem.ts:365</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected">
+<h3 class="tsd-anchor-link" id="render"><span>render</span><a href="#/classes/components_filesystem.TpFilesystem.html#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
+<ul class="tsd-signatures tsd-is-protected">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="render-1"><span class="tsd-kind-call-signature">render</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#render-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Updates the light DOM when the component’s own lifecycle or state requires it.</p>
+</div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#render">render</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L541">tp-components/src/components/filesystem/filesystem.ts:541</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="setactivepath"><span>set<wbr/>Active<wbr/>Path</span><a href="#setactivepath" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="setactivepath"><span>set<wbr>Active<wbr>Path</span><a href="#/classes/components_filesystem.TpFilesystem.html#setactivepath" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="setactivepath-1"><span class="tsd-kind-call-signature">setActivePath</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">emitEvent</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setactivepath-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Sets an existing file as active, or clears it with null. Set emitEvent to false to suppress the active-file notification.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="setactivepath-1"><span class="tsd-kind-call-signature">setActivePath</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">emitEvent</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#setactivepath-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Sets an existing file as active, or clears it with null. Set emitEvent to false to suppress the active-file notification.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li>
-<li><span><span class="tsd-kind-parameter">emitEvent</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<li><span><span class="tsd-kind-parameter">emitEvent</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L476">tp-components/src/components/filesystem/filesystem.ts:476</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L478">tp-components/src/components/filesystem/filesystem.ts:478</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="setbooleanattribute"><code class="tsd-tag">Protected</code><span>set<wbr/>Boolean<wbr/>Attribute</span><a href="#setbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="setbooleanattribute"><span>set<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_filesystem.TpFilesystem.html#setbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="setbooleanattribute-1"><span class="tsd-kind-call-signature">setBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Sets the boolean value of an HTML attribute.</p>
+<div class="tsd-signature tsd-anchor-link" id="setbooleanattribute-1"><span class="tsd-kind-call-signature">setBooleanAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#setbooleanattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Sets the boolean value of an HTML attribute.</p>
 <p>Rule used:</p>
 <ul>
 <li><code>true</code> → attribute present with an empty value</li>
 <li><code>false</code> → attribute removed</li>
 </ul>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Attribute name.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span>
 <div class="tsd-comment tsd-typography"><p>Value to apply.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#setbooleanattribute">setBooleanAttribute</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setbooleanattribute">setBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L548">tp-components/src/components/base/base.ts:548</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L624">tp-components/src/components/base/base.ts:624</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="setdirtypaths"><span>set<wbr/>Dirty<wbr/>Paths</span><a href="#setdirtypaths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="setdirtypaths"><span>set<wbr>Dirty<wbr>Paths</span><a href="#/classes/components_filesystem.TpFilesystem.html#setdirtypaths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="setdirtypaths-1"><span class="tsd-kind-call-signature">setDirtyPaths</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">paths</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setdirtypaths-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Replaces the set of modified-file paths and refreshes the tree; unknown paths are discarded.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">paths</span>: <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="setdirtypaths-1"><span class="tsd-kind-call-signature">setDirtyPaths</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">paths</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#setdirtypaths-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Replaces the set of modified-file paths and refreshes the tree; unknown paths are discarded.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">paths</span>: <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L508">tp-components/src/components/filesystem/filesystem.ts:508</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L510">tp-components/src/components/filesystem/filesystem.ts:510</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="setfiles"><span>set<wbr/>Files</span><a href="#setfiles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="setfiles"><span>set<wbr>Files</span><a href="#/classes/components_filesystem.TpFilesystem.html#setfiles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="setfiles-1"><span class="tsd-kind-call-signature">setFiles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">files</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">TpFile</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setfiles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Replaces the in-memory files with copies, removes states for missing files, refreshes the tree and emits a change event.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">files</span>: <span class="tsd-signature-keyword">readonly</span> <span class="tsd-signature-type">TpFile</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="setfiles-1"><span class="tsd-kind-call-signature">setFiles</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">files</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <a href="#/interfaces/components_filesystem_types.TpFile.html" class="tsd-signature-type tsd-kind-interface">TpFile</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#setfiles-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Replaces the in-memory files with copies, removes states for missing files, refreshes the tree and emits a change event.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">files</span>: <span class="tsd-signature-keyword">readonly</span> <a href="#/interfaces/components_filesystem_types.TpFile.html" class="tsd-signature-type tsd-kind-interface">TpFile</a><span class="tsd-signature-symbol">[]</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L216">tp-components/src/components/filesystem/filesystem.ts:216</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L218">tp-components/src/components/filesystem/filesystem.ts:218</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="setstate"><span>set<wbr/>State</span><a href="#setstate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="setstate"><span>set<wbr>State</span><a href="#/classes/components_filesystem.TpFilesystem.html#setstate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="setstate-1"><span class="tsd-kind-call-signature">setState</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">state</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">TpFilesystemState</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setstate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Replaces files and active, open and dirty paths together; removes paths that no longer exist, refreshes the tree and emits change.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">state</span>: <span class="tsd-signature-type">TpFilesystemState</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<div class="tsd-signature tsd-anchor-link" id="setstate-1"><span class="tsd-kind-call-signature">setState</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">state</span><span class="tsd-signature-symbol">:</span> <a href="#/interfaces/components_filesystem_types.TpFilesystemState.html" class="tsd-signature-type tsd-kind-interface">TpFilesystemState</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#setstate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Replaces files and active, open and dirty paths together; removes paths that no longer exist, refreshes the tree and emits change.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">state</span>: <a href="#/interfaces/components_filesystem_types.TpFilesystemState.html" class="tsd-signature-type tsd-kind-interface">TpFilesystemState</a></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L233">tp-components/src/components/filesystem/filesystem.ts:233</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L235">tp-components/src/components/filesystem/filesystem.ts:235</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
-<h3 class="tsd-anchor-link" id="setstringattribute"><code class="tsd-tag">Protected</code><span>set<wbr/>String<wbr/>Attribute</span><a href="#setstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="setstringattribute"><span>set<wbr>String<wbr>Attribute</span><a href="#/classes/components_filesystem.TpFilesystem.html#setstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
 <li class="tsd-is-inherited">
-<div class="tsd-signature tsd-anchor-link" id="setstringattribute-1"><span class="tsd-kind-call-signature">setStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description"><code class="tsd-tag">Internal</code>
-<div class="tsd-comment tsd-typography"><p>Sets or removes a text attribute.</p>
+<div class="tsd-signature tsd-anchor-link" id="setstringattribute-1"><span class="tsd-kind-call-signature">setStringAttribute</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#setstringattribute-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Sets or removes a text attribute.</p>
 <p>An empty string removes the attribute.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Attribute name.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>Value to apply.</p>
-</div></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
-<p>Inherited from <a href="components_base.TpBase.html">TpBase</a>.<a href="components_base.TpBase.html#setstringattribute">setStringAttribute</a></p>
+</div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
+<p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setstringattribute">setStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/base/base.ts#L580">tp-components/src/components/base/base.ts:580</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/base/base.ts#L656">tp-components/src/components/base/base.ts:656</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
-<h3 class="tsd-anchor-link" id="writefile"><span>write<wbr/>File</span><a href="#writefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<h3 class="tsd-anchor-link" id="writefile"><span>write<wbr>File</span><a href="#/classes/components_filesystem.TpFilesystem.html#writefile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="writefile-1"><span class="tsd-kind-call-signature">writeFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">content</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#writefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Replaces an existing writable file content, marks it dirty and emits write/change events. Missing and readonly files are unchanged.</p>
-</div>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
+<div class="tsd-signature tsd-anchor-link" id="writefile-1"><span class="tsd-kind-call-signature">writeFile</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">content</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_filesystem.TpFilesystem.html#writefile-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Replaces an existing writable file content, marks it dirty and emits write/change events. Missing and readonly files are unchanged.</p>
+</div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">path</span>: <span class="tsd-signature-type">string</span></span></li>
-<li><span><span class="tsd-kind-parameter">content</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<li><span><span class="tsd-kind-parameter">content</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/d80bedf61dc1ca378d4d1712a9a873b31e8cf9cc/src/components/filesystem/filesystem.ts#L278">tp-components/src/components/filesystem/filesystem.ts:278</a></li></ul></aside></div></li></ul></section></section></details></div>
-<div class="col-sidebar">
-<div class="page-menu">
-<div class="tsd-navigation settings">
-<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
-<h3>Settings</h3></summary>
-<div class="tsd-accordion-details">
-<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
-<ul id="tsd-filter-options">
-<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
-<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li></ul></div>
-<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
-<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
-<h3>On This Page</h3></summary>
-<div class="tsd-accordion-details">
-<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
-<div><a href="#constructor" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
-<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Accessors</summary>
-<div><a href="#observedattributes" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>observed<wbr/>Attributes</span></a></div></details>
-<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#addfile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>File</span></a><a href="#attributechangedcallback" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>attribute<wbr/>Changed<wbr/>Callback</span></a><a href="#capturehelpsource" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>capture<wbr/>Help<wbr/>Source</span></a><a href="#closefile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>close<wbr/>File</span></a><a href="#connectedcallback" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>connected<wbr/>Callback</span></a><a href="#deletefile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>delete<wbr/>File</span></a><a href="#disconnectedcallback"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>disconnected<wbr/>Callback</span></a><a href="#ensurebasestyles" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr/>Base<wbr/>Styles</span></a><a href="#ensureglobalstyle" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr/>Global<wbr/>Style</span></a><a href="#getactivepath"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Active<wbr/>Path</span></a><a href="#getbooleanattribute" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Boolean<wbr/>Attribute</span></a><a href="#getclosestskippingcontainers" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Closest<wbr/>Skipping<wbr/>Containers</span></a><a href="#getdirtypaths"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Dirty<wbr/>Paths</span></a><a href="#getfiles"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Files</span></a><a href="#getstate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>State</span></a><a href="#getstringattribute" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>String<wbr/>Attribute</span></a><a href="#help" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>help</span></a><a href="#movefile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>move<wbr/>File</span></a><a href="#openfile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>open<wbr/>File</span></a><a href="#queryelement" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>query<wbr/>Element</span></a><a href="#readfile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>read<wbr/>File</span></a><a href="#removeattributes" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Attributes</span></a><a href="#renamefile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>rename<wbr/>File</span></a><a href="#setactivepath"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Active<wbr/>Path</span></a><a href="#setbooleanattribute" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Boolean<wbr/>Attribute</span></a><a href="#setdirtypaths"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Dirty<wbr/>Paths</span></a><a href="#setfiles"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Files</span></a><a href="#setstate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>State</span></a><a href="#setstringattribute" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>String<wbr/>Attribute</span></a><a href="#writefile"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>write<wbr/>File</span></a></div></details></div></details></div>
-<div class="site-menu">
-<nav class="tsd-navigation"><a href="../modules.html">@tp/tp-components API</a>
-<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
-<li>Loading...</li></ul></nav></div></div></div><footer>
-<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
-<div class="overlay"></div></body></html>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/62ebbc455129fe8f5b58e2b16f8fa6a9395b5050/src/components/filesystem/filesystem.ts#L280">tp-components/src/components/filesystem/filesystem.ts:280</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#/classes/components_filesystem.TpFilesystem.html#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_filesystem.TpFilesystem.html#constructor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#/classes/components_filesystem.TpFilesystem.html#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_filesystem.TpFilesystem.html#componentstyle" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="assets/icons.svg#icon-1024"></use></svg><span>component<wbr>Style</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="accessors">Accessors<a href="#/classes/components_filesystem.TpFilesystem.html#accessors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_filesystem.TpFilesystem.html#observedattributes" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="assets/icons.svg#icon-262144"></use></svg><span>observed<wbr>Attributes</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#/classes/components_filesystem.TpFilesystem.html#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#/classes/components_filesystem.TpFilesystem.html#addfile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>add<wbr>File</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#attributechangedcallback" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>attribute<wbr>Changed<wbr>Callback</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#capturehelpsource" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>capture<wbr>Help<wbr>Source</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#closefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>close<wbr>File</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#connectedcallback" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>connected<wbr>Callback</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#deletefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>delete<wbr>File</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#disconnectedcallback" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>disconnected<wbr>Callback</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#ensurebasestyles" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Base<wbr>Styles</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#ensurecomponentstyles" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Component<wbr>Styles</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#ensureglobalstyle" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>ensure<wbr>Global<wbr>Style</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#getactivepath" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Active<wbr>Path</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#getbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Boolean<wbr>Attribute</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#getclosestskippingcontainers" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#getdirtypaths" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Dirty<wbr>Paths</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#getfiles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>Files</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#getstate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>State</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#getstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>get<wbr>String<wbr>Attribute</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#help" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>help</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#movefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>move<wbr>File</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#openfile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>open<wbr>File</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#openhelphierarchy" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>open<wbr>Help<wbr>Hierarchy</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#queryelement" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>query<wbr>Element</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#readfile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>read<wbr>File</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#removeattributes" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>remove<wbr>Attributes</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#renamefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>rename<wbr>File</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#render" class="tsd-index-link tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>render</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#setactivepath" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Active<wbr>Path</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#setbooleanattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Boolean<wbr>Attribute</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#setdirtypaths" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Dirty<wbr>Paths</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#setfiles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>Files</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#setstate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>State</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#setstringattribute" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>set<wbr>String<wbr>Attribute</span></a>
+<a href="#/classes/components_filesystem.TpFilesystem.html#writefile" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="assets/icons.svg#icon-2048"></use></svg><span>write<wbr>File</span></a>
+</div></section></div></section></dd></dl></tp-accordion></article>

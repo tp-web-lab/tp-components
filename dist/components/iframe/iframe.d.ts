@@ -2,7 +2,7 @@
  * @module components/iframe
  * @summary Controlled iframe component.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-iframe>` element embeds a web page or HTML content within the current page.
  *
@@ -10,8 +10,8 @@ import { TpBase } from "../base/base.js";
  * @tagname tp-iframe
  * @attr {boolean} controls = false - Shows the internal toolbar for zoom and frame actions; controls="false" hides it.
  *
- * @attr {string} src = "" - URL of the document to embed; a nonempty srcdoc takes precedence.
- * @attr {string} srcdoc = "" - Inline HTML document to embed, taking precedence over src.
+ * @attr {string} src = "" - URL of the document to embed; takes precedence over inline HTML.
+ * @attr {string} srcdoc = "" - Inline HTML document to embed, when src is absent.
  * @attr {boolean} fullscreen = false - Allows the embedded document to request fullscreen when present.
  * @attr {string} loading = "" - Browser iframe loading policy: lazy defers offscreen loading; eager requests immediate loading. Absent leaves the browser default.
  * @attr {string} sandbox = "" - Space-separated iframe sandbox permissions, for example allow-scripts. In this component, empty or absent removes the sandbox; an empty attribute does not enable the fully restricted native sandbox.
@@ -24,22 +24,16 @@ import { TpBase } from "../base/base.js";
  *
  *
  *
- * @example
- * <tp-iframe src="/docs/components/iframe/examples/welcome.html" title="A document inside an iframe" style="height: 12rem;"></tp-iframe>
  *  @cssprop [--tp-iframe-zoom=1] Unitless scale factor applied to iframe content (1 means 100%); synchronized with the zoom attribute.
  * @event tp-iframe-change Emitted when zoom, interaction or horizontal viewport state is refreshed. overflowWidth and scrollPosition are in CSS pixels, zoom is a scale factor, and zoomText is its percentage label.
  * @eventdetail tp-iframe-change { interaction: boolean; overflowWidth: number; scrollPosition: number; zoom: number; zoomText: string }
  * @event tp-iframe-load Emitted after the inner iframe loads and its layout is refreshed. contentHeight is in CSS pixels (0 when inaccessible), hasSrcdoc indicates inline content, and src is the configured URL.
  * @eventdetail tp-iframe-load { contentHeight: number; hasSrcdoc: boolean; src: string }
+ * @example
+ * <tp-iframe src="/docs/components/iframe/examples/welcome.html" title="A document inside an iframe" style="height: 12rem;"></tp-iframe>
  */
-export declare class TpIframe extends TpBase {
-    /**
-     * Identifiant unique de la feuille de styles injectée globalement.
-     *
-     * @summary Identifiant du style global du composant.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpIframe extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Référence vers la vraie balise `<iframe>`.
      *
@@ -102,7 +96,7 @@ export declare class TpIframe extends TpBase {
      */
     static get observedAttributes(): string[];
     /**
-     * @summary URL of the document to embed; a nonempty srcdoc takes precedence.
+     * @summary URL of the document to embed; takes precedence over inline HTML.
      * @attr src
      */
     get src(): string;
@@ -113,7 +107,7 @@ export declare class TpIframe extends TpBase {
      */
     set src(value: string);
     /**
-     * @summary Inline HTML document to embed, taking precedence over src.
+     * @summary Inline HTML document to embed, when src is absent.
      * @attr srcdoc
      */
     get srcdoc(): string;
@@ -264,14 +258,6 @@ export declare class TpIframe extends TpBase {
      */
     resetZoom(value?: number): void;
     /**
-     * Injecte la feuille de styles du composant dans `document.head`
-     * si elle n’existe pas encore.
-     *
-     * @summary Injecte la feuille de styles globale du composant.
-     * @internal
-     */
-    private ensureStyles;
-    /**
      * Garantit l’existence du DOM interne.
      *
      * Structure générée :
@@ -302,13 +288,14 @@ export declare class TpIframe extends TpBase {
      *
      * @internal
      */
-    private updateAll;
+    protected render(): void;
     /**
      * Répercute les attributs publics sur la vraie balise `<iframe>`.
      *
      * @summary Synchronise les attributs de l’iframe native.
      * @internal
      */
+    private inlineDocument;
     private updateIframeAttributes;
     /**
      * Applique le niveau de zoom au composant via variable CSS.

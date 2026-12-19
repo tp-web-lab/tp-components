@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/logiku2.js";export{e as TpLogiku};

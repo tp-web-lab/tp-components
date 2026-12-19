@@ -1,5 +1,7 @@
 # Markup viewer question
 
+<tp-toc position="end" expand-all></tp-toc>
+
 `TpMarkupViewerQuestion<TViewer>` is an abstract base inheriting the shared question lifecycle through `TpEditorQuestion`. It reuses an existing markup viewer and tests the HTML produced by its parser. It does not register a custom element.
 
 | Source language | Concrete component |
@@ -49,14 +51,52 @@ All tp-components and external tools used by this component are loaded automatic
 ### Internal
 
 <!--
-@summary This component has no tp-components dependencies.
+@tp-dependency tp-console
+@summary Displays structured console output.
 -->
-No internal dependency
+<!--
+@tp-dependency tp-iframe
+@summary Controlled iframe component.
+-->
+<!--
+@tp-dependency tp-question
+@summary Base description-list container for question components.
+-->
+
+- [`<tp-console>`](#/components/console/index.md) : Displays structured console output.
+- [`<tp-iframe>`](#/components/iframe/index.md) : Controlled iframe component.
+- [`<tp-question>`](#/components/question/index.md) : Base description-list container for question components.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 
 <!--
-@summary No external dependency.
+@credit Chai https://www.chaijs.com/
+@summary Assertions in browser tests.
 -->
-No external dependency
+<!--
+@credit es-module-lexer https://github.com/guybedford/es-module-lexer
+@summary ECMAScript module import analysis.
+-->
+<!--
+@credit Lit https://lit.dev/
+@summary Web-component examples and import maps.
+-->
+<!--
+@credit Mocha https://mochajs.org/
+@summary Browser test execution.
+-->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
+
+- [Chai](https://www.chaijs.com/) : Assertions in browser tests.
+- [es-module-lexer](https://github.com/guybedford/es-module-lexer) : ECMAScript module import analysis.
+- [Lit](https://lit.dev/) : Web-component examples and import maps.
+- [Mocha](https://mochajs.org/) : Browser test execution.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

@@ -6,6 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+import type { TpComponentStyle } from "../base/base.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
 type TpTooltipPlacement = "top" | "end" | "bottom" | "start";
 /**
@@ -41,7 +42,7 @@ type TpTooltipPlacement = "top" | "end" | "bottom" | "start";
  * @eventdetail tp-tooltip-toggle { backdrop: boolean; open: boolean; outsideClick: boolean; anchor: string; placement: "top" | "end" | "bottom" | "start" }
  * @accessibility Exposes `role="tooltip"` and connects the anchor with `aria-describedby`.
  * @accessibility Shows the tooltip when its anchor receives pointer hover or keyboard focus.
- * @accessibilityresponsibility Keep tooltip content brief and do not place interactive controls inside it.
+ * @accessibilityresponsibility Keep content concise and make any links or controls keyboard accessible.
  * @accessibilityresponsibility Ensure the anchor remains understandable without the tooltip.
  * @keyboard {Escape} Closes the tooltip.
  * @example
@@ -53,16 +54,23 @@ type TpTooltipPlacement = "top" | "end" | "bottom" | "start";
  * </tp-box>
  */
 export declare class TpTooltip extends TpOverlayElement {
+    protected static readonly componentStyle: TpComponentStyle;
     protected readonly overlayName = "tp-tooltip";
     protected readonly backdropTagName = "tp-tooltip-backdrop";
     protected readonly toggleEventName = "tp-tooltip-toggle";
     protected get usesTopLayer(): boolean;
-    private static readonly styleId;
     private resizeObserver;
     private anchorEl;
     private readonly handleViewportChange;
+    private closeTimer;
+    private anchorHovered;
+    private tooltipHovered;
+    private cancelClose;
+    private scheduleClose;
     private readonly handleAnchorMouseEnter;
     private readonly handleAnchorMouseLeave;
+    private readonly handleTooltipMouseEnter;
+    private readonly handleTooltipMouseLeave;
     private readonly handleAnchorFocus;
     private readonly handleAnchorBlur;
     /**
@@ -119,7 +127,6 @@ export declare class TpTooltip extends TpOverlayElement {
     protected getToggleEventDetail(): Record<string, unknown>;
     protected isInsideInteractiveBoundary(target: Node): boolean;
     protected afterOverlayUpdate(): void;
-    private ensureStyles;
     private syncAnchor;
     private unbindAnchorEvents;
     private observeLayout;

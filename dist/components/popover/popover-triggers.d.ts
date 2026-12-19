@@ -1,15 +1,15 @@
 /**
- * Initialise les triggers externes de tp-popover sur un root donné.
+ * Installs delegated popover triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-popover-action="show|hide|toggle"`
- * - `data-tp-popover-target="<sélecteur CSS>"`
+ * - `data-tp-popover-target="<CSS selector>"`
  *
- * Attribut optionnel :
+ * Optional attribute:
  * - `data-tp-popover-exclusive`
  */
 export declare function setupTpPopoverTriggers(root?: ParentNode): void;
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export declare function teardownTpPopoverTriggers(root?: ParentNode): void;

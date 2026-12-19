@@ -3,7 +3,7 @@
  * @summary Native time field with labels, constraints, picker access, and clearing.
  */
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export type TpTimefieldLabelPosition = "top" | "bottom" | "start" | "end";
 /**
  * The custom `<tp-timefield>` element collects a time within optional limits.
@@ -22,12 +22,11 @@ export type TpTimefieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @attr {boolean} required = false - Marks the field as required.
  * @attr {boolean} readonly = false - Prevents value editing.
  * @attr {boolean} disabled = false - Disables the field and its action buttons.
+ * @attr {boolean} copy-code = false - Shows a button to copy the current value.
  * @attr {boolean} clearable = false - Shows an embedded clear button while the field has a value.
  * @event input Emitted when the selected time changes while editing.
  * @event change Emitted when the selected time is committed.
- * @event tp-clear Emitted after the embedded button clears the value.
- * @example
- * <tp-timefield label="Time" value="14:30" clearable=""></tp-timefield>
+ * @event tp-timefield-clear Emitted after the embedded button clears the value.
  *  @cssprop [--tp-timefield-background=var(--tp-paper-color)] Background of the input control, excluding its label.
  * @cssprop [--tp-timefield-border-color=var(--tp-neutral-stroke-soft)] Border color of the input control when it is not focused.
  * @cssprop [--tp-timefield-focus-color=var(--tp-brand-text-colorful)] Border color and translucent outline tint while focus is inside the control.
@@ -39,12 +38,19 @@ export type TpTimefieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @cssprop [--tp-timefield-radius=var(--tp-border-radius-sm)] Corner radius of the input control.
  * @cssprop [--tp-timefield-required-color=var(--tp-danger-text-colorful)] Color of the asterisk marking a required field.
  * @cssprop [--tp-timefield-value-font-weight=400] Font weight of the displayed input value.
+ * @example
+ * <tp-timefield label="Time" value="14:30" clearable=""></tp-timefield>
  */
-export declare class TpTimefield extends TpBase {
-    private static readonly styleId;
+export declare class TpTimefield extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private field;
     private clearButton;
     private pickerButton;
+    /** Whether copy buttons are shown. */
+    get copyCode(): boolean;
+    set copyCode(value: boolean);
+    /** Return the current value for clipboard actions. */
+    getValue(): string;
     static get observedAttributes(): string[];
     /** Visible label associated with the native time input. */
     get label(): string;
@@ -91,9 +97,9 @@ export declare class TpTimefield extends TpBase {
     focus(options?: FocusOptions): void;
     /** Opens the native time picker when supported by the browser. */
     showPicker(): void;
-    /** Clears the selected time and emits `input`, `change`, and `tp-clear`. */
+    /** Clears the selected time and emits `input`, `change`, and `tp-timefield-clear`. */
     clear(): void;
-    private render;
+    protected render(): void;
     private createButton;
     private sync;
     private readonly handleInput;

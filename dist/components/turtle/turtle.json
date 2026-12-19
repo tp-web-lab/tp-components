@@ -1,7 +1,7 @@
 {
   "tagname": "tp-turtle",
   "classname": "TpTurtle",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides a turtle DSL rendering component.",
   "examples": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "name": "download-name",
-      "description": "Filename for SVG downloads. The .svg extension is appended when missing; empty uses turtle.svg.",
+      "description": "Base filename for image downloads. The selected format supplies the extension.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -48,7 +48,7 @@
     },
     {
       "name": "replay-label",
-      "description": "Text of the button that replays the drawing commands; empty uses Replay.",
+      "description": "Accessible label of the button that replays the drawing commands; empty uses Replay.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -57,7 +57,7 @@
     },
     {
       "name": "save-label",
-      "description": "Text of the SVG download button; empty uses Save SVG.",
+      "description": "Accessible label of the image export menu; empty uses Save image.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -83,13 +83,62 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "downloadCurrentSvg(): Promise<void>",
+      "inherited": false,
+      "description": "Saves the complete drawing as an SVG through the image export menu."
+    },
+    {
+      "name": "exportSvg(): string",
+      "inherited": false,
+      "description": "Exports the complete drawing, even during animated replay."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "replayCurrentProgram(): void",
+      "inherited": false,
+      "description": "Replays the current turtle program from its beginning."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-save-image",
+      "summary": "Downloads an anchored image as SVG, PNG or WebP."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
   "credits": [
@@ -99,10 +148,11 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-turtle></tp-turtle>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-turtle width=\"420\" height=\"220\" label=\"A square\">\n    <script type=\"tp/turtle\">\n      turtle x=0 y=0 heading=0 speed=6\n      forward 80\n      right 90\n      forward 80\n    </script>\n  </tp-turtle>\n  ```\n\n  The component also accepts `tp/turtle` and `tp/tp-turtle`.\n\nexternal file\n: ```html\n  <tp-turtle src=\"./drawing.turtle\"></tp-turtle>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/turtle/turtle.js\";\n\n  const component = document.createElement(\"tp-turtle\");\n  component.setAttribute(\"width\", \"420\");\n  component.setAttribute(\"height\", \"220\");\n  component.setAttribute(\"label\", \"A square\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/turtle\");\n  script.textContent = \"turtle x=0 y=0 heading=0 speed=6\\nforward 80\\nright 90\\nforward 80\\nright 90\\nforward 80\\nright 90\\nforward 80\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Turtle",
     "introduction": "The custom `<tp-turtle>` element provides a turtle DSL rendering component.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | View the drawing and use the available replay and download controls. |\n| Replay | Runs the drawing program again. |\n| Save SVG | Saves the generated drawing as SVG. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"reset\" size=\"2em\"} Replay | Restart the drawing from the beginning. |\n| :tp-icon:{name=\"image-download\" size=\"2em\"} Save image | Choose SVG, PNG or WebP to save the complete drawing. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

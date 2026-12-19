@@ -1,4 +1,4 @@
-import{E as e,f as t,n,t as r}from"../../chunks/playground-build-utils.js";function i(e){return JSON.stringify(e).replaceAll(`<\/script`,`<\\/script`)}async function a(a,o={}){let s=e(a,{entry:o.entry,priorityPaths:[`/index.md`,`/main.md`],extensions:[`.md`,`.markdown`],fallbackToFirstFile:!1});if(s===void 0)throw Error(`No Markdown entry file found.`);let c=t(a,`/index.html`)?.content??``,l=i(Object.fromEntries(a.files.map(e=>[e.path,e.content]))),u=i(s.path);return{html:`
+import{createCommonRuntimeScript as e,createConsoleBridgeScript as t,findProjectFile as n,resolveEntryFile as r}from"../playground/playground-build-utils.js";function i(e){return JSON.stringify(e).replaceAll(`<\/script`,`<\\/script`)}async function a(a,o={}){let s=r(a,{entry:o.entry,priorityPaths:[`/index.md`,`/main.md`],extensions:[`.md`,`.markdown`],fallbackToFirstFile:!1});if(s===void 0)throw Error(`No Markdown entry file found.`);let c=n(a,`/index.html`)?.content??``,l=i(Object.fromEntries(a.files.map(e=>[e.path,e.content]))),u=i(s.path);return{html:`
 <!doctype html>
 <html>
 <head>
@@ -19,8 +19,8 @@ import{E as e,f as t,n,t as r}from"../../chunks/playground-build-utils.js";funct
   </style>
 </head>
 <body>
-  ${r()}
-  ${n()}
+  ${e()}
+  ${t()}
 
   <script>
     const tpMarkdownPlaygroundFiles = ${l};

@@ -1,6 +1,6 @@
 # Design tokens
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all brand></tp-toc>
 
 Design tokens are the shared visual contract of `tp-components`. They keep components consistent, make light and dark themes predictable, and centralize accessibility-sensitive decisions such as text contrast and focus visibility. The source of truth is `src/components/base/tp-tokens.css`.
 

@@ -11,6 +11,8 @@ import { TpMarkupMultiPages, type TpMarkupMultiPagesLanguage } from "../markup-m
  *
  * @summary Presents LaTeX documents with navigation between pages.
  * @tagname tp-latex-multi-pages
+ * @accessibility The reader provides a labelled, focusable main region for the current page.
+ * @accessibilityresponsibility Use distinct page titles and descriptive links in the navigation tree.
  * @example
  * <tp-latex-multi-pages repository="/docs/components/_shared/intro-documents/latex" label="A small guide" menu=""></tp-latex-multi-pages>
  */

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-accordion",
   "classname": "TpAccordion",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Organizes content into sections that readers can expand and collapse.",
   "examples": [
     {
@@ -45,9 +45,24 @@
       "description": "Closes the section at the zero-based index without changing other sections."
     },
     {
+      "name": "focusHeader(index: number): void",
+      "inherited": false,
+      "description": "Moves focus to the header at the given zero-based section index."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "open(index: number): void",
       "inherited": false,
       "description": "Opens the section at the zero-based index; in single mode, closes the previously open section."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "toggle(index: number): void",
@@ -66,6 +81,16 @@
       "name": "--tp-accordion-item-gap",
       "default": "0",
       "description": "Gap between consecutive accordion items."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
     }
   ],
   "dependencies": [
@@ -75,6 +100,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-accordion></tp-accordion>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the description list directly inside the **`<tp-accordion>`** element.\n\n  ```html\n  <tp-accordion>\n    <dl>\n      <dt>What is HTML?</dt><dd>The language used to structure web pages.</dd>\n      <dt>What is CSS?</dt><dd>The language used to style web pages.</dd>\n    </dl>\n  </tp-accordion>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/accordion/accordion.js\";\n\n  const component = document.createElement(\"tp-accordion\");\n  component.setAttribute(\"open-indexes\", \"1\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"What is HTML?\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.textContent = \"The language used to structure web pages.\";\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"What is CSS?\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  dd2.textContent = \"The language used to style web pages.\";\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"What is Javascript?\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  dd3.textContent = \"The language used to define the behaviour of web pages.\";\n  dl.append(dd3);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Accordion",
     "introduction": "The custom `<tp-accordion>` element organizes content into sections that readers can expand and collapse.",

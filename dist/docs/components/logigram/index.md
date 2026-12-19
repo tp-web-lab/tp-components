@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="logigram" library="components" size="1.25em"></tp-icon> Logigram
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-logigram>` element solves logic-grid puzzles by matching items across categories using written clues.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-logigram label="The reading club">
@@ -48,12 +40,6 @@ The custom `<tp-logigram>` element solves logic-grid puzzles by matching items a
 </tp-logigram>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -62,11 +48,97 @@ The custom `<tp-logigram>` element solves logic-grid puzzles by matching items a
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-logigram></tp-logigram>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place a description list (`<dl>`) directly inside `<tp-logigram>`.
+
+  ```html
+  <tp-logigram label="The reading club">
+    <dl>
+      <dt>Prompt</dt>
+      <dd><p>Three readers chose different books and drinks. Find every match.</p></dd>
+      <dt>Categories</dt>
+      <dd>
+    <ul>
+      <li>Readers<ul><li>Ada</li><li>Ben</li><li>Cleo</li></ul></li>
+      <li>Books<ul><li>Poetry</li><li>History</li><li>Science</li></ul></li>
+      <li>Drinks<ul><li>Tea</li><li>Juice</li><li>Water</li></ul></li>
+    </ul>
+    </dd>
+      <dt>Clues</dt>
+      <dd>
+    <ol>
+      <li>Ada chose Poetry.</li>
+      <li>The History reader drank Juice.</li>
+      <li>Ben drank Water.</li>
+      <li>Cleo did not choose Poetry.</li>
+    </ol>
+    </dd>
+      <dt>Solution</dt>
+      <dd>
+    <ol>
+      <li><ul><li>Ada</li><li>Poetry</li><li>Tea</li></ul></li>
+      <li><ul><li>Ben</li><li>Science</li><li>Water</li></ul></li>
+      <li><ul><li>Cleo</li><li>History</li><li>Juice</li></ul></li>
+    </ol>
+  </dd>
+    </dl>
+  </tp-logigram>
+  ```
+
+internal script
+: Use a child script of type `tp/logigram` or `tp/tp-logigram` containing the HTML lists defining the puzzle.
+
+external file
+: ```html
+  <tp-logigram src="/docs/components/logigram/examples/attributes-src-file1.md"></tp-logigram>
+  ```
+
+Javascript API
+: ```js
+  import "/components/logigram/logigram.js";
+
+  const component = document.createElement("tp-logigram");
+  component.setAttribute("label", "Visitors and drinks");
+  component.setAttribute("src", "/docs/components/logigram/examples/attributes-src-file1.md");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To rule out competing matches after a positive match, add the boolean `auto-exclude` attribute.
+- To prevent playing and using game controls, add the boolean `disabled` attribute.
+- To title the puzzle, set `label` to the title text.
+- To load a Markdown logic puzzle, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To clear its mark, press <kbd>Delete</kbd>/<kbd>Backspace</kbd> in a cell.
+- To change the mark in the focused matrix cell, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To move to the adjacent matrix cell, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd>.
+
 ### Authoring
 
 The panel heading is always **Logigram**, with the shared game controls grouped on its right. On narrow panels, the controls wrap below the heading. A custom `label` appears below the header as the puzzle title.
 
-### Rules
+#### Rules
 
 Each category contains the same number of distinct items. Every pair of categories has a matrix. The matrices form one triangular grid with shared category and item headers. With three categories, two matrices sit side by side above a third matrix on the left. Mark a cell × when the two items cannot belong together, ✓ when they do, or leave it unknown. Use the clues, one-to-one exclusion, elimination and transitivity to identify every matching pair.
 
@@ -74,11 +146,11 @@ Help → Show all incorrect boxes compares your marks with the authored solution
 
 With `auto-exclude`, marking yes also marks the competing cells in that matrix row and column as no. This does not infer transitive matches in other matrices. Undo reverses the entire move including these exclusions. Clearing a yes does not automatically erase earlier exclusions; use Undo to reverse them.
 
-### Results table
+#### Results table
 
 The Results table below the matching grid has one row for each item in the first category. It fills in associations established by yes marks, one-to-one elimination and transitive deductions from the current grid. Unknown associations remain **—**. The table does not consult the authored solution and does not change your marks. Contradictory marks show a warning instead of inferred results. Undo, Redo and Reset update the table immediately.
 
-### Authoring native lists
+#### Authoring native lists
 
 Inside the component, write one definition list (`dl`) with four terms (`dt`), each followed by its content (`dd`). Sections are identified by name, independently of their order; names are case-insensitive. Each section must appear exactly once.
 
@@ -155,15 +227,60 @@ Solution
 
 The same list structure works in HTML, AsciiDoc and reStructuredText. `src` loads a Markdown file containing the definition list with these four sections, without a surrounding `tp-logigram` directive. It overrides inline content; removing it restores the original inline puzzle. A changed source starts a fresh game. Labels and clues are displayed as text.
 
-### Programming notes
-
-`value` returns a copy of the cell states (0 unknown, -1 no, 1 yes), grouped by category pair, then row and column. `reset()`, `undo()` and `redo()` modify the grid; `check()` returns `{ correct, total, errors, complete }`, or null when disabled or not ready. Errors are cell indexes. `tp-logigram-change` carries `{ value }`; `tp-logigram-check` carries the check result. Both events bubble. Disconnecting and reconnecting preserves the loaded game.
-
-### References
+#### References
 
 Game principles: [integrammes.fr — help](https://integrammes.fr/?action=aide). The demonstration puzzles above are original examples.
 
-### Importing
+### Programming
+
+#### Programming notes
+
+`value` returns a copy of the cell states (0 unknown, -1 no, 1 yes), grouped by category pair, then row and column. `reset()`, `undo()` and `redo()` modify the grid; `check()` returns `{ correct, total, errors, complete }`, or null when disabled or not ready. Errors are cell indexes. `tp-logigram-change` carries `{ value }`; `tp-logigram-check` carries the check result. Both events bubble. Disconnecting and reconnecting preserves the loaded game.
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-logigram`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -184,7 +301,7 @@ import
   import "/path/to/components/logigram/logigram.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/logigram/logigram.js";
   ```
@@ -193,33 +310,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Match three readers with their books and drinks using the triangular grid, and use Assist… → Show all incorrect boxes to verify the matches.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Automatic exclusions
-: Solve the reading club puzzle across three matrices. Observe automatic exclusions and use Undo to reverse a move.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/logigram/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -277,6 +369,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
@@ -290,6 +386,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 
 ### External
 

@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
@@ -84,6 +88,7 @@
  */
 import "../playground/playground.js";
 import type { TpFile } from "../filesystem/filesystem.types.js";
+import type { TpMarkupExtensionId } from "../markup-playground/markup-extension.types.js";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import { TpPlayground } from "../playground/playground.js";
 import type { TpExampleProjectMetadata } from "../playground/playground-example-loader.js";
@@ -96,10 +101,15 @@ export { TpRestructuredTextProject } from "./restructuredtext-project.js";
  *
  * @summary Edits and renders a reStructuredText project.
  * @tagname tp-restructuredtext-playground
+ * @cssprop [--tp-restructuredtext-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-restructuredtext-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-restructuredtext-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-restructuredtext-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a reStructuredText playground project to load at initialization.
  * @attr {string} src = "" - JSON project or restructuredtext source file to load.
  *
+ * @keyboard {Shift+Enter} Run the current project.
  * @example
  * <tp-restructuredtext-playground src="/docs/components/_shared/intro-projects/restructuredtext.json"></tp-restructuredtext-playground>
  */
@@ -117,7 +127,8 @@ export declare class TpRestructuredTextPlayground extends TpPlayground<TpRestruc
     protected getAdditionalToolbarMenuItems(): string;
     protected handleAdditionalToolbarAction(action: string): boolean;
     private getActiveMarkupExtensionIds;
-    private applyMarkupExtensions;
+    /** Replaces the enabled reStructuredText extensions, retaining current file edits. */
+    setExtensions(activeIds: ReadonlySet<TpMarkupExtensionId>): Promise<void>;
     private syncToolbarExtensionChecks;
     protected get exampleCategory(): string;
     protected get exampleGroup(): string;

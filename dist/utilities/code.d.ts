@@ -1,5 +1,5 @@
 /**
- * @module utilities/code
+ * @module utilities/code-and-viewers/code
  * @summary Utilities for loading, normalizing, and detecting source code blocks.
  */
 /**
@@ -54,7 +54,7 @@ export declare function getLanguageFromFilename(filename: string): string;
  * @returns Resolved file data.
  * @throws {Error} If loading fails.
  */
-export declare function getCodeFromFile(filename: string, language?: string): Promise<TpResolvedCode>;
+export declare function getCodeFromFile(filename: string, language?: string, host?: Element): Promise<TpResolvedCode>;
 /**
  * Searches for a `<script type="tp/<language>">` in a container and returns
  * its dedented content, logical name, and resolved language.
@@ -70,7 +70,7 @@ export declare function getCodeFromFile(filename: string, language?: string): Pr
  * @param root Search root element. Defaults to `document`.
  * @returns Resolved script data, or `null` if no matching script is found.
  */
-export declare function getCodeFromScript(language?: string, root?: ParentNode): TpResolvedCode | null;
+export declare function getCodeFromScript(language?: string, root?: ParentNode, host?: Element | null): TpResolvedCode | null;
 /**
  * Searches for a `<template>` in a container and returns its content, logical
  * name, and resolved language.

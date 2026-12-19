@@ -1,53 +1,5 @@
 /** @module components/logigram */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
- */
-/**
- * @tp-dependency tp-checkbox-list
- * @summary Transforms a list into a group of checkboxes.
- */
-/**
- * @tp-dependency tp-chronometer
- * @summary Chronometer component with play, pause and stop controls.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../checkbox-list/checkbox-list.js";
 import { type LogigramMark, LogigramModel } from "./logigram-model.js";
@@ -56,6 +8,8 @@ import { type LogigramMark, LogigramModel } from "./logigram-model.js";
  *
  * @summary Solves logic-grid puzzles by matching items across categories using written clues.
  * @tagname tp-logigram
+ * @cssprop [--tp-logigram-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-logigram-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} label = "Logigram" - Puzzle title.
  * @attr {string} src = "" - Markdown file containing Prompt, Categories, Clues and Solution definitions.
  * @attr {boolean} auto-exclude = false - Marks other cells in the same pair row and column as no after a yes.
@@ -67,6 +21,10 @@ import { type LogigramMark, LogigramModel } from "./logigram-model.js";
  * @keyboard {Enter / Space} Cycles the focused cell through unknown, no and yes, or activates a control.
  * @keyboard {Arrow keys} Moves between cells in the same category pair.
  * @keyboard {Delete / Backspace} Clears the focused cell.
+ *  @accessibility Uses a labelled table with category headers and native cell buttons whose accessible names include both matched items and the current yes, no or unknown state.
+ * @accessibility Arrow keys move between cells, Enter or Space changes a cell, and Delete or Backspace clears it; disabled state is forwarded to game controls.
+ * @accessibility Announces selection and checking feedback through status regions and exposes checked errors with aria-invalid.
+ * @accessibilityresponsibility Provide clear category names, item names and written clues; keep all information needed to solve the puzzle available as text.
  * @example
  * <tp-logigram label="The reading club">
  *   <dl>
@@ -99,12 +57,9 @@ import { type LogigramMark, LogigramModel } from "./logigram-model.js";
  * </dd>
  *   </dl>
  * </tp-logigram>
- *  @accessibility Uses a labelled table with category headers and native cell buttons whose accessible names include both matched items and the current yes, no or unknown state.
- * @accessibility Arrow keys move between cells, Enter or Space changes a cell, and Delete or Backspace clears it; disabled state is forwarded to game controls.
- * @accessibility Announces selection and checking feedback through status regions and exposes checked errors with aria-invalid.
- * @accessibilityresponsibility Provide clear category names, item names and written clues; keep all information needed to solve the puzzle available as text.
  */
-export declare class TpLogigram extends TpBase {
+export declare class TpLogigram extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private model;
     private original;
     private revision;
@@ -140,7 +95,8 @@ export declare class TpLogigram extends TpBase {
     protected attributeChangedCallback(name: string): void;
     private schedule;
     private load;
-    private move;
+    /** Marks a cell by its zero-based index and applies the configured automatic exclusions. */
+    markCell(index: number, mark: LogigramMark): void;
     private changed;
     /** Clears the grid; the reset can be undone. */
     reset(): void;
@@ -150,10 +106,26 @@ export declare class TpLogigram extends TpBase {
     redo(): void;
     /** Checks all marked cells and counts correct matches. Unknown negatives need not be filled. */
     check(): ReturnType<LogigramModel["check"]> | null;
-    private render;
+    protected render(): void;
     private createCell;
+    /** Focuses the neighbouring box in the same category pair. */
+    moveFocus(index: number, vertical: number, horizontal: number): void;
     private updateAssistance;
     private update;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
+    /** Clears incorrect marks from the grid. */
+    clearIncorrect(): void;
+    /** Reveals the selected grid box. */
+    revealCell(): void;
+    /** Reveals the selected category pair. */
+    revealBlock(): void;
+    /** Reveals the complete grid and checks the result. */
+    revealSolution(): void;
+    /** Shares assistance between the menu and named actions. */
+    private assist;
 }
 declare global {
     interface HTMLElementTagNameMap {

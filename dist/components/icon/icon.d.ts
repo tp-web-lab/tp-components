@@ -2,15 +2,15 @@
  * @module components/icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-icon>` element displays icons and vector images.
  *
  * @summary Displays icons and vector images.
  * @tagname tp-icon
  * @attr {string} name = "" - Icon identifier in the selected library, for example heart or settings. Used when no inline SVG or successfully loaded src is available.
- * @attr {string} library = "tp" - Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.
- * @attr {string} src = "" - URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. Inline SVG takes precedence; a failed load falls back to name, then the fallback settings.
+ * @attr {string} library = "tp" - Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, chess, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.
+ * @attr {string} src = "" - URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. The file takes precedence over inline SVG. A failed load falls back to inline SVG, name, then the fallback settings.
  * @attr {string} size = "1em" - Base width and height as a CSS length, for example 24px, 2rem or 1.5em. The scale factor multiplies both dimensions; 1em follows the surrounding font size.
  * @attr {string} color = "" - CSS color applied to the SVG and its colorizable fills and strokes, for example red, #2563eb or var(--brand-color). Empty inherits the surrounding text color; explicit fixed SVG colors are preserved.
  * @attr {number} scale = 1 - Positive numeric multiplier for size, for example 0.5 to halve it or 2 to double it. Zero, negative and invalid values use 1. Changes the space occupied by the icon.
@@ -20,16 +20,12 @@ import { TpBase } from "../base/base.js";
  * @attr {boolean} spin = false - Continuously rotates the SVG once per second when present, overriding rotate. Respects the reduced-motion preference. Remove the attribute to stop; writing false still enables it.
  * @attr {string} fallback = "" - Plain text displayed only when no SVG can be resolved, including fallback-icon. For example, use ? for an unavailable icon. Empty leaves the reserved icon area blank.
  * @attr {string} fallback-icon = "" - Backup icon identifier used when inline SVG, src and name provide no icon. Looked up in the selected library, then in tp; if unavailable, fallback text is used.
+ *  @cssprop [--tp-icon-size=1em] Width and height of the rendered icon; assigned internally from size multiplied by scale.
  * @example
  * <tp-icon name="heart" size="3rem" aria-label="Heart"></tp-icon>
- *  @cssprop [--tp-icon-size=1em] Width and height of the rendered icon; assigned internally from size multiplied by scale.
  */
-export declare class TpIcon extends TpBase {
-    /**
-     * @summary Component global style ID.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpIcon extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextSvgId;
     /**
      * @summary Internal rendering container.
@@ -58,7 +54,7 @@ export declare class TpIcon extends TpBase {
      */
     set name(value: string);
     /**
-     * @summary Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.
+     * @summary Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, chess, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.
      * @attr library
      * @default tp
      */
@@ -69,7 +65,7 @@ export declare class TpIcon extends TpBase {
      */
     set library(value: string);
     /**
-     * @summary URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. Inline SVG takes precedence; a failed load falls back to name, then the fallback settings.
+     * @summary URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. The file takes precedence over inline SVG. A failed load falls back to inline SVG, name, then the fallback settings.
      * @attr src
      */
     get src(): string;
@@ -188,7 +184,7 @@ export declare class TpIcon extends TpBase {
      * @returns Return value.
      * @internal
      */
-    private update;
+    protected render(): Promise<void>;
     /**
      * @summary API documentation summary.
      * @returns Return value.
@@ -233,11 +229,6 @@ export declare class TpIcon extends TpBase {
      * @internal
      */
     private ensureContainer;
-    /**
-     * @summary API documentation summary.
-     * @internal
-     */
-    private ensureStyles;
 }
 /**
  * @summary API documentation summary.

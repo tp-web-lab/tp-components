@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="checkers" library="components" size="1.25em"></tp-icon> Checkers
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-checkers>` element displays international draughts positions and plays out endgames.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-checkers position="W:W32,34,K46:B17,19,K5" draggable-pieces=""></tp-checkers>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,7 +18,60 @@ The custom `<tp-checkers>` element displays international draughts positions and
 <!-- -->
 ## Usage
 
-### International draughts
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-checkers></tp-checkers>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/checkers/checkers.js";
+
+  const component = document.createElement("tp-checkers");
+  component.setAttribute("position", "W:W32,34,K46:B17,19,K5");
+  component.setAttribute("draggable-pieces", "");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To enable human moves by dragging, clicking or keyboard, add the boolean `draggable-pieces` attribute.
+- To enable piece movement with the legacy HTML spelling, add the boolean `draggablepieces` attribute.
+- To initialize the draughts board from FEN, set `fen` to the position string.
+- To orient the board, set `orientation` to the side to display at the bottom.
+- To restore a draughts position, set `position` to a draughts FEN string.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To move focus to the next playable square in the displayed direction, without wrapping across board edges, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd>.
+- To cancel a selection, drag or pending capture-path choice without playing a move, press <kbd>Escape</kbd>.
+- To select a piece or make the focused legal move, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the board.
+
+### Authoring
+
+#### International draughts
 
 The component uses a 10 × 10 board with twenty men per side in its starting position. White moves first. The fifty playable dark squares are numbered 1–50 from Black's back row to White's back row; their numbers do not change when the board is flipped.
 
@@ -40,7 +79,7 @@ Men move one diagonal square forward and capture in either direction. Kings move
 
 A side loses when it has no pieces or no legal move. The component automatically stops on threefold repetition, twenty-five consecutive king-only moves by each side without a capture, or the limited-material endgame limits: five moves per side for one or two pieces including a king against a lone king, and sixteen for three pieces including a king against a lone king. A win on the final allowed move takes precedence. These rules follow the [FMJD international draughts rules](https://www.fmjd.org/docs/Annex_1.pdf).
 
-### Positions and draughts FEN
+#### Positions and draughts FEN
 
 `position` and `fen` accept draughts FEN, for example `W:W32,34,K46:B17,19,K5`. The first letter is the side to move; the next two fields list White and Black pieces. Prefix kings with `K`. Increasing ranges such as `31-50` are accepted. The default is `W:W31-50:B1-20`. This is draughts notation, rather than the six-field FEN used by chess.
 
@@ -48,7 +87,7 @@ On initial connection, `fen` takes precedence over `position`. Afterwards, chang
 
 `setPosition({ "32": "wM", "5": "bK" })` accepts a numbered piece map. Codes are `wM`, `wK`, `bM` and `bK`: white/black man/king. Object input starts with White to move. An empty map or `clear()` creates a non-playable empty board.
 
-### Orientation and human input
+#### Orientation and human input
 
 `orientation="white"` (default) puts White at the bottom; `orientation="black"` puts Black at the bottom. Flipping does not change the side to move.
 
@@ -56,7 +95,19 @@ On initial connection, `fen` takes precedence over `position`. Afterwards, chang
 
 A move includes the entire capture sequence. Highlights show its final destination. If several legal routes share that destination, a route chooser lets the player select the intermediate landings. Promotion is automatic.
 
-### JavaScript API
+#### Playback and history
+
+`user/random` enables human moves for the chosen side; `random/random` locks human input and plays both sides. Random play illustrates legal continuations; it does not search for the best move. Automatic play stops on a game result, a new position, Stop/Pause, or disconnection. Reconnection preserves the board without restarting playback.
+
+The sidebar shows the last move, captured pieces by color and a numbered history, such as `1. White man: 32 → 21 → 12`. Black's reply is numbered `1…`. Captures are recorded only from moves played in this component. Playback controls sit beneath the board, beside the status. Taking a different move after going back replaces the remaining recorded continuation.
+
+### Programming
+
+#### Events
+
+`tp-checkers-change` supplies `{ fen, position }` after loading, playing or navigating. `tp-checkers-move` supplies `{ from, to, path, captures, promotion, fen }` after a complete turn. Captures contain `square`, `color` (`w`/`b`) and `type` (`m`/`k`). `tp-checkers-end` supplies `{ fen, result }` when a played move ends the game. `tp-checkers-error` supplies `{ message }` for invalid positions or play parameters. Events bubble. Illegal or ambiguous API moves return false without changing the board.
+
+#### JavaScript API
 
 Import the component before calling its methods. Square arguments accept numbers or strings from 1 to 50, independently of orientation.
 
@@ -89,17 +140,50 @@ checkers.move(32, 12, [32, 21, 12]);
 checkers.previousMove();
 ~~~
 
-### Playback and history
+#### From a programming language
 
-`user/random` enables human moves for the chosen side; `random/random` locks human input and plays both sides. Random play illustrates legal continuations; it does not search for the best move. Automatic play stops on a game result, a new position, Stop/Pause, or disconnection. Reconnection preserves the board without restarting playback.
+Each program displays the **Basic usage** example for `tp-checkers`. Select **Code** to see or edit the program.
 
-The sidebar shows the last move, captured pieces by color and a numbered history, such as `1. White man: 32 → 21 → 12`. Black's reply is numbered `1…`. Captures are recorded only from moves played in this component. Playback controls sit beneath the board, beside the status. Taking a different move after going back replaces the remaining recorded continuation.
+::::: tp-tabs
+JavaScript
+:
 
-### Events
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
 
-`tp-checkers-change` supplies `{ fen, position }` after loading, playing or navigating. `tp-checkers-move` supplies `{ from, to, path, captures, promotion, fen }` after a complete turn. Captures contain `square`, `color` (`w`/`b`) and `type` (`m`/`k`). `tp-checkers-end` supplies `{ fen, result }` when a played move ends the game. `tp-checkers-error` supplies `{ message }` for invalid positions or play parameters. Events bubble. Illegal or ambiguous API moves return false without changing the board.
+OCaml
+:
 
-### Importing
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -120,7 +204,7 @@ import
   import "/path/to/components/checkers/checkers.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/checkers/checkers.js";
   ```
@@ -129,39 +213,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Explore an international draughts endgame with men and kings. Select a piece to see its legal destinations, then play a complete turn or try random play.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Majority capture
-: Select the man on 32 and capture 27 then 17 by choosing destination 12. The shorter capture from 34 is unavailable because the maximum capture is compulsory.
-
-Flying kings
-: Select the king on 32 to compare distant landing squares. Captured pieces block further jumps until the turn ends.
-
-Crowning a man
-: Move the white man from 7 to 1 or 2. It becomes a king automatically at the end of the move.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/checkers/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -215,6 +268,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
@@ -227,6 +284,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+#### See also
+
+- [`<tp-chess>`](#/components/chess/index.md) : Explore chess positions with the same playback controls.
 
 ### External
 
@@ -234,8 +296,4 @@ All tp-components and external tools used by this component are loaded automatic
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-chess>`](#/components/chess/index.md) : Explore chess positions with the same playback controls.
 <!-- tp-docgen:dependencies:end -->

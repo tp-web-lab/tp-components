@@ -1,0 +1,1 @@
+import{n as e,t}from"../../chunks/theorem.js";export{t as TpTheorem,e as theoremTypes};

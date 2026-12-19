@@ -1,7 +1,7 @@
 {
   "tagname": "tp-avatar-group",
   "classname": "TpAvatarGroup",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Groups avatars into a compact visual collection.",
   "examples": [
     {
@@ -38,7 +38,18 @@
       "default": "\"horizontal\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
     {
@@ -50,6 +61,16 @@
       "name": "--tp-avatar-group-overlap",
       "default": "0.75rem",
       "description": "Overlap distance between adjacent avatars along the current orientation; updated from the offset attribute."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
     }
   ],
   "dependencies": [
@@ -63,6 +84,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-avatar-group></tp-avatar-group>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-avatar-group>`** element.\n\n  ```html\n  <tp-avatar-group>\n    <tp-avatar initials=\"AL\" label=\"Ada Lovelace\"></tp-avatar>\n    <tp-avatar initials=\"GH\" label=\"Grace Hopper\"></tp-avatar>\n    <tp-avatar initials=\"KT\" label=\"Katherine Johnson\"></tp-avatar>\n  </tp-avatar-group>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/avatar-group/avatar-group.js\";\n  import \"/components/avatar/avatar.js\";\n\n  const component = document.createElement(\"tp-avatar-group\");\n  const avatar = document.createElement(\"tp-avatar\");\n  avatar.setAttribute(\"initials\", \"AL\");\n  avatar.setAttribute(\"label\", \"Ada Lovelace\");\n  component.append(avatar);\n  const avatar2 = document.createElement(\"tp-avatar\");\n  avatar2.setAttribute(\"initials\", \"GH\");\n  avatar2.setAttribute(\"label\", \"Grace Hopper\");\n  component.append(avatar2);\n  const avatar3 = document.createElement(\"tp-avatar\");\n  avatar3.setAttribute(\"initials\", \"KT\");\n  avatar3.setAttribute(\"label\", \"Katherine Johnson\");\n  component.append(avatar3);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Avatar group",
     "introduction": "The custom `<tp-avatar-group>` element groups avatars into a compact visual collection.",

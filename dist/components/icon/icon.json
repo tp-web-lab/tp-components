@@ -1,7 +1,7 @@
 {
   "tagname": "tp-icon",
   "classname": "TpIcon",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays icons and vector images.",
   "examples": [
     {
@@ -57,7 +57,7 @@
     },
     {
       "name": "library",
-      "description": "Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.",
+      "description": "Registry containing name and the first fallback-icon lookup. Built-in libraries: tp, chess, languages, flags, numbers, letters, screens and components. Custom registered libraries are also accepted.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -111,7 +111,7 @@
     },
     {
       "name": "src",
-      "description": "URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. Inline SVG takes precedence; a failed load falls back to name, then the fallback settings.",
+      "description": "URL of an SVG file to load. Relative URLs resolve against the containing source document when available, otherwise the page URL. The file takes precedence over inline SVG. A failed load falls back to inline SVG, name, then the fallback settings.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -119,9 +119,30 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-icon-size",
       "default": "1em",
@@ -135,6 +156,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-icon></tp-icon>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/icon` or `tp/tp-icon` containing SVG.\n\nexternal file\n: ```html\n  <tp-icon src=\"/docs/components/icon/examples/attributes-src-file1.svg\"></tp-icon>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/icon/icon.js\";\n\n  const component = document.createElement(\"tp-icon\");\n  component.setAttribute(\"name\", \"heart\");\n  component.setAttribute(\"size\", \"3rem\");\n  component.setAttribute(\"aria-label\", \"Heart\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Icons",
     "introduction": "The custom `<tp-icon>` element displays icons and vector images.",

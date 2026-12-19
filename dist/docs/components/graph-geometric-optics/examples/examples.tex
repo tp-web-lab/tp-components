@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcTpGraphGeometricOptics[id=optics-example,grid,grid-size=20,message=Move the lens or screen and inspect the paraxial analysis.,src=/docs/components/graph-geometric-optics/examples/converging-lens.json]{}
+\wcTpGraphGeometricOptics[id=optics-example,toolbar,grid,grid-size=20,message={Move the lens or screen and inspect the paraxial analysis.},src=/docs/components/graph-geometric-optics/examples/converging-lens.json]{}
 \end{document}
 
 % !tp-example Javascript API
@@ -14,6 +14,7 @@ const example = document.createDocumentFragment();
 
 const element1 = document.createElement("tp-graph-geometric-optics");
 element1.setAttribute("id", "optics-example");
+element1.setAttribute("toolbar", "");
 element1.setAttribute("grid", "");
 element1.setAttribute("grid-size", "20");
 element1.setAttribute("message", "Move the lens or screen and inspect the paraxial analysis.");

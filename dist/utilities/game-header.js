@@ -1,1 +1,1 @@
-import{a as e,i as t,n,r,t as i}from"../chunks/game-header.js";export{i as gameActivity,n as mountGameHeader,r as mountLegacyGameHeader,t as resetGameClock,e as updateGameHeader};
+import{a as e,i as t,n,o as r,r as i,s as a,t as o}from"../chunks/game-header.js";export{o as gameActivity,n as mountGameHeader,i as mountLegacyGameHeader,t as resetGameClock,e as showGameRules,r as toggleGameHelp,a as updateGameHeader};

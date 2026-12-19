@@ -1,7 +1,7 @@
 {
   "tagname": "tp-inline",
   "classname": "TpInline",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Arranges content side by side in a single row.",
   "examples": [
     {
@@ -47,9 +47,30 @@
       "default": "false"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-inline-gap",
       "default": "0.5rem",
@@ -63,6 +84,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-inline></tp-inline>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-inline>`** element.\n\n  ```html\n  <tp-inline gap=\"1rem\" align=\"center\">\n      <tp-button>Previous</tp-button><span>Page 2 of 5</span><tp-button>Next</tp-button>\n    </tp-inline>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/inline/inline.js\";\n  import \"/components/button/button.js\";\n\n  const component = document.createElement(\"tp-inline\");\n  component.setAttribute(\"gap\", \"1rem\");\n  component.setAttribute(\"align\", \"center\");\n  const button = document.createElement(\"tp-button\");\n  button.textContent = \"Previous\";\n  component.append(button);\n  const span = document.createElement(\"span\");\n  span.textContent = \"Page 2 of 5\";\n  component.append(span);\n  const button2 = document.createElement(\"tp-button\");\n  button2.textContent = \"Next\";\n  component.append(button2);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Inline",
     "introduction": "The custom `<tp-inline>` element arranges content side by side in a single row.",

@@ -3,17 +3,17 @@
  * @summary External triggers for the `<tp-dropdown>` component.
  */
 /**
- * Initialise les triggers externes de tp-dropdown sur un root donné.
+ * Installs delegated dropdown triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-dropdown-action="show|hide|toggle"`
- * - `data-tp-dropdown-target="<sélecteur CSS>"`
+ * - `data-tp-dropdown-target="<CSS selector>"`
  *
- * Attribut optionnel :
+ * Optional attribute:
  * - `data-tp-dropdown-exclusive`
  */
 export declare function setupTpDropdownTriggers(root?: ParentNode): void;
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export declare function teardownTpDropdownTriggers(root?: ParentNode): void;

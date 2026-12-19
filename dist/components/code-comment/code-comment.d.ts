@@ -15,7 +15,7 @@
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../code-editor/code-editor.js";
 import "../icon/icon.js";
 import "../callout/callout.js";
@@ -24,7 +24,8 @@ import "../callout/callout.js";
  *
  * @summary Associates an ordered annotation list with numbered comments in a code editor.
  * @tagname tp-code-comment
- * @attr {string} for = "" - Exact ID, without #, of the tp-code-editor to annotate.
+ * @cssprop [--tp-code-comment-marker-size=1.25em] Size of a numbered comment marker.
+ * @attr {string} for = "" - ID of the code editor or markup viewer to annotate, without a leading #.
  * @attr {boolean} open = false - Show the explanation list; code markers and tooltips remain available when absent.
  * @accessibility Preserves the ordered-list semantics and names each code marker by its number.
  * @example
@@ -43,9 +44,12 @@ import "../callout/callout.js";
  *   </ol>
  * </tp-code-comment>
  */
-export declare class TpCodeComment extends TpBase {
+export declare class TpCodeComment extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Editor currently receiving this list's marker numbers. */
     private target;
+    /** The referenced viewer can exist before its source editor is mounted. */
+    private host;
     /** Original ordered-list entries, never cloned or replaced. */
     private items;
     /** Generated icons owned by this component. */
@@ -56,7 +60,7 @@ export declare class TpCodeComment extends TpBase {
     private readonly observer;
     /** Attributes affecting the editor association. */
     static get observedAttributes(): string[];
-    /** Exact editor ID; this is not a CSS selector. */
+    /** Exact editor or markup viewer ID. */
     get htmlFor(): string;
     /** Changes the associated editor. */
     set htmlFor(value: string);
@@ -71,7 +75,7 @@ export declare class TpCodeComment extends TpBase {
     /** Releases only this list's editor decorations and restores the author list. */
     disconnectedCallback(): void;
     /** Resolves a possibly late editor and synchronizes only when entry identities change. */
-    private sync;
+    protected render(force?: boolean): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

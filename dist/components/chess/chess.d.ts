@@ -1,6 +1,7 @@
 /** @module components/chess
  * @summary Interactive chess positions and endgames with legal moves and random opponents.
  */
+import "../toolbar/toolbar.js";
 /**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
@@ -46,11 +47,15 @@
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit chess.js https://github.com/jhlywa/chess.js
  * @summary Legal chess moves, FEN validation and game-end detection (BSD-2-Clause).
  */
 import { type Square } from "chess.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
@@ -61,6 +66,8 @@ export type { ChessPiece, ChessPlayMode, ChessPosition, ChessPromotion, ChessSid
  *
  * @summary Displays chess positions and plays out endgames.
  * @tagname tp-chess
+ * @cssprop [--tp-chess-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-chess-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {string} position = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" - Piece placement or full FEN. Placement-only input defaults to White to move with no castling or en-passant rights.
  * @attr {string} fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" - Full six-field FEN, synchronized after every move. Takes precedence over position on initial connection.
  * @attr {"black" | "white"} orientation = "white" - Side displayed at the bottom of the board.
@@ -81,7 +88,8 @@ export type { ChessPiece, ChessPlayMode, ChessPosition, ChessPromotion, ChessSid
  * @example
  * <tp-chess position="8/8/3k4/8/3PK3/8/8/8" draggable-pieces=""></tp-chess>
  */
-export declare class TpChess extends TpBase {
+export declare class TpChess extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private game;
     private future;
@@ -161,20 +169,33 @@ export declare class TpChess extends TpBase {
     private result;
     private updateStatus;
     private build;
-    private render;
+    protected render(): void;
     private renderHistory;
     private describeMove;
+    /** Completes a pending pawn promotion with the chosen piece. */
+    choosePromotion(piece: ChessPromotion): void;
+    /** Dismisses the pending promotion and restores focus to the board. */
+    cancelPromotion(): void;
     private renderPromotion;
     private mark;
     private squareAt;
     private focusCell;
-    private activate;
+    /** Selects a playable square or completes the selected move during a human turn. */
+    activateSquare(square: Square): void;
     private humanMove;
     private key;
+    /** Cancels the current move and clears its visual selection. */
+    cancelSelection(): void;
+    /** Moves board focus one square by its displayed offset. */
+    moveFocus(direction: -8 | -1 | 1 | 8, square?: Square): void;
     private down;
     private pointerMove;
     private up;
     private cancelDrag;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

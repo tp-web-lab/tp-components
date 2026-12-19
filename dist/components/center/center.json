@@ -1,7 +1,7 @@
 {
   "tagname": "tp-center",
   "classname": "TpCenter",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Centers content within a page or container.",
   "examples": [
     {
@@ -47,9 +47,30 @@
       "default": "\"0px\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-center-width",
       "default": "60ch",
@@ -63,6 +84,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-center></tp-center>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-center>`** element.\n\n  ```html\n  <tp-center intrinsic=\"\">\n        <tp-box>Centered content</tp-box>\n      </tp-center>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/center/center.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-center\");\n  component.setAttribute(\"intrinsic\", \"\");\n  const box = document.createElement(\"tp-box\");\n  box.textContent = \"Centered content\";\n  component.append(box);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Center",
     "introduction": "The custom `<tp-center>` element centers content within a page or container.",

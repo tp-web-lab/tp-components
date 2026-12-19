@@ -1,0 +1,16 @@
+{
+  "name": "tp-html-multi-pages — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-box style=\\\"position: relative; contain: layout; block-size: 32rem; padding: 0;\\\">\n  <tp-html-multi-pages repository=\\\"/docs/components/_shared/intro-documents/html\\\" label=\\\"A small guide\\\" menu=\\\"\\\"></tp-html-multi-pages>\n</tp-box>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

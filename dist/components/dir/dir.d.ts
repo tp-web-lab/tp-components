@@ -6,7 +6,7 @@ import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 import "../dropdown/dropdown.js";
 import "../divider/divider.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpDirType, type TpSizeType, type TpVariantType } from "../base/base.types.js";
 /**
  * The custom `<tp-dir>` element switches the reading direction of the surrounding content.
@@ -35,8 +35,8 @@ import { type TpDirType, type TpSizeType, type TpVariantType } from "../base/bas
  *   <p>Use the direction button to switch this paragraph between left-to-right and right-to-left layout.</p>
  * </tp-box>
  */
-export declare class TpDir extends TpBase {
-    private static readonly styleId;
+export declare class TpDir extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static readonly changeEventName;
     private static nextControlId;
     static get observedAttributes(): string[];
@@ -132,7 +132,7 @@ export declare class TpDir extends TpBase {
      *
      * @summary Updates the direction control UI.
      */
-    private updateControl;
+    protected render(): void;
     /**
      * Applies the effective direction to the resolved target element.
      *
@@ -187,6 +187,10 @@ export declare class TpDir extends TpBase {
      * @summary Tears down automatic document-direction observation.
      */
     private teardownDocumentObserver;
+    /** Opens or closes the choices menu, unless this control is disabled. */
+    toggleMenu(): void;
+    /** Applies the chosen mode and closes its menu, unless the controller is disabled. */
+    selectMode(mode: TpDirType): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

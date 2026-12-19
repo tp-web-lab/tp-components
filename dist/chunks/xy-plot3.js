@@ -78,7 +78,7 @@ import{t as e}from"./markdown-style-registry.js";function t(e,t){if(!/^[0-9+\-*/
               font-size="12"
             >${O(e)}</text>
           `).join(``);return`
-        <g data-xy-legend data-xy-object="${O(n.label)}">
+        <g data-xy-legend="" data-xy-object="${O(n.label)}">
           <title>${O(o)}</title>
           <line
             x1="${T.x}"

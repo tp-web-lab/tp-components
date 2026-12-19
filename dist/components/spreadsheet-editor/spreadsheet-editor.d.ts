@@ -2,7 +2,8 @@
  * @module components/spreadsheet-editor
  * @summary Editable spreadsheet with Excel-style formulas powered by Formula.js.
  */
-import { TpBase } from "../base/base.js";
+import "../icon/icon.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../color/color.js";
 import "../dropdown/dropdown.js";
 import "../formula-picker/formula-picker.js";
@@ -13,6 +14,8 @@ import "../theme/theme.js";
 import "../toolbar/toolbar.js";
 export type TpSpreadsheetFileFormat = "csv" | "json" | "xlsx";
 export type TpSpreadsheetExportMode = "formulas" | "values";
+type TpSpreadsheetCellFormat = "general" | "number" | "currency" | "percent" | "date";
+type TpSpreadsheetCellStyle = "bold" | "italic" | "underline" | "strikethrough";
 export declare function parseSpreadsheetCsv(source: string): string[][];
 export declare function serializeSpreadsheetCsv(data: readonly (readonly unknown[])[]): string;
 export declare function columnName(index: number): string;
@@ -23,6 +26,7 @@ export declare function translateSpreadsheetFormula(source: string, rows: number
  *
  * @summary Provides an editable spreadsheet with Excel-style formulas, file import and export, cell selection and resizable columns.
  * @tagname tp-spreadsheet-editor
+ * @cssprop [--tp-spreadsheet-editor-menu-offset=4px] Distance between the dropdown and its anchor.
  * @attr {number} rows = 20 - Number of rows (`20` by default).
  * @attr {number} columns = 10 - Number of columns (`10` by default).
  * @attr {string} src = "" - CSV, JSON or XLSX file URL loaded on connection and whenever it changes.
@@ -32,8 +36,6 @@ export declare function translateSpreadsheetFormula(source: string, rows: number
  *
  *
  *
- * @example
- * <tp-spreadsheet-editor src="/docs/components/spreadsheet-editor/examples/budget.csv"></tp-spreadsheet-editor>
  *  @event tp-spreadsheet-editor-clipboard-error Emitted when a clipboard command fails; command identifies copy, cut or paste.
  * @eventdetail tp-spreadsheet-editor-clipboard-error { command: "copy" | "cut" | "paste" }
  * @event tp-spreadsheet-editor-error Emitted when fetching or parsing src fails, except for aborted requests; src is the requested URL and error is the caught failure.
@@ -46,9 +48,11 @@ export declare function translateSpreadsheetFormula(source: string, rows: number
  * @eventdetail tp-spreadsheet-editor-input { cell: string; raw: string; value: string | number | boolean | Date }
  * @event tp-spreadsheet-editor-structure Emitted after inserting or deleting a row or column. index is zero-based; rows and columns are the resulting dimensions.
  * @eventdetail tp-spreadsheet-editor-structure { action: "insert-row" | "delete-row" | "insert-column" | "delete-column"; index: number; rows: number; columns: number }
+ * @example
+ * <tp-spreadsheet-editor src="/docs/components/spreadsheet-editor/examples/budget.csv"></tp-spreadsheet-editor>
  */
-export declare class TpSpreadsheetEditor extends TpBase {
-    private static readonly styleId;
+export declare class TpSpreadsheetEditor extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextId;
     private static copiedCell;
     private data;
@@ -112,29 +116,52 @@ export declare class TpSpreadsheetEditor extends TpBase {
     private loadSource;
     protected attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
     private ensureId;
+    private inlineMatrix;
     private readValue;
-    private render;
+    protected render(): void;
     private createToolbar;
     private selectedReferences;
-    private clearSelection;
-    private select;
-    private commit;
+    /** Clears the selected cells. */
+    clearSelection(): void;
+    /** Resizes a zero-based column in pixels. The minimum width is 48 pixels. */
+    resizeColumn(column: number, width: number): void;
+    /** Selects a cell by its spreadsheet reference and optionally extends the range. */
+    selectCell(reference: string, extend?: boolean): void;
+    /** Stores cell text or a formula, records undo history and emits the input event. */
+    setCellValue(reference: string, raw: string): void;
     private displayValue;
     private rememberState;
     private restoreState;
     private emitStructureChange;
-    private undo;
-    private redo;
-    private applyFormat;
-    private toggleCellStyle;
-    private clearActiveFormatting;
+    /** Restores the preceding spreadsheet state. */
+    undo(): void;
+    /** Restores the next spreadsheet state. */
+    redo(): void;
+    /** Applies a number or text format to selected cells. */
+    applyFormat(format: TpSpreadsheetCellFormat): void;
+    /** Toggles a style on selected cells. */
+    toggleCellStyle(styleName: TpSpreadsheetCellStyle): void;
+    /** Removes formatting from selected cells. */
+    clearActiveFormatting(): void;
     private runToolbarCommand;
-    private search;
+    /** Highlights cells whose displayed text contains the search string. */
+    searchCells(query: string): void;
     private evaluate;
     private range;
+    /** Runs the copy action for the selected cells. */
+    copy(): Promise<void>;
+    /** Runs the cut action for the selected cells. */
+    cut(): Promise<void>;
+    /** Runs the paste action for the selected cells. */
+    paste(): Promise<void>;
+    /** Runs the search action for the selected cells. */
+    openSearch(): Promise<void>;
+    /** Runs the close search action for the selected cells. */
+    closeSearch(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {
         "tp-spreadsheet-editor": TpSpreadsheetEditor;
     }
 }
+export {};

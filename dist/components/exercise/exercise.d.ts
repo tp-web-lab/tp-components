@@ -1,32 +1,4 @@
-/**
- * @module components/exercise
- * @summary Groups questions around a shared context and optional countdown.
- */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-mask
- * @summary Replaces an anchored element with a message while active.
- */
-/**
- * @tp-dependency tp-question
- * @summary Base description-list container for question components.
- */
-/**
- * @tp-dependency tp-timer
- * @summary Countdown timer with stop control and optional ring.
- */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
 import "../question/question.js";
 /**
@@ -34,8 +6,13 @@ import "../question/question.js";
  *
  * @summary Groups a shared context and an ordered list of questions, with an optional countdown for the whole activity.
  * @tagname tp-exercise
+ * @cssprop --tp-details-radius Corner radius of the details panel.
+ * @attr {string} src = "" - External HTML, Markdown, LaTeX, reStructuredText or AsciiDoc exercise definition.
  * @attr {boolean} open = false - Initially expand the exercise.
  * @attr {string} timing = "" - Optional nonzero time limit in strict hh:mm:ss format.
+ *  @accessibility Uses native details and summary for disclosure, preserves the authored title content and ordered questions, and hides the decorative title icon from assistive technology.
+ * @accessibility Timed exercises use labelled start controls and tp-mask to make unavailable question content inert; individual questions retain their own controls and feedback.
+ * @accessibilityresponsibility Provide a descriptive title, clear instructions and accessible question content. Offer an untimed alternative or appropriate accommodation when imposing a countdown.
  * @example
  * <tp-exercise open="">
  *   <dl>
@@ -59,22 +36,34 @@ import "../question/question.js";
  *     </ol></dd>
  *   </dl>
  * </tp-exercise>
- *  @accessibility Uses native details and summary for disclosure, preserves the authored title content and ordered questions, and hides the decorative title icon from assistive technology.
- * @accessibility Timed exercises use labelled start controls and tp-mask to make unavailable question content inert; individual questions retain their own controls and feedback.
- * @accessibilityresponsibility Provide a descriptive title, clear instructions and accessible question content. Offer an untimed alternative or appropriate accommodation when imposing a countdown.
  */
-export declare class TpExercise extends TpBase {
+export declare class TpExercise extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private readonly exerciseTiming;
+    private loadedUrl;
+    private request;
+    private inlineDetails;
+    private externalOutput;
     private sourceObserver;
     static get observedAttributes(): string[];
+    /** URL of the external exercise definition. */
+    get src(): string;
+    set src(value: string);
     get open(): boolean;
     set open(value: boolean);
     get timing(): string;
     set timing(value: string);
     protected connectedCallback(): void;
+    protected render(): void;
+    private loadDefinition;
     protected attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
     disconnectedCallback(): void;
-    private render;
+    private tryRenderLayout;
+    private createLayout;
+    /** Starts the timed exercise when its Start action is available. */
+    start(): void;
+    /** Reopens the exercise after its timer expires. */
+    continueAfterTimeout(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

@@ -1,7 +1,7 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-checkers position="W:W32,34,K46:B17,19,K5" draggable-pieces=""></tp-checkers>|
+\wcTpCheckers[position={W:W32,34,K46:B17,19,K5},draggable-pieces]{}
 \end{document}
 
 % !tp-example Javascript API
@@ -24,13 +24,13 @@ document.body.append(example);
 % !tp-example Majority capture
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-checkers position="W:W32,34:B17,27,29" draggable-pieces=""></tp-checkers>|
+\wcTpCheckers[position={W:W32,34:B17,27,29},draggable-pieces]{}
 \end{document}
 
 % !tp-example Flying kings
 \documentclass{article}
 \begin{document}
-\rawhtml|<tp-checkers position="W:WK32:B27,38" draggable-pieces=""></tp-checkers>|
+\wcTpCheckers[position={W:WK32:B27,38},draggable-pieces]{}
 \end{document}
 
 % !tp-example Crowning a man

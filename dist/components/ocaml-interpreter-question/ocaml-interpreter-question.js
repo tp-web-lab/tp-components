@@ -1,0 +1,2 @@
+import{TpOCaml as e}from"../ocaml/ocaml.js";import{TpInterpreterQuestion as t}from"../interpreter-question/interpreter-question.js";import{TpOCamlPlayground as n}from"../ocaml-playground/ocaml-playground.js";var r=class extends t{language=`ocaml`;createInterpreter(){return new e}createTestRunner(){return new n}};customElements.get(`tp-ocaml-interpreter-question`)||customElements.define(`tp-ocaml-interpreter-question`,r);export{r as TpOCamlInterpreterQuestion};
+//# sourceMappingURL=ocaml-interpreter-question.js.map

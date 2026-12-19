@@ -6,6 +6,7 @@
  * @tp-dependency tp-graph-editor
  * @summary Extensible interactive graph editor.
  */
+import type { TpComponentStyle } from "../base/base.js";
 import { type TpGraphDocument, type TpGraphEdge, type TpGraphEdgeDirection, TpGraphEditor, type TpGraphNode, type TpGraphPoint, type TpGraphPort } from "../graph-editor/graph-editor.js";
 export declare const TP_QUERY_RELATION = "query-relation";
 export declare const TP_QUERY_SELECTION = "query-selection";
@@ -30,10 +31,9 @@ export declare function queryTreeToSql(graph: Readonly<TpGraphDocument>): string
  * <tp-graph-query-tree grid="" grid-size="20" message="Select an operator to edit its relational expression." src="/docs/components/graph-query-tree/examples/employees-departments.json"></tp-graph-query-tree>
  */
 export declare class TpGraphQueryTree extends TpGraphEditor {
-    private static readonly queryStyleId;
+    protected static readonly componentStyle: TpComponentStyle;
     private selectedQueryId;
     constructor();
-    protected connectedCallback(): void;
     /**
      * @summary Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph.
      */
@@ -57,6 +57,7 @@ export declare class TpGraphQueryTree extends TpGraphEditor {
     protected renderResults(): string;
     private selectedNode;
     private expressionKey;
-    private updateSelectedData;
+    /** Sets a query field on the selected relational operator. */
+    updateSelectedData(key: string, value: string): void;
     private updateQueryControls;
 }

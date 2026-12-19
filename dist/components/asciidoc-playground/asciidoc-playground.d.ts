@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
@@ -87,7 +91,7 @@ import type { TpFile } from "../filesystem/filesystem.types.js";
 import type { TpExecutionDocument } from "../playground/playground.js";
 import { TpPlayground } from "../playground/playground.js";
 import type { TpExampleProjectMetadata } from "../playground/playground-example-loader.js";
-import { TpAsciidocProject } from "./asciidoc-project.js";
+import { type TpAsciidocExtension, TpAsciidocProject } from "./asciidoc-project.js";
 export { type TpAsciidocExtension, TpAsciidocProject, } from "./asciidoc-project.js";
 /**
  * The custom `<tp-asciidoc-playground>` element edits and renders an AsciiDoc project.
@@ -96,10 +100,15 @@ export { type TpAsciidocExtension, TpAsciidocProject, } from "./asciidoc-project
  *
  * @summary Edits and renders an AsciiDoc project.
  * @tagname tp-asciidoc-playground
+ * @cssprop [--tp-asciidoc-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-asciidoc-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-asciidoc-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-asciidoc-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing an AsciiDoc playground project to load at initialization.
  * @attr {string} src = "" - JSON project or asciidoc source file to load.
  *
+ * @keyboard {Shift+Enter} Run the current project.
  * @example
  * <tp-asciidoc-playground src="/docs/components/_shared/intro-projects/asciidoc.json"></tp-asciidoc-playground>
  */
@@ -118,7 +127,8 @@ export declare class TpAsciidocPlayground extends TpPlayground<TpAsciidocProject
     protected handleAdditionalToolbarAction(action: string): boolean;
     protected createProjectFromExample(metadata: TpExampleProjectMetadata, files: readonly TpFile[]): TpAsciidocProject;
     protected buildExecutionDocument(project: TpAsciidocProject): Promise<TpExecutionDocument>;
-    private applyExtensions;
+    /** Replaces the enabled AsciiDoc extensions, retaining current file edits. */
+    setExtensions(extensions: TpAsciidocExtension[] | undefined): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

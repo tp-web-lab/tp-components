@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="tikz" library="components" size="1.25em"></tp-icon> TikZ
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-tikz>` element renders TikZ drawings.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -30,12 +22,6 @@ The custom `<tp-tikz>` element renders TikZ drawings.
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -47,17 +33,62 @@ The custom `<tp-tikz>` element renders TikZ drawings.
 ### Initial content
 
 ::: tp-tabs
-Inline source
-: Use a `script` with `type="tp/tikz"` to preserve backslashes and literal source.
+no content
+: ```html
+  <tp-tikz></tp-tikz>
+  ```
 
-Attribute
+value attribute
 : Set `value` with a source string. An empty value clears the output.
 
-External file
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: Use a `script` with `type="tp/tikz"` to preserve backslashes and literal source.
+
+  The component also accepts `tp/tikz` and `tp/tp-tikz`.
+
+external file
 : Set `src` to a `.tex` file. A nonempty `src` takes precedence over the other inputs.
+
+Javascript API
+: ```js
+  import "/components/tikz/tikz.js";
+
+  const component = document.createElement("tp-tikz");
+  component.setAttribute("scale", "1.8");
+  component.setAttribute("label", "Linear, sine and exponential functions");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/tikz");
+  script.textContent = "\\begin{tikzpicture}[domain=0:4]\n  \\draw[very thin,color=gray] (-0.1,-1.1) grid (3.9,3.9);\n\n  \\draw[->] (-0.2,0) -- (4.2,0) node[right] {$x$};\n  \\draw[->] (0,-1.2) -- (0,4.2) node[above] {$f(x)$};\n\n  \\draw[color=red]    plot (\\x,\\x)             node[right] {$f(x) =x$};\n  % \\x r means to convert '\\x' from degrees to _r_adians:\n  \\draw[color=blue]   plot (\\x,{sin(\\x r)})    node[right] {$f(x) = \\sin x$};\n  \\draw[color=orange] plot (\\x,{0.05*exp(\\x)}) node[right] {$f(x) = \\frac{1}{20} \\mathrm e^x$};\n\\end{tikzpicture}";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
 
-### Configuration
+### Initial configuration
+
+- To load and compile immediately, even offscreen or inside a hidden panel, add the boolean `eager` attribute.
+- To provide an accessible name, set `label` to a short descriptive label.
+- To load additional TikZ libraries, set `libraries` to their comma-separated names.
+- To scale the complete drawing, set `scale` to a positive scale factor.
+- To load a TikZ drawing, set `src` to its URL.
+- To supply TikZ source inline, set `value` to its text.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
+
+### Authoring
+
+#### Configuration
+
+By default, the source file and the TikZ engine are loaded only when the drawing enters the viewport, including inside a scrolling chapter or panel. Drawings in hidden panels wait until they are shown. Once started, compilation continues even if you scroll away; returning to the drawing reuses its frame without recompiling. Changes to a source that has not yet been shown are applied when it first appears. Add `eager` to prepare a drawing immediately (for example before printing). Browsers without `IntersectionObserver` load immediately.
 
 Set `scale="1.8"` to enlarge the complete SVG, including labels, strokes and animations. The default is `1`; positive values below `1` reduce the drawing. Invalid or nonpositive values use `1`. The drawing fits within the available width. Changing `scale` resizes the existing SVG without recompiling or restarting its animation.
 
@@ -65,7 +96,52 @@ Provide a literal source in a `script[type="tp/tikz"]`, set `value`, or load a f
 
 Use a tikzpicture environment, with definitions inside the source. The libraries attribute loads comma-separated TikZ libraries. Compilation takes place in an isolated frame. Initial compilation requires the remote TikZJax WebAssembly engine and TeX core; later updates compile again. Only south, north, east and west fading presets are supported by the patched renderer.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-tikz`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -86,7 +162,7 @@ import
   import "/path/to/components/tikz/tikz.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/tikz/tikz.js";
   ```
@@ -97,54 +173,8 @@ bundler
 
 The examples below include illustrations from the official documentation for [tikz](https://tikz.dev/tikz) and a metallic discs drawing.
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Compare the red linear function, blue sine function and orange exponential function on a shared grid with labeled axes.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Trie graph
-: Follow the red path through the trie and inspect the shared prefixes. This example loads graphs and arrows.meta and defines the pale yellow background used by edge labels.
-
-Text decoration
-: Read the text following the ellipse outline. The text decoration is drawn after the filled shape.
-
-Path intersections
-: Locate the two red intersection markers between the ellipse and the rotated rectangle. Named paths let TikZ calculate their positions.
-
-Orbital animation
-: Watch Earth orbit the Sun and the Moon orbit Earth while the Sun changes color. The orbital periods are 36.5 seconds and 2.8 seconds.
-
-Turtle star
-: Follow five turtle steps and 144-degree turns to draw a blue filled star.
-
-Spy magnification
-: Compare the two magnified circular views of the Koch curve. The green segment connects the named spy nodes.
-
-Lindenmayer tree
-: Inspect the branching pattern generated by four iterations of a Lindenmayer rule. Step lengths and angles include randomized variations.
-
-Metallic discs
-: Inspect three stacked metallic discs built from reusable TikZ pics. Gradients and layered translucent shapes create the reflections and soft ground shadow.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/tikz/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -161,6 +191,10 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 
+#### See also
+
+- [`<tp-latex>`](#/components/latex/index.md) : Render a complete LaTeX document containing TikZ figures.
+
 ### External
 
 <!--
@@ -174,8 +208,4 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [TikZJax](https://tikzjax.com/) : WebAssembly TeX engine, core dump and SVG conversion.
 - [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
-
-### See also
-
-- [`<tp-latex>`](#/components/latex/index.md) : Render a complete LaTeX document containing TikZ figures.
 <!-- tp-docgen:dependencies:end -->

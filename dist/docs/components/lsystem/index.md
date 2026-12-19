@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="lsystem" library="components" size="1.25em"></tp-icon> L-system
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-lsystem>` element renders L-system fractals and explores their successive rewriting iterations.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -26,12 +18,6 @@ The custom `<tp-lsystem>` element renders L-system fractals and explores their s
 </tp-lsystem>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -49,6 +35,12 @@ no content
   <tp-lsystem></tp-lsystem>
   ```
 
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Use an internal script for inline source. The next tab shows the accepted script type.
+
 internal script
 : ```html
   <tp-lsystem label="Koch curve">
@@ -61,11 +53,48 @@ internal script
   </tp-lsystem>
   ```
 
+  The component also accepts `tp/lsystem` and `tp/tp-lsystem`.
+
 external file
 : ```html
   <tp-lsystem src="/docs/components/lsystem/examples/initial-content.txt"></tp-lsystem>
   ```
+
+Javascript API
+: ```js
+  import "/components/lsystem/lsystem.js";
+
+  const component = document.createElement("tp-lsystem");
+  component.setAttribute("label", "Koch curve");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/lsystem");
+  script.textContent = "axiom: F\niterations: 3\nangle: 60\nrule: F => F+F--F+F";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
+
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To override the turning angle, set `angle` to the angle in degrees.
+- To adjust the interval between playback iterations, set `interval` to a duration of at least 100 milliseconds.
+- To override the rewriting depth, set `iterations` to an integer from 0 to 12.
+- To provide an accessible name, set `label` to a short descriptive label.
+- To start with a built-in pattern, set `preset` to the preset name.
+- To load a definition from a file, set `src` to its URL.
+- To override the drawing step length, set `step` to a positive number.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To close the image export menu, press <kbd>Escape</kbd>.
 
 ### Authoring
 
@@ -97,7 +126,7 @@ A nonempty `src` takes precedence over an internal script. The script uses the i
 
 `iterations`, `angle` and `step` optionally override the definition; leaving them empty retains its values. `interval` is the delay in milliseconds between iterations, not the drawing speed of individual segments. The initial view shows the final iteration, without autoplay; Reset shows the axiom. Attribute changes pause playback and reload the definition. The responsive SVG fits the available width.
 
-### Definition language
+#### Definition language
 
 | Directive | Meaning | Default when omitted |
 | --- | --- | --- |
@@ -115,11 +144,56 @@ A nonempty `src` takes precedence over an internal script. The script uses the i
 
 To keep interactive rendering bounded, the component accepts at most 20,000 source characters, 256 characters per rule replacement, and 12 iterations. The shared engine additionally rejects expansions exceeding 200,000 characters. Complex combinations may reach this limit before iteration 12. Provide a descriptive `label` and nearby explanatory text for meaningful fractals.
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 Use `step()`, `play()`, `pause()` and `reset()` to control progression. `exportSvg()` returns the current SVG, or an empty string before rendering or after an error. Listen for `tp-lsystem-rendered` to read `detail.iteration` and `detail.iterations`. Source requests and timers are cancelled when the component disconnects; reconnection restores the author definition.
 
-### Importing
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-lsystem`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -140,7 +214,7 @@ import
   import "/path/to/components/lsystem/lsystem.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/lsystem/lsystem.js";
   ```
@@ -149,36 +223,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect the Koch curve produced by an internal definition. Reset to the initial segment, then use Step or Play to observe successive rewriting iterations; save the current drawing with Save image.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Branching tree
-: Load a branching tree from a local definition file. Reset, then play its four iterations to observe how saved turtle positions create branches.
-
-Preset gallery
-: Compare a fern, a dragon curve and a Sierpinski triangle. Each drawing has independent playback controls and can be exported separately.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/lsystem/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

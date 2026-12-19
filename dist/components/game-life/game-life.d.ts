@@ -2,7 +2,8 @@
  * @module components/game-life
  * @summary Conway's Game of Life component.
  */
-import { TpBase } from "../base/base.js";
+import "../toolbar/toolbar.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../button-group/button-group.js";
 /**
@@ -10,6 +11,7 @@ import "../button-group/button-group.js";
  *
  * @summary Simulates Conway’s Game of Life on an editable grid.
  * @tagname tp-game-life
+ * @attr {string} src = "" - URL of a Game of Life program. Takes precedence over an inline program and a preset.
  * @attr {string} wrap = "" - Connects opposite grid edges so cells at a boundary interact with cells on the opposite side.
  * @attr {string} steps = "" - Number of generations to compute before the first display and after reset. Zero or a negative value keeps the starting grid.
  * @attr {string} preset-y = "" - Integer vertical offset of the preset pattern in grid cells; defaults to the preset position.
@@ -31,12 +33,16 @@ import "../button-group/button-group.js";
  * @example
  * <tp-game-life preset="glider" label="Glider" cell-size="14"></tp-game-life>
  */
-export declare class TpGameLife extends TpBase {
-    private static readonly gameLifeStyleId;
+export declare class TpGameLife extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    private readonly source;
     private currentGrid;
     private renderToken;
     private autoplayTimer;
     static get observedAttributes(): string[];
+    /** External file containing the initial program. */
+    get src(): string;
+    set src(value: string);
     protected connectedCallback(): void;
     disconnectedCallback(): void;
     protected attributeChangedCallback(): void;
@@ -50,10 +56,17 @@ export declare class TpGameLife extends TpBase {
     private readProgramSource;
     private readSvgOptions;
     private renderWithToolbar;
-    private stepOnce;
+    /** Advances the simulation by one generation. */
+    stepOnce(): void;
     private startAutoplay;
     private stopAutoplay;
-    private render;
+    protected render(): Promise<void>;
+    /** Starts automatic simulation playback. */
+    play(): void;
+    /** Pauses automatic simulation playback. */
+    pause(): void;
+    /** Restores the declared simulation program. */
+    reset(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

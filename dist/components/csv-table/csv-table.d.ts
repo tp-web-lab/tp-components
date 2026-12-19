@@ -1,5 +1,5 @@
 /** @module components/csv-table */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 /**
  * The custom `<tp-csv-table>` element creates an HTML table from CSV text or a CSV file.
@@ -21,7 +21,8 @@ import "../callout/callout.js";
  *   </script>
  * </tp-csv-table>
  */
-export declare class TpCsvTable extends TpBase {
+export declare class TpCsvTable extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Preserves CSV source across rerenders and reconnection. */
     private readonly source;
     /** Scheduled work, delayed until declarative children have arrived. */
@@ -53,7 +54,7 @@ export declare class TpCsvTable extends TpBase {
     /** Coalesces attribute changes and invalidates older fetches immediately. */
     private schedule;
     /** Loads and parses CSV, then replaces only the current output. */
-    private render;
+    protected render(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

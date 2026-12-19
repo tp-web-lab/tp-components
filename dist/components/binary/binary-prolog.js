@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/binary-prolog.js";export{e as binaryQuery};

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-avatar",
   "classname": "TpAvatar",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays an image, initials or an icon in a circle or square.",
   "examples": [
     {
@@ -74,9 +74,36 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-avatar-icon-size",
+      "default": "2em",
+      "description": "Size of the avatar icon."
+    },
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -88,6 +115,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-avatar></tp-avatar>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-avatar src=\"/docs/medias/logos/logo-tp.svg\"></tp-avatar>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/avatar/avatar.js\";\n\n  const component = document.createElement(\"tp-avatar\");\n  component.setAttribute(\"src\", \"/docs/medias/logos/logo-tp.svg\");\n  component.setAttribute(\"label\", \"tp-components\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Avatar",
     "introduction": "The custom `<tp-avatar>` element displays an image, initials or an icon in a circle or square.",

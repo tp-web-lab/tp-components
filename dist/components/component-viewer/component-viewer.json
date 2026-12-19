@@ -1,7 +1,7 @@
 {
   "tagname": "tp-component-viewer",
   "classname": "TpComponentViewer",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Documents a component and lets readers try its attributes on a live example.",
   "examples": [
     {
@@ -18,6 +18,15 @@
       "inherited": false,
       "type": "string",
       "default": "\"\""
+    },
+    {
+      "name": "editor",
+      "description": "Shows only the Demo controls and preview for authoring.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
     },
     {
       "name": "src",
@@ -40,80 +49,108 @@
   ],
   "methods": [
     {
+      "name": "getConfiguredHTML(): string",
+      "inherited": false,
+      "description": "Returns configured markup without the preview controls."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "renderPreview(): void",
+      "inherited": false,
+      "description": "Reloads the live demo."
+    },
+    {
       "name": "resetDefaults(): void",
       "inherited": false,
-      "description": "Restores documented attribute defaults and restarts the preview."
+      "description": "Restores the demo defaults."
+    },
+    {
+      "name": "selectPanel(panel: \"Doc\" | \"Demo\" | \"API\"): void",
+      "inherited": false,
+      "description": "Displays the documentation, live demo or developer API panel."
+    },
+    {
+      "name": "toggleSource(): Promise<void>",
+      "inherited": false,
+      "description": "Toggles the markup source."
     }
   ],
-  "events": [],
-  "cssproperties": [],
+  "events": [
+    {
+      "name": "tp-component-viewer-ready",
+      "emitted": true,
+      "description": "Emitted when the component settings can be edited.",
+      "detail": "void"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-component-viewer-content-rows",
+      "default": "2",
+      "description": "Initial number of rows in the HTML content editor."
+    },
+    {
+      "name": "--tp-component-viewer-help-icon-size",
+      "default": "2em",
+      "description": "Size of an action icon in the help table."
+    },
+    {
+      "name": "--tp-component-viewer-icon-size",
+      "default": "1.25em",
+      "description": "Size of the component and source-format icons."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
       "summary": "Shared base class for tp-* components."
     },
     {
-      "name": "tp-button",
-      "summary": "Button component that supports native button and link rendering."
+      "name": "tp-component-api",
+      "summary": "Standalone TypeDoc API panel."
     },
     {
-      "name": "tp-checkbox-list",
-      "summary": "Transforms a list into a group of checkboxes."
+      "name": "tp-component-doc",
+      "summary": "Standalone documentation for a TP component."
     },
     {
-      "name": "tp-cluster",
-      "summary": "Flexible cluster layout component."
-    },
-    {
-      "name": "tp-code-editor",
-      "summary": "CodeMirror-based code editor component."
-    },
-    {
-      "name": "tp-datefield",
-      "summary": "Native date field with labels, constraints, picker access, and clearing."
-    },
-    {
-      "name": "tp-html-viewer",
-      "summary": "Interactive HTML viewer with editable source, live rendering, and DOM inspection."
+      "name": "tp-component-editor",
+      "summary": "Configure an example using its component manifest and an isolated live preview."
     },
     {
       "name": "tp-icon",
       "summary": "SVG icon component with inline, URL, and registry sources."
     },
     {
-      "name": "tp-icon-button",
-      "summary": "Accessible icon button component."
-    },
-    {
-      "name": "tp-markdown",
-      "summary": "Markdown rendering component."
-    },
-    {
-      "name": "tp-numberfield",
-      "summary": "Numeric field with an optional native range slider."
-    },
-    {
       "name": "tp-radio-list",
       "summary": "Transforms a list into a group of radio buttons."
-    },
-    {
-      "name": "tp-tabs",
-      "summary": "Accessible tabs component with keyboard and reorder support."
-    },
-    {
-      "name": "tp-textfield",
-      "summary": "Single-line and automatically growing multiline text field."
-    },
-    {
-      "name": "tp-timefield",
-      "summary": "Native time field with labels, constraints, picker access, and clearing."
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-component-viewer></tp-component-viewer>\n  ```\n\n  Set `tag` to select a component to inspect.\n\n  ```html\n  <tp-component-viewer tag=\"tp-button\"></tp-component-viewer>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: To supply an HTML example, use the internal script or external file shown in the following tabs.\n\ninternal script\n: ```html\n  <tp-component-viewer>\n    <script type=\"tp/html\">\n      <tp-button variant=\"brand\" outlined>Try the attributes</tp-button>\n    </script>\n  </tp-component-viewer>\n  ```\n\n  The component also accepts `tp/component-viewer` and `tp/tp-component-viewer`.\n\nexternal file\n: ```html\n  <tp-component-viewer src=\"/docs/components/component-viewer/examples/button.html\"></tp-component-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/component-viewer/component-viewer.js\";\n\n  const component = document.createElement(\"tp-component-viewer\");\n  component.setAttribute(\"tag\", \"tp-button\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Component viewer",
     "introduction": "The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Doc / Demo / API | Show the user documentation, interactive demo or complete API, while preserving the preview configuration. |\n| Documentation tabs | Display the selected interactions or API table. |\n| Content (HTML) | Edit the component’s inner content and update the preview and all five markup sources. Clear removes the content; Reset defaults restores the original content. |\n| Markup source (`</>`) | Show or hide readonly HTML, tp-asciidoc, tp-latex, tp-markdown and tp-restructuredtext tabs below the preview. Attribute edits, clearing, reset and changes reflected by the preview update this source. |\n| Boolean checkboxes | Add or remove attributes on the preview. |\n| Choice lists | Select a documented configuration value. |\n| Text fields | Edit a value and leave the field to apply it. Clear removes the attribute and leaves the field empty. |\n| Preview | Interact with the component; reflected attribute changes update the controls. |\n| Reset defaults | Restore the documented attribute defaults and restart the preview. |\n| Reload preview | Restart the preview with current settings, including initialization-only attributes. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move through configuration controls and the preview. Leaving an edited field applies its value. |\n| Arrow keys / <kbd>Home</kbd> / <kbd>End</kbd> on API tabs | Select the adjacent, first or last API tab. |\n| <kbd>Space</kbd> | Toggle the focused checkbox. |\n| Arrow keys | Change the selection in a focused radio list. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused action button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component; <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Doc / Demo / API | Show the user documentation, interactive demo or complete API, while preserving the preview configuration. |\n| Documentation tabs | Display the selected interactions or API table. |\n| Editor | Choose tp-textfield for HTML (default), tp-code-editor for markup or tp-prose-editor for visual editing. Switching editors keeps the current content. |\n| Language | In tp-code-editor, choose HTML, AsciiDoc, LaTeX, Markdown or reStructuredText. Edits are converted to HTML for the preview and the text field. |\n| Content | Edit the component’s inner content and update the preview and all five markup sources. Reset defaults restores the original content. |\n| Markup source (`</>`) | Show or hide readonly HTML, tp-asciidoc, tp-latex, tp-markdown and tp-restructuredtext tabs below the preview. Attribute edits, clearing, reset and changes reflected by the preview update this source. |\n| Boolean checkboxes | Add or remove attributes on the preview. |\n| Choice lists | Select a documented configuration value. |\n| Text fields | Edit a value and leave the field to apply it. Clear removes the attribute and leaves the field empty. |\n| Preview | Interact with the component; reflected attribute changes update the controls. |\n| Reset defaults | Restore the documented attribute defaults and restart the preview. |\n| Reload preview | Restart the preview with current settings, including initialization-only attributes. |\n| :tp-icon:{name=\"code\" size=\"2em\"} Show markup source | Show markup source. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move through configuration controls and the preview. Leaving an edited field applies its value. |\n| Arrow keys / <kbd>Home</kbd> / <kbd>End</kbd> on API tabs | Select the adjacent, first or last API tab. |\n| <kbd>Space</kbd> | Toggle the focused checkbox. |\n| Arrow keys | Change the selection in a focused radio list. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused action button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User help for the component under the pointer, falling back to the focused component; <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

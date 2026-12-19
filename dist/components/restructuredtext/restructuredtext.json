@@ -1,7 +1,7 @@
 {
   "tagname": "tp-restructuredtext",
   "classname": "TpRestructuredText",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders reStructuredText documents.",
   "examples": [
     {
@@ -29,13 +29,24 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [
     {
       "name": "tp-restructuredtext-doctest",
       "emitted": true,
       "description": "Emitted after the document doctests have run.",
-      "detail": "TpRestructuredTextDoctestResult"
+      "detail": "{ attempted: number; passed: number; failed: number; blocks: { index: number; attempted: number; passed: number; failed: number; output: string }[] }"
     },
     {
       "name": "tp-restructuredtext-rendered",
@@ -44,7 +55,18 @@
       "detail": "void"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -68,6 +90,7 @@
       "summary": "Source-code syntax highlighting."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-restructuredtext></tp-restructuredtext>\n  ```\n\n  An empty component produces an empty document.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-restructuredtext>\n    <script type=\"tp/restructuredtext\">\n      Document title\n      ==============\n\n      Hello, **Docutils**!\n    </script>\n  </tp-restructuredtext>\n  ```\n\n  Place the source in a direct `<script type=\"tp/restructuredtext\">` child. The script prevents\n  the browser from interpreting markup-like content before the component is initialized. Its\n  indentation is removed before the source is passed to Docutils.\n\n  The component also accepts `tp/restructuredtext` and `tp/tp-restructuredtext`.\n\nexternal file\n: ```html\n  <tp-restructuredtext src=\"./example.rst\"></tp-restructuredtext>\n  ```\n\n  Set `src` to load an external `.rst`, `.rest`, or text file. Relative URLs are resolved from the\n  current documentation source.\n\nJavascript API\n: ```js\n  import \"/components/restructuredtext/restructuredtext.js\";\n\n  const component = document.createElement(\"tp-restructuredtext\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/restructuredtext\");\n  script.textContent = \"Hello, **Docutils**!\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "reStructuredText",
     "introduction": "The custom `<tp-restructuredtext>` element renders reStructuredText documents.",

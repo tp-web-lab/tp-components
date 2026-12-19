@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="markdown-multi-slides" library="components" size="1.25em"></tp-icon> Markdown multi-slides
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-markdown-multi-slides>` element presents Markdown documents as a slide deck.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-iframe src="/docs/components/markdown-multi-slides/examples/introduction-frame.html" title="tp-markdown-multi-slides — Basic usage" style="display: flow-root; inline-size: auto; height: 32rem;"></tp-iframe>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -32,11 +18,82 @@ The custom `<tp-markdown-multi-slides>` element presents Markdown documents as a
 <!-- -->
 ## Usage
 
-### Configuration
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-markdown-multi-slides></tp-markdown-multi-slides>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: This component does not use child HTML for its initial content.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: ```html
+  <tp-markdown-multi-slides repository="/docs/components/markdown-multi-pages/docs"></tp-markdown-multi-slides>
+  ```
+
+  The `repository` directory supplies the guide’s documents.
+
+Javascript API
+: ```js
+  import "/components/markdown-multi-slides/markdown-multi-slides.js";
+
+  const component = document.createElement("tp-markdown-multi-slides");
+  component.setAttribute("repository", "/docs/components/markdown-multi-pages/docs");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose how slides advance automatically, set `auto` to `notes` or `timing`.
+- To retain a legacy brand setting, set `brand` to the legacy preset; use the toolbar to change the appearance.
+- To link the toolbar to the source repository, set `git` to the repository URL.
+- To title the document toolbar, set `label` to the title text.
+- To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
+- To customize the toolbar logo, set `logo` to a TP icon name or SVG URL.
+- To choose where the toolbar logo links, set `logo-href` to the destination URL.
+- To open the navigation sidebar, add the boolean `menu` attribute.
+- To continue numbering across slides in sidebar order, add `numbering` or set it to JSON rules for individual series. See [Continuous numbering across slides](../../appendices/automatic-numbering.md#continuous-numbering-across-slides).
+- To load the documentation, set `repository` to the directory path.
+- To retain a legacy theme setting, set `theme` to the legacy preset; use the toolbar to change the appearance.
+- To choose the time per progressive slide step, set `timing` to a positive duration in milliseconds.
+- To choose the toolbar controls, set `toolbar` to a comma-separated list of control names.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To make matching sections collapsible, set `data-tp-collapsible` to a heading selector such as `h2,h3`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To reveal the next step or advance to the next slide, press <kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>ArrowRight</kbd> outside editing controls.
+- To hide the preceding step or return to the previous slide, press <kbd>ArrowLeft</kbd>/<kbd>Backspace</kbd> outside editing controls.
+- To change the selected slide, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd> on the slide slider.
+- To select the first slide, press <kbd>Home</kbd> on the slide slider.
+- To select the last slide, press <kbd>End</kbd> on the slide slider.
+
+### Authoring
+
+```html
+<tp-markdown-multi-slides repository="/slides"></tp-markdown-multi-slides>
+```
+
+#### Configuration
 
 The presentation always includes a horizontal **Manual / Timing / Narration / Note** menu, including in fullscreen. The selected mode follows the `auto` attribute: Manual removes it, Timing sets `auto="timing"`, and Narration sets `auto="notes"`. The URL parameter `mode=manual`, `mode=timing` or `mode=notes` restores the selected mode on loading; changing it through the menu updates this parameter without reloading. Other URL parameters and the slide route are preserved. Automatic playback still starts with Play. Note toggles only the current slide's `tp-slide-note` and is disabled when that slide has no note. Notes remain hidden until opened.
 
-### Automatic playback
+#### Automatic playback
 
 Leave `auto` absent for ordinary manual navigation. `auto="notes"` and `auto="timing"` add Play/Pause and Stop buttons. Playback starts only after Play; enabling the attribute alone does not start sound or a clock. These attributes and the `playAuto()`, `pauseAuto()`, `stopAuto()` methods are inherited by all four markup variants.
 
@@ -61,19 +118,60 @@ A slide declares its own notes, for example in HTML:
 
 Use the equivalent native component syntax in Markdown, AsciiDoc and reStructuredText; the examples below supply each format.
 
-### Authoring
-
-```html
-<tp-markdown-multi-slides repository="/slides"></tp-markdown-multi-slides>
-```
-
-### Shared document attributes
+#### Shared document attributes
 
 This component accepts the same attributes as [`tp-markdown-multi-pages`](../markdown-multi-pages/index.md): `repository`, `toolbar`, `menu`, `label`, `git`, `langs`, `logo`, `logo-href`, `brand` and `theme`. They are also available in the Component viewer's Attributes tab and Demo controls. `brand` and `theme` retain their legacy behavior; use the toolbar controls to change the appearance.
 
+The toolbar logo uses a borderless `tp-button`, with a fixed height of `2em` and a width that preserves its proportions. Set `logo` to a TP icon name or an SVG URL, and `logo-href` to its destination.
+
 The additional `auto` and `timing` attributes configure automatic slide playback.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-markdown-multi-slides`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -94,7 +192,7 @@ import
   import "/path/to/components/markdown-multi-slides/markdown-multi-slides.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/markdown-multi-slides/markdown-multi-slides.js";
   ```
@@ -103,36 +201,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Move between the slides rendered from the markdown source.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Automatic notes
-: Press Play to read the speaker notes; each clic trigger reveals a step or opens the next slide. Try Pause, Resume and Stop.
-
-Timed steps
-: Press Play to reveal each progressive step and change slides every five seconds. Pause preserves the remaining interval; manual navigation stops playback.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/markdown-multi-slides/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

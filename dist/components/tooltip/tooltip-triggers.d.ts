@@ -1,12 +1,12 @@
 /**
- * Initialise les triggers externes de tp-tooltip sur un root donné.
+ * Installs delegated tooltip triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-tooltip-action="show|hide|toggle"`
- * - `data-tp-tooltip-target="<sélecteur CSS>"`
+ * - `data-tp-tooltip-target="<CSS selector>"`
  */
 export declare function setupTpTooltipTriggers(root?: ParentNode): void;
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export declare function teardownTpTooltipTriggers(root?: ParentNode): void;

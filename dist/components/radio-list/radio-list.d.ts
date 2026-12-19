@@ -6,8 +6,21 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
+ * @tp-dependency tp-divider
+ * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
+/**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
+ */
 import { type TpChoiceLabelPosition } from "../../utilities/choice-label.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import "../divider/divider.js";
 /**
  * Supported layout orientations for `<tp-radio-list>`.
  *
@@ -19,29 +32,24 @@ type TpRadioListOrientation = "horizontal" | "vertical";
  *
  * @summary Presents a list of mutually exclusive choices.
  * @tagname tp-radio-list
+ * @attr {boolean} select = false - Displays radio choices inside a dropdown with a selection summary.
  * @attr {string} name = "" - Radio group name used on generated inputs.
  * @attr {string} orientation = "vertical" - Item layout direction (`vertical` or `horizontal`).
  * @attr {string} label = "" - Visible accessible group label; no fieldset is created.
  * @attr {string} label-position = "top" - Group label position (`top`, `bottom`, `start`, or `end`).
  * @attr {string} value = "" - 1-based index of the checked item (`""` for no selection).
  *
- * @example
- * <tp-radio-list name="theme" value="2" orientation="horizontal">
- *     <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
- *   </tp-radio-list>
  *  @cssprop [--tp-radio-list-marker-gap=0.5em] Horizontal space between each selection marker and its item content.
  * @cssprop [--tp-radio-list-marker-width=2ch] Width reserved for each selection marker; aligns the item content in both orientations.
  * @event tp-radio-list-change Emitted after a selection change. value is the selected 1-based item index as a string; label is its visible label. Both are empty when nothing is selected.
  * @eventdetail tp-radio-list-change { value: string; label: string }
+ * @example
+ * <tp-radio-list name="theme" value="2" orientation="horizontal">
+ *     <ul><li>Light</li><li>Automatic</li><li>Dark</li></ul>
+ *   </tp-radio-list>
  */
-export declare class TpRadioList extends TpBase {
-    /**
-     * Global stylesheet identifier for the component.
-     *
-     * @summary Identifier of the radio-list stylesheet.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpRadioList extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Incremental counter used to generate fallback radio group names.
      *
@@ -66,6 +74,10 @@ export declare class TpRadioList extends TpBase {
     private initialValue;
     /** Shared visible-label controller; leaves the author's list and inputs in place. */
     private readonly choiceLabel;
+    /** Whether choices appear inside a dropdown. */
+    get select(): boolean;
+    set select(value: boolean);
+    private syncSelect;
     /** Visible label naming the whole group. */
     get label(): string;
     /** Set or remove the visible group label. */
@@ -113,12 +125,16 @@ export declare class TpRadioList extends TpBase {
      * @param value Selected item index, or `""` for no selection.
      */
     set value(value: string);
+    /** Selects the enabled radio choice at a one-based index. */
+    selectChoice(index: number): void;
+    private initializeChoices;
     /**
      * Connects the component and transforms the contained list.
      *
      * @summary Initializes the radio-list component.
      */
     protected connectedCallback(): void;
+    protected render(): void;
     /**
      * Reacts to observed attribute changes.
      *
@@ -155,6 +171,9 @@ export declare class TpRadioList extends TpBase {
      * @internal
      */
     private getListElement;
+    /** Only real choices participate in validation, indexing and checked state. */
+    private choiceItems;
+    private syncDividers;
     /**
      * Transforms each list item into a radio option.
      *

@@ -1,0 +1,16 @@
+{
+  "name": "tp-diff-code-editor — Basic usage",
+  "entry": "/main.ts",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ts",
+      "language": "typescript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-diff-code-editor>\n  <dl>\n    <dt>left</dt>\n    <dd><script type=\"tp/javascript\" filename=\"before.js\">\nconst message = \"Hello\";\nconst count = 3;\nconst prefix = \"Greeting:\";\nconsole.log(prefix, message, count);\nconsole.log(\"Done\");\n    </script></dd>\n    <dt>right</dt>\n    <dd><script type=\"tp/javascript\" filename=\"after.js\">\nconst message = \"Hello world\";\nconst count = 3;\nconst prefix = \"Greeting:\";\nconsole.log(prefix, message);\nconsole.log(\"Done\");\n    </script></dd>\n  </dl>\n</tp-diff-code-editor>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
+    }
+  ]
+}

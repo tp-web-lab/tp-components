@@ -1,0 +1,16 @@
+{
+  "name": "tp-suguru — Basic usage",
+  "entry": "/main.js",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.js",
+      "language": "javascript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-suguru>\n  <ol>\n    <li>3!214!3</li>\n    <li>14321</li>\n    <li>52!153</li>\n    <li>1434!2</li>\n    <li>35!215!</li>\n    <li>14342</li>\n    <li>2!5151</li>\n  </ol>\n  <p>Regions</p>\n  <ol>\n    <li>a1c1c2b2a1</li>\n    <li>a2a3b3a2</li>\n    <li>c3c4a4a5</li>\n    <li>b5</li>\n    <li>d1d3e3e2d1</li>\n    <li>d4c5e5e4</li>\n    <li>e1g1g2f2e1</li>\n    <li>f3g3g4f5</li>\n    <li>g5</li>\n  </ol>\n</tp-suguru>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+    }
+  ]
+}

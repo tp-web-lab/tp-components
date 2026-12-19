@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/diff-code-editor2.js";export{e as TpDiffCodeEditor};

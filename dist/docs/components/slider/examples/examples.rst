@@ -115,7 +115,7 @@
                .. tp-box::
 
                   .. tp-stack::
-                     :style: --stack-gap: 0.5rem
+                     :style: --tp-stack-gap: 0.5rem
 
                      :example-img-1:`…`
 
@@ -124,7 +124,7 @@
                .. tp-box::
 
                   .. tp-stack::
-                     :style: --stack-gap: 0.5rem
+                     :style: --tp-stack-gap: 0.5rem
 
                      :example-img-2:`…`
 
@@ -133,7 +133,7 @@
                .. tp-box::
 
                   .. tp-stack::
-                     :style: --stack-gap: 0.5rem
+                     :style: --tp-stack-gap: 0.5rem
 
                      :example-img-3:`…`
 
@@ -142,7 +142,7 @@
                .. tp-box::
 
                   .. tp-stack::
-                     :style: --stack-gap: 0.5rem
+                     :style: --tp-stack-gap: 0.5rem
 
                      :example-img-4:`…`
 

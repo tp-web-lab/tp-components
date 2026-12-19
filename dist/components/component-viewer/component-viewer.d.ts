@@ -7,101 +7,52 @@
  * @summary Shared base class for tp-* components.
  */
 /**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
+ * @tp-dependency tp-component-api
+ * @summary Standalone TypeDoc API panel.
  */
 /**
- * @tp-dependency tp-checkbox-list
- * @summary Transforms a list into a group of checkboxes.
+ * @tp-dependency tp-component-doc
+ * @summary Standalone documentation for a TP component.
  */
 /**
- * @tp-dependency tp-cluster
- * @summary Flexible cluster layout component.
- */
-/**
- * @tp-dependency tp-code-editor
- * @summary CodeMirror-based code editor component.
- */
-/**
- * @tp-dependency tp-datefield
- * @summary Native date field with labels, constraints, picker access, and clearing.
- */
-/**
- * @tp-dependency tp-html-viewer
- * @summary Interactive HTML viewer with editable source, live rendering, and DOM inspection.
+ * @tp-dependency tp-component-editor
+ * @summary Configure an example using its component manifest and an isolated live preview.
  */
 /**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
 /**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-markdown
- * @summary Markdown rendering component.
- */
-/**
- * @tp-dependency tp-numberfield
- * @summary Numeric field with an optional native range slider.
- */
-/**
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
-/**
- * @tp-dependency tp-tabs
- * @summary Accessible tabs component with keyboard and reorder support.
- */
-/**
- * @tp-dependency tp-textfield
- * @summary Single-line and automatically growing multiline text field.
- */
-/**
- * @tp-dependency tp-timefield
- * @summary Native time field with labels, constraints, picker access, and clearing.
- */
-import { TpBase } from "../base/base.js";
-import "../button/button.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
-import "../checkbox-list/checkbox-list.js";
 import "../radio-list/radio-list.js";
-import "../textfield/textfield.js";
-import "../numberfield/numberfield.js";
-import "../datefield/datefield.js";
-import "../timefield/timefield.js";
-import "../cluster/cluster.js";
-import "../tabs/tabs.js";
-import "../html-viewer/html-viewer.js";
-import "../icon-button/icon-button.js";
-import "../code-editor/code-editor.js";
+import "../component-editor/component-editor.js";
+import "../component-doc/component-doc.js";
+import "../component-api/component-api.js";
 /**
  * The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example.
  *
  * @tagname tp-component-viewer
+ * @accessibility Provides a labelled radio group to select a panel and hides inactive panels from assistive technology.
+ * @cssprop [--tp-component-viewer-content-rows=2] Initial number of rows in the HTML content editor.
+ * @cssprop [--tp-component-viewer-help-icon-size=2em] Size of an action icon in the help table.
+ * @cssprop [--tp-component-viewer-icon-size=1.25em] Size of the component and source-format icons.
  * @summary Documents a component and lets readers try its attributes on a live example.
  * @attr {string} tag = "" - Component tag; inferred from supplied HTML when omitted.
  * @attr {string} src = "" - HTML example file, resolved relative to the author document.
+ * @attr {boolean} editor = false - Shows only the Demo controls and preview for authoring.
+ * @event tp-component-viewer-ready Emitted when the component settings can be edited.
  * @attr {string} api-src = "" - Optional component API manifest URL.
  * @example
  * <tp-component-viewer tag="tp-button"></tp-component-viewer>
  */
-export declare class TpComponentViewer extends TpBase {
+export declare class TpComponentViewer extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private inlineSource;
-    private source;
-    private contentOverride;
-    private baseUrl;
-    private componentTag;
     private activePanel;
-    private api;
-    private values;
-    private cleared;
-    private revision;
-    private request;
-    private previewObserver;
-    private preview;
-    private pendingPreviewValues;
     static get observedAttributes(): string[];
     get tag(): string;
     set tag(value: string);
@@ -111,23 +62,19 @@ export declare class TpComponentViewer extends TpBase {
     set apiSrc(value: string);
     protected connectedCallback(): void;
     protected attributeChangedCallback(name: string): void;
-    protected disconnectedCallback(): void;
-    private get attributesApi();
-    private load;
-    private loadApi;
-    private choices;
-    private render;
+    private get editor();
+    protected render(): void;
+    /** Displays the documentation, live demo or developer API panel. */
+    selectPanel(panel: "Doc" | "Demo" | "API"): void;
     private updatePanel;
-    private loadFullApi;
-    private apply;
-    private syncControls;
-    /** Restores documented attribute defaults and restarts the preview. */
+    /** Restores the demo defaults. */
     resetDefaults(): void;
-    /** Serialize author content with current public attributes, excluding generated DOM. */
-    private configuredDocument;
-    private syncSource;
-    private syncButtonInteractions;
-    private renderPreview;
+    /** Returns configured markup without the preview controls. */
+    getConfiguredHTML(): string;
+    /** Reloads the live demo. */
+    renderPreview(): void;
+    /** Toggles the markup source. */
+    toggleSource(): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

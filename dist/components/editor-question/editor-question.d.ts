@@ -4,8 +4,8 @@ import type { TpExecutionDocument } from "../playground/playground.js";
 import { TpQuestion } from "../question/question.js";
 /**
  * @summary checks an editable exercise by running an external test file on each submission.
- * @attr {string} src = "" - Initial source file or supported project forwarded to the response viewer or playground.
- * @attr {string} test = "" - Test file executed against the current project after every submission.
+ * @attr {string} src = "" - Initial program/project, or a Markdown exercise defining Title, Prompt and Solution.
+ * @attr {string} test = "" - Optional legacy test-file URL; a filename or link in Feedback takes precedence. Tests run against the submitted editor contents.
  * @keyboard {Enter / Space} Opens the question or activates the focused action.
  * @accessibility Reuses question disclosures, output tabs and labelled programming controls.
  * @example
@@ -22,6 +22,8 @@ export declare abstract class TpEditorQuestion<TEditor extends HTMLElement & {
 }> extends TpQuestion {
     /** Creates the statically selected editable response component. */
     protected abstract createEditor(): TEditor;
+    /** Captures the response before the test file is fetched. Programming subclasses freeze their source/project here. */
+    protected captureTests(control: TEditor): (file: TpFile) => Promise<TpExecutionDocument>;
     /** Event emitted after the response source finishes loading. */
     protected abstract readonly sourceLoadedEvent: string;
     /** Serializes the current learner response. */
@@ -30,10 +32,22 @@ export declare abstract class TpEditorQuestion<TEditor extends HTMLElement & {
     protected abstract buildTests(control: TEditor, file: TpFile): Promise<TpExecutionDocument>;
     /** Attributes which rebuild the exercise or change its test source. */
     static get observedAttributes(): string[];
-    /** External test source URL. */
+    /** Initial program, markup file or supported project loaded into the embedded editor. */
+    get src(): string;
+    set src(value: string);
+    /** Optional test filename or URL in Feedback, with links and the legacy test attribute also accepted. */
     get test(): string;
     /** Embedded editable response, shared with the standalone programming components. */
     private control;
+    private definitionUrl;
+    private definitionLoaded;
+    private definitionLoading;
+    private definitionProgram;
+    private definitionRevision;
+    private definitionAttributes;
+    /** A Markdown src is a complete exercise; other extensions remain program/project sources. */
+    protected get loadsQuestionDefinition(): boolean;
+    private loadDefinition;
     /** Whether the initial source finished loading. */
     private ready;
     /** Cancels pending fetches on reset, reconfiguration or disconnection. */

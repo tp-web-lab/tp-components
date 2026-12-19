@@ -1,7 +1,7 @@
 {
   "tagname": "tp-contextmenu",
   "classname": "TpContextmenu",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Opens a menu of actions at the pointer position.",
   "examples": [
     {
@@ -36,14 +36,39 @@
       "description": "Collapses all expanded submenus without closing the context-menu container."
     },
     {
+      "name": "focusItem(item: HTMLLIElement | undefined): void",
+      "inherited": false,
+      "description": "Focuses a menu item and updates the roving tab stop."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "hide(): void",
       "inherited": false,
       "description": "Closes the context menu by clearing its open state."
     },
     {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectItem(item: HTMLLIElement): void",
+      "inherited": false,
+      "description": "Selects an enabled leaf, emits its action and closes the menu."
+    },
+    {
       "name": "showAt(x: number, y: number): void",
       "inherited": false,
       "description": "Opens the context menu at viewport coordinates x and y in CSS pixels."
+    },
+    {
+      "name": "toggleSubmenu(item: HTMLLIElement, focusChild = false, expanded = item.getAttribute(\"aria-expanded\") !== \"true\"): void",
+      "inherited": false,
+      "description": "Opens or closes a submenu and optionally focuses its first child."
     }
   ],
   "events": [
@@ -55,6 +80,16 @@
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-contextmenu-background",
       "default": "Canvas",
@@ -128,6 +163,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-contextmenu></tp-contextmenu>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the unordered list directly inside the **`<tp-contextmenu>`** element.\n\n  ```html\n  <tp-button id=\"intro-contextmenu-trigger\">Right-click this button</tp-button>\n  <tp-contextmenu anchor=\"#intro-contextmenu-trigger\" outside-click=\"\"><ul><li><a href=\"/#/components/button/index.md\">Buttons</a></li><li><a href=\"/#/components/tree/index.md\">Trees</a></li></ul></tp-contextmenu>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/contextmenu/contextmenu.js\";\n\n  const button = document.createElement(\"button\");\n  button.setAttribute(\"id\", \"intro-contextmenu-trigger\");\n  button.textContent = \"Options\";\n  const component = document.createElement(\"tp-contextmenu\");\n  component.setAttribute(\"anchor\", \"#intro-contextmenu-trigger\");\n  component.setAttribute(\"outside-click\", \"\");\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  const a = document.createElement(\"a\");\n  a.setAttribute(\"href\", \"/#/components/button/index.md\");\n  a.textContent = \"Buttons\";\n  li.append(a);\n  ul.append(li);\n  const li2 = document.createElement(\"li\");\n  const a2 = document.createElement(\"a\");\n  a2.setAttribute(\"href\", \"/#/components/tree/index.md\");\n  a2.textContent = \"Trees\";\n  li2.append(a2);\n  ul.append(li2);\n  component.append(ul);\n  document.body.append(button, component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Contextmenu",
     "introduction": "The custom `<tp-contextmenu>` element opens a menu of actions at the pointer position.",

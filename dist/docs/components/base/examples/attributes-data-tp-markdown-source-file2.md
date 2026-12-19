@@ -1,6 +1,6 @@
 # <tp-icon name="base" library="components" size="1.25em"></tp-icon> Base
 
-<tp-toc position="end" expand-all open brand></tp-toc>
+<tp-toc position="end" expand-all brand></tp-toc>
 
 The custom `<tp-base>` element implements the <tp-icon name="base" library="components" size="1.25em"></tp-icon> Base functionality: shared base for `tp-*` components.
 

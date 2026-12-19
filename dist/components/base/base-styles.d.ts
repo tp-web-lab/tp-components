@@ -1,4 +1,7 @@
 /**
+ * @module components/base/base-styles
+ */
+/**
  * Injects the shared tp-* styles and a default theme class eagerly.
  *
  * This avoids initial render flashes when static markup uses theme-dependent

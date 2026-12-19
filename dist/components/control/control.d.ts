@@ -1,4 +1,8 @@
 /**
+ * @module components/control
+ * @summary Selects which interface controllers appear in a compact toolbar.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
@@ -50,7 +54,7 @@
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../checkbox-list/checkbox-list.js";
 import "../dropdown/dropdown.js";
 import "../icon-button/icon-button.js";
@@ -84,7 +88,9 @@ import "../screen/screen.js";
  *   <p>Change the color or theme of this box. The inline code <code>hello(world)</code> uses the selected brand color.</p>
  * </tp-box>
  */
-export declare class TpControl extends TpBase {
+export declare class TpControl extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    private toggleMenuAction;
     private static nextId;
     private toolbar;
     private trigger;
@@ -105,7 +111,11 @@ export declare class TpControl extends TpBase {
     private createControls;
     private choose;
     private syncTrigger;
-    private sync;
+    protected render(): void;
+    /** Opens or closes the controller selection menu and focuses its first choice. */
+    toggleMenu(): Promise<void>;
+    /** Selects a comma-separated list of controller names and emits tp-control-change. An empty string hides all controllers. */
+    selectControllers(value: string): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

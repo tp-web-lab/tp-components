@@ -1,4 +1,8 @@
-import { TpBase } from "../base/base.js";
+/**
+ * @module components/speech-to-text
+ * @summary Transcribes microphone speech using browser speech recognition.
+ */
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button-group/button-group.js";
 import "../button/button.js";
 import "../stack/stack.js";
@@ -29,7 +33,8 @@ import "../textfield/textfield.js";
  * @example
  * <tp-speech-to-text lang="en-US" interim-results=""></tp-speech-to-text>
  */
-export declare class TpSpeechToText extends TpBase {
+export declare class TpSpeechToText extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Attributes affecting recognition configuration, editing and the transcript. */
     static get observedAttributes(): string[];
     /** The recognition session owned by this component, never a shared global session. */
@@ -96,7 +101,7 @@ export declare class TpSpeechToText extends TpBase {
     /** Reports failures without removing the keyboard input alternative. */
     private fail;
     /** Synchronizes existing controls without replacing focused elements. */
-    private updateUI;
+    protected render(): void;
     /** Emits component-scoped events without suppressing native editing events. */
     private emit;
 }

@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
@@ -96,10 +100,15 @@ export { TpPythonProject } from "./python-project.js";
  *
  * @summary Edits and runs a Python project.
  * @tagname tp-python-playground
+ * @cssprop [--tp-python-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-python-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-python-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-python-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a Python playground project to load at initialization.
  * @attr {string} src = "" - JSON project or python source file to load.
  *
+ * @keyboard {Shift+Enter} Run the current project.
  * @example
  * <tp-python-playground src="/docs/components/_shared/intro-projects/python.json"></tp-python-playground>
  */
@@ -120,7 +129,8 @@ export declare class TpPythonPlayground extends TpPlayground<TpPythonProject> {
     protected createProjectFromExample(metadata: TpExampleProjectMetadata, files: readonly TpFile[]): TpPythonProject;
     protected buildExecutionDocument(project: TpPythonProject): Promise<TpExecutionDocument>;
     protected buildTestDocument(project: TpPythonProject): Promise<TpExecutionDocument>;
-    private applyLibs;
+    /** Replaces the Python libraries loaded for the project, retaining current file edits. */
+    setLibraries(libs: string[] | undefined): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

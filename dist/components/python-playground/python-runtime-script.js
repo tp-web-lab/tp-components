@@ -1,4 +1,4 @@
-import{n as e,t}from"../../chunks/tool-loading.js";var n=`https://cdn.jsdelivr.net/pyodide/v0.29.3/full/`,r=`${n}pyodide.js`,i=3;function a(){let a=`
+import{n as e,t}from"../../chunks/tool-loading.js";var n=`https://cdn.jsdelivr.net/pyodide/v0.29.3/full/`,r=`${n}pyodide.js`,i=3;function a(a={}){let o=`
 (() => {
   const runtimeOwner = window;
   const runtimeKey = '__tpPythonPlaygroundPyodideRuntime';
@@ -118,7 +118,7 @@ import{n as e,t}from"../../chunks/tool-loading.js";var n=`https://cdn.jsdelivr.n
 `;return`
 <script>
 (() => {
-  const runtimeOwner = window.parent !== window ? window.parent : window;
+  const runtimeOwner = ${a.isolated?`window`:`window.parent !== window ? window.parent : window`};
   const runtimeKey = '__tpPythonPlaygroundPyodideRuntime';
   const previous = runtimeOwner[runtimeKey];
   // A callback in a discarded iframe can remain pending forever. Its Python
@@ -127,15 +127,19 @@ import{n as e,t}from"../../chunks/tool-loading.js";var n=`https://cdn.jsdelivr.n
     previous.executionWindow.document !== previous.executionDocument;
   if (previous?.version !== ${i} || abandonedExecution) {
     const installer = runtimeOwner.document.createElement('script');
-    installer.textContent = ${JSON.stringify(a)};
+    installer.textContent = ${JSON.stringify(o)};
     runtimeOwner.document.head.append(installer);
     installer.remove();
   }
   const runtime = runtimeOwner[runtimeKey];
 
   window.tpLoadPyodide = function tpLoadPyodide() {
-    if (runtime.pyodidePromise === null) console.info('Loading Pyodide...');
-    return runtime.load();
+    if (runtime.pyodidePromise !== null) return runtime.load();
+    console.info('Loading Pyodide...');
+    return runtime.load().then(pyodide => {
+      console.info('Pyodide ready.');
+      return pyodide;
+    });
   };
 
   window.tpLoadPyodidePackages = function tpLoadPyodidePackages(pyodide, packages) {

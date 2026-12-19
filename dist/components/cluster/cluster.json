@@ -1,7 +1,7 @@
 {
   "tagname": "tp-cluster",
   "classname": "TpCluster",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Arranges content in rows that wrap to fit the available width.",
   "examples": [
     {
@@ -38,9 +38,30 @@
       "default": "\"flex-start\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-cluster-gap",
       "default": "1rem",
@@ -54,6 +75,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-cluster></tp-cluster>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-cluster>`** element.\n\n  ```html\n  <tp-cluster justify=\"center\" gap=\"0.5rem\">\n    <tp-button>Alpha</tp-button>\n    <tp-button>Beta</tp-button>\n    <tp-button>Gamma</tp-button>\n  </tp-cluster>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/cluster/cluster.js\";\n  import \"/components/button/button.js\";\n\n  const component = document.createElement(\"tp-cluster\");\n  component.setAttribute(\"justify\", \"center\");\n  component.setAttribute(\"gap\", \"0.5rem\");\n  const button = document.createElement(\"tp-button\");\n  button.textContent = \"Alpha\";\n  component.append(button);\n  const button2 = document.createElement(\"tp-button\");\n  button2.textContent = \"Beta\";\n  component.append(button2);\n  const button3 = document.createElement(\"tp-button\");\n  button3.textContent = \"Gamma\";\n  component.append(button3);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Cluster",
     "introduction": "The custom `<tp-cluster>` element arranges content in rows that wrap to fit the available width.",

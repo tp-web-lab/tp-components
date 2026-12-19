@@ -13,6 +13,9 @@ import { TpTypescriptPlayground } from "../typescript-playground/typescript-play
  * The custom `<tp-typescript-viewer>` element displays and runs one TypeScript example in a compact interface.
  *
  * @tagname tp-typescript-viewer
+ * @cssprop [--tp-typescript-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-typescript-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-typescript-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one TypeScript example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or typescript source file to load.
@@ -20,6 +23,8 @@ import { TpTypescriptPlayground } from "../typescript-playground/typescript-play
  * @eventdetail tp-playground-src-load { src: string; project: TpProject }
  * @event tp-playground-repository-load Emitted after a project configured with `repository` has loaded.
  * @eventdetail tp-playground-repository-load { repository: string; project: TpProject }
+ * @keyboard {Shift+Enter} Run the current source.
+ * @attr {"default" | "lite" | "simple"} mode = "default" - Viewer presentation: full controls, compact controls, or only source editor and rendered output.
  * @example
  * <tp-typescript-viewer src="/docs/components/_shared/intro-projects/typescript.json"></tp-typescript-viewer>
  */

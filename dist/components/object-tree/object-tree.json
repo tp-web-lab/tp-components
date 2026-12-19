@@ -1,7 +1,7 @@
 {
   "tagname": "tp-object-tree",
   "classname": "TpObjectTree",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays JavaScript values as an expandable tree.",
   "examples": [
     {
@@ -32,6 +32,16 @@
       "description": "Expands all nodes."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "setValue(value: unknown): void",
       "inherited": false,
       "description": "Loads a new value into the tree."
@@ -57,29 +67,40 @@
     },
     {
       "name": "tp-tree-context-action",
+      "emitted": false,
       "description": "Bubbles from the inner tree when a context-menu action is chosen. scope distinguishes global and node actions; target identifies the node or is null.",
       "detail": "{ actionId: string; scope: \"global\" | \"node\"; target: TpTreeNodeTarget | null }"
     }
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-object-tree-boolean-color",
-      "default": "#8250df",
+      "default": "var(--tp-brand-text-colorful)",
       "description": "Text color of Boolean values in the object tree."
     },
     {
       "name": "--tp-object-tree-circular-color",
-      "default": "#cf222e",
+      "default": "var(--tp-danger-text-colorful)",
       "description": "Text color of circular-reference markers in the object tree."
     },
     {
       "name": "--tp-object-tree-date-color",
-      "default": "#116329",
+      "default": "var(--tp-success-text-colorful)",
       "description": "Text color of Date values in the object tree."
     },
     {
       "name": "--tp-object-tree-error-color",
-      "default": "#cf222e",
+      "default": "var(--tp-danger-text-colorful)",
       "description": "Text color of Error values in the object tree."
     },
     {
@@ -89,37 +110,37 @@
     },
     {
       "name": "--tp-object-tree-function-color",
-      "default": "#953800",
+      "default": "var(--tp-warning-text-colorful)",
       "description": "Text color of function summaries in the object tree."
     },
     {
       "name": "--tp-object-tree-key-color",
-      "default": "#6a737d",
+      "default": "var(--tp-text-muted)",
       "description": "Text color of object property names in the object tree."
     },
     {
       "name": "--tp-object-tree-nullish-color",
-      "default": "#8c959f",
+      "default": "var(--tp-text-muted)",
       "description": "Text color of null and undefined values in the object tree."
     },
     {
       "name": "--tp-object-tree-number-color",
-      "default": "#0550ae",
+      "default": "var(--tp-info-text-colorful)",
       "description": "Text color of numeric values in the object tree."
     },
     {
       "name": "--tp-object-tree-separator-color",
-      "default": "#8c959f",
+      "default": "var(--tp-text-muted)",
       "description": "Text color of the separator between a property name and its value in the object tree."
     },
     {
       "name": "--tp-object-tree-string-color",
-      "default": "#0a7f3f",
+      "default": "var(--tp-success-text-colorful)",
       "description": "Text color of string values in the object tree."
     },
     {
       "name": "--tp-object-tree-structure-color",
-      "default": "#57606a",
+      "default": "var(--tp-text-body)",
       "description": "Text color of array and object summaries in the object tree."
     }
   ],
@@ -134,6 +155,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-object-tree></tp-object-tree>\n  ```\n\n  The empty tree can be populated later from JavaScript with `setValue(value)`.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: The direct child script must contain a JavaScript expression whose result is the value to inspect.\n\n  ```html\n  <tp-object-tree>\n    <script type=\"tp/javascript\">\n      ({\n        component: 'tp-object-tree',\n        stable: true,\n        versions: [1, 2, 3]\n      })\n    </script>\n  </tp-object-tree>\n  ```\n\n  The component also accepts `tp/object-tree` and `tp/tp-object-tree`.\n\nexternal file\n: The `src` attribute loads and inspects a JSON file.\n\n  ```html\n  <tp-object-tree src=\"./component.json\"></tp-object-tree>\n  ```\n\n  `component.json`:\n\n  ```json\n  {\n    \"component\": \"tp-object-tree\",\n    \"stable\": true,\n    \"versions\": [1, 2, 3]\n  }\n  ```\n\n  When both are present, `src` takes precedence over the internal script.\n\nJavascript API\n: ```js\n  import \"/components/object-tree/object-tree.js\";\n\n  const component = document.createElement(\"tp-object-tree\");\n  document.body.append(component);\n  component.setValue({ title: \"Web components\", lessons: 12 });\n  ```\n:::",
   "userHelp": {
     "displayName": "Object tree",
     "introduction": "The custom `<tp-object-tree>` element displays JavaScript values as an expandable tree.",

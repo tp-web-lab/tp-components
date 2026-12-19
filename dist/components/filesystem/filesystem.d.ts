@@ -3,7 +3,7 @@
  * @summary In-memory file system component.
  */
 import "../file-tree/file-tree.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpFile, TpFilesystemChangeDetail, TpFilesystemMoveDetail, TpFilesystemPathDetail, TpFilesystemRenameDetail, TpFilesystemState, TpFilesystemWriteDetail } from "./filesystem.types.js";
 /**
  * The custom `<tp-filesystem>` element organizes project files and folders in an editable tree.
@@ -37,8 +37,8 @@ import type { TpFile, TpFilesystemChangeDetail, TpFilesystemMoveDetail, TpFilesy
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export declare class TpFilesystem extends TpBase {
-    private static readonly styleId;
+export declare class TpFilesystem extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private files;
     private activePath;
     private readonly openPaths;
@@ -119,7 +119,7 @@ export declare class TpFilesystem extends TpBase {
      */
     getDirtyPaths(): string[];
     private ensureTree;
-    private syncTree;
+    protected render(): void;
     private bindTreeEvents;
     private unbindTreeEvents;
     private readonly handleTreeOpen;

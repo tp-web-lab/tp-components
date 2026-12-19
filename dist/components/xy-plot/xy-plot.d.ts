@@ -19,11 +19,16 @@
  * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
  */
 /**
+ * @tp-dependency tp-toolbar
+ * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
+import "../toolbar/toolbar.js";
 import { type XYAnimationStep, type XYGrid, type XYLineStyle, type XYVector } from "@tp/tp-utilities/xy-graph";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../save-image/save-image.js";
 import "../theme/theme.js";
@@ -79,7 +84,8 @@ export interface TpXYPlotData {
  * </script>
  *   </tp-xy-plot>
  */
-export declare class TpXYPlot extends TpBase {
+export declare class TpXYPlot extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Optional numeric data, retained when the component reconnects. */
     private data;
     /** Prevents an obsolete asynchronous source read from replacing new data. */
@@ -158,6 +164,8 @@ export declare class TpXYPlot extends TpBase {
     private renderViewport;
     /** Releases pointer capture and any scheduled pan rendering. */
     private stopPan;
+    /** Pans the plot in tenths of each visible axis range. Positive arguments match Right and Up. */
+    panView(horizontal: number, vertical: number): void;
     /** Enables dragging and keyboard panning on the stable SVG container. */
     private bindPan;
     /** Frames the actual drawing, including rotated axis labels and long legends. */
@@ -168,9 +176,11 @@ export declare class TpXYPlot extends TpBase {
     private navigateHistory;
     private syncHistory;
     private ensureDefinition;
-    private toggleZoomSource;
+    /** Shows or hides the definition in the enlarged graph. */
+    toggleZoomSource(): Promise<void>;
     private moveDefinition;
-    private toggleSource;
+    /** Shows or hides the graph definition. */
+    toggleSource(): Promise<void>;
     private syncSourceToggle;
     private restoreZoomSource;
     /** Exports the displayed graph with its current viewport, visibility and theme colors. */
@@ -178,7 +188,37 @@ export declare class TpXYPlot extends TpBase {
     private commitSvg;
     private createAnimationControls;
     private syncAnimation;
-    private renderPlot;
+    protected render(): Promise<void>;
+    /** Restores the preceding graph definition. */
+    undo(): void;
+    /** Restores the next graph definition. */
+    redo(): void;
+    /** Increases the graph viewport magnification. */
+    zoomIn(): void;
+    /** Decreases the graph viewport magnification. */
+    zoomOut(): void;
+    /** Restores the original graph viewport. */
+    resetZoom(): void;
+    /** Closes the enlarged graph. */
+    closeZoom(): void;
+    /** Restores the initially loaded graph and its settings. */
+    reset(): void;
+    /** Restores the definition draft from the displayed graph. */
+    resetSource(): void;
+    /** Applies the definition draft and reports errors without replacing the last valid graph. */
+    applyDefinition(): void;
+    /** Shows or hides the graph definition editor toolbar. */
+    toggleEditorToolbar(): void;
+    /** Opens or closes the graph definition files menu. */
+    openFiles(): void;
+    /** Chooses and validates a graph definition file. Requires a user gesture in browsers that restrict file dialogs. */
+    loadFile(): Promise<void>;
+    /** Saves the definition draft to its current file or asks for a destination. */
+    save(): Promise<void>;
+    /** Asks for a destination and saves the graph definition draft. */
+    saveAs(): Promise<void>;
+    /** Opens the enlarged graph dialog. */
+    openZoom(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

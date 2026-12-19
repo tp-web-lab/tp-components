@@ -22,7 +22,7 @@
  *   solution="9567 + 1085 = 10652">
  * </tp-cryptarithm>
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-cryptarithm>` element displays an interactive cryptarithm puzzle.
  *
@@ -31,10 +31,12 @@ import { TpBase } from "../base/base.js";
  *
  * @summary Displays an interactive cryptarithm puzzle.
  * @tagname tp-cryptarithm
+ * @cssprop [--tp-cryptarithm-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-cryptarithm-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  *
  * @attr {string} equation = "" - Equation to solve.
  * @attr {string} solution = "" - Numeric solution matching the equation.
- * @accessibility Uses native inputs, buttons and a select for every puzzle action; clicking a letter only moves focus to its corresponding input.
+ * @accessibility The shared game toolbar provides labelled icon buttons and a Help menu. Clicking a letter focuses its assignment input.
  * @accessibilityresponsibility Provide an equation whose letter and digit relationships remain understandable without relying on color alone.
  * @keyboard {Tab / Shift+Tab} Moves among assignments, assistance options, undo and redo controls.
  * @keyboard {Number keys} Enters a digit in the focused letter assignment.
@@ -42,11 +44,8 @@ import { TpBase } from "../base/base.js";
  * @example
  * <tp-cryptarithm equation="SEND + MORE = MONEY" solution="9567 + 1085 = 10652"></tp-cryptarithm>
  */
-export declare class TpCryptarithm extends TpBase {
-    /**
-     * Global stylesheet identifier injected once per document.
-     */
-    private static readonly styleId;
+export declare class TpCryptarithm extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Core puzzle engine managing game logic and validation.
      * @private
@@ -62,21 +61,6 @@ export declare class TpCryptarithm extends TpBase {
      * @private
      */
     private statusElement;
-    /**
-     * Button for undoing the last assignment.
-     * @private
-     */
-    private undoButton;
-    /**
-     * Button for redoing the last undone assignment.
-     * @private
-     */
-    private redoButton;
-    /**
-     * Dropdown menu for game assistance options.
-     * @private
-     */
-    private assistSelect;
     /**
      * Lifecycle hook: invoked when element is inserted into DOM.
      * Reads puzzle definition and initializes the engine and UI.
@@ -106,19 +90,12 @@ export declare class TpCryptarithm extends TpBase {
      */
     private readPuzzleDefinition;
     /**
-     * Renders the component UI using pre-built shell markup and CSS.
+     * Renders the component UI with the shared game toolbar.
      * Initializes all DOM element references and attaches event listeners.
      *
      * @private
      */
-    private render;
-    /**
-     * Attaches event listeners to interactive elements.
-     * Handles undo/redo buttons, assists menu selection, and game logic.
-     *
-     * @private
-     */
-    private attachEventListeners;
+    protected render(): void;
     /**
      * Updates the game status display.
      * Shows completion message or constraint violation messages (duplicate digits, leading zeros, etc.).
@@ -135,4 +112,27 @@ export declare class TpCryptarithm extends TpBase {
      * @private
      */
     private renderError;
+    /** Focuses the digit input for a puzzle letter. */
+    selectLetter(letter: string): void;
+    /** Assigns a digit to an editable letter, or clears it with an empty value. */
+    setAssignment(letter: string, value: string): boolean;
+    /** Applies the reset game assistance action and updates the grid status. */
+    reset(): void;
+    /** Applies the show incorrect assistance action and updates the grid status. */
+    showIncorrect(): void;
+    /** Applies the clear incorrect assistance action and updates the grid status. */
+    clearIncorrect(): void;
+    /** Applies the show cell assistance action and updates the grid status. */
+    revealLetter(): void;
+    /** Applies the show solution assistance action and updates the grid status. */
+    revealSolution(): void;
+    /** Restores the preceding grid state and updates the controls. */
+    undo(): void;
+    /** Restores the next grid state and updates the controls. */
+    redo(): void;
+    private applyAssistance;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }

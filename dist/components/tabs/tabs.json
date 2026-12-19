@@ -1,7 +1,7 @@
 {
   "tagname": "tp-tabs",
   "classname": "TpTabs",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Provides an accessible tab group.",
   "examples": [
     {
@@ -40,6 +40,11 @@
   ],
   "methods": [
     {
+      "name": "activateTab(index: number): void",
+      "inherited": false,
+      "description": "Activates an enabled tab and emits the same selection event as a click."
+    },
+    {
       "name": "addTab(value: string, label: string): number",
       "inherited": false,
       "description": "Adds a tab and its empty panel."
@@ -50,14 +55,29 @@
       "description": "Removes all tabs and panels."
     },
     {
+      "name": "focusTab(index: number): void",
+      "inherited": false,
+      "description": "Moves focus to a tab and activates it when automatic activation is enabled."
+    },
+    {
       "name": "getSelectedValue(): string | null",
       "inherited": false,
       "description": "Returns the selected tab value."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "moveTab(fromIndex: number, toIndex: number): void",
       "inherited": false,
       "description": "Moves a tab from one index to another."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "refresh(): void",
@@ -68,6 +88,11 @@
       "name": "removeTab(value: string): void",
       "inherited": false,
       "description": "Removes a tab by value."
+    },
+    {
+      "name": "requestCloseTab(index: number): void",
+      "inherited": false,
+      "description": "Requests closure of an enabled, closable tab by its zero-based index."
     },
     {
       "name": "select(index: number): void",
@@ -102,6 +127,16 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
       "name": "--tp-tabs-border-color",
       "default": "var(--tp-neutral-stroke-soft)",
       "description": "Border color of inactive tab headers and the content panel."
@@ -112,9 +147,19 @@
       "description": "Border color of the selected tab header."
     },
     {
+      "name": "--tp-tabs-close-icon-size",
+      "default": "0.75em",
+      "description": "Size of the tab close icon."
+    },
+    {
       "name": "--tp-tabs-panel-bg",
       "default": "var(--tp-paper-color)",
       "description": "Background color of the tab content panel."
+    },
+    {
+      "name": "--tp-tabs-panel-color",
+      "default": "var(--tp-text-body)",
+      "description": "Text color of the tab content panel."
     },
     {
       "name": "--tp-tabs-tab-bg",
@@ -133,7 +178,7 @@
     },
     {
       "name": "--tp-tabs-tab-selected-color",
-      "default": "var(--tp-brand-text-colorful)",
+      "default": "var(--tp-brand-text-on-soft)",
       "description": "Text color of the selected tab header."
     }
   ],
@@ -148,6 +193,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-tabs></tp-tabs>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the description list directly inside the **`<tp-tabs>`** element.\n\n  ```html\n  <tp-tabs>\n          <dl>\n            <dt>Tab 1</dt>\n            <dd>Content of panel <tp-icon size=\"2em\" name=\"numeric-1\"></tp-icon></dd>\n            <dt>Tab 2</dt>\n            <dd>Content of panel <tp-icon size=\"2em\" name=\"numeric-2\"></tp-icon></dd>\n            <dt>Tab 3</dt>\n            <dd>Content of panel <tp-icon size=\"2em\" name=\"numeric-3\"></tp-icon></dd>\n            <dt>Tab 4</dt>\n            <dd>Content of panel <tp-icon size=\"2em\" name=\"numeric-4\"></tp-icon></dd>\n          </dl>\n        </tp-tabs>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/tabs/tabs.js\";\n  import \"/components/icon/icon.js\";\n\n  const component = document.createElement(\"tp-tabs\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"Tab 1\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.append(\"Content of panel \");\n  const icon = document.createElement(\"tp-icon\");\n  icon.setAttribute(\"size\", \"2em\");\n  icon.setAttribute(\"name\", \"numeric-1\");\n  dd.append(icon);\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"Tab 2\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  dd2.append(\"Content of panel \");\n  const icon2 = document.createElement(\"tp-icon\");\n  icon2.setAttribute(\"size\", \"2em\");\n  icon2.setAttribute(\"name\", \"numeric-2\");\n  dd2.append(icon2);\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"Tab 3\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  dd3.append(\"Content of panel \");\n  const icon3 = document.createElement(\"tp-icon\");\n  icon3.setAttribute(\"size\", \"2em\");\n  icon3.setAttribute(\"name\", \"numeric-3\");\n  dd3.append(icon3);\n  dl.append(dd3);\n  const dt4 = document.createElement(\"dt\");\n  dt4.textContent = \"Tab 4\";\n  dl.append(dt4);\n  const dd4 = document.createElement(\"dd\");\n  dd4.append(\"Content of panel \");\n  const icon4 = document.createElement(\"tp-icon\");\n  icon4.setAttribute(\"size\", \"2em\");\n  icon4.setAttribute(\"name\", \"numeric-4\");\n  dd4.append(icon4);\n  dl.append(dd4);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Tabs",
     "introduction": "The custom `<tp-tabs>` element provides an accessible tab group.",

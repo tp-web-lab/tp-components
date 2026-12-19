@@ -10,7 +10,7 @@
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType } from "../base/base.types.js";
 import "../icon/icon.js";
 /** Supported avatar shapes. */
@@ -22,6 +22,7 @@ export type TpAvatarSize = TpSizeType;
  *
  * @summary Displays an image, initials or an icon in a circle or square.
  * @tagname tp-avatar
+ * @cssprop [--tp-avatar-icon-size=2em] Size of the avatar icon.
  * @attr {string} src = "" - Image URL; falls back to initials or an icon if loading fails.
  * @attr {string} initials = "" - Initials displayed when no image is available.
  * @attr {string} icon = "user" - Fallback tp-icon name.
@@ -37,7 +38,8 @@ export type TpAvatarSize = TpSizeType;
  *   <tp-avatar icon="user" shape="square" label="Guest"></tp-avatar>
  * </tp-cluster>
  */
-export declare class TpAvatar extends TpBase {
+export declare class TpAvatar extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** URL that failed to load; reset when src changes. */
     private failedSource;
     /** Declares attributes that update the visual identity. */
@@ -96,7 +98,7 @@ export declare class TpAvatar extends TpBase {
     /** Updates connected avatars and allows retrying a changed image URL. */
     protected attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
     /** Creates decorative visual content inside a labelled image wrapper. */
-    private render;
+    protected render(): void;
 }
 declare global {
     /** Provides typed DOM creation and queries for the avatar element. */

@@ -1,0 +1,252 @@
+{
+  "tagname": "tp-typescript-interpreter-question",
+  "classname": "TpTypescriptInterpreterQuestion",
+  "superclass": "TpInterpreterQuestion",
+  "description": "Presents and grades TypeScript exercises in an interactive interpreter.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-typescript-interpreter-question query=\"double(3)\" open=\"\" src=\"/docs/components/typescript-interpreter-question/examples/double.ts\">\n  <dl>\n    <dt>Title</dt><dd>Double a number</dd>\n    <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>\n    <dt>Feedback</dt><dd>/docs/components/typescript-interpreter-question/examples/double.test.ts</dd>\n    <dt>Solution</dt><dd>Return value * 2.</dd>\n  </dl>\n</tp-typescript-interpreter-question>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "ai-api",
+      "description": "Allows sending AI prompts to the selected provider; without it, prompts are only copied.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "ai-assistant",
+      "description": "AI provider, optionally followed by /model; without a model, uses the server configuration. Providers: openai, anthropic, google, mistral.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"openai\""
+    },
+    {
+      "name": "ai-explanation-src",
+      "description": "URL of a saved Markdown explanation; the companion .prompt.md must match the current prompt.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "ai-help",
+      "description": "Optional AI assistance; solution and both enable solution explanations. Feedback assistance is reserved for a future release.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "\"none\"|\"feedback\"|\"solution\"|\"both\"",
+      "default": "\"none\""
+    },
+    {
+      "name": "mode",
+      "description": "Blank mode: opened, closed, or mixed local choices.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"mixed\""
+    },
+    {
+      "name": "open",
+      "description": "Initial panels: both (also a bare attribute), input, or output. Absent or invalid values collapse the question.\n *   `detail: { value: unknown }`",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "query",
+      "description": "Initial query for exploring the program; required to run the interpreter.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "score",
+      "description": "Displays the numerical score in submission feedback.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Program file or Markdown exercise defining Title, Prompt and Solution. JSON projects are not supported.",
+      "reflected": false,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "test",
+      "description": "Optional legacy test-file URL; a filename or link in Feedback takes precedence. Tests run against the submitted editor contents.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "timing",
+      "description": "Optional nonzero time limit in strict hh:mm:ss format.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Initial program when src is absent.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "continueAfterTimeout(): void",
+      "inherited": true,
+      "description": "Reopens the question after its timer expires."
+    },
+    {
+      "name": "explainSolution(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the AI explanation for an unlocked solution when AI assistance is available."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openSolutionPanel(): void",
+      "inherited": true,
+      "description": "Opens the Solution panel."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Resets the response and clears the submitted feedback."
+    },
+    {
+      "name": "setExerciseTiming(exercise: HTMLElement, pending: boolean): void",
+      "inherited": true,
+      "description": "Sets an enclosing exercise's solution gate without displaying a local timer."
+    },
+    {
+      "name": "start(): void",
+      "inherited": true,
+      "description": "Starts the timed question when its Start action is available."
+    },
+    {
+      "name": "submit(): Promise<void>",
+      "inherited": true,
+      "description": "Validates and submits the current response, respecting the same guards as Submit."
+    },
+    {
+      "name": "toggleInput(): void",
+      "inherited": true,
+      "description": "Shows or hides the answer form, keeping at least one panel visible."
+    },
+    {
+      "name": "toggleOutput(): void",
+      "inherited": true,
+      "description": "Shows or hides feedback, keeping at least one panel visible."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-details-radius",
+      "default": "0.5rem",
+      "description": "Corner radius of the details panel."
+    },
+    {
+      "name": "--tp-question-panel-gap",
+      "default": "1rem",
+      "description": "Space between question panels."
+    },
+    {
+      "name": "--tp-question-panel-threshold",
+      "default": "48rem",
+      "description": "Width below which question panels stack."
+    },
+    {
+      "name": "--tp-question-title-icon-size",
+      "default": "1.25em",
+      "description": "Size of the question title icon."
+    },
+    {
+      "name": "--tp-toolbar-section-gap",
+      "default": "0.25rem",
+      "description": "Spacing between controls in the toolbar section."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-console",
+      "summary": "Displays structured console output."
+    },
+    {
+      "name": "tp-iframe",
+      "summary": "Controlled iframe component."
+    },
+    {
+      "name": "tp-question",
+      "summary": "Base description-list container for question components."
+    },
+    {
+      "name": "tp-typescript",
+      "summary": "Provides an interactive TypeScript interpreter."
+    },
+    {
+      "name": "tp-typescript-playground",
+      "summary": "TypeScript playground component."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-typescript-interpreter-question></tp-typescript-interpreter-question>\n  ```\n\nvalue attribute\n: ```html\n  <tp-typescript-interpreter-question value=\"function square(x: number) { return x * x; }\"></tp-typescript-interpreter-question>\n  ```\n\ninternal HTML\n: Place a description list (`<dl>`) directly inside `<tp-typescript-interpreter-question>`.\n\n  ```html\n  <tp-typescript-interpreter-question query=\"double(3)\" open=\"\" src=\"/docs/components/typescript-interpreter-question/examples/double.ts\">\n    <dl>\n      <dt>Title</dt><dd>Double a number</dd>\n      <dt>Prompt</dt><dd>Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.</dd>\n      <dt>Feedback</dt><dd>/docs/components/typescript-interpreter-question/examples/double.test.ts</dd>\n      <dt>Solution</dt><dd>Return value * 2.</dd>\n    </dl>\n  </tp-typescript-interpreter-question>\n  ```\n\ninternal script\n: ```html\n  <tp-typescript-interpreter-question>\n    <script type=\"tp/typescript\">\n      function square(x: number) { return x * x; }\n    </script>\n  </tp-typescript-interpreter-question>\n  ```\n\n  The component also accepts `tp/typescript-interpreter-question` and `tp/tp-typescript-interpreter-question`.\n\nexternal file\n: ```html\n  <tp-typescript-interpreter-question src=\"/docs/components/typescript-interpreter-question/examples/double.ts\"></tp-typescript-interpreter-question>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/typescript-interpreter-question/typescript-interpreter-question.js\";\n\n  const component = document.createElement(\"tp-typescript-interpreter-question\");\n  component.setAttribute(\"query\", \"double(3)\");\n  component.setAttribute(\"open\", \"\");\n  component.setAttribute(\"src\", \"/docs/components/typescript-interpreter-question/examples/double.ts\");\n  const dl = document.createElement(\"dl\");\n  const dt = document.createElement(\"dt\");\n  dt.textContent = \"Title\";\n  dl.append(dt);\n  const dd = document.createElement(\"dd\");\n  dd.textContent = \"Double a number\";\n  dl.append(dd);\n  const dt2 = document.createElement(\"dt\");\n  dt2.textContent = \"Prompt\";\n  dl.append(dt2);\n  const dd2 = document.createElement(\"dd\");\n  dd2.textContent = \"Complete double so it returns twice its argument. Run the query to explore the program, then submit to run the tests.\";\n  dl.append(dd2);\n  const dt3 = document.createElement(\"dt\");\n  dt3.textContent = \"Feedback\";\n  dl.append(dt3);\n  const dd3 = document.createElement(\"dd\");\n  dd3.textContent = \"/docs/components/typescript-interpreter-question/examples/double.test.ts\";\n  dl.append(dd3);\n  const dt4 = document.createElement(\"dt\");\n  dt4.textContent = \"Solution\";\n  dl.append(dt4);\n  const dd4 = document.createElement(\"dd\");\n  dd4.textContent = \"Return value * 2.\";\n  dl.append(dd4);\n  component.append(dl);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "TypeScript interpreter question",
+    "introduction": "The custom `<tp-typescript-interpreter-question>` element presents and grades TypeScript exercises in an interactive interpreter.",
+    "interactions": "#### Mouse interactions\n\n| Action | Result |\n| --- | --- |\n| Question heading | Opens or closes the exercise. |\n| :tp-icon:{name=\"play-arrow\"} Submit | Runs the external tests on the current program. |\n| :tp-icon:{name=\"refresh\"} Reset | Restores the initial program and query and clears the report. |\n| Source editor | Edit the program before running a query or submitting it. |\n| Input / Output | Show or hide the response and feedback panels. |\n| Feedback / Solution | Read test results or the supplied solution. |\n\n#### Keyboard interactions\n\n| Key | Result |\n| --- | --- |\n| <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd> in the query | Reloads modified source, then executes the query. |\n| <kbd>Tab</kbd> | Moves between the editor, query and question controls. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Opens help for the component under the pointer, or the focused component; <kbd>Shift</kbd> may be needed for <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Opens contextual component help. |",
+    "keyboard": [
+      {
+        "key": "Enter / Shift+Enter",
+        "description": "Reloads changed source and executes the query from its input."
+      }
+    ]
+  }
+}

@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
@@ -104,10 +108,15 @@ export { TpTypescriptProject } from "./typescript-project.js";
  *
  * @summary Edits and runs a TypeScript project.
  * @tagname tp-typescript-playground
+ * @cssprop [--tp-typescript-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-typescript-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-typescript-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-typescript-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  *
  * @attr {string} repository = "" - Directory containing a TypeScript playground project to load at initialization.
  * @attr {string} src = "" - JSON project or typescript source file to load.
  *
+ * @keyboard {Shift+Enter} Run the current project.
  * @example
  * <tp-typescript-playground src="/docs/components/_shared/intro-projects/typescript.json"></tp-typescript-playground>
  */
@@ -126,7 +135,8 @@ export declare class TpTypescriptPlayground extends TpPlayground<TpTypescriptPro
     protected createProjectFromExample(metadata: TpExampleProjectMetadata, files: readonly TpFile[]): TpTypescriptProject;
     protected buildExecutionDocument(project: TpTypescriptProject): Promise<TpExecutionDocument>;
     protected buildTestDocument(project: TpTypescriptProject): Promise<TpExecutionDocument>;
-    private applyImportmap;
+    /** Replaces the project import map, retaining current file edits; undefined removes it. */
+    setImportmap(importmap: Record<string, unknown> | undefined): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

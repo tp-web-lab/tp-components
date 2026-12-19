@@ -1,4 +1,5 @@
 /** @module components/text-to-speech/speech-sequence */
+/** An utterance fragment or a pause in a synthesized speech sequence. */
 export type SpeechStep = {
     text: string;
     offset: number;
@@ -12,10 +13,15 @@ export type SpeechStep = {
 };
 /** Additional punctuation and blank-line silences, in milliseconds. */
 export interface SpeechPauses {
+    /** Pause duration in milliseconds at a blank line. */
     blankLine?: number;
+    /** Pause duration in milliseconds after a comma. */
     comma?: number;
+    /** Pause duration in milliseconds after a semicolon. */
     semicolon?: number;
+    /** Pause duration in milliseconds after a colon. */
     colon?: number;
+    /** Pause duration in milliseconds at a sentence boundary. */
     sentence?: number;
 }
 /** Browser timers accept nonnegative integer millisecond durations. */

@@ -31,6 +31,10 @@
  * @summary In-memory file system component.
  */
 /**
+ * @tp-dependency tp-fullscreen
+ * @summary Fullscreen controller button.
+ */
+/**
  * @tp-dependency tp-html-viewer
  * @summary Interactive HTML viewer with editable source, live rendering, and DOM inspection.
  */
@@ -92,12 +96,19 @@ export { TpLatexProject } from "./latex-project.js";
  *
  * @summary Edits and previews LaTeX projects.
  * @tagname tp-latex-playground
+ * @accessibility The LaTeX playground exposes keyboard-accessible code editors and marks unavailable example choices as disabled.
+ * @accessibilityresponsibility Use descriptive project and file names and explain the expected result.
+ * @cssprop [--tp-latex-playground-help-icon-size=1em] Size of the language help icon.
+ * @cssprop [--tp-latex-playground-sidebar-position=30%] Initial file panel width as a percentage of the layout.
+ * @cssprop [--tp-latex-playground-workspace-gap=0.75rem] Space between workspace panels.
+ * @cssprop [--tp-latex-playground-workspace-threshold=52rem] Width below which the workspace stacks.
  * @attr {string} src = "" - LaTeX source file or JSON project to load.
  * @attr {string} repository = "" - Directory containing a playground project.
- * @example
- * <tp-latex-playground><script type="tp/latex">\section{Hello}A formula $x^2$.</script></tp-latex-playground>
  *  @see tp-latex-viewer - Present editable examples with rendered and generated HTML views.
  * @see tp-latex - Render LaTeX directly in a page.
+ * @keyboard {Shift+Enter} Run the current project.
+ * @example
+ * <tp-latex-playground><script type="tp/latex">\section{Hello}A formula $x^2$.</script></tp-latex-playground>
  */
 export declare class TpLatexPlayground extends TpPlayground<TpLatexProject> {
     protected createEmptyProject(): TpLatexProject;

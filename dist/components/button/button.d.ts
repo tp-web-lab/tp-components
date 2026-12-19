@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 /**
  * @summary API documentation summary.
@@ -38,8 +38,6 @@ export type TpButtonLoadingMode = "replace" | "inline";
  * @accessibility Exposes disabled and loading states to assistive technology.
  * @accessibilityresponsibility Provide visible text that describes the action or destination.
  * @keyboard {Enter / Space} Uses the browser's native button activation behavior.
- * @example
- * <tp-button href="/#/components/button/index.md#usage">Read the usage guide</tp-button>
  *  @cssprop [--tp-button-accent=var(--tp-neutral-text-colorful)] Accent color used for outlined text and borders, and for the hover border; depends on variant.
  * @cssprop [--tp-button-background=var(--tp-neutral-fill-loud)] Background color of the button or link; variant and outlined can change it.
  * @cssprop [--tp-button-border-color=var(--tp-neutral-stroke-mid)] Border color of the button or link in its resting state.
@@ -47,6 +45,7 @@ export type TpButtonLoadingMode = "replace" | "inline";
  * @cssprop [--tp-button-font-size=0.875em] Font size of the button label; size presets also update this value.
  * @cssprop [--tp-button-foreground=var(--tp-neutral-text-on-loud)] Text and icon color of the button or link.
  * @cssprop [--tp-button-outline-background=var(--tp-neutral-fill-softer)] Background color of an enabled outlined button on hover.
+ * @cssprop [--tp-button-outline-foreground=var(--tp-neutral-text-on-soft)] Text color of an enabled outlined button or link on hover. Each variant uses its matching text-on-soft color.
  * @cssprop [--tp-button-padding-block=0.35em] Inner spacing above and below the button content.
  * @cssprop [--tp-button-padding-inline=0.7em] Inner spacing before and after the button content.
  * @cssprop [--tp-button-radius=0.5em] Corner radius of the button or link; pill uses a fully rounded radius.
@@ -54,13 +53,11 @@ export type TpButtonLoadingMode = "replace" | "inline";
  * @cssprop [--tp-button-spinner-size=1em] Width and height of the circular loading indicator.
  * @event click Native click event bubbling from the inner button or link when activated by pointer or keyboard; disabled controls suppress activation. This is not a CustomEvent, so there is no custom detail payload.
  * @eventdetail click void
+ * @example
+ * <tp-button href="/#/components/button/index.md#usage">Read the usage guide</tp-button>
  */
-export declare class TpButton extends TpBase {
-    /**
-     * @summary Global style ID.
-     * @internal
-     */
-    private static readonly buttonStyleId;
+export declare class TpButton extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary Reference to the element interactif internal.
      * @internal
@@ -234,7 +231,7 @@ export declare class TpButton extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private updateButton;
+    protected render(): void;
     /**
      * @summary API documentation summary.
      * @param button Parameter.
@@ -253,6 +250,8 @@ export declare class TpButton extends TpBase {
      * @internal
      */
     private updateLoadingState;
+    /** Activates the button or follows its link, unless disabled or loading. Browser permission prompts still require a user gesture. */
+    activate(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

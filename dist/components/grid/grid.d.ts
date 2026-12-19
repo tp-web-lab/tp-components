@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-grid>` element arranges content in a grid that adapts to the available width.
  *
@@ -26,8 +26,8 @@ import { TpBase } from "../base/base.js";
  *   <tp-box>Third column</tp-box>
  * </tp-grid>
  */
-export declare class TpGrid extends TpBase {
-    private static readonly styleId;
+export declare class TpGrid extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     /**
      * Minimum column width.
@@ -42,6 +42,5 @@ export declare class TpGrid extends TpBase {
     protected connectedCallback(): void;
     protected attributeChangedCallback(): void;
     disconnectedCallback(): void;
-    private ensureStyles;
-    private updateStyles;
+    protected render(): void;
 }

@@ -1,4 +1,8 @@
 /**
+ * @module components/matching
+ * @summary Groups related items from two or more lists.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
@@ -14,7 +18,7 @@
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../callout/callout.js";
 /** One-based author ranks, unaffected by display order. */
@@ -40,20 +44,21 @@ export declare function normalizeMatchingValue(value: unknown, columns: number, 
  * @tagname tp-matching
  * @attr {boolean} heading = false - Uses the first list as column headings instead of matchable items.
  * @attr {boolean} disabled = false - Disables association controls without disabling embedded media.
- * @event change Emitted after associations change; ranks refer to the original lists.
- * @eventdetail change { value: TpMatchingValue; complete: boolean }
+ * @event tp-matching-change Emitted after associations change; ranks refer to the original lists.
+ * @eventdetail tp-matching-change { value: TpMatchingValue; complete: boolean }
  * @keyboard {Tab / Shift+Tab} Moves through association controls and interactive content.
  * @keyboard {Enter / Space} Selects an item or joins it to the selected group from another list.
  * @keyboard {Escape} Cancels the pending selection.
  * @accessibility Dedicated controls keep embedded links, media and components independently usable. Group numbers supplement color; column headings label their lists.
+ *  @cssprop [--tp-matching-columns=2] Number of equal-width matching columns; set internally from the number of lists. Narrow-screen styles force two columns, then one.
  * @example
  * <tp-matching>
  *   <ul><li>Hello</li><li>Thank you</li><li>Goodbye</li></ul>
  *   <ol><li>Bonjour</li><li>Merci</li><li>Au revoir</li></ol>
  * </tp-matching>
- *  @cssprop [--tp-matching-columns=2] Number of equal-width matching columns; set internally from the number of lists. Narrow-screen styles force two columns, then one.
  */
-export declare class TpMatching extends TpBase {
+export declare class TpMatching extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Unique heading identifiers across instances. */
     private static nextHeading;
     /** Author lists, retained on reconnect. */
@@ -95,7 +100,7 @@ export declare class TpMatching extends TpBase {
     get value(): TpMatchingValue;
     /** Restores valid unique members atomically; null marks missing multi-list members. */
     set value(value: TpMatchingValue);
-    /** Clears all groups and reshuffles every list; emits change when values changed. */
+    /** Clears all groups and reshuffles every list; emits tp-matching-change when values changed. */
     reset(): void;
     /** Installs styles, delegates controls and waits for author lists. */
     protected connectedCallback(): void;
@@ -113,8 +118,12 @@ export declare class TpMatching extends TpBase {
     private readonly onClick;
     /** Cancels only a pending selection; embedded widgets keep other key events. */
     private readonly onKeyDown;
+    /** Cancels the pending item selection without changing existing groups. */
+    cancelSelection(): void;
+    /** Removes an item identified by its zero-based column and original one-based rank. */
+    removeMatch(side: number, rank: number): void;
     /** Adds or replaces one member in the selected group, retaining its other columns. */
-    private choose;
+    chooseItem(side: number, rank: number): void;
     /** Finds the group containing one stable item identity. */
     private groupOf;
     /** Removes only this member; groups with fewer than two members dissolve. */
@@ -126,7 +135,7 @@ export declare class TpMatching extends TpBase {
     /** Clears drag highlighting on drop or cancellation. */
     private readonly onDragEnd;
     /** Reflects selected and paired states without touching embedded content. */
-    private update;
+    protected render(): void;
     /** Emits a serializable snapshot, without asserting whether answers are correct. */
     private emitChange;
 }

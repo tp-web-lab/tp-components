@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/table-rich-latex.js";export{e as tableRichLatex};

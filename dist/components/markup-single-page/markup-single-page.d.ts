@@ -2,7 +2,7 @@
  * @module components/markup-single-page
  * @summary Single-page renderer selecting HTML, Markdown, AsciiDoc or reStructuredText.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export type TpMarkupSinglePageLanguage = "html" | "markdown" | "asciidoc" | "restructuredtext" | "latex";
 /**
  * The custom `<tp-markup-single-page>` element renders one Markdown, AsciiDoc, reStructuredText, LaTeX or HTML document.
@@ -10,7 +10,7 @@ export type TpMarkupSinglePageLanguage = "html" | "markdown" | "asciidoc" | "res
  * @summary Renders one Markdown, AsciiDoc, reStructuredText, LaTeX or HTML document.
  * @tagname tp-markup-single-page
  * @attr {string} src = "" - Source file. The extension selects the renderer.
- * @attr {string | null} toolbar = null - Optional comma-separated controls: code, calc, postit, clock, lang, color, theme, screen, fullscreen. Empty enables all; absent hides the toolbar.
+ * @attr {string | null} toolbar = null - Optional comma-separated controls: zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Empty enables all; absent hides the toolbar.
  * @attr {string} git = "" - Repository URL. Adds a source link before Code when the toolbar is enabled.
  * @attr {string} label = "" - Text displayed in the center of the optional toolbar.
  * @attr {string} langs = "en" - Candidate document languages. The first uses the source directory; others use language subdirectories.
@@ -30,15 +30,15 @@ export type TpMarkupSinglePageLanguage = "html" | "markdown" | "asciidoc" | "res
  *   </script>
  * </tp-markup-single-page>
  */
-export declare class TpMarkupSinglePage extends TpBase {
+export declare class TpMarkupSinglePage extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private readonly outputElement;
     private renderToken;
     private toolbarToken;
     private toolbarElement;
     private calculatorDrawer;
-    private sourceDrawer;
-    private sourceToken;
+    private readonly sourceDrawer;
     private pageUrl;
     private languageToken;
     private languageSources;
@@ -71,7 +71,7 @@ export declare class TpMarkupSinglePage extends TpBase {
     get logoHref(): string;
     set logoHref(value: string);
     /**
-     * @summary Logo URL displayed at the start of the toolbar, at the default icon-button size. Empty hides the logo.
+     * @summary Icon name from the tp library or SVG URL displayed at the start of the toolbar, in a borderless button with a fixed height of 2em and proportional width. Empty hides the logo.
      * @attr logo
      * @default ""
      */
@@ -86,11 +86,20 @@ export declare class TpMarkupSinglePage extends TpBase {
     /** Resolve the authored source for the currently selected generated page. */
     private getOriginalSource;
     private updateLanguages;
-    private toggleCalculator;
-    private toggleSource;
+    /** Shows or hides the document calculator. */
+    toggleCalculator(): void;
+    /** Saves the document, draft sources and local resources as a ZIP archive. */
+    saveArchive(): Promise<void>;
+    /** Shows or hides the document source. */
+    toggleSource(): Promise<void>;
     get src(): string;
     set src(value: string);
-    private renderSinglePage;
+    /** Renders the current draft without closing the source drawer. */
+    playSource(): Promise<void>;
+    /** Restores both the original source and the published page. */
+    resetSource(): Promise<void>;
+    protected render(): Promise<void>;
+    private renderPage;
     private renderExternalSource;
     private renderInlineSource;
     private renderMarkupElement;

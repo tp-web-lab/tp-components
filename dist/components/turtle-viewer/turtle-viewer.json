@@ -1,0 +1,264 @@
+{
+  "tagname": "tp-turtle-viewer",
+  "classname": "TpTurtleViewer",
+  "superclass": "TpMarkupViewer",
+  "description": "Lets you edit Turtle programs and preview their drawings.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-turtle-viewer show-code value=\"repeat(3) {&#10;  forward 100&#10;  right 120&#10;}\"></tp-turtle-viewer>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "background",
+      "description": "Drawing background color.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"transparent\""
+    },
+    {
+      "name": "download-name",
+      "description": "Base filename for image downloads.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "height",
+      "description": "Drawing height in SVG units.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "420"
+    },
+    {
+      "name": "label",
+      "description": "Drawing caption.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "lite",
+      "description": "Use compact controls.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Viewer presentation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "replay-label",
+      "description": "Replay button label.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Replay\""
+    },
+    {
+      "name": "save-label",
+      "description": "Image export menu label.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Save image\""
+    },
+    {
+      "name": "show-code",
+      "description": "Open the source editor on load.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Comma-separated URLs of Turtle programs.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Initial Turtle program.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "width",
+      "description": "Drawing width in SVG units.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "900"
+    }
+  ],
+  "methods": [
+    {
+      "name": "createRenderedDocument(): Promise<string>",
+      "inherited": true,
+      "description": "Creates an independent HTML document from the current source for testing."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": true,
+      "description": "Returns the current editable source, including unsaved preview changes."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Restores the selected example and refreshes its preview."
+    },
+    {
+      "name": "run(): Promise<void>",
+      "inherited": true,
+      "description": "Renders the edited source, unless the cancelable run event is handled by the parent."
+    },
+    {
+      "name": "selectOutputMode(value: string): Promise<void>",
+      "inherited": true,
+      "description": "Selects the rendered, generated HTML or structural output supported by this viewer."
+    },
+    {
+      "name": "setValue(source: string): Promise<void>",
+      "inherited": true,
+      "description": "Replaces the editable source and refreshes the preview without replacing the editor."
+    },
+    {
+      "name": "toggleCode(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the source while retaining a visible panel."
+    },
+    {
+      "name": "toggleEditorToolbar(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides toolbars on the currently visible editors."
+    },
+    {
+      "name": "toggleOutput(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the output while retaining a visible panel."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-html-viewer-frame-min-height",
+      "default": "0",
+      "description": "Fallback minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-markup-viewer-frame-min-height",
+      "default": "var(--tp-html-viewer-frame-min-height, 0)",
+      "description": "Minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-turtle-viewer-language-icon-size",
+      "default": "1.5em",
+      "description": "Size of the viewer icon."
+    },
+    {
+      "name": "--tp-turtle-viewer-panel-gap",
+      "default": "0",
+      "description": "Space between the editor and drawing."
+    },
+    {
+      "name": "--tp-turtle-viewer-panel-threshold",
+      "default": "60rem",
+      "description": "Width below which panels stack."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-switcher",
+      "summary": "Switches between horizontal and vertical layouts based on available space."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    },
+    {
+      "name": "tp-turtle",
+      "summary": "Turtle DSL rendering component."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: Start with a blank drawing. Open **Code** to enter a program.\n\nvalue attribute\n: ```html\n  <tp-turtle-viewer show-code value=\"repeat(3) {&#10;  forward 100&#10;  right 120&#10;}\"></tp-turtle-viewer>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-turtle-viewer show-code>\n    <script type=\"tp/turtle\">\n      repeat(3) {\n        forward 100\n        right 120\n      }\n    </script>\n  </tp-turtle-viewer>\n  ```\n\nexternal file\n: ```html\n  <tp-turtle-viewer src=\"/docs/components/turtle-viewer/examples/triangle.txt\"></tp-turtle-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/turtle-viewer/turtle-viewer.js\";\n\n  const viewer = document.createElement(\"tp-turtle-viewer\");\n  viewer.setAttribute(\"show-code\", \"\");\n  viewer.value = \"repeat(3) {\\n  forward 100\\n  right 120\\n}\";\n  document.body.append(viewer);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Turtle viewer",
+    "introduction": "The custom `<tp-turtle-viewer>` element lets you edit Turtle programs and preview their drawings.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"code\" size=\"1.25em\"} Code | The viewer initially displays the result. **Code** shows or hides the source editor; edit the source there, then use **Run** to update the result. **Reset** restores the initial source. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the toolbar of every visible code editor. |\n| :tp-icon:{name=\"eye-outline\" size=\"1.25em\"} Render | Shows or hides the rendered output. |\n| :tp-icon:{name=\"refresh\" size=\"1.25em\"} Reset | Restores the initially loaded content. |\n| :tp-icon:{name=\"play\" size=\"1.25em\"} Run | Renders the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n| :tp-icon:{name=\"language-html\" library=\"tp\" size=\"2em\"} Rendered HTML | Display the drawing. |\n| :tp-icon:{name=\"code\" library=\"tp\" size=\"2em\"} Generated HTML | Inspect the HTML that reproduces the drawing. |\n| Example selector | Switch between the available Turtle programs. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Exit fullscreen. |",
+    "keyboard": [
+      {
+        "key": "Shift+Enter",
+        "description": "Run the current Turtle program."
+      }
+    ]
+  }
+}

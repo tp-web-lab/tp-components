@@ -1,0 +1,2 @@
+function e(e){let t=e.getAttribute(`mode`);return t===null?e.hasAttribute(`lite`)?`lite`:`default`:t===`lite`||t===`simple`?t:`default`}export{e as readViewerMode};
+//# sourceMappingURL=viewer-mode.js.map

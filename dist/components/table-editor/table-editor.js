@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/table-editor2.js";export{e as TpTableEditor};

@@ -1,0 +1,22 @@
+{
+  "name": "tp-sql-playground — Basic usage",
+  "entry": "/main.pl",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.pl",
+      "language": "prolog",
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-box>\n  <p>The query lists three European capitals. Expand the query in the result panel to see its rows.</p>\n  <tp-sql-playground src=\\\"/docs/components/_shared/intro-projects/sql.json\\\"></tp-sql-playground>\n</tp-box>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+    },
+    {
+      "path": "/query.pl",
+      "language": "prolog",
+      "content": "show_example."
+    }
+  ],
+  "query": "/query.pl"
+}

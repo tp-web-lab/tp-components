@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/table-rich-markdown.js";export{e as tableRichMarkdown};

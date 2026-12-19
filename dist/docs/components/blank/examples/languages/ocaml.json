@@ -1,0 +1,16 @@
+{
+  "name": "tp-blank — Basic usage",
+  "entry": "/main.ml",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ml",
+      "language": "ocaml",
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-fill-blank-question mode=\"closed\">\n  <dl>\n    <dt>Title</dt><dd>Match the answers</dd>\n    <dt>Prompt</dt><dd>Choose an answer for each blank.</dd>\n    <dt>Answers</dt>\n    <dd><ol>\n      <li>Paris</li>\n      <li><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"40\" viewBox=\"0 0 48 40\" role=\"img\" aria-label=\"Triangle\"><path d=\"M24 3 45 37H3Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg></li>\n      <li><img src=\"/docs/medias/logos/logo-tp.svg\" alt=\"tp-components logo\" width=\"40\" height=\"40\"></li>\n    </ol></dd>\n    <dt>Form</dt>\n    <dd>\n      <p>The capital of France: <tp-blank name=\"capital\" aria-label=\"Capital of France\"></tp-blank></p>\n      <p>A shape with three sides: <tp-blank name=\"shape\" aria-label=\"Three-sided shape\"></tp-blank></p>\n      <p>The library logo: <tp-blank name=\"logo\" aria-label=\"Library logo\"></tp-blank></p>\n    </dd>\n    <dt>Feedback</dt><dd>Match each answer to its description.</dd>\n    <dt>Solution</dt><dd>Paris; the triangle; the tp-components logo.</dd>\n  </dl>\n</tp-fill-blank-question>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+    }
+  ]
+}

@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="exercise" library="components" size="1.25em"></tp-icon> Exercise
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-exercise>` element groups a shared context and an ordered list of questions, with an optional countdown for the whole activity.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-exercise open="">
@@ -39,12 +31,6 @@ The custom `<tp-exercise>` element groups a shared context and an ordered list o
 </tp-exercise>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -52,6 +38,105 @@ The custom `<tp-exercise>` element groups a shared context and an ordered list o
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-exercise></tp-exercise>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place the description list directly inside the **`<tp-exercise>`** element.
+
+  ```html
+  <tp-exercise open="">
+    <dl>
+      <dt>Title</dt><dd>A day at the museum</dd>
+      <dt>Context</dt><dd>The museum opens at 9 a.m. Admission costs 8 euros.</dd>
+      <dt>Questions</dt><dd><ol class="questions">
+        <li><tp-question open="input"><dl>
+          <dt>Title</dt><dd>Opening time</dd>
+          <dt>Prompt</dt><dd>When does the museum open?</dd>
+          <dt>Form</dt><dd><tp-textfield label="Your answer"></tp-textfield></dd>
+          <dt>Feedback</dt><dd>Compare your answer with the opening time in the context.</dd>
+          <dt>Solution</dt><dd>At 9 a.m.</dd>
+        </dl></tp-question></li>
+        <li><tp-question open="input"><dl>
+          <dt>Title</dt><dd>Admission</dd>
+          <dt>Prompt</dt><dd>How much do two tickets cost?</dd>
+          <dt>Form</dt><dd><tp-textfield label="Your answer"></tp-textfield></dd>
+          <dt>Feedback</dt><dd>Multiply the price of one ticket by two.</dd>
+          <dt>Solution</dt><dd>16 euros.</dd>
+        </dl></tp-question></li>
+      </ol></dd>
+    </dl>
+  </tp-exercise>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: Use `src` to load an HTML, Markdown, LaTeX, reStructuredText or AsciiDoc file. Provide the same definition list as for an inline exercise (Title, Context and Questions), optionally wrapped in `tp-exercise`. Set `open` and `timing` on the host.
+
+  ```html
+  <tp-exercise src="./exercises/reflection.md" open></tp-exercise>
+  ```
+
+Javascript API
+: ```js
+  import "/components/exercise/exercise.js";
+
+  const component = document.createElement("tp-exercise");
+  component.setAttribute("open", "");
+  const dl = document.createElement("dl");
+  const dt = document.createElement("dt");
+  dt.textContent = "Title";
+  dl.append(dt);
+  const dd = document.createElement("dd");
+  dd.textContent = "At the museum";
+  dl.append(dd);
+  const dt2 = document.createElement("dt");
+  dt2.textContent = "Context";
+  dl.append(dt2);
+  const dd2 = document.createElement("dd");
+  dd2.textContent = "Admission costs 8 euros.";
+  dl.append(dd2);
+  const dt3 = document.createElement("dt");
+  dt3.textContent = "Questions";
+  dl.append(dt3);
+  const dd3 = document.createElement("dd");
+  const ol = document.createElement("ol");
+  const li = document.createElement("li");
+  li.textContent = "How much do two tickets cost?";
+  ol.append(li);
+  dd3.append(ol);
+  dl.append(dd3);
+  component.append(dl);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To expand the exercise on load, add the boolean `open` attribute.
+- To limit the time allowed, set `timing` to a nonzero duration in `hh:mm:ss` format.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+- To load an exercise written in HTML, Markdown, LaTeX, reStructuredText or AsciiDoc, set `src` to its URL.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To expand or collapse the exercise, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the summary.
 
 ### Authoring
 
@@ -63,7 +148,52 @@ Set `timing="00:05:00"` for a five-minute limit. As with questions, hours use tw
 
 The exercise timer controls access to the whole activity. A verified correct answer gives access to that question’s solution immediately, including when the question has its own timer. All other questions keep their solutions locked until the exercise expires and Continue is selected. This shared restriction adds no timer to question headers. For nested exercises or questions with their own timer, all applicable deadlines must be released unless that question has a verified correct answer. Countdowns continue. Questions retain their optional timers; omit individual question timers when only a shared deadline is wanted. Removing and reconnecting the exercise starts a new waiting session.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-exercise`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -84,7 +214,7 @@ import
   import "/path/to/components/exercise/exercise.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/exercise/exercise.js";
   ```
@@ -93,36 +223,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Read the shared museum context, answer both questions and submit each answer to inspect its feedback and solution.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Timed exercise
-: Select Start to reveal the context and both questions for ten seconds. After expiry, select Continue to recover the answers without restarting the countdown.
-
-Nested exercises
-: Answer a standalone question, then expand the nested exercise to read its own context and answer its question. Collapse and reopen either exercise: answers are preserved.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/exercise/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -163,6 +265,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-mask>`](#/components/mask/index.md) : Replaces an anchored element with a message while active.
 - [`<tp-question>`](#/components/question/index.md) : Base description-list container for question components.
 - [`<tp-timer>`](#/components/timer/index.md) : Countdown timer with stop control and optional ring.
+
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External
 

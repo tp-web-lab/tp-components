@@ -1,0 +1,22 @@
+{
+  "name": "tp-xy-plot — Basic usage",
+  "entry": "/main.pl",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.pl",
+      "language": "prolog",
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-xy-plot label=\\\"Functions\\\">\n    <script type=\\\"tp/xy-plot\\\">\nlabel = \\\"Functions\\\"\nx-axis = [-10, 10]\ny-axis = [-5, 5]\ncurve Sine = function(x, 2*sin(x))\ncurve Line = function(x, x/2)\n</script>\n  </tp-xy-plot>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+    },
+    {
+      "path": "/query.pl",
+      "language": "prolog",
+      "content": "show_example."
+    }
+  ],
+  "query": "/query.pl"
+}

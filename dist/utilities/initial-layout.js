@@ -1,0 +1,2 @@
+function e(e,t,n,r=1){let i=getComputedStyle(e).getPropertyValue(t).trim(),a=Number(i);return String(i&&Number.isSafeInteger(a)&&a>=r?a:n)}export{e as initialIntegerAttribute};
+//# sourceMappingURL=initial-layout.js.map

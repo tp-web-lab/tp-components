@@ -8,9 +8,9 @@
  */
 /**
  * @tp-dependency tp-blank
- * @summary displays a text, SVG or image answer in a focusable blank.
+ * @summary Provides an answer slot for text, images or drawings.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../blank/blank.js";
 /**
  * The custom `<tp-fill-blank>` element collects answers in text fields and rich-content blanks.
@@ -37,14 +37,8 @@ import "../blank/blank.js";
  *   <p>The capital of France is <tp-textfield name="capital" placeholder="City name" aria-label="Capital of France" clearable=""></tp-textfield>.</p>
  * </tp-fill-blank>
  */
-export declare class TpFillBlank extends TpBase {
-    /**
-     * Global stylesheet identifier for the component.
-     *
-     * @summary Identifier of the fill-blank stylesheet.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpFillBlank extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Incremental counter used to generate fallback field names.
      *
@@ -115,7 +109,7 @@ export declare class TpFillBlank extends TpBase {
      * @summary Normalizes and resets blanks on connect.
      * @internal
      */
-    private initializeBlanks;
+    protected render(): void;
     /**
      * Captures initial values after initialization.
      *

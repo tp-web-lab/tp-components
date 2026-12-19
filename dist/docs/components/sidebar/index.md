@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="sidebar" library="components" size="1.25em"></tp-icon> Sidebar
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-sidebar>` element creates a two-column sidebar and content layout.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-sidebar side-width="12rem" gap="1rem">
@@ -21,12 +13,6 @@ The custom `<tp-sidebar>` element creates a two-column sidebar and content layou
 </tp-sidebar>
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -34,6 +20,79 @@ The custom `<tp-sidebar>` element creates a two-column sidebar and content layou
 
 <!-- -->
 ## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-sidebar></tp-sidebar>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place the content directly inside the **`<tp-sidebar>`** element.
+
+  ```html
+  <tp-sidebar side-width="12rem" gap="1rem">
+    <tp-box><h3>Navigation</h3><p>Overview</p><p>Examples</p></tp-box>
+    <tp-box><h3>Main content</h3><p>The sidebar stays beside this content while there is enough space.</p></tp-box>
+  </tp-sidebar>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/sidebar/sidebar.js";
+  import "/components/box/box.js";
+
+  const component = document.createElement("tp-sidebar");
+  component.setAttribute("side-width", "12rem");
+  component.setAttribute("gap", "1rem");
+  const box = document.createElement("tp-box");
+  const h3 = document.createElement("h3");
+  h3.textContent = "Navigation";
+  box.append(h3);
+  const p = document.createElement("p");
+  p.textContent = "Overview";
+  box.append(p);
+  const p2 = document.createElement("p");
+  p2.textContent = "Examples";
+  box.append(p2);
+  component.append(box);
+  const box2 = document.createElement("tp-box");
+  const h32 = document.createElement("h3");
+  h32.textContent = "Main content";
+  box2.append(h32);
+  const p3 = document.createElement("p");
+  p3.textContent = "The sidebar stays beside this content while there is enough space.";
+  box2.append(p3);
+  component.append(box2);
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To reserve room for the content column, set `content-width` to a minimum percentage of the container width.
+- To adjust the spacing between items, set `gap` to a CSS length such as `1rem`.
+- To use the last child as the sidebar, add the boolean `right-sidebar` attribute.
+- To set the preferred sidebar width, set `side-width` to a CSS length.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
@@ -45,7 +104,52 @@ Without `right-sidebar`, place the sidebar first and the main content second. Wi
 <tp-sidebar></tp-sidebar>
 ```
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-sidebar`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -66,7 +170,7 @@ import
   import "/path/to/components/sidebar/sidebar.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/sidebar/sidebar.js";
   ```
@@ -75,30 +179,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Resize the example to observe how the navigation and main content share the available space.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/sidebar/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -109,9 +191,11 @@ All tp-components and external tools used by this component are loaded automatic
 ### Internal
 
 <!--
-@summary This component has no tp-components dependencies.
+@tp-dependency tp-base
+@summary Shared base class for tp-* components.
 -->
-No internal dependency
+
+- [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 
 ### External
 

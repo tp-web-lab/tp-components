@@ -43,6 +43,12 @@ Plot components display geographic maps and turn declarative source into diagram
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="turtle-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-turtle-viewer](turtle-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="word-cloud" library="components" size="4em" aria-hidden="true"}
 
 [tp-word-cloud](word-cloud/index.md)

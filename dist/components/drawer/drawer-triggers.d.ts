@@ -3,14 +3,14 @@
  * @summary External triggers for the `<tp-drawer>` component.
  */
 /**
- * Initialise les triggers externes de tp-drawer sur un root donné.
+ * Installs delegated drawer triggers on the supplied root.
  *
- * Attributs attendus :
+ * Required attributes:
  * - `data-tp-drawer-action="show|hide|toggle"`
- * - `data-tp-drawer-target="<sélecteur CSS>"`
+ * - `data-tp-drawer-target="<CSS selector>"`
  */
 export declare function setupTpDrawerTriggers(root?: ParentNode): void;
 /**
- * Nettoie les triggers externes pour un root donné.
+ * Removes the delegated trigger listeners from the supplied root.
  */
 export declare function teardownTpDrawerTriggers(root?: ParentNode): void;

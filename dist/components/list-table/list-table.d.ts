@@ -1,5 +1,5 @@
 /** @module components/list-table */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 /**
  * The custom `<tp-list-table>` element displays structured list content as a table.
@@ -19,7 +19,8 @@ import "../callout/callout.js";
  *   </ul>
  * </tp-list-table>
  */
-export declare class TpListTable extends TpBase {
+export declare class TpListTable extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Original cell nodes, retained for heading changes without cloning content. */
     private rows;
     /** Batches streaming parser mutations before capturing list structure. */
@@ -41,7 +42,7 @@ export declare class TpListTable extends TpBase {
     /** Defers capture until synchronous parser insertions have completed. */
     private schedule;
     /** Converts outer list items to rows and inner list items to cells. */
-    private render;
+    protected render(): void;
     /** Shows a single warning while keeping invalid author lists available for correction. */
     private warn;
 }

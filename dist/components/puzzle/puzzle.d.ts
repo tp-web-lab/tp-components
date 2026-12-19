@@ -1,51 +1,8 @@
 /** @module components/puzzle
  * @summary Image puzzle with draggable square, interlocking, triangular or hexagonal pieces.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-button
- * @summary Button component that supports native button and link rendering.
- */
-/**
- * @tp-dependency tp-chronometer
- * @summary Chronometer component with play, pause and stop controls.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-import { TpBase } from "../base/base.js";
+import "../toolbar/toolbar.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import { type PuzzlePlacement, type PuzzleShape } from "./geometry.js";
 export type { PuzzlePlacement, PuzzleShape } from "./geometry.js";
@@ -54,6 +11,9 @@ export type { PuzzlePlacement, PuzzleShape } from "./geometry.js";
  *
  * @summary Provides an image puzzle with movable and rotatable pieces.
  * @tagname tp-puzzle
+ * @cssprop [--tp-puzzle-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-puzzle-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-puzzle-menu-offset=2px] Distance between the dropdown and its anchor.
  * @attr {string} src = "" - Image URL (SVG, PNG, WebP or JPEG); overrides an initial img child. Changing it starts a new game.
  * @attr {number} pieces = 16 - Exact number of pieces, from 1 to 144. A factor grid is chosen to approximate the image aspect ratio.
  * @attr {"square" | "puzzle" | "triangle" | "hexagon"} shape = "puzzle" - Square, interlocking, equilateral triangle or regular hexagon pieces.
@@ -78,7 +38,8 @@ export type { PuzzlePlacement, PuzzleShape } from "./geometry.js";
  * @example
  * <tp-puzzle src="/docs/components/puzzle/examples/landscape.svg" pieces="12" alt="Mountain lake at sunrise"></tp-puzzle>
  */
-export declare class TpPuzzle extends TpBase {
+export declare class TpPuzzle extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private readonly instance;
     private fallbackSrc;
@@ -143,19 +104,29 @@ export declare class TpPuzzle extends TpBase {
     redo(): void;
     /** Displays or hides the reference image in the target frame without changing placements. */
     showImage(show?: boolean): void;
-    private rotate;
+    /** Rotates the selected piece by the given angle in degrees. */
+    rotate(angle: number, id?: number): void;
     private changed;
-    private update;
+    protected render(): void;
     private pieceId;
     private point;
     private down;
     private move;
     private up;
     private cancel;
-    private openMenu;
+    /** Opens the rotation menu for a piece at viewport coordinates. */
+    openRotationMenu(id: number, x: number, y: number): void;
     private closeMenu;
     private context;
+    /** Cancels a drag, dismisses the rotation menu and restores piece focus. */
+    cancelInteraction(): void;
+    /** Moves a piece by the given horizontal and vertical offsets in board units. */
+    movePieceBy(id: number, dx: number, dy: number): void;
     private key;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

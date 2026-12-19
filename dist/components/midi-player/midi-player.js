@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/midi-player2.js";export{e as TpMidiPlayer};

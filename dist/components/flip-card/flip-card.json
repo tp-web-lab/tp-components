@@ -1,18 +1,18 @@
 {
   "tagname": "tp-flip-card",
   "classname": "TpFlipCard",
-  "superclass": "TpBase",
-  "description": "Displays a two-sided card.",
+  "superclass": "TpRenderable",
+  "description": "Displays a card that cycles through its faces in order.",
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-flip-card>\n<dl>\n  <dt>recto</dt><dd><p>This is the content <strong>recto...</strong></p></dd>\n  <dt>verso</dt><dd><p>...and here is the content <strong>verso.</strong></p></dd>\n</dl>\n</tp-flip-card>"
+      "code": "<tp-flip-card>\n  <ol>\n    <li>What is the capital of France?</li>\n    <li>Paris</li>\n  </ol>\n</tp-flip-card>"
     }
   ],
   "attributes": [
     {
       "name": "button-position",
-      "description": "Position of the overlaid flip button, or none to hide it.",
+      "description": "Position of the flip button or slider, or none to hide it.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -30,7 +30,7 @@
     },
     {
       "name": "fit-content",
-      "description": "Adapts the card dimensions to its verso content.",
+      "description": "Adapts the card dimensions to the largest list item or the verso of a legacy definition list.",
       "reflected": false,
       "static": false,
       "inherited": false,
@@ -39,7 +39,7 @@
     },
     {
       "name": "flipped",
-      "description": "Shows the verso when present.",
+      "description": "Starts on the second face when present.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -51,18 +51,43 @@
     {
       "name": "flip(): boolean",
       "inherited": false,
-      "description": "Flips the card and returns its new state."
+      "description": "Advances one face and returns whether the card is away from the first face."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "showFace(number: number): void",
+      "inherited": false,
+      "description": "Turns the card to a one-based face number. Ignores unavailable faces."
     }
   ],
   "events": [
     {
       "name": "tp-flip-card-change",
       "emitted": true,
-      "description": "Emitted when the visible side changes; flipped is true when the back face is visible.",
+      "description": "Emitted on each flip. The flipped flag is true away from the first face.",
       "detail": "{ flipped: boolean }"
     }
   ],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-flip-card-aspect-ratio",
       "default": "5 / 7",
@@ -107,13 +132,18 @@
     {
       "name": "tp-icon-button",
       "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-numberfield",
+      "summary": "Numeric field with an optional native range slider."
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-flip-card></tp-flip-card>\n  ```\n\n  A card needs at least one face. An empty card displays an error.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: **Recommended.** Place an ordered list (`<ol>`) directly inside `<tp-flip-card>`. Each direct `<li>` defines one face, in display order. Use this syntax for two faces as well as longer sequences.\n\n  ```html\n  <tp-flip-card>\n    <ol>\n      <li>What is the capital of France?</li>\n      <li>Paris</li>\n    </ol>\n  </tp-flip-card>\n  ```\n\n  An unordered list (`<ul>`) also works. The older `<dl>` syntax with both `recto` and `verso` is retained for backward compatibility.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/flip-card/flip-card.js\";\n\n  const component = document.createElement(\"tp-flip-card\");\n  const list = document.createElement(\"ol\");\n  for (const text of [\"What is the capital of France?\", \"Paris\"]) {\n    const item = document.createElement(\"li\");\n    item.textContent = text;\n    list.append(item);\n  }\n  component.append(list);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Flip card",
-    "introduction": "The custom `<tp-flip-card>` element displays a two-sided card.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Flip button | Switch between the front and back of the card. |\n| Card without a flip button | Click the card itself to flip it. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Focus the flip control and the visible face to read or scroll its contents. The hidden face is excluded from keyboard navigation. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Flip the focused card or activate its flip button. <kbd>Space</kbd> on the focused face scrolls its content without flipping. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "introduction": "The custom `<tp-flip-card>` element displays a card that cycles through its faces in order.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"card-flip\" size=\"2em\"} Flip button | Switch between the front and back of a two-sided card. |\n| Face slider | On cards with three or more faces, click the track or drag the thumb to turn directly to the selected face. |\n| Card without a visible control | Click the card itself to flip it. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Focus the flip control and the visible face to read or scroll its contents. Hidden faces are excluded from keyboard navigation. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Flip the focused card or activate its flip button. <kbd>Space</kbd> on the focused face scrolls its content without flipping. |\n| <kbd>←</kbd> / <kbd>→</kbd> / <kbd>↑</kbd> / <kbd>↓</kbd> | Move one face at a time with the slider focused. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Select the first or last face with the slider focused. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

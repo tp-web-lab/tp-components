@@ -1,0 +1,16 @@
+{
+  "name": "tp-tikz — Basic usage",
+  "entry": "/main.scm",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.scm",
+      "language": "scheme",
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-tikz scale=\\\"1.8\\\" label=\\\"Linear, sine and exponential functions\\\"><script type=\\\"tp/tikz\\\">\\\\begin{tikzpicture}[domain=0:4]\n  \\\\draw[very thin,color=gray] (-0.1,-1.1) grid (3.9,3.9);\n\n  \\\\draw[->] (-0.2,0) -- (4.2,0) node[right] {$x$};\n  \\\\draw[->] (0,-1.2) -- (0,4.2) node[above] {$f(x)$};\n\n  \\\\draw[color=red]    plot (\\\\x,\\\\x)             node[right] {$f(x) =x$};\n  % \\\\x r means to convert '\\\\x' from degrees to _r_adians:\n  \\\\draw[color=blue]   plot (\\\\x,{sin(\\\\x r)})    node[right] {$f(x) = \\\\sin x$};\n  \\\\draw[color=orange] plot (\\\\x,{0.05*exp(\\\\x)}) node[right] {$f(x) = \\\\frac{1}{20} \\\\mathrm e^x$};\n\\\\end{tikzpicture}</script></tp-tikz>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+    }
+  ]
+}

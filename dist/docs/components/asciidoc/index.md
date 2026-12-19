@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="asciidoc" library="components" size="1.25em"></tp-icon> AsciiDoc
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-asciidoc>` element renders AsciiDoc documents.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -29,12 +21,6 @@ This paragraph uses *AsciiDoc*.
 </tp-asciidoc>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -54,6 +40,12 @@ no content
 
   Nothing’s happening.
 
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
+
 internal script
 : ``` html
   <tp-asciidoc>
@@ -70,6 +62,8 @@ internal script
   Place the AsciiDoc source in a `<script type="tp/asciidoc">` child. Keeping the source in a script
   element prevents the browser from interpreting it as HTML before the component is initialized.
 
+  The component also accepts `tp/asciidoc` and `tp/tp-asciidoc`.
+
 external file
 : ```html
   <tp-asciidoc src="./example.adoc"></tp-asciidoc>
@@ -77,27 +71,37 @@ external file
 
   Set `src` to load an external `.adoc` or `.asciidoc` file. Relative URLs are resolved from the
   current documentation source.
+
+Javascript API
+: ```js
+  import "/components/asciidoc/asciidoc.js";
+
+  const component = document.createElement("tp-asciidoc");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/asciidoc");
+  script.textContent = "== A short document\n\nThis paragraph uses *AsciiDoc*.\n\n* Write content\n* Add components\n* Publish the page";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
 
-### Rendering from JavaScript
+### Initial configuration
 
-The module also exports helpers for rendering into an existing element or obtaining HTML directly.
+- To load an AsciiDoc document, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
-```js
-import {
-  renderAsciidocInto,
-  renderAsciidocToHtml,
-} from '@tp/tp-components/components/asciidoc/asciidoc.js';
+### Keyboard shortcuts
 
-const html = await renderAsciidocToHtml('Hello, *Asciidoctor*!');
-await renderAsciidocInto('== A section', document.querySelector('#output'));
-```
+This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
 TeX and AsciiMath formulas use MathJax 4 with SVG output, matching the Markdown and reStructuredText components. The component initializes MathJax for dynamically inserted content and reuses an already loaded instance.
 
-### Extensions to Asciidoctor.js
+#### Extensions to Asciidoctor.js
 
 `tp-asciidoc` uses Asciidoctor.js with a semantic HTML converter and TP extensions. Ordinary AsciiDoc headings, lists, links, attributes and formatting remain available. The component syntax below is provided by the adapter and should not be assumed to work with an unextended Asciidoctor.js instance.
 
@@ -108,7 +112,7 @@ The converter removes presentational wrappers or replaces them with semantic ele
 A paragraph with *AsciiDoc* formatting.
 ```
 
-### Components and attributes
+#### Components and attributes
 
 Name an element in the block attribute list, followed by a delimited body parsed as AsciiDoc:
 
@@ -132,7 +136,7 @@ Inline syntax requires content between the `#` delimiters. For `tp-icon`, use a 
 
 Creating component markup does not import its JavaScript definition. Load the components with the autoloader or explicit imports.
 
-### Nested components and literal source
+#### Nested components and literal source
 
 Use distinct delimiters for nested blocks. A `script` element preserves source literally instead of applying AsciiDoc substitutions:
 
@@ -152,7 +156,7 @@ The same literal handling applies to block `style`, `textarea` and `template` el
 
 Standard AsciiDoc passthrough blocks (`++++`) remain useful for authored HTML; prefer native component blocks when their bodies should be parsed as AsciiDoc. Preserving a script does not itself grant permission to execute it in a viewer; executable examples use the viewer's `allow-script` option.
 
-### Mathematics and source viewers
+#### Mathematics and source viewers
 
 AsciiDoc STEM syntax is retained, with rendering supplied by the shared MathJax runtime. Explicit `latexmath` and `asciimath` forms select the notation:
 
@@ -176,7 +180,7 @@ A paragraph with *strong text*.
 
 Its viewer and math behavior require the browser runtime that `tp-asciidoc` initializes. They are not produced by the default Asciidoctor.js converter alone. For a component viewer with the usual TP controls, use [`tp-asciidoc-viewer`](#/components/asciidoc-viewer/index.md).
 
-### Generated placeholder text
+#### Generated placeholder text
 
 The added `lorem` block macro generates placeholder text or lists. Its target selects `sentence`, `title`, `p`, `dl`, `ol` or `ul`; `length` controls the amount and `seed` makes repeated generation reproducible.
 
@@ -186,11 +190,82 @@ lorem::p[length=2,seed=42]
 
 This macro is registered by the TP adapter, not by standard Asciidoctor.js.
 
-### Browser rendering limits
+#### Browser rendering limits
 
 The component renders an HTML fragment in the current page. It does not run a local Asciidoctor command, generate a PDF or provide access to the user's filesystem. Source files and linked resources must be available to the browser. Document navigation is provided separately by [`tp-asciidoc-multi-pages`](#/components/asciidoc-multi-pages/index.md).
 
-### Importing
+#### Included documents in another markup language
+
+The component resolves simple standalone inclusion directives before parsing. It detects the included file's language from its extension and converts its content to the containing language. This also works without a viewer or converter.
+
+```asciidoc
+include::shared/fragment.md[]
+```
+
+Relative paths are resolved against the document loaded with `src`, or the component's source context for inline content. Nested inclusions resolve against their own files. Missing files, cycles and nesting beyond 20 levels display an error. Complete-file inclusions are supported; language-specific filtering and literal-code options retain their existing behavior. This conversion is provided by the TP component, not by the underlying standalone parser.
+
+See the [programmatic conversion API](../markup-converter/index.md#javascript-api) for `convert(code, from, to)` and `convertFile(filename, from, to)`.
+
+### Programming
+
+#### Rendering from JavaScript
+
+The module also exports helpers for rendering into an existing element or obtaining HTML directly.
+
+```js
+import {
+  renderAsciidocInto,
+  renderAsciidocToHtml,
+} from '@tp/tp-components/components/asciidoc/asciidoc.js';
+
+const html = await renderAsciidocToHtml('Hello, *Asciidoctor*!');
+await renderAsciidocInto('== A section', document.querySelector('#output'));
+```
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-asciidoc`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -211,7 +286,7 @@ import
   import "/path/to/components/asciidoc/asciidoc.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/asciidoc/asciidoc.js";
   ```
@@ -220,33 +295,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Inspect how the embedded asciidoc source is rendered as a formatted document.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Advanced example
-: Inspect the richer document supplied through the advanced asciidoc source example.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-<tp-icon name="file_type_html" library="languages" size="1.25em"></tp-icon> HTML
-: ::include{examples/examples.html}
-
-<tp-icon name="file_type_asciidoc" library="languages" size="1.25em"></tp-icon> tp-asciidoc
-: ::include{examples/examples.adoc}
-
-<tp-icon name="file_type_latex" library="languages" size="1.25em"></tp-icon> tp-latex
-: ::include{examples/examples-latex.html}
-
-<tp-icon name="file_type_markdown" library="languages" size="1.25em"></tp-icon> tp-markdown
-: ::include{examples/examples.md}
-
-<tp-icon name="file_type_restructuredtext" library="languages" size="1.25em"></tp-icon> tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/asciidoc/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -263,10 +313,16 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 
+| Loaded on demand | Role |
+| --- | --- |
+| [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
+
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

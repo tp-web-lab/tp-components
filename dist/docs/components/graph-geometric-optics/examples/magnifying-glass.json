@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "title": "Magnifying glass",
+  "data": { "axisY": 240, "xRange": [0, 600] },
+  "nodes": [
+    { "id": "object", "type": "optics-source", "x": 0, "y": 240, "label": "Object", "data": { "height": 20, "direction": "up", "rayCount": 3, "moveAxis": "x" } },
+    { "id": "lens", "type": "optics-converging-lens", "x": 300, "y": 240, "label": "L", "data": { "focalLength": 100, "locked": true } }
+  ],
+  "edges": []
+}

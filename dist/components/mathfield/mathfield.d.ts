@@ -1,7 +1,11 @@
+/**
+ * @module components/mathfield
+ * @summary Mathematical expression field with live LaTeX or AsciiMath rendering.
+ */
 import "../copy-code/copy-code.js";
 import "../icon-button/icon-button.js";
 import "../textfield/textfield.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 export type TpMathfieldMode = "latexmath" | "asciimath";
 export type TpMathfieldLabelPosition = "top" | "bottom" | "start" | "end";
 /**
@@ -9,8 +13,10 @@ export type TpMathfieldLabelPosition = "top" | "bottom" | "start" | "end";
  *
  * @summary Provides a mathematical expression field with live LaTeX or AsciiMath rendering.
  * @tagname tp-mathfield
+ * @cssprop --tp-textfield-padding-inline Horizontal padding inside the input.
  * @attr {string} mode = "latexmath" - Mathematical notation (`latexmath` or `asciimath`).
  * @attr {boolean} multiline = false - Uses a multiline editor and display-style rendering.
+ * @attr {number} rows = 3 - Minimum number of rows in multiline mode.
  * @attr {boolean} mathlive = false - Offers a visual MathLive editor in LaTeX mode, loaded on first opening.
  * @attr {boolean} preview = false - Opens the rendered MathJax preview panel.
  * @attr {string} value = "" - Mathematical expression source.
@@ -22,25 +28,26 @@ export type TpMathfieldLabelPosition = "top" | "bottom" | "start" | "end";
  * @attr {boolean} required = false - Marks the field as required.
  * @attr {boolean} readonly = false - Prevents value editing.
  * @attr {boolean} disabled = false - Disables the field.
+ * @attr {boolean} copy-code = false - Shows copy buttons for the current value (and rendered SVG for mathematical fields).
  * @attr {boolean} clearable = false - Shows the clear button; it is disabled when empty, readonly or disabled.
  * @event input Emitted when the expression changes while editing.
  * @event change Emitted when the expression is committed or a different notation is selected in the menu.
- * @event tp-clear Emitted after the embedded button clears the expression.
+ * @event tp-mathfield-clear Emitted after the embedded button clears the expression.
  *
- * @example
- * <tp-mathfield label="Formula" value="E = mc^2" clearable=""></tp-mathfield>
  *  @cssprop [--tp-mathfield-inline-size=28rem] Preferred width of the math editor, limited by available space; also caps the multiline component width.
  * @cssprop [--tp-mathfield-preview-background=Canvas] Background color of the rendered formula preview.
  * @cssprop [--tp-mathfield-preview-border-color=var(--tp-neutral-stroke-soft)] Border color of the rendered formula preview.
  * @cssprop [--tp-mathfield-preview-padding=0.75rem] Inner spacing around the rendered formula preview.
- * @event tp-math-rendered Emitted when the formula preview reports that rendering has finished; mode is the input notation and value is the current expression.
- * @eventdetail tp-math-rendered { mode: "latexmath" | "asciimath"; value: string }
+ * @event tp-mathfield-rendered Emitted when the formula preview reports that rendering has finished; mode is the input notation and value is the current expression.
+ * @eventdetail tp-mathfield-rendered { mode: "latexmath" | "asciimath"; value: string }
+ * @example
+ * <tp-mathfield label="Formula" value="E = mc^2" clearable=""></tp-mathfield>
  */
-export declare class TpMathfield extends TpBase {
+export declare class TpMathfield extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextModeId;
     private modeButton;
     private modeDropdown;
-    private static readonly styleId;
     private editor;
     private previewPanel;
     private previewButton;
@@ -49,6 +56,9 @@ export declare class TpMathfield extends TpBase {
     private visualEditor;
     private visualRevision;
     private sourceCopyButton;
+    /** Whether copy buttons are shown. */
+    get copyCode(): boolean;
+    set copyCode(value: boolean);
     static get observedAttributes(): string[];
     /** Mathematical notation used by the expression. */
     get mode(): TpMathfieldMode;
@@ -96,17 +106,23 @@ export declare class TpMathfield extends TpBase {
     protected attributeChangedCallback(name: string): void;
     /** Focuses the expression editor. */
     focus(options?: FocusOptions): void;
-    /** Clears the expression and emits `input`, `change`, and `tp-clear`. */
+    /** Clears the expression and emits `input`, `change`, and `tp-mathfield-clear`. */
     clear(): void;
     /** Returns the mathematical expression source. */
     getValue(): string;
     protected disconnectedCallback(): void;
-    private renderStructure;
+    protected render(): void;
     private syncEditor;
+    /** Opens or closes the notation menu unless disabled or readonly. */
+    toggleModeMenu(): void;
+    /** Selects a math notation, closes the menu and emits change unless readonly or disabled. */
+    selectMode(mode: TpMathfieldMode): void;
     private renderPreview;
     private syncVisualEditor;
-    private closeVisualEditor;
-    private openVisualEditor;
+    /** Closes the visual math editor. */
+    closeVisualEditor(): void;
+    /** Opens the visual math editor for the current expression. */
+    openVisualEditor(): Promise<void>;
     private readonly handleInput;
     private readonly handleChange;
     private readonly handleClear;

@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-inline>` element arranges content side by side in a single row.
  *
@@ -27,17 +27,14 @@ import { TpBase } from "../base/base.js";
  * @attr {"normal" | "stretch" | "center" | "start" | "end" | "flex-start" | "flex-end" | "self-start" | "self-end" | "baseline" | "first baseline" | "last baseline"} align = "center" - Cross-axis alignment applied to align-items.
  * @attr {string} gap = "0.5rem" - Gap between children. When absent, uses the --tp-inline-gap CSS default.
  * @attr {"normal" | "start" | "end" | "flex-start" | "flex-end" | "center" | "left" | "right" | "space-between" | "space-around" | "space-evenly" | "stretch"} justify = "flex-start" - Main-axis alignment applied to justify-content.
+ *  @cssprop [--tp-inline-gap=0.5rem] Space between adjacent items in the single horizontal row.
  * @example
  * <tp-inline gap="1rem" align="center">
  *     <tp-button>Previous</tp-button><span>Page 2 of 5</span><tp-button>Next</tp-button>
  *   </tp-inline>
- *  @cssprop [--tp-inline-gap=0.5rem] Space between adjacent items in the single horizontal row.
  */
-export declare class TpInline extends TpBase {
-    /**
-     * Identifier of the global stylesheet injected once.
-     */
-    private static readonly styleId;
+export declare class TpInline extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * List of observed attributes.
      */
@@ -74,11 +71,7 @@ export declare class TpInline extends TpBase {
      */
     disconnectedCallback(): void;
     /**
-     * Injects the global stylesheet once.
-     */
-    private ensureStyles;
-    /**
      * Updates the instance inline styles.
      */
-    private updateStyles;
+    protected render(): void;
 }

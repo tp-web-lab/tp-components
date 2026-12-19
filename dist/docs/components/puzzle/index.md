@@ -2,27 +2,13 @@
 <!-- -->
 # <tp-icon name="puzzle" library="components" size="1.25em"></tp-icon> Puzzle
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-puzzle>` element provides an image puzzle with movable and rotatable pieces.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 <tp-puzzle src="/docs/components/puzzle/examples/landscape.svg" pieces="12" alt="Mountain lake at sunrise"></tp-puzzle>
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -34,15 +20,72 @@ The custom `<tp-puzzle>` element provides an image puzzle with movable and rotat
 
 ### Initial content
 
-::: tp-tabs
-Image URL
+:::: tp-tabs
+no content
+: ```html
+  <tp-puzzle></tp-puzzle>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place the image directly inside the **`<tp-puzzle>`** element.
+
+  ```html
+  <tp-puzzle pieces="12">
+    <img src="/docs/components/puzzle/examples/landscape.svg" alt="Mountain lake at sunrise">
+  </tp-puzzle>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
 : Set `src` to an SVG, PNG, WebP or JPEG image. Relative URLs resolve against the containing source document.
 
-Image child
-: Provide an initial `img` child. Its `src` and `alt` are captured before the game is rendered; explicit component attributes take precedence.
-:::
+  Provide an initial `img` child. Its `src` and `alt` are captured before the game is rendered; explicit component attributes take precedence.
 
-### Image and piece count
+Javascript API
+: ```js
+  import "/components/puzzle/puzzle.js";
+
+  const component = document.createElement("tp-puzzle");
+  component.setAttribute("src", "/docs/components/puzzle/examples/landscape.svg");
+  component.setAttribute("pieces", "12");
+  component.setAttribute("alt", "Mountain lake at sunrise");
+  document.body.append(component);
+  ```
+::::
+
+### Initial configuration
+
+- To provide alternative text for the image, set `alt` to its description.
+- To start every piece upright, add the boolean `exact-orientation` attribute.
+- To choose the number of puzzle pieces, set `pieces` to an integer from 1 to 144.
+- To change the shape of the puzzle pieces, set `shape` to a supported piece shape.
+- To load the puzzle artwork, set `src` to its URL.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To open the focused piece's rotation menu, press <kbd>ContextMenu</kbd>/<kbd>Shift</kbd>+<kbd>F10</kbd>.
+- To cancel a drag or close the rotation menu and return focus to the selected piece, press <kbd>Escape</kbd>.
+- To move the focused piece by 0.05 cell units, press <kbd>ArrowLeft</kbd>/<kbd>ArrowUp</kbd>/<kbd>ArrowRight</kbd>/<kbd>ArrowDown</kbd>.
+- To move the focused piece by 0.25 cell units, press <kbd>Shift</kbd>+<kbd>ArrowLeft</kbd>/<kbd>Shift</kbd>+<kbd>ArrowUp</kbd>/<kbd>Shift</kbd>+<kbd>ArrowRight</kbd>/<kbd>Shift</kbd>+<kbd>ArrowDown</kbd>.
+- To undo a puzzle move, press <kbd>Mod</kbd>+<kbd>Z</kbd> on a piece.
+- To redo a puzzle move, press <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> on a piece.
+- To rotate the focused piece forward by one step, press <kbd>R</kbd>.
+- To rotate the focused piece backward by one step, press <kbd>Shift</kbd>+<kbd>R</kbd>.
+
+### Authoring
+
+#### Image and piece count
 
 `pieces` sets the exact number of pieces, from 1 to 144 (16 by default). For square and interlocking pieces, a rectangular factor grid is chosen to approximate the image's aspect ratio. For example, a landscape image with 12 pieces uses four columns and three rows. Prime counts produce a single row or column; composite counts are usually more convenient to play.
 
@@ -50,7 +93,7 @@ For these two shapes, every grid cell is square. The complete image is fitted in
 
 For triangles and hexagons, the board follows the outline of a compact tiling of whole regular polygons. The exact requested count is preserved, including prime counts; the last row can be shorter. The image fills the bounding rectangle and is cropped to the board silhouette without distortion. Show image uses this same silhouette.
 
-### Piece shapes and orientation
+#### Piece shapes and orientation
 
 - `shape="puzzle"` (default) creates interlocking pieces. Neighboring tabs and sockets are complementary, while the outer border stays straight.
 - `shape="square"` creates straight square tiles.
@@ -61,13 +104,15 @@ For triangles and hexagons, the board follows the outline of a compact tiling of
 
 Changing `src`, `pieces`, `shape` or `exact-orientation` starts a new game. Changing `alt` updates the image description without losing progress. Keep a useful description for players who cannot identify the image visually; provide an alternative activity when spatial manipulation is unsuitable.
 
-### Assembly and assistance
+#### Assembly and assistance
 
 Pieces begin in a shuffled tray below the target frame. A correctly oriented piece snaps to its own target when its center comes within 0.22 cell units. Correct placement requires both the original image position and an upright orientation, even when a piece looks visually symmetric. Pieces may overlap during assembly; selecting a piece for dragging brings it to the front. The play area keeps pieces within reach.
 
 Show image toggles a translucent reference inside the target frame without moving pieces. The controls and keyboard provide alternatives to the right-click rotation menu, including on touch devices. Undo and Redo track placements and rotations; Shuffle rearranges every piece and clears the history.
 
-### JavaScript API and events
+### Programming
+
+#### JavaScript API and events
 
 The `src`, `pieces`, `shape`, `alt` and `exactOrientation` properties reflect their attributes. Use `placements` to read independent copies of the current positions, and `isSolved`, `canUndo` and `canRedo` to inspect state.
 
@@ -77,7 +122,50 @@ The `src`, `pieces`, `shape`, `alt` and `exactOrientation` properties reflect th
 
 The introductory landscape is an original local SVG fixture; it needs no external image service.
 
-### Importing
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-puzzle`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -98,7 +186,7 @@ import
   import "/path/to/components/puzzle/puzzle.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/puzzle/puzzle.js";
   ```
@@ -107,39 +195,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Assemble the mountain-lake image from twelve interlocking pieces. Drag a piece, open its rotation menu with a right-click, and use Show image to compare the target.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-Square pieces
-: Assemble nine square tiles that start upright. Compare this straight-edged layout with the interlocking pieces in Basic usage.
-
-Triangular pieces
-: Assemble equilateral triangles within their adapted board outline. Try the 60° rotation controls and Show image.
-
-Hexagonal pieces
-: Assemble regular hexagons in a honeycomb layout. The thirteen whole pieces preserve the requested count; rotations use 60° steps.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/puzzle/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->
@@ -193,6 +250,10 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-theme
 @summary Parent-scoped light/dark/auto theme controller with embedded UI.
 -->
+<!--
+@tp-dependency tp-toolbar
+@summary Sticky toolbar with start / center / end sections,
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
@@ -205,6 +266,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
+- [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+
+#### See also
+
+- [`<tp-tangram>`](#/components/tangram/index.md) : Assemble a silhouette from seven geometric pieces.
 
 ### External
 
@@ -212,8 +278,4 @@ All tp-components and external tools used by this component are loaded automatic
 @summary No external dependency.
 -->
 No external dependency
-
-### See also
-
-- [`<tp-tangram>`](#/components/tangram/index.md) : Assemble a silhouette from seven geometric pieces.
 <!-- tp-docgen:dependencies:end -->

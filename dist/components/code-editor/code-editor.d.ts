@@ -19,6 +19,10 @@
  * @summary Copy-to-clipboard button component.
  */
 /**
+ * @tp-dependency tp-divider
+ * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
+/**
  * @tp-dependency tp-dropdown
  * @summary Dropdown menu component.
  */
@@ -53,10 +57,11 @@
 import { type CompletionContext, type CompletionResult } from "@codemirror/autocomplete";
 import { StreamLanguage } from "@codemirror/language";
 import { type Extension } from "@codemirror/state";
-import { TpBase } from "../base/base.js";
+import "../divider/divider.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../dropdown/dropdown.js";
 import "../icon/icon.js";
-import { type DecorationSet, ViewPlugin, type ViewUpdate } from "@codemirror/view";
+import { type DecorationSet, EditorView, ViewPlugin, type ViewUpdate } from "@codemirror/view";
 import "../badge/badge.js";
 import "../button/button.js";
 import "../copy-code/copy-code.js";
@@ -96,9 +101,9 @@ export declare const tpMarkdownSyntaxTheme: Extension;
  *
  * Possible sources:
  * 1. content defined by `setValue()`
- * 2. content of a direct child `<script type="tp/<language>">`
- * 3. content loaded from `src`
- * 4. content of the `value` attribute
+ * 2. content loaded from `src`
+ * 3. content of the `value` attribute
+ * 4. content of a direct child declarative script
  *
  * The component automatically adds an internal CodeMirror panel above the editor, containing:
  * - a badge showing the current language
@@ -107,10 +112,11 @@ export declare const tpMarkdownSyntaxTheme: Extension;
  * - a `<tp-dropdown>` button for keyboard shortcuts and editor actions
  *
  * This panel is displayed when the `toolbar` attribute is present and can be
- * toggled with F1.
+ * toggled with F1 while the editor is visible. F2 toggles the editor while the toolbar is visible.
  *
  * @summary Displays and edits source code.
  * @tagname tp-code-editor
+ * @cssprop [--tp-code-editor-comment-marker-size=1.25em] Size of numbered editor comment markers.
  *
  * @attr {string} dir = "inherited" - Text direction inherited from HTMLElement (`ltr`, `rtl`, `auto`).
  * @attr {string} filename = "" - Logical filename associated with the current content.
@@ -118,6 +124,7 @@ export declare const tpMarkdownSyntaxTheme: Extension;
  * @attr {string} lang = "inherited" - Language tag inherited from HTMLElement.
  * @attr {string} language = "html" - Fallback editing language when it cannot be inferred from a `tp/LANGUAGE` script or `src` extension.
  * @attr {boolean} line-numbers = false - Shows line numbers.
+ * @attr {number} line-number-start = 1 - First displayed line number (positive integer). Changes the gutter labels only.
  * @attr {string} placeholder = "Type some LANGUAGE code... or F1 to toggle the toolbar" - Text shown when the editor is empty. Defaults to `Type some LANGUAGE code... or F1 to toggle the toolbar` using the resolved language.
  * @attr {boolean} readonly = false - Enables read-only mode.
  * @attr {string} src = "" - URL of a source file to load.
@@ -168,14 +175,8 @@ export declare const tpMarkdownSyntaxTheme: Extension;
  *   </script>
  * </tp-code-editor>
  */
-export declare class TpCodeEditor extends TpBase {
-    /**
-     * Identifiant unique de la feuille de styles injectée globalement.
-     *
-     * @summary Identifiant du style global du composant.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpCodeEditor extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Instance CodeMirror active.
      *
@@ -183,6 +184,18 @@ export declare class TpCodeEditor extends TpBase {
      * @internal
      */
     private editor;
+    private mergeManaged;
+    private readonly mergeExtensions;
+    /** Prepare the shared editor toolbar and extensions for an owning MergeView. @internal */
+    prepareMergeEditor(source: {
+        value: string;
+        language: string;
+        filename: string;
+        readonly: boolean;
+        wrap: boolean;
+    }): Extension;
+    /** Attach the owning MergeView's editor without creating another CodeMirror instance. @internal */
+    attachMergeEditor(view: EditorView): void;
     /** Annotation numbers owned by each linked tp-code-comment list. */
     private readonly commentNumbers;
     /** Rich explanations supplied by each linked annotation list. */
@@ -263,8 +276,10 @@ export declare class TpCodeEditor extends TpBase {
     private isApplyingExternalValue;
     private initialValue;
     private hasInitialValue;
-    private toggleGutters;
-    private toggleLineNumbers;
+    /** Shows or hides editor gutters. */
+    toggleGutters(): void;
+    /** Shows or hides source line numbers. */
+    toggleLineNumbers(): void;
     private emitBoundaryIntent;
     private getShortcutLabels;
     /**
@@ -325,6 +340,13 @@ export declare class TpCodeEditor extends TpBase {
     get lineNumbers(): boolean;
     set lineNumbers(value: boolean);
     /**
+     * First displayed gutter number; document positions still start at one.
+     * Invalid, nonpositive and fractional values fall back to one.
+     * @attr line-number-start
+     */
+    get lineNumberStart(): number;
+    set lineNumberStart(value: number);
+    /**
      * Affiche les indicateurs de pliage CodeMirror.
      *
      * @attr fold-gutter
@@ -370,6 +392,7 @@ export declare class TpCodeEditor extends TpBase {
      * @internal
      */
     protected connectedCallback(): void;
+    protected render(): void;
     /**
      * Callback du cycle de vie appelée lorsqu’un attribut observé change.
      *
@@ -428,6 +451,12 @@ export declare class TpCodeEditor extends TpBase {
      * @returns `true` when the main selection is empty and ends at document length.
      */
     isCursorAtEnd(): boolean;
+    /** Returns whether the main selection covers all nonempty source text. */
+    isAllSelected(): boolean;
+    /** Collapses the selection at the start of the source. */
+    moveToStart(): void;
+    /** Inserts text at the cursor or replaces the selection as an undoable edit. */
+    replaceSelection(text: string): void;
     /**
      * Recharge explicitement la source courante.
      *
@@ -448,7 +477,13 @@ export declare class TpCodeEditor extends TpBase {
      * @internal
      */
     private createEditor;
+    private sourceFilename;
+    /** Opens Save as for the current source, including in read-only mode. */
+    saveAs(): Promise<void>;
+    private requestSave;
     private runKeyboardAction;
+    private readonly handleViewShortcut;
+    private createToolbarToggle;
     private readonly handleKeyboardDropdownClick;
     private readonly handleKeyboardDropdownToggle;
     /**
@@ -484,7 +519,8 @@ export declare class TpCodeEditor extends TpBase {
      * @internal
      */
     private applyValueToEditor;
-    private toggleKeyboardDropdown;
+    /** Opens or closes the keyboard commands menu. */
+    toggleKeyboardDropdown(): void;
     /**
      * Construit les extensions CodeMirror nécessaires.
      *
@@ -541,14 +577,6 @@ export declare class TpCodeEditor extends TpBase {
      */
     private scheduleLayoutSync;
     private startLayoutObserver;
-    /**
-     * Injecte la feuille de styles du composant dans `document.head`
-     * si elle n’existe pas encore.
-     *
-     * @summary Injecte la feuille de styles globale du composant.
-     * @internal
-     */
-    private ensureStyles;
     private readExplicitLanguage;
     /**
      * Émet un événement d’erreur standardisé.
@@ -560,6 +588,40 @@ export declare class TpCodeEditor extends TpBase {
     private dispatchErrorEvent;
     private showInlineSourceError;
     private clearInlineSourceError;
+    /** Runs the undo editor command, retaining its readonly and selection behavior. */
+    undo(): Promise<void>;
+    /** Runs the redo editor command, retaining its readonly and selection behavior. */
+    redo(): Promise<void>;
+    /** Runs the copy editor command, retaining its readonly and selection behavior. */
+    copySelection(): Promise<void>;
+    /** Runs the cut editor command, retaining its readonly and selection behavior. */
+    cutSelection(): Promise<void>;
+    /** Runs the paste editor command, retaining its readonly and selection behavior. */
+    paste(): Promise<void>;
+    /** Runs the select all editor command, retaining its readonly and selection behavior. */
+    selectAll(): Promise<void>;
+    /** Runs the fold code editor command, retaining its readonly and selection behavior. */
+    foldCode(): Promise<void>;
+    /** Runs the unfold code editor command, retaining its readonly and selection behavior. */
+    unfoldCode(): Promise<void>;
+    /** Runs the indent editor command, retaining its readonly and selection behavior. */
+    indent(): Promise<void>;
+    /** Runs the dedent editor command, retaining its readonly and selection behavior. */
+    dedent(): Promise<void>;
+    /** Runs the search editor command, retaining its readonly and selection behavior. */
+    openSearch(): Promise<void>;
+    /** Runs the replace editor command, retaining its readonly and selection behavior. */
+    openReplace(): Promise<void>;
+    /** Runs the goto line editor command, retaining its readonly and selection behavior. */
+    goToLine(): Promise<void>;
+    /** Runs the toggle line comment editor command, retaining its readonly and selection behavior. */
+    toggleLineComment(): Promise<void>;
+    /** Runs the toggle block comment editor command, retaining its readonly and selection behavior. */
+    toggleBlockComment(): Promise<void>;
+    /** Runs the toggle toolbar editor command, retaining its readonly and selection behavior. */
+    toggleToolbar(): Promise<void>;
+    /** Shows or hides the editor panel while the toolbar is visible. Pass false to preserve focus during initialization. */
+    toggleEditorPanel(moveFocus?: boolean): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

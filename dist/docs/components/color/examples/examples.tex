@@ -1,39 +1,70 @@
 % !tp-example Basic usage
 \documentclass{article}
 \begin{document}
-\wcSection{
-  \wcTpColor{}
-  The selected brand color is scoped to this section.
+Before the \verb|tp-box|.
 
-  \rawhtml*|<code>Inline code uses the selected brand colour.</code>|
+
+\wcTpBox{
+  \wcTpColor{}
+  The selected brand color is scoped to this \verb|tp-box|.
+
+  \verb|Inline code uses the selected brand colour.|
 }
+
+After the \verb|tp-box|.
 \end{document}
 
 % !tp-example Javascript API
 \documentclass{article}
 \begin{document}
 \wcScript[type=module]|
+import "/components/box/box.js";
 import "/components/color/color.js";
 
 const example = document.createDocumentFragment();
 
-const element1 = document.createElement("section");
-element1.append(document.createTextNode("\n      "));
+const element1 = document.createElement("p");
+element1.append(document.createTextNode("Before the "));
 
-const element2 = document.createElement("tp-color");
+const element2 = document.createElement("code");
+element2.append(document.createTextNode("tp-box"));
 element1.append(element2);
-element1.append(document.createTextNode("\n      "));
-
-const element3 = document.createElement("p");
-element3.append(document.createTextNode("The selected brand color is scoped to this section."));
-element1.append(element3);
-element1.append(document.createTextNode("\n      "));
-
-const element4 = document.createElement("code");
-element4.append(document.createTextNode("Inline code uses the selected brand colour."));
-element1.append(element4);
-element1.append(document.createTextNode("\n    "));
+element1.append(document.createTextNode("."));
 example.append(element1);
+example.append(document.createTextNode("\n"));
+
+const element3 = document.createElement("tp-box");
+element3.append(document.createTextNode("\n  "));
+
+const element4 = document.createElement("tp-color");
+element3.append(element4);
+element3.append(document.createTextNode("\n  "));
+
+const element5 = document.createElement("p");
+element5.append(document.createTextNode("The selected brand color is scoped to this "));
+
+const element6 = document.createElement("code");
+element6.append(document.createTextNode("tp-box"));
+element5.append(element6);
+element5.append(document.createTextNode("."));
+element3.append(element5);
+element3.append(document.createTextNode("\n  "));
+
+const element7 = document.createElement("code");
+element7.append(document.createTextNode("Inline code uses the selected brand colour."));
+element3.append(element7);
+element3.append(document.createTextNode("\n"));
+example.append(element3);
+example.append(document.createTextNode("\n"));
+
+const element8 = document.createElement("p");
+element8.append(document.createTextNode("After the "));
+
+const element9 = document.createElement("code");
+element9.append(document.createTextNode("tp-box"));
+element8.append(element9);
+element8.append(document.createTextNode("."));
+example.append(element8);
 
 document.body.append(example);
 |
@@ -52,8 +83,8 @@ document.body.append(example);
 \documentclass{article}
 \begin{document}
 \wcSection[id=color-event-target]{
-  \rawhtml|<tp-color anchor="#color-event-target"></tp-color>|
-  Choose a brand color to emit \rawhtml*|<code>tp-color-change</code>|.
+  \wcTpColor[anchor={\#color-event-target}]{}
+  Choose a brand color to emit \verb|tp-color-change|.
 
   \wcTpCallout[variant=brand]{This callout follows the selected brand color.}
 }

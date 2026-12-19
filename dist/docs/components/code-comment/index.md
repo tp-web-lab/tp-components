@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="code-comment" library="components" size="1.25em"></tp-icon> Code comments
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-code-comment>` element associates an ordered annotation list with numbered comments in a code editor.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -33,12 +25,6 @@ The custom `<tp-code-comment>` element associates an ordered annotation list wit
 ```
 <!-- tp-docgen:introduction:end -->
 
-</div>
-
-</div>
-
-</div>
-
 <!-- -->
 ## Component viewer
 
@@ -47,11 +33,81 @@ The custom `<tp-code-comment>` element associates an ordered annotation list wit
 <!-- -->
 ## Usage
 
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-code-comment></tp-code-comment>
+  ```
+
+value attribute
+: This component does not use a `value` attribute for initial content.
+
+internal HTML
+: Place the ordered list directly inside the **`<tp-code-comment>`** element.
+
+  ```html
+  <tp-code-editor id="sum" language="javascript" value="const sum = a + b; // &lt;1&gt;"></tp-code-editor>
+  <tp-code-comment for="sum">
+    <ol><li>Add the two numbers.</li></ol>
+  </tp-code-comment>
+  ```
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/code-editor/code-editor.js";
+  import "/components/code-comment/code-comment.js";
+
+  const codeEditor = document.createElement("tp-code-editor");
+  codeEditor.setAttribute("id", "commented-function");
+  codeEditor.setAttribute("language", "typescript");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/typescript");
+  script.textContent = "function f(x: number): number {\n  if (x > 0) { return 2 * x; } // <1>\n  else { return 4 * x; } // <2>\n}";
+  codeEditor.append(script);
+  const component = document.createElement("tp-code-comment");
+  component.setAttribute("for", "commented-function");
+  const ol = document.createElement("ol");
+  const li = document.createElement("li");
+  li.textContent = "Positive values are doubled.";
+  ol.append(li);
+  const li2 = document.createElement("li");
+  li2.textContent = "Zero and negative values are multiplied by four.";
+  ol.append(li2);
+  component.append(ol);
+  document.body.append(codeEditor, component);
+  ```
+:::::
+
+### Initial configuration
+
+- To attach comments to a code editor, set `for` to the editor ID without a leading `#`.
+- To open the explanation list, add the boolean `open` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To close the tooltip without changing the source, press <kbd>Escape</kbd> while a tooltip is open.
+- To leave indentation mode before tabbing to a numbered marker, press <kbd>Escape</kbd>.
+- To focus a numbered marker and show its explanation after leaving indentation mode, press <kbd>Tab</kbd>.
+
 ### Authoring
 
 The explanation list is hidden by default. Add the boolean `open` attribute to display it, or remove it to hide it again. Numbered code markers and their tooltips remain available in both states; hiding the list does not remove its content or its association with the editor. Configuration warnings remain visible. The `open` JavaScript property reflects this attribute.
 
-Set `for` to the exact ID of a `tp-code-editor`, without a leading `#`. Both components must be in the same document. The default is an empty string and displays a configuration warning until a matching editor is supplied. The editor may appear before or after the annotation list; changing its ID, replacing it or changing `for` updates the association.
+Set `for` to the ID of a `tp-code-editor` or a markup viewer such as `tp-asciidoc-viewer`, without a leading `#`. For a viewer, the markers follow the editable source pane. Use `show-code` to display it on page load. Both components must be in the same document. The default is an empty string and displays a configuration warning until a matching editor or viewer is supplied. The editor may appear before or after the annotation list; changing its ID, replacing it or changing `for` updates the association.
 
 Supply one direct ordered list. Its first item explains `<1>`, its second explains `<2>`, and so on, using sequential numbering from one. Keep standard list numbering rather than overriding start, reversed or individual item values. Rich inline content inside each item is preserved. The same number may appear more than once in the code, and several numbers may appear in one comment. Missing explanations leave unmatched markers as ordinary source text.
 
@@ -70,13 +126,58 @@ A typed script preserves literal source without HTML parsing:
 </tp-code-comment>
 ```
 
-### Programming notes
+### Programming
+
+#### Programming notes
 
 `htmlFor` reflects the `for` attribute. The component registers its list numbers and author items with the editor through `setCodeCommentNumbers(owner, numbers, comments)`; passing an empty array releases that owner's decorations. Number decorations use CodeMirror rather than modifying its managed DOM or the author's source. Syntax-tree changes and document edits update the icons automatically, while reconfiguration preserves editing history and selection.
 
 The numbered code markers reuse `tp-tooltip` on hover and focus. Tooltips clone the current explanation, omit generated numbering, and update when the author item changes. Formatting and SVG references are preserved without duplicating IDs; interactive content remains usable in the original list. Tooltips and observers are removed when markers disappear or the component is disconnected. When several lists explain the same number, the last registered list supplies the tooltip.
 
-### Importing
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-code-comment`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -97,7 +198,7 @@ import
   import "/path/to/components/code-comment/code-comment.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/code-comment/code-comment.js";
   ```
@@ -106,30 +207,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Hover or focus a numbered code marker to read its explanation in a tooltip; press Escape to close it. Edit the code without changing how the original source is copied or saved.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/code-comment/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

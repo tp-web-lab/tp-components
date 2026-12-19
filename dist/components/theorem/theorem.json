@@ -1,0 +1,140 @@
+{
+  "tagname": "tp-theorem",
+  "classname": "TpTheorem",
+  "superclass": "TpRenderable",
+  "description": "Presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-theorem type=\"theorem\" heading=\"Nonnegativity\" number=\"1\" id=\"square\">\n  <p>The square of every real number is nonnegative.</p>\n</tp-theorem>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "counter",
+      "description": "Shared counter name; defaults to the statement type.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "heading",
+      "description": "Optional plain-text complementary title; a child with slot=\"heading\" takes precedence.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "label",
+      "description": "Optional replacement for the usual type name.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "number",
+      "description": "Explicit display number; an explicitly empty value suppresses numbering.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "numbering",
+      "description": "Automatic numbering: none, document, section or subsection; defaults to none for proofs.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"none\" | \"document\" | \"section\" | \"subsection\"",
+      "default": "document"
+    },
+    {
+      "name": "qed",
+      "description": "Ending symbol; empty by default, or □ for proof when omitted. Explicit values, including empty, take priority.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "type",
+      "description": "Statement type: theorem, lemma, proposition, corollary, definition, example, remark or proof.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "| \"theorem\"\n\t\t| \"lemma\"\n\t\t| \"proposition\"\n\t\t| \"corollary\"\n\t\t| \"definition\"\n\t\t| \"example\"\n\t\t| \"remark\"\n\t\t| \"proof\"",
+      "default": "theorem"
+    },
+    {
+      "name": "variant",
+      "description": "Appearance: none (no border or background), neutral, brand, info, success, warning or danger.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "| \"none\"\n\t\t| \"neutral\"\n\t\t| \"brand\"\n\t\t| \"info\"\n\t\t| \"success\"\n\t\t| \"warning\"\n\t\t| \"danger\"",
+      "default": "none"
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-theorem-accent",
+      "default": "var(--tp-neutral-text-colorful)",
+      "description": "Color of the inline-start border on a theorem with a color variant. The border is hidden when no variant is selected."
+    },
+    {
+      "name": "--tp-theorem-background",
+      "default": "transparent",
+      "description": "Background of the theorem block. Selecting a color variant applies its softer fill."
+    },
+    {
+      "name": "--tp-theorem-foreground",
+      "default": "var(--tp-text-body)",
+      "description": "Text color of the theorem body and its generated heading. Colored variants use their matching text-on-soft color."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-theorem></tp-theorem>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-theorem>`** element.\n\n  ```html\n  <tp-theorem type=\"theorem\" heading=\"Nonnegativity\" number=\"1\" id=\"square\">\n    <p>The square of every real number is nonnegative.</p>\n  </tp-theorem>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/theorem/theorem.js\";\n\n  const component = document.createElement(\"tp-theorem\");\n  component.setAttribute(\"type\", \"theorem\");\n  component.setAttribute(\"heading\", \"Nonnegativity\");\n  component.setAttribute(\"number\", \"1\");\n  component.setAttribute(\"id\", \"square\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"The square of every real number is nonnegative.\";\n  component.append(p);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Theorem",
+    "introduction": "The custom `<tp-theorem>` element presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Statement content | No component-specific mouse interaction. Authored links and nested components retain their normal behavior. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| Statement content | No component-specific keyboard interaction. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer or currently focused. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the current hierarchy and open its help. |",
+    "keyboard": []
+  }
+}

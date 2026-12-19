@@ -13,6 +13,9 @@ import { TpPythonPlayground } from "../python-playground/python-playground.js";
  * The custom `<tp-python-viewer>` element displays and runs one Python example in a compact interface.
  *
  * @tagname tp-python-viewer
+ * @cssprop [--tp-python-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-python-viewer-panel-gap=0] Space between viewer panels.
+ * @cssprop [--tp-python-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one Python example in a compact interface.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or python source file to load.
@@ -20,6 +23,8 @@ import { TpPythonPlayground } from "../python-playground/python-playground.js";
  * @eventdetail tp-playground-src-load { src: string; project: TpProject }
  * @event tp-playground-repository-load Emitted after a project configured with `repository` has loaded.
  * @eventdetail tp-playground-repository-load { repository: string; project: TpProject }
+ * @keyboard {Shift+Enter} Run the current source.
+ * @attr {"default" | "lite" | "simple"} mode = "default" - Viewer presentation: full controls, compact controls, or only source editor and rendered output.
  * @example
  * <tp-python-viewer src="/docs/components/_shared/intro-projects/python.json"></tp-python-viewer>
  */

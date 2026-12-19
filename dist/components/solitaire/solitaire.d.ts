@@ -5,12 +5,15 @@
 import "../chronometer/chronometer.js";
 import "../dragdrop/dragdrop.js";
 import "../icon-button/icon-button.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+type Source = "waste" | "tableau" | "foundation";
 /**
  * The custom `<tp-solitaire>` element displays a playable Klondike solitaire.
  *
  * @summary Displays a playable Klondike solitaire.
  * @tagname tp-solitaire
+ * @cssprop [--tp-solitaire-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-solitaire-game-icon-size=2em] Size of the game icon in the header and rules drawer.
  * @attr {number} deck-size = 52 - Number of cards: 32 or 52.
  * @attr {string} back = "blue" - OpenDecks card back: blue or red.
  * @event tp-solitaire-move Emitted after a valid move.
@@ -21,8 +24,8 @@ import { TpBase } from "../base/base.js";
  * @example
  * <tp-solitaire></tp-solitaire>
  */
-export declare class TpSolitaire extends TpBase {
-    private static readonly styleId;
+export declare class TpSolitaire extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextId;
     private readonly boardId;
     private stock;
@@ -53,18 +56,23 @@ export declare class TpSolitaire extends TpBase {
     private ensureShell;
     private createDeck;
     private shuffle;
-    private renderBoard;
+    protected render(): void;
     private renderTopCard;
     private renderCard;
     private renderBack;
     private handleDrop;
     private cardUrl;
     private attachBoardListeners;
-    private draw;
-    private handleCardClick;
-    private moveSelectionToTableau;
-    private moveSelectionToFoundation;
-    private autoMoveToFoundation;
+    /** Draws the next card or turns the waste pile back into the stock. */
+    draw(): void;
+    /** Activates a card by its source, zero-based pile and index, as with a board click. */
+    activateCard(source: Source, pile: number, index: number): void;
+    /** Places the selected cards on a tableau pile when legal. Returns true when the cards moved. */
+    moveSelectionToTableau(targetPile: number): boolean;
+    /** Places the selected card on a foundation when legal. Returns true when the cards moved. */
+    moveSelectionToFoundation(targetPile: number): boolean;
+    /** Moves an exposed top card to its matching foundation when legal. */
+    autoMoveToFoundation(source: Source, pile: number, index: number): void;
     private canPlaceOnTableau;
     private get ranksCount();
     private sourcePile;
@@ -73,4 +81,9 @@ export declare class TpSolitaire extends TpBase {
     private foundationCount;
     private startTimer;
     private suitSymbol;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }
+export {};

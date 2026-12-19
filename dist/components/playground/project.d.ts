@@ -2,7 +2,7 @@
  * @module components/playground/project
  * @summary Base project model shared by playground components.
  */
-import type { TpFile } from '../filesystem/filesystem.types.js';
+import type { TpFile } from "../filesystem/filesystem.types.js";
 /** Serializable project state. */
 export interface TpProjectInit {
     /** Project name. */

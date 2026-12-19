@@ -2,5 +2,6 @@
 import { TpProject } from "../playground/project.js";
 /** Serializable LaTeX project, using the shared playground file model. */
 export declare class TpLatexProject extends TpProject {
+    /** Creates a LaTeX project from a snapshot of the current project data. */
     clone(): TpLatexProject;
 }

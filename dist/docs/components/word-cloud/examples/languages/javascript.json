@@ -1,0 +1,16 @@
+{
+  "name": "tp-word-cloud — Basic usage",
+  "entry": "/main.js",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.js",
+      "language": "javascript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-word-cloud shape=\"circle\" color=\"glaz\" bg-color=\"glaz\" scale=\"1\" rotate=\"0\">\n  <ol>\n    <li><tp-icon name=\"logo-tp\" aria-label=\"tp logo\"></tp-icon></li>\n    <li></li>\n    <li>quizzes, playgrounds, viewers, notebooks</li>\n    <li>simulators, plots, games</li>\n    <li></li>\n    <li>documentations, editors, pickers, controllers, feedbacks</li>\n    <li>markdown, asciidoc, latex, restructuredtext</li>\n    <li>forms, overlays, medias, times</li>\n    <li></li>\n    <li>utilities</li>\n  </ol>\n</tp-word-cloud>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+    }
+  ]
+}

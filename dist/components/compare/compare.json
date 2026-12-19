@@ -1,12 +1,12 @@
 {
   "tagname": "tp-compare",
   "classname": "TpCompare",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Compares two views of content with an adjustable dividing line.",
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-compare position=\"50%\" before-label=\"Before\" after-label=\"After\" style=\"height: 12rem;\">\n  <tp-box slot=\"before\" style=\"height: 100%; background: var(--tp-neutral-100);\">Before: the original design</tp-box>\n  <tp-box slot=\"after\" style=\"height: 100%; background: var(--tp-brand-100);\">After: the updated design</tp-box>\n</tp-compare>"
+      "code": "<tp-compare position=\"50%\" before-label=\"Before\" after-label=\"After\" style=\"height: 12rem;\">\n  <tp-box slot=\"before\" style=\"height: 100%; background: var(--tp-neutral-fill-softer); color: var(--tp-neutral-text-on-soft);\">Before: the original design</tp-box>\n  <tp-box slot=\"after\" style=\"height: 100%; background: var(--tp-brand-fill-softer); color: var(--tp-brand-text-on-soft);\">After: the updated design</tp-box>\n</tp-compare>"
     }
   ],
   "attributes": [
@@ -58,13 +58,38 @@
   ],
   "methods": [
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
       "name": "reset(): void",
       "inherited": false,
       "description": "Resets the position to its initial value."
+    },
+    {
+      "name": "setPosition(percentage: number): void",
+      "inherited": false,
+      "description": "Positions the divider at a percentage within its interactive limits."
     }
   ],
   "events": [],
   "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
     {
       "name": "--tp-compare-divider-size",
       "default": "2px",
@@ -88,6 +113,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-compare></tp-compare>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the content directly inside the **`<tp-compare>`** element.\n\n  ```html\n  <tp-compare position=\"50%\" before-label=\"Before\" after-label=\"After\" style=\"height: 12rem;\">\n    <tp-box slot=\"before\" style=\"height: 100%; background: var(--tp-neutral-fill-softer); color: var(--tp-neutral-text-on-soft);\">Before: the original design</tp-box>\n    <tp-box slot=\"after\" style=\"height: 100%; background: var(--tp-brand-fill-softer); color: var(--tp-brand-text-on-soft);\">After: the updated design</tp-box>\n  </tp-compare>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/compare/compare.js\";\n  import \"/components/box/box.js\";\n\n  const component = document.createElement(\"tp-compare\");\n  component.setAttribute(\"position\", \"50%\");\n  component.setAttribute(\"before-label\", \"Before\");\n  component.setAttribute(\"after-label\", \"After\");\n  component.setAttribute(\"style\", \"height: 12rem;\");\n  const box = document.createElement(\"tp-box\");\n  box.setAttribute(\"slot\", \"before\");\n  box.setAttribute(\"style\", \"height: 100%; background: var(--tp-neutral-fill-softer); color: var(--tp-neutral-text-on-soft);\");\n  box.textContent = \"Before: the original design\";\n  component.append(box);\n  const box2 = document.createElement(\"tp-box\");\n  box2.setAttribute(\"slot\", \"after\");\n  box2.setAttribute(\"style\", \"height: 100%; background: var(--tp-brand-fill-softer); color: var(--tp-brand-text-on-soft);\");\n  box2.textContent = \"After: the updated design\";\n  component.append(box2);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Compare",
     "introduction": "The custom `<tp-compare>` element compares two views of content with an adjustable dividing line.",

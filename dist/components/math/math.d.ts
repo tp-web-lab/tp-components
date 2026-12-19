@@ -11,7 +11,7 @@
  * @credit tp-markdown https://www.npmjs.com/package/@tp/tp-markdown
  * @summary Markdown parsing and rendering.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 /** Mathematical input notation, consistent with tp-mathfield. */
 export type TpMathMode = "latexmath" | "asciimath";
@@ -34,7 +34,8 @@ export type TpMathMode = "latexmath" | "asciimath";
  * @example
  * <p>The identity <tp-math value="a^2 + b^2 = c^2" label="a squared plus b squared equals c squared"></tp-math> describes a right triangle.</p>
  */
-export declare class TpMath extends TpBase {
+export declare class TpMath extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Serializes this component's MathJax jobs, including initial runtime loading. */
     private static queue;
     /** Preserves author content independently of generated SVGs and messages. */
@@ -43,6 +44,9 @@ export declare class TpMath extends TpBase {
     private revision;
     /** Identifies the successful output so connecting a prepared formula is a no-op. */
     private renderedKey;
+    private resizeObserver;
+    private layoutWidth;
+    private fullWidthEquation;
     /** Original inline expression retained when publication supplied an SVG. */
     private publishedSource;
     /** Prepare detached document formulas before their surrounding text is displayed. */
@@ -82,7 +86,7 @@ export declare class TpMath extends TpBase {
     /** Invalidates obsolete output immediately, then defers a single render. */
     private schedule;
     /** Reads the common source contract and commits only the latest SVG or error. */
-    private render;
+    protected render(allowDetached?: boolean): Promise<void>;
 }
 declare global {
     interface HTMLElementTagNameMap {

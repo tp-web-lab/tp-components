@@ -15,7 +15,7 @@
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { TpColor } from "../color/color.js";
 import "../box/box.js";
 import "../icon-button/icon-button.js";
@@ -41,6 +41,11 @@ export type TpPostItColor = (typeof TpColor.presets)[number] extends `tp-${infer
  * @keyboard Escape - Cancel the current pointer drag and restore its starting position.
  * @accessibility The persistent pin exposes aria-expanded and aria-controls; folded content is hidden without being destroyed.
  * @accessibilityresponsibility Do not use color alone to communicate meaning; provide a descriptive heading for the note.
+ *  @cssprop [--tp-post-it-padding=0.75rem] Inner spacing around the paper content; lite mode removes this padding.
+ * @cssprop [--tp-post-it-rotation=0deg] Rotation angle of the paper around its top center, updated internally from rotation; ignored in lite mode.
+ * @cssprop [--tp-post-it-width=20rem] Preferred note width, limited by available space; lite mode uses its content width.
+ * @cssprop [--tp-post-it-x=8px] Horizontal viewport position of a floating note, updated internally when positioned or dragged.
+ * @cssprop [--tp-post-it-y=8px] Vertical viewport position of a floating note, updated internally when positioned or dragged.
  * @example
  * <tp-box style="min-block-size: 20rem">
  *   <p>Drag the note by its header to move it over the page. The pin folds and opens it.</p>
@@ -52,13 +57,9 @@ export type TpPostItColor = (typeof TpColor.presets)[number] extends `tp-${infer
  *     </ul>
  *   </tp-post-it>
  * </tp-box>
- *  @cssprop [--tp-post-it-padding=0.75rem] Inner spacing around the paper content; lite mode removes this padding.
- * @cssprop [--tp-post-it-rotation=0deg] Rotation angle of the paper around its top center, updated internally from rotation; ignored in lite mode.
- * @cssprop [--tp-post-it-width=20rem] Preferred note width, limited by available space; lite mode uses its content width.
- * @cssprop [--tp-post-it-x=8px] Horizontal viewport position of a floating note, updated internally when positioned or dragged.
- * @cssprop [--tp-post-it-y=8px] Vertical viewport position of a floating note, updated internally when positioned or dragged.
  */
-export declare class TpPostIt extends TpBase {
+export declare class TpPostIt extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Available paper colors, derived from the shared color controller palette. */
     static readonly colors: readonly ("default" | "red" | "orange" | "amber" | "yellow" | "lime" | "green" | "emerald" | "teal" | "glaz" | "cyan" | "sky" | "blue" | "indigo" | "violet" | "purple" | "fuchsia" | "pink" | "rose" | "zinc" | "ivory" | "stone")[];
     /** Returns a copy of the current pin attachment for annotation persistence. */
@@ -86,6 +87,8 @@ export declare class TpPostIt extends TpBase {
     private anchor;
     /** Initial attachment used by Reset. */
     private initialAnchor;
+    /** Align the right side of the open paper with a folded pin near the right edge. */
+    private opensLeft;
     /** Frame tracking also detects translations that do not resize the target. */
     private layoutFrame;
     /** Last cumulative scroll offset of the window and author containers. */
@@ -133,7 +136,10 @@ export declare class TpPostIt extends TpBase {
     /** Creates library-based chrome once and moves, rather than clones, all author nodes. */
     private arrange;
     /** Applies theme tokens and disclosure state without replacing the focused pin or content. */
-    private update;
+    protected render(): void;
+    private get inlinePin();
+    /** The paper overlays the article without changing the pin's layout box. */
+    private readonly alignPaper;
     /** Promotes the note above stacking contexts without reparenting author nodes or blocking the page. */
     private float;
     /** Attaches the pin to the element beneath it, ignoring all floating notes. */

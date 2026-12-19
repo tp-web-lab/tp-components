@@ -6,7 +6,7 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-center>` element centers content within a page or container.
  *
@@ -29,14 +29,8 @@ import { TpBase } from "../base/base.js";
  *       <tp-box>Centered content</tp-box>
  *     </tp-center>
  */
-export declare class TpCenter extends TpBase {
-    /**
-     * Identifier of the global stylesheet injected once for all center instances.
-     *
-     * @summary Global style element identifier.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpCenter extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Attributes observed by `<tp-center>`.
      *
@@ -93,6 +87,5 @@ export declare class TpCenter extends TpBase {
      * @internal
      */
     disconnectedCallback(): void;
-    private ensureStyles;
-    private updateStyles;
+    protected render(): void;
 }

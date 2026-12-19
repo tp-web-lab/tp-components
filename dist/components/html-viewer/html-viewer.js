@@ -1,1 +1,1 @@
-import{n as e,t}from"../../chunks/html-viewer.js";export{t as TpHtmlViewer,e as buildIframeDocument};
+import{n as e,r as t,t as n}from"../../chunks/html-viewer.js";export{n as TpHtmlViewer,e as buildIframeDocument,t as extractHtmlExamples};

@@ -6,8 +6,16 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+/**
+ * @tp-dependency tp-button
+ * @summary Button component that supports native button and link rendering.
+ */
+/**
+ * @tp-dependency tp-dropdown
+ * @summary Dropdown menu component.
+ */
 import { type TpChoiceLabelPosition } from "../../utilities/choice-label.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * Supported layout orientations for `<tp-checkbox-list>`.
  *
@@ -19,29 +27,24 @@ type TpCheckboxListOrientation = "horizontal" | "vertical";
  *
  * @summary Presents a list of independently selectable choices.
  * @tagname tp-checkbox-list
+ * @attr {boolean} select = false - Displays checkbox choices inside a dropdown with a selection summary.
  * @attr {string} name = "" - Checkbox group name used on generated inputs.
  * @attr {string} orientation = "vertical" - Item layout direction (`vertical` or `horizontal`).
  * @attr {string} label = "" - Visible accessible group label; no fieldset is created.
  * @attr {string} label-position = "top" - Group label position (`top`, `bottom`, `start`, or `end`).
  * @attr {string} value = "" - Comma-separated 1-based indexes of checked items (e.g. `"2,4"`).
  *
- * @example
- * <tp-checkbox-list name="topics" value="1,3">
- *     <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
- *   </tp-checkbox-list>
  *  @cssprop [--tp-checkbox-list-marker-gap=0.5em] Horizontal space between each selection marker and its item content.
  * @cssprop [--tp-checkbox-list-marker-width=2ch] Width reserved for each selection marker; aligns the item content in both orientations.
  * @event tp-checkbox-list-change Emitted after a selection change. value contains comma-separated 1-based item indexes; label contains their visible labels joined by comma and space. Both are empty when nothing is selected.
  * @eventdetail tp-checkbox-list-change { value: string; label: string }
+ * @example
+ * <tp-checkbox-list name="topics" value="1,3">
+ *     <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+ *   </tp-checkbox-list>
  */
-export declare class TpCheckboxList extends TpBase {
-    /**
-     * Global stylesheet identifier for the component.
-     *
-     * @summary Identifier of the checkbox-list stylesheet.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpCheckboxList extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Incremental counter used to generate fallback checkbox group names.
      *
@@ -66,6 +69,10 @@ export declare class TpCheckboxList extends TpBase {
     private initialValue;
     /** Shared visible-label controller; leaves the author's list and inputs in place. */
     private readonly choiceLabel;
+    /** Whether choices appear inside a dropdown. */
+    get select(): boolean;
+    set select(value: boolean);
+    private syncSelect;
     /** Visible label naming the whole group. */
     get label(): string;
     /** Set or remove the visible group label. */
@@ -113,12 +120,16 @@ export declare class TpCheckboxList extends TpBase {
      * @param value Comma-separated indexes, or `""` for no selection.
      */
     set value(value: string);
+    /** Toggles the enabled checkbox at a one-based index. */
+    toggleChoice(index: number): void;
+    private initializeChoices;
     /**
      * Connects the component and transforms the contained list.
      *
      * @summary Initializes the checkbox-list component.
      */
     protected connectedCallback(): void;
+    protected render(): void;
     /**
      * Reacts to observed attribute changes.
      *

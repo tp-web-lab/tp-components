@@ -1,0 +1,16 @@
+{
+  "name": "tp-sql-viewer — Basic usage",
+  "entry": "/main.js",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"example\" style=\"min-block-size: 1em\">Loading example…</main>\n<script>\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.js",
+      "language": "javascript",
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-box>\n  <p>The query lists three European capitals. Expand the query in the result panel to see its rows.</p>\n  <tp-sql-viewer src=\"/docs/components/_shared/intro-projects/sql.json\"></tp-sql-viewer>\n</tp-box>`);\ndocument.getElementById(\"example\").replaceChildren(example);\n"
+    }
+  ]
+}

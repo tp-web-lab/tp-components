@@ -2,6 +2,19 @@
  * @module components/drawer
  * @summary Drawer overlay component.
  */
+/**
+ * @tp-dependency tp-base
+ * @summary Shared base class for tp-* components.
+ */
+/**
+ * @tp-dependency tp-divider
+ * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
+ */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+import type { TpComponentStyle } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../divider/divider.js";
 import { TpOverlayElement } from "../overlay/overlay.js";
@@ -39,6 +52,7 @@ type TpDrawerPlacement = "top" | "end" | "bottom" | "start";
  * </tp-box>
  */
 export declare class TpDrawer extends TpOverlayElement {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Apply the outside-click setting to the backdrop as well. */
     protected get closesOnBackdropClick(): boolean;
     /** Viewport drawers escape ancestor stacking contexts; contained drawers stay local. */
@@ -46,7 +60,6 @@ export declare class TpDrawer extends TpOverlayElement {
     protected readonly overlayName = "tp-drawer";
     protected readonly backdropTagName = "tp-drawer-backdrop";
     protected readonly toggleEventName = "tp-drawer-toggle";
-    private static readonly styleId;
     private static readonly collapsedWidth;
     private static readonly expandedWidth;
     private closeButtonEl;
@@ -127,18 +140,21 @@ export declare class TpDrawer extends TpOverlayElement {
     protected isBackdropContained(): boolean;
     protected getToggleEventDetail(): Record<string, unknown>;
     protected afterOverlayUpdate(): void;
-    private ensureStyles;
     private ensureDom;
     /** Maximum available width, bounded by the containing element when requested. */
     private maximumWidth;
     /** Converts physical pointer movement to width changes for placement and direction. */
     private resizeDirection;
     /** Applies a bounded width while keeping the public attribute synchronized. */
-    private setResizedWidth;
+    resizeTo(width: number): void;
     /** Exposes the resize range and current width to assistive technology. */
     private updateResizeAria;
     /** Starts a pointer resize without selecting content or triggering outside-close. */
     private startResize;
     private updateWidth;
+    /** Expands the drawer to its maximum configured width. */
+    expand(): void;
+    /** Restores the compact drawer width. */
+    collapse(): void;
 }
 export {};

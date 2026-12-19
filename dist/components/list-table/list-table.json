@@ -1,7 +1,7 @@
 {
   "tagname": "tp-list-table",
   "classname": "TpListTable",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays structured list content as a table.",
   "examples": [
     {
@@ -20,9 +20,31 @@
       "default": "false"
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -34,6 +56,7 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-list-table></tp-list-table>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the unordered list directly inside the **`<tp-list-table>`** element.\n\n  ```html\n  <tp-list-table heading=\"\">\n    <ul>\n      <li><ul><li>Country</li><li>Capital</li></ul></li>\n      <li><ul><li>Estonia</li><li>Tallinn</li></ul></li>\n      <li><ul><li>Latvia</li><li>Riga</li></ul></li>\n      <li><ul><li>Lithuania</li><li>Vilnius</li></ul></li>\n    </ul>\n  </tp-list-table>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/list-table/list-table.js\";\n\n  const component = document.createElement(\"tp-list-table\");\n  component.setAttribute(\"heading\", \"\");\n  const ul = document.createElement(\"ul\");\n  const li = document.createElement(\"li\");\n  const ul2 = document.createElement(\"ul\");\n  const li2 = document.createElement(\"li\");\n  li2.textContent = \"Country\";\n  ul2.append(li2);\n  const li3 = document.createElement(\"li\");\n  li3.textContent = \"Capital\";\n  ul2.append(li3);\n  li.append(ul2);\n  ul.append(li);\n  const li4 = document.createElement(\"li\");\n  const ul3 = document.createElement(\"ul\");\n  const li5 = document.createElement(\"li\");\n  li5.textContent = \"Estonia\";\n  ul3.append(li5);\n  const li6 = document.createElement(\"li\");\n  li6.textContent = \"Tallinn\";\n  ul3.append(li6);\n  li4.append(ul3);\n  ul.append(li4);\n  const li7 = document.createElement(\"li\");\n  const ul4 = document.createElement(\"ul\");\n  const li8 = document.createElement(\"li\");\n  li8.textContent = \"Latvia\";\n  ul4.append(li8);\n  const li9 = document.createElement(\"li\");\n  li9.textContent = \"Riga\";\n  ul4.append(li9);\n  li7.append(ul4);\n  ul.append(li7);\n  const li10 = document.createElement(\"li\");\n  const ul5 = document.createElement(\"ul\");\n  const li11 = document.createElement(\"li\");\n  li11.textContent = \"Lithuania\";\n  ul5.append(li11);\n  const li12 = document.createElement(\"li\");\n  li12.textContent = \"Vilnius\";\n  ul5.append(li12);\n  li10.append(ul5);\n  ul.append(li10);\n  component.append(ul);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "List table",
     "introduction": "The custom `<tp-list-table>` element displays structured list content as a table.",

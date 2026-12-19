@@ -14,7 +14,7 @@
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../dragdrop/dragdrop.js";
 import "../icon-button/icon-button.js";
 /**
@@ -261,6 +261,10 @@ export interface TpTreeNodeMoveRequestDetail {
  * @attr {boolean} editable = false - Enables node editing actions.
  * @attr {boolean} draggable = false - Enables node drag and drop.
  * @attr {number} level = 1 - Initial expansion depth.
+ * @keyboard {ArrowUp / ArrowDown} Move focus to the previous or next visible item.
+ * @keyboard {ArrowRight} Expand the focused branch or move to its first visible child.
+ * @keyboard {ArrowLeft} Collapse the focused branch or move to its parent.
+ * @keyboard {Enter / Space} Select a focused row in a selectable tree.
  * @event tp-tree-select Emitted when a node is selected.
  * @eventdetail tp-tree-select { target: TpTreeNodeTarget }
  * @event tp-tree-context-open Emitted when a context menu opens.
@@ -299,12 +303,8 @@ export interface TpTreeNodeMoveRequestDetail {
  *   </ul>
  * </tp-tree>
  */
-export declare class TpTree extends TpBase {
-    /**
-     * @summary API documentation summary.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpTree extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary Describes the actions available.
      */
@@ -470,6 +470,16 @@ export declare class TpTree extends TpBase {
      * @internal
      */
     private readonly handleClick;
+    private readonly handleNavigationKey;
+    /** Expands the branch or focuses its first child. */
+    focusChild(item: HTMLLIElement): void;
+    /** Collapses the branch or focuses its parent. */
+    focusParent(item: HTMLLIElement): void;
+    /** Focuses the following visible tree item. */
+    focusNextItem(item: HTMLLIElement): void;
+    /** Focuses the preceding visible tree item. */
+    focusPreviousItem(item: HTMLLIElement): void;
+    private navigateFrom;
     /**
      * @summary Opens or closes a node if possible.
      * @param event Parameter.
@@ -511,11 +521,6 @@ export declare class TpTree extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private ensureStyles;
-    /**
-     * @summary API documentation summary.
-     * @internal
-     */
     private observeMutations;
     /**
      * @summary List tous the nodes rendus.
@@ -545,7 +550,7 @@ export declare class TpTree extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private enhanceTree;
+    protected render(): void;
     /**
      * @summary API documentation summary.
      * @param item Parameter.
@@ -560,12 +565,8 @@ export declare class TpTree extends TpBase {
      * @internal
      */
     private getNodeCapabilities;
-    /**
-     * @summary API documentation summary.
-     * @param item Parameter.
-     * @internal
-     */
-    private selectItem;
+    /** Selects a node belonging to this tree and emits the selection event. */
+    selectItem(item: HTMLLIElement): void;
     /**
      * @summary API documentation summary.
      * @internal
@@ -680,12 +681,21 @@ export declare class TpTree extends TpBase {
      * @internal
      */
     private handleContextActionSelection;
+    private executeContextAction;
     /**
      * @summary API documentation summary.
      * @param actionId Parameter.
      * @internal
      */
     private handleGlobalContextAction;
+    /** Adds a leaf inside a node when permitted, emitting the context-menu request events. */
+    addLeaf(node: HTMLLIElement): void;
+    /** Adds a branch inside a node when permitted, emitting the context-menu request events. */
+    addBranch(node: HTMLLIElement): void;
+    /** Duplicates a node when permitted, emitting the context-menu request events. */
+    duplicateNode(node: HTMLLIElement): void;
+    /** Deletes a node when permitted, emitting the context-menu request events. */
+    deleteNode(node: HTMLLIElement): void;
     /**
      * @summary API documentation summary.
      * @param actionId Parameter.

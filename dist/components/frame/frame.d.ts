@@ -1,8 +1,12 @@
 /**
+ * @module components/frame
+ * @summary Displays content in a fixed-aspect-ratio frame.
+ */
+/**
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-frame>` element displays content in a fixed-aspect-ratio frame.
  *
@@ -14,18 +18,15 @@ import { TpBase } from "../base/base.js";
  * children fill the frame using object-fit: cover, preserving their proportions
  * while cropping when necessary. Unlike tp-iframe, this component does not
  * create a separate document or browsing context.
+ *  @cssprop [--tp-frame-denominator=9] Positive unitless height term of the width-to-height aspect ratio; updated by the ratio attribute.
+ * @cssprop [--tp-frame-numerator=16] Positive unitless width term of the width-to-height aspect ratio; updated by the ratio attribute.
  * @example
  * <tp-frame aspect-ratio="16:9" style="max-width: 24rem;">
  *   <img src="/docs/medias/logos/logo-tp.svg" alt="tp-components logo">
  * </tp-frame>
- *  @cssprop [--tp-frame-denominator=9] Positive unitless height term of the width-to-height aspect ratio; updated by the ratio attribute.
- * @cssprop [--tp-frame-numerator=16] Positive unitless width term of the width-to-height aspect ratio; updated by the ratio attribute.
  */
-export declare class TpFrame extends TpBase {
-    /**
-     * Identifiant de la feuille de styles globale injectée une seule fois.
-     */
-    private static readonly styleId;
+export declare class TpFrame extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Liste des attributs observés.
      */
@@ -49,14 +50,10 @@ export declare class TpFrame extends TpBase {
      */
     disconnectedCallback(): void;
     /**
-     * Injecte la feuille de styles globale une seule fois.
-     */
-    private ensureStyles;
-    /**
      * Met à jour les variables CSS de l'instance à partir de `aspect-ratio`.
      *
      * Si l'attribut est absent ou invalide, les variables CSS inline sont retirées
      * afin de laisser agir les valeurs par défaut définies dans la feuille CSS.
      */
-    private updateStyles;
+    protected render(): void;
 }

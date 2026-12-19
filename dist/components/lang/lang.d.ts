@@ -6,8 +6,10 @@ import "../dropdown/dropdown.js";
 import "../icon/icon.js";
 import "../icon-button/icon-button.js";
 import "../divider/divider.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
+type TpLangCode = string;
+type TpLangChoice = TpLangCode | "auto";
 /**
  * The custom `<tp-lang>` element provides a documentation language selector.
  *
@@ -30,7 +32,8 @@ import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
  *   <script src="/docs/components/_shared/introduction-actions.js"></script>
  * </tp-box>
  */
-export declare class TpLang extends TpBase {
+export declare class TpLang extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static readonly dropdownPlacement;
     private static readonly changeEventName;
     private static nextControlId;
@@ -54,7 +57,7 @@ export declare class TpLang extends TpBase {
     private ensureControl;
     private ensureControlId;
     private renderOptions;
-    private updateControl;
+    protected render(): void;
     private readLangs;
     private resolveCurrentLang;
     private readLangFromPath;
@@ -64,7 +67,8 @@ export declare class TpLang extends TpBase {
     private resolveRepositoryPathSegments;
     private stripLangSegment;
     private readHostRepository;
-    private selectLang;
+    /** Selects a document language, emits the language change and closes the language menu. */
+    selectLang(choice: TpLangChoice): void;
     private emitChange;
     private updateUrlForRepository;
     private resolveSinglePage;
@@ -73,9 +77,12 @@ export declare class TpLang extends TpBase {
     private handleLangItemClick;
     private handleLangItemKeyDown;
     private handleLocationChange;
+    /** Opens or closes the choices menu, unless this control is disabled. */
+    toggleMenu(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {
         "tp-lang": TpLang;
     }
 }
+export {};

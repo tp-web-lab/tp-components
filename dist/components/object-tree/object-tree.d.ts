@@ -2,15 +2,7 @@
  * @module components/object-tree
  * @summary Specialized tree for inspecting JavaScript values.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-tree
- * @summary Generic tree component for interactive hierarchical editing.
- */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../tree/tree.js";
 import type { TpTreeContextActionDetail } from "../tree/tree.js";
 /**
@@ -128,6 +120,20 @@ export interface TpObjectTreeErrorDetail {
  * @eventdetail tp-object-tree-load { source: "script" | "src"; src: string; value: unknown }
  *
  *
+ *  @cssprop --tp-object-tree-boolean-color Text color of Boolean values in the object tree.
+ * @cssprop --tp-object-tree-circular-color Text color of circular-reference markers in the object tree.
+ * @cssprop --tp-object-tree-date-color Text color of Date values in the object tree.
+ * @cssprop --tp-object-tree-error-color Text color of Error values in the object tree.
+ * @cssprop [--tp-object-tree-font-size=0.875rem] Font size of property names and value summaries in the object tree.
+ * @cssprop --tp-object-tree-function-color Text color of function summaries in the object tree.
+ * @cssprop --tp-object-tree-key-color Text color of object property names in the object tree.
+ * @cssprop --tp-object-tree-nullish-color Text color of null and undefined values in the object tree.
+ * @cssprop --tp-object-tree-number-color Text color of numeric values in the object tree.
+ * @cssprop --tp-object-tree-separator-color Text color of the separator between a property name and its value in the object tree.
+ * @cssprop --tp-object-tree-string-color Text color of string values in the object tree.
+ * @cssprop --tp-object-tree-structure-color Text color of array and object summaries in the object tree.
+ * @event tp-tree-context-action Bubbles from the inner tree when a context-menu action is chosen. scope distinguishes global and node actions; target identifies the node or is null.
+ * @eventdetail tp-tree-context-action { actionId: string; scope: "global" | "node"; target: TpTreeNodeTarget | null }
  * @example
  * <tp-object-tree>
  *   <script type="tp/javascript">
@@ -141,23 +147,9 @@ export interface TpObjectTreeErrorDetail {
  *     })
  *   </script>
  * </tp-object-tree>
- *  @cssprop [--tp-object-tree-boolean-color=#8250df] Text color of Boolean values in the object tree.
- * @cssprop [--tp-object-tree-circular-color=#cf222e] Text color of circular-reference markers in the object tree.
- * @cssprop [--tp-object-tree-date-color=#116329] Text color of Date values in the object tree.
- * @cssprop [--tp-object-tree-error-color=#cf222e] Text color of Error values in the object tree.
- * @cssprop [--tp-object-tree-font-size=0.875rem] Font size of property names and value summaries in the object tree.
- * @cssprop [--tp-object-tree-function-color=#953800] Text color of function summaries in the object tree.
- * @cssprop [--tp-object-tree-key-color=#6a737d] Text color of object property names in the object tree.
- * @cssprop [--tp-object-tree-nullish-color=#8c959f] Text color of null and undefined values in the object tree.
- * @cssprop [--tp-object-tree-number-color=#0550ae] Text color of numeric values in the object tree.
- * @cssprop [--tp-object-tree-separator-color=#8c959f] Text color of the separator between a property name and its value in the object tree.
- * @cssprop [--tp-object-tree-string-color=#0a7f3f] Text color of string values in the object tree.
- * @cssprop [--tp-object-tree-structure-color=#57606a] Text color of array and object summaries in the object tree.
- * @event tp-tree-context-action Bubbles from the inner tree when a context-menu action is chosen. scope distinguishes global and node actions; target identifies the node or is null.
- * @eventdetail tp-tree-context-action { actionId: string; scope: "global" | "node"; target: TpTreeNodeTarget | null }
  */
-export declare class TpObjectTree extends TpBase {
-    private static readonly styleId;
+export declare class TpObjectTree extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * Root logical node currently being rendered.
      *
@@ -256,19 +248,6 @@ export declare class TpObjectTree extends TpBase {
      */
     sortAll(): void;
     /**
-     * Injects the `<tp-object-tree>` stylesheet when needed.
-     *
-     * The stylesheet is added only once per document through a unique identifier,
-     * even when multiple component instances are present.
-     *
-     * This avoids duplicate rules while keeping the component in the light DOM
-     * without relying on Shadow DOM.
-     *
-     * @summary Injects the component CSS into the document.
-     * @internal
-     */
-    private ensureStyles;
-    /**
      * Binds internal events.
      *
      * @summary Subscribes to actions from the internal tree.
@@ -314,7 +293,7 @@ export declare class TpObjectTree extends TpBase {
      * @summary Rebuilds the internal `<tp-tree>`.
      * @internal
      */
-    private render;
+    protected render(): void;
     /**
      * Renders an inspectable node as an `<li>` element.
      *

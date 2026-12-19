@@ -1,0 +1,2 @@
+function e(e){if(typeof document>`u`)return;let t=document.head.querySelector(`script[type="application/octet-stream"][data-tp-runtime="${e}"]`)?.textContent;return t&&/^data:text\/javascript;base64,[A-Za-z0-9+/]+=*$/.test(t)?t:void 0}export{e as embeddedRuntime};
+//# sourceMappingURL=embedded-runtime.js.map

@@ -1,4 +1,8 @@
 /**
+ * @module utilities/browser-and-media/iframe-overlay-bridge
+ * @summary Display of iframe overlays beyond the frame's normal bounds.
+ */
+/**
  * Lets same-origin iframe overlays use the top layer of the outer document.
  *
  * An element in an iframe can never paint outside that iframe. Instead of
@@ -15,8 +19,11 @@ export declare class IframeOverlayBridge {
     private promoted;
     private readonly handleLoad;
     private readonly handleViewportChange;
+    /** Associates the bridge with the frame containing the overlay controls. */
     constructor(iframe: HTMLIFrameElement);
+    /** Starts observing the frame and reconnects when it loads another document. */
     connect(): void;
+    /** Stops observing overlays and restores the frame's original layout. */
     disconnect(): void;
     private observeDocument;
     private sync;

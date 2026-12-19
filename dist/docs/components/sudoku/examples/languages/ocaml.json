@@ -1,0 +1,16 @@
+{
+  "name": "Display the Basic usage Sudoku",
+  "entry": "/main.ml",
+  "files": [
+    {
+      "path": "/index.html",
+      "language": "html",
+      "content": "<main id=\"board\" style=\"min-block-size: 1em\">Loading Sudoku…</main>\n<script>\n  // Load the documentation site's TP components in this preview as well.\n  const loader = Array.from(parent.document.scripts).find(script =>\n    /\\/tp-loader\\.(js|ts)$/.test(new URL(script.src || parent.document.baseURI).pathname)\n  );\n  import(loader?.src ?? new URL(\"tp-loader.js\", parent.document.baseURI).href);\n</script>"
+    },
+    {
+      "path": "/main.ml",
+      "language": "ocaml",
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet js_string s = Js.Unsafe.inject (Js.string s);;\nlet board = Js.Unsafe.meth_call document \"createElement\" [| js_string \"tp-sudoku\" |];;\nlet puzzle = {|36!518927!4!\n18472!36!59\n729!65!43!18\n93281!7546!\n5!4!1936827!\n876245!9!31\n2!1!7368!495!\n4!98!57!2163\n6534!9!1782|};;\nignore (Js.Unsafe.meth_call board \"setAttribute\" [| js_string \"puzzle\"; js_string puzzle |]);;\nlet host = Js.Unsafe.meth_call document \"getElementById\" [| js_string \"board\" |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject board |]);;\n"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "tagname": "tp-carousel",
   "classname": "TpCarousel",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Displays images one at a time in a horizontal or vertical carousel.",
   "examples": [
     {
@@ -11,6 +11,24 @@
   ],
   "attributes": [
     {
+      "name": "auto",
+      "description": "Automatic looping interval in milliseconds; zero disables automatic navigation.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
+    },
+    {
+      "name": "bg-color",
+      "description": "Viewport background: a CSS color, brand, neutral or a CSS variable.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"transparent\""
+    },
+    {
       "name": "height",
       "description": "Height of the image viewport, in CSS units.",
       "reflected": true,
@@ -18,6 +36,15 @@
       "inherited": false,
       "type": "string",
       "default": "\"20rem\""
+    },
+    {
+      "name": "hide-controls",
+      "description": "Hides both navigation buttons and the image counter.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
     },
     {
       "name": "index",
@@ -45,6 +72,15 @@
       "inherited": false,
       "type": "\"horizontal\" | \"vertical\"",
       "default": "\"horizontal\""
+    },
+    {
+      "name": "transition",
+      "description": "Full slide travel direction; follows reading direction horizontally and runs top/bottom vertically.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"none\" | \"start-to-end\" | \"end-to-start\"",
+      "default": "\"none\""
     }
   ],
   "methods": [
@@ -54,9 +90,19 @@
       "description": "Selects an image by its zero-based index."
     },
     {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
       "name": "next(): void",
       "inherited": false,
       "description": "Selects the next image, wrapping when loop is enabled."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
     },
     {
       "name": "previous(): void",
@@ -72,7 +118,23 @@
       "detail": "{ index: number; count: number }"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-carousel-slide-gap",
+      "default": "0px",
+      "description": "Space between carousel slides."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -88,10 +150,11 @@
     }
   ],
   "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-carousel></tp-carousel>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the images directly inside the **`<tp-carousel>`** element.\n\n  ```html\n  <tp-carousel aria-label=\"Outdoor activities\" height=\"18rem\">\n    <img src=\"/docs/medias/images/canoe.svg\" alt=\"Canoe\">\n    <img src=\"/docs/medias/images/basketball.svg\" alt=\"Basketball\">\n    <img src=\"/docs/medias/images/walking-shoe.svg\" alt=\"Walking shoe\">\n  </tp-carousel>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/carousel/carousel.js\";\n\n  const component = document.createElement(\"tp-carousel\");\n  component.setAttribute(\"aria-label\", \"Outdoor activities\");\n  component.setAttribute(\"height\", \"18rem\");\n  const img = document.createElement(\"img\");\n  img.setAttribute(\"src\", \"/docs/medias/images/canoe.svg\");\n  img.setAttribute(\"alt\", \"Canoe\");\n  component.append(img);\n  const img2 = document.createElement(\"img\");\n  img2.setAttribute(\"src\", \"/docs/medias/images/basketball.svg\");\n  img2.setAttribute(\"alt\", \"Basketball\");\n  component.append(img2);\n  const img3 = document.createElement(\"img\");\n  img3.setAttribute(\"src\", \"/docs/medias/images/walking-shoe.svg\");\n  img3.setAttribute(\"alt\", \"Walking shoe\");\n  component.append(img3);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Carousel",
     "introduction": "The custom `<tp-carousel>` element displays images one at a time in a horizontal or vertical carousel.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Previous image | Shows the previous image; wraps to the last image when looping is enabled. |\n| Next image | Shows the next image; wraps to the first image when looping is enabled. |\n| Trackpad scrolling or touch swipe | Scrolls the images along the carousel direction and snaps to an image. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Moves focus to the image viewport and available navigation buttons. |\n| <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Selects the previous or next image in the focused horizontal viewport, respecting text direction. |\n| <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> | Selects the previous or next image in the focused vertical viewport. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Selects the first or last image in the focused viewport. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activates the focused navigation button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"chevron-left\" size=\"2em\"} :tp-icon:{name=\"chevron-up\" size=\"2em\"} Previous image | Shows the previous image; wraps to the last image when looping is enabled. |\n| :tp-icon:{name=\"chevron-right\" size=\"2em\"} :tp-icon:{name=\"chevron-down\" size=\"2em\"} Next image | Shows the next image; wraps to the first image when looping is enabled. |\n| Hover over the carousel / Move the pointer away | Pauses automatic navigation and movement / Resumes from the same position with the remaining time. |\n| Trackpad scrolling or touch swipe | Scrolls the images along the carousel direction and snaps to an image. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> | Moves focus to the image viewport and available navigation buttons. |\n| <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> | Selects the previous or next image in the focused horizontal viewport, respecting text direction. |\n| <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> | Selects the previous or next image in the focused vertical viewport. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Selects the first or last image in the focused viewport. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activates the focused navigation button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": [
       {
         "key": "ArrowLeft / ArrowRight",

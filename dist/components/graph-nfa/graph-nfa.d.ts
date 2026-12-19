@@ -6,6 +6,12 @@
  * @tp-dependency tp-graph-editor
  * @summary Extensible interactive graph editor.
  */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+import "../icon-button/icon-button.js";
+import type { TpComponentStyle } from "../base/base.js";
 import { type TpGraphDocument, type TpGraphEdge, type TpGraphEdgeDirection, TpGraphEditor, type TpGraphNode, type TpGraphPoint, type TpGraphPort, type TpGraphTransition } from "../graph-editor/graph-editor.js";
 export declare const TP_NFA_STATE = "nfa-state";
 export declare const TP_NFA_TRANSITION = "nfa-transition";
@@ -21,18 +27,18 @@ export declare function createNfaStep(graph: Readonly<TpGraphDocument>, activeSt
  *
  * @summary Edits, generates, and simulates nondeterministic finite automata.
  * @tagname tp-graph-nfa
+ * @cssprop --tp-graph-editor-node-stroke Outline color of graph nodes.
  * @example
  * <tp-graph-nfa></tp-graph-nfa>
  */
 export declare class TpGraphNfa extends TpGraphEditor {
-    private static readonly nfaStyleId;
+    protected static readonly componentStyle: TpComponentStyle;
     private regexSource;
     private inputWord;
     private inputPosition;
     private activeStateIds;
     private running;
     constructor();
-    protected connectedCallback(): void;
     /**
      * @summary Validates the specialized graph before replacing the editor graph; retains the base editor cloning and undo-history behavior. Invalid data throws without replacing the graph.
      */

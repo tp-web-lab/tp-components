@@ -1,0 +1,2 @@
+function e(e,t){let n=/<[a-zA-Z][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/;return e.replace(/<!--[\s\S]*?-->|<(script|style|textarea)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<[a-zA-Z][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/gi,e=>e.startsWith(`<!--`)?e:e.replace(n,t))}function t(t){return e(t,e=>e.replace(/="([^"]*)"/g,(e,t)=>`="${t.replace(/\r/g,`&#13;`).replace(/\n/g,`&#10;`).replace(/\t/g,`&#9;`)}"`))}export{t};
+//# sourceMappingURL=native-attributes.js.map

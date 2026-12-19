@@ -1,7 +1,7 @@
 {
   "tagname": "tp-tikz",
   "classname": "TpTikz",
-  "superclass": "TpBase",
+  "superclass": "TpRenderable",
   "description": "Renders TikZ drawings.",
   "examples": [
     {
@@ -10,6 +10,15 @@
     }
   ],
   "attributes": [
+    {
+      "name": "eager",
+      "description": "Loads and compiles immediately instead of waiting until the drawing enters the viewport.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
     {
       "name": "label",
       "description": "Accessible title for the drawing frame.",
@@ -56,7 +65,18 @@
       "default": "\"\""
     }
   ],
-  "methods": [],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    }
+  ],
   "events": [
     {
       "name": "tp-tikz-error",
@@ -71,7 +91,18 @@
       "detail": "void"
     }
   ],
-  "cssproperties": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
   "dependencies": [
     {
       "name": "tp-base",
@@ -90,6 +121,7 @@
       "summary": "WebAssembly TeX engine, core dump and SVG conversion."
     }
   ],
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-tikz></tp-tikz>\n  ```\n\nvalue attribute\n: Set `value` with a source string. An empty value clears the output.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: Use a `script` with `type=\"tp/tikz\"` to preserve backslashes and literal source.\n\n  The component also accepts `tp/tikz` and `tp/tp-tikz`.\n\nexternal file\n: Set `src` to a `.tex` file. A nonempty `src` takes precedence over the other inputs.\n\nJavascript API\n: ```js\n  import \"/components/tikz/tikz.js\";\n\n  const component = document.createElement(\"tp-tikz\");\n  component.setAttribute(\"scale\", \"1.8\");\n  component.setAttribute(\"label\", \"Linear, sine and exponential functions\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/tikz\");\n  script.textContent = \"\\\\begin{tikzpicture}[domain=0:4]\\n  \\\\draw[very thin,color=gray] (-0.1,-1.1) grid (3.9,3.9);\\n\\n  \\\\draw[->] (-0.2,0) -- (4.2,0) node[right] {$x$};\\n  \\\\draw[->] (0,-1.2) -- (0,4.2) node[above] {$f(x)$};\\n\\n  \\\\draw[color=red]    plot (\\\\x,\\\\x)             node[right] {$f(x) =x$};\\n  % \\\\x r means to convert '\\\\x' from degrees to _r_adians:\\n  \\\\draw[color=blue]   plot (\\\\x,{sin(\\\\x r)})    node[right] {$f(x) = \\\\sin x$};\\n  \\\\draw[color=orange] plot (\\\\x,{0.05*exp(\\\\x)}) node[right] {$f(x) = \\\\frac{1}{20} \\\\mathrm e^x$};\\n\\\\end{tikzpicture}\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "TikZ",
     "introduction": "The custom `<tp-tikz>` element renders TikZ drawings.",

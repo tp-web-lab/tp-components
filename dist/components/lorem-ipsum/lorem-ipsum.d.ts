@@ -7,7 +7,7 @@
  * @tp-dependency tp-callout
  * @summary Callout component for highlighted contextual content.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 import { type LoremType } from "./generator.js";
 /**
@@ -25,7 +25,8 @@ import { type LoremType } from "./generator.js";
  * @example
  * <tp-lorem-ipsum length="1" words-per-sentence="8" sentences-per-paragraph="2" seed="42"></tp-lorem-ipsum>
  */
-export declare class TpLoremIpsum extends TpBase {
+export declare class TpLoremIpsum extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Pending render, coalescing consecutive attribute changes. */
     private timer;
     /** Attributes affecting generated content. */
@@ -62,6 +63,7 @@ export declare class TpLoremIpsum extends TpBase {
     private upperBound;
     /** Generates new content; the same seed and parameters always reproduce the same output. */
     regenerate(): void;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

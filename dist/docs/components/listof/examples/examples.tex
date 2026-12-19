@@ -66,7 +66,7 @@ document.body.append(example);
 \documentclass{article}
 \begin{document}
 \wcDiv[data-tp-reference-scope]{
-  Read a note \rawhtml*|<tp-ref href="^method"></tp-ref>|, consult a source \wcTpRef*[href=@book]{}, or look up \rawhtml*|<tp-ref href="%ecosystem"></tp-ref>|. Compare another note \rawhtml*|<tp-ref href="^weather"></tp-ref>|, then read the first note again \rawhtml*|<tp-ref href="^method"></tp-ref>|.
+  Read a note \wcTpRef*[href={\textasciicircum{}method}]{}, consult a source \wcTpRef*[href={@book}]{}, or look up \wcTpRef*[href={\%ecosystem}]{}. Compare another note \wcTpRef*[href={\textasciicircum{}weather}]{}, then read the first note again \wcTpRef*[href={\textasciicircum{}method}]{}.
 
   \wcTpNote[ref=method,title=Method]{
     Observe the habitat at \textbf{three different times} of day.

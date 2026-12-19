@@ -2,7 +2,7 @@
 \documentclass{article}
 \begin{document}
 \wcTpFillBlank{
-  The capital of France is \wcTpTextfield*[name=capital,placeholder=City name,aria-label=Capital of France,clearable]{}.
+  The capital of France is \wcTpTextfield*[name=capital,placeholder={City name},aria-label={Capital of France},clearable]{}.
 
 }
 \end{document}
@@ -44,10 +44,10 @@ document.body.append(example);
   Select a shape or drag it onto the blank. Use its clear button to remove the answer.
 
   \wcTpFillBlank{
-    A shape with three sides is \wcTpBlank*[closed,name=shape,aria-label=Shape with three sides]{}.
+    A shape with three sides is \wcTpBlank*[closed,name=shape,aria-label={Shape with three sides}]{}.
 
   }
-  \wcTpButtonGroup[aria-label=Shape choices]{
+  \wcTpButtonGroup[aria-label={Shape choices}]{
     \wcTpButton[data-answer=triangle,aria-label=Triangle]{
       \wcImg*[src=/docs/medias/examples/36c2ceb2a29fc3ae.svg,alt=Triangle,width=48,height=40]{}
     }
@@ -55,7 +55,7 @@ document.body.append(example);
       \wcImg*[src=/docs/components/fill-blank/examples/square.svg,alt=Square,width=48,height=40]{}
     }
   }
-  \rawhtml|<tp-dragdrop root="#selected-answer-demo" items="tp-button[data-answer], tp-blank"></tp-dragdrop>|
+  \wcTpDragdrop[root={\#selected-answer-demo},items={tp-button[data-answer], tp-blank}]{}
   The latest event is shown below. FormData is displayed as a list of name/value pairs.
 
   \wcTpCallout[variant=neutral,heading=tp-fill-blank-change,aria-live=polite,aria-atomic=true]{

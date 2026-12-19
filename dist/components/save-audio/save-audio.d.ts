@@ -2,13 +2,15 @@
  * @module components/save-audio
  * @summary Downloads an anchored audio as MP3, OGG or WAV.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 import "../dropdown/dropdown.js";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 export type TpSaveAudioFormat = "mp3" | "ogg" | "wav";
 export interface AudioSaveTarget {
+    /** Formats this target can encode. Omit to offer all formats. */
+    readonly audioFormats?: readonly TpSaveAudioFormat[];
     saveAudio(format: TpSaveAudioFormat, filename: string): Promise<boolean>;
 }
 /**
@@ -27,18 +29,18 @@ export interface AudioSaveTarget {
  * @eventdetail tp-save-audio-save { format: "mp3" | "ogg" | "wav"; filename: string; anchor: string; target: Element }
  * @event tp-save-audio-error Emitted when the target cannot be exported.
  * @eventdetail tp-save-audio-error { format: "mp3" | "ogg" | "wav"; error: unknown; anchor: string }
+ *  @accessibility Provides a labelled icon trigger with aria-haspopup, aria-controls and synchronized aria-expanded; disables the trigger while saving or when disabled.
+ * @accessibility Format entries are focusable and respond to Enter or Space; decorative checkmarks are hidden and the most recently saved format is marked with aria-current.
+ * @accessibilityresponsibility Provide an informative trigger label, a compatible audio target and an accessible text alternative for audio content. Present tp-save-audio-error feedback to the user when export fails.
  * @example
  * <p>Listen to the sound of breaking glass, then save the MP3 file.</p>
  * <audio id="save-audio-example" controls="" preload="metadata" aria-label="Sound of breaking glass">
  *   <source src="/docs/medias/audios/glass-break.mp3" type="audio/mpeg">
  * </audio>
  * <tp-save-audio anchor="#save-audio-example" filename="glass-break"></tp-save-audio>
- *  @accessibility Provides a labelled icon trigger with aria-haspopup, aria-controls and synchronized aria-expanded; disables the trigger while saving or when disabled.
- * @accessibility Format entries are focusable and respond to Enter or Space; decorative checkmarks are hidden and the most recently saved format is marked with aria-current.
- * @accessibilityresponsibility Provide an informative trigger label, a compatible audio target and an accessible text alternative for audio content. Present tp-save-audio-error feedback to the user when export fails.
  */
-export declare class TpSaveAudio extends TpBase {
-    private static readonly styleId;
+export declare class TpSaveAudio extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private static nextId;
     private dropdownEl;
     target: AudioSaveTarget | null;
@@ -67,12 +69,14 @@ export declare class TpSaveAudio extends TpBase {
     /** Resolve only a source actually supplied in the selected format; never relabel audio bytes. */
     private audioSource;
     private saveNativeAudio;
-    private ensureControl;
+    protected render(): void;
     private readonly syncExpanded;
     private syncCurrentFormat;
     private readonly handleTriggerClick;
     private resolveTarget;
     private safeFilename;
+    /** Opens or closes the export format menu, respecting the disabled state. */
+    toggleMenu(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

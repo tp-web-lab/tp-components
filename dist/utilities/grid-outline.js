@@ -1,0 +1,2 @@
+function e(e){let t=``;for(let n=e+1;n>0;n=Math.floor((n-1)/26))t=String.fromCharCode(97+(n-1)%26)+t;return t}function t(e,t,n){let r=!1,i=e[e.length-1];if(!i)return!1;for(let a of e){if((n-i.col)*(a.row-i.row)-(t-i.row)*(a.col-i.col)===0&&t>=Math.min(i.row,a.row)&&t<=Math.max(i.row,a.row)&&n>=Math.min(i.col,a.col)&&n<=Math.max(i.col,a.col))return!0;i.row>t!=a.row>t&&n<i.col+(t-i.row)*(a.col-i.col)/(a.row-i.row)&&(r=!r),i=a}return r}export{t as contains,e as rowLabel};
+//# sourceMappingURL=grid-outline.js.map

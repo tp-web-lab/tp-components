@@ -2,17 +2,9 @@
 <!-- -->
 # <tp-icon name="slide-note" library="components" size="1.25em"></tp-icon> Slide note
 
-<div class="tp-component-doc-overview">
-
-<div class="tp-component-doc-toc">
 <tp-toc position="end" expand-all></tp-toc>
-</div>
-
-<div class="tp-component-doc-intro">
 
 The custom `<tp-slide-note>` element displays collapsible speaker notes for a presentation.
-
-<div class="tp-component-doc-example">
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -21,12 +13,6 @@ The custom `<tp-slide-note>` element displays collapsible speaker notes for a pr
 </tp-slide-note>
 ```
 <!-- tp-docgen:introduction:end -->
-
-</div>
-
-</div>
-
-</div>
 
 <!-- -->
 ## Component viewer
@@ -44,10 +30,13 @@ no content
   <tp-slide-note></tp-slide-note>
   ```
 
-`value` attribute
+value attribute
 : ```html
   <tp-slide-note value="Introduce the idea. [trigger=clic] Explain the next step."></tp-slide-note>
   ```
+
+internal HTML
+: Direct child text is read as source. Use an internal script to preserve literal markup.
 
 internal script
 : ```html
@@ -56,13 +45,65 @@ internal script
   </tp-slide-note>
   ```
 
+  The component also accepts `tp/slide-note` and `tp/tp-slide-note`.
+
 external file
 : ```html
   <tp-slide-note src="/docs/components/slide-note/examples/initial-content.txt"></tp-slide-note>
   ```
+
+Javascript API
+: ```js
+  import "/components/slide-note/slide-note.js";
+
+  const component = document.createElement("tp-slide-note");
+  component.setAttribute("legend", "Speaker notes");
+  component.setAttribute("lang", "en-GB");
+  component.setAttribute("show-text", "");
+  const script = document.createElement("script");
+  script.setAttribute("type", "tp/txt");
+  script.textContent = "Introduce the idea. [trigger=clic] Explain the next step.";
+  component.append(script);
+  document.body.append(component);
+  ```
 :::
 
-### Sources and speech settings
+The shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.
+
+### Initial configuration
+
+- To start reading after the source is loaded when browser policy permits it, add the boolean `autoplay` attribute.
+- To read text from another element, set `for` to that element’s ID.
+- To caption the group of controls, set `legend` to the legend text.
+- To replace playback controls with a single speak/stop icon button, add the boolean `lite` attribute.
+- To expand the notes panel, add the boolean `open` attribute.
+- To adjust the pause after colons, set `pause-after-colon` to a duration in milliseconds.
+- To adjust the pause after commas, set `pause-after-comma` to a duration in milliseconds.
+- To adjust the pause after semicolons, set `pause-after-semicolon` to a duration in milliseconds.
+- To adjust the pause after sentences, set `pause-after-sentence` to a duration in milliseconds.
+- To adjust the pause between nonempty lines, set `pause-between-lines` to a duration in milliseconds.
+- To adjust the pause between paragraphs, set `pause-per-blank-line` to a duration in milliseconds.
+- To adjust the speech pitch, set `pitch` to a number from 0 to 2.
+- To adjust the speaking rate, set `rate` to a number from 0.1 to 10.
+- To display the source text alongside the playback controls, add the boolean `show-text` attribute.
+- To load a text file, set `src` to its URL.
+- To supply text inline, set `value` to its text.
+- To request a particular speech voice, set `voice` to an installed voice name or a language tag.
+- To adjust the speech volume, set `volume` to a number from 0 to 1.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To expand or collapse the panel, press <kbd>Enter</kbd>/<kbd>Space</kbd> on the summary.
+
+### Authoring
+
+#### Sources and speech settings
 
 Supply a `script` of type `tp/txt`, or a text file through `src`. Relative files resolve from the slide's source context. All attributes of `tp-text-to-speech` are inherited, including `lang`, `voice`, `rate`, `pitch`, `volume`, `show-text`, `lite`, `autoplay` and every pause setting. Its methods and `tp-text-to-speech-*` events retain their names. Set `legend` to name the disclosure and speech controls. The title appears only in the summary; the speech fieldset retains a visually hidden legend for assistive technology. The disclosure otherwise reads “Notes”.
 
@@ -72,7 +113,7 @@ Supply a `script` of type `tp/txt`, or a text file through `src`. Relative files
 --
 ```
 
-### Presentation placement
+#### Presentation placement
 
 Inside any `tp-*-multi-slides`, notes dock above the mode menu. Mark that menu with `data-slide-mode-menu`; its measured top edge determines the notes' position even when links wrap or the viewport changes. Without a marked mode menu, notes dock above the slide navigation. Outside a presentation, notes stay in the document flow.
 
@@ -83,7 +124,52 @@ Inside any `tp-*-multi-slides`, notes dock above the mode menu. Mark that menu w
 
 The component identifies itself as the slide's notes automatically: no `data-slide-notes` or `details` wrapper is required. In `auto="notes"`, `[trigger=clic]` advances the presentation. Interacting with notes does not advance slides; leaving a slide stops its speech. Keep one note per slide. For several presentations on a page, give each presentation and its menu their own shared container.
 
-### Importing
+### Programming
+
+#### From a programming language
+
+Each program displays the **Basic usage** example for `tp-slide-note`. Select **Code** to see or edit the program.
+
+::::: tp-tabs
+JavaScript
+:
+
+  ::: tp-javascript-viewer { src="./examples/languages/javascript.json" }
+  :::
+
+OCaml
+:
+
+  ::: tp-ocaml-viewer { src="./examples/languages/ocaml.json" }
+  :::
+
+Prolog
+:
+
+  ::: tp-prolog-viewer { src="./examples/languages/prolog.json" }
+  :::
+
+Python
+:
+
+  ::: tp-python-viewer { src="./examples/languages/python.json" }
+  :::
+
+Scheme
+:
+
+  ::: tp-scheme-viewer { src="./examples/languages/scheme.json" }
+  :::
+
+TypeScript
+:
+
+  ::: tp-typescript-viewer { src="./examples/languages/typescript.json" }
+  :::
+
+:::::
+
+#### Importing
 
 ::: tp-tabs
 script
@@ -104,7 +190,7 @@ import
   import "/path/to/components/slide-note/slide-note.js";
   ```
 
-bundler
+bundle
 : ```js
   import "@tp/tp-components/components/slide-note/slide-note.js";
   ```
@@ -113,33 +199,8 @@ bundler
 <!-- -->
 ## Examples
 
-<!-- tp-docgen:example-descriptions:start -->
-Basic usage
-: Expand Speaker notes, read the transcript and try the inherited speech controls. Collapse the panel while narration continues.
-
-Javascript API
-: Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.
-
-External notes
-: Expand the notes loaded from a text file and start reading. The standard speech settings and pauses apply to this source too.
-<!-- tp-docgen:example-descriptions:end -->
-
-::::::::::::::: tp-tabs
-HTML
-: ::include{examples/examples.html}
-
-tp-asciidoc
-: ::include{examples/examples.adoc}
-
-tp-latex
-: ::include{examples/examples-latex.html}
-
-tp-markdown
-: ::include{examples/examples.md}
-
-tp-restructuredtext
-: ::include{examples/examples.rst}
-:::::::::::::::
+::: tp-markup-converter { lite src="/docs/components/slide-note/examples/examples.html" }
+:::
 
 <!-- -->
 <!-- tp-docgen:dependencies:start -->

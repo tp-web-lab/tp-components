@@ -18,12 +18,15 @@
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";
 import "../dropdown/dropdown.js";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 export type TpSaveImageFormat = "svg" | "png" | "webp";
+type SvgExportTarget = Element & {
+    exportSvg?: () => string | Promise<string>;
+};
 /**
  * The custom `<tp-save-image>` element saves an anchored image in several formats.
  *
@@ -46,8 +49,10 @@ export type TpSaveImageFormat = "svg" | "png" | "webp";
  *   <tp-save-image anchor="#intro-save-diagram" filename="heart"></tp-save-image>
  * </tp-box>
  */
-export declare class TpSaveImage extends TpBase {
-    private static readonly styleId;
+export declare class TpSaveImage extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
+    /** Direct image target when a CSS selector is unnecessary. */
+    target: SvgExportTarget | null;
     private static nextId;
     private dropdownEl;
     private currentFormat;
@@ -70,7 +75,7 @@ export declare class TpSaveImage extends TpBase {
      * @summary Saves the anchored image or exportable component as svg, png or webp using filename. Resolves after saving or cancellation; unsupported formats and missing targets reject.
      */
     save(format: TpSaveImageFormat): Promise<void>;
-    private ensureControl;
+    protected render(): void;
     private syncCurrentFormat;
     private readonly handleTriggerClick;
     private resolveTarget;
@@ -80,9 +85,12 @@ export declare class TpSaveImage extends TpBase {
     private canvasBlob;
     private imageSize;
     private safeFilename;
+    /** Opens or closes the export format menu, respecting the disabled state. */
+    toggleMenu(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {
         "tp-save-image": TpSaveImage;
     }
 }
+export {};

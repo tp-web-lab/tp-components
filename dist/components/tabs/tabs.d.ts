@@ -10,7 +10,7 @@
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
 /**
  * @summary API documentation summary.
@@ -68,6 +68,7 @@ export interface TpTabsReorderDetail {
  *
  * @summary Provides an accessible tab group.
  * @tagname tp-tabs
+ * @cssprop [--tp-tabs-close-icon-size=0.75em] Size of the tab close icon.
  * @attr {string} activation = "auto" - Keyboard activation mode (`auto` or `manual`).
  * @attr {string} orientation = "horizontal" - Tab list orientation (`horizontal` or `vertical`).
  * @attr {number} selected = 0 - Zero-based index of the selected tab: 0 selects the first tab.
@@ -87,6 +88,14 @@ export interface TpTabsReorderDetail {
  * @keyboard {End} Moves focus to the last tab.
  * @keyboard {Enter / Space} Activates the focused tab in manual activation mode.
  * @keyboard {Delete} Requests closing a dynamically added tab.
+ *  @cssprop [--tp-tabs-border-color=var(--tp-neutral-stroke-soft)] Border color of inactive tab headers and the content panel.
+ * @cssprop [--tp-tabs-border-selected-color=var(--tp-brand-stroke-soft)] Border color of the selected tab header.
+ * @cssprop [--tp-tabs-panel-bg=var(--tp-paper-color)] Background color of the tab content panel.
+ * @cssprop [--tp-tabs-panel-color=var(--tp-text-body)] Text color of the tab content panel.
+ * @cssprop [--tp-tabs-tab-bg=var(--tp-neutral-fill-softer)] Background color of inactive tab headers.
+ * @cssprop [--tp-tabs-tab-color=var(--tp-text-body)] Text color of inactive tab headers.
+ * @cssprop [--tp-tabs-tab-selected-bg=var(--tp-paper-color)] Background color of the selected tab header.
+ * @cssprop [--tp-tabs-tab-selected-color=var(--tp-brand-text-on-soft)] Text color of the selected tab header.
  * @example
  * <tp-tabs>
  *         <dl>
@@ -100,20 +109,9 @@ export interface TpTabsReorderDetail {
  *           <dd>Content of panel <tp-icon size="2em" name="numeric-4"></tp-icon></dd>
  *         </dl>
  *       </tp-tabs>
- *  @cssprop [--tp-tabs-border-color=var(--tp-neutral-stroke-soft)] Border color of inactive tab headers and the content panel.
- * @cssprop [--tp-tabs-border-selected-color=var(--tp-brand-stroke-soft)] Border color of the selected tab header.
- * @cssprop [--tp-tabs-panel-bg=var(--tp-paper-color)] Background color of the tab content panel.
- * @cssprop [--tp-tabs-tab-bg=var(--tp-neutral-fill-softer)] Background color of inactive tab headers.
- * @cssprop [--tp-tabs-tab-color=var(--tp-text-body)] Text color of inactive tab headers.
- * @cssprop [--tp-tabs-tab-selected-bg=var(--tp-paper-color)] Background color of the selected tab header.
- * @cssprop [--tp-tabs-tab-selected-color=var(--tp-brand-text-colorful)] Text color of the selected tab header.
  */
-export declare class TpTabs extends TpBase {
-    /**
-     * @summary Global style ID.
-     * @internal
-     */
-    private static readonly styleId;
+export declare class TpTabs extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /**
      * @summary API documentation summary.
      * @internal
@@ -227,11 +225,6 @@ export declare class TpTabs extends TpBase {
      */
     refresh(): void;
     /**
-     * @summary Injects the style global.
-     * @internal
-     */
-    private ensureStyles;
-    /**
      * @summary Initializes the instance identifier.
      * @internal
      */
@@ -274,19 +267,19 @@ export declare class TpTabs extends TpBase {
      * @summary API documentation summary.
      * @internal
      */
-    private update;
+    protected render(): void;
     /**
      * @summary API documentation summary.
      * @param index Parameter.
      * @internal
      */
     private dispatchSelectEvent;
-    /**
-     * @summary API documentation summary.
-     * @param index Parameter.
-     * @internal
-     */
-    private dispatchCloseEvent;
+    /** Moves focus to a tab and activates it when automatic activation is enabled. */
+    focusTab(index: number): void;
+    /** Activates an enabled tab and emits the same selection event as a click. */
+    activateTab(index: number): void;
+    /** Requests closure of an enabled, closable tab by its zero-based index. */
+    requestCloseTab(index: number): void;
     /**
      * @summary API documentation summary.
      * @param fromIndex Parameter.

@@ -4,7 +4,7 @@
  */
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-chronometer>` element measures elapsed time.
  *
@@ -15,8 +15,8 @@ import { TpBase } from "../base/base.js";
  * @example
  * <tp-chronometer></tp-chronometer>
  */
-export declare class TpChronometer extends TpBase {
-    private static readonly styleId;
+export declare class TpChronometer extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     private tickTimer;
     private startedAtMs;
     private elapsedMs;
@@ -96,7 +96,7 @@ export declare class TpChronometer extends TpBase {
      *
      * @summary Updates the chronometer UI state.
      */
-    private updateDisplay;
+    protected render(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {

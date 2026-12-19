@@ -1,4 +1,4 @@
-import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t as i}from"../../chunks/playground-build-utils.js";var a=`https://cdn.jsdelivr.net/npm/@asciidoctor/core@3.0.4/dist/browser/asciidoctor.js`;function o(e){return e.replace(/<script\b[\s\S]*?<\/script>/gi,``)}function s(e){return(e??[]).filter(e=>e.enabled!==!1)}async function c(c,l={}){let u=t(c,{entry:l.entry,priorityPaths:[`/index.adoc`,`/main.adoc`],extensions:[`.adoc`,`.asciidoc`],fallbackToFirstFile:!1});if(u===void 0)throw Error(`No AsciiDoc entry file found.`);let d=n(c,`/index.html`),f=d?o(d.content):`<main id="app"></main>`,p=JSON.stringify(Object.fromEntries(c.files.map(e=>[e.path,e.content]))),m=JSON.stringify(u.path),h=JSON.stringify(c.attributes??{}),g=JSON.stringify(s(c.extensions));return{html:`
+import{n as e}from"../../chunks/tool-loading.js";import{createCommonRuntimeScript as t,createConsoleBridgeScript as n,findProjectFile as r,resolveEntryFile as i}from"../playground/playground-build-utils.js";var a=`https://cdn.jsdelivr.net/npm/@asciidoctor/core@3.0.4/dist/browser/asciidoctor.js`;function o(e){return e.replace(/<script\b[\s\S]*?<\/script>/gi,``)}function s(e){return(e??[]).filter(e=>e.enabled!==!1)}async function c(c,l={}){let u=i(c,{entry:l.entry,priorityPaths:[`/index.adoc`,`/main.adoc`],extensions:[`.adoc`,`.asciidoc`],fallbackToFirstFile:!1});if(u===void 0)throw Error(`No AsciiDoc entry file found.`);let d=r(c,`/index.html`),f=d?o(d.content):`<main id="app"></main>`,p=JSON.stringify(Object.fromEntries(c.files.map(e=>[e.path,e.content]))),m=JSON.stringify(u.path),h=JSON.stringify(c.attributes??{}),g=JSON.stringify(s(c.extensions));return{html:`
 <!doctype html>
 <html>
 <head>
@@ -33,8 +33,8 @@ import{n as e}from"../../chunks/tool-loading.js";import{E as t,f as n,n as r,t a
 </head>
 <body>
   ${f}
-  ${i()}
-  ${r()}
+  ${t()}
+  ${n()}
 
 <script>
 async function loadCommonJsExtension(extension) {

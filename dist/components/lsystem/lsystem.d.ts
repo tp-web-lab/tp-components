@@ -23,7 +23,7 @@
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
-import { TpBase } from "../base/base.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button/button.js";
 import "../button-group/button-group.js";
 import "../callout/callout.js";
@@ -56,7 +56,8 @@ import "../save-image/save-image.js";
  *   </script>
  * </tp-lsystem>
  */
-export declare class TpLsystem extends TpBase {
+export declare class TpLsystem extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     /** Unique anchor identifiers for independent export controls. */
     private static nextId;
     /** Source snapshot shared with other content-driven components. */
@@ -92,7 +93,7 @@ export declare class TpLsystem extends TpBase {
     /** Reads the shared source, then falls back to a named preset, and renders the final iteration. */
     private load;
     /** Converts the current generation to accessible SVG using the shared engine. */
-    private draw;
+    protected render(): void;
     /** Stops playback and reports a failure as text, never as injected markup. */
     private fail;
     /** Dispatches toolbar actions while preserving focus on the original buttons. */

@@ -1,4 +1,4 @@
-import{n as e}from"../../chunks/tool-loading.js";import{E as t,a as n,c as r,f as i,n as a,s as o,t as s}from"../../chunks/playground-build-utils.js";function c(e){return e.replace(/<script\b[\s\S]*?<\/script>/gi,``)}async function l(l,u={}){console.log(`browser test project.test`,l.test);let d=u.kind===`typescript`?[`.test.ts`,`.tests.ts`,`.spec.ts`,`.test.tsx`,`.tests.tsx`,`.spec.tsx`,`.test.js`,`.tests.js`,`.spec.js`]:[`.test.js`,`.tests.js`,`.spec.js`],f=l.test,p=typeof f==`string`&&f!==``?i(l,f):t(l,{entry:u.defaultTest,priorityPaths:u.kind===`typescript`?[`/main.test.ts`,`/main.test.tsx`,`/main.test.js`]:[`/main.test.js`],extensions:d,fallbackToFirstFile:!1,ignoreProjectEntry:!0});if(p===void 0)throw Error(typeof f==`string`&&f!==``?`Test file not found: ${f}.`:`No test file found.`);let m=URL.createObjectURL(new Blob([`
+import{n as e}from"../../chunks/tool-loading.js";import{createCommonRuntimeScript as t,createConsoleBridgeScript as n,createJavaScriptModuleBlobUrls as r,createStaticBlobUrls as i,createTypescriptModuleBlobUrls as a,findProjectFile as o,resolveEntryFile as s}from"./playground-build-utils.js";import{embeddedRuntime as c}from"../../utilities/embedded-runtime.js";import{createTestReporter as l,testResultsHead as u}from"./test-results.js";function d(e){return e.replace(/<script\b[\s\S]*?<\/script>/gi,``)}async function f(f,p={}){let m=p.kind===`typescript`?[`.test.ts`,`.tests.ts`,`.spec.ts`,`.test.tsx`,`.tests.tsx`,`.spec.tsx`,`.test.js`,`.tests.js`,`.spec.js`]:[`.test.js`,`.tests.js`,`.spec.js`],h=f.test,g=typeof h==`string`&&h!==``?o(f,h):s(f,{entry:p.defaultTest,priorityPaths:p.kind===`typescript`?[`/main.test.ts`,`/main.test.tsx`,`/main.test.js`]:[`/main.test.js`],extensions:m,fallbackToFirstFile:!1,ignoreProjectEntry:!0});if(g===void 0)throw Error(typeof h==`string`&&h!==``?`Test file not found: ${h}.`:`No test file found.`);let _=URL.createObjectURL(new Blob([`
 const api = window.__tp_test__;
 
 if (!api) {
@@ -8,93 +8,84 @@ if (!api) {
 export const describe = api.describe;
 export const it = api.it;
 export const expect = api.expect;
-`],{type:`text/javascript`})),h={imports:{...u.importmap?.imports??{},"@tp/test":m}},g=o(l.files),_=u.kind===`typescript`?await r(l.files,g,h):await n(l.files,g,h),v=_.get(p.path);if(v===void 0)throw Error(`Test module not built: ${p.path}`);let y=new Map([...g.entries(),..._.entries()]),b=i(l,`/index.html`);return{html:`
+export const assert = api.assert;
+export const before = api.before;
+export const after = api.after;
+export const beforeEach = api.beforeEach;
+export const afterEach = api.afterEach;
+`],{type:`text/javascript`})),v={imports:{...p.importmap?.imports??{},"@tp/test":_}},y=i(f.files),b=p.kind===`typescript`?await a(f.files,y,v):await r(f.files,y,v),x=b.get(g.path);if(x===void 0)throw Error(`Test module not built: ${g.path}`);let S=new Map([...y.entries(),...b.entries()]),C=o(f,`/index.html`),w=C?d(C.content):``;return{html:`
 <!doctype html>
 <html>
-<head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mocha@10/mocha.css">
-</head>
+<head>${u()}</head>
 <body>
-  ${b?c(b.content):``}
-  <div id="mocha"></div>
-  ${s()}
-  ${a()}
-
-  <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/mocha@10/mocha.js"><\/script>
-  <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/chai@4/chai.js"><\/script>
-
-<script>
-  ${e(`mocha`,`Mocha`,`mocha.version`)}
-  ${e(`chai`,`Chai`,`chai.version`)}
-  mocha.setup('bdd');
-
-  window.__tp_test__ = {
-    describe: window.describe,
-    it: window.it,
-    expect: window.chai.expect
-  };
-
-  function TpConsoleReporter(runner) {
-    let passCount = 0;
-    let failCount = 0;
-    const suiteTitles = [];
-
-    runner.on('suite', (suite) => {
-      if (suite.root) {
-        return;
-      }
-
-      suiteTitles.push(suite.title);
-      console.group(suite.title);
-    });
-
-    runner.on('suite end', (suite) => {
-      if (suite.root) {
-        return;
-      }
-
-      console.groupEnd();
-    });
-
-    runner.on('pass', (test) => {
-      passCount += 1;
-      console.info('%c✓ ' + test.title, 'color: green;');
-    });
-
-    runner.on('fail', (test, error) => {
-      failCount += 1;
-      console.error(
-        '%c✗ ' + test.title,
-        'color: red; font-weight: bold;',
-        error,
-      );
-    });
-
-    runner.once('end', () => {
-      const suiteLabel =
-        suiteTitles.length === 1 ? suiteTitles[0] : 'All tests';
-
-      if (failCount === 0) {
-        console.log(\`\${suiteLabel}: Tests passed: \${passCount}\`);
-      } else {
-        console.warn(
-          \`\${suiteLabel}: Tests finished: \${passCount} passed, \${failCount} failed\`,
-        );
-      }
-    });
-  }
-
-  mocha.reporter(TpConsoleReporter);
-<\/script>
-  <script type="importmap">
-${JSON.stringify(h,null,2)}
-  <\/script>
-
+  ${w}
+  ${t()}
+  ${n()}
+  <script type="importmap">${JSON.stringify(v).replaceAll(`<`,`\\u003c`)}<\/script>
   <script type="module">
-    import ${JSON.stringify(v)};
-    mocha.run();
+    const reporter = (${l.toString()})(document.body, 'Mocha / Chai');
+    const output = document.createElement('pre');
+    reporter.attachLog(output);
+    function display(value) {
+      if (typeof value === 'string') return value;
+      if (value instanceof Error) {
+        const title = String(value);
+        return value.stack?.includes(title) ? value.stack : title + (value.stack ? '\\n' + value.stack : '');
+      }
+      try { return JSON.stringify(value) ?? String(value); } catch { return String(value); }
+    }
+    for (const level of ['log', 'info', 'warn', 'error', 'debug']) {
+      const original = console[level].bind(console);
+      console[level] = (...values) => {
+        output.append(document.createTextNode(values.map(display).join(' ') + '\\n'));
+        original(...values);
+      };
+    }
+    async function loadScript(src) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.crossOrigin = 'anonymous';
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Unable to load test library: ' + src));
+        document.head.append(script);
+      });
+    }
+    try {
+      await loadScript(${JSON.stringify(c(`mocha`)??`https://cdn.jsdelivr.net/npm/mocha@10/mocha.js`)});
+      const chaiModule = ${JSON.stringify(c(`chai`)??``)};
+      if (!chaiModule) await loadScript('https://cdn.jsdelivr.net/npm/chai@4/chai.js');
+      const chai = chaiModule ? await import(chaiModule) : window.chai;
+      const { mocha } = window;
+      ${e(`mocha`,`Mocha`,`mocha.version`)}
+      ${e(`chai`,`Chai`,`chai.version`)}
+      mocha.setup('bdd');
+      window.__tp_test__ = {
+        describe: window.describe, it: window.it, expect: chai.expect, assert: chai.assert,
+        before: window.before, after: window.after, beforeEach: window.beforeEach, afterEach: window.afterEach
+      };
+      function TpReporter(runner) {
+        const add = (test, status, details = '') => reporter.add({
+          suite: test.parent?.fullTitle() || 'Tests', name: test.title, status, details
+        });
+        runner.on('pass', test => { add(test, 'passed'); console.info('✓ ' + test.fullTitle()); });
+        runner.on('pending', test => { add(test, 'skipped'); console.info('Skipped: ' + test.fullTitle()); });
+        runner.on('fail', (test, error) => {
+          const comparison = error.showDiff ? '\\nExpected: ' + display(error.expected) + '\\nActual: ' + display(error.actual) : '';
+          add(test, 'failed', display(error) + comparison);
+          console.error('✗ ' + test.fullTitle(), error);
+        });
+        runner.once('end', () => reporter.finish());
+      }
+      mocha.reporter(TpReporter);
+      await import(${JSON.stringify(x)});
+      mocha.run();
+    } catch (error) {
+      reporter.error(error);
+      console.error(error);
+    }
   <\/script>
 </body>
 </html>
-`,cleanup:()=>{URL.revokeObjectURL(m);for(let e of y.values())URL.revokeObjectURL(e)}}}export{l as buildBrowserTestDocument};
+`,cleanup:()=>{URL.revokeObjectURL(_);for(let e of S.values())URL.revokeObjectURL(e)}}}export{f as buildBrowserTestDocument};
 //# sourceMappingURL=browser-test-document.js.map

@@ -1,7 +1,8 @@
 /** @module components/checkers
  * @summary Interactive checkers positions and endgames with legal moves and random opponents.
  */
-import { TpBase } from "../base/base.js";
+import "../toolbar/toolbar.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type CheckersMove as Move, type Square } from "./checkers-model.js";
 import "../button/button.js";
 import "../icon-button/icon-button.js";
@@ -13,6 +14,9 @@ export type { CheckersMove, CheckersPiece, CheckersPlayMode, CheckersPosition, C
  *
  * @summary Displays international draughts positions and plays out endgames.
  * @tagname tp-checkers
+ * @cssprop [--tp-checkers-clock-size=0.85rem] Font size of the game chronometer.
+ * @cssprop [--tp-checkers-game-icon-size=2em] Size of the game icon in the header and rules drawer.
+ * @cssprop [--tp-checkers-piece-detail=#555 (white), #bbb (black)] Color of the inner ring on each piece and the crown on a king. The SVG falls back to #888 when the property is absent.
  * @attr {string} position = "W:W31-50:B1-20" - Draughts FEN: side to move and numbered white/black piece lists. Prefix kings with K; ranges are accepted.
  * @attr {string} fen = "W:W31-50:B1-20" - Alias of position, synchronized after moves. Takes precedence on initial connection.
  * @attr {"black" | "white"} orientation = "white" - Side displayed at the bottom of the 10 by 10 board.
@@ -34,7 +38,8 @@ export type { CheckersMove, CheckersPiece, CheckersPlayMode, CheckersPosition, C
  * @example
  * <tp-checkers position="W:W32,34,K46:B17,19,K5" draggable-pieces=""></tp-checkers>
  */
-export declare class TpCheckers extends TpBase {
+export declare class TpCheckers extends TpRenderable {
+    protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
     private game;
     private future;
@@ -116,20 +121,31 @@ export declare class TpCheckers extends TpBase {
     private result;
     private updateStatus;
     private build;
-    private render;
+    protected render(): void;
     private renderHistory;
     private describeMove;
+    /** Dismisses a pending capture choice and returns focus to the board. */
+    cancelCapturePath(): void;
     private renderPaths;
     private mark;
     private squareAt;
     private focusCell;
-    private activate;
+    /** Selects a playable square or completes the selected move during a human turn. */
+    activateSquare(square: Square): void;
     private humanMove;
     private key;
+    /** Cancels the current move and clears its visual selection. */
+    cancelSelection(): void;
+    /** Moves focus between playable squares in the displayed row or column direction. */
+    moveFocus(vertical: number, horizontal: number, square?: string): void;
     private down;
     private pointerMove;
     private up;
     private cancelDrag;
+    /** Opens or closes the game assistance menu. */
+    toggleHelp(): void;
+    /** Opens the rules of this game in its drawer. */
+    showRules(): void;
 }
 declare global {
     interface HTMLElementTagNameMap {
