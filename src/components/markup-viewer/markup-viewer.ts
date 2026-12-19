@@ -119,12 +119,6 @@ function measureIframeContentHeight(iframe: HTMLIFrameElement): number {
 			style?.position === "fixed"
 		)
 			continue;
-		if (
-			element.matches("pre > code:not([tabindex])") &&
-			(element.scrollWidth > element.clientWidth ||
-				element.scrollHeight > element.clientHeight)
-		)
-			element.setAttribute("tabindex", "0");
 		const rect = element.getBoundingClientRect();
 		const marginBottom = Number.parseFloat(style?.marginBottom ?? "") || 0;
 		const visibleTop = Math.max(rect.top, clipTop);
@@ -858,13 +852,24 @@ export abstract class TpMarkupViewer<
 		documentNode.documentElement.setAttribute("data-tp-auto-height", "");
 		const revision = this.iframeObservationRevision;
 		const waitingTags = new Set<string>();
-		const synchronizeCustomElements = (root: ParentNode): void => {
+		const synchronizePreviewElements = (root: ParentNode): void => {
 			const registry = documentNode.defaultView?.customElements;
 			if (registry === undefined) return;
-			const elements = Array.from(root.querySelectorAll(":not(:defined)"));
+			const elements = Array.from(
+				root.querySelectorAll(":not(:defined), pre, pre > code"),
+			);
 			if (root instanceof ElementConstructor) elements.push(root);
 			for (const element of elements) {
 				const tagName = element.localName;
+				// Fonts and notebook sizing can move overflow between pre and code.
+				// Give each block one keyboard stop before its final layout is known.
+				if (
+					(tagName === "pre" || tagName === "code") &&
+					element.matches("pre:not(:has(> code)), pre > code") &&
+					!element.hasAttribute("tabindex") &&
+					!element.parentElement?.matches("pre[tabindex]")
+				)
+					element.setAttribute("tabindex", "0");
 				if (
 					!tagName.includes("-") ||
 					registry.get(tagName) ||
@@ -879,12 +884,12 @@ export abstract class TpMarkupViewer<
 			}
 		};
 
-		synchronizeCustomElements(documentNode);
+		synchronizePreviewElements(documentNode);
 		this.iframeMutationObserver = new MutationObserver((mutations) => {
 			for (const mutation of mutations) {
 				for (const node of Array.from(mutation.addedNodes)) {
 					if (node instanceof ElementConstructor) {
-						synchronizeCustomElements(node);
+						synchronizePreviewElements(node);
 						if (node.matches("tp-post-it"))
 							this.iframeResizeObserver?.observe(node);
 						for (const note of node.querySelectorAll("tp-post-it"))

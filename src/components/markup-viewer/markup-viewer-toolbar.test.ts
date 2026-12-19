@@ -350,6 +350,29 @@ describe("markup viewer editor toolbar control", () => {
 		viewer.disconnectViewer();
 	});
 
+	it("makes preview code reachable before layout and after notebook updates", async () => {
+		const viewer = document.createElement(
+			"test-markup-viewer",
+		) as TestMarkupViewer;
+		const iframe = document.createElement("iframe");
+		document.body.append(iframe);
+		const doc = iframe.contentDocument;
+		if (!doc) throw new Error("Missing iframe document");
+		doc.body.innerHTML =
+			'<pre>plain</pre><pre><code>block</code></pre><code>inline</code><pre><code tabindex="-1">custom</code></pre>';
+		const api = viewer as unknown as {
+			observeIframeDocument(iframe: HTMLIFrameElement): void;
+		};
+		api.observeIframeDocument(iframe);
+		expect(doc.querySelectorAll('[tabindex="0"]')).toHaveLength(2);
+		expect(doc.querySelector("pre > code")?.getAttribute("tabindex")).toBe("0");
+		expect(doc.querySelector("code:last-child[tabindex='-1']")).toBeTruthy();
+		doc.body.insertAdjacentHTML("beforeend", "<pre><code>new</code></pre>");
+		await Promise.resolve();
+		expect(doc.querySelectorAll('[tabindex="0"]')).toHaveLength(3);
+		viewer.disconnectViewer();
+	});
+
 	it("coalesces newly defined iframe components and ignores stale upgrades", async () => {
 		const callbacks: FrameRequestCallback[] = [];
 		vi.stubGlobal(
