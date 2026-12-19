@@ -9,15 +9,19 @@ The custom `<tp-scheme-notebook>` element combines written explanations and exec
 <!-- tp-docgen:introduction:start -->
 ``` raw html
 <tp-scheme-notebook>
-  <script type="tp/markdown"># Scheme functions
+  <script type="tp/markdown">
+    # Scheme functions
 
-Run all cells in order. The second cell uses the function defined by the first.</script>
+    Run all cells in order. The second cell uses the function defined by the first.
+  </script>
   <script type="tp/scheme" filename="functions.scm" query="(square 3)">
     (define (square x) (* x x))
   </script>
-  <script type="tp/markdown">## Use the function
+  <script type="tp/markdown">
+    ## Use the function
 
-This cell uses the definition from the preceding cell.</script>
+    This cell uses the definition from the preceding cell.
+  </script>
   <script type="tp/scheme" filename="example.scm" query="(square 7)">
   </script>
 </tp-scheme-notebook>

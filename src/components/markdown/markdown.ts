@@ -101,6 +101,12 @@ async function prepareMarkdownContent(
 		labelMathSvg(template.content);
 	}
 	await prepareDocumentLayout(template.content);
+	// A preview can paint before its iframe load handler installs observers.
+	for (const code of template.content.querySelectorAll(
+		"pre:not([tabindex]) > code:not([tabindex])",
+	)) {
+		code.setAttribute("tabindex", "0");
+	}
 	return template.content;
 }
 

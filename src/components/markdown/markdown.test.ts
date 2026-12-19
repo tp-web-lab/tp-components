@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { dedent } from "../../utilities/code.js";
 import {
 	applyIncludePrefix,
 	renderInclude,
@@ -7,6 +8,7 @@ import {
 } from "../../utilities/markdown-includes.js";
 import {
 	parseMarkdownToTokens,
+	renderMarkdownFragment,
 	renderMarkdownInto,
 	renderMarkdownRuntimeIn,
 	renderMarkdownToHtml,
@@ -19,6 +21,45 @@ afterEach(() => {
 });
 
 describe("<tp-markdown>", () => {
+	it("makes code keyboard accessible before insertion and preserves explicit focus settings", async () => {
+		const fragment = await renderMarkdownFragment(
+			"    long line\n\nInline `code`\n\n<pre><code tabindex='-1'>custom</code></pre>",
+		);
+		expect(fragment.querySelector("pre > code")?.getAttribute("tabindex")).toBe(
+			"0",
+		);
+		expect(fragment.querySelector("p code")?.hasAttribute("tabindex")).toBe(
+			false,
+		);
+		expect(fragment.querySelector('code[tabindex="-1"]')?.textContent).toBe(
+			"custom",
+		);
+	});
+
+	it.each(["javascript", "ocaml", "python", "scheme", "sql", "typescript"])(
+		"renders %s notebook instructions as paragraphs in the HTML example",
+		async (language) => {
+			const template = document.createElement("template");
+			template.innerHTML = readFileSync(
+				`public/docs/components/${language}-notebook/examples/examples.html`,
+				"utf8",
+			);
+			const cells = template.content
+				.querySelector("template")
+				?.content.querySelectorAll(
+					'[label="Basic usage"] script[type="tp/markdown"]',
+				);
+			expect(cells?.length).toBeGreaterThan(0);
+			for (const cell of cells ?? []) {
+				const fragment = await renderMarkdownFragment(
+					dedent(cell.textContent ?? ""),
+				);
+				expect(fragment.querySelector("p")).toBeTruthy();
+				expect(fragment.querySelector("pre")).toBeNull();
+			}
+		},
+	);
+
 	it("resolves inline source against the document base in preview frames", async () => {
 		const element = document.createElement("tp-markdown") as TpMarkdown;
 		const previewDocument = document.implementation.createHTMLDocument();

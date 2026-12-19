@@ -9,9 +9,11 @@ The custom `<tp-sql-notebook>` element combines written explanations and executa
 <!-- tp-docgen:introduction:start -->
 ``` raw html
 <tp-sql-notebook>
-    <script type="tp/markdown"># Interactive SQL
+    <script type="tp/markdown">
+      # Interactive SQL
 
-Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.</script>
+      Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.
+    </script>
     <script type="tp/sql" filename="tables.sql">CREATE TABLE language (name TEXT);
 INSERT INTO language VALUES ('SQL');</script>
     <script type="tp/sql" filename="query.sql">SELECT * FROM language;</script>

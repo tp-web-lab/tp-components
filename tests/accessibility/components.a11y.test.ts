@@ -38,6 +38,27 @@ for (const component of components.filter(
 			join(examplesRoot, component, "examples/examples.html"),
 			"utf8",
 		);
+		const resizeErrors: string[] = [];
+		if (component.endsWith("notebook")) {
+			// ResizeObserver reports ErrorEvents without a thrown exception.
+			await page.exposeFunction(
+				"recordNotebookResizeError",
+				(message: string) => {
+					resizeErrors.push(message);
+				},
+			);
+			await page.addInitScript(() => {
+				window.addEventListener("error", (event) => {
+					if (!event.message.includes("ResizeObserver loop")) return;
+					const host = window as Window & {
+						recordNotebookResizeError(message: string): Promise<void>;
+					};
+					void host.recordNotebookResizeError(
+						`${location.href} ${event.message}`,
+					);
+				});
+			});
+		}
 		await page.goto("/accessibility-test.html");
 		await page.locator("#fixture").evaluate((fixture, html) => {
 			const template = document.createElement("template");
@@ -143,5 +164,6 @@ for (const component of components.filter(
 			payload.violations,
 			JSON.stringify(payload.violations, null, 2),
 		).toEqual([]);
+		expect(resizeErrors).toEqual([]);
 	});
 }

@@ -9,9 +9,11 @@ The custom `<tp-javascript-notebook>` element combines written explanations and 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
 <tp-javascript-notebook>
-    <script type="tp/markdown"># Interactive JavaScript
+    <script type="tp/markdown">
+      # Interactive JavaScript
 
-Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>
+      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.
+    </script>
     <script type="tp/javascript" query="message">const message = 'Hello from JavaScript';</script>
   </tp-javascript-notebook>
 ```

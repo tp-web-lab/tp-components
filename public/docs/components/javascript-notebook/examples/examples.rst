@@ -37,7 +37,7 @@
 
             const element2 = document.createElement("script");
             element2.setAttribute("type", "tp/markdown");
-            element2.textContent = "# Interactive JavaScript\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.";
+            element2.textContent = "\n      # Interactive JavaScript\n\n      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.\n    ";
             element1.append(element2);
             element1.append(document.createTextNode("\n    "));
 

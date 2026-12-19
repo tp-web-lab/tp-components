@@ -456,6 +456,11 @@ describe("markup viewer editor toolbar control", () => {
 		};
 		api.initializeOutputIframe(container);
 		iframe.dispatchEvent(new Event("load"));
+		expect(iframe.style.height).toBe("");
+		const pending = vi.mocked(requestAnimationFrame).mock.calls.length;
+		api.scheduleIframeHeightSync(iframe);
+		expect(vi.mocked(requestAnimationFrame).mock.calls).toHaveLength(pending);
+		vi.mocked(requestAnimationFrame).mock.calls.at(-1)?.[0](0);
 		expect(iframe.style.height).toBe("88px");
 		iframe.setAttribute("popover", "manual");
 		iframe.dispatchEvent(new Event("load"));
@@ -680,7 +685,7 @@ describe("markup viewer editor toolbar control", () => {
 		}
 		let frameCallback: FrameRequestCallback | undefined;
 		vi.stubGlobal("MutationObserver", MutationObserverMock);
-		vi.stubGlobal("ResizeObserver", ResizeObserverMock);
+
 		vi.stubGlobal(
 			"requestAnimationFrame",
 			vi.fn((callback: FrameRequestCallback) => {
@@ -712,6 +717,10 @@ describe("markup viewer editor toolbar control", () => {
 		hidden.hidden = false;
 		mutationCallbacks.at(-1)?.([], {} as MutationObserver);
 		expect(iframe.srcdoc).toContain("tp-sample");
+		if (!iframe.contentWindow) throw new Error("Missing frame");
+		Object.defineProperty(iframe.contentWindow, "ResizeObserver", {
+			value: ResizeObserverMock,
+		});
 		iframe.dispatchEvent(new Event("load"));
 
 		const added =
@@ -725,6 +734,7 @@ describe("markup viewer editor toolbar control", () => {
 			],
 			{} as MutationObserver,
 		);
+		expect(resizeCallbacks).toHaveLength(1);
 		resizeCallbacks.at(-1)?.([], {} as ResizeObserver);
 		resizeCallbacks.at(-1)?.([], {} as ResizeObserver);
 		iframe.setAttribute("popover", "manual");

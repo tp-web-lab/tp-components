@@ -6,7 +6,7 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-typescript-notebook>\n    <script type=\"tp/markdown\"># Interactive TypeScript\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>\n    <script type=\"tp/typescript\" query=\"language\">const language: string = 'TypeScript';\n</script>\n  </tp-typescript-notebook>"
+      "code": "<tp-typescript-notebook>\n    <script type=\"tp/markdown\">\n      # Interactive TypeScript\n\n      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.\n    </script>\n    <script type=\"tp/typescript\" query=\"language\">const language: string = 'TypeScript';\n</script>\n  </tp-typescript-notebook>"
     }
   ],
   "attributes": [],

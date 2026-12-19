@@ -786,8 +786,10 @@ export abstract class TpMarkupViewer<
 					});
 				}
 			}
-			syncIframeHeight(iframe);
 			this.observeIframeDocument(iframe);
+			// A srcdoc preview can finish loading while its parent is laying out
+			// other cells. Batch its initial height with the first resize.
+			if (deferredDocument === "") syncIframeHeight(iframe);
 			this.scheduleIframeHeightSync(iframe);
 			this.iframeOverlayBridge?.disconnect();
 			this.iframeOverlayBridge = new IframeOverlayBridge(iframe);
@@ -906,9 +908,13 @@ export abstract class TpMarkupViewer<
 			subtree: true,
 		});
 
-		if (typeof ResizeObserver !== "undefined") {
-			this.iframeResizeObserver = new ResizeObserver(() => {
-				this.scheduleIframeHeightSync(iframe);
+		// Deliver notifications in the preview's layout cycle. Only the parent
+		// animation frame may write the iframe height.
+		const PreviewResizeObserver = documentNode.defaultView?.ResizeObserver;
+		if (PreviewResizeObserver) {
+			this.iframeResizeObserver = new PreviewResizeObserver(() => {
+				if (revision === this.iframeObservationRevision)
+					this.scheduleIframeHeightSync(iframe);
 			});
 			this.iframeResizeObserver.observe(documentNode.body);
 			for (const note of documentNode.querySelectorAll("tp-post-it"))
@@ -918,9 +924,11 @@ export abstract class TpMarkupViewer<
 
 	private scheduleIframeHeightSync(iframe: HTMLIFrameElement): void {
 		if (this.iframeSyncFrame !== null) return;
+		const observedDocument = iframe.contentDocument;
 		this.iframeSyncFrame = requestAnimationFrame(() => {
 			this.iframeSyncFrame = null;
-			if (iframe.isConnected) syncIframeHeight(iframe);
+			if (iframe.isConnected && iframe.contentDocument === observedDocument)
+				syncIframeHeight(iframe);
 		});
 	}
 
