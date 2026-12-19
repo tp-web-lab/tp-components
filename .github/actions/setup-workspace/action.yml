@@ -22,35 +22,35 @@ runs:
     - uses: actions/checkout@v6
       with:
         repository: tp-web-lab/tp-utilities
-        ref: 4761ecc9d07fd96646da9aaec3738660a9031383
+        ref: a747ce69c704f626459ff407d689b77749744dfa
         path: tp-utilities
         ssh-key: ${{ inputs.utilities-key }}
         persist-credentials: false
     - uses: actions/checkout@v6
       with:
         repository: tp-web-lab/tp-markdown
-        ref: 77de7490fa269375dd7da6d064f6490783242930
+        ref: c9abd6c5bc5141c8b3c1095b4a49ed48c7afea84
         path: tp-markdown
         ssh-key: ${{ inputs.markdown-key }}
         persist-credentials: false
     - uses: actions/checkout@v6
       with:
         repository: tp-web-lab/tp-asciidoc
-        ref: c62ba738e2fd3ff29253d397adc48c51a96f27c4
+        ref: c5a9cc6d0c7f3230f97d38e54faa1260ff857058
         path: tp-asciidoc
         ssh-key: ${{ inputs.asciidoc-key }}
         persist-credentials: false
     - uses: actions/checkout@v6
       with:
         repository: tp-web-lab/tp-restructuredtext
-        ref: b294a647ba1b1f7bc9e65ae3f1ea62911ca8eafc
+        ref: 7a50baaf577c84947c34ca720c274c72365e7522
         path: tp-restructuredtext
         ssh-key: ${{ inputs.restructuredtext-key }}
         persist-credentials: false
     - uses: actions/checkout@v6
       with:
         repository: tp-web-lab/tp-latex
-        ref: d6e8f598d4ca78153f5946765ef98ac20c96623e
+        ref: c10b8f3b8bf2c48c38f9ad6317fbc3b857d9bf05
         path: tp-latex
         ssh-key: ${{ inputs.latex-key }}
         persist-credentials: false
