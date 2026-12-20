@@ -107,7 +107,13 @@
       "summary": "Theorems, definitions, examples, remarks and proofs."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-global-listof></tp-global-listof>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/html-multi-pages/html-multi-pages.js\";\n  import \"/components/global-listof/global-listof.js\";\n\n  const guide = document.createElement(\"tp-html-multi-pages\");\n  guide.setAttribute(\"repository\", \"/docs/components/global-listof/examples/guide\");\n  document.body.append(guide);\n\n  const component = document.createElement(\"tp-global-listof\");\n  component.setAttribute(\"selector\", \"figure\");\n  guide.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Global list of elements",

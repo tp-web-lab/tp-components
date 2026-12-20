@@ -52,6 +52,10 @@
  * @tp-dependency tp-timer
  * @summary Countdown timer with stop control and optional ring.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { componentScriptSelector } from "../../utilities/component-script.js";

@@ -21,6 +21,10 @@
  * @tp-dependency tp-scheme-playground
  * @summary Edits and runs a Scheme project with LIPS.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { TpInterpreterQuestion } from "../interpreter-question/interpreter-question.js";

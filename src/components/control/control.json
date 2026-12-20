@@ -11,6 +11,15 @@
   ],
   "attributes": [
     {
+      "name": "anchor",
+      "description": "CSS selector of the target for direction, color, theme and fullscreen.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "langs",
       "description": "Comma-separated languages forwarded to the language controller.",
       "reflected": true,

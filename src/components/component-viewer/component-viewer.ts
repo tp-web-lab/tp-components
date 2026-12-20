@@ -54,6 +54,7 @@ const escapeHtml = (value: string) =>
  * @cssprop [--tp-component-viewer-help-icon-size=2em] Size of an action icon in the help table.
  * @cssprop [--tp-component-viewer-icon-size=1.25em] Size of the component and source-format icons.
  * @summary Documents a component and lets readers try its attributes on a live example.
+ * @attr {boolean} readonly = false - Prevents changes to the demo configuration while keeping the preview interactive.
  * @attr {string} tag = "" - Component tag; inferred from supplied HTML when omitted.
  * @attr {string} src = "" - HTML example file, resolved relative to the author document.
  * @attr {boolean} editor = false - Shows only the Demo controls and preview for authoring.
@@ -70,8 +71,22 @@ export class TpComponentViewer extends TpRenderable {
 	private inlineSource: string | null = null;
 	private activePanel: "Doc" | "Demo" | "API" = "Doc";
 	public static override get observedAttributes(): string[] {
-		return [...TpRenderable.observedAttributes, "tag", "src", "api-src"];
+		return [
+			...TpRenderable.observedAttributes,
+			"tag",
+			"src",
+			"api-src",
+			"readonly",
+		];
 	}
+	/** Show the demo without its editing controls. */
+	public get readonly(): boolean {
+		return this.hasAttribute("readonly");
+	}
+	public set readonly(value: boolean) {
+		this.toggleAttribute("readonly", value);
+	}
+
 	public get tag(): string {
 		return this.getAttribute("tag") ?? "";
 	}
@@ -100,6 +115,12 @@ export class TpComponentViewer extends TpRenderable {
 		this.render();
 	}
 	protected override attributeChangedCallback(name: string): void {
+		if (name === "readonly") {
+			this.editor
+				?.querySelector("tp-html-viewer")
+				?.toggleAttribute("readonly", this.readonly);
+			return;
+		}
 		if (this.isConnected && ["tag", "src", "api-src"].includes(name))
 			this.render();
 	}

@@ -31,6 +31,7 @@
 // tp-docgen:dependencies:end
 
 import { numberDocumentHtml } from "@tp/tp-utilities";
+import { escapeHtml } from "@tp/tp-utilities/html";
 import { dedent } from "../../utilities/code.js";
 import { componentScriptLanguage } from "../../utilities/component-script.js";
 import {
@@ -84,15 +85,6 @@ const SCRIPT_TYPE_BY_LANGUAGE: Record<TpMarkupSinglePageLanguage, string> = {
 	restructuredtext: "tp/restructuredtext",
 	latex: "tp/latex",
 };
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 function getLanguageFromPath(path: string): TpMarkupSinglePageLanguage | null {
 	const pathname = path.split(/[?#]/, 1)[0]?.toLowerCase() ?? "";

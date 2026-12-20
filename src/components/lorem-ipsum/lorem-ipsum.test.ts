@@ -75,7 +75,7 @@ it("uses the extension defaults and updates every attribute and property", async
 	await vi.waitFor(() => expect(element.querySelector("p")).toBeNull());
 	expect(document.querySelectorAll("#tp-lorem-ipsum-styles")).toHaveLength(1);
 });
-it("supports reversed ranges, zero counts and the copied numeric helpers", () => {
+it("supports reversed ranges, zero counts and the shared numeric helpers", () => {
 	const options = {
 		...DEFAULT_OPTIONS,
 		seed: 1,

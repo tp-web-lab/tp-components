@@ -38,6 +38,15 @@
       "default": "\"default\""
     },
     {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "Comma-separated URLs of LaTeX example files.",
       "reflected": false,
@@ -181,6 +190,11 @@
       "name": "tp-latex",
       "url": "https://www.npmjs.com/package/@tp/tp-latex",
       "summary": "LaTeX.js conversion and patched TikZJax assets."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
     },
     {
       "name": "highlight.js",

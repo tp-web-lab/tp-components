@@ -1,6 +1,6 @@
 /**
  * @module components/latex
- * @summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
+ * @summary Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures.
  */
 
 import { pageNumbering } from "../../utilities/book-numbering.js";
@@ -24,12 +24,24 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
  * @summary CodeMirror-based code editor component.
  */
 /**
+ * @tp-dependency tp-control
+ * @summary Selects which interface controllers appear in a compact toolbar.
+ */
+/**
+ * @tp-dependency tp-icon-button
+ * @summary Accessible icon button component.
+ */
+/**
  * @tp-dependency tp-listof
  * @summary Builds a list of reference entries or links to labelled document elements.
  */
 /**
  * @tp-dependency tp-math
  * @summary Displays mathematical expressions as inline formulas or separate equations.
+ */
+/**
+ * @tp-dependency tp-numberfield
+ * @summary Numeric field with an optional native range slider.
  */
 /**
  * @tp-dependency tp-ref
@@ -70,6 +82,9 @@ import {
 } from "../../utilities/source-url.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../math/math.js";
+import "../icon-button/icon-button.js";
+import "../control/control.js";
+import "../numberfield/numberfield.js";
 import "../theorem/theorem.js";
 import "../ref/ref.js";
 import "../biblio/biblio.js";
@@ -79,13 +94,16 @@ import "../tikz/tikz.js";
 import style from "./latex.css?inline";
 
 /**
- * The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas and TikZ drawings.
+ * The custom `<tp-latex>` element renders LaTeX documents, Beamer presentations, mathematical formulas and TikZ drawings.
  *
- * @summary Renders LaTeX documents, mathematical formulas and TikZ drawings.
+ * @summary Renders LaTeX documents, Beamer presentations, mathematical formulas and TikZ drawings.
  * @tagname tp-latex
  * @accessibility Exposes the busy state while processing the LaTeX source.
  * @accessibilityresponsibility Use structured headings and provide text alternatives for figures and diagrams.
  * @cssprop [--tp-latex-listing-tab-size=2] Width of a tab character in a LaTeX code listing, measured in spaces.
+ * @cssprop [--tp-beamer-font-size=24px] Base font size of Beamer slides, excluding the editor and navigation.
+ * @cssprop --tp-beamer-fullscreen-font-size Overrides the responsive size of slide text in fullscreen.
+ * @attr {boolean} centered = false - Vertically centers Beamer content between the title and navigation.
  * @attr {string} src = "" - URL of a LaTeX document; takes precedence over value and inline source.
  * @attr {string} value = "" - LaTeX source; takes precedence over inline source when present.
  *  @event tp-latex-rendered Emitted after document conversion. Nested formulas and figures may still be rendering.
@@ -110,6 +128,13 @@ export class TpLatex extends TpRenderable {
 	private snapshot: string | undefined;
 	private revision = 0;
 	private request?: AbortController;
+	/** Center slide content vertically without resetting the current step. */
+	public get centered(): boolean {
+		return this.hasAttribute("centered");
+	}
+	public set centered(value: boolean) {
+		this.toggleAttribute("centered", value);
+	}
 	public get src(): string {
 		return this.getAttribute("src") ?? "";
 	}
@@ -142,12 +167,20 @@ export class TpLatex extends TpRenderable {
 		this.revision++;
 		this.request?.abort();
 	}
+	/** Convert the loaded document after resolving external resources. */
+	protected convertDocument(
+		source: string,
+		options: Parameters<typeof renderLatexToFragment>[1],
+	): DocumentFragment {
+		return renderLatexToFragment(source, options);
+	}
 	protected override async render(): Promise<void> {
 		const revision = ++this.revision;
+		const eventPrefix = this.localName;
 		this.request?.abort();
 		this.request = new AbortController();
 		this.setAttribute("aria-busy", "true");
-		this.removeAttribute("data-tp-latex-rendered");
+		this.removeAttribute(`data-${eventPrefix}-rendered`);
 		try {
 			let source = this.value;
 			if (this.src.trim()) {
@@ -193,7 +226,7 @@ export class TpLatex extends TpRenderable {
 					)
 				: undefined;
 			if (revision !== this.revision || !this.isConnected) return;
-			const fragment = renderLatexToFragment(source, {
+			const fragment = this.convertDocument(source, {
 				bibliographyFiles,
 				listingFiles,
 				bibliography: "components",
@@ -209,10 +242,10 @@ export class TpLatex extends TpRenderable {
 				await highlightLatexListings(holder);
 			if (revision !== this.revision || !this.isConnected) return;
 			this.output.replaceChildren(...holder.childNodes);
-			this.setAttribute("data-tp-latex-rendered", "");
+			this.setAttribute(`data-${eventPrefix}-rendered`, "");
 			this.removeAttribute("aria-busy");
 			this.dispatchEvent(
-				new CustomEvent("tp-latex-rendered", {
+				new CustomEvent(`${eventPrefix}-rendered`, {
 					bubbles: true,
 					detail: { html },
 				}),
@@ -226,7 +259,7 @@ export class TpLatex extends TpRenderable {
 			alert.textContent = message;
 			this.output.replaceChildren(alert);
 			this.dispatchEvent(
-				new CustomEvent("tp-latex-error", {
+				new CustomEvent(`${eventPrefix}-error`, {
 					bubbles: true,
 					detail: { message },
 				}),

@@ -32,6 +32,10 @@
  * @tp-dependency tp-typewriting
  * @summary Progressively reveals text one letter or one word at a time.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import "../button/button.js";

@@ -137,6 +137,11 @@ describe("<tp-markup-multi-slides>", () => {
 				[first, source.replace("Title", "First")],
 				[second, source.replace("Title", "Later")],
 			]);
+			if (extension === "html")
+				files.set(
+					first,
+					`${files.get(first)}<p data-slide-step="4">Details</p>`,
+				);
 			vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
 				const body = files.get(String(input).split("/").pop() ?? "");
 				return new Response(body, { status: body === undefined ? 404 : 200 });
@@ -174,6 +179,16 @@ describe("<tp-markup-multi-slides>", () => {
 				);
 			expect(deck.rewindProgress()).toBe(true);
 			await vi.waitFor(() => expect(heading()).toBe("5 First"));
+			if (extension === "html") {
+				const detail = deck.querySelector("main [data-slide-step]");
+				expect(detail?.textContent).toBe("Details");
+				expect(detail?.hasAttribute("aria-hidden")).toBe(false);
+				expect(deck.rewindProgress()).toBe(true);
+				expect(detail?.getAttribute("aria-hidden")).toBe("true");
+				expect(deck.rewindProgress()).toBe(false);
+				expect(deck.advanceProgress()).toBe(true);
+				expect(detail?.hasAttribute("aria-hidden")).toBe(false);
+			}
 			expect(deck.advanceProgress()).toBe(true);
 			await vi.waitFor(() => expect(heading()).toBe("6 Later"));
 			if (extension === "html")
@@ -244,13 +259,29 @@ describe("<tp-markup-multi-slides>", () => {
 		expect(
 			presentation.querySelector(".tp-markup-multi-slides-counter")
 				?.textContent,
-		).toBe("1 / 2");
+		).toBe("1/2");
 		expect(
 			presentation.querySelectorAll(
-				".tp-markup-multi-slides-controls tp-icon-button",
+				".tp-markup-multi-slides-controls > tp-icon-button",
 			),
 		).toHaveLength(2);
 
+		const controller = presentation.querySelector<
+			HTMLElementTagNameMap["tp-control"]
+		>('[data-slide-direction="next"] + tp-control');
+		if (!controller) throw new Error("Missing slide controllers");
+		expect(controller.value).toBe("");
+		expect(controller.querySelector("tp-fullscreen")).toBeNull();
+		expect(document.querySelector(controller.anchor)).toBe(presentation);
+		await vi.waitFor(() =>
+			expect(
+				controller.querySelector("tp-dropdown")?.getAttribute("placement"),
+			).toBe("top"),
+		);
+		controller.value = "theme";
+		expect(controller.querySelector("tp-theme")?.getAttribute("anchor")).toBe(
+			controller.anchor,
+		);
 		const slider = presentation.querySelector<TpNumberfield>(
 			".tp-markup-multi-slides-navigation tp-numberfield",
 		);
@@ -272,20 +303,26 @@ describe("<tp-markup-multi-slides>", () => {
 			expect(
 				presentation.querySelector(".tp-markup-multi-slides-counter")
 					?.textContent,
-			).toBe("2 / 2"),
+			).toBe("2/2"),
 		);
 		expect(
 			presentation.querySelector(
 				".tp-markup-multi-slides-navigation tp-numberfield",
 			),
 		).toBe(slider);
+		expect(
+			presentation.querySelector(
+				".tp-markup-multi-slides-controls > tp-control",
+			),
+		).toBe(controller);
+		expect(controller.value).toBe("theme");
 		native.value = "1";
 		native.dispatchEvent(new Event("input", { bubbles: true }));
 		await vi.waitFor(() =>
 			expect(
 				presentation.querySelector(".tp-markup-multi-slides-counter")
 					?.textContent,
-			).toBe("1 / 2"),
+			).toBe("1/2"),
 		);
 
 		document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
@@ -293,7 +330,7 @@ describe("<tp-markup-multi-slides>", () => {
 			let attempt = 0;
 			attempt < 50 &&
 			presentation.querySelector(".tp-markup-multi-slides-counter")
-				?.textContent !== "2 / 2";
+				?.textContent !== "2/2";
 			attempt += 1
 		) {
 			await new Promise((resolve) => setTimeout(resolve, 10));
@@ -301,14 +338,14 @@ describe("<tp-markup-multi-slides>", () => {
 		expect(
 			presentation.querySelector(".tp-markup-multi-slides-counter")
 				?.textContent,
-		).toBe("2 / 2");
+		).toBe("2/2");
 
 		document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }));
 		for (
 			let attempt = 0;
 			attempt < 50 &&
 			presentation.querySelector(".tp-markup-multi-slides-counter")
-				?.textContent !== "1 / 2";
+				?.textContent !== "1/2";
 			attempt += 1
 		) {
 			await new Promise((resolve) => setTimeout(resolve, 10));
@@ -316,7 +353,7 @@ describe("<tp-markup-multi-slides>", () => {
 		expect(
 			presentation.querySelector(".tp-markup-multi-slides-counter")
 				?.textContent,
-		).toBe("1 / 2");
+		).toBe("1/2");
 
 		const content = presentation.querySelector<HTMLElement>(
 			".tp-markup-multi-pages-content",
@@ -331,6 +368,10 @@ describe("<tp-markup-multi-slides>", () => {
 		expect(secondStep.hasAttribute("data-slide-fragment-hidden")).toBe(true);
 		expect(firstStep.getAttribute("aria-hidden")).toBe("true");
 
+		const position = () =>
+			presentation.querySelector(".tp-markup-multi-slides-counter")
+				?.textContent;
+		expect(position()).toBe("1.1/2");
 		const modes = document.createElement("tp-menu");
 		modes.setAttribute("orientation", "horizontal");
 		modes.innerHTML = "<ul><li>Manual</li><li>Narration</li></ul>";
@@ -353,9 +394,11 @@ describe("<tp-markup-multi-slides>", () => {
 		expect(secondStep.hasAttribute("data-slide-fragment-hidden")).toBe(true);
 
 		document.dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+		expect(position()).toBe("1.3/2");
 		expect(secondStep.hasAttribute("data-slide-fragment-hidden")).toBe(false);
 
 		document.dispatchEvent(new KeyboardEvent("keydown", { key: "Backspace" }));
+		expect(position()).toBe("1.2/2");
 		expect(secondStep.hasAttribute("data-slide-fragment-hidden")).toBe(true);
 
 		content?.dispatchEvent(
@@ -374,7 +417,7 @@ describe("<tp-markup-multi-slides>", () => {
 			let attempt = 0;
 			attempt < 50 &&
 			presentation.querySelector(".tp-markup-multi-slides-counter")
-				?.textContent !== "2 / 2";
+				?.textContent !== "2/2";
 			attempt += 1
 		) {
 			await new Promise((resolve) => setTimeout(resolve, 10));
@@ -382,7 +425,7 @@ describe("<tp-markup-multi-slides>", () => {
 		expect(
 			presentation.querySelector(".tp-markup-multi-slides-counter")
 				?.textContent,
-		).toBe("2 / 2");
+		).toBe("2/2");
 	});
 
 	it("renders an empty multi-pages Markdown directive", async () => {

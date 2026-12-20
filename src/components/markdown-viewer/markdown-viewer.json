@@ -29,6 +29,15 @@
       "default": "\"default\""
     },
     {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "Comma-separated URLs of external Markdown example files.",
       "reflected": false,
@@ -175,7 +184,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-markdown-viewer></tp-markdown-viewer>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-markdown-viewer>\n    <script type=\"tp/markdown\">\n      # Live Markdown\n\n      Edit this source and select **Run**.\n\n      - First item\n      - Second item\n    </script>\n  </tp-markdown-viewer>\n  ```\n  The internal script may use `type=\"tp/markdown\"` (recommended) or\n  `type=\"tp/markdown-viewer\"`.\n\n  Consecutive fenced `example` blocks become independently selectable examples. Use `label` to\n  define the selector label.\n\n  ````html\n  <tp-markdown-viewer>\n    <script type=\"tp/markdown\">\n      ``` example {label=\"Paragraph and list\"}\n      A paragraph with **strong text** and *emphasis*.\n\n      - Alpha\n      - Beta\n      ```\n\n      ``` example {label=\"Table\"}\n      | Language | Purpose |\n      | --- | --- |\n      | Markdown | Technical writing |\n      | HTML | Web documents |\n      ```\n    </script>\n  </tp-markdown-viewer>\n  ````\n\n  The component also accepts `tp/markdown-viewer` and `tp/tp-markdown-viewer`.\n\nexternal file\n: ```html\n  <tp-markdown-viewer src=\"./example.md\"></tp-markdown-viewer>\n  ```\n  Relative URLs are resolved from the current documentation source.\n\n  The **src** attribute also accepts a comma-separated list of files. Each file becomes a\n  selectable example and its file name is used as the label.\n\n  ```html\n  <tp-markdown-viewer src=\"./introduction.md, ./tables.md\"></tp-markdown-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/markdown-viewer/markdown-viewer.js\";\n\n  const component = document.createElement(\"tp-markdown-viewer\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/markdown\");\n  script.textContent = \"# Live Markdown\\n\\nEdit this source and select **Run**.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Markdown viewer",

@@ -9,3 +9,8 @@ tp-component-viewer { display: block; min-inline-size: 0; margin-block-end: 1rem
 .tp-component-viewer-header > [data-component-mode] { margin-inline-start: auto; }
 .tp-component-viewer-layout > *[hidden] { display: none; }
 tp-component-viewer[hidden] {display:none;}
+
+/* Keep the live demo and source toggle accessible without configuration controls. */
+tp-component-viewer[readonly] > .tp-component-viewer-layout > tp-component-editor > .tp-component-viewer-demo > [data-component-source] ~ * {
+  display: none;
+}

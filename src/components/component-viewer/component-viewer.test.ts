@@ -1324,3 +1324,17 @@ it("edits a component without exporting the demo runtime", async () => {
 		'<tp-button class="intro" data-doc-site="components">Explore</tp-button>',
 	);
 });
+
+it("keeps the demo and panel selection when readonly changes", async () => {
+	mockFetch();
+	const viewer = await mount(
+		'<tp-component-viewer tag="tp-button" readonly></tp-component-viewer>',
+	);
+	const preview = viewer.querySelector("tp-html-viewer");
+	expect(preview?.hasAttribute("readonly")).toBe(true);
+	viewer.readonly = false;
+	expect(preview?.hasAttribute("readonly")).toBe(false);
+	viewer.readonly = true;
+	expect(viewer.querySelector("tp-html-viewer")).toBe(preview);
+	expect(preview?.hasAttribute("readonly")).toBe(true);
+});

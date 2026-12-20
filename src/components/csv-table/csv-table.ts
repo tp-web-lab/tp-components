@@ -9,6 +9,10 @@
  * @tp-dependency tp-callout
  * @summary Callout component for highlighted contextual content.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import tableStyle from "../../utilities/content-table.css?inline";

@@ -24,6 +24,10 @@
  * @tp-dependency tp-tabs
  * @summary Accessible tabs component with keyboard and reorder support.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import {

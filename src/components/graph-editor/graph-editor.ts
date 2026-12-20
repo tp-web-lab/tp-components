@@ -53,6 +53,10 @@
  * @summary Sticky toolbar with start / center / end sections,
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit Zod https://zod.dev/
  * @summary Runtime schema validation.
  */

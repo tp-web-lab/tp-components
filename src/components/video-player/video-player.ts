@@ -16,6 +16,10 @@
  * @tp-dependency tp-frame
  * @summary Displays content in a fixed-aspect-ratio frame.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";

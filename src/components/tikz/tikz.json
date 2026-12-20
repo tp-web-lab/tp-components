@@ -116,6 +116,11 @@
       "summary": "LaTeX.js conversion and patched TikZJax assets."
     },
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "TikZJax",
       "url": "https://tikzjax.com/",
       "summary": "WebAssembly TeX engine, core dump and SVG conversion."

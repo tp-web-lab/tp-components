@@ -11,6 +11,7 @@
  * const control = attributeControl("button", { name: "disabled", type: "boolean" });
  */
 
+import { TP_COLOR_PRESETS } from "@tp/tp-utilities/theme";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseFragment, serialize } from "parse5";
@@ -73,12 +74,7 @@ const overrides = {
 	],
 	"solitaire/deck-size": ["32", "52"],
 	"game-life/preset": alternatives(aliases.get("PresetName")),
-	"color/preset": [
-		...sources
-			.get("color/color-presets.ts")
-			.text.match(/const TP_COLOR_PRESETS = \[([\s\S]*?)\]/)[1]
-			.matchAll(/["']([^"']+)["']/g),
-	].map((match) => match[1]),
+	"color/preset": [...TP_COLOR_PRESETS],
 	"clock/type": ["digital", "analogic"],
 	"flip-card/button-position": [
 		"top start",

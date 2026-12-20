@@ -3,8 +3,9 @@
  * @summary Semantic AsciiDoc rendering component.
  */
 
-import { numberPageHtml } from "../../utilities/book-numbering.js";
 import { escapeAttributeWhitespace } from "@tp/tp-utilities";
+import { escapeHtml } from "@tp/tp-utilities/html";
+import { numberPageHtml } from "../../utilities/book-numbering.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { prepareAsciidocPivot } from "../../utilities/markup-asciidoc-pivot.js";
 import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
@@ -82,15 +83,6 @@ type AsciidocNode = {
 	/** Raw list item text retained by the native Asciidoctor.js v4 node. */
 	_text?: string | null;
 };
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 /**
  * Removes the HTML embedding indentation from AsciiDoc source.

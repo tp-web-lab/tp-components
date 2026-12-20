@@ -8,6 +8,10 @@
  * @tp-dependency tp-prolog-playground
  * @summary Prolog playground component.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import "../prolog-playground/prolog-playground.js";
@@ -23,6 +27,7 @@ import { TpPrologProject } from "../prolog-playground/prolog-project.js";
  * @cssprop [--tp-prolog-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-prolog-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one Prolog example in a compact interface.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or prolog source file to load.
  * @event tp-playground-src-load Emitted after a project configured with `src` has loaded.

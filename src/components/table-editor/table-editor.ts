@@ -1,5 +1,6 @@
 /** @module components/table-editor */
 
+import { highlightCode, rstLanguage } from "@tp/tp-utilities/highlight";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { importedTableBorders, tableBorderCss } from "./table-borders.js";
@@ -97,6 +98,10 @@ import {
 /**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
+ */
+/**
+ * @credit highlight.js https://highlightjs.org/
+ * @summary Source-code syntax highlighting.
  */
 /**
  * @credit SheetJS https://sheetjs.com/
@@ -2313,11 +2318,8 @@ export class TpTableEditor extends TpRenderable {
 			code.textContent = source;
 			pre.append(code);
 			target.replaceChildren(pre);
-			const { default: renderer } = await import(
-				"@tp/tp-markdown/markdown/renderers/highlight"
-			);
 			if (revision === this.spreadsheetRevision)
-				await renderer.render(target, { theme: "dark" });
+				await highlightTableSource(target);
 		} catch {
 			if (revision !== this.spreadsheetRevision || !target.isConnected) return;
 			this.spreadsheetKey = "";
@@ -2368,13 +2370,7 @@ export class TpTableEditor extends TpRenderable {
 				pre.append(code);
 				this.output.replaceChildren(pre);
 				const root = this.output;
-				void import("@tp/tp-markdown/markdown/renderers/highlight")
-					.then(({ default: renderer }) =>
-						renderer.render(root, { theme: "dark" }),
-					)
-					.catch(() => {
-						/* Plain source remains readable if highlighting cannot load. */
-					});
+				void highlightTableSource(root);
 			}
 		}
 		void this.refreshPreview();
@@ -2522,5 +2518,27 @@ if (!customElements.get("tp-table-editor"))
 declare global {
 	interface HTMLElementTagNameMap {
 		"tp-table-editor": TpTableEditor;
+	}
+}
+
+/** Keep source previews usable offline, including the RST grammar. */
+async function highlightTableSource(root: HTMLElement): Promise<void> {
+	try {
+		await highlightCode(root, {
+			prepare(code) {
+				if (code.parentElement)
+					code.parentElement.dataset.tpHighlightTheme = "dark";
+			},
+			async resolve(language) {
+				const common = (await import("highlight.js/lib/common")).default;
+				if (language === "rst" && !common.getLanguage("rst"))
+					common.registerLanguage("rst", rstLanguage);
+				return language && common.getLanguage(language)
+					? common
+					: (await import("highlight.js")).default;
+			},
+		});
+	} catch {
+		// Plain source remains readable if the optional engine cannot load.
 	}
 }

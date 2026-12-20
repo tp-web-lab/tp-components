@@ -9,12 +9,16 @@
  * @summary Callout component for highlighted contextual content.
  */
 /**
- * @credit tp-markdown https://www.npmjs.com/package/@tp/tp-markdown
- * @summary Markdown parsing and rendering.
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
+ * @credit MathJax https://www.mathjax.org/
+ * @summary Mathematical notation rendering.
  */
 // tp-docgen:dependencies:end
 
-import mathRenderer from "@tp/tp-markdown/markdown/renderers/math";
+import { renderMath } from "@tp/tp-utilities/mathjax";
 import { selectComponentSource } from "../../utilities/component-script.js";
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
@@ -221,10 +225,7 @@ export class TpMath extends TpRenderable {
 				output.append(placeholder);
 				const job = TpMath.queue.then(async () => {
 					try {
-						await mathRenderer.render(
-							output,
-							fullWidth ? { container: this } : {},
-						);
+						await renderMath(output, fullWidth ? { container: this } : {});
 					} finally {
 						// AsciiMath typesetting tracks temporary nodes; do not retain detached jobs.
 						const runtime = window.MathJax as

@@ -3,6 +3,8 @@
  * @summary Multi-page Markdown documentation.
  */
 
+import { escapeHtml } from "@tp/tp-utilities/html";
+import { tryFetchSourceText } from "@tp/tp-utilities/resources";
 import { BookNumbering } from "../../utilities/book-numbering.js";
 import { revealSection } from "../../utilities/collapsible-sections.js";
 import {
@@ -12,7 +14,6 @@ import {
 import { DocumentHistory } from "../../utilities/document-history.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
 import "../global-listof/global-listof.js";
 import {
 	clearGlobalListCache,
@@ -155,15 +156,6 @@ import type {
 } from "./markdown-multi-pages.types.js";
 
 const STYLE_ID = "tp-markdown-multi-pages-styles";
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 function wrapAsMarkdownCodeBlock(source: string): string {
 	const fenceRuns = source.match(/`{3,}/g) ?? [];
@@ -1288,15 +1280,9 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	}
 
 	private async fetchText(href: string): Promise<string | null> {
-		try {
-			const response = await fetchSourceFile(href, { cache: "no-store" });
-			if (!response.ok) return null;
-			const source = await response.text();
-			if (this.isHtmlFallbackResponse(href, response, source)) return null;
-			return source;
-		} catch {
-			return null;
-		}
+		return tryFetchSourceText(href, (response, source) =>
+			this.isHtmlFallbackResponse(href, response, source),
+		);
 	}
 
 	private isHtmlFallbackResponse(

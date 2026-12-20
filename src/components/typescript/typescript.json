@@ -190,6 +190,11 @@
   ],
   "credits": [
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "TypeScript",
       "url": "https://www.typescriptlang.org/",
       "summary": "TypeScript transpilation and language services."

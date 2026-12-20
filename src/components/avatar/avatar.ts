@@ -11,6 +11,10 @@
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";

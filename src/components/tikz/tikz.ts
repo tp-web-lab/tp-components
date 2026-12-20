@@ -12,12 +12,17 @@
  * @summary LaTeX.js conversion and patched TikZJax assets.
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit TikZJax https://tikzjax.com/
  * @summary WebAssembly TeX engine, core dump and SVG conversion.
  */
 // tp-docgen:dependencies:end
 
 import fontsAsset from "@tp/tp-latex/tikz-fonts.css?url&no-inline";
+import { normalizeTikzScale, TikzFrame } from "@tp/tp-latex/tikz-frame";
 import engineAsset from "@tp/tp-latex/tikzjax.js?url&no-inline";
 import { dedent } from "../../utilities/code.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
@@ -73,33 +78,11 @@ export class TpTikz extends TpRenderable {
 	private visibility?: IntersectionObserver;
 	private request?: AbortController;
 	private snapshot: string | undefined;
-	private frame?: HTMLIFrameElement;
-	private timer?: ReturnType<typeof setTimeout>;
-	private source = "";
-	private readonly output = document.createElement("div");
-	private readonly receive = (event: MessageEvent) => {
-		if (
-			!this.frame?.contentWindow ||
-			event.source !== this.frame.contentWindow ||
-			event.data?.type !== "tp-tikz"
-		)
-			return;
-		if (event.data.error) {
-			this.fail(String(event.data.error));
-			return;
-		}
-		const height = Number(event.data.height);
-		if (Number.isFinite(height) && height > 0)
-			this.frame.style.height = `${Math.ceil(height)}px`;
-		if (event.data.ready && this.hasAttribute("aria-busy")) {
-			clearTimeout(this.timer);
-			this.removeAttribute("aria-busy");
-			this.output.querySelector('[role="status"]')?.remove();
-			this.dispatchEvent(
-				new CustomEvent("tp-tikz-rendered", { bubbles: true }),
-			);
-		}
-	};
+	private readonly drawing = new TikzFrame(this, {
+		engineURL: tikzjaxURL,
+		fontsURL: textFontsURL,
+	});
+	private readonly output = this.drawing.output;
 
 	/** Loads immediately, including when outside the viewport. @attr eager */
 	public get eager(): boolean {
@@ -127,8 +110,7 @@ export class TpTikz extends TpRenderable {
 		this.setAttribute("libraries", value);
 	}
 	public get scale(): number {
-		const value = Number(this.getAttribute("scale") ?? 1);
-		return Number.isFinite(value) && value > 0 ? value : 1;
+		return normalizeTikzScale(this.getAttribute("scale"));
 	}
 	public set scale(value: number) {
 		this.setAttribute("scale", String(value));
@@ -155,10 +137,8 @@ export class TpTikz extends TpRenderable {
 			source.setAttribute("hidden", "");
 			for (const child of [...this.childNodes])
 				if (child !== source && child !== this.output) source.append(child);
-			this.output.setAttribute("data-tp-tikz-output", "");
 			this.append(source, this.output);
 		}
-		window.addEventListener("message", this.receive);
 		void this.render();
 	}
 	protected disconnectedCallback(): void {
@@ -168,39 +148,20 @@ export class TpTikz extends TpRenderable {
 		this.removeAttribute("aria-busy");
 		this.revision++;
 		this.request?.abort();
-		window.removeEventListener("message", this.receive);
-		clearTimeout(this.timer);
-		this.frame?.remove();
-		this.frame = undefined;
+		this.drawing.clear();
 	}
 	protected attributeChangedCallback(name: string): void {
 		if (name === "eager" && this.activated) return;
 		if (name === "scale") {
-			this.frame?.contentWindow?.postMessage(
-				{ type: "tp-tikz-scale", scale: this.scale },
-				"*",
-			);
+			this.drawing.setScale(this.scale);
 			return;
 		}
 		if (name === "label") {
-			if (this.frame) this.frame.title = this.label;
-			else if (this.visibility) this.output.textContent = this.label;
+			this.drawing.setLabel(this.label);
+			if (this.visibility) this.output.textContent = this.label;
 			return;
 		}
 		if (this.isConnected) void this.render();
-	}
-
-	private fail(message: string): void {
-		clearTimeout(this.timer);
-		this.removeAttribute("aria-busy");
-		const status = document.createElement("p");
-		status.setAttribute("role", "alert");
-		status.textContent = `TikZ : ${message}`;
-		this.output.replaceChildren(status);
-		this.frame = undefined;
-		this.dispatchEvent(
-			new CustomEvent("tp-tikz-error", { bubbles: true, detail: { message } }),
-		);
 	}
 
 	protected override async render(): Promise<void> {
@@ -229,9 +190,7 @@ export class TpTikz extends TpRenderable {
 		const revision = ++this.revision;
 		this.request?.abort();
 		this.request = new AbortController();
-		clearTimeout(this.timer);
-		this.frame?.remove();
-		this.frame = undefined;
+		this.drawing.clear();
 		this.setAttribute("aria-busy", "true");
 		this.output.textContent = "Loading TikZ…";
 		try {
@@ -246,93 +205,13 @@ export class TpTikz extends TpRenderable {
 				source = await response.text();
 			}
 			if (revision !== this.revision || !this.isConnected) return;
-			this.source = source;
-			this.renderFrame();
+			this.drawing.render(source, this.libraries, this.label, this.scale);
 		} catch (error) {
 			if (revision === this.revision && this.isConnected)
-				this.fail(error instanceof Error ? error.message : String(error));
-		}
-	}
-
-	private renderFrame(): void {
-		const libraries = this.getAttribute("libraries") ?? "";
-		if (libraries && !/^[a-zA-Z0-9.,-]+$/.test(libraries)) {
-			this.fail("Invalid library names");
-			return;
-		}
-		if (!this.source.trim()) {
-			this.output.replaceChildren();
-			this.frame = undefined;
-			this.removeAttribute("aria-busy");
-			return;
-		}
-		const code =
-			(libraries ? `\\usetikzlibrary{${libraries}}\n` : "") +
-			"\\begin{document}\n" +
-			this.source;
-		// JSON is embedded as script data: escape '<' to prevent closing the script element.
-		const encoded = JSON.stringify(code).replaceAll("<", "\\u003c");
-		const status = document.createElement("p");
-		status.setAttribute("role", "status");
-		status.textContent = "Compiling TikZ…";
-		const frame = document.createElement("iframe");
-		frame.title = this.label;
-		frame.setAttribute("sandbox", "allow-scripts");
-		frame.style.cssText = "display:block;width:100%;height:1px;border:0";
-		this.frame = frame;
-		this.setAttribute("aria-busy", "true");
-		frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
-<link rel="stylesheet" href="${textFontsURL}">
-<style>html,body{margin:0;padding:0}body>div{display:block!important;margin-inline:auto;max-width:100%;height:auto!important}svg{position:static!important;width:100%;max-width:100%;height:auto;display:block}</style>
-<script>
-const send = data => parent.postMessage({type:'tp-tikz',...data}, '*');
-addEventListener('error', event => send({error:event.message || 'Unable to load TikZJax.'}));
-addEventListener('unhandledrejection', event => send({error:String(event.reason)}));
-let scale = ${this.scale};
-const naturalWidths = new WeakMap();
-const applyScale = () => {
-  for (const drawing of document.querySelectorAll('body > div')) {
-    if (!drawing.querySelector('svg')) continue;
-    if (!naturalWidths.has(drawing)) naturalWidths.set(drawing, drawing.style.width);
-    const width = naturalWidths.get(drawing);
-    if (width) drawing.style.width = 'calc(' + width + ' * ' + scale + ')';
-  }
-};
-const report = () => {
-  applyScale();
-  const drawings = Array.from(document.querySelectorAll('body > div svg'));
-  if (drawings.length) send({ready:true,height:Math.max(1, ...drawings.map(drawing => drawing.getBoundingClientRect().bottom))});
-};
-addEventListener('message', event => {
-  if (event.source !== parent || event.data?.type !== 'tp-tikz-scale') return;
-  const next = Number(event.data.scale);
-  scale = Number.isFinite(next) && next > 0 ? next : 1;
-  report();
-});
-addEventListener('DOMContentLoaded', () => {
-  new MutationObserver(report).observe(document.body,{childList:true,subtree:true});
-  new ResizeObserver(report).observe(document.body);
-  document.fonts.ready.then(report);
-});
-</script></head><body><script>
-const input = document.createElement('script'); input.type='text/tikz'; input.textContent=${encoded}; document.body.append(input);
-</script><script src="${tikzjaxURL}"></script></body></html>`;
-		frame.addEventListener("load", () => {
-			if (this.frame === frame)
-				frame.contentWindow?.postMessage(
-					{ type: "tp-tikz-scale", scale: this.scale },
-					"*",
+				this.drawing.fail(
+					error instanceof Error ? error.message : String(error),
 				);
-		});
-		this.output.replaceChildren(status, frame);
-		this.timer = setTimeout(
-			() =>
-				this.fail(
-					"Compilation timed out or resources are unavailable. Change the source to retry.",
-				),
-			90000,
-		);
+		}
 	}
 }
 if (!customElements.get("tp-tikz")) customElements.define("tp-tikz", TpTikz);

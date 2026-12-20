@@ -9,6 +9,10 @@
  * @summary Shared base class for tp-* components.
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit DOMPurify https://github.com/cure53/DOMPurify
  * @summary HTML sanitization.
  */

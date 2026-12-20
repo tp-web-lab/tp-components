@@ -970,6 +970,10 @@ export class TpComponentEditor extends TpRenderable {
 		const viewer = document.createElement("tp-html-viewer");
 		viewer.setAttribute("lite", "");
 		viewer.classList.add("tp-component-viewer-preview");
+		viewer.toggleAttribute(
+			"readonly",
+			this.closest("tp-component-viewer")?.hasAttribute("readonly") ?? false,
+		);
 		viewer.setAttribute("data-tp-render-eager", "");
 		const source = document.createElement("script");
 		source.type = "tp/html";

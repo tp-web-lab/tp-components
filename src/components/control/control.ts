@@ -91,6 +91,7 @@ const controllers = [
  * @summary Selects which interface controllers appear in a compact toolbar.
  * @tagname tp-control
  * @attr {string} value = "" - Comma-separated visible controllers: clock, lang, dir, color, theme, screen and fullscreen. Empty hides all controllers.
+ * @attr {string} anchor = "" - CSS selector of the target for direction, color, theme and fullscreen.
  * @attr {string} langs = "en" - Comma-separated languages forwarded to the language controller.
  * @attr {string} repository = "" - Documentation repository root forwarded to the language controller.
  * @event tp-control-change Emitted when the reader changes the visible controllers.
@@ -122,7 +123,21 @@ export class TpControl extends TpRenderable {
 	private choices: TpCheckboxList | null = null;
 	private readonly instances = new Map<string, HTMLElement>();
 	public static override get observedAttributes(): string[] {
-		return [...TpRenderable.observedAttributes, "value", "langs", "repository"];
+		return [
+			...TpRenderable.observedAttributes,
+			"anchor",
+			"value",
+			"langs",
+			"repository",
+		];
+	}
+	/** Explicit target for controllers that support a scope selector. */
+	public get anchor(): string {
+		return this.getAttribute("anchor")?.trim() ?? "";
+	}
+	public set anchor(value: string) {
+		if (value.trim()) this.setAttribute("anchor", value);
+		else this.removeAttribute("anchor");
 	}
 	public get value(): string {
 		const selected = new Set(
@@ -269,8 +284,17 @@ export class TpControl extends TpRenderable {
 		const selected = new Set(this.value.split(",").filter(Boolean));
 		for (const { name } of controllers) {
 			let instance = this.instances.get(name);
-			if (selected.has(name) && !instance) {
-				instance = document.createElement(`tp-${name}`);
+			if (!instance && !selected.has(name)) continue;
+			const create = !instance;
+			instance ??= document.createElement(`tp-${name}`);
+			if (
+				["dir", "color", "theme", "fullscreen"].includes(name) &&
+				(instance.getAttribute("anchor") ?? "") !== this.anchor
+			) {
+				if (this.anchor) instance.setAttribute("anchor", this.anchor);
+				else instance.removeAttribute("anchor");
+			}
+			if (create) {
 				if (name === "lang") {
 					instance.setAttribute("langs", this.langs);
 					instance.setAttribute("repository", this.repository);
@@ -285,7 +309,7 @@ export class TpControl extends TpRenderable {
 					.find(Boolean);
 				zone.insertBefore(instance, following ?? null);
 			}
-			if (instance) instance.hidden = !selected.has(name);
+			instance.hidden = !selected.has(name);
 		}
 		const language = this.instances.get("lang");
 		if (language) {

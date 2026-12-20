@@ -10,7 +10,7 @@
     {
       "path": "/main.ts",
       "language": "typescript",
-      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-sql-notebook>\n    <script type=\"tp/markdown\"># Interactive SQL\n\nSelect **Run all cells** to execute the program. Use the code button in a cell to edit its source.</script>\n    <script type=\"tp/sql\" filename=\"tables.sql\">CREATE TABLE language (name TEXT);\nINSERT INTO language VALUES ('SQL');</script>\n    <script type=\"tp/sql\" filename=\"query.sql\">SELECT * FROM language;</script>\n  </tp-sql-notebook>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
+      "content": "const range = document.createRange();\nconst example = range.createContextualFragment(`<tp-sql-notebook>\n    <script type=\"tp/markdown\">\n      # Interactive SQL\n\n      Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.\n    </script>\n    <script type=\"tp/sql\" filename=\"tables.sql\">CREATE TABLE language (name TEXT);\nINSERT INTO language VALUES ('SQL');</script>\n    <script type=\"tp/sql\" filename=\"query.sql\">SELECT * FROM language;</script>\n  </tp-sql-notebook>`);\ndocument.getElementById(\"example\")?.replaceChildren(example);\n"
     }
   ]
 }

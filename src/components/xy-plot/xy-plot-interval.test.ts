@@ -1,5 +1,5 @@
 import { parseXYGraph, sampleXYGraph } from "@tp/tp-utilities/xy-graph";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import "./xy-plot.js";
 
 const source = `xyFunctionGraph
@@ -7,11 +7,14 @@ const source = `xyFunctionGraph
   y-axis [-5, 10]
   samples 3
   functions [
-    ["Parabola", "x*x", [0, 3]],
+    ["Parabola", "x^2", [0, 3]],
     ["Line", "x/2"]
   ]`;
 
-afterEach(() => document.body.replaceChildren());
+afterEach(async () => {
+	document.body.replaceChildren();
+	await vi.dynamicImportSettled();
+});
 
 describe("XY curve intervals", () => {
 	it("samples the exact interval endpoints while preserving full-grid defaults", () => {

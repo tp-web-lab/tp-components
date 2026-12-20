@@ -3,14 +3,12 @@ import "./fill-blank-question.js";
 import "../math/math.js";
 import type { TpBlank } from "../blank/blank.js";
 
-vi.mock("@tp/tp-markdown/markdown/renderers/math", () => ({
-	default: {
-		render: async (root: HTMLElement) => {
-			const placeholder = root.firstElementChild;
-			if (!placeholder) throw new Error("Missing formula source");
-			placeholder.innerHTML =
-				'<mjx-container><svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10" /></svg></mjx-container>';
-		},
+vi.mock("@tp/tp-utilities/mathjax", () => ({
+	renderMath: async (root: HTMLElement) => {
+		const placeholder = root.firstElementChild;
+		if (!placeholder) throw new Error("Missing formula source");
+		placeholder.innerHTML =
+			'<mjx-container><svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10" /></svg></mjx-container>';
 	},
 }));
 

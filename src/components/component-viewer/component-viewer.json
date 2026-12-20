@@ -29,6 +29,15 @@
       "default": "false"
     },
     {
+      "name": "readonly",
+      "description": "Prevents changes to the demo configuration while keeping the preview interactive.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "HTML example file, resolved relative to the author document.",
       "reflected": true,

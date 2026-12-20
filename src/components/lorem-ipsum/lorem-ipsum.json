@@ -96,7 +96,13 @@
       "summary": "Callout component for highlighted contextual content."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-lorem-ipsum></tp-lorem-ipsum>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/lorem-ipsum/lorem-ipsum.js\";\n\n  const component = document.createElement(\"tp-lorem-ipsum\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Lorem ipsum",

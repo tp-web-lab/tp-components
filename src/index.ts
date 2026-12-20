@@ -640,7 +640,10 @@ export {
 	type TheoremType,
 	TpTheorem,
 } from "./components/theorem/theorem.js";
+export { TpBeamer } from "./components/beamer/beamer.js";
+export { TpBeamerViewer } from "./components/beamer-viewer/beamer-viewer.js";
 export { TpTikz } from "./components/tikz/tikz.js";
+export { TpTikzViewer } from "./components/tikz-viewer/tikz-viewer.js";
 export { TpTypescriptInterpreterQuestion } from "./components/typescript-interpreter-question/typescript-interpreter-question.js";
 export { TpTypescriptTracer } from "./components/typescript-tracer/typescript-tracer.js";
 export {

@@ -3,17 +3,10 @@
  * @summary Resolution of includes in Markdown source documents.
  */
 
+import { escapeHtml } from "@tp/tp-utilities/html";
+
 const MAX_INCLUDE_DEPTH = 12;
 type MarkdownIncludeMode = "auto" | "raw";
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 /** Keep inline code inert while retaining the supported raw-include-in-fence feature. */
 function maskInlineCode(markdown: string): string {

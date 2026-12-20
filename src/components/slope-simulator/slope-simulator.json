@@ -164,7 +164,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-slope-simulator></tp-slope-simulator>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-slope-simulator>\n    <script type=\"tp/slope-simulator\">\n      {\"profiles\":[{\"id\":\"hill\",\"name\":\"Hill\",\"points\":[[0,200],[10,450],[20,200]]}]}\n    </script>\n  </tp-slope-simulator>\n  ```\n\n  The component also accepts `tp/slope-simulator` and `tp/tp-slope-simulator`.\n\nexternal file\n: ```html\n  <tp-slope-simulator src=\"/docs/components/slope-simulator/examples/two-passes.json\"></tp-slope-simulator>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/slope-simulator/slope-simulator.js\";\n\n  const component = document.createElement(\"tp-slope-simulator\");\n  component.setAttribute(\"src\", \"/docs/components/slope-simulator/examples/two-passes.json\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Slope simulator",

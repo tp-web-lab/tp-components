@@ -17,6 +17,10 @@ import { GlobalDefinitionList } from "../../utilities/global-definitions.js";
  * @tp-dependency tp-theorem
  * @summary Theorems, definitions, examples, remarks and proofs.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import {

@@ -21,6 +21,10 @@
  * @tp-dependency tp-typescript-playground
  * @summary TypeScript playground component.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { TpInterpreterQuestion } from "../interpreter-question/interpreter-question.js";

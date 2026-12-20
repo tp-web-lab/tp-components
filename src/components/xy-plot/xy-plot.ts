@@ -30,6 +30,7 @@
  */
 // tp-docgen:dependencies:end
 
+import { escapeHtml } from "@tp/tp-utilities/html";
 import "../toolbar/toolbar.js";
 import {
 	type AxisRange,
@@ -77,15 +78,6 @@ export interface TpXYPlotData {
 	}[];
 	/** Optional labelled markers; offsets position labels in SVG pixels. */
 	points?: { x: number; y: number; label: string; dx?: number; dy?: number }[];
-}
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
 }
 
 /**

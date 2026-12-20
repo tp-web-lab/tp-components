@@ -36,8 +36,13 @@
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
+import { escapeHtmlAttribute as escapeHtml } from "@tp/tp-utilities/html";
 import { dedent } from "../../utilities/code.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { formatHtmlForDisplay } from "../../utilities/html-code.js";
@@ -108,14 +113,6 @@ function escapeAttribute(value: string): string {
 		.replaceAll('"', "&quot;")
 		.replaceAll("<", "&lt;")
 		.replaceAll(">", "&gt;");
-}
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;");
 }
 
 const USER_FACING_TP_DATA_ATTRIBUTES = new Set([
@@ -846,6 +843,7 @@ function readExamples(
  * @cssprop [--tp-html-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-html-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-html-viewer-panel-threshold=60rem] Width below which viewer panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {boolean} allow-script = false - Allows executable scripts in the rendered example.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {boolean} no-loader = false - Disables automatic tp-loader injection when the example manages its own imports.

@@ -37,6 +37,10 @@
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { javascriptEngineDescription } from "../interpreter/javascript-engine-info.js";

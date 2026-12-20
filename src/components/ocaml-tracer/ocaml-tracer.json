@@ -211,6 +211,11 @@
   ],
   "credits": [
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "Js_of_ocaml",
       "url": "https://ocsigen.org/js_of_ocaml/",
       "summary": "OCaml compilation and execution with observation hooks."

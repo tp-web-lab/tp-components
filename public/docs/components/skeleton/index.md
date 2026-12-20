@@ -229,7 +229,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

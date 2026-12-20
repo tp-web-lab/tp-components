@@ -55,6 +55,7 @@ Javascript API
 
 ### Initial configuration
 
+- Set `anchor` to a CSS selector to target a specific element for direction, color, theme and fullscreen.
 - To offer a choice of document languages, set `langs` to comma-separated language codes such as `en,fr`.
 - To load the documentation, set `repository` to the directory path.
 - To choose the visible controllers, set `value` to their comma-separated names.

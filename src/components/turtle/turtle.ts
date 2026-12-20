@@ -30,6 +30,7 @@ import "../icon-button/icon-button.js";
 import "../save-image/save-image.js";
 import "../toolbar/toolbar.js";
 import {
+	createTurtleReplay,
 	executeProgram,
 	expandProgram,
 	parseProgram,
@@ -199,131 +200,7 @@ export class TpTurtle extends TpRenderable {
 		const host = this.querySelector<HTMLElement>('[data-role="svg-host"]');
 		if (host === null) return;
 
-		const isDraw = (c: TurtleProgramLine): boolean =>
-			c.cmd === "forward" || c.cmd === "goto";
-		const clampSpeed = (v: number | undefined): number => {
-			if (!Number.isFinite(v)) return 6;
-			return Math.max(1, Math.min(10, Number(v)));
-		};
-		const dist = (x1: number, y1: number, x2: number, y2: number): number =>
-			Math.hypot(x2 - x1, y2 - y1);
-		const degToRad = (d: number): number => (d * Math.PI) / 180;
-
-		const buildPartialLines = (budget: number): TurtleProgramLine[] => {
-			const out: TurtleProgramLine[] = [];
-			let remaining = budget;
-			let speed = 6;
-			let x = 0;
-			let y = 0;
-			let heading = 0;
-
-			for (const cmd of all) {
-				if (!isDraw(cmd)) {
-					out.push(cmd);
-					if (cmd.cmd === "turtle") {
-						x = cmd.x ?? 0;
-						y = cmd.y ?? 0;
-						heading = cmd.heading ?? 0;
-						speed = clampSpeed(cmd.speed);
-					} else if (cmd.cmd === "style" && cmd.speed !== undefined) {
-						speed = clampSpeed(cmd.speed);
-					} else if (cmd.cmd === "left") {
-						heading -= cmd.value;
-					} else if (cmd.cmd === "right") {
-						heading += cmd.value;
-					}
-					continue;
-				}
-
-				const speedWeight = 11 - speed;
-
-				if (cmd.cmd === "forward") {
-					const r = degToRad(heading);
-					const x2 = x + Math.cos(r) * cmd.value;
-					const y2 = y + Math.sin(r) * cmd.value;
-					const len = Math.max(0.001, dist(x, y, x2, y2));
-					const cost = len * speedWeight;
-
-					if (remaining >= cost) {
-						out.push(cmd);
-						remaining -= cost;
-						x = x2;
-						y = y2;
-					} else {
-						out.push({
-							...cmd,
-							value: cmd.value * Math.max(0, Math.min(1, remaining / cost)),
-						});
-						return out;
-					}
-				} else if (cmd.cmd === "goto") {
-					const len = Math.max(0.001, dist(x, y, cmd.x, cmd.y));
-					const cost = len * speedWeight;
-
-					if (remaining >= cost) {
-						out.push(cmd);
-						remaining -= cost;
-						x = cmd.x;
-						y = cmd.y;
-					} else {
-						const t = Math.max(0, Math.min(1, remaining / cost));
-						out.push({
-							...cmd,
-							x: x + (cmd.x - x) * t,
-							y: y + (cmd.y - y) * t,
-						});
-						return out;
-					}
-				}
-			}
-
-			return out;
-		};
-
-		const totalCost = (() => {
-			let sum = 0;
-			let speed = 6;
-			let x = 0;
-			let y = 0;
-			let heading = 0;
-
-			for (const cmd of all) {
-				if (cmd.cmd === "turtle") {
-					x = cmd.x ?? 0;
-					y = cmd.y ?? 0;
-					heading = cmd.heading ?? 0;
-					speed = clampSpeed(cmd.speed);
-					continue;
-				}
-				if (cmd.cmd === "style" && cmd.speed !== undefined) {
-					speed = clampSpeed(cmd.speed);
-					continue;
-				}
-				if (cmd.cmd === "left") {
-					heading -= cmd.value;
-					continue;
-				}
-				if (cmd.cmd === "right") {
-					heading += cmd.value;
-					continue;
-				}
-
-				const speedWeight = 11 - speed;
-				if (cmd.cmd === "forward") {
-					const r = degToRad(heading);
-					const x2 = x + Math.cos(r) * cmd.value;
-					const y2 = y + Math.sin(r) * cmd.value;
-					sum += Math.max(0.001, dist(x, y, x2, y2)) * speedWeight;
-					x = x2;
-					y = y2;
-				} else if (cmd.cmd === "goto") {
-					sum += Math.max(0.001, dist(x, y, cmd.x, cmd.y)) * speedWeight;
-					x = cmd.x;
-					y = cmd.y;
-				}
-			}
-			return sum;
-		})();
+		const { buildPartialLines, totalCost, targetMs } = createTurtleReplay(all);
 
 		if (totalCost <= 0) {
 			host.innerHTML = this.renderSvgFromLines(all);
@@ -331,7 +208,6 @@ export class TpTurtle extends TpRenderable {
 			return;
 		}
 
-		const targetMs = Math.min(30_000, Math.max(6_000, totalCost * 0.9));
 		const start = performance.now();
 
 		const frame = (): void => {

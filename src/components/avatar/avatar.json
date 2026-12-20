@@ -114,7 +114,13 @@
       "summary": "SVG icon component with inline, URL, and registry sources."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-avatar></tp-avatar>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: ```html\n  <tp-avatar src=\"/docs/medias/logos/logo-tp.svg\"></tp-avatar>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/avatar/avatar.js\";\n\n  const component = document.createElement(\"tp-avatar\");\n  component.setAttribute(\"src\", \"/docs/medias/logos/logo-tp.svg\");\n  component.setAttribute(\"label\", \"tp-components\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Avatar",

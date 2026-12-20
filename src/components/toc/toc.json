@@ -134,7 +134,13 @@
       "summary": "Generic tree component for interactive hierarchical editing."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-toc></tp-toc>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/toc/toc.js\";\n\n  const section = document.createElement(\"section\");\n  section.setAttribute(\"data-tp-toc-scope\", \"\");\n  const component = document.createElement(\"tp-toc\");\n  section.append(component);\n  const h2 = document.createElement(\"h2\");\n  h2.textContent = \"Installation\";\n  section.append(h2);\n  const h22 = document.createElement(\"h2\");\n  h22.textContent = \"Usage\";\n  section.append(h22);\n  document.body.append(section);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Table of contents",

@@ -16,8 +16,13 @@
  * @tp-dependency tp-textfield
  * @summary Single-line and automatically growing multiline text field.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
+import { compileMathExpression } from "@tp/tp-utilities/expression";
 import {
 	angleMarkPath,
 	measureAngleArms,
@@ -200,97 +205,7 @@ function grinProfile(node: Readonly<TpGraphNode>): GrinProfile {
 function compileGrinExpression(source: string): GrinExpression {
 	const cached = grinExpressionCache.get(source);
 	if (cached) return cached;
-	const tokens = [
-		...source.matchAll(/\s*(?:(\d*\.?\d+(?:e[+-]?\d+)?)|([A-Za-z_]\w*)|(.))/g),
-	].map((match) => match[1] ?? match[2] ?? match[3] ?? "");
-	let position = 0;
-	const peek = (): string | undefined => tokens[position];
-	const take = (): string => tokens[position++] ?? "";
-	const expression = (): GrinExpression => {
-		let left = term();
-		while (peek() === "+" || peek() === "-") {
-			const operator = take();
-			const right = term();
-			const previous = left;
-			left =
-				operator === "+"
-					? (variables) => previous(variables) + right(variables)
-					: (variables) => previous(variables) - right(variables);
-		}
-		return left;
-	};
-	const term = (): GrinExpression => {
-		let left = power();
-		while (peek() === "*" || peek() === "/") {
-			const operator = take();
-			const right = power();
-			const previous = left;
-			left =
-				operator === "*"
-					? (variables) => previous(variables) * right(variables)
-					: (variables) => previous(variables) / right(variables);
-		}
-		return left;
-	};
-	const power = (): GrinExpression => {
-		const left = unary();
-		if (peek() !== "^") return left;
-		take();
-		const right = power();
-		return (variables) => left(variables) ** right(variables);
-	};
-	const unary = (): GrinExpression => {
-		if (peek() === "+") {
-			take();
-			return unary();
-		}
-		if (peek() === "-") {
-			take();
-			const value = unary();
-			return (variables) => -value(variables);
-		}
-		return primary();
-	};
-	const primary = (): GrinExpression => {
-		const token = take();
-		const numeric = Number(token);
-		if (token !== "" && Number.isFinite(numeric)) return () => numeric;
-		if (token === "(") {
-			const value = expression();
-			if (take() !== ")")
-				throw new TypeError(
-					"Missing closing parenthesis in the GRIN expression.",
-				);
-			return value;
-		}
-		if (token === "x" || token === "y" || token === "n0")
-			return (variables) => variables[token];
-		if (token === "pi") return () => Math.PI;
-		if (token === "e") return () => Math.E;
-		const functions: Record<string, (value: number) => number> = {
-			abs: Math.abs,
-			cos: Math.cos,
-			exp: Math.exp,
-			log: Math.log,
-			sin: Math.sin,
-			sqrt: Math.sqrt,
-			tan: Math.tan,
-		};
-		const fn = functions[token];
-		if (!fn || take() !== "(")
-			throw new TypeError(
-				`Unsupported token "${token}" in the GRIN expression.`,
-			);
-		const value = expression();
-		if (take() !== ")")
-			throw new TypeError(
-				"Missing closing parenthesis in the GRIN expression.",
-			);
-		return (variables) => fn(value(variables));
-	};
-	const compiled = expression();
-	if (position !== tokens.length)
-		throw new TypeError(`Unexpected token "${peek()}" in the GRIN expression.`);
+	const compiled = compileMathExpression(source, "grin");
 	grinExpressionCache.set(source, compiled);
 	return compiled;
 }

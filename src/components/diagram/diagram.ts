@@ -4,6 +4,7 @@
  */
 
 import { reportToolLoaded } from "@tp/tp-utilities";
+import { escapeHtml } from "@tp/tp-utilities/html";
 // tp-docgen:dependencies:start
 /**
  * @tp-dependency tp-base
@@ -23,15 +24,6 @@ const STYLE_ID = "tp-diagram-styles";
 let diagramCount = 0;
 let mermaidInitialized = false;
 let mermaidRenderQueue = Promise.resolve();
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 /**
  * The custom `<tp-diagram>` element renders flowcharts, sequence diagrams, class diagrams and the other diagram types supported by [Mermaid](https://mermaid.js.org/).

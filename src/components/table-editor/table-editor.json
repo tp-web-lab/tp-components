@@ -385,6 +385,11 @@
       "summary": "Shared parsers, games and rendering utilities."
     },
     {
+      "name": "highlight.js",
+      "url": "https://highlightjs.org/",
+      "summary": "Source-code syntax highlighting."
+    },
+    {
       "name": "SheetJS",
       "url": "https://sheetjs.com/",
       "summary": "XLSX workbook import and export."

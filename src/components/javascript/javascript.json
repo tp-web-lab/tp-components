@@ -188,7 +188,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-javascript></tp-javascript>\n  ```\n\nvalue attribute\n: ```html\n  <tp-javascript value=\"let count = 0;\" query=\"++count\"></tp-javascript>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-javascript query=\"square(7)\">\n    <script type=\"tp/javascript\">\n      function square(x) { return x * x; }\n    </script>\n  </tp-javascript>\n  ```\n\n  The component also accepts `tp/javascript` and `tp/tp-javascript`.\n\nexternal file\n: ```html\n  <tp-javascript src=\"/docs/components/javascript/examples/squares.js\" query=\"square(9)\"></tp-javascript>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/javascript/javascript.js\";\n\n  const component = document.createElement(\"tp-javascript\");\n  component.setAttribute(\"query\", \"square(7)\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/javascript\");\n  script.textContent = \"function square(x) {\\n  return x * x;\\n}\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "JavaScript",

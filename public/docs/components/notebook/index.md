@@ -316,7 +316,7 @@ All tp-components and external tools used by this component are loaded automatic
 -->
 <!--
 @tp-dependency tp-latex
-@summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
+@summary Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures.
 -->
 <!--
 @tp-dependency tp-latex-viewer
@@ -368,7 +368,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-javascript>`](#/components/javascript/index.md) : Provides an interactive JavaScript interpreter.
-- [`<tp-latex>`](#/components/latex/index.md) : Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
+- [`<tp-latex>`](#/components/latex/index.md) : Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures.
 - [`<tp-latex-viewer>`](#/components/latex-viewer/index.md) : Editable LaTeX documents with rendered HTML and generated source views.
 - [`<tp-markdown-viewer>`](#/components/markdown-viewer/index.md) : Interactive Markdown viewer with editable source and parser outputs.
 - [`<tp-ocaml>`](#/components/ocaml/index.md) : Provides an interactive OCaml interpreter.
@@ -388,7 +388,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

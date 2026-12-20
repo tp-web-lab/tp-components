@@ -309,7 +309,12 @@ All tp-components and external tools used by this component are loaded automatic
 @credit Pyodide https://pyodide.org/
 @summary Python execution in the browser.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [Online Python Tutor](https://github.com/sineagles/OnlinePythonTutor) : Local Python tracing engine adapted under the MIT license.
 - [Pyodide](https://pyodide.org/) : Python execution in the browser.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

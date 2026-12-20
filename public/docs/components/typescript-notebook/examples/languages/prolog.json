@@ -10,7 +10,7 @@
     {
       "path": "/main.pl",
       "language": "prolog",
-      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-typescript-notebook>\n    <script type=\\\"tp/markdown\\\"># Interactive TypeScript\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>\n    <script type=\\\"tp/typescript\\\" query=\\\"language\\\">const language: string = 'TypeScript';\n</script>\n  </tp-typescript-notebook>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-typescript-notebook>\n    <script type=\\\"tp/markdown\\\">\n      # Interactive TypeScript\n\n      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.\n    </script>\n    <script type=\\\"tp/typescript\\\" query=\\\"language\\\">const language: string = 'TypeScript';\n</script>\n  </tp-typescript-notebook>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
     },
     {
       "path": "/query.pl",

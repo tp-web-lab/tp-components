@@ -3,6 +3,17 @@
  * @summary Shared foundation for interactive markup viewers.
  */
 
+import { escapeHtml } from "@tp/tp-utilities/html";
+import {
+	type IframeHeightObserver,
+	observeIframeHeight,
+	syncIframeHeight,
+} from "@tp/tp-utilities/iframe";
+import {
+	createExampleSelect,
+	type ViewerExample,
+	type ViewerLayout,
+} from "@tp/tp-utilities/viewer";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import "../toolbar/toolbar.js";
 import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
@@ -29,7 +40,7 @@ import style from "./markup-viewer.css?inline";
 import { sharedViewerExample, shareViewerExample } from "./shared-example.js";
 
 /** Pane layouts supported by every markup viewer. */
-export type MarkupViewerLayout = "both" | "source" | "output";
+export type MarkupViewerLayout = ViewerLayout;
 
 /** Description of an output mode exposed by a markup viewer. */
 export interface MarkupViewerMode<TMode extends string> {
@@ -40,23 +51,13 @@ export interface MarkupViewerMode<TMode extends string> {
 }
 
 /** One named source example and its language-specific rendering context. */
-export interface MarkupViewerExample<TContext = undefined> {
-	label: string;
-	source: string;
+export interface MarkupViewerExample<TContext = undefined>
+	extends ViewerExample {
 	context: TContext;
 }
 
 const STYLE_ID = "tp-markup-viewer-styles";
 const fullscreenObservedDocuments = new WeakSet<Document>();
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 function basename(pathname: string): string {
 	const cleaned = pathname.trim().replace(/\/+$/, "");
@@ -88,109 +89,6 @@ function resyncEditorHeight(editor: TpCodeEditor): void {
 	queueMicrotask(() => editor.syncHeightToContent());
 	requestAnimationFrame(() => editor.syncHeightToContent());
 	setTimeout(() => editor.syncHeightToContent(), 0);
-}
-
-function measureIframeContentHeight(iframe: HTMLIFrameElement): number {
-	const documentNode = iframe.contentDocument;
-	if (
-		documentNode === null ||
-		documentNode.body === null ||
-		documentNode.documentElement === null
-	)
-		return 0;
-
-	// Walk once, carrying ancestor clipping bounds into each subtree. Reading
-	// every ancestor again for every descendant makes deeply nested previews
-	// expensive, especially while their custom elements are upgrading.
-	let renderedContentHeight = 0;
-	const pending = Array.from(documentNode.body.children, (element) => ({
-		element,
-		clipTop: Number.NEGATIVE_INFINITY,
-		clipBottom: Number.POSITIVE_INFINITY,
-	}));
-	while (pending.length > 0) {
-		const item = pending.pop();
-		if (!item) break;
-		const { element, clipTop, clipBottom } = item;
-		const style = documentNode.defaultView?.getComputedStyle(element);
-		if (
-			style?.display === "none" ||
-			style?.position === "absolute" ||
-			style?.position === "fixed"
-		)
-			continue;
-		const rect = element.getBoundingClientRect();
-		const marginBottom = Number.parseFloat(style?.marginBottom ?? "") || 0;
-		const visibleTop = Math.max(rect.top, clipTop);
-		const visibleBottom = Math.min(rect.bottom + marginBottom, clipBottom);
-		if (visibleBottom > visibleTop)
-			renderedContentHeight = Math.max(renderedContentHeight, visibleBottom);
-
-		const overflow = style?.overflowY || style?.overflow;
-		const clips =
-			overflow && ["hidden", "clip", "auto", "scroll"].includes(overflow);
-		const childTop = clips ? Math.max(clipTop, rect.top) : clipTop;
-		const childBottom = clips ? Math.min(clipBottom, rect.bottom) : clipBottom;
-		if (childBottom <= childTop) continue;
-		// Closed details expose only their first summary. Out-of-flow overlays
-		// and clipped map geometry must never expand the preview viewport.
-		const children =
-			element.localName === "details" && !element.hasAttribute("open")
-				? [
-						Array.from(element.children).find(
-							(child) => child.localName === "summary",
-						),
-					]
-				: element.children;
-		for (const child of children) {
-			if (child)
-				pending.push({
-					element: child,
-					clipTop: childTop,
-					clipBottom: childBottom,
-				});
-		}
-	}
-	// Authored floating notes are demo content, unlike transient menus and tooltips.
-	for (const note of documentNode.querySelectorAll(
-		"tp-post-it[data-post-it-floating]",
-	)) {
-		if (note.getClientRects().length === 0) continue;
-		const rect = note.getBoundingClientRect();
-		const paper = note
-			.querySelector("[data-post-it-paper]")
-			?.getBoundingClientRect();
-		renderedContentHeight = Math.max(
-			renderedContentHeight,
-			rect.bottom + 8,
-			(paper?.bottom ?? 0) + 8,
-		);
-	}
-	const bodyStyle = documentNode.defaultView?.getComputedStyle(
-		documentNode.body,
-	);
-	const bodyPadding =
-		(bodyStyle === undefined
-			? 0
-			: Number.parseFloat(bodyStyle.paddingTop) || 0) +
-		(bodyStyle === undefined
-			? 0
-			: Number.parseFloat(bodyStyle.paddingBottom) || 0);
-	const height =
-		renderedContentHeight > 0
-			? renderedContentHeight + bodyPadding
-			: documentNode.body.getBoundingClientRect().height + bodyPadding;
-
-	return Math.ceil(height);
-}
-
-function syncIframeHeight(iframe: HTMLIFrameElement): void {
-	if (iframe.hasAttribute("popover")) return;
-	const height = measureIframeContentHeight(iframe);
-	const nextHeight = height > 0 ? `${String(height)}px` : "";
-	if (iframe.style.height === nextHeight) return;
-	if (nextHeight !== "") iframe.style.height = nextHeight;
-	else iframe.style.removeProperty("height");
 }
 
 /**
@@ -275,17 +173,25 @@ export abstract class TpMarkupViewer<
 	private iframeObservationRevision = 0;
 	private disconnectIframeLinks: (() => void) | null = null;
 	private disconnectIframeColor: (() => void) | null = null;
-	private iframeMutationObserver: MutationObserver | null = null;
-	private iframeResizeObserver: ResizeObserver | null = null;
+	private iframeHeight: IframeHeightObserver | null = null;
 	private iframeVisibilityObserver:
 		| MutationObserver
 		| IntersectionObserver
 		| null = null;
 	private iframeOverlayBridge: IframeOverlayBridge | null = null;
-	private iframeSyncFrame: number | null = null;
 
 	/** Code editor language used for the source pane. */
 	protected abstract readonly sourceLanguage: string;
+
+	/** Declarative source for viewers that support a value attribute. */
+	protected get initialValue(): string | null {
+		return null;
+	}
+
+	/** Accessible name of the source language shown on the toolbar. */
+	protected get sourceLabel(): string {
+		return languageLabel(this.sourceLanguage);
+	}
 
 	/** Output modes offered by the viewer. The first mode is selected initially. */
 	protected abstract readonly outputModes: readonly MarkupViewerMode<TMode>[];
@@ -311,7 +217,16 @@ export abstract class TpMarkupViewer<
 			"mode",
 			"src",
 			"show-code",
+			"readonly",
 		];
+	}
+
+	/** Keep the source readable while preventing user edits. */
+	public get readonly(): boolean {
+		return this.hasAttribute("readonly");
+	}
+	public set readonly(value: boolean) {
+		this.toggleAttribute("readonly", value);
 	}
 
 	/** Uses the compact, single-example viewer interface. */
@@ -361,7 +276,11 @@ export abstract class TpMarkupViewer<
 	}
 
 	protected override attributeChangedCallback(name: string): void {
-		if (name === "src") this.pendingSource = undefined;
+		if (name === "readonly") {
+			if (this.responseEditor) this.responseEditor.readonly = this.readonly;
+			return;
+		}
+		if (name === "src" || name === "value") this.pendingSource = undefined;
 		if ((name === "mode" || name === "lite") && this.readResponseSource)
 			this.pendingSource = this.getValue();
 		if (this.isConnected) void this.render();
@@ -388,7 +307,7 @@ export abstract class TpMarkupViewer<
 		url: URL,
 	): Promise<TContext> | TContext;
 
-	private async resolveIncludes(source: string): Promise<string> {
+	protected async resolveIncludes(source: string): Promise<string> {
 		const language =
 			this.sourceLanguage === "stex" ? "latex" : this.sourceLanguage;
 		if (
@@ -572,7 +491,7 @@ export abstract class TpMarkupViewer<
 					editor.language = this.sourceLanguage;
 					editor.lineNumbers = false;
 					editor.wordWrap = true;
-					editor.readonly = false;
+					editor.readonly = this.readonly;
 					editor.setValue(currentExample.source);
 					this.responseEditor = editor;
 				}
@@ -630,22 +549,18 @@ export abstract class TpMarkupViewer<
 			};
 
 			if (examples.length > 1) {
-				const exampleSelect = document.createElement("select");
-				exampleSelect.setAttribute("aria-label", "Example");
-				for (const example of examples) {
-					const option = document.createElement("option");
-					option.value = example.label;
-					option.textContent = example.label;
-					exampleSelect.append(option);
-				}
+				const exampleSelect = createExampleSelect(
+					examples,
+					"",
+					"label",
+					this.ownerDocument,
+				);
 				exampleSelect.value = currentExample.label;
 				const label = document.createElement("label");
 				label.append(exampleSelect);
 				startControls.append(label);
 				exampleSelect.addEventListener("change", () => {
-					const selected = examples.find(
-						(example) => example.label === exampleSelect.value,
-					);
+					const selected = examples[exampleSelect.selectedIndex];
 					if (selected === undefined) return;
 					shareViewerExample(this, exampleSelect);
 					currentExample = { ...selected };
@@ -887,49 +802,11 @@ export abstract class TpMarkupViewer<
 		};
 
 		synchronizePreviewElements(documentNode);
-		this.iframeMutationObserver = new MutationObserver((mutations) => {
-			for (const mutation of mutations) {
-				for (const node of Array.from(mutation.addedNodes)) {
-					if (node instanceof ElementConstructor) {
-						synchronizePreviewElements(node);
-						if (node.matches("tp-post-it"))
-							this.iframeResizeObserver?.observe(node);
-						for (const note of node.querySelectorAll("tp-post-it"))
-							this.iframeResizeObserver?.observe(note);
-					}
-				}
-			}
-			this.scheduleIframeHeightSync(iframe);
-		});
-		this.iframeMutationObserver.observe(documentNode.body, {
-			attributes: true,
-			characterData: true,
-			childList: true,
-			subtree: true,
-		});
-
-		// Deliver notifications in the preview's layout cycle. Only the parent
-		// animation frame may write the iframe height.
-		const PreviewResizeObserver = documentNode.defaultView?.ResizeObserver;
-		if (PreviewResizeObserver) {
-			this.iframeResizeObserver = new PreviewResizeObserver(() => {
-				if (revision === this.iframeObservationRevision)
-					this.scheduleIframeHeightSync(iframe);
-			});
-			this.iframeResizeObserver.observe(documentNode.body);
-			for (const note of documentNode.querySelectorAll("tp-post-it"))
-				this.iframeResizeObserver.observe(note);
-		}
+		this.iframeHeight = observeIframeHeight(iframe, synchronizePreviewElements);
 	}
 
 	private scheduleIframeHeightSync(iframe: HTMLIFrameElement): void {
-		if (this.iframeSyncFrame !== null) return;
-		const observedDocument = iframe.contentDocument;
-		this.iframeSyncFrame = requestAnimationFrame(() => {
-			this.iframeSyncFrame = null;
-			if (iframe.isConnected && iframe.contentDocument === observedDocument)
-				syncIframeHeight(iframe);
-		});
+		if (iframe.isConnected) this.iframeHeight?.schedule();
 	}
 
 	private disconnectIframeResizeObserver(): void {
@@ -938,13 +815,8 @@ export abstract class TpMarkupViewer<
 		this.disconnectIframeColor?.();
 		this.disconnectIframeColor = null;
 		this.iframeObservationRevision += 1;
-		if (this.iframeSyncFrame !== null)
-			cancelAnimationFrame(this.iframeSyncFrame);
-		this.iframeSyncFrame = null;
-		this.iframeMutationObserver?.disconnect();
-		this.iframeMutationObserver = null;
-		this.iframeResizeObserver?.disconnect();
-		this.iframeResizeObserver = null;
+		this.iframeHeight?.disconnect();
+		this.iframeHeight = null;
 		this.iframeVisibilityObserver?.disconnect();
 		this.iframeVisibilityObserver = null;
 		this.iframeOverlayBridge?.disconnect();
@@ -960,7 +832,7 @@ export abstract class TpMarkupViewer<
 			return `
         <tp-toolbar class="tp-markup-viewer-lite-toolbar ${prefix}-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Viewer controls">
           <span class="tp-markup-viewer-toolbar-start">
-            <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="var(--${this.localName}-language-icon-size, 1.5em)" role="img" aria-label="${escapeHtml(languageLabel(this.sourceLanguage))}" title="${escapeHtml(languageLabel(this.sourceLanguage))}"></tp-icon>
+            <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="var(--${this.localName}-language-icon-size, 1.5em)" role="img" aria-label="${escapeHtml(this.sourceLabel)}" title="${escapeHtml(this.sourceLabel)}"></tp-icon>
             <tp-icon-button data-role="toggle-source" name="code" label="Show code" title="Show code" size="s" aria-pressed="${this.hasAttribute("show-code")}"></tp-icon-button>
             <tp-icon-button data-role="toggle-output" name="eye-outline" label="Show output" title="Show output" size="s" aria-pressed="true"></tp-icon-button>
           </span>
@@ -992,18 +864,22 @@ export abstract class TpMarkupViewer<
 		return `
       <tp-toolbar class="tp-markup-viewer-toolbar ${prefix}-toolbar tp-toolbar-embedded" role="toolbar" aria-label="Viewer controls">
         <span class="tp-markup-viewer-toolbar-start">
-          <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="var(--${this.localName}-language-icon-size, 1.5em)" role="img" aria-label="${escapeHtml(languageLabel(this.sourceLanguage))}" title="${escapeHtml(languageLabel(this.sourceLanguage))}"></tp-icon>
+          <tp-icon class="tp-markup-viewer-language" library="components" name="${iconName}" size="var(--${this.localName}-language-icon-size, 1.5em)" role="img" aria-label="${escapeHtml(this.sourceLabel)}" title="${escapeHtml(this.sourceLabel)}"></tp-icon>
           <tp-icon-button data-role="toggle-source" name="code" label="Show code" title="Show code" size="s" aria-pressed="${this.hasAttribute("show-code")}"></tp-icon-button>
           <tp-icon-button data-role="toggle-output" name="eye-outline" label="Show output" title="Show output" size="s" aria-pressed="true"></tp-icon-button>
         </span>
         <span class="tp-markup-viewer-start-controls ${prefix}-start-controls" data-role="start-controls"></span>
         <span class="tp-markup-viewer-toolbar-end">
-          <span class="tp-markup-viewer-output-actions" data-role="output-actions">
+          ${
+						this.outputModes.length > 1
+							? `<span class="tp-markup-viewer-output-actions" data-role="output-actions">
             <tp-icon-button data-role="output-mode" data-mode="${escapeHtml(initialMode)}" name="language-html" library="tp" label="Rendered HTML" title="Rendered HTML" size="s" aria-pressed="true"></tp-icon-button>
             ${htmlCodeMode ? `<tp-icon-button data-role="output-mode" data-mode="${escapeHtml(htmlCodeMode.value)}" name="code" library="tp" label="Generated HTML" title="Generated HTML" size="s" aria-pressed="false"></tp-icon-button>` : ""}
             ${structuralMode ? `<tp-icon-button data-role="output-mode" data-mode="${escapeHtml(structuralMode?.value ?? initialMode)}" name="tree" library="components" label="${escapeHtml(structuralMode?.label ?? "AST")}" title="${escapeHtml(structuralMode?.label ?? "AST")}" size="s" aria-pressed="false"></tp-icon-button>` : ""}
             <tp-divider orientation="vertical"></tp-divider>
-          </span>
+          </span>`
+							: ""
+					}
           <span class="tp-markup-viewer-editor-actions" data-role="editor-actions">
             <tp-icon-button data-role="toggle-editor-toolbar" name="keyboard-f1" label="Toggle editor toolbar" title="Toggle editor toolbar (F1)" size="s"></tp-icon-button>
             <tp-icon-button data-role="reset" name="refresh" label="Reset" title="Reset" size="s"></tp-icon-button>
@@ -1039,7 +915,9 @@ export abstract class TpMarkupViewer<
 			.map((value) => value.trim())
 			.filter(Boolean);
 		if (paths.length === 0) {
-			return this.extractExamples({ ...this.initialInlineExampleSource });
+			const example = { ...this.initialInlineExampleSource };
+			if (this.initialValue !== null) example.source = this.initialValue;
+			return this.extractExamples(example);
 		}
 
 		const examples: MarkupViewerExample<TContext>[] = [];

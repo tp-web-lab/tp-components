@@ -12,6 +12,10 @@
  * @tp-dependency tp-tree
  * @summary Generic tree component for interactive hierarchical editing.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { componentScriptSelector } from "../../utilities/component-script.js";

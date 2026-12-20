@@ -4,6 +4,7 @@
  */
 
 import { reportToolLoaded } from "@tp/tp-utilities";
+import { escapeHtml } from "@tp/tp-utilities/html";
 import { numberPageHtml } from "../../utilities/book-numbering.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { expandMarkupIncludes } from "../../utilities/markup-includes.js";
@@ -63,15 +64,6 @@ const highlightRuntimeByDocument = new WeakMap<
 export type TpRestructuredTextParserInstance = InstanceType<
 	typeof TpRestructuredTextParser
 >;
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 /**
  * Removes HTML embedding indentation from reStructuredText source.

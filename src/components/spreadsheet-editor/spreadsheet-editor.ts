@@ -49,6 +49,10 @@
  * @summary Excel-compatible formula functions.
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit SheetJS https://sheetjs.com/
  * @summary XLSX workbook import and export.
  */

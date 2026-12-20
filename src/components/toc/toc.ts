@@ -20,6 +20,10 @@
  * @tp-dependency tp-tree
  * @summary Generic tree component for interactive hierarchical editing.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { navigateDocumentAnchor } from "../../utilities/document-history.js";
@@ -27,9 +31,12 @@ import style from "./toc.css?inline";
 
 import "../tree/tree.js";
 import "../icon-button/icon-button.js";
-import { appendSidebarTools, type SidebarTools } from "../markup-multi-pages/sidebar-tools.js";
-import sidebarToolsStyle from "../markup-multi-pages/sidebar-tools.css?inline";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import sidebarToolsStyle from "../markup-multi-pages/sidebar-tools.css?inline";
+import {
+	appendSidebarTools,
+	type SidebarTools,
+} from "../markup-multi-pages/sidebar-tools.js";
 
 type TpTocPosition = "start" | "end" | "center";
 
@@ -176,7 +183,9 @@ export class TpToc extends TpRenderable {
 
 	protected attributeChangedCallback(name: string): void {
 		if (!this.isConnected) return;
-		const panel = this.querySelector<HTMLDetailsElement>(":scope > details[data-tp-toc-panel]");
+		const panel = this.querySelector<HTMLDetailsElement>(
+			":scope > details[data-tp-toc-panel]",
+		);
 		if (name === "open" && panel) {
 			panel.open = this.open;
 			return;
@@ -240,10 +249,15 @@ export class TpToc extends TpRenderable {
 		this.observer = null;
 		this.observedScope = null;
 
-		this.authoredOutline = this.querySelector<HTMLUListElement>(":scope > ul") ?? this.authoredOutline;
+		this.authoredOutline =
+			this.querySelector<HTMLUListElement>(":scope > ul") ??
+			this.authoredOutline;
 		const panel = document.createElement("details");
 		panel.setAttribute("data-tp-toc-panel", "");
-		panel.open = this.querySelector<HTMLDetailsElement>(":scope > details[data-tp-toc-panel]")?.open ?? this.open;
+		panel.open =
+			this.querySelector<HTMLDetailsElement>(
+				":scope > details[data-tp-toc-panel]",
+			)?.open ?? this.open;
 
 		const summary = document.createElement("summary");
 		summary.setAttribute("data-tp-toc-label", "");
@@ -255,7 +269,10 @@ export class TpToc extends TpRenderable {
 
 		const tree = document.createElement("tp-tree");
 		tree.setAttribute("guides", "");
-		tree.append(this.authoredOutline?.cloneNode(true) ?? this.renderTreeList(buildTocTree(this.collectHeadings())));
+		tree.append(
+			this.authoredOutline?.cloneNode(true) ??
+				this.renderTreeList(buildTocTree(this.collectHeadings())),
+		);
 		const controls = document.createElement("div");
 		controls.className = "tp-toc-controls";
 		this.tools = appendSidebarTools(controls, tree, nav);
@@ -447,7 +464,8 @@ function isGlobalElement(element: Element, scope: HTMLElement): boolean {
 
 	while (ancestor !== null && ancestor !== scope) {
 		if (
-			(ancestor.localName.includes("-") && !ancestor.matches("tp-accordion[data-document-sections]")) ||
+			(ancestor.localName.includes("-") &&
+				!ancestor.matches("tp-accordion[data-document-sections]")) ||
 			ancestor.matches("[data-tp-toc-scope], article, main")
 		) {
 			return false;

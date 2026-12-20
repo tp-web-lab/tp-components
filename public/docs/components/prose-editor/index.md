@@ -376,7 +376,7 @@ All tp-components and external tools used by this component are loaded automatic
 
 | Loaded on demand | Role |
 | --- | --- |
-| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures. |
+| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures. |
 
 ### External
 

@@ -3,6 +3,8 @@
  * @summary Utilities for formatting HTML code snippets for display.
  */
 
+import { escapeHtml, escapeHtmlText } from "@tp/tp-utilities/html";
+
 const VOID_TAGS = new Set([
 	"area",
 	"base",
@@ -56,22 +58,6 @@ const INLINE_TAGS = new Set([
 	"var",
 	"wbr",
 ]);
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
-
-function escapeHtmlText(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;");
-}
-
 function readAttributes(element: Element): string {
 	const parts: string[] = [];
 

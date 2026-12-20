@@ -81,6 +81,16 @@ describe("tp-control", () => {
 		expect(scope.getAttribute("dir")).toBe("rtl");
 		control.querySelector("tp-color")?.setAttribute("preset", "tp-red");
 		expect(scope.classList.contains("tp-red")).toBe(true);
+		scope.id = "deck";
+		control.anchor = "#deck";
+		control.value = "dir,color,theme,fullscreen";
+		for (const tag of ["tp-dir", "tp-color", "tp-theme", "tp-fullscreen"]) {
+			expect(control.querySelector(tag)?.getAttribute("anchor")).toBe("#deck");
+		}
+		control.anchor = "";
+		expect(control.querySelector("tp-fullscreen")?.hasAttribute("anchor")).toBe(
+			false,
+		);
 	});
 	it("shares the enclosing brand scope instead of introducing a default palette", async () => {
 		const outer = document.createElement("section");

@@ -317,6 +317,16 @@
       ]
     }
   },
+  "tp-beamer": {},
+  "tp-beamer-viewer": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    }
+  },
   "tp-biblio": {},
   "tp-bibtex": {
     "in": {
@@ -600,6 +610,9 @@
       ]
     }
   },
+  "tp-component-api": {},
+  "tp-component-doc": {},
+  "tp-component-editor": {},
   "tp-component-viewer": {
     "src": {
       "choices": [
@@ -1487,6 +1500,47 @@
     }
   },
   "tp-map": {
+    "basemap": {
+      "values": [
+        "osm",
+        "silent",
+        "world",
+        "europe",
+        "africa",
+        "america",
+        "asia",
+        "oceania",
+        "middle-east"
+      ]
+    },
+    "marker-style": {
+      "values": [
+        "pin",
+        "dot"
+      ]
+    },
+    "projection": {
+      "values": [
+        "flat",
+        "globe"
+      ]
+    },
+    "routing": {
+      "values": [
+        "driving",
+        "cycling",
+        "walking"
+      ]
+    },
+    "season": {
+      "values": [
+        "none",
+        "march",
+        "june",
+        "september",
+        "december"
+      ]
+    },
     "src": {
       "choices": [
         {
@@ -3156,6 +3210,15 @@
     }
   },
   "tp-tikz": {},
+  "tp-tikz-viewer": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    }
+  },
   "tp-timefield": {
     "label-position": {
       "values": [

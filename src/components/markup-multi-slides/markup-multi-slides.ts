@@ -5,6 +5,10 @@
 
 // tp-docgen:dependencies:start
 /**
+ * @tp-dependency tp-control
+ * @summary Selects which interface controllers appear in a compact toolbar.
+ */
+/**
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
@@ -28,8 +32,18 @@
  * @tp-dependency tp-text-to-speech
  * @summary Reads textual component content aloud with the Web Speech API.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
+import {
+	isSlideStep,
+	type SlideMove,
+	SlideNavigation,
+} from "@tp/tp-utilities/slides";
+import "../control/control.js";
 import "../icon-button/icon-button.js";
 import type { TpComponentStyle } from "../base/base.js";
 import { TpMarkupMultiPages } from "../markup-multi-pages/markup-multi-pages.js";
@@ -107,23 +121,22 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 
 	private readonly playback = new SlidePlayback(
 		() => {
-			const step = this.progressIndex < this.progressSteps.length;
 			this.automaticNavigation = true;
-			const advanced = this.advanceProgress();
-			if (advanced && !step)
-				this.automaticHash =
-					this.ownerDocument.defaultView?.location.hash ?? null;
-			this.automaticNavigation = false;
-			return !advanced ? "end" : step ? "step" : "slide";
+			try {
+				const result = this.moveProgress(1);
+				if (result === "slide")
+					this.automaticHash =
+						this.ownerDocument.defaultView?.location.hash ?? null;
+				return result;
+			} finally {
+				this.automaticNavigation = false;
+			}
 		},
 		() => this.syncAutoControls(),
 		() => {
-			this.progressIndex = 0;
-			for (const element of this.progressElements) {
-				element.setAttribute("data-slide-fragment-hidden", "");
-				element.setAttribute("aria-hidden", "true");
-			}
-			this.updateArrowStates();
+			this.slides.restart();
+			this.showFragments(false);
+			this.updateNavigationControls();
 		},
 	);
 	private automaticNavigation = false;
@@ -172,10 +185,10 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 	private navigationObserver: MutationObserver | null = null;
 	private navigationSyncPending = false;
 	private progressElements: HTMLElement[] = [];
-	private progressSteps: number[] = [];
-	private progressIndex = 0;
+	private readonly slides = new SlideNavigation();
 	private progressPage = "";
-	private revealPreviousSlideOnLoad = false;
+	private revealOnLoad: string | null = null;
+	private fragmentSteps: number[] = [];
 
 	protected override connectedCallback(): void {
 		const mode = new URL(this.ownerDocument.URL).searchParams.get("mode");
@@ -230,7 +243,7 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		if (
 			target instanceof Element &&
 			target.closest(
-				"input, textarea, select, button, a, tp-menu, [contenteditable], tp-code-editor, [data-slide-notes-panel], [data-slide-notes]",
+				"input, textarea, select, button, a, tp-control, tp-menu, [contenteditable], tp-code-editor, [data-slide-notes-panel], [data-slide-notes]",
 			) !== null
 		)
 			return;
@@ -280,52 +293,38 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 
 	/** Reveals the next fragment or opens the next slide; returns whether navigation advanced. */
 	public advanceProgress(): boolean {
-		const step = this.progressSteps[this.progressIndex];
-		if (step !== undefined) {
-			for (const element of this.progressElements) {
-				if (Number(element.dataset.slideStep) !== step) continue;
-				element.removeAttribute("data-slide-fragment-hidden");
-				element.removeAttribute("aria-hidden");
-			}
-			this.progressIndex += 1;
-			this.updateArrowStates();
-			return true;
-		}
-		return this.goToRelativeSlide(1);
+		return this.moveProgress(1) !== "end";
 	}
 
 	/** Hides the last revealed fragment or opens the previous slide; returns whether navigation moved. */
 	public rewindProgress(): boolean {
-		if (this.progressIndex > 0) {
-			this.progressIndex -= 1;
-			const step = this.progressSteps[this.progressIndex];
-			for (const element of this.progressElements) {
-				if (Number(element.dataset.slideStep) !== step) continue;
-				element.setAttribute("data-slide-fragment-hidden", "");
-				element.setAttribute("aria-hidden", "true");
-			}
-			this.updateArrowStates();
-			return true;
-		}
-		this.revealPreviousSlideOnLoad = true;
-		if (this.goToRelativeSlide(-1)) return true;
-		this.revealPreviousSlideOnLoad = false;
-		return false;
+		return this.moveProgress(-1) !== "end";
 	}
 
-	private goToRelativeSlide(offset: -1 | 1): boolean {
-		const links = Array.from(
-			this.querySelectorAll<HTMLAnchorElement>(
+	private moveProgress(direction: -1 | 1): SlideMove["kind"] {
+		const change = this.slides.move(direction);
+		if (change.kind === "step") {
+			this.showFragments(change.visible, change.step);
+			this.updateNavigationControls();
+		} else if (change.kind === "slide") {
+			const destination = this.querySelectorAll<HTMLAnchorElement>(
 				".tp-markup-multi-pages-sidebar a[href]",
-			),
-		);
-		const index = links.findIndex(
-			(link) => link.getAttribute("aria-current") === "page",
-		);
-		const destination = links[index + offset];
-		if (destination === undefined) return false;
-		destination.click();
-		return true;
+			)[change.index];
+			if (!destination) return "end";
+			this.revealOnLoad = change.revealAll ? destination.href : null;
+			destination.click();
+		}
+		return change.kind;
+	}
+
+	private showFragments(visible: boolean, step?: number): void {
+		for (const element of this.progressElements) {
+			if (step !== undefined && Number(element.dataset.slideStep) !== step)
+				continue;
+			element.toggleAttribute("data-slide-fragment-hidden", !visible);
+			if (visible) element.removeAttribute("aria-hidden");
+			else element.setAttribute("aria-hidden", "true");
+		}
 	}
 
 	private observeNavigation(): void {
@@ -339,6 +338,7 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 			attributes: true,
 			attributeFilter: [
 				"aria-current",
+				"data-slide-step",
 				"open",
 				"data-tp-markdown-rendered",
 				"data-tp-asciidoc-rendered",
@@ -360,11 +360,10 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 
 	private syncNavigation(): void {
 		this.syncModeMenu();
-		this.querySelectorAll(".tp-markup-multi-pages-page-nav").forEach(
-			(navigation) => {
-				navigation.remove();
-			},
-		);
+		for (const navigation of this.querySelectorAll(
+			".tp-markup-multi-pages-page-nav",
+		))
+			navigation.remove();
 
 		const links = Array.from(
 			this.querySelectorAll<HTMLAnchorElement>(
@@ -378,15 +377,22 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 			".tp-markup-multi-slides-navigation",
 		);
 
-		if (index < 0 || links.length === 0) {
+		const current = links[index];
+		if (!current) {
 			existing?.remove();
 			return;
 		}
 
-		this.syncProgress();
+		this.syncProgress(current.href, index, links.length);
 		this.syncAutomatic();
 
 		const signature = `${index}:${links.length}`;
+		// Controllers create additional menus when readers enable tools.
+		for (const menu of existing?.querySelectorAll("tp-control tp-dropdown") ??
+			[]) {
+			if (menu.getAttribute("placement") !== "top")
+				menu.setAttribute("placement", "top");
+		}
 		if (existing?.dataset.signature === signature) return;
 		if (existing) {
 			this.syncSlideTicks(existing, links.length);
@@ -395,10 +401,8 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 				range.max = String(links.length);
 				range.value = String(index + 1);
 			}
-			const counter = existing.querySelector(".tp-markup-multi-slides-counter");
-			if (counter) counter.textContent = `${index + 1} / ${links.length}`;
 			existing.dataset.signature = signature;
-			this.updateArrowStates();
+			this.updateNavigationControls();
 			return;
 		}
 
@@ -409,6 +413,7 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 
 		const range = document.createElement("tp-numberfield");
 		range.range = true;
+		range.dots = true;
 		range.list = this.ticksId;
 		range.min = "1";
 		range.max = String(links.length);
@@ -422,16 +427,20 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 
 		const controls = document.createElement("span");
 		controls.className = "tp-markup-multi-slides-controls";
+		const controller = this.ownerDocument.createElement("tp-control");
+		this.dataset.slideDeck = this.ticksId;
+		controller.anchor = `[data-slide-deck="${this.ticksId}"]`;
 		controls.append(
 			this.createArrow("previous", "arrow-left", "Previous step or slide"),
-			this.createCounter(index, links.length),
+			this.createCounter(),
 			this.createArrow("next", "arrow-right", "Next step or slide"),
+			controller,
 		);
 
 		navigation.append(range, controls);
 		this.syncSlideTicks(navigation, links.length);
 		this.querySelector(".tp-markup-multi-pages")?.append(navigation);
-		this.updateArrowStates();
+		this.updateNavigationControls();
 		this.syncAutoControls();
 	}
 
@@ -453,11 +462,8 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		);
 	}
 
-	private syncProgress(): void {
-		const page =
-			this.querySelector<HTMLAnchorElement>(
-				'.tp-markup-multi-pages-sidebar a[aria-current="page"]',
-			)?.href ?? "";
+	// A standalone slide can play narrated fragments without a sidebar.
+	private syncProgress(page = "", index = 0, count = 1): void {
 		const elements = Array.from(
 			this.querySelectorAll<HTMLElement>(
 				".tp-markup-multi-pages-content [data-slide-step]",
@@ -465,38 +471,34 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		).filter((element) => {
 			const step = Number(element.dataset.slideStep);
 			return (
-				Number.isInteger(step) &&
-				step >= 1 &&
-				element.closest("[data-slide-notes]") === null
+				isSlideStep(step) &&
+				element.closest("[data-slide-notes], .tp-beamer-player") === null
 			);
 		});
+		const steps = elements.map((element) => Number(element.dataset.slideStep));
 		const unchanged =
+			index === this.slides.index &&
+			count === this.slides.count &&
 			page === this.progressPage &&
 			elements.length === this.progressElements.length &&
 			elements.every(
-				(element, index) => element === this.progressElements[index],
+				(element, i) =>
+					element === this.progressElements[i] &&
+					steps[i] === this.fragmentSteps[i],
 			);
 		if (unchanged) return;
 
+		if (this.progressPage !== page && this.revealOnLoad !== page)
+			this.revealOnLoad = null;
+		this.showFragments(true);
 		this.progressPage = page;
 		this.progressElements = elements;
-		this.progressSteps = [
-			...new Set(elements.map((element) => Number(element.dataset.slideStep))),
-		].sort((left, right) => left - right);
-		this.progressIndex = this.revealPreviousSlideOnLoad
-			? this.progressSteps.length
-			: 0;
-		for (const element of elements) {
-			element.hidden = false;
-			if (this.revealPreviousSlideOnLoad) {
-				element.removeAttribute("data-slide-fragment-hidden");
-				element.removeAttribute("aria-hidden");
-			} else {
-				element.setAttribute("data-slide-fragment-hidden", "");
-				element.setAttribute("aria-hidden", "true");
-			}
-		}
-		this.revealPreviousSlideOnLoad = false;
+		this.fragmentSteps = steps;
+		const reveal = this.revealOnLoad === page;
+		this.slides.load(index, count, steps, reveal);
+		for (const element of elements) element.hidden = false;
+		this.showFragments(reveal);
+		this.updateNavigationControls();
 	}
 
 	private syncAutomatic(): void {
@@ -517,6 +519,8 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 				page.matches(
 					"[data-tp-markdown-rendered], [data-tp-asciidoc-rendered], [data-tp-restructuredtext-rendered], [data-tp-latex-rendered]",
 				));
+		if (ready && this.progressPage === this.revealOnLoad)
+			this.revealOnLoad = null;
 		this.playback.sync(
 			page,
 			reader instanceof TpTextToSpeech ? reader : null,
@@ -647,37 +651,26 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		return button;
 	}
 
-	private updateArrowStates(): void {
-		const links = Array.from(
-			this.querySelectorAll<HTMLAnchorElement>(
-				".tp-markup-multi-pages-sidebar a[href]",
-			),
-		);
-		const pageIndex = links.findIndex(
-			(link) => link.getAttribute("aria-current") === "page",
-		);
-		const previous = this.querySelector<HTMLElement>(
-			'[data-slide-direction="previous"]',
-		);
-		const next = this.querySelector<HTMLElement>(
-			'[data-slide-direction="next"]',
-		);
-		previous?.toggleAttribute(
-			"disabled",
-			this.progressIndex === 0 && pageIndex <= 0,
-		);
-		next?.toggleAttribute(
-			"disabled",
-			this.progressIndex >= this.progressSteps.length &&
-				pageIndex >= links.length - 1,
-		);
+	private updateNavigationControls(): void {
+		const counter = this.querySelector(".tp-markup-multi-slides-counter");
+		if (counter && counter.textContent !== this.slides.counter)
+			counter.textContent = this.slides.counter;
+		for (const direction of [-1, 1] as const) {
+			const name = direction === -1 ? "previous" : "next";
+			this.querySelector<HTMLElement>(
+				`[data-slide-direction="${name}"]`,
+			)?.toggleAttribute(
+				"disabled",
+				this.slides.preview(direction).kind === "end",
+			);
+		}
 	}
 
-	private createCounter(index: number, total: number): HTMLElement {
+	private createCounter(): HTMLElement {
 		const counter = document.createElement("span");
 		counter.className = "tp-markup-multi-slides-counter";
 		counter.setAttribute("aria-live", "polite");
-		counter.textContent = `${index + 1} / ${total}`;
+		counter.setAttribute("aria-atomic", "true");
 		return counter;
 	}
 

@@ -4,8 +4,8 @@ import { renderMarkdownToHtml } from "../markdown/markdown.js";
 import { TpMath } from "./math.js";
 
 const { render } = vi.hoisted(() => ({ render: vi.fn() }));
-vi.mock("@tp/tp-markdown/markdown/renderers/math", () => ({
-	default: { render },
+vi.mock("@tp/tp-utilities/mathjax", () => ({
+	renderMath: render,
 }));
 
 /** Generates a minimal MathJax SVG while preserving the supplied placeholder. */

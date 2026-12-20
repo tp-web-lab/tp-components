@@ -20,6 +20,15 @@
       "default": "\"default\""
     },
     {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "repository",
       "description": "Directory containing a project to load.",
       "reflected": false,
@@ -257,7 +266,13 @@
       "summary": "Prolog playground component."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-prolog-viewer></tp-prolog-viewer>\n  ```\n  Without explicit content, the viewer opens two empty editors: `program.pl` and `query.pl`.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-prolog-viewer>\n    <script type=\"tp/prolog\">\n      parent(ada, byron).\n      parent(byron, charles).\n\n      grandparent(Grandparent, Grandchild) :-\n        parent(Grandparent, Parent),\n        parent(Parent, Grandchild).\n    </script>\n  </tp-prolog-viewer>\n  ```\n  A single script without `filename` initializes `program.pl`; the viewer creates an empty `query.pl` editor so the user can enter a query.\n\n  ```html\n  <tp-prolog-viewer>\n    <script type=\"tp/prolog\" filename=\"program.pl\">\n      parent(ada, byron).\n      parent(byron, charles).\n\n      grandparent(Grandparent, Grandchild) :-\n        parent(Grandparent, Parent),\n        parent(Parent, Grandchild).\n    </script>\n    <script type=\"tp/prolog\" filename=\"query.pl\">\n      grandparent(ada, Grandchild).\n    </script>\n  </tp-prolog-viewer>\n  ```\n  Internal scripts may use `type=\"tp/prolog\"` (recommended) or `type=\"tp/prolog-viewer\"`.\n  Use `filename=\"program.pl\"` and `filename=\"query.pl\"` to initialize the two editors. Their content is dedented before it is added to the project.\n\n  The component also accepts `tp/prolog-viewer` and `tp/tp-prolog-viewer`.\n\nexternal file\n: ```html\n  <tp-prolog-viewer src=\"./example.json\"></tp-prolog-viewer>\n  ```\n  The `src` file describes the complete project, including its entry point and files.\n\n  `example.json`:\n\n  ```json\n  {\n    \"name\": \"Prolog viewer example\",\n    \"entry\": \"/program.pl\",\n    \"query\": \"/query.pl\",\n    \"files\": [\n      {\n        \"path\": \"/program.pl\",\n        \"language\": \"prolog\",\n        \"content\": \"parent(ada, byron).\\nparent(byron, charles).\\n\\ngrandparent(Grandparent, Grandchild) :-\\n  parent(Grandparent, Parent),\\n  parent(Parent, Grandchild).\"\n      },\n      {\n        \"path\": \"/query.pl\",\n        \"language\": \"prolog\",\n        \"content\": \"grandparent(ada, Grandchild).\"\n      }\n    ]\n  }\n  ```\n\n  ```html\n  <tp-prolog-viewer repository=\"./example/\"></tp-prolog-viewer>\n  ```\n  The `repository` directory contains the project metadata and files.\n\n  `.files.json`:\n\n  ```json\n  {\n    \"files\": [\n      \"program.pl\",\n      \"query.pl\"\n    ]\n  }\n  ```\n\n  `project.json`:\n\n  ```json\n  {\n    \"name\": \"Prolog repository example\",\n    \"entry\": \"/program.pl\",\n    \"query\": \"/query.pl\"\n  }\n  ```\n\n  `program.pl`:\n\n  ```prolog\n  parent(ada, byron).\n  parent(byron, charles).\n\n  grandparent(Grandparent, Grandchild) :-\n    parent(Grandparent, Parent),\n    parent(Parent, Grandchild).\n  ```\n\n  `query.pl`:\n\n  ```prolog\n  grandparent(ada, Grandchild).\n  ```\n\nJavascript API\n: ```js\n  import \"/components/prolog-viewer/prolog-viewer.js\";\n\n  const component = document.createElement(\"tp-prolog-viewer\");\n  component.setAttribute(\"src\", \"/docs/components/_shared/intro-projects/prolog.json\");\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Prolog Viewer",

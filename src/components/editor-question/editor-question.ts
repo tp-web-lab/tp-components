@@ -1,5 +1,6 @@
 /** @module components/editor-question */
 
+import { isIframeMessage } from "@tp/tp-utilities/iframe";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	rebaseSourceContent,
@@ -409,7 +410,7 @@ export abstract class TpEditorQuestion<
 	}
 	/** Accepts console bridge messages only from the active isolated test document. */
 	private readonly receiveResult = (event: MessageEvent): void => {
-		if (!this.frame || event.source !== this.frame.contentWindow) return;
+		if (!isIframeMessage(event, this.frame)) return;
 		const data = event.data as {
 			type?: string;
 			kind?: TpConsoleEntryKind;

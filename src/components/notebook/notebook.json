@@ -247,7 +247,7 @@
     },
     {
       "name": "tp-latex",
-      "summary": "Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures."
+      "summary": "Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures."
     },
     {
       "name": "tp-latex-viewer",
@@ -290,7 +290,13 @@
       "summary": "Provides an interactive TypeScript interpreter."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-notebook></tp-notebook>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-notebook>\n    <script type=\"tp/markdown\"># Calculation</script>\n    <script type=\"tp/python\">print(6 * 7)</script>\n  </tp-notebook>\n  ```\n\n  The component also accepts `tp/notebook` and `tp/tp-notebook`.\n\nexternal file\n: ```html\n  <tp-notebook src=\"./notebook.json\"></tp-notebook>\n  ```\n\n  ```html\n  <tp-notebook repository=\"./notebook/\"></tp-notebook>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/notebook/notebook.js\";\n\n  const component = document.createElement(\"tp-notebook\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/markdown\");\n  script.textContent = \"# Notebook example\\nHere is a notebook that combines AsciiDoc, HTML, LaTeX, Markdown and reStructuredText as markup languages, and Python and JavaScript as programming languages.\\n\\n## Calculation\\nWe perform a simple multiplication in Python to demonstrate the calculation.\";\n  component.append(script);\n  const script2 = document.createElement(\"script\");\n  script2.setAttribute(\"type\", \"tp/python\");\n  script2.setAttribute(\"query\", \"x\");\n  script2.textContent = \"x = 6 * 7\";\n  component.append(script2);\n  const script3 = document.createElement(\"script\");\n  script3.setAttribute(\"type\", \"tp/restructuredtext\");\n  script3.setAttribute(\"doctest\", \"\");\n  script3.textContent = \".. h2::\\n\\n   Verification\\n\\nWe use the doctest blocks in reStructuredText to verify the output of the Python code.\\n\\n>>> print(6 * 7)\\n42\";\n  component.append(script3);\n  const script4 = document.createElement(\"script\");\n  script4.setAttribute(\"type\", \"tp/html\");\n  script4.textContent = \"In JavaScript, we would have written the following code:\";\n  component.append(script4);\n  const script5 = document.createElement(\"script\");\n  script5.setAttribute(\"type\", \"tp/javascript\");\n  script5.setAttribute(\"query\", \"x\");\n  script5.textContent = \"const x = 6 * 7;\";\n  component.append(script5);\n  const script6 = document.createElement(\"script\");\n  script6.setAttribute(\"type\", \"tp/asciidoc\");\n  script6.textContent = \"== Result\\nThe result of the multiplication is displayed using Asciidoc and Mathjax:\\n\\nlatexmath:[x = 6 * 7 = 42]\";\n  component.append(script6);\n  const script7 = document.createElement(\"script\");\n  script7.setAttribute(\"type\", \"tp/latex\");\n  script7.textContent = \"\\\\section*{LaTeX and TP styles}\\nThe same result can be written in LaTeX: $6 \\\\times 7 = 42$.\\n\\n\\\\begin{itemize}\\n  \\\\item Ordinary lists use the shared TP styles.\\n  \\\\item Nested lists keep their hierarchy.\\n    \\\\begin{itemize}\\n      \\\\item This is a nested item.\\n    \\\\end{itemize}\\n\\\\end{itemize}\\n\\n\\\\wcTpCallout[variant=info,heading=LaTeX inside a component]{\\n  \\\\textbf{The component controls its appearance.}\\n  \\\\begin{itemize}\\n    \\\\item Keep the LaTeX source readable.\\n    \\\\item Reuse the same TP typography and list styles.\\n  \\\\end{itemize}\\n}\";\n  component.append(script7);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "Notebook",

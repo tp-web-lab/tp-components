@@ -42,6 +42,10 @@
  * @summary Sticky toolbar with start / center / end sections,
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit SWI-Prolog https://www.swi-prolog.org/
  * @summary Native debugger interception through the pinned swipl-wasm runtime.
  */

@@ -17,6 +17,10 @@
  * @tp-dependency tp-typescript-viewer
  * @summary Compact TypeScript code viewer and runner.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { TpPlaygroundQuestion } from "../playground-question/playground-question.js";

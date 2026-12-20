@@ -73,7 +73,13 @@
       "summary": "Callout component for highlighted contextual content."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-csv-table></tp-csv-table>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-csv-table heading=\"\">\n    <script type=\"tp/csv-table\">\n      Country,Capital\n      Estonia,Tallinn\n      Latvia,Riga\n      Lithuania,Vilnius\n    </script>\n  </tp-csv-table>\n  ```\n\n  The component also accepts `tp/csv-table` and `tp/tp-csv-table`.\n\nexternal file\n: ```html\n  <tp-csv-table src=\"/docs/components/csv-table/examples/initial-content.csv\"></tp-csv-table>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/csv-table/csv-table.js\";\n\n  const component = document.createElement(\"tp-csv-table\");\n  component.setAttribute(\"heading\", \"\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/csv-table\");\n  script.textContent = \"Country,Capital\\nEstonia,Tallinn\\nLatvia,Riga\\nLithuania,Vilnius\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "CSV table",

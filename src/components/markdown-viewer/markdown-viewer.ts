@@ -44,6 +44,10 @@
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
@@ -123,6 +127,7 @@ export function extractFencedExamples(source: string): MarkupViewerExample[] {
  * @cssprop [--tp-markdown-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-markdown-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-markdown-viewer-panel-threshold=60rem] Width below which viewer panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {string} src = "" - Comma-separated URLs of external Markdown example files.
  * @keyboard {Shift+Enter} Run the current source.

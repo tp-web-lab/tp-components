@@ -62,6 +62,7 @@ Javascript API
 
 ### Initial configuration
 
+- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
 - To load one or more programs, set `src` to a URL or comma-separated URLs.
 - To supply the initial program directly, set `value` to the Turtle instructions.
 - To open the editor alongside the drawing, add `show-code`.
@@ -232,7 +233,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

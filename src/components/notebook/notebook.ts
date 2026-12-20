@@ -80,7 +80,7 @@ import {
  */
 /**
  * @tp-dependency tp-latex
- * @summary Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures.
+ * @summary Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures.
  */
 /**
  * @tp-dependency tp-latex-viewer
@@ -121,6 +121,10 @@ import {
 /**
  * @tp-dependency tp-typescript
  * @summary Provides an interactive TypeScript interpreter.
+ */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
  */
 // tp-docgen:dependencies:end
 

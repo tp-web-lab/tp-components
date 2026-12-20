@@ -221,6 +221,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
 @summary LaTeX.js conversion and patched TikZJax assets.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

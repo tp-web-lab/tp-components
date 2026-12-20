@@ -66,6 +66,7 @@ Javascript API
 
 ### Initial configuration
 
+- Use `readonly` to hide the demo settings and keep the preview and source available.
 - To load a different component API manifest, set `api-src` to its URL.
 - To load an HTML example, set `src` to its URL.
 - To choose the component to inspect, set `tag` to its custom element name.

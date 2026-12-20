@@ -452,7 +452,7 @@ All tp-components and external tools used by this component are loaded automatic
 | --- | --- |
 | [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
 | [`<tp-html-viewer>`](#/components/html-viewer/index.md) | Interactive HTML viewer with editable source, live rendering, and DOM inspection. |
-| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures. |
+| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures. |
 | [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 | [`<tp-math>`](#/components/math/index.md) | Displays mathematical expressions as inline formulas or separate equations. |
 | [`<tp-prose-editor>`](#/components/prose-editor/index.md) | ProseMirror-based rich text editor component. |
@@ -467,6 +467,10 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
+@credit highlight.js https://highlightjs.org/
+@summary Source-code syntax highlighting.
+-->
+<!--
 @credit SheetJS https://sheetjs.com/
 @summary XLSX workbook import and export.
 -->
@@ -475,6 +479,7 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared parsers, games and rendering utilities.
 -->
 
+- [highlight.js](https://highlightjs.org/) : Source-code syntax highlighting.
 - [SheetJS](https://sheetjs.com/) : XLSX workbook import and export.
 - [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

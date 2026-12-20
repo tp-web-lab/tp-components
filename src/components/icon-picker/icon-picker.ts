@@ -17,8 +17,13 @@
  * @tp-dependency tp-radio-list
  * @summary Transforms a list into a group of radio buttons.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
+import { escapeHtmlAttribute } from "@tp/tp-utilities/html";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { tpInternalIcons } from "../icon/icon-internal.js";
 import style from "./icon-picker.css?inline";
@@ -84,14 +89,6 @@ const copyFormatValues: TpIconPickerCopyFormat[] = [
 
 function isCopyFormat(value: string): value is TpIconPickerCopyFormat {
 	return copyFormats.has(value as TpIconPickerCopyFormat);
-}
-
-function escapeHtmlAttribute(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;");
 }
 
 /**

@@ -55,9 +55,21 @@
       "types": "./dist/components/latex/latex.d.ts",
       "import": "./dist/components/latex/latex.js"
     },
+    "./components/beamer/beamer.js": {
+      "types": "./dist/components/beamer/beamer.d.ts",
+      "import": "./dist/components/beamer/beamer.js"
+    },
     "./components/tikz/tikz.js": {
       "types": "./dist/components/tikz/tikz.d.ts",
       "import": "./dist/components/tikz/tikz.js"
+    },
+    "./components/beamer-viewer/beamer-viewer.js": {
+      "types": "./dist/components/beamer-viewer/beamer-viewer.d.ts",
+      "import": "./dist/components/beamer-viewer/beamer-viewer.js"
+    },
+    "./components/tikz-viewer/tikz-viewer.js": {
+      "types": "./dist/components/tikz-viewer/tikz-viewer.d.ts",
+      "import": "./dist/components/tikz-viewer/tikz-viewer.js"
     },
     "./components/latex-viewer/latex-viewer.js": {
       "types": "./dist/components/latex-viewer/latex-viewer.d.ts",
@@ -410,18 +422,13 @@
     "d3-geo": "^3.1.1",
     "dompurify": "^3.4.12",
     "es-module-lexer": "^2.3.1",
+    "highlight.js": "^11.11.1",
     "js-yaml": "^5.2.2",
     "leaflet": "^1.9.4",
     "markdown-it": "^14.3.0",
-    "markdown-it-abbr": "^2.0.0",
     "markdown-it-anchor": "^9.2.1",
     "markdown-it-attrs": "^5.0.1",
     "markdown-it-deflist": "^4.0.0",
-    "markdown-it-footnote": "^4.0.0",
-    "markdown-it-ins": "^4.0.0",
-    "markdown-it-mark": "^4.0.0",
-    "markdown-it-sub": "^2.0.0",
-    "markdown-it-sup": "^2.0.0",
     "mathjax": "4.1.3",
     "mathlive": "0.111.1",
     "mermaid": "^11.16.0",
@@ -458,7 +465,6 @@
     "@types/markdown-it": "^14.1.2",
     "@types/markdown-it-anchor": "^7.0.0",
     "@types/markdown-it-attrs": "^4.1.3",
-    "@types/markdown-it-footnote": "^3.0.4",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.1.2",
     "@types/sql.js": "^1.4.11",

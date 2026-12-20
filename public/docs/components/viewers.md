@@ -7,9 +7,21 @@ Viewer components render source content and expose tools for inspecting, editing
 :::::: tp-grid { min-width="10rem" gap="1.5rem" }
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="beamer-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-beamer-viewer](beamer-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="latex-viewer" library="components" size="4em" aria-hidden="true"}
 
 [tp-latex-viewer](latex-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="tikz-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-tikz-viewer](tikz-viewer/index.md)
 :::
 
 ::: tp-center { intrinsic }

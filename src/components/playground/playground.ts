@@ -188,10 +188,19 @@ export abstract class TpPlayground<
 		return [
 			...TpRenderable.observedAttributes,
 			"repository",
+			"readonly",
 			"src",
 			"mode",
 			"lite",
 		];
+	}
+
+	/** Keep the source readable while preventing user edits. */
+	public get readonly(): boolean {
+		return this.hasAttribute("readonly");
+	}
+	public set readonly(value: boolean) {
+		this.toggleAttribute("readonly", value);
 	}
 
 	public get repository(): string {
@@ -636,6 +645,17 @@ export abstract class TpPlayground<
 		_oldValue: string | null,
 		_newValue: string | null,
 	): void {
+		if (name === "readonly" && this.viewerMode) {
+			for (const editor of this.querySelectorAll<TpCodeEditor>(
+				'[data-tp-programming-viewer-panel="code"] tp-code-editor',
+			)) {
+				const path = editor.getAttribute("filename");
+				editor.readonly =
+					this.readonly ||
+					(!!path && this.project.findFile(path)?.readonly === true);
+			}
+			return;
+		}
 		if (
 			(name === "mode" || name === "lite") &&
 			this.isConnected &&
@@ -1450,6 +1470,8 @@ export abstract class TpPlayground<
 		group.setAttribute("data-path", path);
 		const editor = document.createElement("tp-code-editor") as TpCodeEditor;
 		editor.setAttribute("filename", path);
+		editor.readonly =
+			this.readonly || this.project.findFile(path)?.readonly === true;
 		editor.setAttribute("language", language ?? inferLanguage(path));
 		editor.setAttribute("word-wrap", "");
 		editor.setValue(content);
@@ -2304,7 +2326,7 @@ export abstract class TpPlayground<
 		this.editorEl.setValue(file?.content ?? "");
 		this.isSyncingEditor = false;
 
-		if (file?.readonly === true) {
+		if (file?.readonly === true || (this.viewerMode && this.readonly)) {
 			this.editorEl.setAttribute("readonly", "");
 		} else {
 			this.editorEl.removeAttribute("readonly");

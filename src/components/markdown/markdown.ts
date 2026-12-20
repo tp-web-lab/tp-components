@@ -3,6 +3,7 @@
  * @summary Markdown rendering component.
  */
 
+import { escapeHtml } from "@tp/tp-utilities/html";
 import { pageNumbering } from "../../utilities/book-numbering.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
 import { DeferredVisibility } from "../../utilities/deferred-visibility.js";
@@ -56,15 +57,6 @@ type TpMarkdownRuntimeOptions = Parameters<
 type MarkdownRuntimeTask = () => Promise<void>;
 
 let markdownRuntimeQueue = Promise.resolve();
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 export async function renderMarkdownInto(
 	source: string,

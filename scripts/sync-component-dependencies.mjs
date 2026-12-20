@@ -162,7 +162,8 @@ function resolveLocalImport(file, specifier) {
 // imported on demand and must not become a structural dependency of a field.
 const optionalRuntimeCredits = {
   'tp-map': ['d3-geo'],
-  'tp-table-editor': ['xlsx'],
+  'tp-table-editor': ['xlsx', 'runtime:highlight'],
+  'tp-math': ['runtime:mathjax'],
   'tp-tikz': ['@tp/tp-latex', 'runtime:tikzjax'],
   'tp-mathfield': ['mathlive', 'runtime:mathjax'],
   'tp-fill-blank-question': ['@cortex-js/compute-engine'],

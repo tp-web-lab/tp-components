@@ -375,7 +375,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-graph-geometry></tp-graph-geometry>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-graph-geometry>\n    <script type=\"tp/geometry\">\n      point O = (0, 0)\n      circle c = circle(O, 5)\n    </script>\n  </tp-graph-geometry>\n  ```\n\n  The component also accepts `tp/graph-geometry` and `tp/tp-graph-geometry`.\n\nexternal file\n: ```html\n  <tp-graph-geometry src=\"/docs/components/graph-geometry/examples/circle.geometry\"></tp-graph-geometry>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/graph-geometry/graph-geometry.js\";\n\n  const component = document.createElement(\"tp-graph-geometry\");\n  component.setAttribute(\"src\", \"/docs/components/graph-geometry/examples/circle.geometry\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Geometry",

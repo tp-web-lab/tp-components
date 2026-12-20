@@ -5,6 +5,10 @@
 
 // tp-docgen:dependencies:start
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit highlight.js https://highlightjs.org/
  * @summary Source-code syntax highlighting.
  */
@@ -316,7 +320,9 @@ export class TpBase extends HTMLElement {
 		const pointer = TpBase.helpPointer;
 		await TpBase.helpPresenter().showHelpHierarchy(
 			selected,
-			TpBase.hoveredHelpElement === selected && pointer?.target === selected ? pointer : undefined,
+			TpBase.hoveredHelpElement === selected && pointer?.target === selected
+				? pointer
+				: undefined,
 		);
 	}
 

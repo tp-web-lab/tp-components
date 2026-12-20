@@ -10,7 +10,7 @@
     {
       "path": "/main.pl",
       "language": "prolog",
-      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-ocaml-notebook>\n  <script type=\\\"tp/markdown\\\"># OCaml functions\n\nRun all cells in order. The second cell uses the function defined by the first.</script>\n  <script type=\\\"tp/ocaml\\\" filename=\\\"functions.ml\\\" query=\\\"square 3;;\\\">\n    let square x = x * x;;\n  </script>\n  <script type=\\\"tp/markdown\\\">## Use the function\n\nThis cell uses the definition from the preceding cell.</script>\n  <script type=\\\"tp/ocaml\\\" filename=\\\"example.ml\\\" query=\\\"square 7;;\\\">\n  </script>\n</tp-ocaml-notebook>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
+      "content": ":- use_module(library(wasm)).\n\nshow_example :-\n    Range := document.createRange(),\n    Example := Range.createContextualFragment(\"<tp-ocaml-notebook>\n  <script type=\\\"tp/markdown\\\">\n    # OCaml functions\n\n    Run all cells in order. The second cell uses the function defined by the first.\n  </script>\n  <script type=\\\"tp/ocaml\\\" filename=\\\"functions.ml\\\" query=\\\"square 3;;\\\">\n    let square x = x * x;;\n  </script>\n  <script type=\\\"tp/markdown\\\">\n    ## Use the function\n\n    This cell uses the definition from the preceding cell.\n  </script>\n  <script type=\\\"tp/ocaml\\\" filename=\\\"example.ml\\\" query=\\\"square 7;;\\\">\n  </script>\n</tp-ocaml-notebook>\"),\n    Host := document.getElementById(\"example\"),\n    _ := Host.replaceChildren(Example).\n"
     },
     {
       "path": "/query.pl",

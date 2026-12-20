@@ -51,6 +51,7 @@
  * </tp-crossword>
  */
 
+import { escapeHtml } from "@tp/tp-utilities/html";
 import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
 // tp-docgen:dependencies:start
 /**
@@ -103,7 +104,12 @@ import { showGameRules, toggleGameHelp } from "../../utilities/game-header.js";
  */
 // tp-docgen:dependencies:end
 
-import { CrosswordEngine } from "@tp/tp-utilities/games/crossword";
+import {
+	CrosswordEngine,
+	normalizeClueKey,
+	splitClueLabel,
+	splitClueParts,
+} from "@tp/tp-utilities/games/crossword";
 import {
 	gameActivity,
 	mountLegacyGameHeader,
@@ -525,13 +531,7 @@ export class TpCrossword extends TpRenderable {
 	 * @private
 	 */
 	private splitClueLabel(clue: string): { label: string; text: string } {
-		const normalized = clue.trim();
-		const match = normalized.match(/^([A-Za-z0-9]+)\.\s*(.*)$/);
-		if (!match) {
-			return { label: "", text: normalized };
-		}
-
-		return { label: `${match[1]}.`, text: match[2] ?? "" };
+		return splitClueLabel(clue);
 	}
 
 	/**
@@ -542,7 +542,7 @@ export class TpCrossword extends TpRenderable {
 	 * @private
 	 */
 	private normalizeClueKey(label: string): string {
-		return label.replace(/\.$/, "").toUpperCase();
+		return normalizeClueKey(label);
 	}
 
 	/**
@@ -554,15 +554,7 @@ export class TpCrossword extends TpRenderable {
 	 * @private
 	 */
 	private splitClueParts(text: string): string[] {
-		const trimmed = text.trim();
-		if (trimmed === "") {
-			return [""];
-		}
-
-		return trimmed
-			.split(/(?<=\.)\s+(?=[A-ZÀ-ÖØ-Þ0-9])/u)
-			.map((part) => part.trim())
-			.filter((part) => part.length > 0);
+		return splitClueParts(text);
 	}
 
 	/**
@@ -573,12 +565,7 @@ export class TpCrossword extends TpRenderable {
 	 * @private
 	 */
 	private escapeHtml(value: string): string {
-		return value
-			.replaceAll("&", "&amp;")
-			.replaceAll("<", "&lt;")
-			.replaceAll(">", "&gt;")
-			.replaceAll('"', "&quot;")
-			.replaceAll("'", "&#39;");
+		return escapeHtml(value);
 	}
 
 	/**

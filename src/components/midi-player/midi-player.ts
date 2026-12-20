@@ -15,6 +15,10 @@
  * @tp-dependency tp-numberfield
  * @summary Numeric field with an optional native range slider.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { fetchSourceFile } from "../../utilities/source-file.js";

@@ -55,6 +55,8 @@ Javascript API
 
 ### Initial configuration
 
+- Open **Controllers** to the right of the navigation arrows to choose tools for this presentation. All tools, including **Fullscreen**, start unchecked. The selection stays in effect as you change slides.
+
 - To choose how slides advance automatically, set `auto` to `notes` or `timing`.
 - To retain a legacy brand setting, set `brand` to the legacy preset; use the toolbar to change the appearance.
 - To link the toolbar to the source repository, set `git` to the repository URL.
@@ -88,9 +90,9 @@ Javascript API
 
 `<tp-markup-multi-slides>` specializes `<tp-markup-multi-pages>`. It uses the same toolbar, splitter, sidebar, parsers, source display, fallback page, attributes, and full-window layout. Each linked document is one slide and can contain any markup supported by its format. The sidebar is hidden by default; add `menu` to show it initially.
 
-Its only visual differences are the responsive font size and the bottom navigation made of a [`tp-numberfield`](../numberfield/index.md) in `range` mode without `clearable`, a slide counter, and previous/next arrow buttons. The HTML, Markdown, AsciiDoc and reStructuredText multi-slides variants inherit this navigation. The slider displays the current slide number after its # marker.
+Its only visual differences are the responsive font size and the bottom navigation made of a [`tp-numberfield`](../numberfield/index.md) in `range` mode without `clearable`, a slide counter, navigation arrows and [tp-control](../control/index.md). The HTML, Markdown, AsciiDoc, LaTeX and reStructuredText multi-slides variants inherit this navigation. The slider displays the current slide number after its # marker.
 
-The slider has one native tick mark per slide, supplied by a `datalist` through the numberfield's `list` attribute. Marks update when the slide count changes; their appearance depends on the browser.
+Each dot on the slider marks one slide. The counter shows `1/3` for a slide without progressive content. On a slide with reveals, `2.1/3` means the first stage of slide 2 out of 3. Revealing the next group changes the counter to `2.2/3` and leaves the slider in place.
 
 #### Configuration
 
@@ -265,6 +267,10 @@ All tp-components and external tools used by this component are loaded automatic
 ### Internal
 
 <!--
+@tp-dependency tp-control
+@summary Selects which interface controllers appear in a compact toolbar.
+-->
+<!--
 @tp-dependency tp-icon-button
 @summary Accessible icon button component.
 -->
@@ -289,6 +295,7 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Reads textual component content aloud with the Web Speech API.
 -->
 
+- [`<tp-control>`](#/components/control/index.md) : Selects which interface controllers appear in a compact toolbar.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-markup-multi-pages>`](#/components/markup-multi-pages/index.md) : Multi-page documentation with support for multiple markup languages.
 - [`<tp-menu>`](#/components/menu/index.md) : Accessible menu component.
@@ -299,7 +306,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

@@ -3,11 +3,12 @@
  * @summary Utilities for loading, normalizing, and detecting source code blocks.
  */
 
-import { fetchSourceFile } from "./source-file.js";
+import { dedent } from "@tp/tp-utilities/text";
 import {
 	componentScriptLanguage,
 	componentScriptSelector,
 } from "./component-script.js";
+import { fetchSourceFile } from "./source-file.js";
 /**
  * Represents a resolved code block.
  *
@@ -68,60 +69,7 @@ const LANGUAGE_BY_EXTENSION: Record<string, string> = {
 	yml: "yaml",
 };
 
-/**
- * Removes shared indentation from a multi-line text block.
- *
- * Useful for cleaning the content of `<script type="...">`
- * or an indented `<template>` inside HTML.
- *
- * @summary Removes common indentation from multiline text.
- * @param input Text to normalize.
- * @returns Dedented text.
- */
-export function dedent(input: string): string {
-	const lines = input.replace(/\r\n/g, "\n").split("\n");
-
-	while (lines.length > 0 && lines[0]?.trim() === "") {
-		lines.shift();
-	}
-
-	while (lines.length > 0 && lines[lines.length - 1]?.trim() === "") {
-		lines.pop();
-	}
-
-	if (lines.length === 0) {
-		return "";
-	}
-
-	let minIndent: number | null = null;
-
-	for (const line of lines) {
-		if (line.trim() === "") {
-			continue;
-		}
-
-		const match = line.match(/^[\t ]*/);
-		const indent = match ? match[0].length : 0;
-
-		if (minIndent === null || indent < minIndent) {
-			minIndent = indent;
-		}
-	}
-
-	if (minIndent === null || minIndent === 0) {
-		return lines.join("\n");
-	}
-
-	return lines
-		.map((line) => {
-			if (line.trim() === "") {
-				return "";
-			}
-
-			return line.slice(minIndent);
-		})
-		.join("\n");
-}
+export { dedent };
 
 /**
  * Infers a language from a file name.

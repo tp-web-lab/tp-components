@@ -259,6 +259,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit Js_of_ocaml https://ocsigen.org/js_of_ocaml/
 @summary OCaml compilation and execution with observation hooks.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [Js_of_ocaml](https://ocsigen.org/js_of_ocaml/) : OCaml compilation and execution with observation hooks.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

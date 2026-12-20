@@ -212,7 +212,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-tangram></tp-tangram>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-tangram>\n    <script type=\"tp/tangram\">\n      # Convex 01 — reference image, left to right, top to bottom\n      # Grid spacing is the leg length of a small triangle.\n      grid sqrt2\n\n      triangle (0, 0) (1, 0) (1, 1)\n      square (1, 0) (2, 0) (2, 1) (1, 1)\n      triangle (2, 0) (3, 0) (2, 1)\n      parallelogram (2, 1) (3, 0) (4, 0) (3, 1)\n      triangle (0, 0) (2, 2) (0, 2)\n      triangle (1, 1) (3, 1) (2, 2)\n      triangle (0, 2) (2, 2) (0, 4)\n    </script>\n  </tp-tangram>\n  ```\n\n  The component also accepts `tp/tangram` and `tp/tp-tangram`.\n\nexternal file\n: ```html\n  <tp-tangram src=\"/docs/components/tangram/examples/square.txt\"></tp-tangram>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/tangram/tangram.js\";\n\n  const component = document.createElement(\"tp-tangram\");\n  component.setAttribute(\"src\", \"/docs/components/tangram/examples/convex-01.txt\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Tangram",

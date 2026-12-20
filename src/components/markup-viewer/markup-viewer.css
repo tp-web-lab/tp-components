@@ -2,6 +2,12 @@
   --tp-asciidoc-viewer-language-icon-size: 1.5em;
   --tp-asciidoc-viewer-panel-gap: 0;
   --tp-asciidoc-viewer-panel-threshold: 60rem;
+  --tp-beamer-viewer-language-icon-size: 1.5em;
+  --tp-beamer-viewer-panel-gap: 0;
+  --tp-beamer-viewer-panel-threshold: 60rem;
+  --tp-tikz-viewer-language-icon-size: 1.5em;
+  --tp-tikz-viewer-panel-gap: 0;
+  --tp-tikz-viewer-panel-threshold: 60rem;
   --tp-latex-viewer-language-icon-size: 1.5em;
   --tp-latex-viewer-panel-gap: 0;
   --tp-latex-viewer-panel-threshold: 60rem;

@@ -1,4 +1,4 @@
-tp-latex{display:block;min-width:0}
+tp-latex,tp-beamer{display:block;min-width:0}
 .tp-latex-output{overflow-wrap:anywhere}
 /* Standard lists are semantic HTML and inherit TP styles. These rules only
    position explicit custom LaTeX item labels. */

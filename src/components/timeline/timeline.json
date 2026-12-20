@@ -135,6 +135,11 @@
   ],
   "credits": [
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "DOMPurify",
       "url": "https://github.com/cure53/DOMPurify",
       "summary": "HTML sanitization."

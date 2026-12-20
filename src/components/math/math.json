@@ -111,9 +111,14 @@
   ],
   "credits": [
     {
-      "name": "tp-markdown",
-      "url": "https://www.npmjs.com/package/@tp/tp-markdown",
-      "summary": "Markdown parsing and rendering."
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
+      "name": "MathJax",
+      "url": "https://www.mathjax.org/",
+      "summary": "Mathematical notation rendering."
     }
   ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-math></tp-math>\n  ```\n\nvalue attribute\n: ```html\n  <tp-math value=\"a^2 + b^2 = c^2\"></tp-math>\n  ```\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-math>\n    <script type=\"tp/math\">\n      a^2 + b^2 = c^2\n    </script>\n  </tp-math>\n  ```\n\n  The component also accepts `tp/math` and `tp/tp-math`.\n\nexternal file\n: ```html\n  <tp-math src=\"/docs/components/math/examples/identity.txt\"></tp-math>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/math/math.js\";\n\n  const component = document.createElement(\"tp-math\");\n  component.setAttribute(\"value\", \"a^2 + b^2 = c^2\");\n  component.setAttribute(\"label\", \"a squared plus b squared equals c squared\");\n  document.body.append(component);\n  ```\n:::::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",

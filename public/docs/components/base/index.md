@@ -245,6 +245,11 @@ No eager internal dependency.
 @credit highlight.js https://highlightjs.org/
 @summary Source-code syntax highlighting.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [highlight.js](https://highlightjs.org/) : Source-code syntax highlighting.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

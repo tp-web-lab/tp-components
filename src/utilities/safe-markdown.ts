@@ -3,9 +3,8 @@
  * @summary Restricted Markdown rendering for generated explanations.
  */
 
-/** Restricted Markdown for generated explanations: no includes, scripts or interactive components. */
+import markdownMathJaxExtension from "@tp/tp-markdown/markdown/extensions/math/index";
 import DOMPurify from "dompurify";
-import markdownMathJaxExtension from "../languages/markdown/extensions/mathjax/index.js";
 import { createTpMarkdownParser } from "./markdown-source.js";
 
 /** Renders restricted Markdown to a sanitized document fragment. */

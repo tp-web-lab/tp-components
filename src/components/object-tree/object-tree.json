@@ -154,7 +154,13 @@
       "summary": "Generic tree component for interactive hierarchical editing."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-object-tree></tp-object-tree>\n  ```\n\n  The empty tree can be populated later from JavaScript with `setValue(value)`.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: The direct child script must contain a JavaScript expression whose result is the value to inspect.\n\n  ```html\n  <tp-object-tree>\n    <script type=\"tp/javascript\">\n      ({\n        component: 'tp-object-tree',\n        stable: true,\n        versions: [1, 2, 3]\n      })\n    </script>\n  </tp-object-tree>\n  ```\n\n  The component also accepts `tp/object-tree` and `tp/tp-object-tree`.\n\nexternal file\n: The `src` attribute loads and inspects a JSON file.\n\n  ```html\n  <tp-object-tree src=\"./component.json\"></tp-object-tree>\n  ```\n\n  `component.json`:\n\n  ```json\n  {\n    \"component\": \"tp-object-tree\",\n    \"stable\": true,\n    \"versions\": [1, 2, 3]\n  }\n  ```\n\n  When both are present, `src` takes precedence over the internal script.\n\nJavascript API\n: ```js\n  import \"/components/object-tree/object-tree.js\";\n\n  const component = document.createElement(\"tp-object-tree\");\n  document.body.append(component);\n  component.setValue({ title: \"Web components\", lessons: 12 });\n  ```\n:::",
   "userHelp": {
     "displayName": "Object tree",

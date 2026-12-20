@@ -55,6 +55,9 @@ const basic = {
  puzzle: "Assemble the mountain-lake image from twelve interlocking pieces. Drag a piece, open its rotation menu with a right-click, and use Show image to compare the target.",
  kakuro: "Complete the Wikipedia cross-sum grid with digits from 1 to 9, without repeating a digit within a run. Try Game/Note mode, Check and the reveal actions.",
  "word-cloud": "Compare the tp logo with the ranked word groups inside the circular silhouette. Empty list items create additional size steps between groups.",
+ beamer: "Reveal the question, then move through three frames using the arrows or the slider.",
+ "beamer-viewer": "Open Code, edit the question and run the presentation. Advance one step to reveal the new text.",
+ "tikz-viewer": "Show the source, move the top vertex of the blue triangle and run the drawing again.",
  "latex-viewer": "Show the source, edit the section or formula and run it. Switch to Generated HTML to inspect the conversion.",
  "latex-playground": "Edit main.tex, then run the project to update the heading and MathJax formula. Reset restores the original source.",
  latex: "Read a section with an inline MathJax formula.",
@@ -575,7 +578,7 @@ export function describeExample(component, label) {
  if (component === "carousel" && label === "Looping navigation") return "Use Next image after the last illustration to return to the first; Previous image also wraps in the other direction.";
  if (component === "latex-playground" && label === "A document in sections") return "Edit the introduction, calculation or conclusion file, then run main.tex to assemble the document with input commands.";
  if (component === "latex-playground" && label === "A document with a TikZ figure") return "Edit the explanation and the separate TikZ figure, then run main.tex to render both in one document.";
- if (label === "Basic usage" && (component === "latex-viewer" || component === "latex-playground")) return basic[component];
+ if (label === "Basic usage" && (component === "beamer-viewer" || component === "latex-viewer" || component === "latex-playground")) return basic[component];
   if (component === "turtle" && label === "Dashed line") return "Follow six strokes separated by gaps. Each iteration draws with forward and skips the gap with move.";
   if (component === "turtle" && label === "Olympic flag") return "Press Replay to see each of the six turtles take one step per round. The white turtle paints the fabric over the gray grid while the five colored turtles draw their rings on a higher layer.";
   if (component === "turtle" && label === "Polygon rosette") return "Trace a ring of eight triangles. A macro takes the side count and length, and an outer loop turns the turtle between polygons.";

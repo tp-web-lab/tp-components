@@ -10,25 +10,25 @@ It records static implementation evidence, not a certification. Keyboard paths, 
 
 | Measure | Result |
 | --- | --- |
-| Documented component pages | 260 |
-| Detailed accessibility contracts | 135 |
-| Static implementation reviews | 260 |
-| Component implementations with detected dedicated or shared test coverage | 241 |
+| Documented component pages | 263 |
+| Detailed accessibility contracts | 138 |
+| Static implementation reviews | 263 |
+| Component implementations with detected dedicated or shared test coverage | 245 |
 | Components containing keyboard handling | 55 |
 
 ### Source of semantics
 
-These categories are mutually exclusive and cover all 260 documented entries. Components in the first category may also use native or library controls.
+These categories are mutually exclusive and cover all 263 documented entries. Components in the first category may also use native or library controls.
 
 | Static classification | Components |
 | --- | ---: |
-| Explicit ARIA markup or state in the primary source | 133 |
-| Native HTML or accessible library controls, without local ARIA | 14 |
+| Explicit ARIA markup or state in the primary source | 137 |
+| Native HTML or accessible library controls, without local ARIA | 12 |
 | Component-owned pointer interaction without detected semantics | 1 |
-| No direct component-owned pointer interaction or exposed control detected | 110 |
+| No direct component-owned pointer interaction or exposed control detected | 111 |
 | Documentation aliases without a primary implementation file | 2 |
 
-For context, 112 components use a detected native HTML control or an accessible library control, including 98 that also contain explicit ARIA. ARIA is not a compliance score: native semantics should be preferred when sufficient, and delegated semantics may live in a composed component or dependency.
+For context, 112 components use a detected native HTML control or an accessible library control, including 100 that also contain explicit ARIA. ARIA is not a compliance score: native semantics should be preferred when sufficient, and delegated semantics may live in a composed component or dependency.
 
 Accessibility reporting is centralized in this appendix. Component pages do not repeat a generic Accessibility section. Source metadata retains implementation guarantees, consumer responsibilities, and keyboard behavior; automated checks do not replace human validation.
 
@@ -115,7 +115,7 @@ Each queue groups components where the static review still detects a specific ri
 - Reduced-motion review: None identified.
 - Focus-indicator review: None identified.
 - Small-text review: [`tp-avatar`](../../components/avatar/index.md)
-- Missing detected component test coverage: [`tp-asciidoc-blog`](../../components/asciidoc-blog/index.md), [`tp-component-api`](../../components/component-api/index.md), [`tp-javascript-interpreter-question`](../../components/javascript-interpreter-question/index.md), [`tp-markdown-blog`](../../components/markdown-blog/index.md), [`tp-ocaml-interpreter-question`](../../components/ocaml-interpreter-question/index.md), [`tp-ocaml-notebook`](../../components/ocaml-notebook/index.md), [`tp-ocaml-playground-question`](../../components/ocaml-playground-question/index.md), [`tp-ocaml-viewer`](../../components/ocaml-viewer/index.md), [`tp-ocaml-viewer-question`](../../components/ocaml-viewer-question/index.md), [`tp-prolog-interpreter-question`](../../components/prolog-interpreter-question/index.md), [`tp-python-interpreter-question`](../../components/python-interpreter-question/index.md), [`tp-restructuredtext-blog`](../../components/restructuredtext-blog/index.md), [`tp-scheme-notebook`](../../components/scheme-notebook/index.md), [`tp-scheme-playground-question`](../../components/scheme-playground-question/index.md), [`tp-scheme-viewer`](../../components/scheme-viewer/index.md), [`tp-scheme-viewer-question`](../../components/scheme-viewer-question/index.md), [`tp-typescript-interpreter-question`](../../components/typescript-interpreter-question/index.md)
+- Missing detected component test coverage: [`tp-asciidoc-blog`](../../components/asciidoc-blog/index.md), [`tp-component-api`](../../components/component-api/index.md), [`tp-javascript-interpreter-question`](../../components/javascript-interpreter-question/index.md), [`tp-markdown-blog`](../../components/markdown-blog/index.md), [`tp-ocaml-interpreter-question`](../../components/ocaml-interpreter-question/index.md), [`tp-ocaml-notebook`](../../components/ocaml-notebook/index.md), [`tp-ocaml-playground-question`](../../components/ocaml-playground-question/index.md), [`tp-ocaml-viewer`](../../components/ocaml-viewer/index.md), [`tp-ocaml-viewer-question`](../../components/ocaml-viewer-question/index.md), [`tp-prolog-interpreter-question`](../../components/prolog-interpreter-question/index.md), [`tp-python-interpreter-question`](../../components/python-interpreter-question/index.md), [`tp-restructuredtext-blog`](../../components/restructuredtext-blog/index.md), [`tp-scheme-notebook`](../../components/scheme-notebook/index.md), [`tp-scheme-playground-question`](../../components/scheme-playground-question/index.md), [`tp-scheme-viewer`](../../components/scheme-viewer/index.md), [`tp-scheme-viewer-question`](../../components/scheme-viewer-question/index.md)
 
 ## Future components
 
@@ -148,6 +148,8 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-avatar-group`](../../components/avatar-group/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-badge`](../../components/badge/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-base`](../../components/base/index.md) | Static | Yes | ARIA, keyboard handling, pointer handling | browser and human validation |
+| [`tp-beamer`](../../components/beamer/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
+| [`tp-beamer-viewer`](../../components/beamer-viewer/index.md) | Detailed | Yes | ARIA | browser and human validation |
 | [`tp-biblio`](../../components/biblio/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-bibtex`](../../components/bibtex/index.md) | Detailed | Yes | ARIA | browser and human validation |
 | [`tp-binary`](../../components/binary/index.md) | Static | Yes | native or library controls, ARIA, keyboard handling, pointer handling | browser and human validation |
@@ -183,7 +185,7 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-crossword`](../../components/crossword/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-cryptarithm`](../../components/cryptarithm/index.md) | Detailed | Yes | native or library controls, pointer handling | browser and human validation |
 | [`tp-csv-table`](../../components/csv-table/index.md) | Detailed | Yes | ARIA | browser and human validation |
-| [`tp-datefield`](../../components/datefield/index.md) | Static | Yes | native or library controls, pointer handling | browser and human validation |
+| [`tp-datefield`](../../components/datefield/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-diagram`](../../components/diagram/index.md) | Detailed | Yes | ARIA | browser and human validation |
 | [`tp-dialog`](../../components/dialog/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-diff-code-editor`](../../components/diff-code-editor/index.md) | Detailed | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
@@ -366,7 +368,8 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-theme`](../../components/theme/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-theorem`](../../components/theorem/index.md) | Detailed | Yes | ARIA | browser and human validation |
 | [`tp-tikz`](../../components/tikz/index.md) | Detailed | Yes | ARIA | browser and human validation |
-| [`tp-timefield`](../../components/timefield/index.md) | Static | Yes | native or library controls, pointer handling | browser and human validation |
+| [`tp-tikz-viewer`](../../components/tikz-viewer/index.md) | Detailed | Yes | ARIA | browser and human validation |
+| [`tp-timefield`](../../components/timefield/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-timeline`](../../components/timeline/index.md) | Detailed | Yes | native or library controls, ARIA, keyboard handling, pointer handling | browser and human validation |
 | [`tp-timer`](../../components/timer/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-toc`](../../components/toc/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
@@ -376,7 +379,7 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-turtle`](../../components/turtle/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-turtle-viewer`](../../components/turtle-viewer/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-typescript`](../../components/typescript/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
-| [`tp-typescript-interpreter-question`](../../components/typescript-interpreter-question/index.md) | Detailed | No | no component-owned interaction detected | no detected test coverage |
+| [`tp-typescript-interpreter-question`](../../components/typescript-interpreter-question/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-typescript-notebook`](../../components/typescript-notebook/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-typescript-playground`](../../components/typescript-playground/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-typescript-playground-question`](../../components/typescript-playground-question/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |

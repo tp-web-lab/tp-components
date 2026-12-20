@@ -35,6 +35,10 @@
  * @tp-dependency tp-turtle
  * @summary Turtle DSL rendering component.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
@@ -62,6 +66,7 @@ type Output = "render" | "html";
  * @cssprop [--tp-turtle-viewer-language-icon-size=1.5em] Size of the viewer icon.
  * @cssprop [--tp-turtle-viewer-panel-gap=0] Space between the editor and drawing.
  * @cssprop [--tp-turtle-viewer-panel-threshold=60rem] Width below which panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {string} src = "" - Comma-separated URLs of Turtle programs.
  * @attr {string} value = "" - Initial Turtle program.
  * @attr {boolean} lite = false - Use compact controls.

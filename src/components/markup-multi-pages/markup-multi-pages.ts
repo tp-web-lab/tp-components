@@ -4,6 +4,8 @@
  */
 
 import { numberDocumentHtml } from "@tp/tp-utilities";
+import { escapeHtml } from "@tp/tp-utilities/html";
+import { tryFetchSourceText } from "@tp/tp-utilities/resources";
 import { BookNumbering } from "../../utilities/book-numbering.js";
 import { revealSection } from "../../utilities/collapsible-sections.js";
 import {
@@ -14,7 +16,6 @@ import { DocumentHistory } from "../../utilities/document-history.js";
 import { DocumentSourceDrawer } from "../../utilities/document-source-editor.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
-import { fetchSourceFile } from "../../utilities/source-file.js";
 import "../global-listof/global-listof.js";
 import {
 	clearGlobalListCache,
@@ -152,15 +153,6 @@ import type {
 } from "./markup-multi-pages.types.js";
 
 const STYLE_ID = "tp-markup-multi-pages-styles";
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
 
 export type TpMarkupMultiPagesLanguage =
 	| "html"
@@ -1655,15 +1647,9 @@ export class TpMarkupMultiPages extends TpRenderable {
 	}
 
 	private async fetchText(href: string): Promise<string | null> {
-		try {
-			const response = await fetchSourceFile(href, { cache: "no-store" });
-			if (!response.ok) return null;
-			const source = await response.text();
-			if (this.isHtmlFallbackResponse(href, response, source)) return null;
-			return source;
-		} catch {
-			return null;
-		}
+		return tryFetchSourceText(href, (response, source) =>
+			this.isHtmlFallbackResponse(href, response, source),
+		);
 	}
 
 	private isHtmlFallbackResponse(

@@ -101,6 +101,11 @@
       "name": "tp-latex",
       "url": "https://www.npmjs.com/package/@tp/tp-latex",
       "summary": "LaTeX.js conversion and patched TikZJax assets."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
     }
   ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-bibtex></tp-bibtex>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-bibtex>\n    <script type=\"tp/bibtex\">\n      @book{ada, title={Notes}, author={Lovelace, Ada}, year={1843}}\n    </script>\n  </tp-bibtex>\n  ```\n\n  The component also accepts `tp/bibtex` and `tp/tp-bibtex`.\n\nexternal file\n: ```html\n  <tp-bibtex src=\"/docs/components/bibtex/examples/books.bib\"></tp-bibtex>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/bibtex/bibtex.js\";\n\n  const component = document.createElement(\"tp-bibtex\");\n  component.setAttribute(\"src\", \"/docs/components/bibtex/examples/books.bib\");\n  document.body.append(component);\n  ```\n:::::",

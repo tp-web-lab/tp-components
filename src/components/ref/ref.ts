@@ -36,6 +36,10 @@
  * @tp-dependency tp-tooltip
  * @summary Tooltip component.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";

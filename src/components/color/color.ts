@@ -24,6 +24,10 @@
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 // tp-docgen:dependencies:end
 
 import style from "./color.css?inline";
