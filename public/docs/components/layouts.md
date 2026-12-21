@@ -73,6 +73,12 @@ Layout components organize content into responsive structures, controlling spaci
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="object-tree" library="components" size="4em" aria-hidden="true"}
+
+[tp-object-tree](object-tree/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="sidebar" library="components" size="4em" aria-hidden="true"}
 
 [tp-sidebar](sidebar/index.md)

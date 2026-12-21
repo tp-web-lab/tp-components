@@ -57,6 +57,7 @@ import "../beamer/beamer.js";
 
 /**
  * The custom `<tp-beamer-viewer>` element displays editable Beamer source alongside an interactive presentation.
+ *
  * @summary Displays editable Beamer source alongside an interactive presentation.
  * @tagname tp-beamer-viewer
  * @accessibility Run the edited source with Shift+Enter and navigate slides with the arrow keys.

@@ -2,7 +2,7 @@
   "tagname": "tp-component-doc",
   "classname": "TpComponentDoc",
   "superclass": "TpRenderable",
-  "description": "Displays a component reference or one section from its manifest.",
+  "description": "Displays the reference for a component or one selected section.",
   "examples": [
     {
       "label": "Example 1",

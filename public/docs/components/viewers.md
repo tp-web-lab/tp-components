@@ -7,6 +7,12 @@ Viewer components render source content and expose tools for inspecting, editing
 :::::: tp-grid { min-width="10rem" gap="1.5rem" }
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="abc-music-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-abc-music-viewer](abc-music-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="beamer-viewer" library="components" size="4em" aria-hidden="true"}
 
 [tp-beamer-viewer](beamer-viewer/index.md)
@@ -31,6 +37,12 @@ Viewer components render source content and expose tools for inspecting, editing
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="diagram-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-diagram-viewer](diagram-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="html-viewer" library="components" size="4em" aria-hidden="true"}
 
 [tp-html-viewer](html-viewer/index.md)
@@ -43,15 +55,27 @@ Viewer components render source content and expose tools for inspecting, editing
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="lsystem-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-lsystem-viewer](lsystem-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="markdown-viewer" library="components" size="4em" aria-hidden="true"}
 
 [tp-markdown-viewer](markdown-viewer/index.md)
 :::
 
 ::: tp-center { intrinsic }
-:tp-icon:{name="object-tree" library="components" size="4em" aria-hidden="true"}
+:tp-icon:{name="math-viewer" library="components" size="4em" aria-hidden="true"}
 
-[tp-object-tree](object-tree/index.md)
+[tp-math-viewer](math-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="object-tree-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-object-tree-viewer](object-tree-viewer/index.md)
 :::
 
 ::: tp-center { intrinsic }
@@ -79,9 +103,27 @@ Viewer components render source content and expose tools for inspecting, editing
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="turtle-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-turtle-viewer](turtle-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="typescript-viewer" library="components" size="4em" aria-hidden="true"}
 
 [tp-typescript-viewer](typescript-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="word-cloud-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-word-cloud-viewer](word-cloud-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="xy-plot-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-xy-plot-viewer](xy-plot-viewer/index.md)
 :::
 
 ::::::

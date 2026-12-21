@@ -23,7 +23,8 @@ afterEach(() => {
 it("edits only Turtle instructions and restores the original drawing", async () => {
 	const v = mount({ lite: "", "show-code": "", width: "420", height: "210" });
 	const strokes = () =>
-		v.querySelectorAll("tp-turtle .tp-turtle-viewport path[fill=none]").length;
+		v.querySelectorAll("tp-turtle .tp-turtle-viewport path[stroke-linecap]")
+			.length;
 	await vi.waitFor(() => expect(strokes()).toBe(3));
 	expect(v.getValue()).toBe(triangle);
 	expect(v.querySelector("iframe")).toBeNull();
@@ -50,6 +51,14 @@ it("edits only Turtle instructions and restores the original drawing", async () 
 	);
 	expect(editor.language).toBe("tp-turtle");
 	editor.setValue(square);
+	v.querySelector<HTMLElement>('[data-role="language-help"]')?.click();
+	const drawer = v.querySelector("tp-drawer[data-language-help]");
+	expect(drawer?.getAttribute("label")).toBe("Turtle cheat sheet");
+	expect(drawer?.hasAttribute("open")).toBe(true);
+	expect(v.getValue()).toBe(square);
+	expect(strokes()).toBe(3);
+	drawer?.querySelector<HTMLElement>("[data-tp-drawer-close]")?.click();
+	expect(drawer?.hasAttribute("open")).toBe(false);
 	v.setAttribute("label", "Polygon");
 	expect(v.getValue()).toBe(square);
 	v.querySelector<HTMLElement>('[data-role="run"]')?.click();
@@ -76,6 +85,21 @@ it("recovers from invalid instructions in simple mode", async () => {
 	await vi.waitFor(() =>
 		expect(v.querySelector("tp-turtle [role=alert]")).toBeTruthy(),
 	);
+	v.showLanguageHelp();
+	const programs = v.querySelectorAll("tp-drawer[open] pre code");
+	expect(programs).toHaveLength(5);
+	for (const [index, count] of [4, 3, 3, 6, 12].entries()) {
+		const previous = v.querySelector("tp-turtle");
+		await v.setValue(programs[index]?.textContent ?? "");
+		await vi.waitFor(() => {
+			expect(v.querySelector("tp-turtle")).not.toBe(previous);
+			expect(
+				v.querySelectorAll(
+					"tp-turtle .tp-turtle-viewport path[stroke-linecap]",
+				),
+			).toHaveLength(count);
+		});
+	}
 	await v.setValue(square);
 	await vi.waitFor(() =>
 		expect(v.querySelector("tp-turtle .tp-turtle-viewport > svg")).toBeTruthy(),

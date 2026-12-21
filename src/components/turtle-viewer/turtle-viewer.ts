@@ -12,6 +12,10 @@
  * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
  */
 /**
+ * @tp-dependency tp-drawer
+ * @summary Drawer overlay component.
+ */
+/**
  * @tp-dependency tp-fullscreen
  * @summary Fullscreen controller button.
  */
@@ -42,7 +46,12 @@
 // tp-docgen:dependencies:end
 
 import { dedent } from "../../utilities/code.js";
+import {
+	configureLanguageHelp,
+	showViewerLanguageHelp,
+} from "../markup-viewer/language-help.js";
 import { TpMarkupViewer } from "../markup-viewer/markup-viewer.js";
+import { turtleHelp } from "./turtle-help.js";
 import "../turtle/turtle.js";
 
 const drawingOptions = [
@@ -64,6 +73,7 @@ type Output = "render" | "html";
  * @accessibility Provides a source editor so the drawing instructions can be read independently of the rendered picture.
  * @accessibilityresponsibility Describe the resulting drawing and its relevant spatial features.
  * @cssprop [--tp-turtle-viewer-language-icon-size=1.5em] Size of the viewer icon.
+ * @cssprop [--tp-turtle-viewer-language-help-width=min(34rem, 100vw)] Width of the Turtle cheat sheet.
  * @cssprop [--tp-turtle-viewer-panel-gap=0] Space between the editor and drawing.
  * @cssprop [--tp-turtle-viewer-panel-threshold=60rem] Width below which panels stack.
  * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
@@ -91,6 +101,17 @@ export class TpTurtleViewer extends TpMarkupViewer<Output> {
 		{ value: "html", label: "Generated HTML" },
 	] as const;
 	private preview?: { container: HTMLElement; source: string; mode: Output };
+
+	protected override configureControls(): void {
+		configureLanguageHelp(this, "Turtle cheat sheet", () =>
+			this.showLanguageHelp(),
+		);
+	}
+
+	/** Open the Turtle language reference alongside the drawing. */
+	public showLanguageHelp(): void {
+		showViewerLanguageHelp(this, turtleHelp);
+	}
 
 	static override get observedAttributes() {
 		return [...TpMarkupViewer.observedAttributes, "value", ...drawingOptions];

@@ -1,0 +1,60 @@
+<tp-html-viewer label="tp-math-viewer" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Change a denominator in the source and run the formula to check the sum.">
+      <tp-math-viewer show-code displaystyle><script type="tp/math">\frac{1}{2}+\frac{1}{3}=\frac{5}{6}</script></tp-math-viewer>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/math/math.js";
+      import "/components/math-viewer/math-viewer.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-math-viewer");
+      element1.setAttribute("show-code", "");
+      element1.setAttribute("displaystyle", "");
+
+      const element2 = document.createElement("script");
+      element2.setAttribute("type", "tp/math");
+      element2.textContent = "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}";
+      element1.append(element2);
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+
+    <div role="example" label="Compare presentation modes" data-description="Compare default, lite and simple presentations of the same source. In simple mode, edit the code and press &lt;kbd>Shift&lt;/kbd>+&lt;kbd>Enter&lt;/kbd> (Return) from the editor to update only that viewer.">
+      <section>
+      <h3>mode="default" — Standard controls</h3>
+      <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>
+      <tp-math-viewer mode="default">
+        <script type="tp/math">
+      \sqrt{x^2+y^2}
+        </script>
+      </tp-math-viewer>
+      </section>
+
+      <section>
+      <h3>mode="lite" — Compact controls</h3>
+      <p>Open Code to edit the source, then click Run or press <kbd>Shift</kbd>+<kbd>Enter</kbd> in the editor.</p>
+      <tp-math-viewer mode="lite">
+        <script type="tp/math">
+      \sqrt{x^2+y^2}
+        </script>
+      </tp-math-viewer>
+      </section>
+
+      <section>
+      <h3>mode="simple" — Editor and rendered output only</h3>
+      <p>Edit the code below, keep the cursor in the editor and press <kbd>Shift</kbd>+<kbd>Enter</kbd> (Return) to run it. This viewer has no Run button.</p>
+      <tp-math-viewer mode="simple">
+        <script type="tp/math">
+      \sqrt{x^2+y^2}
+        </script>
+      </tp-math-viewer>
+      </section>
+    </div>
+  </template>
+</tp-html-viewer>

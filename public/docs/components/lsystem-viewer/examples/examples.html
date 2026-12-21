@@ -1,0 +1,23 @@
+<tp-html-viewer label="tp-lsystem-viewer" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Change the number of iterations and run the definition to refine the Koch curve.">
+      <tp-lsystem-viewer show-code value="axiom: F&#10;iterations: 3&#10;angle: 60&#10;rule: F =&gt; F+F--F+F"></tp-lsystem-viewer>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/lsystem/lsystem.js";
+      import "/components/lsystem-viewer/lsystem-viewer.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-lsystem-viewer");
+      element1.setAttribute("show-code", "");
+      element1.setAttribute("value", "axiom: F\niterations: 3\nangle: 60\nrule: F => F+F--F+F");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

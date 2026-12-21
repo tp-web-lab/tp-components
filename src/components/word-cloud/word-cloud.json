@@ -17,7 +17,7 @@
       "static": false,
       "inherited": false,
       "type": "\"\"|\"default\"|\"red\"|\"orange\"|\"amber\"|\"yellow\"|\"lime\"|\"green\"|\"emerald\"|\"teal\"|\"glaz\"|\"cyan\"|\"sky\"|\"blue\"|\"indigo\"|\"violet\"|\"purple\"|\"fuchsia\"|\"pink\"|\"rose\"|\"zinc\"|\"ivory\"|\"stone\"",
-      "default": "\"glaz\""
+      "default": "\"default\""
     },
     {
       "name": "color",
@@ -26,7 +26,7 @@
       "static": false,
       "inherited": false,
       "type": "\"default\"|\"red\"|\"orange\"|\"amber\"|\"yellow\"|\"lime\"|\"green\"|\"emerald\"|\"teal\"|\"glaz\"|\"cyan\"|\"sky\"|\"blue\"|\"indigo\"|\"violet\"|\"purple\"|\"fuchsia\"|\"pink\"|\"rose\"|\"zinc\"|\"ivory\"|\"stone\"",
-      "default": "\"glaz\""
+      "default": "\"default\""
     },
     {
       "name": "rotate",

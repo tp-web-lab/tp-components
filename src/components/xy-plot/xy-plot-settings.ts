@@ -30,7 +30,13 @@ import type { TpDropdown } from "../dropdown/dropdown.js";
 
 let sourceMenuSequence = 0;
 type Control = TpTextfield | TpCodeEditor | TpRadioList;
-const kinds = ["xyFunctionGraph", "xyPolarGraph", "xyParametricGraph"];
+const automatic = "Automatic";
+const kinds = [
+	"xyFunctionGraph",
+	"xyPolarGraph",
+	"xyParametricGraph",
+	automatic,
+];
 const grids = ["both", "horizontal", "vertical", "none"];
 const declarations = [
 	["title", "Chart title", ""],
@@ -121,7 +127,7 @@ export class XYPlotSettings {
 			cluster.append(control);
 		}
 		const help = document.createElement("p");
-		help.textContent = `Clear optional fields to use their defaults. Bounds accept expressions such as PI/2. Use x for Cartesian curves and t for polar or parametric curves. Styles: solid, dashed, dotted, dash-dot. Vector dx and dy are displacements from (x, y). Samples: 2–${this.sampleLimit}. Changing graph kind starts a compatible curve; Reset restores the original definition.`;
+		help.textContent = `Clear optional fields to use their defaults. Bounds accept expressions such as PI/2. Use x for Cartesian curves and t for polar or parametric curves. Styles: solid, dashed, dotted, dash-dot. Vector dx and dy are displacements from (x, y). Samples: 2–${this.sampleLimit}. Automatic lets each named curve use function, polar or parametric. Changing a legacy kind starts a new example. Reset restores the original definition.`;
 		this.element.append(help);
 		for (const [name, label] of [
 			["functions", "Curves (optional line style before the interval)"],
@@ -208,7 +214,25 @@ export class XYPlotSettings {
 		this.report("Edit a setting to update the graph.");
 		this.element.addEventListener("tp-radio-list-change", (event) => {
 			if (this.updating) return;
-			if (event.target === this.field("kind")) {
+			if (
+				event.target === this.field("kind") &&
+				this.syncKind() === automatic
+			) {
+				if (!this.curveSyntax) {
+					const field = this.field("functions") as TpCodeEditor;
+					const legacy = field.getValue().trim();
+					this.curveSyntax = true;
+					this.assignmentSyntax = true;
+					// Legacy lists need a header. Start a named example just as
+					// selecting a specific kind starts a compatible curve.
+					field.setValue(
+						legacy
+							? "curve f = function(x, sin(x))\ncurve r = polar(t, 2)"
+							: "",
+					);
+					this.updateCurveLabel();
+				}
+			} else if (event.target === this.field("kind")) {
 				this.updating = true;
 				(this.field("functions") as TpCodeEditor).setValue(
 					(this.curveSyntax
@@ -323,13 +347,7 @@ export class XYPlotSettings {
 					.join("\n"),
 			);
 		}
-		const curves = this.field("functions");
-		const curveLabel = this.curveSyntax
-			? "Curves: curve f = function(x, expression)"
-			: "Curves (optional line style before the interval)";
-		curves.setAttribute("aria-label", curveLabel);
-		if (curves.previousElementSibling)
-			curves.previousElementSibling.textContent = `functions — ${curveLabel}`;
+		this.updateCurveLabel();
 
 		for (const name of ["points", "vectors"]) {
 			const control = this.field(name);
@@ -346,7 +364,15 @@ export class XYPlotSettings {
 		}
 		this.field("kind").setAttribute(
 			"value",
-			String(kinds.indexOf(diagram.kind) + 1),
+			String(
+				kinds.indexOf(
+					diagram.kind === "xyMixedGraph" ||
+						(this.curveSyntax &&
+							!/^\s*xy(?:Function|Parametric|Polar)Graph\b/m.test(source))
+						? automatic
+						: diagram.kind,
+				) + 1,
+			),
 		);
 		this.field("grid").setAttribute(
 			"value",
@@ -363,6 +389,7 @@ export class XYPlotSettings {
 		if (diagram.kind === "xyPolarGraph") {
 			this.field("theta-axis").value =
 				values.get("theta-axis") ?? values.get("t-axis") ?? "";
+			this.field("t-axis").value = "";
 		}
 		this.currentSource = source;
 		this.generated.setValue(source);
@@ -370,11 +397,23 @@ export class XYPlotSettings {
 		this.updating = false;
 	}
 
+	private updateCurveLabel(): void {
+		const curves = this.field("functions");
+		const curveLabel = this.curveSyntax
+			? "Named curves: function(x, …), polar(t, …), parametric(t, …, …)"
+			: "Curves (optional line style before the interval)";
+		curves.setAttribute("aria-label", curveLabel);
+		if (curves.previousElementSibling)
+			curves.previousElementSibling.textContent = `functions — ${curveLabel}`;
+	}
+
 	private syncKind(): string {
 		const kind =
 			kinds[Number(this.field("kind").value) - 1] ?? "xyFunctionGraph";
-		this.field("t-axis").hidden = kind !== "xyParametricGraph";
-		this.field("theta-axis").hidden = kind !== "xyPolarGraph";
+		this.field("t-axis").hidden =
+			kind !== automatic && kind !== "xyParametricGraph";
+		this.field("theta-axis").hidden =
+			kind !== automatic && kind !== "xyPolarGraph";
 		return kind;
 	}
 
@@ -382,12 +421,12 @@ export class XYPlotSettings {
 		clearTimeout(this.timer);
 		try {
 			const kind = this.syncKind();
-			const lines = [kind];
+			const lines = kind === automatic ? [] : [kind];
 			const separator = this.assignmentSyntax ? " = " : " ";
 			for (const [name, control] of this.controls) {
 				if (name === "kind" || name === "grid") continue;
-				if (name === "t-axis" && kind !== "xyParametricGraph") continue;
-				if (name === "theta-axis" && kind !== "xyPolarGraph") continue;
+				if ((name === "t-axis" || name === "theta-axis") && control.hidden)
+					continue;
 				const value = (
 					control.tagName === "TP-CODE-EDITOR"
 						? (control as TpCodeEditor).getValue()

@@ -18,6 +18,7 @@ import { TpLatex } from "../latex/latex.js";
 
 /**
  * The custom `<tp-beamer>` element displays a Beamer presentation with slide and overlay navigation.
+ *
  * @summary Displays a Beamer presentation with slide and overlay navigation.
  * @tagname tp-beamer
  * @accessibility Focus the presentation to navigate with the arrow keys.

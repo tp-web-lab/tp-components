@@ -2,7 +2,7 @@
   "tagname": "tp-component-api",
   "classname": "TpComponentApi",
   "superclass": "TpRenderable",
-  "description": "Opens the full TypeDoc class reference for a component.",
+  "description": "Displays the generated TypeDoc page for a component.",
   "examples": [
     {
       "label": "Example 1",

@@ -53,7 +53,7 @@ it.each([
 	"curve f = function(x, sin(x))\ncurve f = function(x, x)",
 	"curve f = function(x, sin(x))\npoint f = (0, 0)",
 	'curve f = function(x, sin(x))\nfunctions [["f", "x"]]',
-	"curve f = function(x, sin(x))\ncurve c = polar(t, 2)",
+	"xyFunctionGraph\ncurve f = function(x, sin(x))\ncurve c = polar(t, 2)",
 	"xyParametricGraph\ncurve f = function(x, sin(x))",
 	"curve f = nonsense(x, sin(x))",
 ])("rejects invalid named curves: %s", (source) =>
@@ -113,4 +113,48 @@ it("preserves named expressions, styles and ranges through form edits and undo",
 		expect(editor.getValue()).toContain("curve r = polar(t, 2)"),
 	);
 	expect(parseXYGraph(editor.getValue()).kind).toBe("xyPolarGraph");
+});
+
+it("keeps all mixed curves and both sampling intervals through settings and undo", async () => {
+	vi.stubGlobal(
+		"requestAnimationFrame",
+		vi.fn(() => 0),
+	);
+	const source = `theta-axis = [0, PI]
+t-axis = [0, 1]
+curve Sine = function(x, sin(x))
+curve Rose = polar(t, 2*cos(3*t))
+curve Ellipse = parametric(t, 3*cos(t), 2*sin(t))`;
+	const plot = new TpXYPlot();
+	plot.settings = true;
+	plot.textContent = source;
+	document.body.append(plot);
+	await vi.waitFor(() =>
+		expect(plot.querySelector(".tp-xy-plot-settings-source")).toBeTruthy(),
+	);
+	const editor = plot.querySelector<TpCodeEditor>(
+		".tp-xy-plot-settings-source",
+	);
+	const axis = plot.querySelector<HTMLElement & { value: string }>(
+		'[data-directive="t-axis"]',
+	);
+	if (!axis || !editor) throw Error("Missing fields");
+	expect(axis.hidden).toBe(false);
+	expect(
+		plot.querySelector<HTMLElement>('[data-directive="theta-axis"]')?.hidden,
+	).toBe(false);
+	axis.value = "[0, 3]";
+	axis.dispatchEvent(new Event("input", { bubbles: true }));
+	await vi.waitFor(() =>
+		expect(editor.getValue()).toContain("t-axis = [0, 3]"),
+	);
+	expect(editor.getValue()).not.toMatch(/^xy/);
+	expect(parseXYGraph(editor.getValue())).toMatchObject({
+		kind: "xyMixedGraph",
+		thetaAxis: [0, Math.PI],
+		tAxis: [0, 3],
+		functions: [{ label: "Sine" }, { label: "Rose" }, { label: "Ellipse" }],
+	});
+	plot.undo();
+	expect(editor.getValue()).toBe(source);
 });

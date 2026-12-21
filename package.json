@@ -67,6 +67,14 @@
       "types": "./dist/components/beamer-viewer/beamer-viewer.d.ts",
       "import": "./dist/components/beamer-viewer/beamer-viewer.js"
     },
+    "./components/math-viewer/math-viewer.js": {
+      "types": "./dist/components/math-viewer/math-viewer.d.ts",
+      "import": "./dist/components/math-viewer/math-viewer.js"
+    },
+    "./components/object-tree-viewer/object-tree-viewer.js": {
+      "types": "./dist/components/object-tree-viewer/object-tree-viewer.d.ts",
+      "import": "./dist/components/object-tree-viewer/object-tree-viewer.js"
+    },
     "./components/tikz-viewer/tikz-viewer.js": {
       "types": "./dist/components/tikz-viewer/tikz-viewer.d.ts",
       "import": "./dist/components/tikz-viewer/tikz-viewer.js"
@@ -346,7 +354,7 @@
     "quality:slides:report": "node scripts/generate-slides-quality-report.mjs",
     "quality:slides:check": "node scripts/generate-slides-quality-report.mjs --check",
     "quality:slides": "pnpm test:quality:slides && pnpm quality:slides:report && pnpm quality:report",
-    "test:quality:viewers": "vitest run src/components/{javascript-viewer,prolog-viewer,python-viewer,sql-viewer,typescript-viewer,asciidoc-viewer,html-viewer,markdown-viewer,object-tree,restructuredtext-viewer,markup-viewer}/*.test.ts src/components/{programming-viewers,asciidoc-components,markdown-components}.test.ts --no-file-parallelism --coverage.enabled --coverage.provider=v8 --coverage.reporter=json-summary --coverage.include='src/components/{javascript-viewer,prolog-viewer,python-viewer,sql-viewer,typescript-viewer,asciidoc-viewer,html-viewer,markdown-viewer,object-tree,restructuredtext-viewer,markup-viewer}/*.ts' --coverage.exclude='src/**/*.test.ts' --coverage.reportsDirectory=config/viewers-quality-coverage",
+    "test:quality:viewers": "vitest run src/components/{javascript-viewer,prolog-viewer,python-viewer,sql-viewer,typescript-viewer,asciidoc-viewer,html-viewer,markdown-viewer,math-viewer,object-tree,object-tree-viewer,restructuredtext-viewer,markup-viewer}/*.test.ts src/components/{programming-viewers,asciidoc-components,markdown-components}.test.ts --no-file-parallelism --coverage.enabled --coverage.provider=v8 --coverage.reporter=json-summary --coverage.include='src/components/{javascript-viewer,prolog-viewer,python-viewer,sql-viewer,typescript-viewer,asciidoc-viewer,html-viewer,markdown-viewer,math-viewer,object-tree,object-tree-viewer,restructuredtext-viewer,markup-viewer}/*.ts' --coverage.exclude='src/**/*.test.ts' --coverage.reportsDirectory=config/viewers-quality-coverage",
     "quality:viewers:report": "node scripts/generate-viewers-quality-report.mjs",
     "quality:viewers:check": "node scripts/generate-viewers-quality-report.mjs --check",
     "quality:viewers": "pnpm test:quality:viewers && pnpm quality:viewers:report && pnpm quality:report",

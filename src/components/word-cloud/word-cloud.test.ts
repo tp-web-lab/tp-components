@@ -27,6 +27,10 @@ it.each([
 		await vi.waitFor(() =>
 			expect(cloud.hasAttribute("data-cloud-ready")).toBe(true),
 		);
+		expect(cloud.querySelector("svg[data-word-cloud].tp-default")).toBeTruthy();
+		expect(
+			cloud.querySelector("[data-word-cloud-background].tp-default"),
+		).toBeTruthy();
 		const first = cloud.querySelector(`svg[data-word-cloud] > ${tag}`);
 		expect(first).toBeTruthy();
 		const size = Number(first?.getAttribute("width"));

@@ -74,6 +74,7 @@ export {
 	TpDatefield,
 	type TpDatefieldLabelPosition,
 } from "./components/datefield/datefield.js";
+export { TpDiagramViewer } from "./components/diagram-viewer/diagram-viewer.js";
 export { TpDialog } from "./components/dialog/dialog.js";
 export { TpDir } from "./components/dir/dir.js";
 export {
@@ -307,6 +308,7 @@ export { TpLogiku } from "./components/logiku/logiku.js";
 export { TpLoremIpsum } from "./components/lorem-ipsum/lorem-ipsum.js";
 export { TpLoto, type TpLotoDrawDetail } from "./components/loto/loto.js";
 export { TpLsystem } from "./components/lsystem/lsystem.js";
+export { TpLsystemViewer } from "./components/lsystem-viewer/lsystem-viewer.js";
 export { TpMap } from "./components/map/map.js";
 export { TpMarkdown } from "./components/markdown/markdown.js";
 export { TpMarkdownMultiPages } from "./components/markdown-multi-pages/markdown-multi-pages.js";
@@ -332,6 +334,7 @@ export {
 } from "./components/matching/matching.js";
 export { TpMatchingQuestion } from "./components/matching-question/matching-question.js";
 export { TpMath, type TpMathMode } from "./components/math/math.js";
+export { TpMathViewer } from "./components/math-viewer/math-viewer.js";
 export {
 	TpMathfield,
 	type TpMathfieldLabelPosition,
@@ -351,6 +354,7 @@ export {
 	type TpNumberfieldLabelPosition,
 } from "./components/numberfield/numberfield.js";
 export { TpObjectTree } from "./components/object-tree/object-tree.js";
+export { TpObjectTreeViewer } from "./components/object-tree-viewer/object-tree-viewer.js";
 export { TpOverlayElement } from "./components/overlay/overlay.js";
 export { TpPlaygroundQuestion } from "./components/playground-question/playground-question.js";
 // export { TpPlayground } from './components/playground/playground.js';
@@ -496,7 +500,9 @@ export { TpTypescriptPlaygroundQuestion } from "./components/typescript-playgrou
 export { TpTypescriptViewer } from "./components/typescript-viewer/typescript-viewer.js";
 export { TpTypescriptViewerQuestion } from "./components/typescript-viewer-question/typescript-viewer-question.js";
 export { TpTypewriting } from "./components/typewriting/typewriting.js";
+export { TpWordCloudViewer } from "./components/word-cloud-viewer/word-cloud-viewer.js";
 export { TpXYPlot, type TpXYPlotData } from "./components/xy-plot/xy-plot.js";
+export { TpXYPlotViewer } from "./components/xy-plot-viewer/xy-plot-viewer.js";
 export {
 	TpYakazu,
 	type YakazuEvaluation,
@@ -510,6 +516,8 @@ export { TpAbcMusic } from "./components/abc-music/abc-music.js";
 export { TpAbcMusicViewer } from "./components/abc-music-viewer/abc-music-viewer.js";
 export { TpAsciidocBlog } from "./components/asciidoc-blog/asciidoc-blog.js";
 export { TpAudioPlaylist } from "./components/audio-playlist/audio-playlist.js";
+export { TpBeamer } from "./components/beamer/beamer.js";
+export { TpBeamerViewer } from "./components/beamer-viewer/beamer-viewer.js";
 export { TpBiblio } from "./components/biblio/biblio.js";
 export {
 	type BibtexEntry,
@@ -640,8 +648,6 @@ export {
 	type TheoremType,
 	TpTheorem,
 } from "./components/theorem/theorem.js";
-export { TpBeamer } from "./components/beamer/beamer.js";
-export { TpBeamerViewer } from "./components/beamer-viewer/beamer-viewer.js";
 export { TpTikz } from "./components/tikz/tikz.js";
 export { TpTikzViewer } from "./components/tikz-viewer/tikz-viewer.js";
 export { TpTypescriptInterpreterQuestion } from "./components/typescript-interpreter-question/typescript-interpreter-question.js";

@@ -247,6 +247,14 @@ const OBJECT_TREE_CONTEXT_MENU_CONFIG: TpTreeContextMenuConfig = {
 		{ id: "toggle-guides", label: "Toggle guides" },
 	],
 	getNodeActions: () => [],
+	getNodeCapabilities: () => ({
+		renamable: false,
+		addable: false,
+		clonable: false,
+		deletable: false,
+		draggable: false,
+		droppable: false,
+	}),
 };
 
 /**
@@ -821,6 +829,8 @@ export class TpObjectTree extends TpRenderable {
 		this.innerHTML = "";
 
 		const tree = document.createElement("tp-tree") as TpTree;
+		// Keep the generated labels read-only even inside a rich text editor.
+		tree.setAttribute("contenteditable", "false");
 		tree.setAttribute("guides", "");
 
 		tree.setContextMenuConfig(OBJECT_TREE_CONTEXT_MENU_CONFIG);

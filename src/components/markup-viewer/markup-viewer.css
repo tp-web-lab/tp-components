@@ -8,6 +8,12 @@
   --tp-tikz-viewer-language-icon-size: 1.5em;
   --tp-tikz-viewer-panel-gap: 0;
   --tp-tikz-viewer-panel-threshold: 60rem;
+  --tp-math-viewer-language-icon-size: 1.5em;
+  --tp-math-viewer-panel-gap: 0;
+  --tp-math-viewer-panel-threshold: 60rem;
+  --tp-object-tree-viewer-language-icon-size: 1.5em;
+  --tp-object-tree-viewer-panel-gap: 0;
+  --tp-object-tree-viewer-panel-threshold: 60rem;
   --tp-latex-viewer-language-icon-size: 1.5em;
   --tp-latex-viewer-panel-gap: 0;
   --tp-latex-viewer-panel-threshold: 60rem;
@@ -35,7 +41,7 @@
 }
 
 /* WebKit can retain the undefined host's inherited visibility after upgrade. */
-.tp-markup-viewer[data-tp-viewer-ready] > :defined {
+.tp-markup-viewer[data-tp-viewer-ready] > :defined:not(tp-drawer) {
   visibility: inherit;
 }
 
@@ -227,6 +233,7 @@
   display: block;
 }
 
+tp-object-tree-viewer[data-layout="source"] .tp-markup-viewer-output-actions,
 .tp-markup-viewer[data-layout='source'] .tp-markup-viewer-end,
 .tp-markup-viewer[data-layout='output'] .tp-markup-viewer-start {
   display: none;
@@ -240,4 +247,47 @@
 /* Simple viewers expose only the two content panes. */
 .tp-markup-viewer[data-viewer-mode="simple"] > [role="toolbar"] {
   display: none;
+}
+
+tp-word-cloud-viewer > .tp-word-cloud-viewer-settings:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  align-items: end;
+  gap: .75rem;
+  padding: .75rem;
+  border-bottom: 1px solid var(--tp-neutral-stroke-soft);
+}
+tp-word-cloud-viewer > .tp-word-cloud-viewer-settings > * { min-width: 0 }
+tp-word-cloud-viewer > .tp-word-cloud-viewer-settings[inert] { opacity: .7 }
+tp-word-cloud-viewer .tp-word-cloud-viewer-settings tp-dropdown {
+  max-height: 45dvh;
+  overflow: auto;
+}
+
+.tp-markup-viewer > tp-drawer[data-language-help] pre,
+.tp-markup-viewer > tp-drawer[data-language-help] pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+tp-word-cloud-viewer .tp-word-cloud-viewer-palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+  gap: .4em;
+  list-style: none;
+  padding: 0;
+}
+
+tp-word-cloud-viewer .tp-word-cloud-viewer-palettes li {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+
+tp-word-cloud-viewer .tp-word-cloud-viewer-palettes li > span {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--tp-brand-600) 50%, var(--tp-brand-100) 50%);
+  border: 1px solid var(--tp-neutral-stroke-soft);
 }

@@ -118,8 +118,8 @@ Icons reuse `tp-icon` inside an SVG `foreignObject`, including its asynchronous 
 #### Appearance
 
 - `shape`: `circle` (default), `triangle`, `square`, `pentagon`, `hexagon`, `cloud`, `heart` or `puzzle`. Only English names are supported.
-- `color`: a built-in brand palette such as `teal`, `blue` or `purple`; default: `glaz` (the default brand). Words alternate among palette levels 500, 600, 700 and 800.
-- `bg-color`: a built-in brand palette for the shape background, independently of the words. Uses palette level 100. Default: `glaz` (the default brand). Omitted or invalid values use `glaz`; an explicit `bg-color=""` leaves the background transparent.
+- `color`: the word palette. The default is `default` (TP violet). Choose `glaz` for the green shade in the example above. Words alternate among palette levels 500, 600, 700 and 800.
+- `bg-color`: a built-in brand palette for the shape background, independently of the words. Uses palette level 100. Omitted or invalid values use `default` (TP violet). An explicit `bg-color=""` leaves the background transparent.
 - `scale`: positive font-size multiplier (default 1, range 0.1–4). Dense clouds shrink all words together until they fit, preserving size ratios.
 - `rotate`: rotation in degrees (default 0, range −90–90). Words alternate between horizontal, positive and negative rotation.
 

@@ -340,6 +340,9 @@ export abstract class TpMarkupViewer<
 	/** Called when the viewer is disconnected, for language-specific cleanup. */
 	protected disposeViewer(): void {}
 
+	/** Adds viewer-specific controls alongside the example selector. */
+	protected configureControls(_controls: HTMLElement): void {}
+
 	/** Synchronizes a code editor height after DOM and layout updates. */
 	protected resyncEditorHeight(editor: TpCodeEditor): void {
 		resyncEditorHeight(editor);
@@ -457,6 +460,7 @@ export abstract class TpMarkupViewer<
 			)
 				return;
 
+			this.configureControls(startControls);
 			let currentMode = initialMode.value;
 
 			let editor: TpCodeEditor | null = null;

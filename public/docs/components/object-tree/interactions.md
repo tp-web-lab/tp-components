@@ -4,8 +4,8 @@
 
 | Control or gesture | Result |
 | --- | --- |
-| Using the component | Expand or collapse branches to inspect nested items. |
-| Select | Select available links or entries to use the actions provided by the surrounding page. |
+| Branch toggle or double-click on a branch | Expand or collapse the branch to inspect its contents. |
+| Right-click the tree | Expand all, collapse all, sort the displayed nodes or toggle guides. These actions leave the original object unchanged. |
 
 #### Keyboard interactions
 

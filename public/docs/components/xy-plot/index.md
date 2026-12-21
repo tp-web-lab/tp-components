@@ -102,7 +102,7 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 ### Authoring
 
-A graph is a text definition, supplied in a `<script type="tp/xy-plot">` inside the component, as plain inline text, or through the component's `src` attribute. Named curves infer the graph kind; an optional first-line header selects it explicitly. Subsequent declarations define settings and objects. These are graph-language directives, not HTML attributes.
+A graph is a text definition, supplied in a `<script type="tp/xy-plot">` inside the component, as plain inline text, or through the component's `src` attribute. Each named curve specifies its own coordinate system. Subsequent declarations define settings and objects. These are graph-language directives, not HTML attributes.
 
 #### Shared points, vectors and title
 
@@ -117,7 +117,7 @@ vector u = vector(O, A)
 
 Use `label = "..."` (or `title = "..."`) for the figure title. A nonempty HTML `label` attribute takes precedence. Points use `point NAME = (x, y)`; vectors use `vector NAME = vector(START, END)`. Each name must be unique. Editing an endpoint and applying the source recomputes its vectors. This first shared subset covers free points and vectors between points; attached points and geometric constructions remain specific to Geometry.
 
-XY plot defaults to `xyFunctionGraph` when a source starts with these shared declarations. Its usual graph header and axis/curve directives can still be added. Existing `title "..."`, `points [...]` and `vectors [...]` definitions remain supported and can coexist with shared declarations, using distinct object names and only one title. Graph settings preserve shared point/vector declarations; their editors accept declaration lines in this mode.
+With only points and vectors, XY plot defaults to Cartesian coordinates. Named curves may follow these declarations in any order. Existing `title "..."`, `points [...]` and `vectors [...]` definitions remain supported and can coexist with shared declarations, using distinct object names and only one title. Graph settings preserve shared point/vector declarations; their editors accept declaration lines in this mode.
 
 Set `style="--tp-plot-height:440px"` to give the normal plot a fixed height, including its top and bottom controls. Both plot components support this property, so figures in cards can share the same height. Settings and other authoring panels remain outside this area; the enlarged view keeps its own dimensions. The code view scrolls within the available area. Omit the property to keep automatic sizing.
 
@@ -144,19 +144,22 @@ vector u = vector(O, A)
 anim = ["f", "A", "u"]
 ```
 
-The graph header may be omitted for Cartesian sources beginning with an assignment; named curves can also infer a polar or parametric kind. Use `xyPolarGraph` or `xyParametricGraph` to select the other graph kinds; use `theta-axis = [0, 2*PI]` or `t-axis = [0, 2*PI]` respectively. These plotting directives belong to XY plot; Geometry shares only the title, free-point and endpoint-vector declarations at this stage.
+For new definitions, omit the graph header and use named curves. The legacy headers `xyFunctionGraph`, `xyPolarGraph` and `xyParametricGraph` are deprecated but remain supported for existing plots. Geometry shares only the title, free-point and endpoint-vector declarations.
 
 #### Named curves
 
 Define one curve per line, with an identifier used by its legend and by `anim`:
 
 ```text
-curve f = function(x, sin(x))
-curve r = polar(t, 2*cos(3*t))
-curve c = parametric(t, cos(t), sin(t))
+x-axis = [-5, 5]
+y-axis = [-5, 5]
+
+curve Sine = function(x, sin(x))
+curve Rose = polar(t, 2*cos(3*t))
+curve Ellipse = parametric(t, 3*cos(t), 2*sin(t))
 ```
 
-These three lines illustrate three separate graph kinds; do not mix kinds in one plot. Cartesian curves use `x`; polar and parametric curves use `t`. Expressions are unquoted and use the same safe mathematical operators and functions as legacy curves. Each expression is independent; curve identifiers are not callable mathematical functions.
+All three curves share the same Cartesian axes. Cartesian curves use `x`; polar and parametric curves use `t`. Expressions are unquoted and use the same safe mathematical operators and functions as legacy curves. Each expression is independent; curve identifiers are not callable mathematical functions.
 
 The optional last argument `range=[min, max]` limits sampling. Bounds may use expressions, must be finite and strictly increasing. Without a range, the graph's axis or parameter range is used. A Cartesian range is intersected with the visible horizontal range. Put `style=solid`, `style=dashed`, `style=dotted` or `style=dash-dot` after the call:
 
@@ -169,7 +172,9 @@ curve g = function(x, cos(x)) style=dotted
 anim = ["f", "g"]
 ```
 
-When the header is omitted, named curves determine the graph kind, even after title, point or axis declarations. An explicit `xyFunctionGraph`, `xyPolarGraph` or `xyParametricGraph` header must agree with every curve. Names must be unique across named curves, points, vectors and legacy objects. Existing `functions` lists remain supported and can accompany named curves of the same kind. Graph settings preserve named declarations; changing the graph kind starts a compatible named curve.
+Each curve selects its own sampling domain. Use `x-axis` for Cartesian functions, `theta-axis` for polar angles and `t-axis` for parametric curves. The latter two default independently to `[0, 2*PI]` in a mixed plot. A local `range` overrides the corresponding default. Names must be unique across curves, points and vectors.
+
+In **Graph settings**, choose **Automatic** for named curves. Switching from a legacy list to **Automatic** starts a new example. Use **Undo** to recover the previous source. The editor keeps the definition free of a header when you change the axes or styles. A legacy header constrains every curve to its declared kind. A legacy `functions` list can accompany named curves of that same kind. Convert list entries to named curves before mixing kinds.
 
 #### Dynamic zoom
 
@@ -199,7 +204,7 @@ Names must exist and occur only once across the entire sequence. Empty names, em
 
 #### Graph kind and coordinates
 
-| First line | Curves | Expression variable | Default sampling domain |
+| Legacy header | Curves | Expression variable | Default sampling domain |
 | --- | --- | --- | --- |
 | `xyFunctionGraph` | Cartesian functions `y = f(x)` | `x` | The horizontal range `x-axis` |
 | `xyPolarGraph` | Polar functions `r = f(t)` | `t`, an angle in radians | `theta-axis = [0, 2*PI]` |
@@ -226,7 +231,7 @@ For each item, the common syntax appears first and the legacy equivalent directl
 | Sampling | `samples = 512`<br>Legacy: `samples 512` | At least 2 samples per curve; default 512. |
 | Cartesian curve | `curve f = function(x, x*x)`<br>Legacy: `functions [["f", "x*x"]]` | Expression in `x`. Multiple curves use separate declarations. |
 | Polar curve | `curve r = polar(t, 2*cos(t))`<br>Legacy: `functions [["r", "2*cos(t)"]]` | Expression in `t`; legacy sources require `xyPolarGraph`. |
-| Parametric curve | `curve c = parametric(t, cos(t), sin(t))`<br>Legacy: `functions [["c", "cos(t)", "sin(t")]]` | Expressions in `t`; legacy sources require `xyParametricGraph`. |
+| Parametric curve | `curve c = parametric(t, cos(t), sin(t))`<br>Legacy: `functions [["c", "cos(t)", "sin(t)"]]` | Expressions in `t`; legacy sources require `xyParametricGraph`. |
 | Curve interval and style | `curve f = function(x, sin(x), range=[0, PI]) style=dashed`<br>Legacy: `functions [["f", "sin(x)", "dashed", [0, PI]]]` | Optional interval; style defaults to `solid`. |
 | Point | `point A = (2, 4)`<br>Legacy: `points [["A", 2, 4]]` | Named Cartesian point in every graph kind. |
 | Vector | `point O = (0, 0)`<br>`point A = (3, 2)`<br>`vector u = vector(O, A)`<br>Legacy: `vectors [["u", 0, 0, 3, 2]]` | New syntax references endpoints; legacy syntax stores origin and displacement. |
@@ -315,7 +320,7 @@ Angles are in radians; `log` is the natural logarithm. Write powers as `x*x`, `x
 </tp-xy-plot>
 ```
 
-Add the boolean `settings` attribute (`<tp-xy-plot settings>`) to offer the built-in settings panel. The panel appears directly below the graph and its bottom controls. The **Author directives** example below uses this attribute to expose every setting, switch between all three graph kinds and display the generated definition. Clear an optional field to omit its directive and restore its default behavior.
+Add the boolean `settings` attribute (`<tp-xy-plot settings>`) to offer the built-in settings panel. The panel appears directly below the graph and its bottom controls. The **Author directives** example below uses this attribute to expose every setting, choose automatic or legacy coordinates and display the generated definition. Clear an optional field to omit its directive and restore its default behavior.
 
 The **Graph definition** disclosure is always available for declarative graphs, independently of `settings`. Use Code at the bottom left to display it in place of the curves. The attribute only adds the form-based settings panel below the graph. The disclosure contains an editable `tp-code-editor`, a `.txt` file menu and F1, Reset definition and Play icon buttons. Play updates both views and the settings fields; errors retain the displayed graph. Save preserves unapplied text. The suggested filename uses the slugified `label`, or `construction.txt` without a label; Save reuses the destination where supported, while Save as asks for a new one. Reset definition restores the currently displayed graph source.
 
@@ -351,7 +356,7 @@ declaration = titleDeclaration | pointDeclaration | vectorDeclaration
 lineEnd = ? logical line boundary ? ;
 ```
 
-The header is optional when the first declaration is `label =`, `title =`, `point`, `vector`, `curve`, or a setting written with `=`. Without a header, named curves determine the graph kind; otherwise it defaults to Cartesian. All curves in a document must use the same coordinate kind, consistent with any explicit header.
+The header is optional when the first declaration is `label =`, `title =`, `point`, `vector`, `curve`, or a setting written with `=`. Without a header, named curves determine the graph kind; otherwise it defaults to Cartesian. Only an explicit legacy header requires every curve to use the same coordinate system.
 
 ##### Common declarations and settings
 

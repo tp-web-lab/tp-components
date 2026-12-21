@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
-import { afterEach, it, expect, vi } from "vitest";
+import abcjs from "abcjs";
+import { afterEach, expect, it, vi } from "vitest";
 import "./abc-music-viewer.js";
+
 const abc = "X:1\nT:Scale\nK:C\nC D E F|";
 const edited = abc.replace("Scale", "Edited");
 afterEach(() => {
@@ -10,7 +12,7 @@ afterEach(() => {
 function setup(attrs: Record<string, string> = {}) {
 	const v = document.createElement("tp-abc-music-viewer");
 	for (const [k, x] of Object.entries(attrs)) v.setAttribute(k, x);
-	v.innerHTML = '<script type="tp/abc">' + abc + "</script>";
+	v.innerHTML = `<script type="tp/abc">${abc}</script>`;
 	document.body.append(v);
 	return v;
 }
@@ -36,6 +38,18 @@ it("uses value before script and forwards compact playback options", async () =>
 				?.getAttribute("value"),
 		).toBe(edited),
 	);
+	v.showLanguageHelp();
+	const tunes = Array.from(
+		v.querySelectorAll("tp-drawer[open] pre code"),
+		(block) => block.textContent ?? "",
+	);
+	expect(tunes).toHaveLength(6);
+	const book = abcjs.parseOnly(tunes.join("\n\n"));
+	expect(book).toHaveLength(tunes.length);
+	for (const tune of book) {
+		expect(tune.warnings ?? []).toEqual([]);
+		expect(tune.lines.length).toBeGreaterThan(0);
+	}
 	v.transpose = 2;
 	expect(v.querySelector("tp-abc-music")?.transpose).toBe(2);
 	v.removeAttribute("value");
@@ -44,7 +58,7 @@ it("uses value before script and forwards compact playback options", async () =>
 	);
 });
 it("loads external ABC before value and preserves tune books", async () => {
-	const book = abc + "\n\n" + edited.replace("X:1", "X:32");
+	const book = `${abc}\n\n${edited.replace("X:1", "X:32")}`;
 	vi.stubGlobal(
 		"fetch",
 		vi.fn(async () => new Response(book)),
@@ -62,12 +76,15 @@ it("routes score exports to the visible tune in the viewer", async () => {
 		const score = viewer.querySelector("tp-abc-music");
 		expect(score?.querySelector("tp-save-image")).toBeTruthy();
 		expect(score?.querySelector("tp-save-audio")).toBeTruthy();
-		return score!;
+		if (!score) throw new Error("Missing ABC score");
+		return score;
 	});
 	const saveMidi = vi.spyOn(score, "saveMidi").mockResolvedValue();
 	const saveImage = vi.spyOn(score, "saveImage").mockResolvedValue();
 	const saveAudio = vi.spyOn(score, "saveAudio").mockResolvedValue(true);
-	const midiButton = score.querySelector('tp-icon-button[name="midi"][library="languages"]');
+	const midiButton = score.querySelector(
+		'tp-icon-button[name="midi"][library="languages"]',
+	);
 	expect(midiButton?.getAttribute("label")).toBe("Save MIDI");
 	(midiButton as HTMLElement).click();
 	expect(saveMidi).toHaveBeenCalledOnce();
@@ -91,6 +108,15 @@ it("runs edited ABC and switches between score and generated HTML", async () => 
 		return e;
 	});
 	editor.setValue(edited);
+	const score = v.querySelector("tp-abc-music");
+	v.querySelector<HTMLElement>('[data-role="language-help"]')?.click();
+	const drawer = v.querySelector("tp-drawer[data-language-help]");
+	expect(drawer?.getAttribute("label")).toBe("ABC music cheat sheet");
+	expect(drawer?.hasAttribute("open")).toBe(true);
+	expect(v.getValue()).toBe(edited);
+	expect(v.querySelector("tp-abc-music")).toBe(score);
+	drawer?.querySelector<HTMLElement>("[data-tp-drawer-close]")?.click();
+	expect(drawer?.hasAttribute("open")).toBe(false);
 	await v.run();
 	expect(v.querySelector("tp-abc-music")?.value).toBe(edited);
 	await v.selectOutputMode("html");
@@ -111,7 +137,7 @@ it("keeps the score examples in order and renders each declarative viewer exampl
 			.split("\n")
 			.filter((line) => !line.trimStart().startsWith("import "))
 			.join("\n")
-			.replace(/\n\n(?=    <div role="example")/g, "\n");
+			.replace(/\n\n(?= {4}<div role="example")/g, "\n");
 	expect(content(html).replaceAll("tp-abc-music-viewer", "tp-abc-music")).toBe(
 		content(file("abc-music")),
 	);
@@ -120,16 +146,16 @@ it("keeps the score examples in order and renders each declarative viewer exampl
 		async (url: string) =>
 			new Response(
 				readFileSync(
-					"public" + new URL(url, document.baseURI).pathname,
+					`public${new URL(url, document.baseURI).pathname}`,
 					"utf8",
 				),
 			),
 	);
 	const host = document.createElement("div");
 	host.innerHTML = html;
-	const examples = host
-		.querySelector("template")!
-		.content.querySelectorAll("tp-abc-music-viewer");
+	const template = host.querySelector("template");
+	if (!template) throw new Error("Missing ABC examples template");
+	const examples = template.content.querySelectorAll("tp-abc-music-viewer");
 	expect(examples.length).toBeGreaterThan(0);
 	for (const viewer of examples) {
 		document.body.replaceChildren(viewer);

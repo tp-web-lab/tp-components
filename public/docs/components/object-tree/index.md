@@ -109,7 +109,9 @@ This component has no dedicated keyboard shortcuts.
 
 #### Tree operations
 
-Use `expandAll()`, `collapseAll()` and `sortAll()` to expand, collapse or sort the tree.
+The tree is read-only. Expanding, collapsing and sorting branches change only the display. The original JavaScript value stays unchanged. Use `expandAll()`, `collapseAll()` and `sortAll()` to control the display from JavaScript.
+
+To edit JSON alongside the tree, use [`<tp-object-tree-viewer>`](../object-tree-viewer/index.md).
 
 ### Programming
 

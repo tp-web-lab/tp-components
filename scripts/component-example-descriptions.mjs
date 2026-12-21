@@ -57,6 +57,8 @@ const basic = {
  "word-cloud": "Compare the tp logo with the ranked word groups inside the circular silhouette. Empty list items create additional size steps between groups.",
  beamer: "Reveal the question, then move through three frames using the arrows or the slider.",
  "beamer-viewer": "Open Code, edit the question and run the presentation. Advance one step to reveal the new text.",
+ "math-viewer": "Change a denominator in the source and run the formula to check the sum.",
+ "object-tree-viewer": "Edit Ada's skills in the JSON source and expand the updated array in the tree.",
  "tikz-viewer": "Show the source, move the top vertex of the blue triangle and run the drawing again.",
  "latex-viewer": "Show the source, edit the section or formula and run it. Switch to Generated HTML to inspect the conversion.",
  "latex-playground": "Edit main.tex, then run the project to update the heading and MathJax formula. Reset restores the original source.",

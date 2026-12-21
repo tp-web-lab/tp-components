@@ -2,7 +2,7 @@
   "tagname": "tp-component-editor",
   "classname": "TpComponentEditor",
   "superclass": "TpRenderable",
-  "description": "Edits a custom element using its attributes and content, with documented controls for TP components.",
+  "description": "Lets authors configure a component and preview their changes.",
   "examples": [
     {
       "label": "Example 1",
