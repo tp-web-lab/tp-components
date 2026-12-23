@@ -2498,7 +2498,7 @@ export class TpCodeEditor extends TpRenderable {
 	 * @internal
 	 */
 	private syncHeight(): void {
-		if (this.container === null) {
+		if (!this.isConnected || this.container === null) {
 			return;
 		}
 
