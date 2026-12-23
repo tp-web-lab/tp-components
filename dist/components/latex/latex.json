@@ -129,6 +129,10 @@
       "summary": "Displays an inline reference with the corresponding HTML content in a tooltip."
     },
     {
+      "name": "tp-slide-control",
+      "summary": "Presentation mode selector and speaker note controls."
+    },
+    {
       "name": "tp-theorem",
       "summary": "Theorems, definitions, examples, remarks and proofs."
     },

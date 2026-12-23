@@ -11,6 +11,33 @@
   ],
   "attributes": [
     {
+      "name": "lite",
+      "description": "Opens the compact interface when mode is absent.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Selects the presentation mode.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the controls available.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "repository",
       "description": "Directory containing an HTML playground project to load at initialization.",
       "reflected": false,

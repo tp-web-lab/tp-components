@@ -41,28 +41,6 @@ document.body.append(example);
 :::
 ```
 
-``` example {label="Native select"}
-::::: tp-radio-list { select label="Topics" name="topics" value="1" }
-:::: ul
-::: li
-HTML
-:::
-
-::: li { disabled }
-CSS (unavailable)
-:::
-
-::: li
-JavaScript
-:::
-
-::: li
-Python
-:::
-::::
-:::::
-```
-
 ``` example {label="Selection dropdown"}
 ::::: tp-radio-list { select label="Topics" name="topics" value="1" }
 :::: ul

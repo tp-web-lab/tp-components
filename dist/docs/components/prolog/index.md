@@ -79,7 +79,7 @@ Javascript API
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To supply the initial Prolog goal, set `query` to the Prolog goal text.
 - To load a Prolog program, set `src` to its URL.
-- To consult supporting files before the editable program, list their URLs in load order in `preload`, separated by spaces.
+- To load supporting files before the editable program, set `preload` to their URLs in load order, separated by spaces.
 - To set the inference budget for an answer, set `inference-limit` to a positive integer.
 - To enable recording the current program and query in a drawer initially 75% wide, add the boolean `tracer` attribute.
 - To supply Prolog program inline, set `value` to its text.

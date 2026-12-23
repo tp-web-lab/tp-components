@@ -4,6 +4,7 @@
 
 | Control or gesture | Result |
 | --- | --- |
+| :tp-icon:{name="slide-control" library="components" size="2em"} Slide controls | Choose Manual, Timing or Narration, or toggle the current note. |
 | :tp-icon:{name="arrow-left" size="2em"} Previous step or slide | Move back one step. |
 | :tp-icon:{name="arrow-right" size="2em"} Next step or slide | Reveal the next step or slide. |
 | Slide content | Click to advance or right-click to go back. |

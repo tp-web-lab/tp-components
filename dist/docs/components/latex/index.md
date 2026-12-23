@@ -86,7 +86,7 @@ With `\documentclass{beamer}`, each frame is a slide. Use the right arrow to wor
 
 Content starts below the title by default. The second slide uses `\begin{frame}[c]` to center its question vertically. Use `<tp-latex centered>` for the entire presentation or `\begin{beamerviewer}[centered]` for an editable presentation. Use `[t]` on a frame to place its content back at the top.
 
-Slide text defaults to 24 px. Set `--tp-beamer-font-size` on the component to change the size without resizing the editor or the navigation controls. In fullscreen, slide text and titles scale with the viewport width as in `multi-slides`, keeping the normal text size as a minimum. Set `--tp-beamer-fullscreen-font-size` to override this behavior. TikZ drawings and their labels scale with the slide text, up to the available column width.
+Use `\documentclass[aspectratio=43]{beamer}` for 4:3 slides. The default is 16:9. The whole slide scales to fit, including text, titles and TikZ drawings, so line breaks stay the same in fullscreen. Set `--tp-beamer-font-size` to change the 24 px base size without resizing the editor or navigation controls.
 
 ```html
 <tp-latex centered style="--tp-beamer-font-size: 28px" src="presentation.tex"></tp-latex>
@@ -135,6 +135,8 @@ Slide text defaults to 24 px. Set `--tp-beamer-font-size` on the component to ch
 Wrap a document or a sequence of frames in `beamerviewer` to edit the source. Change a frame title and choose **Run** (Ctrl or Cmd + Enter). **Reset** restores the selected example.
 
 Choose **Motion** and follow the four steps from position to velocity. The tangent shows the slope at t = 1. The dashed guides use `brand!50`, an equal mix of the brand color and white. In **Controllers**, enable **Color** and **Theme**. Change the palette to recolor the curve, then switch to dark mode to see the axes and labels adapt. The right arrow reveals one item at a time. After step four, it opens the next frame. Each dot on the slider marks one frame. Select a dot to jump to that frame. The slider stays in place during each reveal. Choose **Outline** to see the counter advance through `1/3`, `2.1/3`, `2.2/3`, `3.1/3` and `3.2/3`. The number after the dot is the step within the current frame.
+
+Choose **Observe, experiment, explain** to explore the effect of adding 1 to a quadratic function. Advance to step 3.2 to compare the two parabolas on the same axes. Predict where the vertex moves before revealing the explanation at step 3.3.
 
 ``` raw html
 <tp-latex><script type="tp/latex">\begin{beamerviewer}[layout=both]
@@ -191,8 +193,80 @@ Choose **Motion** and follow the four steps from position to velocity. The tange
   \pause
   Its velocity is $v(3)=6$.
 \end{frame}
+% !tp-example Observe, experiment, explain
+\begin{frame}{Observe}
+  Look.
+  \pause
+  \begin{tikzpicture}
+    \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+    \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+    \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+    \draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x});
+    \fill[brand] (0,0) circle (2.5pt);
+    \node at (0,-0.8) {$y=x^2$};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Experiment}
+  Change one variable.
+  \pause
+  \begin{tikzpicture}
+    \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+    \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+    \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+    \draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x+1});
+    \fill[danger] (0,1) circle (2.5pt);
+    \node at (0,-0.8) {$y=x^2+1$};
+  \end{tikzpicture}
+  \pause
+  What changed?
+\end{frame}
+
+\begin{frame}{Explain}
+  Compare the results.
+  \pause
+  \begin{columns}
+    \begin{column}{0.333\textwidth}
+      \begin{tikzpicture}
+        \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+        \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+        \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+        \draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x});
+        \fill[brand] (0,0) circle (2.5pt);
+        \node at (0,-0.8) {$y=x^2$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.333\textwidth}
+      \begin{tikzpicture}
+        \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+        \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+        \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+        \draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x});
+        \fill[brand] (0,0) circle (2.5pt);
+        \draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x+1});
+        \fill[danger] (0,1) circle (2.5pt);
+        \node at (0,-0.8) {Both curves};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.333\textwidth}
+      \begin{tikzpicture}
+        \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+        \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+        \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+        \draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x+1});
+        \fill[danger] (0,1) circle (2.5pt);
+        \node at (0,-0.8) {$y=x^2+1$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \pause
+  Adding 1 moves every point of the curve up one unit.\\
+  The vertex moves from $(0,0)$ to $(0,1)$, and the parabolic shape stays the same.
+\end{frame}
 \end{beamerviewer}</script></tp-latex>
 ```
+
+Open **Slide controls** next to **Controllers** to select Manual, Timing or Narration. **Note** reveals the current frame’s `\note{...}` without changing the playback mode.
 
 Use **Controllers** to the right of the arrows to choose which tools appear. All tools start unchecked. Select **Fullscreen** to show the button that expands just the presentation. Choose **Exit fullscreen** or press <kbd>Esc</kbd> to return to the same step.
 
@@ -604,6 +678,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Displays an inline reference with the corresponding HTML content in a tooltip.
 -->
 <!--
+@tp-dependency tp-slide-control
+@summary Presentation mode selector and speaker note controls.
+-->
+<!--
 @tp-dependency tp-theorem
 @summary Theorems, definitions, examples, remarks and proofs.
 -->
@@ -621,6 +699,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-math>`](#/components/math/index.md) : Displays mathematical expressions as inline formulas or separate equations.
 - [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
 - [`<tp-ref>`](#/components/ref/index.md) : Displays an inline reference with the corresponding HTML content in a tooltip.
+- [`<tp-slide-control>`](#/components/slide-control/index.md) : Presentation mode selector and speaker note controls.
 - [`<tp-theorem>`](#/components/theorem/index.md) : Theorems, definitions, examples, remarks and proofs.
 - [`<tp-tikz>`](#/components/tikz/index.md) : Compiles TikZ drawings into SVG with Unicode text, colors and directional fading.
 

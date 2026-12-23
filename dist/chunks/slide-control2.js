@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M9 21h6m-3-4v4"/><path d="M10 7v6l5-3z" fill="currentColor"/></svg>
+`;export{t as n,n as t};
+//# sourceMappingURL=slide-control2.js.map

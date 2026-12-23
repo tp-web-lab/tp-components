@@ -161,6 +161,7 @@ export { TpSaveImage, type TpSaveImageFormat, } from "./components/save-image/sa
 export { TpSidebar } from "./components/sidebar/sidebar.js";
 export { TpSingleChoiceQuestion } from "./components/single-choice-question/single-choice-question.js";
 export { TpSkeleton } from "./components/skeleton/skeleton.js";
+export { TpSlideControl } from "./components/slide-control/slide-control.js";
 export { TpSlideNote } from "./components/slide-note/slide-note.js";
 export { TpSlider } from "./components/slider/slider.js";
 export { TpSolitaire } from "./components/solitaire/solitaire.js";

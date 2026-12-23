@@ -71,7 +71,7 @@ The shared reader uses the first available source in this order: **`src` → `va
 ### Initial configuration
 
 - To change the fill color of living cells, set `alive-color` to a CSS color.
-- To start automatic generation playback after initialization or reset, add the `autoplay` attribute.
+- To start automatic generation playback after initialization or reset, add the boolean `autoplay` attribute.
 - To change the grid background, set `background` to a CSS color.
 - To round the grid cells, set `cell-radius` to a radius in SVG units.
 - To resize the cells, set `cell-size` to the side length in SVG units.
@@ -88,7 +88,7 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To offset the starting pattern vertically, set `preset-y` to the number of grid cells.
 - To load a Game of Life program from a file, set `src` to its URL.
 - To advance the simulation before the first display, set `steps` to the number of generations.
-- To connect cells across opposite grid edges, add the `wrap` attribute.
+- To connect cells across opposite grid edges, add the boolean `wrap` attribute.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.

@@ -14,7 +14,12 @@
  * @tp-dependency tp-button-group
  * @summary Button group component for organizing multiple buttons.
  */
+/**
+ * @tp-dependency tp-textfield
+ * @summary Single-line and automatically growing multiline text field.
+ */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import "../textfield/textfield.js";
 import "../button/button.js";
 import "../button-group/button-group.js";
 /**
@@ -22,7 +27,11 @@ import "../button-group/button-group.js";
  *
  * @summary Records audio for playback, download and optional speech transcription.
  * @attr {string} legend = "Audio recorder" - Caption of the fieldset surrounding the controls.
+ * @attr {string} src = "" - URL of a plain text reading script.
+ * @attr {string} value = "" - Reading script. An empty attribute opens a blank editor.
  * @attr {string} transcript = "" - Safari only (temporary): CSS selector of the element receiving recognized speech; fields receive their value, other elements receive text.
+ * @cssprop [--tp-audio-recorder-script-font-size=1.125rem] Reading script font size.
+ * @cssprop [--tp-audio-recorder-script-max-height=40vh] Maximum height before scrolling.
  * @tagname tp-audio-recorder
  * @event tp-audio-recorder-recorded Emitted when a recording is ready.
  * @eventdetail tp-audio-recorder-recorded { blob: Blob }
@@ -35,6 +44,17 @@ import "../button-group/button-group.js";
 export declare class TpAudioRecorder extends TpRenderable {
     protected static readonly componentStyle: TpComponentStyle;
     static get observedAttributes(): string[];
+    private readonly source;
+    private scriptField;
+    private scriptVersion;
+    private scriptDirty;
+    /** Plain text file used to initialize the reading script. */
+    get src(): string;
+    set src(value: string);
+    /** Current reading script, including edits made before recording. */
+    get value(): string;
+    set value(value: string);
+    private loadScript;
     /** CSS selector for the transcript destination. */
     get transcript(): string;
     set transcript(value: string);
@@ -64,4 +84,9 @@ export declare class TpAudioRecorder extends TpRenderable {
     /** Removes the recording and optionally clears transcription. */
     clear(cancelTranscript?: boolean): void;
     private release;
+}
+declare global {
+    interface HTMLElementTagNameMap {
+        "tp-audio-recorder": TpAudioRecorder;
+    }
 }

@@ -58,7 +58,7 @@ Javascript API
 - To keep just the transport controls and time display, add `lite`.
 - To change playback speed, set `tempo` to `50` to practise at half speed or `tempo="150"` to play at one and a half times the original speed. The range is 25–300 percent.
 - To shift melodic notes, set `transpose` to a semitone offset from −48 to 48.
-- To follow program changes in the file, leave `instrument` unset. Select a local instrument to override them.
+- To select a playback instrument, set `instrument` to a General MIDI program from `0` to `127`. Use `-1` to follow program changes in the file.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.

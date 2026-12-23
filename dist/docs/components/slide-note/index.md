@@ -72,7 +72,9 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 ### Initial configuration
 
+- To play a recording or name a generated Kokoro WAV, set `audio` to its path.
 - To start reading after the source is loaded when browser policy permits it, add the boolean `autoplay` attribute.
+- To choose a speech engine, set `engine` to `browser` (default) or `kokoro`.
 - To read text from another element, set `for` to that element’s ID.
 - To caption the group of controls, set `legend` to the legend text.
 - To replace playback controls with a single speak/stop icon button, add the boolean `lite` attribute.
@@ -88,7 +90,7 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To display the source text alongside the playback controls, add the boolean `show-text` attribute.
 - To load a text file, set `src` to its URL.
 - To supply text inline, set `value` to its text.
-- To request a particular speech voice, set `voice` to an installed voice name or a language tag.
+- To request a particular speech voice, set `voice` to a Kokoro voice ID or, for browser speech, an installed voice name or language tag.
 - To adjust the speech volume, set `volume` to a number from 0 to 1.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
@@ -103,6 +105,8 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 ### Authoring
 
+Use `<tp-slide-note audio="notes/look.mp3" lang="en-GB" value="Look at the square." show-text></tp-slide-note>` to play a recording. The text serves as the transcript and as a fallback for speech synthesis. A recording has no inline click triggers.
+
 #### Sources and speech settings
 
 Supply a `script` of type `tp/txt`, or a text file through `src`. Relative files resolve from the slide's source context. All attributes of `tp-text-to-speech` are inherited, including `lang`, `voice`, `rate`, `pitch`, `volume`, `show-text`, `lite`, `autoplay` and every pause setting. Its methods and `tp-text-to-speech-*` events retain their names. Set `legend` to name the disclosure and speech controls. The title appears only in the summary; the speech fieldset retains a visually hidden legend for assistive technology. The disclosure otherwise reads “Notes”.
@@ -113,13 +117,39 @@ Supply a `script` of type `tp/txt`, or a text file through `src`. Relative files
 --
 ```
 
+#### Narrate a note with Kokoro
+
+Choose `lang` and `voice` for each note. Try `ff_siwis` for French or `bf_alice` with `lang="en-GB"` for British English. Expand the note if necessary and press **Speak**.
+
+``` raw html
+<tp-slide-note legend="Compter les carrés" lang="fr-FR"
+  engine="kokoro" voice="ff_siwis" audio="notes/carres-1.wav"
+  show-text open value="Comptez les petits carrés. Combien en voyez-vous ?">
+</tp-slide-note>
+```
+
+Kokoro processes the text on your device. The first synthesis downloads about 110 MB and can take several seconds. Each note produces one audio track. Use the default browser engine for inline click triggers and timed pauses. [Compare voices and engines](../text-to-speech/index.md#compare-browser-and-kokoro-voices).
+
+#### Save and reuse WAV files
+
+Run `pnpm dev` in `tp-components` and play the example above.
+
+1. If the file is missing, the local Vite server saves the generated audio as `public/notes/carres-1.wav` as soon as synthesis finishes.
+2. Press **Speak** again. The reader reuses the WAV without running Kokoro.
+3. Edit the text and play the note again. The reader checks a fingerprint stored in the WAV and replaces the generated file if the spoken text, language, voice, rate or engine version has changed. It preserves recordings without a Kokoro fingerprint.
+
+Give each note its own filename, such as `notes/carres-2-1.wav` for frame 2, step 1. Start with a letter or digit and use only ASCII letters, digits, hyphens and underscores before `.wav`. A bare filename also goes in `notes/`. Omit `audio` to generate `notes/kokoro-<fingerprint>.wav` automatically. With automatic naming, a change creates a new file.
+
+Publish the `notes/` directory alongside your presentation. A static site can play the files and cache new audio in the browser. Only the local development server writes to the project. Use **Download WAV** to save a copy manually.
+
+In [Beamer](../beamer/index.md#save-kokoro-narration-during-rehearsal), put the same settings on `\note`. The [slide control](../slide-control/index.md) creates the reader and prepares the next note during narration.
+
 #### Presentation placement
 
-Inside any `tp-*-multi-slides`, notes dock above the mode menu. Mark that menu with `data-slide-mode-menu`; its measured top edge determines the notes' position even when links wrap or the viewport changes. Without a marked mode menu, notes dock above the slide navigation. Outside a presentation, notes stay in the document flow.
+Inside any `tp-*-multi-slides`, notes dock above the mode menu. The built-in [slide control](../slide-control/index.md) provides the anchor automatically. Without a marked mode menu, notes dock above the slide navigation. Outside a presentation, notes stay in the document flow.
 
 ```html
 <tp-asciidoc-multi-slides repository="/slides" auto="notes"></tp-asciidoc-multi-slides>
-<nav data-slide-mode-menu aria-label="Presentation mode">…</nav>
 ```
 
 The component identifies itself as the slide's notes automatically: no `data-slide-notes` or `details` wrapper is required. In `auto="notes"`, `[trigger=clic]` advances the presentation. Interacting with notes does not advance slides; leaving a slide stops its speech. Keep one note per slide. For several presentations on a page, give each presentation and its menu their own shared container.

@@ -48,33 +48,6 @@
 
             document.body.append(example);
 
-      .. example:: Native select
-
-         .. tp-checkbox-list::
-            :select:
-            :label: Topics
-            :name: topics
-            :value: 1,3
-
-            .. ul::
-
-               .. li::
-
-                  HTML
-
-               .. li::
-                  :disabled:
-
-                  CSS (unavailable)
-
-               .. li::
-
-                  JavaScript
-
-               .. li::
-
-                  Python
-
       .. example:: Selection dropdown
 
          .. tp-checkbox-list::

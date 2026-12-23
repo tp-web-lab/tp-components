@@ -1,7 +1,3 @@
-/**
- * @module utilities/components/component-doc
- * @summary Reads component documentation without loading the component or its viewer.
- */
 /** A documented component member. */
 export type TpComponentDocItem = {
     name: string;
@@ -41,5 +37,5 @@ export type TpComponentManifest = {
 export declare function clearComponentDocCache(): void;
 /** Resolves a component name or tag to its JSON documentation. An explicit URL overrides discovery. */
 export declare function getComponentDoc(name: string, apiSrc?: string | URL): Promise<TpComponentManifest>;
-/** Filters inherited settings in the same way for documentation and editing. */
+/** Returns editable attributes, including those declared by parent components. */
 export declare function componentAttributes(api: TpComponentManifest): TpComponentDocItem[];

@@ -62,5 +62,23 @@ document.body.append(example);
 ====
 =====
 ======
+
+.TikZ tangent
+======
+[tp-latex]
+=====
+[script,type="tp/latex"]
+====
+\usepackage{tikz}
+\begin{tikzpicture}
+  \draw[->] (-2.3,0) -- (2.3,0) node[right] {$t$};
+  \draw[->] (0,-0.3) -- (0,3.6) node[above] {$s$};
+  \draw[blue,thick,domain=-1.8:1.8,samples=60] plot (\x,{\x*\x});
+  \draw[orange,thick] (0,-1) -- (2,3);
+  \fill (1,1) circle (2pt) node[right] {$(1,1)$};
+\end{tikzpicture}
+====
+=====
+======
 ----
 ========

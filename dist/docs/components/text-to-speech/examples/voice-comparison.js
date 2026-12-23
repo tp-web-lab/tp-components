@@ -30,7 +30,34 @@ export function setupVoiceComparison(root = document) {
 	textLabel.append(text);
 	const status = doc.createElement("p");
 	status.setAttribute("role", "status");
+	text.style.width = "100%";
+	const neural = doc.createElement("tp-text-to-speech");
+	neural.setAttribute("engine", "kokoro");
+	neural.setAttribute("lang", initialLanguage);
+	neural.setAttribute("value", text.value);
+	neural.setAttribute("legend", "Kokoro · AI voice");
+	speech.setAttribute("legend", "Browser voice");
+	speech.removeAttribute("show-text");
+	const hint = doc.createElement("p");
+	hint.textContent =
+		"Both readers use the text above. Choose a Kokoro voice in its settings. First use downloads about 110 MB. Generation runs on this device.";
 	speech.before(languageLabel, voiceLabel, textLabel, status);
+	speech.after(hint, neural);
+	for (const [reader, other] of [
+		[speech, neural],
+		[neural, speech],
+	]) {
+		reader.addEventListener(
+			"click",
+			(event) => {
+				if (
+					event.target.closest('[data-action="speak"],[data-action="resume"]')
+				)
+					other.stop?.();
+			},
+			true,
+		);
+	}
 	let availableVoices = [];
 
 	/** Lists only voices for the selected locale, keeping Automatic available. */
@@ -106,16 +133,18 @@ export function setupVoiceComparison(root = document) {
 		}
 	}
 
-	/** Resets the voice and supplies a matching sample, or invites custom text. */
+	/** Keeps edits when changing regional pronunciation. */
 	function selectLanguage() {
 		speech.stop?.();
 		speech.removeAttribute("voice");
 		speech.setAttribute("lang", language.value);
 		select.value = "";
-		const baseLanguage = language.value.split("-")[0].toLowerCase();
-		text.value = samples[baseLanguage] ?? "";
+		neural.stop?.();
+		neural.removeAttribute("voice");
+		neural.setAttribute("lang", language.value);
 		text.placeholder = `Enter text in ${language.value}.`;
 		speech.setAttribute("value", text.value);
+		neural.setAttribute("value", text.value);
 		refreshVoiceOptions();
 	}
 
@@ -123,6 +152,7 @@ export function setupVoiceComparison(root = document) {
 	function updateText() {
 		speech.stop?.();
 		speech.setAttribute("value", text.value);
+		neural.setAttribute("value", text.value);
 	}
 
 	language.addEventListener("change", selectLanguage);

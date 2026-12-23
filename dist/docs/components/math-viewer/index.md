@@ -20,8 +20,6 @@ The custom `<tp-math-viewer>` element displays editable LaTeX or AsciiMath sourc
 <!-- -->
 ## Usage
 
-Select the **Math** icon at the left of the toolbar to open the **Math cheat sheet**. It links to the viewer documentation and both syntax references, then compares equivalent expressions. Press <kbd>Esc</kbd> to close it.
-
 ### Initial content
 
 ::::: tp-tabs
@@ -95,6 +93,10 @@ Set `mode="default"` for the standard viewer, `mode="lite"` for the compact pres
 The historical boolean `lite` attribute remains an alias for `mode="lite"` when `mode` is absent. An explicit `mode` takes precedence; unsupported values use `default`. Changing the mode preserves the current editable source.
 
 Lite and simple modes display one example and its rendered output, without the example selector.
+
+#### Configuration
+
+Select the **Math** icon at the left of the toolbar to open the **Math cheat sheet**. It links to the viewer documentation and both syntax references, then compares equivalent expressions. Press <kbd>Esc</kbd> to close it.
 
 ### Programming
 

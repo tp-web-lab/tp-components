@@ -88,6 +88,13 @@
     }
   },
   "tp-asciidoc-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -317,8 +324,45 @@
       ]
     }
   },
-  "tp-beamer": {},
+  "tp-beamer": {
+    "device": {
+      "values": [
+        "phone-portrait",
+        "phone-landscape",
+        "tablet-portrait",
+        "tablet-landscape",
+        "laptop",
+        "desktop",
+        "default",
+        "16:9",
+        "3:2",
+        "4:3",
+        "1:1",
+        "3:4",
+        "2:3",
+        "9:16"
+      ]
+    }
+  },
   "tp-beamer-viewer": {
+    "device": {
+      "values": [
+        "phone-portrait",
+        "phone-landscape",
+        "tablet-portrait",
+        "tablet-landscape",
+        "laptop",
+        "desktop",
+        "default",
+        "16:9",
+        "3:2",
+        "4:3",
+        "1:1",
+        "3:4",
+        "2:3",
+        "9:16"
+      ]
+    },
     "mode": {
       "values": [
         "default",
@@ -943,6 +987,13 @@
     }
   },
   "tp-html-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -1244,6 +1295,13 @@
   },
   "tp-javascript-notebook": {},
   "tp-javascript-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -1425,7 +1483,15 @@
       ]
     }
   },
-  "tp-latex-playground": {},
+  "tp-latex-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    }
+  },
   "tp-latex-single-page": {},
   "tp-latex-viewer": {
     "mode": {
@@ -1675,6 +1741,13 @@
     }
   },
   "tp-markdown-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -2122,7 +2195,15 @@
     }
   },
   "tp-ocaml-notebook": {},
-  "tp-ocaml-playground": {},
+  "tp-ocaml-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    }
+  },
   "tp-ocaml-playground-question": {
     "ai-help": {
       "values": [
@@ -2223,6 +2304,13 @@
   },
   "tp-prolog-notebook": {},
   "tp-prolog-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -2387,6 +2475,13 @@
   },
   "tp-python-notebook": {},
   "tp-python-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -2609,6 +2704,13 @@
     }
   },
   "tp-restructuredtext-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -2763,7 +2865,15 @@
     }
   },
   "tp-scheme-notebook": {},
-  "tp-scheme-playground": {},
+  "tp-scheme-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    }
+  },
   "tp-scheme-playground-question": {
     "ai-help": {
       "values": [
@@ -2906,6 +3016,15 @@
       ]
     }
   },
+  "tp-slide-control": {
+    "value": {
+      "values": [
+        "manual",
+        "timing",
+        "notes"
+      ]
+    }
+  },
   "tp-slide-note": {},
   "tp-slider": {
     "orientation": {
@@ -2985,6 +3104,13 @@
   },
   "tp-sql-notebook": {},
   "tp-sql-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {
@@ -3153,6 +3279,12 @@
     }
   },
   "tp-text-to-speech": {
+    "engine": {
+      "values": [
+        "browser",
+        "kokoro"
+      ]
+    },
     "src": {
       "choices": [
         {
@@ -3374,6 +3506,13 @@
   },
   "tp-typescript-notebook": {},
   "tp-typescript-playground": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
     "repository": {
       "choices": [
         {

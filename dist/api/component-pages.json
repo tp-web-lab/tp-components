@@ -214,6 +214,7 @@
   "tp-sidebar": "classes/components_sidebar.TpSidebar.html",
   "tp-single-choice-question": "classes/components_single-choice-question.TpSingleChoiceQuestion.html",
   "tp-skeleton": "classes/components_skeleton.TpSkeleton.html",
+  "tp-slide-control": "classes/components_slide-control.TpSlideControl.html",
   "tp-slide-note": "classes/components_slide-note.TpSlideNote.html",
   "tp-slider": "classes/components_slider.TpSlider.html",
   "tp-slope-simulator": "classes/components_slope-simulator.TpSlopeSimulator.html",

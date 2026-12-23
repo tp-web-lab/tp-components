@@ -77,7 +77,6 @@ Javascript API
 - To show a hint when the field is empty, set `placeholder` to the hint text.
 - To choose an input type for the blank, set `type` to `text`, `number`, `math`, `date` or `time`.
 - To suggest autofill for a compatible open field, set `autocomplete` to a native autocomplete token.
-- To clear an open answer, use the built-in clear button; the editor enables `clearable` automatically.
 - To offer copying in a compatible open field, add the boolean `copy-code` attribute.
 - To prefix an open text field with an icon, set `icon` to the icon name.
 - To choose the library for the prefix icon, set `icon-library` to its registered name.
@@ -95,8 +94,7 @@ Javascript API
 - To grade an open text answer against a pattern, set `regexp` to the full-answer regular expression.
 - To require an answer in an open field that supports validation, add the boolean `required` attribute.
 - To set the minimum height of a multiline field, set `rows` to the number of lines.
-- To set the interval between numbers, dates or times, set `step` in numeric units, days or seconds respectively.
-- To initialize the answer, set the JavaScript `value` property; the HTML attribute is not forwarded to the field.
+- To set the interval between numbers, dates or times, set `step` to an increment in numeric units, days or seconds respectively.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
@@ -115,6 +113,9 @@ Javascript API
 - To cancel the pending answer selection, press <kbd>Escape</kbd>.
 
 ### Authoring
+
+- To clear an open answer, use the built-in clear button; the editor enables `clearable` automatically.
+- To initialize the answer, set the JavaScript `value` property; the HTML attribute is not forwarded to the field.
 
 A dashed border distinguishes a closed-answer blank from editable fields. Its trailing controls show a clear button followed by `…`; they stay visible alongside assigned text, SVG or image content. Clearing a blank releases its answer in the bank. The clear button is disabled when the blank is empty or disabled.
 

@@ -20,8 +20,26 @@
       "default": "\"Audio recorder\""
     },
     {
+      "name": "src",
+      "description": "URL of a plain text reading script.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "transcript",
       "description": "Safari only (temporary): CSS selector of the element receiving recognized speech; fields receive their value, other elements receive text.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Reading script. An empty attribute opens a blank editor.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -66,6 +84,16 @@
   ],
   "cssproperties": [
     {
+      "name": "--tp-audio-recorder-script-font-size",
+      "default": "1.125rem",
+      "description": "Reading script font size."
+    },
+    {
+      "name": "--tp-audio-recorder-script-max-height",
+      "default": "40vh",
+      "description": "Maximum height before scrolling."
+    },
+    {
       "name": "--tp-base-help-check-size",
       "default": "1em",
       "description": "Size of the selected entry checkmark in contextual help."
@@ -88,10 +116,14 @@
     {
       "name": "tp-button-group",
       "summary": "Button group component for organizing multiple buttons."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
     }
   ],
   "credits": [],
-  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-audio-recorder></tp-audio-recorder>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/audio-recorder/audio-recorder.js\";\n\n  const component = document.createElement(\"tp-audio-recorder\");\n  component.setAttribute(\"legend\", \"Reading aloud\");\n  document.body.append(component);\n  ```\n:::::",
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-audio-recorder></tp-audio-recorder>\n  ```\n\nvalue attribute\n: ```html\n  <tp-audio-recorder value=\"Look at the square on the grid.\"></tp-audio-recorder>\n  ```\n\ninternal HTML\n: ```html\n  <tp-audio-recorder>Look at the square on the grid.</tp-audio-recorder>\n  ```\n\ninternal script\n: ```html\n  <tp-audio-recorder>\n    <script type=\"tp/txt\">\n      Look at the square on the grid.\n      Each side is two units long.\n    </script>\n  </tp-audio-recorder>\n  ```\n\nexternal file\n: ```html\n  <tp-audio-recorder src=\"/docs/components/audio-recorder/examples/square.txt\"></tp-audio-recorder>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/audio-recorder/audio-recorder.js\";\n\n  const component = document.createElement(\"tp-audio-recorder\");\n  component.setAttribute(\"legend\", \"Reading aloud\");\n  component.value = \"Look at the square on the grid.\";\n  document.body.append(component);\n  ```\n:::::\n\nThe reading script follows this priority order: **src → value → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Audio recorder",
     "introduction": "The custom `<tp-audio-recorder>` element records audio for playback, download and optional speech transcription.",

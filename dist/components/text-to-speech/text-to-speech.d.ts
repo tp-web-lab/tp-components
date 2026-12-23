@@ -54,6 +54,8 @@ import "../typewriting/typewriting.js";
  * @attr {string} for = "" - ID of an element supplying readable text; overrides local sources and synchronizes word boundaries when the target is tp-typewriting.
  * @attr {boolean} show-text = false - Displays the source text alongside the playback controls.
  * @attr {boolean} lite = false - Replaces playback controls with a single speak/stop icon button.
+ * @attr {"browser" | "kokoro"} engine = "browser" - Speech engine. Kokoro generates English or French audio locally on demand.
+ * @attr {string} audio = "" - Recording URL. Falls back to speech synthesis on failure.
  * @attr {string} voice = "" - Preferred installed voice name or language tag.
  * @attr {number} rate = 1 - Speech rate from 0.1 to 10.
  * @attr {number} pause-between-lines = 0 - Silence in milliseconds between nonempty lines; an explicit [pause=...] overrides it at a line boundary.
@@ -109,6 +111,7 @@ export declare class TpTextToSpeech extends TpRenderable {
     private text;
     /** Strong reference retained while the browser is speaking. */
     private utterance;
+    private recording;
     private playbackId;
     private playbackActive;
     private advancePlayback;
@@ -165,6 +168,22 @@ export declare class TpTextToSpeech extends TpRenderable {
     get lite(): boolean;
     /** Enables or disables the compact playback control. */
     set lite(value: boolean);
+    /** Selects the native browser engine or the experimental local Kokoro model. */
+    get engine(): "browser" | "kokoro";
+    set engine(value: "browser" | "kokoro");
+    private generation;
+    private prepared;
+    private get managedNote();
+    private generateWave;
+    /** @internal Warm the next detached Beamer reader without playing it. */
+    prepareNarration(inheritedLanguage: string): void;
+    /** @internal Discard the unused result when navigation changes. */
+    cancelPreparation(): void;
+    private preview;
+    private clearPreview;
+    /** Recording played in preference to synthesized speech. */
+    get audio(): string;
+    set audio(value: string);
     /** Preferred installed voice name or language tag. */
     get voice(): string;
     /** Updates the preferred voice. */
@@ -191,8 +210,15 @@ export declare class TpTextToSpeech extends TpRenderable {
     protected attributeChangedCallback(name: string): void;
     /** Releases source observation and speech synthesis when disconnected. */
     disconnectedCallback(): void;
-    /** Uses the browser's voice for the language unless a voice is explicitly requested. */
+    /** Plays the recording when provided, otherwise reads the text using speech synthesis. */
     speak(): Promise<void>;
+    private synthesize;
+    private playMedia;
+    private playRecording;
+    private releaseRecording;
+    private fallback;
+    private finishPlayback;
+    private speakText;
     /** Waits between utterances; user Pause freezes the remaining silence. */
     private schedulePause;
     /** Pauses speech or a scheduled silence. */
@@ -207,6 +233,7 @@ export declare class TpTextToSpeech extends TpRenderable {
     private updateText;
     /** Renders visible text, playback controls and the status region. */
     protected render(): void;
+    private speechLanguage;
     /** Lists voices in the lang family without changing the author's language. */
     private refreshVoiceMenu;
     /** Updates the machine-readable state and its announced message. */

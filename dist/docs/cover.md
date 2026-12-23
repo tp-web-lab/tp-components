@@ -11,13 +11,13 @@ Welcome to the `tp-components` documentation
 :::
 ::::: center
 :::: tp-badge {variant=brand outlined}
-Components <tp-divider orientation="vertical"></tp-divider> 265
+Components <tp-divider orientation="vertical"></tp-divider> 266
 ::::
 :::: tp-badge {variant=brand outlined}
-Examples <tp-divider orientation="vertical"></tp-divider> 1097
+Examples <tp-divider orientation="vertical"></tp-divider> 1103
 ::::
 :::: tp-badge {variant=brand outlined}
-Tests <tp-divider orientation="vertical"></tp-divider> 5464
+Tests <tp-divider orientation="vertical"></tp-divider> 5489
 ::::
 :::::
 

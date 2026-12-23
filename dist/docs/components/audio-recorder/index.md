@@ -27,16 +27,29 @@ no content
   ```
 
 value attribute
-: This component does not use a `value` attribute for initial content.
+: ```html
+  <tp-audio-recorder value="Look at the square on the grid."></tp-audio-recorder>
+  ```
 
 internal HTML
-: This component does not use child HTML for its initial content.
+: ```html
+  <tp-audio-recorder>Look at the square on the grid.</tp-audio-recorder>
+  ```
 
 internal script
-: This component does not read its initial content from an internal script.
+: ```html
+  <tp-audio-recorder>
+    <script type="tp/txt">
+      Look at the square on the grid.
+      Each side is two units long.
+    </script>
+  </tp-audio-recorder>
+  ```
 
 external file
-: This component does not load its initial content from an external file.
+: ```html
+  <tp-audio-recorder src="/docs/components/audio-recorder/examples/square.txt"></tp-audio-recorder>
+  ```
 
 Javascript API
 : ```js
@@ -44,12 +57,17 @@ Javascript API
 
   const component = document.createElement("tp-audio-recorder");
   component.setAttribute("legend", "Reading aloud");
+  component.value = "Look at the square on the grid.";
   document.body.append(component);
   ```
 :::::
 
+The reading script follows this priority order: **src → value → internal script → direct or predefined content**.
+
 ### Initial configuration
 
+- To load a reading script, set `src` to the URL of a plain text file.
+- To display a reading script, set `value` to the text or an empty string to open a blank **Text to read** field.
 - To caption the group of controls, set `legend` to the legend text.
 - To send Safari speech recognition results to another element, set `transcript` to its CSS selector.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
@@ -67,6 +85,10 @@ Javascript API
 
 Place `<tp-audio-recorder></tp-audio-recorder>` where learners should record a spoken response. No attribute or child content is required for audio-only recording. The component creates its own recording controls, playback element, download link and status message.
 
+In **Speaker notes**, edit the text before pressing **Record**. The field stays visible and read-only during the take. Scroll long notes independently. **Stop** lets you edit again. **Clear** keeps the reading script for another take. The `value` property returns the edited text. The optional `transcript` target receives what you actually say.
+
+To narrate a [Beamer](../beamer/index.md) step, download the recording, place it alongside your presentation and use its actual filename in `\note<1>[lang=en-GB,audio=recording.webm]{Look at the square on the grid.}`. Keep the full spoken text in the note for speech fallback.
+
 Microphone permission is requested only after Record is selected. Use localhost or HTTPS and a browser supporting MediaRecorder. If permission is declined, a message explains how to retry; the rest of the document stays usable. The browser chooses the recording format (usually WebM or MP4).
 
 Record again to replace a previous response after the new capture succeeds. Clear removes the current recording and clears its transcript target. Recordings stay in memory: download before leaving the page. Navigation, disconnection and page exit release the microphone and discard local audio. No grading or audio-file upload is performed by the component.
@@ -83,7 +105,7 @@ Transcription uses the browser's Web Speech API, whose availability varies. Some
 
 When embedding the component in an iframe, its containing page must permit microphone access. Do not request permission on page load; the component requests it only after the user selects Record.
 
-Listen for `tp-audio-recorder-recorded` to obtain the completed recording as `event.detail.blob`. The component does not upload this data. Its recording controls are user-facing; `start`, `stop` and `clear` are not public JavaScript methods.
+Listen for `tp-audio-recorder-recorded` to obtain the completed recording as `event.detail.blob`. The component does not upload this data. Use `start()`, `stop()` and `clear()` to operate the recorder from JavaScript.
 
 ### Programming
 
@@ -183,10 +205,15 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-button-group
 @summary Button group component for organizing multiple buttons.
 -->
+<!--
+@tp-dependency tp-textfield
+@summary Single-line and automatically growing multiline text field.
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
 - [`<tp-button-group>`](#/components/button-group/index.md) : Button group component for organizing multiple buttons.
+- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 
 ### External
 

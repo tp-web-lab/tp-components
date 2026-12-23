@@ -13,7 +13,10 @@
 
 function tpTypeDocLoadComponents() {
   const root = new URL('../../', document.currentScript.src);
-  const productionLoader = new URL('tp-loader.js', root).href;
+  const loader = new URL('tp-loader.js', root);
+  const version = new URL(document.currentScript.src).searchParams.get('tpv');
+  if (version) loader.searchParams.set('tpv', version);
+  const productionLoader = loader.href;
   const developmentLoader = new URL('src/tp-loader.ts', root).href;
 
   // The language examples also load this module in their preview iframe.

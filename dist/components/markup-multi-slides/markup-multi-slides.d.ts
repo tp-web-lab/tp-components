@@ -7,7 +7,7 @@ import "../icon-button/icon-button.js";
 import type { TpComponentStyle } from "../base/base.js";
 import { TpMarkupMultiPages } from "../markup-multi-pages/markup-multi-pages.js";
 import "../numberfield/numberfield.js";
-import "../menu/menu.js";
+import "../slide-control/slide-control.js";
 import "../slide-note/slide-note.js";
 import { type SlideAutoMode } from "./slide-playback.js";
 /**
@@ -77,11 +77,12 @@ export declare class TpMarkupMultiSlides extends TpMarkupMultiPages {
     private syncSlideTicks;
     private syncProgress;
     private syncAutomatic;
-    private syncModeMenu;
+    private createSlideControl;
     private syncAutoControls;
     private createArrow;
     private updateNavigationControls;
     private createCounter;
+    private get currentNote();
     /** Shows or hides the note for the current slide. */
     toggleNote(): void;
 }

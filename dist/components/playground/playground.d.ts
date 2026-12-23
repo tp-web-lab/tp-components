@@ -41,6 +41,11 @@ export interface TpPlaygroundRepositoryLoadDetail<TProject extends TpProject = T
     repository: string;
     project: TProject;
 }
+/**
+ * @attr {boolean} lite = false - Opens the compact interface when mode is absent.
+ * @attr {"default" | "lite" | "simple"} mode = "default" - Selects the presentation mode.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the controls available.
+ */
 export declare abstract class TpPlayground<TProject extends TpProject = TpProject> extends TpRenderable {
     protected static readonly componentStyle: TpComponentStyle;
     private isSyncingEditor;

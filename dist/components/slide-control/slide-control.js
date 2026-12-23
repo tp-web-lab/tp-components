@@ -1,0 +1,1 @@
+import{t as e}from"../../chunks/slide-control.js";export{e as TpSlideControl};

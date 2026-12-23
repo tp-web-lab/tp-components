@@ -64,7 +64,7 @@ Javascript API
 
 ### Initial configuration
 
-- To give the equation a descriptive name in local and global equation lists, set `label`.
+- To give the equation a descriptive name in local and global equation lists, set `label` to a short description.
 - To override the displayed number, set `number` to the desired number.
 - To give the entry a reference key, set `ref` to an identifier unique within its scope.
 - To refer to an existing numbered equation, set `target` to its ID selector.

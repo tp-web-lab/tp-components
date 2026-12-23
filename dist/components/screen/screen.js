@@ -1,1 +1,1 @@
-import{n as e,t}from"../../chunks/screen.js";export{t as TP_SCREEN_DEVICES,e as TpScreen};
+import{TP_SCREEN_DEVICES as e}from"./devices.js";import{t}from"../../chunks/screen.js";export{e as TP_SCREEN_DEVICES,t as TpScreen};

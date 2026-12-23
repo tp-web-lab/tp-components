@@ -44,7 +44,7 @@
     {
       "name": "speak(): Promise<void>",
       "inherited": true,
-      "description": "Uses the browser's voice for the language unless a voice is explicitly requested."
+      "description": "Plays the recording when provided, otherwise reads the text using speech synthesis."
     },
     {
       "name": "stop(): void",

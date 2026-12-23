@@ -11,6 +11,15 @@
   ],
   "attributes": [
     {
+      "name": "audio",
+      "description": "Recording URL. Falls back to speech synthesis on failure.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "autoplay",
       "description": "Starts reading after the source is loaded when browser policy permits it.",
       "reflected": true,
@@ -18,6 +27,15 @@
       "inherited": false,
       "type": "boolean",
       "default": "false"
+    },
+    {
+      "name": "engine",
+      "description": "Speech engine. Kokoro generates English or French audio locally on demand.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"browser\" | \"kokoro\"",
+      "default": "\"browser\""
     },
     {
       "name": "for",
@@ -188,7 +206,7 @@
     {
       "name": "speak(): Promise<void>",
       "inherited": false,
-      "description": "Uses the browser's voice for the language unless a voice is explicitly requested."
+      "description": "Plays the recording when provided, otherwise reads the text using speech synthesis."
     },
     {
       "name": "stop(): void",

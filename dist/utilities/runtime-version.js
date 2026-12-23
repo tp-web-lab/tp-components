@@ -1,0 +1,2 @@
+function e(e,t,n){let r=new URL(e,t),i=n.searchParams.get(`tpv`);return i&&r.origin===n.origin&&/\.m?js$/.test(r.pathname)&&r.searchParams.set(`tpv`,i),r.href}export{e as runtimeModuleUrl};
+//# sourceMappingURL=runtime-version.js.map

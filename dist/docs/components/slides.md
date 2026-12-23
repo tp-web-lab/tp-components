@@ -42,6 +42,18 @@ Slide components transform markup documents into navigable presentations with co
 [tp-restructuredtext-multi-slides](restructuredtext-multi-slides/index.md)
 :::
 
+::: tp-center { intrinsic }
+:tp-icon:{name="slide-control" library="components" size="4em" aria-hidden="true"}
+
+[tp-slide-control](slide-control/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="slide-note" library="components" size="4em" aria-hidden="true"}
+
+[tp-slide-note](slide-note/index.md)
+:::
+
 ::::::
 
 <!-- family-introduction:end -->

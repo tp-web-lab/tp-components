@@ -23,6 +23,12 @@
 
             document.body.append(example);
 
+      .. example:: Speaker notes
+
+         .. tp-audio-recorder::
+            :lang: en-GB
+            :value: Look at the square on the grid. Each side is two units long. Count the little squares inside. There are four. What do you think will happen to the area if we double the length of each side?
+
       .. example:: Spoken answer
 
          .. tp-fill-blank-question::

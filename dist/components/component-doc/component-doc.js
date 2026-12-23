@@ -1,1 +1,1 @@
-import{t as e}from"../../chunks/component-doc2.js";export{e as TpComponentDoc};
+import{t as e}from"../../chunks/component-doc3.js";export{e as TpComponentDoc};

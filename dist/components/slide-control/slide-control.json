@@ -1,0 +1,138 @@
+{
+  "tagname": "tp-slide-control",
+  "classname": "TpSlideControl",
+  "superclass": "TpRenderable",
+  "description": "Selects a presentation mode and toggles the current slide note.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-slide-control value=\"timing\"></tp-slide-control>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "timing",
+      "description": "Milliseconds per step in a Beamer presentation.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "5000"
+    },
+    {
+      "name": "value",
+      "description": "Selected mode. Narration uses notes.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"manual\" | \"timing\" | \"notes\"",
+      "default": "\"manual\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "pauseAuto(): void",
+      "inherited": false,
+      "description": "Suspends playback."
+    },
+    {
+      "name": "playAuto(): void",
+      "inherited": false,
+      "description": "Starts or resumes timed or narrated playback."
+    },
+    {
+      "name": "selectMode(value: Mode): void",
+      "inherited": false,
+      "description": "Selects a playback mode without starting playback."
+    },
+    {
+      "name": "stopAuto(): void",
+      "inherited": false,
+      "description": "Cancels playback without moving the presentation."
+    },
+    {
+      "name": "toggleMenu(): void",
+      "inherited": false,
+      "description": "Opens or closes the presentation menu."
+    },
+    {
+      "name": "toggleNote(): void",
+      "inherited": false,
+      "description": "Toggles the note independently of playback."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-slide-control-change",
+      "emitted": true,
+      "description": "Emitted when a mode is selected.",
+      "detail": "{ value: \"manual\" | \"timing\" | \"notes\" }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-slide-control-note-width",
+      "default": "32rem",
+      "description": "Maximum width of the Beamer note panel."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-slide-note",
+      "summary": "Collapsible speaker notes with speech playback and presentation docking."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-slide-control></tp-slide-control>\n  ```\n\nvalue attribute\n: ```html\n  <tp-slide-control value=\"timing\"></tp-slide-control>\n  ```\n\ninternal HTML\n: The control generates its own menu. Child elements do not define its commands.\n\ninternal script\n: The control does not read a script. Set the mode with `value`.\n\nexternal file\n: The control has no `src` attribute. Load the presentation on the slide component.\n\nJavascript API\n: ```js\n  import \"/components/slide-control/slide-control.js\";\n\n  const control = document.createElement(\"tp-slide-control\");\n  control.value = \"timing\";\n  document.body.append(control);\n  ```\n:::::\n\nOpen **Slide controls** and choose a mode. Reopen the menu to see the check mark. This standalone selector has no presentation to play. Try **Speaker notes** in [Examples](#examples) for a working slide deck.",
+  "userHelp": {
+    "displayName": "Slide control",
+    "introduction": "The custom `<tp-slide-control>` element selects a presentation mode and toggles the current slide note.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"slide-control\" library=\"components\" size=\"2em\"} Slide controls | Choose Manual, Timing or Narration, or toggle the current note. |\n| Manual | Navigate at your own pace. |\n| Timing | Enable timed steps. |\n| Narration | Enable speech and timed steps. |\n| Note | Show or hide speaker notes without changing mode. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Play automatically | Start or resume playback. |\n| :tp-icon:{name=\"pause\" size=\"2em\"} Pause automatic playback | Pause the voice or timer. |\n| :tp-icon:{name=\"stop\" size=\"2em\"} Stop automatic playback | Stop and keep the current step. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the menu or select a command. |\n| <kbd>↑</kbd> / <kbd>↓</kbd> | Move between commands. |\n| <kbd>Escape</kbd> | Close the menu and return to the button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Enter / Space",
+        "description": "Opens the menu or selects a command."
+      },
+      {
+        "key": "ArrowDown / ArrowUp",
+        "description": "Moves between commands."
+      },
+      {
+        "key": "Escape",
+        "description": "Closes the menu."
+      }
+    ]
+  }
+}
