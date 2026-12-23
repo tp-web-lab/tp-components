@@ -314,6 +314,44 @@ describe("<tp-markup-multi-pages>", () => {
 		);
 	});
 
+	it("positions pre-rendered Markdown notes in a solution on hover and keyboard focus", async () => {
+		mockDocsFetch({
+			"/docs/sidebar.html": '<a href="cover.md">Slope</a>',
+			"/docs/cover.html": `<div data-tp-question-solution-content>
+				Un théorème<span class="tp-md-note-ref-wrap"><sup><a href="#note-1"
+				class="tp-md-reference-link tp-md-note-link">[1]</a></sup>
+				<span class="tp-md-reference-tooltip" role="tooltip">Dérivée</span></span>
+				</div><p id="note-1">Dérivée</p>`,
+		});
+		const element = new TpMarkupMultiPages();
+		element.setAttribute("repository", "/docs");
+		element.setAttribute(
+			"data-tp-prerendered",
+			JSON.stringify({
+				"/docs/sidebar.md": "/docs/sidebar.html",
+				"/docs/cover.md": "/docs/cover.html",
+			}),
+		);
+		document.body.append(element);
+		await waitFor(() => !!element.querySelector("main .tp-md-note-link"));
+		const link = element.querySelector<HTMLElement>("main .tp-md-note-link");
+		const tip = element.querySelector<HTMLElement>(
+			"main .tp-md-reference-tooltip",
+		);
+		if (!link || !tip) throw new Error("Missing Markdown note or tooltip");
+		link.dispatchEvent(new Event("pointerenter"));
+		await waitFor(() => !!tip.style.top);
+		expect(tip.style.left).toBe("12px");
+		expect(tip.dataset.open).toBe("true");
+		link.dispatchEvent(new Event("pointerleave"));
+		expect(tip.dataset.open).toBeUndefined();
+		link.focus();
+		expect(tip.dataset.open).toBe("true");
+		link.blur();
+		expect(tip.dataset.open).toBeUndefined();
+		expect(link.getAttribute("href")).toBe("#note-1");
+	});
+
 	it("loads generated HTML while preserving routes, source and resource bases", async () => {
 		mockDocsFetch({
 			"/docs/sidebar.html":

@@ -953,6 +953,19 @@ export class TpMarkupMultiPages extends TpRenderable {
 		if (viewer.classList.contains("tp-markup-multi-pages-html-output")) {
 			const { loadUsedTpComponents } = await import("../../tp-loader.js");
 			await loadUsedTpComponents(viewer);
+			// Pre-rendered Markdown skips <tp-markdown> and its runtime bindings.
+			// Restore references without running scripts or rendering formulas twice.
+			if (
+				viewer.classList.contains("tp-markdown-output") &&
+				viewer.querySelector(
+					".tp-md-reference-link, .tp-md-index-link, [data-tp-md-listof]",
+				)
+			) {
+				const { default: references } = await import(
+					"@tp/tp-markdown/markdown/renderers/references"
+				);
+				await references.render(viewer);
+			}
 			if (viewer.querySelector("tp-math")) {
 				const { TpMath } = await import("../math/math.js");
 				await TpMath.prepare(viewer);
