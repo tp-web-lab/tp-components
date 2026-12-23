@@ -9,6 +9,7 @@ import type { TpSqlProject } from "../sql-playground/sql-project.js";
  * @cssprop [--tp-sql-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-sql-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one SQL example in a compact interface.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {boolean} query-first = false - Open the query before the database setup when loading a project.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or sql source file to load.

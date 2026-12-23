@@ -2,30 +2,6 @@
  * @module components/xy-plot
  * @summary XY graph rendering component.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-save-image
- * @summary Downloads an anchored image as SVG, PNG or WebP.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-/**
- * @tp-dependency tp-toolbar
- * @summary Sticky toolbar with start / center / end sections,
- */
-/**
- * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
- * @summary Shared parsers, games and rendering utilities.
- */
 import "../toolbar/toolbar.js";
 import { type XYAnimationStep, type XYGrid, type XYLineStyle, type XYVector } from "@tp/tp-utilities/xy-graph";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";

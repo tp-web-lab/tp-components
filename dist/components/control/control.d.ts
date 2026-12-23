@@ -73,6 +73,7 @@ import "../screen/screen.js";
  * @summary Selects which interface controllers appear in a compact toolbar.
  * @tagname tp-control
  * @attr {string} value = "" - Comma-separated visible controllers: clock, lang, dir, color, theme, screen and fullscreen. Empty hides all controllers.
+ * @attr {string} anchor = "" - CSS selector of the target for direction, color, theme and fullscreen.
  * @attr {string} langs = "en" - Comma-separated languages forwarded to the language controller.
  * @attr {string} repository = "" - Documentation repository root forwarded to the language controller.
  * @event tp-control-change Emitted when the reader changes the visible controllers.
@@ -99,6 +100,9 @@ export declare class TpControl extends TpRenderable {
     private choices;
     private readonly instances;
     static get observedAttributes(): string[];
+    /** Explicit target for controllers that support a scope selector. */
+    get anchor(): string;
+    set anchor(value: string);
     get value(): string;
     set value(value: string);
     get langs(): string;

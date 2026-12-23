@@ -7,6 +7,10 @@
  * @tp-dependency tp-callout
  * @summary Callout component for highlighted contextual content.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";
 import { type LoremType } from "./generator.js";

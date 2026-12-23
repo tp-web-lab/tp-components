@@ -10,7 +10,7 @@
     {
       "path": "/main.py",
       "language": "python",
-      "content": "from js import document\n\nmarkup = '''<tp-sql-notebook>\n    <script type=\"tp/markdown\"># Interactive SQL\n\nSelect **Run all cells** to execute the program. Use the code button in a cell to edit its source.</script>\n    <script type=\"tp/sql\" filename=\"tables.sql\">CREATE TABLE language (name TEXT);\nINSERT INTO language VALUES (\\'SQL\\');</script>\n    <script type=\"tp/sql\" filename=\"query.sql\">SELECT * FROM language;</script>\n  </tp-sql-notebook>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+      "content": "from js import document\n\nmarkup = '''<tp-sql-notebook>\n    <script type=\"tp/markdown\">\n      # Interactive SQL\n\n      Select **Run all cells** to execute the program. Use the code button in a cell to edit its source.\n    </script>\n    <script type=\"tp/sql\" filename=\"tables.sql\">CREATE TABLE language (name TEXT);\nINSERT INTO language VALUES (\\'SQL\\');</script>\n    <script type=\"tp/sql\" filename=\"query.sql\">SELECT * FROM language;</script>\n  </tp-sql-notebook>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
     }
   ]
 }

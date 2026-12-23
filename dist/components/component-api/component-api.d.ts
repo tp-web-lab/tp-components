@@ -4,9 +4,11 @@
  */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
+ * The custom `<tp-component-api>` element displays the generated TypeDoc page for a component.
+ *
  * @tagname tp-component-api
  * @accessibility Labels the embedded frame with the class name and marks the panel busy while resolving the API page.
- * @summary Opens the full TypeDoc class reference for a component.
+ * @summary Displays the generated TypeDoc page for a component.
  * @attr {string} tag = "" - Component tag.
  * @attr {string} api-src = "" - Override the component manifest URL.
  * @example

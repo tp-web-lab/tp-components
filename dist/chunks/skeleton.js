@@ -1,3 +1,3 @@
-import{r as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="12" height="3" rx="1"/><rect x="3" y="8" width="18" height="7" rx="1" opacity=".35"/><rect x="3" y="17" width="18" height="1.5" rx=".5"/><rect x="3" y="20" width="12" height="1.5" rx=".5"/></svg>
+import{n as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="12" height="3" rx="1"/><rect x="3" y="8" width="18" height="7" rx="1" opacity=".35"/><rect x="3" y="17" width="18" height="1.5" rx=".5"/><rect x="3" y="20" width="12" height="1.5" rx=".5"/></svg>
 `;export{t as n,n as t};
 //# sourceMappingURL=skeleton.js.map

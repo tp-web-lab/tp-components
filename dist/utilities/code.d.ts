@@ -2,6 +2,7 @@
  * @module utilities/code-and-viewers/code
  * @summary Utilities for loading, normalizing, and detecting source code blocks.
  */
+import { dedent } from "@tp/tp-utilities/text";
 /**
  * Represents a resolved code block.
  *
@@ -21,17 +22,7 @@ export type TpResolvedCode = {
      */
     value: string;
 };
-/**
- * Removes shared indentation from a multi-line text block.
- *
- * Useful for cleaning the content of `<script type="...">`
- * or an indented `<template>` inside HTML.
- *
- * @summary Removes common indentation from multiline text.
- * @param input Text to normalize.
- * @returns Dedented text.
- */
-export declare function dedent(input: string): string;
+export { dedent };
 /**
  * Infers a language from a file name.
  *

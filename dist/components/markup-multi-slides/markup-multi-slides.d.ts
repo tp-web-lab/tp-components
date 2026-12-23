@@ -2,30 +2,7 @@
  * @module components/markup-multi-slides
  * @summary presents multi-format pages as a responsive slide deck.
  */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-markup-multi-pages
- * @summary Multi-page documentation with support for multiple markup languages.
- */
-/**
- * @tp-dependency tp-menu
- * @summary Accessible menu component.
- */
-/**
- * @tp-dependency tp-numberfield
- * @summary Numeric field with an optional native range slider.
- */
-/**
- * @tp-dependency tp-slide-note
- * @summary Collapsible speaker notes with speech playback and presentation docking.
- */
-/**
- * @tp-dependency tp-text-to-speech
- * @summary Reads textual component content aloud with the Web Speech API.
- */
+import "../control/control.js";
 import "../icon-button/icon-button.js";
 import type { TpComponentStyle } from "../base/base.js";
 import { TpMarkupMultiPages } from "../markup-multi-pages/markup-multi-pages.js";
@@ -78,10 +55,10 @@ export declare class TpMarkupMultiSlides extends TpMarkupMultiPages {
     private navigationObserver;
     private navigationSyncPending;
     private progressElements;
-    private progressSteps;
-    private progressIndex;
+    private readonly slides;
     private progressPage;
-    private revealPreviousSlideOnLoad;
+    private revealOnLoad;
+    private fragmentSteps;
     protected connectedCallback(): void;
     disconnectedCallback(): void;
     private handleKeydown;
@@ -91,7 +68,8 @@ export declare class TpMarkupMultiSlides extends TpMarkupMultiPages {
     advanceProgress(): boolean;
     /** Hides the last revealed fragment or opens the previous slide; returns whether navigation moved. */
     rewindProgress(): boolean;
-    private goToRelativeSlide;
+    private moveProgress;
+    private showFragments;
     private observeNavigation;
     private scheduleNavigationSync;
     private syncNavigation;
@@ -102,7 +80,7 @@ export declare class TpMarkupMultiSlides extends TpMarkupMultiPages {
     private syncModeMenu;
     private syncAutoControls;
     private createArrow;
-    private updateArrowStates;
+    private updateNavigationControls;
     private createCounter;
     /** Shows or hides the note for the current slide. */
     toggleNote(): void;

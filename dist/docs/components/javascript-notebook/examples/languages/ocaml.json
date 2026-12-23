@@ -10,7 +10,7 @@
     {
       "path": "/main.ml",
       "language": "ocaml",
-      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-javascript-notebook>\n    <script type=\"tp/markdown\"># Interactive JavaScript\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>\n    <script type=\"tp/javascript\" query=\"message\">const message = 'Hello from JavaScript';</script>\n  </tp-javascript-notebook>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
+      "content": "open Js_of_ocaml;;\n\nlet document = Tp_dom.document ();;\nlet range = Js.Unsafe.meth_call document \"createRange\" [||];;\nlet markup = {|<tp-javascript-notebook>\n    <script type=\"tp/markdown\">\n      # Interactive JavaScript\n\n      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.\n    </script>\n    <script type=\"tp/javascript\" query=\"message\">const message = 'Hello from JavaScript';</script>\n  </tp-javascript-notebook>|};;\nlet example = Js.Unsafe.meth_call range \"createContextualFragment\"\n  [| Js.Unsafe.inject (Js.string markup) |];;\nlet host = Js.Unsafe.meth_call document \"getElementById\"\n  [| Js.Unsafe.inject (Js.string \"example\") |];;\nignore (Js.Unsafe.meth_call host \"replaceChildren\" [| Js.Unsafe.inject example |]);;\n"
     }
   ]
 }

@@ -14,6 +14,10 @@
  * @tp-dependency tp-numberfield
  * @summary Numeric field with an optional native range slider.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon-button/icon-button.js";
 import "../numberfield/numberfield.js";

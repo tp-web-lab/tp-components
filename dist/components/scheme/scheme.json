@@ -190,6 +190,11 @@
   ],
   "credits": [
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "LIPS",
       "url": "https://lips.js.org/",
       "summary": "Scheme execution in JavaScript with its standard library."

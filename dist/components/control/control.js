@@ -1,1 +1,1 @@
-import{t as e}from"../../chunks/control2.js";export{e as TpControl};
+import{t as e}from"../../chunks/control.js";export{e as TpControl};

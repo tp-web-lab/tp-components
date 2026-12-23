@@ -38,6 +38,15 @@
       "default": "\"default\""
     },
     {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "Comma-separated URLs of external reStructuredText example files.",
       "reflected": false,
@@ -189,6 +198,11 @@
       "name": "tp-restructuredtext",
       "url": "https://www.npmjs.com/package/@tp/tp-restructuredtext",
       "summary": "reStructuredText parsing and rendering."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
     }
   ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-restructuredtext-viewer></tp-restructuredtext-viewer>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-restructuredtext-viewer>\n    <script type=\"tp/restructuredtext\">\n      Live reStructuredText\n      =====================\n\n      Edit this source and select **Run**.\n\n      * First item\n      * Second item\n    </script>\n  </tp-restructuredtext-viewer>\n  ```\n  The internal script may use `type=\"tp/restructuredtext\"` (recommended) or\n  `type=\"tp/restructuredtext-viewer\"`. It prevents the browser from\n  interpreting the source as HTML before the component is initialized.\n\n  Consecutive `.. example:: Label` directives become independently selectable examples. The\n  directive argument is used as the selector label and its content becomes the editable source.\n\n  ```html\n  <tp-restructuredtext-viewer>\n    <script type=\"tp/restructuredtext\">\n      .. example:: Paragraph and list\n\n         A paragraph with **strong text** and *emphasis*.\n\n         * Alpha\n         * Beta\n\n      .. example:: Table\n\n         ================  =================\n         Language          Purpose\n         ================  =================\n         reStructuredText  Technical writing\n         HTML              Web documents\n         ================  =================\n    </script>\n  </tp-restructuredtext-viewer>\n  ```\n\n  The component also accepts `tp/restructuredtext-viewer` and `tp/tp-restructuredtext-viewer`.\n\nexternal file\n: ```html\n  <tp-restructuredtext-viewer src=\"./example.rst\"></tp-restructuredtext-viewer>\n  ```\n  Relative URLs are resolved from the current documentation source.\n\n  The **src** attribute also accepts a comma-separated list of files. Each file becomes a\n  selectable example and its file name is used as the label.\n\n  ```html\n  <tp-restructuredtext-viewer\n    src=\"./introduction.rst, ./tables.rst\"\n  ></tp-restructuredtext-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/restructuredtext-viewer/restructuredtext-viewer.js\";\n\n  const component = document.createElement(\"tp-restructuredtext-viewer\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/restructuredtext\");\n  script.textContent = \"Live reStructuredText\\n=====================\\n\\nEdit this source and select **Run**.\\n\\n* First item\\n* Second item\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",

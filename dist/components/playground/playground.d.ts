@@ -72,6 +72,9 @@ export declare abstract class TpPlayground<TProject extends TpProject = TpProjec
     get mode(): ViewerMode;
     set mode(value: ViewerMode);
     static get observedAttributes(): string[];
+    /** Keep the source readable while preventing user edits. */
+    get readonly(): boolean;
+    set readonly(value: boolean);
     get repository(): string;
     set repository(value: string);
     get src(): string;

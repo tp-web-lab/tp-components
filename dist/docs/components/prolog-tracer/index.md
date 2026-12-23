@@ -264,6 +264,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit SWI-Prolog https://www.swi-prolog.org/
 @summary Native debugger interception through the pinned swipl-wasm runtime.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [SWI-Prolog](https://www.swi-prolog.org/) : Native debugger interception through the pinned swipl-wasm runtime.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

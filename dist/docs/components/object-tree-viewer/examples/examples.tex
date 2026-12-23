@@ -1,0 +1,63 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpObjectTreeViewer[show-code]{
+  \wcScript[type=tp/json]|{"name":"Ada","skills":["Math","Music"]}|
+}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/object-tree/object-tree.js";
+import "/components/object-tree-viewer/object-tree-viewer.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-object-tree-viewer");
+element1.setAttribute("show-code", "");
+
+const element2 = document.createElement("script");
+element2.setAttribute("type", "tp/json");
+element2.textContent = "{\"name\":\"Ada\",\"skills\":[\"Math\",\"Music\"]}";
+element1.append(element2);
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}
+
+% !tp-example Compare presentation modes
+\wcSection{
+  \subsection*{mode="default" — Standard controls}
+  Open Code to edit the source, then click Run or press \wcKbd*{Shift}+\wcKbd*{Enter} in the editor.
+
+  \wcTpObjectTreeViewer[mode=default]{
+    \wcScript[type=tp/json]|
+{"planets":["Earth","Mars"]}
+  |
+  }
+}
+
+\wcSection{
+  \subsection*{mode="lite" — Compact controls}
+  Open Code to edit the source, then click Run or press \wcKbd*{Shift}+\wcKbd*{Enter} in the editor.
+
+  \wcTpObjectTreeViewer[mode=lite]{
+    \wcScript[type=tp/json]|
+{"planets":["Earth","Mars"]}
+  |
+  }
+}
+
+\wcSection{
+  \subsection*{mode="simple" — Editor and rendered output only}
+  Edit the code below, keep the cursor in the editor and press \wcKbd*{Shift}+\wcKbd*{Enter} (Return) to run it. This viewer has no Run button.
+
+  \wcTpObjectTreeViewer[mode=simple]{
+    \wcScript[type=tp/json]|
+{"planets":["Earth","Mars"]}
+  |
+  }
+}

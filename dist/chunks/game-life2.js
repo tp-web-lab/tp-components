@@ -1,2 +1,2 @@
-import{r as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;display:inline;"><path fill="currentColor" d="M9 22v-6h6v6zm-7-7V9h6v6zm7 0V9h6v6zm7 0V9h6v6zm0-7V2h6v6z"/></svg>`;export{t as n,n as t};
+import{n as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;display:inline;"><path fill="currentColor" d="M9 22v-6h6v6zm-7-7V9h6v6zm7 0V9h6v6zm7 0V9h6v6zm0-7V2h6v6z"/></svg>`;export{t as n,n as t};
 //# sourceMappingURL=game-life2.js.map

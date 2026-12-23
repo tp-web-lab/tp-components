@@ -66,6 +66,7 @@ The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and *
 
 ### Initial configuration
 
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To load a source file, set **`src`** to its URL.
 - To supply ABC notation directly, set **`value`** to the score text. Use `&#10;` for line breaks in an HTML attribute.
 - To open a specific tune in a book, set **`tune-id`** to its `X:` reference. An omitted or unknown reference selects the first tune.
@@ -91,11 +92,13 @@ The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and *
 
 ### Authoring
 
-Open Code, edit the ABC notation and select Run. Use Reset to restore the selected example. Separate tunes with a blank line and give each a distinct X: reference. To offer separate files as examples, provide comma-separated URLs in src.
+Select the **ABC Music** icon at the left of the toolbar to open the **ABC music cheat sheet**. Expand a tune, copy its ABC notation into the editor and press <kbd>Shift</kbd>+<kbd>Enter</kbd> to update the score. Press <kbd>Esc</kbd> to close the drawer.
+
+Use **Reset** to restore the selected example. Separate tunes with a blank line and give each a distinct `X:` reference. To offer separate files as examples, provide comma-separated URLs in `src`.
 
 ### Programming
 
-Use getValue() to read the editor and await setValue(source) to refresh the score.
+Use `viewer.showLanguageHelp()` to open the cheat sheet, `viewer.getValue()` to read the editor and `await viewer.setValue(source)` to refresh the score.
 
 #### From a programming language
 
@@ -198,6 +201,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Visual separator for menus, dropdowns, toolbars, and layouts.
 -->
 <!--
+@tp-dependency tp-drawer
+@summary Drawer overlay component.
+-->
+<!--
 @tp-dependency tp-fullscreen
 @summary Fullscreen controller button.
 -->
@@ -221,6 +228,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-abc-music>`](#/components/abc-music/index.md) : Sheet music from ABC notation with optional playback.
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
+- [`<tp-drawer>`](#/components/drawer/index.md) : Drawer overlay component.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
@@ -236,7 +244,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

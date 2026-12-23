@@ -26,5 +26,31 @@ example.append(element1);
 document.body.append(example);
 :::
 ```
+
+``` example {label="Beamer presentation"}
+:::: tp-latex
+::: script { type="tp/latex" }
+\documentclass{beamer}
+\title{The derivative}
+\author{TP Web Lab}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{From position to velocity}
+  \begin{itemize}
+    \item Position at time $t$ is $s(t)=t^2$.
+    \pause
+    \item Velocity is $v(t)=2t$.
+  \end{itemize}
+  \begin{exampleblock}{At time three}
+    The velocity is $v(3)=6$.
+  \end{exampleblock}
+  \note{Ask for a prediction before revealing the velocity.}
+\end{frame}
+\end{document}
+:::
+::::
+```
 :::::
 ::::::

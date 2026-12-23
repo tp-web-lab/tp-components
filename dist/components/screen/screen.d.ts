@@ -29,6 +29,10 @@
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import "../toolbar/toolbar.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType, type TpVariantType } from "../base/base.types.js";

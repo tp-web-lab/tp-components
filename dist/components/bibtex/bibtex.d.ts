@@ -13,6 +13,10 @@
  * @credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
  * @summary LaTeX.js conversion and patched TikZJax assets.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../code-editor/code-editor.js";
 import { type BibtexFormat, type BibtexInput } from "./bibtex-conversion.js";

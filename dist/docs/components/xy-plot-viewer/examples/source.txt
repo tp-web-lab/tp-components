@@ -1,0 +1,3 @@
+x-axis = [-6, 6]
+y-axis = [-2, 2]
+curve Sine = function(x, sin(x))

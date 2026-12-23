@@ -30,6 +30,10 @@
  * @tp-dependency tp-typewriting
  * @summary Progressively reveals text one letter or one word at a time.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import "../button/button.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../button-group/button-group.js";

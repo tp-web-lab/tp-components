@@ -1,3 +1,3 @@
-import{r as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6v5h4M14 6h3M14 9h3M7 15h10M7 18h7"/></g></svg>
+import{n as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 6v5h4M14 6h3M14 9h3M7 15h10M7 18h7"/></g></svg>
 `;export{t as n,n as t};
 //# sourceMappingURL=lorem-ipsum2.js.map

@@ -119,6 +119,7 @@ Javascript API
 
 ### Initial configuration
 
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To run standard Python doctest blocks in rendered output, add the boolean `doctest` attribute.
 - To open the compact viewer, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
@@ -332,6 +333,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit tp-restructuredtext https://www.npmjs.com/package/@tp/tp-restructuredtext
 @summary reStructuredText parsing and rendering.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [tp-restructuredtext](https://www.npmjs.com/package/@tp/tp-restructuredtext) : reStructuredText parsing and rendering.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

@@ -1,0 +1,65 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpTikzViewer{
+  \wcScript[type=tp/tikz]|\draw[blue,thick] (0,0) -- (3,0) -- (1,2) -- cycle;|
+}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/tikz/tikz.js";
+import "/components/tikz-viewer/tikz-viewer.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-tikz-viewer");
+
+const element2 = document.createElement("script");
+element2.setAttribute("type", "tp/tikz");
+element2.textContent = "\\draw[blue,thick] (0,0) -- (3,0) -- (1,2) -- cycle;";
+element1.append(element2);
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}
+
+% !tp-example Compare presentation modes
+\wcSection{
+  \subsection*{mode="default" — Standard controls}
+  Open Code to edit the source, then click Run or press \wcKbd*{Shift}+\wcKbd*{Enter} in the editor.
+
+  \wcTpTikzViewer[mode=default]{
+    \wcScript[type=tp/tikz]|
+\draw[blue, thick] (0,0) rectangle (2,1);
+\fill[orange] (1,0.5) circle (0.25);
+  |
+  }
+}
+
+\wcSection{
+  \subsection*{mode="lite" — Compact controls}
+  Open Code to edit the source, then click Run or press \wcKbd*{Shift}+\wcKbd*{Enter} in the editor.
+
+  \wcTpTikzViewer[mode=lite]{
+    \wcScript[type=tp/tikz]|
+\draw[blue, thick] (0,0) rectangle (2,1);
+\fill[orange] (1,0.5) circle (0.25);
+  |
+  }
+}
+
+\wcSection{
+  \subsection*{mode="simple" — Editor and rendered output only}
+  Edit the code below, keep the cursor in the editor and press \wcKbd*{Shift}+\wcKbd*{Enter} (Return) to run it. This viewer has no Run button.
+
+  \wcTpTikzViewer[mode=simple]{
+    \wcScript[type=tp/tikz]|
+\draw[blue, thick] (0,0) rectangle (2,1);
+\fill[orange] (1,0.5) circle (0.25);
+  |
+  }
+}

@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512">
+import{n as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512">
   <title>scheme-playground-question</title>
   <g transform="scale(21.3333333333333)">
     <svg x="1" y="1" width="18" height="18" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet">

@@ -1,4 +1,4 @@
-import{r as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+import{n as e}from"./rolldown-runtime.js";var t=e({default:()=>n}),n=`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
   <title>asciidoc-viewer</title>
   <svg x="1" y="1" width="18" height="18" viewBox="0 0 197 197" preserveAspectRatio="xMidYMid meet">
     <path d="M0 112.891V36.1574L44.028 112.891H0Z" fill="#1F8197"/>

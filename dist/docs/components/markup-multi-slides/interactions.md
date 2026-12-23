@@ -4,6 +4,7 @@
 
 | Control or gesture | Result |
 | --- | --- |
+| :tp-icon:{name="cog-transfert" size="2em"} Controllers | Choose which tools appear next to the slide navigation arrows. All start unchecked. |
 | Manual / Timing / Narration | Select manual navigation, timed steps or narrated notes; the active mode is highlighted. |
 | Note | Open or close the current slide's notes; unavailable on slides without notes. |
 | Next arrow / click in slide content | Reveal the next progressive step, then advance to the next slide. |

@@ -21,8 +21,8 @@ export declare function insideCloud(x: number, y: number, shape: string): boolea
  * @cssprop [--tp-word-cloud-font-weight=600] Font weight of words in the cloud.
  * @cssprop [--tp-word-cloud-icon-size=100%] Size of an icon inside its allocated cloud cell.
  * @attr {"circle"|"triangle"|"square"|"pentagon"|"hexagon"|"cloud"|"heart"|"puzzle"} shape = "circle" - Outer silhouette, using English names only.
- * @attr {"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} color = "glaz" - Brand palette, with varied levels for individual words.
- * @attr {""|"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} bg-color = "glaz" - Brand palette for the shape background at level 100; an explicit empty value leaves it transparent.
+ * @attr {"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} color = "default" - Brand palette, with varied levels for individual words.
+ * @attr {""|"default"|"red"|"orange"|"amber"|"yellow"|"lime"|"green"|"emerald"|"teal"|"glaz"|"cyan"|"sky"|"blue"|"indigo"|"violet"|"purple"|"fuchsia"|"pink"|"rose"|"zinc"|"ivory"|"stone"} bg-color = "default" - Brand palette for the shape background at level 100; an explicit empty value leaves it transparent.
  * @attr {number} scale = 1 - Positive font-size multiplier, clamped to 0.1–4; crowded clouds shrink together to fit.
  * @attr {number} rotate = 0 - Maximum word rotation in degrees, clamped to -90–90; orientations alternate between zero and both signs.
  * @accessibility The original ranked list remains available to assistive technology; the generated SVG is decorative.

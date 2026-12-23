@@ -39,6 +39,7 @@ export declare function extractHtmlExamples(source: string): {
  * @cssprop [--tp-html-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-html-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-html-viewer-panel-threshold=60rem] Width below which viewer panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {boolean} allow-script = false - Allows executable scripts in the rendered example.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {boolean} no-loader = false - Disables automatic tp-loader injection when the example manages its own imports.

@@ -346,6 +346,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit DOMPurify https://github.com/cure53/DOMPurify
 @summary HTML sanitization.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [DOMPurify](https://github.com/cure53/DOMPurify) : HTML sanitization.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

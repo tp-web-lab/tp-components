@@ -10,7 +10,7 @@
     {
       "path": "/main.py",
       "language": "python",
-      "content": "from js import document\n\nmarkup = '''<tp-python-notebook>\n    <script type=\"tp/markdown\"># Interactive Python\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>\n    <script type=\"tp/python\" query=\"message\">message = \"Hello from Python\"</script>\n  </tp-python-notebook>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+      "content": "from js import document\n\nmarkup = '''<tp-python-notebook>\n    <script type=\"tp/markdown\">\n      # Interactive Python\n\n      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.\n    </script>\n    <script type=\"tp/python\" query=\"message\">message = \"Hello from Python\"</script>\n  </tp-python-notebook>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
     }
   ]
 }

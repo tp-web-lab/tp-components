@@ -11,6 +11,10 @@
  * @summary LaTeX.js conversion and patched TikZJax assets.
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit TikZJax https://tikzjax.com/
  * @summary WebAssembly TeX engine, core dump and SVG conversion.
  */
@@ -54,11 +58,8 @@ export declare class TpTikz extends TpRenderable {
     private visibility?;
     private request?;
     private snapshot;
-    private frame?;
-    private timer?;
-    private source;
+    private readonly drawing;
     private readonly output;
-    private readonly receive;
     /** Loads immediately, including when outside the viewport. @attr eager */
     get eager(): boolean;
     set eager(value: boolean);
@@ -75,9 +76,7 @@ export declare class TpTikz extends TpRenderable {
     protected connectedCallback(): void;
     protected disconnectedCallback(): void;
     protected attributeChangedCallback(name: string): void;
-    private fail;
     protected render(): Promise<void>;
-    private renderFrame;
 }
 declare global {
     interface HTMLElementTagNameMap {

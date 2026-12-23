@@ -154,12 +154,18 @@
       "summary": "Generic tree component for interactive hierarchical editing."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-object-tree></tp-object-tree>\n  ```\n\n  The empty tree can be populated later from JavaScript with `setValue(value)`.\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: The direct child script must contain a JavaScript expression whose result is the value to inspect.\n\n  ```html\n  <tp-object-tree>\n    <script type=\"tp/javascript\">\n      ({\n        component: 'tp-object-tree',\n        stable: true,\n        versions: [1, 2, 3]\n      })\n    </script>\n  </tp-object-tree>\n  ```\n\n  The component also accepts `tp/object-tree` and `tp/tp-object-tree`.\n\nexternal file\n: The `src` attribute loads and inspects a JSON file.\n\n  ```html\n  <tp-object-tree src=\"./component.json\"></tp-object-tree>\n  ```\n\n  `component.json`:\n\n  ```json\n  {\n    \"component\": \"tp-object-tree\",\n    \"stable\": true,\n    \"versions\": [1, 2, 3]\n  }\n  ```\n\n  When both are present, `src` takes precedence over the internal script.\n\nJavascript API\n: ```js\n  import \"/components/object-tree/object-tree.js\";\n\n  const component = document.createElement(\"tp-object-tree\");\n  document.body.append(component);\n  component.setValue({ title: \"Web components\", lessons: 12 });\n  ```\n:::",
   "userHelp": {
     "displayName": "Object tree",
     "introduction": "The custom `<tp-object-tree>` element displays JavaScript values as an expandable tree.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Using the component | Expand or collapse branches to inspect nested items. |\n| Select | Select available links or entries to use the actions provided by the surrounding page. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Branch toggle or double-click on a branch | Expand or collapse the branch to inspect its contents. |\n| Right-click the tree | Expand all, collapse all, sort the displayed nodes or toggle guides. These actions leave the original object unchanged. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

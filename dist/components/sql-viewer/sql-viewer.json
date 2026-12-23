@@ -29,6 +29,15 @@
       "default": "false"
     },
     {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "repository",
       "description": "Directory containing a project to load.",
       "reflected": false,

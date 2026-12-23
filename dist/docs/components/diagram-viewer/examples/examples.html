@@ -1,0 +1,23 @@
+<tp-html-viewer label="tp-diagram-viewer" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Change a node name and switch between Pele and Mermaid to compare layouts.">
+      <tp-diagram-viewer show-code value="flowchart LR&#10;  Rain --&gt; River&#10;  River --&gt; Sea"></tp-diagram-viewer>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/diagram/diagram.js";
+      import "/components/diagram-viewer/diagram-viewer.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-diagram-viewer");
+      element1.setAttribute("show-code", "");
+      element1.setAttribute("value", "flowchart LR\n  Rain --> River\n  River --> Sea");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

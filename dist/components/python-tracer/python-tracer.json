@@ -211,6 +211,11 @@
   ],
   "credits": [
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "Pyodide",
       "url": "https://pyodide.org/",
       "summary": "Python execution in the browser."

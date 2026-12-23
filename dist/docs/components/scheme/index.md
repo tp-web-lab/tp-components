@@ -269,6 +269,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit LIPS https://lips.js.org/
 @summary Scheme execution in JavaScript with its standard library.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [LIPS](https://lips.js.org/) : Scheme execution in JavaScript with its standard library.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

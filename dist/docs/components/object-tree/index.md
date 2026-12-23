@@ -109,7 +109,9 @@ This component has no dedicated keyboard shortcuts.
 
 #### Tree operations
 
-Use `expandAll()`, `collapseAll()` and `sortAll()` to expand, collapse or sort the tree.
+The tree is read-only. Expanding, collapsing and sorting branches change only the display. The original JavaScript value stays unchanged. Use `expandAll()`, `collapseAll()` and `sortAll()` to control the display from JavaScript.
+
+To edit JSON alongside the tree, use [`<tp-object-tree-viewer>`](../object-tree-viewer/index.md).
 
 ### Programming
 
@@ -212,7 +214,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

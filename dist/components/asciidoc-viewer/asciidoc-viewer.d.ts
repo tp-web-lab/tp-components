@@ -17,6 +17,7 @@ export declare function extractTitledExamples(source: string): MarkupViewerExamp
  * @cssprop [--tp-asciidoc-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-asciidoc-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-asciidoc-viewer-panel-threshold=60rem] Width below which viewer panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {string} src = "" - Comma-separated URLs of external AsciiDoc example files.
  * @keyboard {Shift+Enter} Run the current source.

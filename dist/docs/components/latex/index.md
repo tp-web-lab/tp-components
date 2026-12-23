@@ -4,7 +4,7 @@
 
 <tp-toc position="end" expand-all></tp-toc>
 
-The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas and TikZ drawings.
+The custom `<tp-latex>` element renders LaTeX documents, Beamer presentations, mathematical formulas and TikZ drawings.
 
 <!-- tp-docgen:introduction:start -->
 ``` raw html
@@ -58,6 +58,7 @@ Javascript API
 
 ### Initial configuration
 
+- To center Beamer content vertically between the frame title and navigation, add the boolean `centered` attribute.
 - To load a LaTeX document, set `src` to its URL.
 - To supply LaTeX source inline, set `value` to its text.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
@@ -76,6 +77,132 @@ This component has no dedicated keyboard shortcuts.
 Provide a literal source in a `script[type="tp/latex"]`, set `value`, or load a file with `src`. Source precedence is `src`, then `value`, then inline content. An empty `value` clears the output. Relative file URLs resolve against the containing document. Source changes replace the previous result; stale requests are discarded.
 
 Use the supported LaTeX.js subset, generic \wc… commands and \rawhtml for authored HTML. Formulas use MathJax. This is an HTML renderer, not a full TeX distribution; arbitrary packages, BibTeX and PDF pagination are not supported. The rendered event signals document conversion; nested components can finish later.
+
+#### Beamer presentations
+
+For a standalone slide player, use [tp-beamer](#/components/beamer/index.md). To edit the source while presenting, try [tp-beamer-viewer](#/components/beamer-viewer/index.md). Both accept a sequence of frames or a complete Beamer document.
+
+With `\documentclass{beamer}`, each frame is a slide. Use the right arrow to work through four steps on the first slide. Use the middle dot to try a new question and the last dot to check your answer. Speaker notes stay hidden.
+
+Content starts below the title by default. The second slide uses `\begin{frame}[c]` to center its question vertically. Use `<tp-latex centered>` for the entire presentation or `\begin{beamerviewer}[centered]` for an editable presentation. Use `[t]` on a frame to place its content back at the top.
+
+Slide text defaults to 24 px. Set `--tp-beamer-font-size` on the component to change the size without resizing the editor or the navigation controls. In fullscreen, slide text and titles scale with the viewport width as in `multi-slides`, keeping the normal text size as a minimum. Set `--tp-beamer-fullscreen-font-size` to override this behavior. TikZ drawings and their labels scale with the slide text, up to the available column width.
+
+```html
+<tp-latex centered style="--tp-beamer-font-size: 28px" src="presentation.tex"></tp-latex>
+```
+
+``` raw html
+<tp-latex><script type="tp/latex">\documentclass{beamer}
+\usepackage{tikz}
+\begin{document}
+\begin{frame}{A quick question}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \begin{tikzpicture}
+        \draw[->] (-2.3,0) -- (2.3,0) node[right] {$t$};
+        \draw[->] (0,-0.3) -- (0,3.6) node[above] {$s$};
+        \draw[brand!50,dashed] (1,0) -- (1,1) -- (0,1);
+        \draw[brand,thick,domain=-1.8:1.8,samples=60] plot (\x,{\x*\x});
+        \draw[danger,thick] (0,-1) -- (2,3);
+        \fill[success] (1,1) circle (2pt) node[right,text=tpforeground] {$(1,1)$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{enumerate}
+        \item What is the derivative of $t^2$?
+        \pause
+        \item Recall the power rule $\frac{d}{dt}t^n=nt^{n-1}$.
+        \pause
+        \item Substitute $n=2$ to get $2t^{2-1}$.
+        \pause
+        \item The derivative is $2t$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[c]{Try it yourself}
+  What is the derivative of $t^3$?
+\end{frame}
+\begin{frame}{Check your answer}
+  The power rule gives $3t^2$.
+  \pause
+  At $t=2$, the slope is $3\times 2^2=12$.
+\end{frame}
+\end{document}</script></tp-latex>
+```
+
+Wrap a document or a sequence of frames in `beamerviewer` to edit the source. Change a frame title and choose **Run** (Ctrl or Cmd + Enter). **Reset** restores the selected example.
+
+Choose **Motion** and follow the four steps from position to velocity. The tangent shows the slope at t = 1. The dashed guides use `brand!50`, an equal mix of the brand color and white. In **Controllers**, enable **Color** and **Theme**. Change the palette to recolor the curve, then switch to dark mode to see the axes and labels adapt. The right arrow reveals one item at a time. After step four, it opens the next frame. Each dot on the slider marks one frame. Select a dot to jump to that frame. The slider stays in place during each reveal. Choose **Outline** to see the counter advance through `1/3`, `2.1/3`, `2.2/3`, `3.1/3` and `3.2/3`. The number after the dot is the step within the current frame.
+
+``` raw html
+<tp-latex><script type="tp/latex">\begin{beamerviewer}[layout=both]
+% !tp-example Motion
+\begin{frame}{From position to velocity}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \begin{tikzpicture}
+        \draw[->] (-2.3,0) -- (2.3,0) node[right] {$t$};
+        \draw[->] (0,-0.3) -- (0,3.6) node[above] {$s$};
+        \draw[brand!50,dashed] (1,0) -- (1,1) -- (0,1);
+        \draw[brand,thick,domain=-1.8:1.8,samples=60] plot (\x,{\x*\x});
+        \draw[danger,thick] (0,-1) -- (2,3);
+        \fill[success] (1,1) circle (2pt) node[right,text=tpforeground] {$(1,1)$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item The position is $s(t)=t^2$.
+        \pause
+        \item The velocity is $v(t)=2t$.
+        \pause
+        \item At $t=1$, the velocity is $v(1)=2$.
+        \pause
+        \item At $t=2$, the velocity doubles to $v(2)=4$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}{A prediction}
+  \only<1>{What is the velocity at time three?}
+  \only<2>{The velocity is $v(3)=6$.}
+\end{frame}
+\begin{frame}{Try it}
+  What is the velocity at time five?
+  \pause
+  \begin{exampleblock}{Answer}
+    $v(5)=10$
+  \end{exampleblock}
+\end{frame}
+% !tp-example Outline
+\begin{frame}{Choose a topic}
+  \tableofcontents
+\end{frame}
+\section{Position}
+\begin{frame}{Position}
+  Where is the point at time three?
+  \pause
+  Its position is $s(3)=9$.
+\end{frame}
+\section{Velocity}
+\begin{frame}{Velocity}
+  How fast is the point moving at time three?
+  \pause
+  Its velocity is $v(3)=6$.
+\end{frame}
+\end{beamerviewer}</script></tp-latex>
+```
+
+Use **Controllers** to the right of the arrows to choose which tools appear. All tools start unchecked. Select **Fullscreen** to show the button that expands just the presentation. Choose **Exit fullscreen** or press <kbd>Esc</kbd> to return to the same step.
+
+With the presentation focused, use the left and right arrow keys to move one step, or Page Up and Page Down to skip directly between frames. Home returns to the start and End shows the last stage.
+
+- **Structure** — use `\titlepage`, `\frametitle`, `\framesubtitle` and `\tableofcontents` to organise a presentation.
+- **Layout** — combine `block`, `alertblock`, `exampleblock` and `columns` with formulas and TikZ drawings.
+- **Overlays** — `\pause` advances one stage. Selectors such as `\only<2>{...}` and `\uncover<2->{...}` control when content appears. The `@tp/tp-latex/beamer` module provides `applyBeamerOverlay(frame, number)` to display a particular stage.
+
+For a three-frame example in `<tp-latex>`, choose **Beamer presentation** in [Examples](#examples). For keyboard navigation across separate slide files, use [`tp-latex-multi-slides`](#/components/latex-multi-slides/index.md). PDF themes and transitions are not reproduced.
 
 #### Web components and HTML elements
 
@@ -226,13 +353,27 @@ A `tikzpicture` environment becomes a `tp-tikz` component, which compiles the dr
 \end{tikzpicture}
 ```
 
+The blue parabola shows position s(t) = t². The orange tangent at (1, 1) has slope 2, the velocity at t = 1. In the `tikzviewer` below, change `orange` to `red` and choose **Run** to redraw the tangent. **Reset** restores the original drawing.
+
+``` raw html
+<tp-latex><script type="tp/latex">\begin{tikzviewer}[layout=both,label={Position and tangent at time one}]
+\begin{tikzpicture}
+  \draw[->] (-2.3,0) -- (2.3,0) node[right] {$t$};
+  \draw[->] (0,-0.3) -- (0,3.6) node[above] {$s$};
+  \draw[blue,thick,domain=-1.8:1.8,samples=60] plot (\x,{\x*\x});
+  \draw[orange,thick] (0,-1) -- (2,3);
+  \fill (1,1) circle (2pt) node[right] {$(1,1)$};
+\end{tikzpicture}
+\end{tikzviewer}</script></tp-latex>
+```
+
 Local `\def`, `\newcommand`, `\renewcommand` and `\providecommand` definitions immediately before a drawing are transferred with it. Definitions scattered elsewhere in the preamble are not automatically collected. Place drawing-specific definitions immediately before or inside `tikzpicture`. The short `\tikz` command and `tikzcd` environments are not extracted by this adapter. See [`tp-tikz`](#/components/tikz/index.md) for drawing-specific behavior.
 
 #### Text encoding and package compatibility
 
 Write accented characters directly in UTF-8, for example `Café` or `français`; `\usepackage[utf8]{inputenc}` is not needed to decode browser text. This does not make every Unicode character available in the fonts used by mathematical or TikZ renderers.
 
-Package support comes from LaTeX.js and the specific adaptations described here. A `\usepackage` declaration does not install or load an arbitrary TeX package. Likewise, a document class does not reproduce a full TeX layout engine: use the dedicated [`tp-latex-multi-slides`](#/components/latex-multi-slides/index.md), [`tp-latex-multi-pages`](#/components/latex-multi-pages/index.md) and [`tp-latex-single-page`](#/components/latex-single-page/index.md) components for Web presentations and document navigation, rather than expecting Beamer or PDF pagination.
+Package support comes from LaTeX.js and the adaptations described here. A `\usepackage` declaration does not install or load an arbitrary TeX package. For navigation across separate documents, see [`tp-latex-multi-pages`](#/components/latex-multi-pages/index.md) and [`tp-latex-single-page`](#/components/latex-single-page/index.md).
 
 #### AMS package declarations
 
@@ -439,12 +580,24 @@ All tp-components and external tools used by this component are loaded automatic
 @summary CodeMirror-based code editor component.
 -->
 <!--
+@tp-dependency tp-control
+@summary Selects which interface controllers appear in a compact toolbar.
+-->
+<!--
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
+<!--
 @tp-dependency tp-listof
 @summary Builds a list of reference entries or links to labelled document elements.
 -->
 <!--
 @tp-dependency tp-math
 @summary Displays mathematical expressions as inline formulas or separate equations.
+-->
+<!--
+@tp-dependency tp-numberfield
+@summary Numeric field with an optional native range slider.
 -->
 <!--
 @tp-dependency tp-ref
@@ -462,8 +615,11 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-biblio>`](#/components/biblio/index.md) : Defines a hidden bibliography entry for reference tooltips and generated lists.
 - [`<tp-code-editor>`](#/components/code-editor/index.md) : CodeMirror-based code editor component.
+- [`<tp-control>`](#/components/control/index.md) : Selects which interface controllers appear in a compact toolbar.
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-listof>`](#/components/listof/index.md) : Builds a list of reference entries or links to labelled document elements.
 - [`<tp-math>`](#/components/math/index.md) : Displays mathematical expressions as inline formulas or separate equations.
+- [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
 - [`<tp-ref>`](#/components/ref/index.md) : Displays an inline reference with the corresponding HTML content in a tooltip.
 - [`<tp-theorem>`](#/components/theorem/index.md) : Theorems, definitions, examples, remarks and proofs.
 - [`<tp-tikz>`](#/components/tikz/index.md) : Compiles TikZ drawings into SVG with Unicode text, colors and directional fading.

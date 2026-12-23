@@ -15,6 +15,10 @@
  * @tp-dependency tp-question
  * @summary Base description-list container for question components.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { TpPlaygroundQuestion } from "../playground-question/playground-question.js";
 import { TpPythonViewer } from "../python-viewer/python-viewer.js";
 /**

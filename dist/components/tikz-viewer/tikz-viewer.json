@@ -1,0 +1,248 @@
+{
+  "tagname": "tp-tikz-viewer",
+  "classname": "TpTikzViewer",
+  "superclass": "TpMarkupViewer",
+  "description": "Displays editable TikZ source alongside its drawing.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-tikz-viewer><script type=\"tp/tikz\">\\draw[blue,thick] (0,0) -- (3,0) -- (1,2) -- cycle;</script></tp-tikz-viewer>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "label",
+      "description": "Accessible drawing title.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"TikZ drawing\""
+    },
+    {
+      "name": "libraries",
+      "description": "Comma-separated TikZ library names.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "lite",
+      "description": "Compact single-example viewer.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Viewer presentation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "scale",
+      "description": "Positive display scale of the drawing.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "\"1\""
+    },
+    {
+      "name": "show-code",
+      "description": "Initially display the editable source beside the drawing.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Comma-separated URLs of TikZ example files.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Initial TikZ source.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "createRenderedDocument(): Promise<string>",
+      "inherited": true,
+      "description": "Creates an independent HTML document from the current source for testing."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": true,
+      "description": "Returns the current editable source, including unsaved preview changes."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Restores the selected example and refreshes its preview."
+    },
+    {
+      "name": "run(): Promise<void>",
+      "inherited": true,
+      "description": "Renders the edited source, unless the cancelable run event is handled by the parent."
+    },
+    {
+      "name": "selectOutputMode(value: string): Promise<void>",
+      "inherited": true,
+      "description": "Selects the rendered, generated HTML or structural output supported by this viewer."
+    },
+    {
+      "name": "setValue(source: string): Promise<void>",
+      "inherited": true,
+      "description": "Replaces the editable source and refreshes the preview without replacing the editor."
+    },
+    {
+      "name": "toggleCode(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the source while retaining a visible panel."
+    },
+    {
+      "name": "toggleEditorToolbar(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides toolbars on the currently visible editors."
+    },
+    {
+      "name": "toggleOutput(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the output while retaining a visible panel."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-html-viewer-frame-min-height",
+      "default": "0",
+      "description": "Fallback minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-markup-viewer-frame-min-height",
+      "default": "var(--tp-html-viewer-frame-min-height, 0)",
+      "description": "Minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-tikz-viewer-language-icon-size",
+      "default": "1.5em",
+      "description": "Size of the language icon in the viewer toolbar."
+    },
+    {
+      "name": "--tp-tikz-viewer-panel-gap",
+      "default": "0",
+      "description": "Space between viewer panels."
+    },
+    {
+      "name": "--tp-tikz-viewer-panel-threshold",
+      "default": "60rem",
+      "description": "Width below which viewer panels stack."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-switcher",
+      "summary": "Switches between horizontal and vertical layouts based on available space."
+    },
+    {
+      "name": "tp-tikz",
+      "summary": "Compiles TikZ drawings into SVG with Unicode text, colors and directional fading."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-latex",
+      "url": "https://www.npmjs.com/package/@tp/tp-latex",
+      "summary": "LaTeX.js conversion and patched TikZJax assets."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-tikz-viewer></tp-tikz-viewer>\n  ```\n\nvalue attribute\n: Set `value` to a drawing command such as `\\draw (0,0) circle (1);`.\n\ninternal HTML\n: Place plain source text directly inside `<tp-tikz-viewer>`. Use the internal script form for source containing HTML markup.\n\ninternal script\n: Put literal TikZ in a child `script[type=\"tp/tikz\"]` to preserve backslashes.\n\n  To initialize several examples, separate them with a comment line `% !tp-example Example title`.\n\n  The component also accepts `tp/tikz-viewer` and `tp/tp-tikz-viewer`.\n\nexternal file\n: Set `src` to [shapes.tex](examples/shapes.tex) or to a comma-separated list of source URLs. A file takes precedence over `value`, followed by the internal script and direct text.\n\nJavascript API\n: ```js\n  import \"/components/tikz-viewer/tikz-viewer.js\";\n\n  const component = document.createElement(\"tp-tikz-viewer\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/tikz\");\n  script.textContent = \"\\\\draw[blue,thick] (0,0) -- (3,0) -- (1,2) -- cycle;\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "TikZ viewer",
+    "introduction": "The custom `<tp-tikz-viewer>` element displays editable TikZ source alongside its drawing.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"code\" size=\"2em\"} Show code | Show or hide the editable TikZ source. |\n| :tp-icon:{name=\"eye-outline\" size=\"2em\"} Show output | Show or hide the output. |\n| Example | Select a drawing from the loaded examples. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Show or hide the editor toolbar. |\n| :tp-icon:{name=\"refresh\" size=\"2em\"} Reset | Restore the selected example's initial source. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Run | Render the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate a focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy and open its help. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Exit fullscreen. |",
+    "keyboard": [
+      {
+        "key": "Shift+Enter",
+        "description": "Run the current source."
+      }
+    ]
+  }
+}

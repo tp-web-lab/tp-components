@@ -6,9 +6,11 @@ import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
 import "../tabs/tabs.js";
 /**
+ * The custom `<tp-component-doc>` element displays the reference for a component or one selected section.
+ *
  * @tagname tp-component-doc
  * @accessibility Groups reference tables in keyboard-navigable tabs and announces manifest errors as alerts.
- * @summary Displays a component reference or one section from its manifest.
+ * @summary Displays the reference for a component or one selected section.
  * @attr {string} tag = "" - Documented component.
  * @attr {string} api-src = "" - Override the component manifest URL.
  * @attr {string} initial-tab = "interactions" - Initially selected tab in the full reference (interactions, attributes, initial-content, methods, events or cssproperties).

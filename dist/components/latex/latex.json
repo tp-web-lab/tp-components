@@ -2,7 +2,7 @@
   "tagname": "tp-latex",
   "classname": "TpLatex",
   "superclass": "TpRenderable",
-  "description": "Renders LaTeX documents, mathematical formulas and TikZ drawings.",
+  "description": "Renders LaTeX documents, Beamer presentations, mathematical formulas and TikZ drawings.",
   "examples": [
     {
       "label": "Example 1",
@@ -10,6 +10,15 @@
     }
   ],
   "attributes": [
+    {
+      "name": "centered",
+      "description": "Vertically centers Beamer content between the title and navigation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
     {
       "name": "src",
       "description": "URL of a LaTeX document; takes precedence over value and inline source.",
@@ -67,6 +76,16 @@
       "description": "Width of the contextual help drawer."
     },
     {
+      "name": "--tp-beamer-font-size",
+      "default": "24px",
+      "description": "Base font size of Beamer slides, excluding the editor and navigation."
+    },
+    {
+      "name": "--tp-beamer-fullscreen-font-size",
+      "default": "unset",
+      "description": "Overrides the responsive size of slide text in fullscreen."
+    },
+    {
       "name": "--tp-latex-listing-tab-size",
       "default": "2",
       "description": "Width of a tab character in a LaTeX code listing, measured in spaces."
@@ -86,12 +105,24 @@
       "summary": "CodeMirror-based code editor component."
     },
     {
+      "name": "tp-control",
+      "summary": "Selects which interface controllers appear in a compact toolbar."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
       "name": "tp-listof",
       "summary": "Builds a list of reference entries or links to labelled document elements."
     },
     {
       "name": "tp-math",
       "summary": "Displays mathematical expressions as inline formulas or separate equations."
+    },
+    {
+      "name": "tp-numberfield",
+      "summary": "Numeric field with an optional native range slider."
     },
     {
       "name": "tp-ref",
@@ -126,8 +157,8 @@
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-latex></tp-latex>\n  ```\n\nvalue attribute\n: Set `value` with a source string. An empty value clears the output.\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: Use a `script` with `type=\"tp/latex\"` to preserve backslashes and literal source.\n\n  The component also accepts `tp/latex` and `tp/tp-latex`.\n\nexternal file\n: Set `src` to a `.tex` file. A nonempty `src` takes precedence over the other inputs.\n\nJavascript API\n: ```js\n  import \"/components/latex/latex.js\";\n\n  const component = document.createElement(\"tp-latex\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/latex\");\n  script.textContent = \"\\\\section{A first document}\\nThe area of a circle is $A=\\\\pi r^2$.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "LaTeX",
-    "introduction": "The custom `<tp-latex>` element renders LaTeX documents, mathematical formulas and TikZ drawings.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Links and embedded components | Follow document links and use each embedded component’s controls. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, or the focused component. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the hierarchy and open its help. |",
+    "introduction": "The custom `<tp-latex>` element renders LaTeX documents, Beamer presentations, mathematical formulas and TikZ drawings.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"cog-transfert\" size=\"2em\"} Controllers | Choose which tools appear beside the Beamer navigation arrows. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Expand the Beamer presentation or restore it at the current step. |\n| Links and embedded components | Follow document links and use each embedded component’s controls. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Esc</kbd> | Leave fullscreen and keep the current slide and step. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, or the focused component. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the hierarchy and open its help. |",
     "keyboard": []
   }
 }

@@ -1,0 +1,3 @@
+flowchart LR
+  Rain --> River
+  River --> Sea

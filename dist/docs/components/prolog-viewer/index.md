@@ -151,6 +151,7 @@ Javascript API
 
 ### Initial configuration
 
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To open the compact interface when no mode is specified, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To load a project, set `repository` to the directory path.
@@ -299,7 +300,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

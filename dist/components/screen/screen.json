@@ -171,7 +171,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-screen></tp-screen>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/screen` or `tp/tp-screen` containing the HTML document to preview.\n\nexternal file\n: ```html\n  <tp-screen src=\"/docs/components/screen/examples/responsive.html\"></tp-screen>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/screen/screen.js\";\n\n  const component = document.createElement(\"tp-screen\");\n  component.setAttribute(\"src\", \"/docs/components/screen/examples/responsive.html\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Screen",

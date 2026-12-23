@@ -120,7 +120,13 @@
       "summary": "Numeric field with an optional native range slider."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: The controls stay disabled until a file is loaded.\n\n  ```html\n  <tp-midi-player></tp-midi-player>\n  ```\n\nvalue attribute\n: The player reads binary MIDI files from `src`.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read an internal script.\n\nexternal file\n: ```html\n  <tp-midi-player src=\"/docs/components/midi-player/examples/frere-jacques.mid\"></tp-midi-player>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/midi-player/midi-player.js\";\n\n  const player = document.createElement(\"tp-midi-player\");\n  player.src = \"/docs/components/midi-player/examples/frere-jacques.mid\";\n  document.body.append(player);\n  ```\n:::",
   "userHelp": {
     "displayName": "MIDI player",

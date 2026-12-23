@@ -209,7 +209,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-logigram></tp-logigram>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place a description list (`<dl>`) directly inside `<tp-logigram>`.\n\n  ```html\n  <tp-logigram label=\"The reading club\">\n    <dl>\n      <dt>Prompt</dt>\n      <dd><p>Three readers chose different books and drinks. Find every match.</p></dd>\n      <dt>Categories</dt>\n      <dd>\n    <ul>\n      <li>Readers<ul><li>Ada</li><li>Ben</li><li>Cleo</li></ul></li>\n      <li>Books<ul><li>Poetry</li><li>History</li><li>Science</li></ul></li>\n      <li>Drinks<ul><li>Tea</li><li>Juice</li><li>Water</li></ul></li>\n    </ul>\n    </dd>\n      <dt>Clues</dt>\n      <dd>\n    <ol>\n      <li>Ada chose Poetry.</li>\n      <li>The History reader drank Juice.</li>\n      <li>Ben drank Water.</li>\n      <li>Cleo did not choose Poetry.</li>\n    </ol>\n    </dd>\n      <dt>Solution</dt>\n      <dd>\n    <ol>\n      <li><ul><li>Ada</li><li>Poetry</li><li>Tea</li></ul></li>\n      <li><ul><li>Ben</li><li>Science</li><li>Water</li></ul></li>\n      <li><ul><li>Cleo</li><li>History</li><li>Juice</li></ul></li>\n    </ol>\n  </dd>\n    </dl>\n  </tp-logigram>\n  ```\n\ninternal script\n: Use a child script of type `tp/logigram` or `tp/tp-logigram` containing the HTML lists defining the puzzle.\n\nexternal file\n: ```html\n  <tp-logigram src=\"/docs/components/logigram/examples/attributes-src-file1.md\"></tp-logigram>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/logigram/logigram.js\";\n\n  const component = document.createElement(\"tp-logigram\");\n  component.setAttribute(\"label\", \"Visitors and drinks\");\n  component.setAttribute(\"src\", \"/docs/components/logigram/examples/attributes-src-file1.md\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Logigram",

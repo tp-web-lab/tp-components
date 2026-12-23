@@ -22,5 +22,54 @@
       document.body.append(example);
       </script>
     </div>
+
+    <div role="example" label="Beamer presentation" data-description="Edit a three-frame Beamer presentation. Use the arrows to reveal each step and move between frames. The speaker note stays hidden.">
+      <tp-latex><script type="tp/latex">\documentclass{beamer}
+      \usepackage{tikz}
+      \title{The derivative}
+      \author{TP Web Lab}
+      \begin{document}
+      \begin{frame}
+        \titlepage
+        \begin{tikzpicture}
+          \draw[->] (-2.3,0) -- (2.3,0) node[right] {$t$};
+          \draw[->] (0,-0.3) -- (0,3.6) node[above] {$s$};
+          \draw[brand!50,dashed] (1,0) -- (1,1) -- (0,1);
+          \draw[brand,thick,domain=-1.8:1.8,samples=60] plot (\x,{\x*\x});
+          \draw[danger,thick] (0,-1) -- (2,3);
+          \fill[success] (1,1) circle (2pt) node[right,text=tpforeground] {$(1,1)$};
+        \end{tikzpicture}
+      \end{frame}
+      \begin{frame}{From position to velocity}
+        \begin{itemize}
+          \item Position at time $t$ is $s(t)=t^2$.
+          \pause
+          \item Velocity is $v(t)=2t$.
+          \pause
+          \item Predict the velocity at $t=3$.
+          \pause
+        \end{itemize}
+        \begin{exampleblock}{At time three}
+          The velocity is $v(3)=6$.
+        \end{exampleblock}
+        \note{Ask for a prediction before revealing the velocity.}
+      \end{frame}
+      \begin{frame}{Try another time}
+        What is the velocity at $t=5$?
+        \pause
+        The velocity is $v(5)=10$.
+      \end{frame}
+      \end{document}</script></tp-latex>
+    </div>
+    <div role="example" label="TikZ tangent" data-description="Change orange to red and run the example to recolor the tangent to the parabola at (1,1).">
+      <tp-latex><script type="tp/latex">\usepackage{tikz}
+      \begin{tikzpicture}
+        \draw[->] (-2.3,0) -- (2.3,0) node[right] {$t$};
+        \draw[->] (0,-0.3) -- (0,3.6) node[above] {$s$};
+        \draw[blue,thick,domain=-1.8:1.8,samples=60] plot (\x,{\x*\x});
+        \draw[orange,thick] (0,-1) -- (2,3);
+        \fill (1,1) circle (2pt) node[right] {$(1,1)$};
+      \end{tikzpicture}</script></tp-latex>
+    </div>
   </template>
 </tp-html-viewer>

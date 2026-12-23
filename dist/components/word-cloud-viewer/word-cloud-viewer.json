@@ -1,0 +1,288 @@
+{
+  "tagname": "tp-word-cloud-viewer",
+  "classname": "TpWordCloudViewer",
+  "superclass": "TpGraphicViewer",
+  "description": "Lets you edit ranked words and preview their word cloud.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-word-cloud-viewer show-code value=\"Ocean&#10;Waves, Tide&#10;Reef, Shells, Sand&#10;Coral, Wind, Salt, Foam\"></tp-word-cloud-viewer>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "bg-color",
+      "description": "Brand palette for the shape background at level 100; an explicit empty value leaves it transparent.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"\"|\"default\"|\"red\"|\"orange\"|\"amber\"|\"yellow\"|\"lime\"|\"green\"|\"emerald\"|\"teal\"|\"glaz\"|\"cyan\"|\"sky\"|\"blue\"|\"indigo\"|\"violet\"|\"purple\"|\"fuchsia\"|\"pink\"|\"rose\"|\"zinc\"|\"ivory\"|\"stone\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "color",
+      "description": "Brand palette, with varied levels for individual words.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\"|\"red\"|\"orange\"|\"amber\"|\"yellow\"|\"lime\"|\"green\"|\"emerald\"|\"teal\"|\"glaz\"|\"cyan\"|\"sky\"|\"blue\"|\"indigo\"|\"violet\"|\"purple\"|\"fuchsia\"|\"pink\"|\"rose\"|\"zinc\"|\"ivory\"|\"stone\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "lite",
+      "description": "Use compact controls.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Viewer presentation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "rotate",
+      "description": "Maximum word rotation in degrees, clamped to -90–90; orientations alternate between zero and both signs.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0"
+    },
+    {
+      "name": "scale",
+      "description": "Positive font-size multiplier, clamped to 0.1–4; crowded clouds shrink together to fit.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "shape",
+      "description": "Outer silhouette, using English names only.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"circle\"|\"triangle\"|\"square\"|\"pentagon\"|\"hexagon\"|\"cloud\"|\"heart\"|\"puzzle\"",
+      "default": "\"circle\""
+    },
+    {
+      "name": "show-code",
+      "description": "Open the source editor on load.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Comma-separated URLs of source files.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Initial source text.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "createRenderedDocument(): Promise<string>",
+      "inherited": true,
+      "description": "Creates an independent HTML document from the current source for testing."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": true,
+      "description": "Returns the current editable source, including unsaved preview changes."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Restores the selected example and refreshes its preview."
+    },
+    {
+      "name": "run(): Promise<void>",
+      "inherited": true,
+      "description": "Renders the edited source, unless the cancelable run event is handled by the parent."
+    },
+    {
+      "name": "selectOutputMode(value: string): Promise<void>",
+      "inherited": true,
+      "description": "Selects the rendered, generated HTML or structural output supported by this viewer."
+    },
+    {
+      "name": "setValue(source: string): Promise<void>",
+      "inherited": true,
+      "description": "Replaces the editable source and refreshes the preview without replacing the editor."
+    },
+    {
+      "name": "showLanguageHelp(): void",
+      "inherited": false,
+      "description": "Open the word cloud syntax and palette reference alongside the editor."
+    },
+    {
+      "name": "toggleCode(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the source while retaining a visible panel."
+    },
+    {
+      "name": "toggleEditorToolbar(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides toolbars on the currently visible editors."
+    },
+    {
+      "name": "toggleOutput(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the output while retaining a visible panel."
+    },
+    {
+      "name": "toggleSettings(): void",
+      "inherited": false,
+      "description": "Show or hide the settings for the current word cloud."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-html-viewer-frame-min-height",
+      "default": "0",
+      "description": "Fallback minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-markup-viewer-frame-min-height",
+      "default": "var(--tp-html-viewer-frame-min-height, 0)",
+      "description": "Minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-word-cloud-viewer-language-help-width",
+      "default": "min(34rem, 100vw)",
+      "description": "Width of the syntax cheat sheet."
+    },
+    {
+      "name": "--tp-word-cloud-viewer-language-icon-size",
+      "default": "1.5em",
+      "description": "Toolbar icon size."
+    },
+    {
+      "name": "--tp-word-cloud-viewer-panel-gap",
+      "default": "0",
+      "description": "Space between the editor and preview."
+    },
+    {
+      "name": "--tp-word-cloud-viewer-panel-threshold",
+      "default": "60rem",
+      "description": "Width below which panels stack."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-numberfield",
+      "summary": "Numeric field with an optional native range slider."
+    },
+    {
+      "name": "tp-radio-list",
+      "summary": "Transforms a list into a group of radio buttons."
+    },
+    {
+      "name": "tp-switcher",
+      "summary": "Switches between horizontal and vertical layouts based on available space."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    },
+    {
+      "name": "tp-word-cloud",
+      "summary": "Generates a responsive SVG word cloud inside a chosen silhouette."
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: Start with a blank preview. Open **Code** to enter source text.\n\nvalue attribute\n: ```html\n  <tp-word-cloud-viewer show-code value=\"Ocean&#10;Waves, Tide&#10;Reef, Shells, Sand&#10;Coral, Wind, Salt, Foam\"></tp-word-cloud-viewer>\n  ```\n\ninternal HTML\n: Place plain source text directly inside `<tp-word-cloud-viewer>`. Use the internal script form for source containing HTML markup.\n\ninternal script\n: ```html\n  <tp-word-cloud-viewer show-code>\n    <script type=\"tp/word-cloud\">\n      Ocean\n      Waves, Tide\n      Reef, Shells, Sand\n      Coral, Wind, Salt, Foam\n    </script>\n  </tp-word-cloud-viewer>\n  ```\n\nexternal file\n: ```html\n  <tp-word-cloud-viewer src=\"/docs/components/word-cloud-viewer/examples/source.txt\"></tp-word-cloud-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/word-cloud-viewer/word-cloud-viewer.js\";\n\n  const viewer = document.createElement(\"tp-word-cloud-viewer\");\n  viewer.setAttribute(\"show-code\", \"\");\n  viewer.value = \"Ocean\\nWaves, Tide\\nReef, Shells, Sand\\nCoral, Wind, Salt, Foam\";\n  document.body.append(viewer);\n  ```\n:::::\n\nThe viewer uses the first available source in this order: **`src` → `value` → internal script → direct text**.",
+  "userHelp": {
+    "displayName": "Word cloud viewer",
+    "introduction": "The custom `<tp-word-cloud-viewer>` element lets you edit ranked words and preview their word cloud.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"word-cloud-viewer\" library=\"components\" size=\"1.5em\"} Word cloud cheat sheet | Open the syntax reference and palette samples alongside the editor. |\n| :tp-icon:{name=\"code\" size=\"1.25em\"} Code | The viewer initially displays the result. **Code** shows or hides the source editor; edit the source there, then use **Run** to update the result. **Reset** restores the initial source. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the toolbar of every visible code editor. |\n| :tp-icon:{name=\"eye-outline\" size=\"1.25em\"} Render | Shows or hides the rendered output. |\n| :tp-icon:{name=\"refresh\" size=\"1.25em\"} Reset | Restores the initially loaded content. |\n| :tp-icon:{name=\"play\" size=\"1.25em\"} Run | Renders the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n| :tp-icon:{name=\"language-html\" library=\"tp\" size=\"2em\"} Rendered HTML | Display the preview. |\n| :tp-icon:{name=\"code\" library=\"tp\" size=\"2em\"} Generated HTML | Inspect the HTML that reproduces the preview. |\n| :tp-icon:{name=\"settings\" size=\"2em\"} Settings | Show or hide the shape, color, background, scale and rotation controls. |\n| Settings fields | Update the source and preview together. Read-only viewers disable these controls. |\n| Example selector | Switch between the available source files. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Close the cheat sheet or exit fullscreen. |",
+    "keyboard": [
+      {
+        "key": "Shift+Enter",
+        "description": "Run the current source."
+      }
+    ]
+  }
+}

@@ -90,6 +90,7 @@ Javascript API
 
 ### Initial configuration
 
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To open the query tab first and keep the setup file in the second tab, add `query-first`.
 - To open the compact interface when no mode is specified, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.

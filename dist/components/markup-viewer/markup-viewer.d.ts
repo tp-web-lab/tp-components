@@ -2,6 +2,7 @@
  * @module components/markup-viewer
  * @summary Shared foundation for interactive markup viewers.
  */
+import { type ViewerExample, type ViewerLayout } from "@tp/tp-utilities/viewer";
 import "../toolbar/toolbar.js";
 import { type ViewerMode } from "../../utilities/viewer-mode.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
@@ -11,7 +12,7 @@ import "../icon/icon.js";
 import "../icon-button/icon-button.js";
 import "../switcher/switcher.js";
 /** Pane layouts supported by every markup viewer. */
-export type MarkupViewerLayout = "both" | "source" | "output";
+export type MarkupViewerLayout = ViewerLayout;
 /** Description of an output mode exposed by a markup viewer. */
 export interface MarkupViewerMode<TMode extends string> {
     /** Stable value used by the mode selector. */
@@ -20,9 +21,7 @@ export interface MarkupViewerMode<TMode extends string> {
     label: string;
 }
 /** One named source example and its language-specific rendering context. */
-export interface MarkupViewerExample<TContext = undefined> {
-    label: string;
-    source: string;
+export interface MarkupViewerExample<TContext = undefined> extends ViewerExample {
     context: TContext;
 }
 /**
@@ -67,13 +66,15 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     private iframeObservationRevision;
     private disconnectIframeLinks;
     private disconnectIframeColor;
-    private iframeMutationObserver;
-    private iframeResizeObserver;
+    private iframeHeight;
     private iframeVisibilityObserver;
     private iframeOverlayBridge;
-    private iframeSyncFrame;
     /** Code editor language used for the source pane. */
     protected abstract readonly sourceLanguage: string;
+    /** Declarative source for viewers that support a value attribute. */
+    protected get initialValue(): string | null;
+    /** Accessible name of the source language shown on the toolbar. */
+    protected get sourceLabel(): string;
     /** Output modes offered by the viewer. The first mode is selected initially. */
     protected abstract readonly outputModes: readonly MarkupViewerMode<TMode>[];
     /** CSS class added to the concrete viewer host. */
@@ -84,6 +85,9 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     get mode(): ViewerMode;
     set mode(value: ViewerMode);
     static get observedAttributes(): string[];
+    /** Keep the source readable while preventing user edits. */
+    get readonly(): boolean;
+    set readonly(value: boolean);
     /** Uses the compact, single-example viewer interface. */
     get lite(): boolean;
     set lite(value: boolean);
@@ -103,11 +107,13 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     protected extractExamples(example: MarkupViewerExample<TContext>): MarkupViewerExample<TContext>[];
     /** Creates context associated with an externally loaded source file. */
     protected abstract createExternalContext(url: URL): Promise<TContext> | TContext;
-    private resolveIncludes;
+    protected resolveIncludes(source: string): Promise<string>;
     /** Renders one output mode into the output panel. */
     protected abstract renderOutput(source: string, mode: TMode, container: HTMLElement, context: TContext): Promise<void>;
     /** Called when the viewer is disconnected, for language-specific cleanup. */
     protected disposeViewer(): void;
+    /** Adds viewer-specific controls alongside the example selector. */
+    protected configureControls(_controls: HTMLElement): void;
     /** Synchronizes a code editor height after DOM and layout updates. */
     protected resyncEditorHeight(editor: TpCodeEditor): void;
     /** Returns the source used by Reset for an initialized example. */

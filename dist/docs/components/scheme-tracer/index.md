@@ -295,6 +295,11 @@ All tp-components and external tools used by this component are loaded automatic
 @credit LIPS https://lips.js.org/
 @summary Pinned LIPS Scheme evaluator with observation hooks, loaded only when recording.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [LIPS](https://lips.js.org/) : Pinned LIPS Scheme evaluator with observation hooks, loaded only when recording.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

@@ -85,6 +85,8 @@ Javascript API
 
 ### Authoring
 
+- Open **Controllers** to the right of the navigation arrows to choose tools for this presentation. All tools, including **Fullscreen**, start unchecked. The selection stays in effect as you change slides.
+
 ```html
 <tp-restructuredtext-multi-slides repository="/slides"></tp-restructuredtext-multi-slides>
 ```

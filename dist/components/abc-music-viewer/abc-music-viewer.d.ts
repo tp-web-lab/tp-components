@@ -14,6 +14,10 @@
  * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
  */
 /**
+ * @tp-dependency tp-drawer
+ * @summary Drawer overlay component.
+ */
+/**
  * @tp-dependency tp-fullscreen
  * @summary Fullscreen controller button.
  */
@@ -33,6 +37,10 @@
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { TpMarkupViewer } from "../markup-viewer/markup-viewer.js";
 import type { TpSaveImageFormat } from "../save-image/save-image.js";
 import "../abc-music/abc-music.js";
@@ -45,8 +53,10 @@ type Output = "render" | "html";
  * @accessibility The source panel exposes editable ABC notation alongside the rendered score.
  * @accessibilityresponsibility Include a description of the melody and a transcript of any lyrics.
  * @cssprop [--tp-abc-music-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
+ * @cssprop [--tp-abc-music-viewer-language-help-width=min(34rem, 100vw)] Width of the ABC music cheat sheet.
  * @cssprop [--tp-abc-music-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-abc-music-viewer-panel-threshold=60rem] Width below which viewer panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {string} src = "" - Comma-separated URLs of external ABC example files.
  * @keyboard {Shift+Enter} Run the current source.
@@ -73,6 +83,9 @@ export declare class TpAbcMusicViewer extends TpMarkupViewer<Output> {
         readonly label: "Generated HTML";
     }];
     private preview?;
+    protected configureControls(): void;
+    /** Open the ABC notation reference and sample tunes alongside the editor. */
+    showLanguageHelp(): void;
     static get observedAttributes(): string[];
     /** Initial ABC text. Use getValue() to read the current editor buffer. */
     get value(): string;

@@ -22,6 +22,10 @@
  * @tp-dependency tp-note
  * @summary Defines a hidden HTML note for reference tooltips and generated lists.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import "../note/note.js";
 import "../biblio/biblio.js";
 import "../glossary/glossary.js";

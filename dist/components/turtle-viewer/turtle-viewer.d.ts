@@ -11,6 +11,10 @@
  * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
  */
 /**
+ * @tp-dependency tp-drawer
+ * @summary Drawer overlay component.
+ */
+/**
  * @tp-dependency tp-fullscreen
  * @summary Fullscreen controller button.
  */
@@ -34,6 +38,10 @@
  * @tp-dependency tp-turtle
  * @summary Turtle DSL rendering component.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { TpMarkupViewer } from "../markup-viewer/markup-viewer.js";
 import "../turtle/turtle.js";
 type Output = "render" | "html";
@@ -45,8 +53,10 @@ type Output = "render" | "html";
  * @accessibility Provides a source editor so the drawing instructions can be read independently of the rendered picture.
  * @accessibilityresponsibility Describe the resulting drawing and its relevant spatial features.
  * @cssprop [--tp-turtle-viewer-language-icon-size=1.5em] Size of the viewer icon.
+ * @cssprop [--tp-turtle-viewer-language-help-width=min(34rem, 100vw)] Width of the Turtle cheat sheet.
  * @cssprop [--tp-turtle-viewer-panel-gap=0] Space between the editor and drawing.
  * @cssprop [--tp-turtle-viewer-panel-threshold=60rem] Width below which panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {string} src = "" - Comma-separated URLs of Turtle programs.
  * @attr {string} value = "" - Initial Turtle program.
  * @attr {boolean} lite = false - Use compact controls.
@@ -74,6 +84,9 @@ export declare class TpTurtleViewer extends TpMarkupViewer<Output> {
         readonly label: "Generated HTML";
     }];
     private preview?;
+    protected configureControls(): void;
+    /** Open the Turtle language reference alongside the drawing. */
+    showLanguageHelp(): void;
     static get observedAttributes(): string[];
     /** Initial program. Use getValue() for the current editor contents. */
     get value(): string;

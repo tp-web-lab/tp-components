@@ -36,6 +36,10 @@
  * @summary Sticky toolbar with start / center / end sections,
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit LIPS https://lips.js.org/
  * @summary Scheme execution in JavaScript with its standard library.
  */

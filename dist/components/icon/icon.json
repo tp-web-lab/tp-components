@@ -155,7 +155,13 @@
       "summary": "Shared base class for tp-* components."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-icon></tp-icon>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: Use a child script of type `tp/icon` or `tp/tp-icon` containing SVG.\n\nexternal file\n: ```html\n  <tp-icon src=\"/docs/components/icon/examples/attributes-src-file1.svg\"></tp-icon>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/icon/icon.js\";\n\n  const component = document.createElement(\"tp-icon\");\n  component.setAttribute(\"name\", \"heart\");\n  component.setAttribute(\"size\", \"3rem\");\n  component.setAttribute(\"aria-label\", \"Heart\");\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Icons",

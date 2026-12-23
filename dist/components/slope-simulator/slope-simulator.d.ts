@@ -35,6 +35,10 @@
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import "../toolbar/toolbar.js";
 import "../dropdown/dropdown.js";
 import { type TpSlopeProfiles } from "./profiles.js";

@@ -99,7 +99,13 @@
       "summary": "Defines a hidden HTML note for reference tooltips and generated lists."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": ":::::: tp-tabs\nno content\n: ```html\n  <tp-listof></tp-listof>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: This component does not use child HTML for its initial content.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/listof/listof.js\";\n\n  const div = document.createElement(\"div\");\n  div.setAttribute(\"data-tp-reference-scope\", \"\");\n  const component = document.createElement(\"tp-listof\");\n  component.setAttribute(\"selector\", \"figure\");\n  div.append(component);\n  const figure = document.createElement(\"figure\");\n  const p = document.createElement(\"p\");\n  p.textContent = \"A diagram of the water cycle.\";\n  figure.append(p);\n  const figcaption = document.createElement(\"figcaption\");\n  figcaption.textContent = \"The water cycle\";\n  figure.append(figcaption);\n  div.append(figure);\n  const figure2 = document.createElement(\"figure\");\n  const p2 = document.createElement(\"p\");\n  p2.textContent = \"A diagram of a food chain.\";\n  figure2.append(p2);\n  const figcaption2 = document.createElement(\"figcaption\");\n  figcaption2.textContent = \"A food chain\";\n  figure2.append(figcaption2);\n  div.append(figure2);\n  document.body.append(div);\n  ```\n::::::",
   "userHelp": {
     "displayName": "List of elements",

@@ -47,6 +47,15 @@
       "default": "false"
     },
     {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "URL of the HTML file to load into the viewer.",
       "reflected": false,
@@ -190,7 +199,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-html-viewer></tp-html-viewer>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the HTML to preview directly inside `<tp-html-viewer>`.\n\n  ```html\n  <tp-html-viewer><p>Hello, world!</p></tp-html-viewer>\n  ```\n\ninternal script\n: ```html\n  <tp-html-viewer>\n    <script type=\"tp/html\">\n      <h2>Live HTML</h2>\n      <p>Edit this source and select <strong>Run</strong>.</p>\n    </script>\n  </tp-html-viewer>\n  ```\n  The internal script may use `type=\"tp/html\"` (recommended) or its viewer-specific alias\n  `type=\"tp/html-viewer\"`.\n\n  Consecutive `div[role=\"example\"]` elements become independently selectable examples. Use the\n  `label` attribute to define the selector label.\n\n  ```html\n  <tp-html-viewer>\n    <script type=\"tp/html\">\n      <div role=\"example\" label=\"Paragraph\">\n        <p>A paragraph with <strong>strong text</strong>.</p>\n      </div>\n\n      <div role=\"example\" label=\"Button\">\n        <button type=\"button\">Continue</button>\n      </div>\n    </script>\n  </tp-html-viewer>\n  ```\n\n  The component also accepts `tp/html-viewer` and `tp/tp-html-viewer`.\n\nexternal file\n: ```html\n  <tp-html-viewer src=\"./example.html\"></tp-html-viewer>\n  ```\n  Relative URLs inside the loaded document are resolved from the external file directory.\n\nJavascript API\n: ```js\n  import \"/components/html-viewer/html-viewer.js\";\n\n  const component = document.createElement(\"tp-html-viewer\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/html\");\n  script.textContent = \"<h2>Hello, HTML!</h2>\\n<p>This preview renders <strong>HTML content</strong>.</p>\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::",
   "userHelp": {
     "displayName": "HTML viewer",

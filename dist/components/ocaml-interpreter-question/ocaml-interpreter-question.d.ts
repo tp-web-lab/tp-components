@@ -19,6 +19,10 @@
  * @tp-dependency tp-question
  * @summary Base description-list container for question components.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { TpInterpreterQuestion } from "../interpreter-question/interpreter-question.js";
 import { TpOCaml } from "../ocaml/ocaml.js";
 import { TpOCamlPlayground } from "../ocaml-playground/ocaml-playground.js";

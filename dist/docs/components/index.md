@@ -258,6 +258,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | --- | --- |
 | <tp-icon name="asciidoc-playground" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-playground>`](asciidoc-playground/index.md) | AsciiDoc project playground |
 | <tp-icon name="asciidoc-viewer" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-viewer>`](asciidoc-viewer/index.md) | Interactive AsciiDoc viewer with editable source and parser outputs. |
+| <tp-icon name="diagram-viewer" library="components" size="1.25em"></tp-icon> [`<tp-diagram-viewer>`](diagram-viewer/index.md) | Lets you edit diagrams and compare Pele and Mermaid renderings. |
 | <tp-icon name="html-playground" library="components" size="1.25em"></tp-icon> [`<tp-html-playground>`](html-playground/index.md) | HTML project playground. |
 | <tp-icon name="html-viewer" library="components" size="1.25em"></tp-icon> [`<tp-html-viewer>`](html-viewer/index.md) | Interactive HTML viewer with editable source, live rendering, and DOM inspection. |
 | <tp-icon name="javascript" library="components" size="1.25em"></tp-icon> [`<tp-javascript>`](javascript/index.md) | The custom `<tp-javascript>` element provides an interactive JavaScript interpreter. |
@@ -267,10 +268,12 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="javascript-viewer" library="components" size="1.25em"></tp-icon> [`<tp-javascript-viewer>`](javascript-viewer/index.md) | Displays and runs one JavaScript example in a compact interface. |
 | <tp-icon name="latex-playground" library="components" size="1.25em"></tp-icon> [`<tp-latex-playground>`](latex-playground/index.md) | The custom `<tp-latex-playground>` element edits and previews LaTeX projects. |
 | <tp-icon name="latex-viewer" library="components" size="1.25em"></tp-icon> [`<tp-latex-viewer>`](latex-viewer/index.md) | The custom `<tp-latex-viewer>` element presents editable LaTeX examples with rendered and generated HTML views. |
+| <tp-icon name="lsystem-viewer" library="components" size="1.25em"></tp-icon> [`<tp-lsystem-viewer>`](lsystem-viewer/index.md) | Lets you edit rewriting rules and preview L-system fractals. |
 | <tp-icon name="markdown-playground" library="components" size="1.25em"></tp-icon> [`<tp-markdown-playground>`](markdown-playground/index.md) | Markdown project playground. |
 | <tp-icon name="markdown-viewer" library="components" size="1.25em"></tp-icon> [`<tp-markdown-viewer>`](markdown-viewer/index.md) | Interactive Markdown viewer with editable source and parser outputs. |
 | <tp-icon name="notebook" library="components" size="1.25em"></tp-icon> [`<tp-notebook>`](notebook/index.md) | Interactive notebook combining editable markup cells and executable programming-language cells. |
 | <tp-icon name="object-tree" library="components" size="1.25em"></tp-icon> [`<tp-object-tree>`](object-tree/index.md) | Specialized tree for inspecting JavaScript values. |
+| <tp-icon name="object-tree-viewer" library="components" size="1.25em"></tp-icon> [`<tp-object-tree-viewer>`](object-tree-viewer/index.md) | Displays editable JSON alongside an interactive tree. |
 | <tp-icon name="ocaml" library="components" size="1.25em"></tp-icon> [`<tp-ocaml>`](ocaml/index.md) | The custom `<tp-ocaml>` element provides an interactive OCaml interpreter. |
 | <tp-icon name="ocaml-notebook" library="components" size="1.25em"></tp-icon> [`<tp-ocaml-notebook>`](ocaml-notebook/index.md) | The custom `<tp-ocaml-notebook>` element combines written explanations and executable OCaml code in an interactive notebook. |
 | <tp-icon name="ocaml-playground" library="components" size="1.25em"></tp-icon> [`<tp-ocaml-playground>`](ocaml-playground/index.md) | The custom `<tp-ocaml-playground>` element edits and runs an OCaml project. |
@@ -301,6 +304,8 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="typescript-playground" library="components" size="1.25em"></tp-icon> [`<tp-typescript-playground>`](typescript-playground/index.md) | TypeScript project playground. |
 | <tp-icon name="typescript-tracer" library="components" size="1.25em"></tp-icon> [`<tp-typescript-tracer>`](typescript-tracer/index.md) | The custom `<tp-typescript-tracer>` element records and replays TypeScript execution with variables, call frames and object references. |
 | <tp-icon name="typescript-viewer" library="components" size="1.25em"></tp-icon> [`<tp-typescript-viewer>`](typescript-viewer/index.md) | Displays and runs one TypeScript example in a compact interface. |
+| <tp-icon name="word-cloud-viewer" library="components" size="1.25em"></tp-icon> [`<tp-word-cloud-viewer>`](word-cloud-viewer/index.md) | Lets you edit ranked words and preview their word cloud. |
+| <tp-icon name="xy-plot-viewer" library="components" size="1.25em"></tp-icon> [`<tp-xy-plot-viewer>`](xy-plot-viewer/index.md) | Lets you edit graph definitions and preview curves on coordinate axes. |
 
 ## Questions
 
@@ -374,6 +379,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="list-table" library="components" size="1.25em"></tp-icon> [`<tp-list-table>`](list-table/index.md) | Creates an HTML table from ordered or unordered lists while preserving cell content. |
 | <tp-icon name="lorem-ipsum" library="components" size="1.25em"></tp-icon> [`<tp-lorem-ipsum>`](lorem-ipsum/index.md) | Generates placeholder sentences, titles, paragraphs or lists. |
 | <tp-icon name="math" library="components" size="1.25em"></tp-icon> [`<tp-math>`](math/index.md) | Renders LaTeX or AsciiMath expressions as inline or display-style SVG with [MathJax](https://www.mathjax.org). |
+| <tp-icon name="math-viewer" library="components" size="1.25em"></tp-icon> [`<tp-math-viewer>`](math-viewer/index.md) | Displays editable LaTeX or AsciiMath source alongside its typeset formula. |
 | <tp-icon name="skeleton" library="components" size="1.25em"></tp-icon> [`<tp-skeleton>`](skeleton/index.md) | Renders selected HTML elements as fixed shaded skeleton patterns without executing the source. |
 | <tp-icon name="slide-note" library="components" size="1.25em"></tp-icon> [`<tp-slide-note>`](slide-note/index.md) | Presents collapsible speaker notes above a presentation's mode menu. |
 | <tp-icon name="source" library="components" size="1.25em"></tp-icon> [`<tp-source>`](source/index.md) | Source repository link button. |

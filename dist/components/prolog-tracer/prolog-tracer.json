@@ -190,6 +190,11 @@
   ],
   "credits": [
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "SWI-Prolog",
       "url": "https://www.swi-prolog.org/",
       "summary": "Native debugger interception through the pinned swipl-wasm runtime."

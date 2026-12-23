@@ -1,0 +1,154 @@
+{
+  "tagname": "tp-beamer",
+  "classname": "TpBeamer",
+  "superclass": "TpLatex",
+  "description": "Displays a Beamer presentation with slide and overlay navigation.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-beamer><script type=\"tp/beamer\">\\begin{frame}{Observe}Look.\\pause What changed?\\end{frame}\\begin{frame}{Experiment}Change one variable.\\end{frame}\\begin{frame}{Explain}Compare the results.\\end{frame}</script></tp-beamer>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "centered",
+      "description": "Center frame content vertically.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "URL of a Beamer document.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "A Beamer document or sequence of frames.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "goToFrame(frame: number, revealAll = false): void",
+      "inherited": false,
+      "description": "Select a frame by its one-based number. Out-of-range numbers are ignored."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "next(): void",
+      "inherited": false,
+      "description": "Reveal the next overlay or advance to the next frame."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "previous(): void",
+      "inherited": false,
+      "description": "Return to the previous overlay or frame."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-beamer-error",
+      "emitted": true,
+      "description": "Emitted when loading or conversion fails.",
+      "detail": "{ message: string }"
+    },
+    {
+      "name": "tp-beamer-rendered",
+      "emitted": true,
+      "description": "Emitted after the presentation is ready.",
+      "detail": "{ html: string }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-beamer-font-size",
+      "default": "24px",
+      "description": "Base slide text size."
+    },
+    {
+      "name": "--tp-beamer-fullscreen-font-size",
+      "default": "unset",
+      "description": "Override fullscreen text size."
+    },
+    {
+      "name": "--tp-latex-listing-tab-size",
+      "default": "2",
+      "description": "Width of a tab character in a LaTeX code listing, measured in spaces."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-latex",
+      "summary": "Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures."
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-latex",
+      "url": "https://www.npmjs.com/package/@tp/tp-latex",
+      "summary": "LaTeX.js conversion and patched TikZJax assets."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-beamer></tp-beamer>\n  ```\n\nvalue attribute\n: Set `value` to a sequence of frames such as `\\begin{frame}{Question}Why?\\end{frame}`.\n\ninternal HTML\n: Place plain source text directly inside `<tp-beamer>`. Use the internal script form for source containing HTML markup.\n\ninternal script\n: Use `<script type=\"tp/beamer\">` to preserve TeX commands. The component also accepts `tp/latex` and `tp/tp-beamer`.\n\nexternal file\n: Load [motion.tex](examples/motion.tex) with `src`. The file takes precedence over `value`, followed by the internal script and direct text.\n\nJavascript API\n: ```js\n  import \"/components/beamer/beamer.js\";\n  const deck = document.createElement(\"tp-beamer\");\n  deck.value = String.raw`\\begin{frame}{Question}Why?\\pause Try it.\\end{frame}`;\n  document.body.append(deck);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Beamer",
+    "introduction": "The custom `<tp-beamer>` element displays a Beamer presentation with slide and overlay navigation.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"arrow-left\" size=\"2em\"} Previous step or slide | Move back one step. |\n| :tp-icon:{name=\"arrow-right\" size=\"2em\"} Next step or slide | Reveal the next step or slide. |\n| Slide content | Click to advance or right-click to go back. |\n| Slide slider | Select a frame by its position. |\n| :tp-icon:{name=\"cog-transfert\" size=\"2em\"} Controllers | Choose which tools appear beside the Beamer navigation arrows. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen | Expand the Beamer presentation or restore it at the current step. |\n| Links and embedded components | Follow document links and use each embedded component’s controls. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Esc</kbd> | Leave fullscreen and keep the current slide and step. |\n| <kbd>Right</kbd>, <kbd>Enter</kbd> or <kbd>Space</kbd> | Advance in the focused presentation. |\n| <kbd>Left</kbd> or <kbd>Backspace</kbd> | Go back one step. |\n| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Move to the previous or next frame. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Return to the first step or reveal the last step. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, or the focused component. <kbd>Shift</kbd> may be needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component in the hierarchy and open its help. |",
+    "keyboard": [
+      {
+        "key": "ArrowRight",
+        "description": "Advance one step."
+      },
+      {
+        "key": "ArrowLeft",
+        "description": "Go back one step."
+      },
+      {
+        "key": "Home",
+        "description": "Show the first frame."
+      },
+      {
+        "key": "End",
+        "description": "Reveal the last frame."
+      },
+      {
+        "key": "PageDown",
+        "description": "Skip to the next frame."
+      },
+      {
+        "key": "PageUp",
+        "description": "Return to the previous frame."
+      }
+    ]
+  }
+}

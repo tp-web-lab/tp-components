@@ -278,6 +278,11 @@
       "summary": "Excel-compatible formula functions."
     },
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "SheetJS",
       "url": "https://sheetjs.com/",
       "summary": "XLSX workbook import and export."

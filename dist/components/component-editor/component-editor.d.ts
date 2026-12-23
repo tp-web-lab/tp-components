@@ -82,9 +82,11 @@ import "../html-viewer/html-viewer.js";
 import "../icon-button/icon-button.js";
 import "../code-editor/code-editor.js";
 /**
+ * The custom `<tp-component-editor>` element lets authors configure a component and preview their changes.
+ *
  * @tagname tp-component-editor
  * @accessibility Labels the demo region and provides keyboard controls for resetting the example, reloading the preview and displaying its source.
- * @summary Edits a custom element using its attributes and content, with documented controls for TP components.
+ * @summary Lets authors configure a component and preview their changes.
  * @attr {string} tag = "" - Component tag, inferred from the example when omitted.
  * @attr {string} src = "" - External HTML example.
  * @attr {string} api-src = "" - Override the component manifest URL.

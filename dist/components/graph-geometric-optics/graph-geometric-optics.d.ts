@@ -15,6 +15,10 @@
  * @tp-dependency tp-textfield
  * @summary Single-line and automatically growing multiline text field.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import "../graph-geometry/geometry-actions.js";
 import type { TpComponentStyle } from "../base/base.js";
 import { type TpGraphDocument, type TpGraphEdge, TpGraphEditor, type TpGraphNode, type TpGraphPoint } from "../graph-editor/graph-editor.js";

@@ -1,0 +1,26 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpLsystemViewer[show-code,value={axiom: F
+iterations: 3
+angle: 60
+rule: F => F+F--F+F}]{}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/lsystem/lsystem.js";
+import "/components/lsystem-viewer/lsystem-viewer.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-lsystem-viewer");
+element1.setAttribute("show-code", "");
+element1.setAttribute("value", "axiom: F\niterations: 3\nangle: 60\nrule: F => F+F--F+F");
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}

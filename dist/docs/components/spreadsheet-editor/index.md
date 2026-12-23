@@ -256,7 +256,12 @@ All tp-components and external tools used by this component are loaded automatic
 @credit SheetJS https://sheetjs.com/
 @summary XLSX workbook import and export.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [Formula.js](https://formulajs.info/) : Excel-compatible formula functions.
 - [SheetJS](https://sheetjs.com/) : XLSX workbook import and export.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

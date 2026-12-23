@@ -17,6 +17,7 @@ import { TpJavascriptPlayground } from "../javascript-playground/javascript-play
  * @cssprop [--tp-javascript-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-javascript-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one JavaScript example in a compact interface.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or javascript source file to load.
  * @event tp-playground-src-load Emitted after a project configured with `src` has loaded.

@@ -1,0 +1,2 @@
+var e=`default`,t=`default red orange amber yellow lime green emerald teal glaz cyan sky blue indigo violet purple fuchsia pink rose zinc ivory stone`.split(` `),n=[`circle`,`triangle`,`square`,`pentagon`,`hexagon`,`cloud`,`heart`,`puzzle`];export{t as COLORS,e as DEFAULT_PALETTE,n as SHAPES};
+//# sourceMappingURL=palettes.js.map

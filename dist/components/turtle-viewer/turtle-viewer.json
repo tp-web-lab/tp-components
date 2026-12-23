@@ -65,6 +65,15 @@
       "default": "\"default\""
     },
     {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "replay-label",
       "description": "Replay button label.",
       "reflected": false,
@@ -161,6 +170,11 @@
       "description": "Replaces the editable source and refreshes the preview without replacing the editor."
     },
     {
+      "name": "showLanguageHelp(): void",
+      "inherited": false,
+      "description": "Open the Turtle language reference alongside the drawing."
+    },
+    {
       "name": "toggleCode(): Promise<void>",
       "inherited": true,
       "description": "Shows or hides the source while retaining a visible panel."
@@ -199,6 +213,11 @@
       "description": "Minimum height of the rendered document frame."
     },
     {
+      "name": "--tp-turtle-viewer-language-help-width",
+      "default": "min(34rem, 100vw)",
+      "description": "Width of the Turtle cheat sheet."
+    },
+    {
       "name": "--tp-turtle-viewer-language-icon-size",
       "default": "1.5em",
       "description": "Size of the viewer icon."
@@ -222,6 +241,10 @@
     {
       "name": "tp-divider",
       "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
     },
     {
       "name": "tp-fullscreen",
@@ -248,12 +271,18 @@
       "summary": "Turtle DSL rendering component."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: Start with a blank drawing. Open **Code** to enter a program.\n\nvalue attribute\n: ```html\n  <tp-turtle-viewer show-code value=\"repeat(3) {&#10;  forward 100&#10;  right 120&#10;}\"></tp-turtle-viewer>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ```html\n  <tp-turtle-viewer show-code>\n    <script type=\"tp/turtle\">\n      repeat(3) {\n        forward 100\n        right 120\n      }\n    </script>\n  </tp-turtle-viewer>\n  ```\n\nexternal file\n: ```html\n  <tp-turtle-viewer src=\"/docs/components/turtle-viewer/examples/triangle.txt\"></tp-turtle-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/turtle-viewer/turtle-viewer.js\";\n\n  const viewer = document.createElement(\"tp-turtle-viewer\");\n  viewer.setAttribute(\"show-code\", \"\");\n  viewer.value = \"repeat(3) {\\n  forward 100\\n  right 120\\n}\";\n  document.body.append(viewer);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Turtle viewer",
     "introduction": "The custom `<tp-turtle-viewer>` element lets you edit Turtle programs and preview their drawings.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"code\" size=\"1.25em\"} Code | The viewer initially displays the result. **Code** shows or hides the source editor; edit the source there, then use **Run** to update the result. **Reset** restores the initial source. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the toolbar of every visible code editor. |\n| :tp-icon:{name=\"eye-outline\" size=\"1.25em\"} Render | Shows or hides the rendered output. |\n| :tp-icon:{name=\"refresh\" size=\"1.25em\"} Reset | Restores the initially loaded content. |\n| :tp-icon:{name=\"play\" size=\"1.25em\"} Run | Renders the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n| :tp-icon:{name=\"language-html\" library=\"tp\" size=\"2em\"} Rendered HTML | Display the drawing. |\n| :tp-icon:{name=\"code\" library=\"tp\" size=\"2em\"} Generated HTML | Inspect the HTML that reproduces the drawing. |\n| Example selector | Switch between the available Turtle programs. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Exit fullscreen. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"turtle-viewer\" library=\"components\" size=\"1.5em\"} Turtle cheat sheet | Open the language reference and sample programs alongside the editor. |\n| :tp-icon:{name=\"code\" size=\"1.25em\"} Code | The viewer initially displays the result. **Code** shows or hides the source editor; edit the source there, then use **Run** to update the result. **Reset** restores the initial source. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the toolbar of every visible code editor. |\n| :tp-icon:{name=\"eye-outline\" size=\"1.25em\"} Render | Shows or hides the rendered output. |\n| :tp-icon:{name=\"refresh\" size=\"1.25em\"} Reset | Restores the initially loaded content. |\n| :tp-icon:{name=\"play\" size=\"1.25em\"} Run | Renders the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n| :tp-icon:{name=\"language-html\" library=\"tp\" size=\"2em\"} Rendered HTML | Display the drawing. |\n| :tp-icon:{name=\"code\" library=\"tp\" size=\"2em\"} Generated HTML | Inspect the HTML that reproduces the drawing. |\n| Example selector | Switch between the available Turtle programs. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Close the cheat sheet or exit fullscreen. |",
     "keyboard": [
       {
         "key": "Shift+Enter",

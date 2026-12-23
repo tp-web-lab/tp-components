@@ -10,7 +10,7 @@
     {
       "path": "/main.scm",
       "language": "scheme",
-      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-python-notebook>\n    <script type=\\\"tp/markdown\\\"># Interactive Python\n\nSelect **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.</script>\n    <script type=\\\"tp/python\\\" query=\\\"message\\\">message = \\\"Hello from Python\\\"</script>\n  </tp-python-notebook>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
+      "content": "(let* ((range (document.createRange))\n       (example (range.createContextualFragment \"<tp-python-notebook>\n    <script type=\\\"tp/markdown\\\">\n      # Interactive Python\n\n      Select **Run all cells** to execute the program. Edit the program directly in each cell; its query is prefilled.\n    </script>\n    <script type=\\\"tp/python\\\" query=\\\"message\\\">message = \\\"Hello from Python\\\"</script>\n  </tp-python-notebook>\"))\n       (host (document.getElementById \"example\")))\n  (host.replaceChildren example)\n  (values))\n"
     }
   ]
 }

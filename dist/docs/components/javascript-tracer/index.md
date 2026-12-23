@@ -296,9 +296,14 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
+<!--
 @credit TypeScript https://www.typescriptlang.org/
 @summary JavaScript syntax parsing for synchronous execution tracing.
 -->
 
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 - [TypeScript](https://www.typescriptlang.org/) : JavaScript syntax parsing for synchronous execution tracing.
 <!-- tp-docgen:dependencies:end -->

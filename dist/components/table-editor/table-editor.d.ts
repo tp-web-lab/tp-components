@@ -88,6 +88,10 @@
  * @summary Shared parsers, games and rendering utilities.
  */
 /**
+ * @credit highlight.js https://highlightjs.org/
+ * @summary Source-code syntax highlighting.
+ */
+/**
  * @credit SheetJS https://sheetjs.com/
  * @summary XLSX workbook import and export.
  */

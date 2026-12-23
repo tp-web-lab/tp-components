@@ -1,1 +1,1 @@
-import{t as e}from"../../chunks/theme.js";export{e as TpTheme};
+import{t as e}from"../../chunks/theme2.js";export{e as TpTheme};

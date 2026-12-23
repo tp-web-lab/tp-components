@@ -532,6 +532,11 @@
       "name": "Lezer",
       "url": "https://lezer.codemirror.net/",
       "summary": "Syntax tree highlighting."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
     }
   ],
   "initialContent": "::: tp-tabs\nno content\n: ``` html\n  <tp-code-editor></tp-code-editor>\n  ```\n\nvalue attribute\n: ``` html\n  <tp-code-editor value=\"<p>hello, world!</p>\"></tp-code-editor>\n  ```\n\ninternal HTML\n: Use an internal script for inline source. The next tab shows the accepted script type.\n\ninternal script\n: ``` html\n  <tp-code-editor>\n    <script type=\"tp/javascript\">\n      console.log('hello, world!');\n    </script>\n  </tp-code-editor>\n  ```\n  Use `tp/language` to select the editing language from the script type.\n\n  With `tp/code-editor` or `tp/tp-code-editor`, set `language` or supply a script filename. A configured `src` takes precedence over `value`, followed by the inline script.\n\nexternal file\n: ``` html\n  <tp-code-editor src=\"/path/to/filename.ext\"></tp-code-editor>\n  ```\n  The file extension specifies the language used.\n\nJavascript API\n: ```js\n  import \"/components/code-editor/code-editor.js\";\n\n  const component = document.createElement(\"tp-code-editor\");\n  component.setAttribute(\"language\", \"javascript\");\n  component.setAttribute(\"value\", \"console.log(42);\");\n  document.body.append(component);\n  ```\n:::",

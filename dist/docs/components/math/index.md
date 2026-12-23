@@ -92,7 +92,7 @@ Source precedence follows [TpDeclarativeTextSource](../../../api/classes/utiliti
 <tp-math src="/docs/components/math/examples/identity.txt"></tp-math>
 ```
 
-`label` supplies a human-readable accessible description; otherwise the source expression names the SVG. MathJax 4 is loaded lazily through the renderer already used by `@tp/tp-markdown`, sharing its runtime rather than loading a second copy. Loading and rendering failures show a warning and emit `tp-math-error`. Changing attributes retries rendering; obsolete requests cannot replace newer results. Rendering needs access to the MathJax CDN unless the page has already loaded a compatible runtime.
+`label` supplies a human-readable accessible description; otherwise the source expression names the SVG. MathJax 4 is loaded lazily by `@tp/tp-utilities/mathjax`, which shares the runtime with Markdown and reStructuredText in the same document. Loading and rendering failures show a warning and emit `tp-math-error`. Changing attributes retries rendering; obsolete requests cannot replace newer results. Rendering needs access to the MathJax CDN unless the page has already loaded a compatible runtime.
 
 For editing an expression, use [tp-mathfield](../mathfield/index.md). This component only displays it.
 
@@ -205,9 +205,14 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@credit tp-markdown https://www.npmjs.com/package/@tp/tp-markdown
-@summary Markdown parsing and rendering.
+@credit MathJax https://www.mathjax.org/
+@summary Mathematical notation rendering.
+-->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
 
-- [tp-markdown](https://www.npmjs.com/package/@tp/tp-markdown) : Markdown parsing and rendering.
+- [MathJax](https://www.mathjax.org/) : Mathematical notation rendering.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

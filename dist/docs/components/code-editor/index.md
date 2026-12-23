@@ -306,7 +306,12 @@ All tp-components and external tools used by this component are loaded automatic
 @credit Lezer https://lezer.codemirror.net/
 @summary Syntax tree highlighting.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [CodeMirror](https://codemirror.net/) : Code editing and language support.
 - [Lezer](https://lezer.codemirror.net/) : Syntax tree highlighting.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

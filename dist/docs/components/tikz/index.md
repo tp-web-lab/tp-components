@@ -86,6 +86,8 @@ This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
+By default, strokes and labels follow the surrounding text color. Use `brand`, `neutral`, `success`, `warning`, `danger` or `info` directly in TikZ options. For example, `\draw[brand,thick] (0,0) -- (1,1);` follows the selected brand color without recompiling. The background is transparent. Try `brand!50` to mix equal parts brand and white, or `brand!70!danger` to mix two theme colors. Both update when the palette changes. A fixed color such as `red` stays red. Use `text=tpforeground` to restore the default label color on a colored path.
+
 #### Configuration
 
 By default, the source file and the TikZ engine are loaded only when the drawing enters the viewport, including inside a scrolling chapter or panel. Drawings in hidden panels wait until they are shown. Once started, compilation continues even if you scroll away; returning to the drawing reuses its frame without recompiling. Changes to a source that has not yet been shown are applied when it first appears. Add `eager` to prepare a drawing immediately (for example before printing). Browsers without `IntersectionObserver` load immediately.
@@ -205,7 +207,12 @@ All tp-components and external tools used by this component are loaded automatic
 @credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
 @summary LaTeX.js conversion and patched TikZJax assets.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [TikZJax](https://tikzjax.com/) : WebAssembly TeX engine, core dump and SVG conversion.
 - [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

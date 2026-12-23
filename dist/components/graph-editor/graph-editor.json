@@ -448,6 +448,11 @@
   ],
   "credits": [
     {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    },
+    {
       "name": "Zod",
       "url": "https://zod.dev/",
       "summary": "Runtime schema validation."

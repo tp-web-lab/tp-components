@@ -1,0 +1,221 @@
+{
+  "tagname": "tp-beamer-viewer",
+  "classname": "TpBeamerViewer",
+  "superclass": "TpMarkupViewer",
+  "description": "Displays editable Beamer source alongside an interactive presentation.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-beamer-viewer><script type=\"tp/beamer\">\\begin{frame}{Observe}Look.\\pause What changed?\\end{frame}\\begin{frame}{Experiment}Change one variable.\\end{frame}\\begin{frame}{Explain}Compare the results.\\end{frame}</script></tp-beamer-viewer>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "centered",
+      "description": "Center frame content vertically.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "lite",
+      "description": "Compact viewer controls.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Standard controls, compact controls or just the editor and presentation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Comma-separated URLs of Beamer examples.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Initial Beamer source.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "createRenderedDocument(): Promise<string>",
+      "inherited": true,
+      "description": "Creates an independent HTML document from the current source for testing."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": true,
+      "description": "Returns the current editable source, including unsaved preview changes."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Restores the selected example and refreshes its preview."
+    },
+    {
+      "name": "run(): Promise<void>",
+      "inherited": true,
+      "description": "Renders the edited source, unless the cancelable run event is handled by the parent."
+    },
+    {
+      "name": "selectOutputMode(value: string): Promise<void>",
+      "inherited": true,
+      "description": "Selects the rendered, generated HTML or structural output supported by this viewer."
+    },
+    {
+      "name": "setValue(source: string): Promise<void>",
+      "inherited": true,
+      "description": "Replaces the editable source and refreshes the preview without replacing the editor."
+    },
+    {
+      "name": "toggleCode(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the source while retaining a visible panel."
+    },
+    {
+      "name": "toggleEditorToolbar(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides toolbars on the currently visible editors."
+    },
+    {
+      "name": "toggleOutput(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the output while retaining a visible panel."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-beamer-viewer-language-icon-size",
+      "default": "1.5em",
+      "description": "Size of the source icon."
+    },
+    {
+      "name": "--tp-beamer-viewer-panel-gap",
+      "default": "0",
+      "description": "Space between panels."
+    },
+    {
+      "name": "--tp-beamer-viewer-panel-threshold",
+      "default": "60rem",
+      "description": "Width below which panels stack."
+    },
+    {
+      "name": "--tp-html-viewer-frame-min-height",
+      "default": "0",
+      "description": "Fallback minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-markup-viewer-frame-min-height",
+      "default": "var(--tp-html-viewer-frame-min-height, 0)",
+      "description": "Minimum height of the rendered document frame."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-beamer",
+      "summary": "Interactive Beamer presentations."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-switcher",
+      "summary": "Switches between horizontal and vertical layouts based on available space."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-latex",
+      "url": "https://www.npmjs.com/package/@tp/tp-latex",
+      "summary": "LaTeX.js conversion and patched TikZJax assets."
+    },
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-beamer-viewer></tp-beamer-viewer>\n  ```\n\nvalue attribute\n: Set `value` to a sequence of frames such as `\\begin{frame}{Question}Why?\\end{frame}`.\n\ninternal HTML\n: Place plain source text directly inside `<tp-beamer-viewer>`. Use the internal script form for source containing HTML markup.\n\ninternal script\n: Use `<script type=\"tp/beamer\">` to preserve TeX commands. The component also accepts `tp/latex` and `tp/tp-beamer-viewer`.\n\n  Separate presentations with lines such as `% !tp-example Motion` and `% !tp-example Outline` in default mode.\n\nexternal file\n: Load [motion.tex](examples/motion.tex) with `src`. The file takes precedence over `value`, followed by the internal script and direct text.\n\nJavascript API\n: ```js\n  import \"/components/beamer-viewer/beamer-viewer.js\";\n  const deck = document.createElement(\"tp-beamer-viewer\");\n  deck.value = String.raw`\\begin{frame}{Question}Why?\\pause Try it.\\end{frame}`;\n  document.body.append(deck);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Beamer viewer",
+    "introduction": "The custom `<tp-beamer-viewer>` element displays editable Beamer source alongside an interactive presentation.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"arrow-left\" size=\"2em\"} Previous step or slide | Move back one step. |\n| :tp-icon:{name=\"arrow-right\" size=\"2em\"} Next step or slide | Reveal the next step or slide. |\n| Slide content | Click to advance or right-click to go back. |\n| Slide slider | Select a frame by its position. |\n| :tp-icon:{name=\"cog-transfert\" size=\"2em\"} Controllers | Choose tools for the presentation, including its own fullscreen control. |\n| :tp-icon:{name=\"code\" size=\"2em\"} Show code | Show or hide the editable Beamer source. |\n| :tp-icon:{name=\"eye-outline\" size=\"2em\"} Show output | Show or hide the output. |\n| Example | Select a presentation from the loaded examples. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Show or hide the editor toolbar. |\n| :tp-icon:{name=\"refresh\" size=\"2em\"} Reset | Restore the selected example's initial source. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Run | Render the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate a focused button. |\n| <kbd>Right</kbd>, <kbd>Enter</kbd> or <kbd>Space</kbd> | Advance in the focused presentation. |\n| <kbd>Left</kbd> or <kbd>Backspace</kbd> | Go back one step. |\n| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Move to the previous or next frame. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Return to the first step or reveal the last step. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy and open its help. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Exit fullscreen. |",
+    "keyboard": [
+      {
+        "key": "Shift+Enter",
+        "description": "Run the current source."
+      }
+    ]
+  }
+}

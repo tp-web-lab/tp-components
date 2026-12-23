@@ -62,6 +62,7 @@ Javascript API
 
 ### Initial configuration
 
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To load one or more programs, set `src` to a URL or comma-separated URLs.
 - To supply the initial program directly, set `value` to the Turtle instructions.
 - To open the editor alongside the drawing, add `show-code`.
@@ -87,6 +88,8 @@ Javascript API
 
 ### Authoring
 
+Select the **Turtle** icon at the left of the toolbar to open the **Turtle cheat sheet**. Each program runs independently. Keep the drawer open while editing or press <kbd>Esc</kbd> to close it.
+
 Use **Replay** on the left to restart the drawing. **Save image** on the right exports the complete drawing as SVG, PNG or WebP.
 
 The viewer uses the first available source in this order: **`src` → `value` → internal script → direct text**.
@@ -95,7 +98,7 @@ Enter only [Turtle instructions](#/components/turtle/index.md) in the editor. Tr
 
 ### Programming
 
-Read the current program with `viewer.getValue()`. Use `await viewer.setValue(source)` to replace it and update the drawing.
+Open the cheat sheet with `viewer.showLanguageHelp()`. Read the current program with `viewer.getValue()`. Use `await viewer.setValue(source)` to replace it and update the drawing.
 
 #### From a programming language
 
@@ -190,6 +193,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Visual separator for menus, dropdowns, toolbars, and layouts.
 -->
 <!--
+@tp-dependency tp-drawer
+@summary Drawer overlay component.
+-->
+<!--
 @tp-dependency tp-fullscreen
 @summary Fullscreen controller button.
 -->
@@ -216,6 +223,7 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
+- [`<tp-drawer>`](#/components/drawer/index.md) : Drawer overlay component.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
@@ -232,7 +240,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

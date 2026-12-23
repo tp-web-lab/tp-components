@@ -3,18 +3,6 @@
  * @summary Icon picker that lists built-in icons from `icon-internal`
  *          and SVG libraries stored in `src/components/icon/icons/`.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-icon
- * @summary SVG icon component with inline, URL, and registry sources.
- */
-/**
- * @tp-dependency tp-radio-list
- * @summary Transforms a list into a group of radio buttons.
- */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../icon/icon.js";
 import "../radio-list/radio-list.js";

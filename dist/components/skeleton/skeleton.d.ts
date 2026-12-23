@@ -6,6 +6,10 @@
  * @tp-dependency tp-base
  * @summary Shared base class for tp-* components.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 /**
  * The custom `<tp-skeleton>` element displays a simplified placeholder representation of content.

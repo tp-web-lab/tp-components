@@ -1,0 +1,2 @@
+function e(e){let t=[...e.matchAll(/^[ \t]*% !tp-example[ \t]+(.+)$|(?<!\\)%[^\n]*|\\begin\{(latexviewer|tikzviewer|beamerviewer|lstlisting|verbatim\*?|comment)\}[\s\S]*?\\end\{\2\}|\\verb\*?([^a-zA-Z\s]).*?\3/gm)].filter(e=>e[1]!==void 0);return t.length?t.map((n,r)=>({label:(n[1]??`Example`).trim(),source:e.slice((n.index??0)+n[0].length,t[r+1]?.index).trim()})):[]}export{e as t};
+//# sourceMappingURL=viewer-examples.js.map

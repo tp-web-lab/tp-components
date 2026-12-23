@@ -10,6 +10,10 @@
  * @tp-dependency tp-icon
  * @summary SVG icon component with inline, URL, and registry sources.
  */
+/**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { type TpSizeType } from "../base/base.types.js";
 import "../icon/icon.js";

@@ -298,7 +298,13 @@
       "summary": "Progressively reveals text one letter or one word at a time."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-text-to-speech></tp-text-to-speech>\n  ```\n\nvalue attribute\n: ```html\n  <tp-text-to-speech value=\"Welcome to tp-components. This example uses the browser speech synthesis service.\"></tp-text-to-speech>\n  ```\n\ninternal HTML\n: Direct child text is read as source. Use an internal script to preserve literal markup.\n\ninternal script\n: ```html\n  <tp-text-to-speech lang=\"en-GB\" show-text=\"\">\n    <script type=\"tp/txt\">\n      Welcome to tp-components. This example uses the browser speech synthesis service.\n    </script>\n  </tp-text-to-speech>\n  ```\n\n  The component also accepts `tp/text-to-speech` and `tp/tp-text-to-speech`.\n\nexternal file\n: ```html\n  <tp-text-to-speech src=\"/docs/components/text-to-speech/examples/initial-content.txt\"></tp-text-to-speech>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/text-to-speech/text-to-speech.js\";\n\n  const component = document.createElement(\"tp-text-to-speech\");\n  component.setAttribute(\"lang\", \"en-GB\");\n  component.setAttribute(\"show-text\", \"\");\n  const script = document.createElement(\"script\");\n  script.setAttribute(\"type\", \"tp/txt\");\n  script.textContent = \"Welcome to tp-components. This example uses the browser speech synthesis service.\";\n  component.append(script);\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Text to speech",

@@ -1,0 +1,2 @@
+function e(e){return e===`source`||e===`output`?e:`both`}function t(e,t,n=`index`,r=document){let i=r.createElement(`select`);t&&(i.className=t),i.setAttribute(`aria-label`,`Example`);for(let[t,a]of e.entries()){let e=r.createElement(`option`);e.value=n===`label`?a.label:String(t),e.textContent=a.label,i.append(e)}return i}function n(e,t,n=document){let r=n.createElement(`pre`),i=n.createElement(`code`);return i.className=`language-`+t,i.textContent=e,r.append(i),r}export{n,e as r,t};
+//# sourceMappingURL=viewer.js.map

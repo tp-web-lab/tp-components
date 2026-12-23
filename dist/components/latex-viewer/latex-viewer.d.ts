@@ -39,16 +39,17 @@
  * @summary LaTeX.js conversion and patched TikZJax assets.
  */
 /**
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
  * @credit highlight.js https://highlightjs.org/
  * @summary Source-code syntax highlighting.
  */
+import { extractLatexExamples } from "@tp/tp-latex";
 import { type MarkupViewerExample, type MarkupViewerMode, TpMarkupViewer } from "../markup-viewer/markup-viewer.js";
 type LatexMode = "render" | "html";
-/** Reads named LaTeX documents separated by example markers. */
-export declare function extractLatexExamples(source: string): {
-    label: string;
-    source: string;
-}[];
+export { extractLatexExamples };
 /**
  * The custom `<tp-latex-viewer>` element presents editable LaTeX examples with rendered and generated HTML views.
  *
@@ -59,6 +60,7 @@ export declare function extractLatexExamples(source: string): {
  * @cssprop [--tp-latex-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-latex-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-latex-viewer-panel-threshold=60rem] Width below which viewer panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {string} src = "" - Comma-separated URLs of LaTeX example files.
  * @attr {boolean} allow-script = false - Executes scripts in the generated HTML preview.
  * @attr {boolean} lite = false - Compact viewer with rendered output.
@@ -84,4 +86,3 @@ declare global {
         "tp-latex-viewer": TpLatexViewer;
     }
 }
-export {};

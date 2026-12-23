@@ -41,6 +41,7 @@ import "../component-api/component-api.js";
  * @cssprop [--tp-component-viewer-help-icon-size=2em] Size of an action icon in the help table.
  * @cssprop [--tp-component-viewer-icon-size=1.25em] Size of the component and source-format icons.
  * @summary Documents a component and lets readers try its attributes on a live example.
+ * @attr {boolean} readonly = false - Prevents changes to the demo configuration while keeping the preview interactive.
  * @attr {string} tag = "" - Component tag; inferred from supplied HTML when omitted.
  * @attr {string} src = "" - HTML example file, resolved relative to the author document.
  * @attr {boolean} editor = false - Shows only the Demo controls and preview for authoring.
@@ -54,6 +55,9 @@ export declare class TpComponentViewer extends TpRenderable {
     private inlineSource;
     private activePanel;
     static get observedAttributes(): string[];
+    /** Show the demo without its editing controls. */
+    get readonly(): boolean;
+    set readonly(value: boolean);
     get tag(): string;
     set tag(value: string);
     get src(): string;

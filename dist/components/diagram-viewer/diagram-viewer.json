@@ -1,0 +1,257 @@
+{
+  "tagname": "tp-diagram-viewer",
+  "classname": "TpDiagramViewer",
+  "superclass": "TpGraphicViewer",
+  "description": "Lets you edit diagrams and compare Pele and Mermaid renderings.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-diagram-viewer show-code value=\"flowchart LR&#10;  Rain --&gt; River&#10;  River --&gt; Sea\"></tp-diagram-viewer>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "engine",
+      "description": "Rendering engine; only the explicit mermaid value loads Mermaid.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"mermaid\" | \"pele\"",
+      "default": "\"pele\""
+    },
+    {
+      "name": "label",
+      "description": "Accessible name applied to the rendered SVG.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"Diagram\""
+    },
+    {
+      "name": "lite",
+      "description": "Use compact controls.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Viewer presentation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents source edits while keeping the viewer controls available.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "show-code",
+      "description": "Open the source editor on load.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "src",
+      "description": "Comma-separated URLs of source files.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Initial source text.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "createRenderedDocument(): Promise<string>",
+      "inherited": true,
+      "description": "Creates an independent HTML document from the current source for testing."
+    },
+    {
+      "name": "getValue(): string",
+      "inherited": true,
+      "description": "Returns the current editable source, including unsaved preview changes."
+    },
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "reset(): void",
+      "inherited": true,
+      "description": "Restores the selected example and refreshes its preview."
+    },
+    {
+      "name": "run(): Promise<void>",
+      "inherited": true,
+      "description": "Renders the edited source, unless the cancelable run event is handled by the parent."
+    },
+    {
+      "name": "selectOutputMode(value: string): Promise<void>",
+      "inherited": true,
+      "description": "Selects the rendered, generated HTML or structural output supported by this viewer."
+    },
+    {
+      "name": "setValue(source: string): Promise<void>",
+      "inherited": true,
+      "description": "Replaces the editable source and refreshes the preview without replacing the editor."
+    },
+    {
+      "name": "showLanguageHelp(): void",
+      "inherited": false,
+      "description": "Open the diagram catalog and syntax examples for both engines."
+    },
+    {
+      "name": "toggleCode(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the source while retaining a visible panel."
+    },
+    {
+      "name": "toggleEditorToolbar(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides toolbars on the currently visible editors."
+    },
+    {
+      "name": "toggleEngine(): void",
+      "inherited": false,
+      "description": "Switch engines and render the current editor contents."
+    },
+    {
+      "name": "toggleOutput(): Promise<void>",
+      "inherited": true,
+      "description": "Shows or hides the output while retaining a visible panel."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-diagram-viewer-language-help-width",
+      "default": "min(34rem, 100vw)",
+      "description": "Width of the diagram cheat sheet."
+    },
+    {
+      "name": "--tp-diagram-viewer-language-icon-size",
+      "default": "1.5em",
+      "description": "Toolbar icon size."
+    },
+    {
+      "name": "--tp-diagram-viewer-panel-gap",
+      "default": "0",
+      "description": "Space between the editor and preview."
+    },
+    {
+      "name": "--tp-diagram-viewer-panel-threshold",
+      "default": "60rem",
+      "description": "Width below which panels stack."
+    },
+    {
+      "name": "--tp-html-viewer-frame-min-height",
+      "default": "0",
+      "description": "Fallback minimum height of the rendered document frame."
+    },
+    {
+      "name": "--tp-markup-viewer-frame-min-height",
+      "default": "var(--tp-html-viewer-frame-min-height, 0)",
+      "description": "Minimum height of the rendered document frame."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-button",
+      "summary": "Button component that supports native button and link rendering."
+    },
+    {
+      "name": "tp-diagram",
+      "summary": "Accessible Mermaid diagram renderer."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
+    },
+    {
+      "name": "tp-fullscreen",
+      "summary": "Fullscreen controller button."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-switcher",
+      "summary": "Switches between horizontal and vertical layouts based on available space."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: Start with a blank preview. Open **Code** to enter source text.\n\nvalue attribute\n: ```html\n  <tp-diagram-viewer show-code value=\"flowchart LR&#10;  Rain --&gt; River&#10;  River --&gt; Sea\"></tp-diagram-viewer>\n  ```\n\ninternal HTML\n: Place plain source text directly inside `<tp-diagram-viewer>`. Use the internal script form for source containing HTML markup.\n\ninternal script\n: ```html\n  <tp-diagram-viewer show-code>\n    <script type=\"tp/diagram\">\n      flowchart LR\n        Rain --> River\n        River --> Sea\n    </script>\n  </tp-diagram-viewer>\n  ```\n\nexternal file\n: ```html\n  <tp-diagram-viewer src=\"/docs/components/diagram-viewer/examples/source.txt\"></tp-diagram-viewer>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/diagram-viewer/diagram-viewer.js\";\n\n  const viewer = document.createElement(\"tp-diagram-viewer\");\n  viewer.setAttribute(\"show-code\", \"\");\n  viewer.value = \"flowchart LR\\n  Rain --> River\\n  River --> Sea\";\n  document.body.append(viewer);\n  ```\n:::::\n\nThe viewer uses the first available source in this order: **`src` → `value` → internal script → direct text**.",
+  "userHelp": {
+    "displayName": "Diagram viewer",
+    "introduction": "The custom `<tp-diagram-viewer>` element lets you edit diagrams and compare Pele and Mermaid renderings.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"diagram-viewer\" library=\"components\" size=\"1.5em\"} Diagram cheat sheet | Open the diagram catalog alongside the editor. |\n| Diagram name in the cheat sheet | Expand or collapse the description and source example. |\n| :tp-icon:{name=\"code\" size=\"1.25em\"} Code | The viewer initially displays the result. **Code** shows or hides the source editor; edit the source there, then use **Run** to update the result. **Reset** restores the initial source. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"1.25em\"} Editor toolbar | Shows or hides the toolbar of every visible code editor. |\n| :tp-icon:{name=\"eye-outline\" size=\"1.25em\"} Render | Shows or hides the rendered output. |\n| :tp-icon:{name=\"refresh\" size=\"1.25em\"} Reset | Restores the initially loaded content. |\n| :tp-icon:{name=\"play\" size=\"1.25em\"} Run | Renders the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n| :tp-icon:{name=\"language-html\" library=\"tp\" size=\"2em\"} Rendered HTML | Display the preview. |\n| :tp-icon:{name=\"code\" library=\"tp\" size=\"2em\"} Generated HTML | Inspect the HTML that reproduces the preview. |\n| Pele ⇄ / Mermaid ⇄ <!-- button --> | Switch rendering engines and redraw the current diagram. |\n| Example selector | Switch between the available source files. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| Focused controls | Use each control’s standard keyboard interaction.  |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Close the cheat sheet or exit fullscreen. |",
+    "keyboard": [
+      {
+        "key": "Shift+Enter",
+        "description": "Run the current source."
+      }
+    ]
+  }
+}

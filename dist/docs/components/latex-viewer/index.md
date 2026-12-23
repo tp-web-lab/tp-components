@@ -61,6 +61,7 @@ Javascript API
 
 ### Initial configuration
 
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To run JavaScript supplied by `\wcScript` or `\rawhtml` in the preview iframe, add `allow-script`.
 - To open the compact viewer, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
@@ -240,7 +241,12 @@ All tp-components and external tools used by this component are loaded automatic
 @credit tp-latex https://www.npmjs.com/package/@tp/tp-latex
 @summary LaTeX.js conversion and patched TikZJax assets.
 -->
+<!--
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
+-->
 
 - [highlight.js](https://highlightjs.org/) : Source-code syntax highlighting.
 - [tp-latex](https://www.npmjs.com/package/@tp/tp-latex) : LaTeX.js conversion and patched TikZJax assets.
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

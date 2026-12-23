@@ -40,6 +40,7 @@ export declare class XYPlotSettings {
     /** Populates the plot settings from source and clears pending edits. */
     initialize(source: string): void;
     private setFields;
+    private updateCurveLabel;
     private syncKind;
     private update;
     private validate;

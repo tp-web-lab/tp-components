@@ -8,8 +8,12 @@
  * @summary Callout component for highlighted contextual content.
  */
 /**
- * @credit tp-markdown https://www.npmjs.com/package/@tp/tp-markdown
- * @summary Markdown parsing and rendering.
+ * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+ * @summary Shared parsers, games and rendering utilities.
+ */
+/**
+ * @credit MathJax https://www.mathjax.org/
+ * @summary Mathematical notation rendering.
  */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../callout/callout.js";

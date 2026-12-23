@@ -1,0 +1,25 @@
+<tp-html-viewer label="tp-beamer" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Reveal the question, then move through three frames using the arrows or the slider.">
+      <tp-beamer><script type="tp/beamer">\begin{frame}{Observe}Look.\pause What changed?\end{frame}\begin{frame}{Experiment}Change one variable.\end{frame}\begin{frame}{Explain}Compare the results.\end{frame}</script></tp-beamer>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/beamer/beamer.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-beamer");
+
+      const element2 = document.createElement("script");
+      element2.setAttribute("type", "tp/beamer");
+      element2.textContent = "\\begin{frame}{Observe}Look.\\pause What changed?\\end{frame}\\begin{frame}{Experiment}Change one variable.\\end{frame}\\begin{frame}{Explain}Compare the results.\\end{frame}";
+      element1.append(element2);
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

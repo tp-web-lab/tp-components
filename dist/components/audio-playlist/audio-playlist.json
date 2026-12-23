@@ -112,7 +112,13 @@
       "summary": "Progressively reveals text one letter or one word at a time."
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-audio-playlist></tp-audio-playlist>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place a numbered list (`<ol>`) directly inside `<tp-audio-playlist>`.\n\n  ```html\n  <tp-audio-playlist>\n  <ol>\n  <li>\n  <a href=\"/docs/components/audio-playlist/examples/track-1.wav\">Morning melody</a>\n  </li>\n  <li>\n  <a href=\"/docs/components/audio-playlist/examples/track-2.wav\">Evening melody</a>\n  </li>\n  </ol>\n  </tp-audio-playlist>\n  ```\n\ninternal script\n: Use a child script of type `tp/audio-playlist` or `tp/tp-audio-playlist` containing an HTML playlist.\n\nexternal file\n: ```html\n  <tp-audio-playlist src=\"/docs/components/audio-playlist/examples/playlist-1.html\"></tp-audio-playlist>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/audio-playlist/audio-playlist.js\";\n\n  const component = document.createElement(\"tp-audio-playlist\");\n  const ol = document.createElement(\"ol\");\n  const li = document.createElement(\"li\");\n  const a = document.createElement(\"a\");\n  a.setAttribute(\"href\", \"/docs/components/audio-playlist/examples/track-1.wav\");\n  a.textContent = \"Morning melody\";\n  li.append(a);\n  ol.append(li);\n  const li2 = document.createElement(\"li\");\n  const a2 = document.createElement(\"a\");\n  a2.setAttribute(\"href\", \"/docs/components/audio-playlist/examples/track-2.wav\");\n  a2.textContent = \"Evening melody\";\n  li2.append(a2);\n  ol.append(li2);\n  component.append(ol);\n  document.body.append(component);\n  ```\n:::::",
   "userHelp": {
     "displayName": "Audio playlist",

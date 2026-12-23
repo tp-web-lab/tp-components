@@ -73,7 +73,7 @@ Counts accept a fixed integer or an inclusive range such as `2-4`; reversed boun
 
 `seed` is empty by default, so each generation draws fresh random values. Supply an integer, including zero, for repeatable output. Equal seeds and settings produce equal results across components and reloads. Changing a local attribute regenerates the content; changing presentation attributes such as `lang` does not. The public `regenerate()` method repeats generation without changing settings.
 
-The dictionary and generation functions are copied from the `lorem-ipsum` extension of `@tp/tp-markdown`. The component does not invoke a Markdown parser: it generates the native HTML directly and reuses the library's paragraph and list styles. Tests compare seeded results with the extension for all six output types. Placeholder text is pseudo-Latin regardless of `lang`; replace it with meaningful content before publishing. Child content is replaced by the generated output.
+The component and the Markdown extension use the same generator from `@tp/tp-utilities/lorem`. It produces native HTML directly. Tests compare seeded results for all six output types. The generated text replaces the child content and remains pseudo-Latin regardless of `lang`. Replace it with meaningful content before publishing.
 
 ### Programming
 
@@ -180,7 +180,9 @@ All tp-components and external tools used by this component are loaded automatic
 ### External
 
 <!--
-@summary No external dependency.
+@credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
+@summary Shared parsers, games and rendering utilities.
 -->
-No external dependency
+
+- [tp-utilities](https://www.npmjs.com/package/@tp/tp-utilities) : Shared parsers, games and rendering utilities.
 <!-- tp-docgen:dependencies:end -->

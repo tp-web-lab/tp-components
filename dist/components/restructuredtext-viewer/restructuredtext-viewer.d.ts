@@ -18,6 +18,7 @@ type RstViewerExample = MarkupViewerExample<URL>;
  * @cssprop [--tp-restructuredtext-viewer-language-icon-size=1.5em] Size of the language icon in the viewer toolbar.
  * @cssprop [--tp-restructuredtext-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-restructuredtext-viewer-panel-threshold=60rem] Width below which viewer panels stack.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {boolean} lite = false - Uses the compact single-example viewer with rendered HTML output.
  * @attr {boolean} doctest = false - Runs standard Python doctest blocks in rendered output.
  * @attr {string} src = "" - Comma-separated URLs of external reStructuredText example files.

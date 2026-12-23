@@ -226,7 +226,13 @@
       "summary": "Sticky toolbar with start / center / end sections,"
     }
   ],
-  "credits": [],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
   "initialContent": ":::: tp-tabs\nno content\n: ```html\n  <tp-puzzle></tp-puzzle>\n  ```\n\nvalue attribute\n: This component does not use a `value` attribute for initial content.\n\ninternal HTML\n: Place the image directly inside the **`<tp-puzzle>`** element.\n\n  ```html\n  <tp-puzzle pieces=\"12\">\n    <img src=\"/docs/components/puzzle/examples/landscape.svg\" alt=\"Mountain lake at sunrise\">\n  </tp-puzzle>\n  ```\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: Set `src` to an SVG, PNG, WebP or JPEG image. Relative URLs resolve against the containing source document.\n\n  Provide an initial `img` child. Its `src` and `alt` are captured before the game is rendered; explicit component attributes take precedence.\n\nJavascript API\n: ```js\n  import \"/components/puzzle/puzzle.js\";\n\n  const component = document.createElement(\"tp-puzzle\");\n  component.setAttribute(\"src\", \"/docs/components/puzzle/examples/landscape.svg\");\n  component.setAttribute(\"pieces\", \"12\");\n  component.setAttribute(\"alt\", \"Mountain lake at sunrise\");\n  document.body.append(component);\n  ```\n::::",
   "userHelp": {
     "displayName": "Puzzle",

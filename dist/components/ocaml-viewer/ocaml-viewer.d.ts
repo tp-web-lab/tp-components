@@ -19,6 +19,7 @@ import { TpOCamlPlayground } from "../ocaml-playground/ocaml-playground.js";
  * @cssprop [--tp-ocaml-viewer-panel-gap=0] Space between viewer panels.
  * @cssprop [--tp-ocaml-viewer-panel-threshold=60rem] Width below which viewer panels stack.
  * @summary Displays and runs one OCaml example in a compact interface.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {string} repository = "" - Directory containing a project to load.
  * @attr {string} src = "" - JSON project or ocaml source file to load.
  * @event tp-playground-src-load Emitted after a project configured with `src` has loaded.

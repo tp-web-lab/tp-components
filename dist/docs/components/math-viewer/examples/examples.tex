@@ -1,0 +1,64 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpMathViewer[show-code,displaystyle]{
+  \wcScript[type=tp/math]|\frac{1}{2}+\frac{1}{3}=\frac{5}{6}|
+}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/math/math.js";
+import "/components/math-viewer/math-viewer.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-math-viewer");
+element1.setAttribute("show-code", "");
+element1.setAttribute("displaystyle", "");
+
+const element2 = document.createElement("script");
+element2.setAttribute("type", "tp/math");
+element2.textContent = "\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}";
+element1.append(element2);
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}
+
+% !tp-example Compare presentation modes
+\wcSection{
+  \subsection*{mode="default" — Standard controls}
+  Open Code to edit the source, then click Run or press \wcKbd*{Shift}+\wcKbd*{Enter} in the editor.
+
+  \wcTpMathViewer[mode=default]{
+    \wcScript[type=tp/math]|
+\sqrt{x^2+y^2}
+  |
+  }
+}
+
+\wcSection{
+  \subsection*{mode="lite" — Compact controls}
+  Open Code to edit the source, then click Run or press \wcKbd*{Shift}+\wcKbd*{Enter} in the editor.
+
+  \wcTpMathViewer[mode=lite]{
+    \wcScript[type=tp/math]|
+\sqrt{x^2+y^2}
+  |
+  }
+}
+
+\wcSection{
+  \subsection*{mode="simple" — Editor and rendered output only}
+  Edit the code below, keep the cursor in the editor and press \wcKbd*{Shift}+\wcKbd*{Enter} (Return) to run it. This viewer has no Run button.
+
+  \wcTpMathViewer[mode=simple]{
+    \wcScript[type=tp/math]|
+\sqrt{x^2+y^2}
+  |
+  }
+}

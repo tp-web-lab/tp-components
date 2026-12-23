@@ -1,2 +1,1 @@
-import{resolveComponentSourceUrl as e}from"./source-url.js";function t(t,n,r){let i=r?e(r,t.toString()).href:t;return globalThis.fetch(i,{cache:`no-store`,...n})}export{t as fetchSourceFile};
-//# sourceMappingURL=source-file.js.map
+import{t as e}from"../chunks/source.js";export{e as fetchSourceFile};

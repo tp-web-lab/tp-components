@@ -1,0 +1,2 @@
+function e(e){return e.replaceAll(`&`,`&amp;`).replaceAll(`<`,`&lt;`).replaceAll(`>`,`&gt;`)}function t(t){return e(t).replaceAll(`"`,`&quot;`)}function n(e){return t(e).replaceAll(`'`,`&#39;`)}export{t as n,e as r,n as t};
+//# sourceMappingURL=html.js.map

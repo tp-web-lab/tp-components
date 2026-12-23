@@ -386,7 +386,7 @@ All tp-components and external tools used by this component are loaded automatic
 | [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
 | [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
 | [`<tp-copy-code>`](#/components/copy-code/index.md) | Copy-to-clipboard button component. |
-| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents with interactive components, MathJax formulas and TikZ figures. |
+| [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures. |
 | [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
 | [`<tp-math>`](#/components/math/index.md) | Displays mathematical expressions as inline formulas or separate equations. |
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
