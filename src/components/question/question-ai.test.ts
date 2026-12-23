@@ -188,7 +188,7 @@ it.each([false, true])(
 		host.querySelector<HTMLElement>("[data-tp-question-ai] tp-button")?.click();
 		await vi.waitFor(() =>
 			expect(host.textContent).toContain(
-				"The AI relay is not enabled or is unavailable",
+				"The AI relay is not enabled or is unavailable on this site. The relay requires an API key configured on the server.",
 			),
 		);
 		expect(writeText).toHaveBeenCalledOnce();

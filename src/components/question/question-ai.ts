@@ -350,7 +350,7 @@ export class QuestionAi {
 					warn(
 						aiPanel,
 						state === "unavailable"
-							? "The AI relay is not enabled or is unavailable on this site. You can paste the prompt into your AI assistant."
+							? "The AI relay is not enabled or is unavailable on this site. The relay requires an API key configured on the server. You can still paste the prompt into your AI assistant."
 							: "No API key is configured. You can paste the prompt into your AI assistant.",
 					);
 					return;
