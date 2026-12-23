@@ -22,7 +22,7 @@ runs:
     - uses: actions/checkout@v6
       with:
         repository: tp-web-lab/tp-utilities
-        ref: a747ce69c704f626459ff407d689b77749744dfa
+        ref: a18e27b8bb85d83919e8a607d8beccfa5eb283ff
         path: tp-utilities
         ssh-key: ${{ inputs.utilities-key }}
         persist-credentials: false
@@ -50,7 +50,7 @@ runs:
     - uses: actions/checkout@v6
       with:
         repository: tp-web-lab/tp-latex
-        ref: c10b8f3b8bf2c48c38f9ad6317fbc3b857d9bf05
+        ref: 4eac90bfff7fdb698a8e436af985663fe803f068
         path: tp-latex
         ssh-key: ${{ inputs.latex-key }}
         persist-credentials: false
