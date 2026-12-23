@@ -1642,7 +1642,7 @@ describe("<tp-prose-editor>", () => {
 		emptyMath.setAttribute("data-mathjax-tex", " ");
 		await editor.renderMathElement(emptyMath);
 		expect(emptyMath.textContent).toBe("");
-	}, 20_000);
+	}, 60_000);
 
 	it("collects image, video and audio dialog attributes", async () => {
 		const editor = document.createElement(

@@ -3,12 +3,12 @@ import { mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Readable } from "node:stream";
-import { test } from "node:test";
+import { test } from "vitest";
 import { kokoroWriter } from "./kokoro-notes.mjs";
 
 test("local writer only replaces tagged Kokoro WAVs in public/notes", async (t) => {
 	const root = await mkdtemp(join(tmpdir(), "tp-voice-"));
-	t.after(() => rm(root, { recursive: true, force: true }));
+	t.onTestFinished(() => rm(root, { recursive: true, force: true }));
 	const write = kokoroWriter(root);
 	const host = "127.0.0.1:4173";
 	async function post(name, bytes, origin = `http://${host}`) {

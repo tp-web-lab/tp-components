@@ -67,17 +67,17 @@ The score provides **Save image** (SVG, PNG or WebP), **Save audio** (WAV) and *
 ### Initial configuration
 
 - To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
-- To load a source file, set **`src`** to its URL.
-- To supply ABC notation directly, set **`value`** to the score text. Use `&#10;` for line breaks in an HTML attribute.
-- To open a specific tune in a book, set **`tune-id`** to its `X:` reference. An omitted or unknown reference selects the first tune.
-- To display the audio player below the score, add **`play`**. Playback starts when you press Play and requires Web Audio.
-- To use compact viewer controls and a compact player, add **`lite`**.
-- To choose the viewer layout, set **`mode`** to default, lite or simple.
-- To follow the notes and lyrics during playback, add **`cursor`** for a vertical marker and brand highlighting.
-- To hide the most recently completed measure during playback, add **`hide-measure`**. The full score reappears when playback stops or finishes.
-- To change the playback instrument, set **`instrument`** to a General MIDI program from `0` to `127`, such as `40` for violin. The default is `0` (acoustic grand piano), which also applies to invalid values. An explicit MIDI program in the score takes precedence. The local selector offers four synthesized instruments (piano, flute, violin and clarinet). Online it lists the 128 General MIDI programs. Playback automatically uses the local instruments when offline or when the sound library cannot be reached.
-- To shift the notation and sound together, set **`transpose`** to a whole number of semitones from `-48` to `48`. The default is `0`. The ABC source and lyrics stay unchanged.
-- To display fingerings below the staff, set **`tablature`** to `guitar`, `mandolin`, `violin`, `fiddle` or `string-quartet`. The bare attribute selects guitar. Omit it or use `none` to hide the tablature.
+- To load a source file, set `src` to its URL.
+- To supply ABC notation directly, set `value` to the score text. Use `&#10;` for line breaks in an HTML attribute.
+- To open a specific tune in a book, set `tune-id` to its `X:` reference. An omitted or unknown reference selects the first tune.
+- To display the audio player below the score, add `play`. Playback starts when you press Play and requires Web Audio.
+- To use compact viewer controls and a compact player, add `lite`.
+- To choose the viewer layout, set `mode` to default, lite or simple.
+- To follow the notes and lyrics during playback, add `cursor` for a vertical marker and brand highlighting.
+- To hide the most recently completed measure during playback, add `hide-measure`. The full score reappears when playback stops or finishes.
+- To change the playback instrument, set `instrument` to a General MIDI program from `0` to `127`, such as `40` for violin. The default is `0` (acoustic grand piano), which also applies to invalid values. An explicit MIDI program in the score takes precedence. The local selector offers four synthesized instruments (piano, flute, violin and clarinet). Online it lists the 128 General MIDI programs. Playback automatically uses the local instruments when offline or when the sound library cannot be reached.
+- To shift the notation and sound together, set `transpose` to a whole number of semitones from `-48` to `48`. The default is `0`. The ABC source and lyrics stay unchanged.
+- To display fingerings below the staff, set `tablature` to `guitar`, `mandolin`, `violin`, `fiddle` or `string-quartet`. The bare attribute selects guitar. Omit it or use `none` to hide the tablature.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.

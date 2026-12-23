@@ -62,10 +62,12 @@ Javascript API
   ```
 :::::
 
+The reading script follows this priority order: **src → value → internal script → direct or predefined content**.
+
 ### Initial configuration
 
 - To load a reading script, set `src` to the URL of a plain text file.
-- To display a reading script, set `value` to the text or an empty string to open a blank **Text to read** field. The source order is `src`, `value`, internal script, then direct text.
+- To display a reading script, set `value` to the text or an empty string to open a blank **Text to read** field.
 - To caption the group of controls, set `legend` to the legend text.
 - To send Safari speech recognition results to another element, set `transcript` to its CSS selector.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.

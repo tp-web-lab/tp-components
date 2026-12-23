@@ -20,6 +20,36 @@ The custom `<tp-slide-control>` element selects a presentation mode and toggles 
 
 ### Initial content
 
+::::: tp-tabs
+no content
+: ```html
+  <tp-slide-control></tp-slide-control>
+  ```
+
+value attribute
+: ```html
+  <tp-slide-control value="timing"></tp-slide-control>
+  ```
+
+internal HTML
+: The control generates its own menu. Child elements do not define its commands.
+
+internal script
+: The control does not read a script. Set the mode with `value`.
+
+external file
+: The control has no `src` attribute. Load the presentation on the slide component.
+
+Javascript API
+: ```js
+  import "/components/slide-control/slide-control.js";
+
+  const control = document.createElement("tp-slide-control");
+  control.value = "timing";
+  document.body.append(control);
+  ```
+:::::
+
 Open **Slide controls** and choose a mode. Reopen the menu to see the check mark. This standalone selector has no presentation to play. Try **Speaker notes** in [Examples](#examples) for a working slide deck.
 
 ### Initial configuration
@@ -33,7 +63,11 @@ Open **Slide controls** and choose a mode. Reopen the menu to see the check mark
 
 ### Keyboard shortcuts
 
-Use <kbd>Enter</kbd> or <kbd>Space</kbd> to open the menu and select a command. Move with <kbd>↑</kbd> and <kbd>↓</kbd>. Press <kbd>Escape</kbd> to close the menu.
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To open the menu or select a command, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+- To move between commands, press <kbd>ArrowDown</kbd>/<kbd>ArrowUp</kbd>.
+- To close the menu, press <kbd>Escape</kbd>.
 
 ### Authoring
 

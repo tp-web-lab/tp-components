@@ -172,7 +172,11 @@ export class TpBlank extends TpRenderable {
 		return [
 			...new Set(
 				Object.values(fieldClasses).flatMap(
-					(field) => field.observedAttributes,
+					// The answer is property-only and the editor always provides clearing.
+					(field) =>
+						field.observedAttributes.filter(
+							(name) => name !== "value" && name !== "clearable",
+						),
 				),
 			),
 			...TpRenderable.observedAttributes,

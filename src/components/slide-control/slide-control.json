@@ -115,7 +115,7 @@
     }
   ],
   "credits": [],
-  "initialContent": "Open **Slide controls** and choose a mode. Reopen the menu to see the check mark. This standalone selector has no presentation to play. Try **Speaker notes** in [Examples](#examples) for a working slide deck.",
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-slide-control></tp-slide-control>\n  ```\n\nvalue attribute\n: ```html\n  <tp-slide-control value=\"timing\"></tp-slide-control>\n  ```\n\ninternal HTML\n: The control generates its own menu. Child elements do not define its commands.\n\ninternal script\n: The control does not read a script. Set the mode with `value`.\n\nexternal file\n: The control has no `src` attribute. Load the presentation on the slide component.\n\nJavascript API\n: ```js\n  import \"/components/slide-control/slide-control.js\";\n\n  const control = document.createElement(\"tp-slide-control\");\n  control.value = \"timing\";\n  document.body.append(control);\n  ```\n:::::\n\nOpen **Slide controls** and choose a mode. Reopen the menu to see the check mark. This standalone selector has no presentation to play. Try **Speaker notes** in [Examples](#examples) for a working slide deck.",
   "userHelp": {
     "displayName": "Slide control",
     "introduction": "The custom `<tp-slide-control>` element selects a presentation mode and toggles the current slide note.",
