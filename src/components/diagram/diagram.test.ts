@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+	afterAll,
+	afterEach,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	vi,
+} from "vitest";
 
 const initialize = vi.fn();
 const mermaidLoaded = vi.fn();
@@ -33,6 +41,11 @@ describe("<tp-diagram>", () => {
 	});
 
 	afterEach(() => vi.unstubAllGlobals());
+
+	afterAll(async () => {
+		document.body.replaceChildren();
+		await vi.dynamicImportSettled();
+	});
 
 	it("uses Pele without importing Mermaid for absent, empty or unknown engine", async () => {
 		for (const value of [null, "", "unknown", "pele"]) {
