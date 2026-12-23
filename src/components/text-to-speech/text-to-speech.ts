@@ -50,6 +50,8 @@ import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 import type { TpTypewriting } from "../typewriting/typewriting.js";
 import "../typewriting/typewriting.js";
+import { kokoroVoices, synthesizeKokoro } from "./kokoro.js";
+import { narrationWave, noteFilename } from "./kokoro-files.js";
 import {
 	pauseMilliseconds,
 	speechSequence,
@@ -77,6 +79,8 @@ type SpeechGlobals = {
  * @attr {string} for = "" - ID of an element supplying readable text; overrides local sources and synchronizes word boundaries when the target is tp-typewriting.
  * @attr {boolean} show-text = false - Displays the source text alongside the playback controls.
  * @attr {boolean} lite = false - Replaces playback controls with a single speak/stop icon button.
+ * @attr {"browser" | "kokoro"} engine = "browser" - Speech engine. Kokoro generates English or French audio locally on demand.
+ * @attr {string} audio = "" - Recording URL. Falls back to speech synthesis on failure.
  * @attr {string} voice = "" - Preferred installed voice name or language tag.
  * @attr {number} rate = 1 - Speech rate from 0.1 to 10.
  * @attr {number} pause-between-lines = 0 - Silence in milliseconds between nonempty lines; an explicit [pause=...] overrides it at a line boundary.
@@ -141,6 +145,8 @@ export class TpTextToSpeech extends TpRenderable {
 			"value",
 			"show-text",
 			"lite",
+			"engine",
+			"audio",
 			"voice",
 			"rate",
 			"pitch",
@@ -165,6 +171,7 @@ export class TpTextToSpeech extends TpRenderable {
 	private text = "";
 	/** Strong reference retained while the browser is speaking. */
 	private utterance: SpeechSynthesisUtterance | null = null;
+	private recording: HTMLAudioElement | null = null;
 	private playbackId = 0;
 	private playbackActive = false;
 	private advancePlayback: (() => void) | null = null;
@@ -324,6 +331,73 @@ export class TpTextToSpeech extends TpRenderable {
 	public set lite(value: boolean) {
 		this.setBooleanAttribute("lite", value);
 	}
+	/** Selects the native browser engine or the experimental local Kokoro model. */
+	public get engine(): "browser" | "kokoro" {
+		return this.getAttribute("engine") === "kokoro" ? "kokoro" : "browser";
+	}
+	public set engine(value: "browser" | "kokoro") {
+		this.setAttribute("engine", value);
+	}
+	private generation: AbortController | null = null;
+	private prepared: {
+		key: string;
+		controller: AbortController;
+		wav: Promise<Blob>;
+	} | null = null;
+
+	private get managedNote(): boolean {
+		return (
+			this.localName === "tp-slide-note" &&
+			this.engine === "kokoro" &&
+			(!this.audio || Boolean(noteFilename(this.audio)))
+		);
+	}
+	private generateWave(text: string, language: string, signal: AbortSignal) {
+		return this.managedNote
+			? narrationWave(this.audio, text, language, this.voice, this.rate, signal)
+			: synthesizeKokoro(text, language, this.voice, this.rate, signal);
+	}
+	/** @internal Warm the next detached Beamer reader without playing it. */
+	public prepareNarration(inheritedLanguage: string): void {
+		const text = spokenSpeechText(this.value).trim();
+		if (!this.managedNote || !text) return;
+		const language = this.lang || inheritedLanguage || this.speechLanguage();
+		const key = JSON.stringify([
+			text,
+			language,
+			this.voice,
+			this.rate,
+			this.audio,
+		]);
+		if (this.prepared?.key === key) return;
+		this.cancelPreparation();
+		const controller = new AbortController();
+		const wav = this.generateWave(text, language, controller.signal);
+		this.prepared = { key, controller, wav };
+		// A speculative failure must not stop the current slide. Retry on demand.
+		void wav.catch(() => {
+			if (this.prepared?.controller === controller) this.prepared = null;
+		});
+	}
+
+	/** @internal Discard the unused result when navigation changes. */
+	public cancelPreparation(): void {
+		this.prepared?.controller.abort();
+		this.prepared = null;
+	}
+	private preview: { key: string; url: string } | null = null;
+	private clearPreview(): void {
+		if (this.preview) URL.revokeObjectURL(this.preview.url);
+		this.preview = null;
+		this.querySelector("[data-kokoro-download]")?.remove();
+	}
+	/** Recording played in preference to synthesized speech. */
+	public get audio(): string {
+		return this.getAttribute("audio")?.trim() ?? "";
+	}
+	public set audio(value: string) {
+		this.setStringAttribute("audio", value);
+	}
 	/** Preferred installed voice name or language tag. */
 	public get voice(): string {
 		return this.getAttribute("voice") ?? "";
@@ -399,8 +473,16 @@ export class TpTextToSpeech extends TpRenderable {
 			name.startsWith("pause-after-")
 		)
 			this.stop();
-		if (name === "lite") {
+		if (
+			name === "engine" ||
+			(this.engine === "kokoro" &&
+				["lang", "voice", "rate", "audio"].includes(name))
+		) {
 			this.stop();
+			this.clearPreview();
+		}
+		if (name === "engine" || name === "lite" || name === "audio") {
+			if (name !== "engine") this.stop();
 			this.render();
 		}
 		if (name === "lang" || name === "voice") this.refreshVoiceMenu();
@@ -408,6 +490,8 @@ export class TpTextToSpeech extends TpRenderable {
 
 	/** Releases source observation and speech synthesis when disconnected. */
 	public disconnectedCallback(): void {
+		this.cancelPreparation();
+		this.clearPreview();
 		this.source.disconnect();
 		this.observedSynthesis?.removeEventListener(
 			"voiceschanged",
@@ -422,7 +506,7 @@ export class TpTextToSpeech extends TpRenderable {
 		this.updateToken += 1;
 	}
 
-	/** Uses the browser's voice for the language unless a voice is explicitly requested. */
+	/** Plays the recording when provided, otherwise reads the text using speech synthesis. */
 	public async speak(): Promise<void> {
 		try {
 			const target = this.resolveTarget();
@@ -432,12 +516,145 @@ export class TpTextToSpeech extends TpRenderable {
 			this.reportError(error instanceof Error ? error.message : String(error));
 			return;
 		}
+		this.stop();
+		if (this.audio && (!this.managedNote || !this.text))
+			return this.playMedia(this.audio);
+		return this.synthesize();
+	}
+
+	private async synthesize(started = false): Promise<void> {
+		if (this.engine !== "kokoro") return this.speakText(started);
+		const text = spokenSpeechText(this.text).trim();
+		if (!text) return;
+		const language = this.speechLanguage();
+		const key = JSON.stringify([
+			text,
+			language,
+			this.voice,
+			this.rate,
+			this.audio,
+		]);
+		if (this.preview?.key === key) return this.playMedia(this.preview.url);
+		this.clearPreview();
+		if (this.prepared?.key !== key) this.cancelPreparation();
+		const prepared = this.prepared;
+		this.prepared = null;
+		const controller = prepared?.controller ?? new AbortController();
+		this.generation = controller;
+		this.playbackActive = true;
+		this.setState(
+			"speaking",
+			"Preparing Kokoro… First use downloads about 110 MB.",
+		);
+		try {
+			const wav = await (prepared?.wav ??
+				this.generateWave(text, language, controller.signal));
+			if (controller.signal.aborted) return;
+			const url = URL.createObjectURL(wav);
+			this.preview = { key, url };
+			const link = this.ownerDocument.createElement("a");
+			link.dataset.kokoroDownload = "";
+			link.href = url;
+			link.download = noteFilename(this.audio) ?? `kokoro-${language}.wav`;
+			link.textContent = "Download WAV";
+			this.querySelector(".tp-text-to-speech-controls")?.append(link);
+			if (this.dataset.state === "paused")
+				this.advancePlayback = () => this.playMedia(url);
+			else this.playMedia(url);
+		} catch (error) {
+			if (controller.signal.aborted) return;
+			this.playbackActive = false;
+			this.reportError(
+				`Kokoro: ${error instanceof Error ? error.message : String(error)}`,
+			);
+		} finally {
+			if (this.generation === controller) this.generation = null;
+		}
+	}
+
+	private playMedia(url: string): void {
+		this.advancePlayback = null;
+		const media = this.ownerDocument.createElement("audio");
+		this.recording = media;
+		this.playbackActive = true;
+		this.setState("speaking");
+		media.volume = this.volume;
+		media.onplaying = () => {
+			if (this.recording !== media) return;
+			media.onplaying = null;
+			this.emit("tp-text-to-speech-start", {
+				text: spokenSpeechText(this.text),
+			});
+		};
+		media.onended = () => {
+			if (this.recording !== media) return;
+			this.releaseRecording();
+			this.finishPlayback();
+		};
+		media.onerror = () => this.fallback(media);
+		media.src = url;
+		this.playRecording(media);
+	}
+
+	private playRecording(media: HTMLAudioElement): void {
+		void media.play().catch((error: unknown) => {
+			// Pausing a pending play request rejects its promise.
+			if (error instanceof DOMException && error.name === "AbortError") return;
+			this.fallback(media);
+		});
+	}
+
+	private releaseRecording(): void {
+		const media = this.recording;
+		if (!media) return;
+		this.recording = null;
+		media.onerror = media.onplaying = media.onended = null;
+		media.pause();
+		media.removeAttribute("src");
+		media.load();
+	}
+
+	private fallback(media: HTMLAudioElement): void {
+		if (media !== this.recording) return;
+		if (this.preview && media.src === this.preview.url) {
+			this.releaseRecording();
+			this.playbackActive = false;
+			this.reportError(
+				"Kokoro playback blocked. Press Speak again or download the WAV.",
+			);
+			return;
+		}
+		const started = media.onplaying === null;
+		this.releaseRecording();
+		const retry = () => {
+			this.advancePlayback = null;
+			void this.synthesize(started);
+		};
+		if (this.dataset.state === "paused") this.advancePlayback = retry;
+		else retry();
+	}
+
+	private finishPlayback(): void {
+		this.playbackActive = false;
+		this.advancePlayback = null;
+		this.linkedTypewriting?.endSpeech(this);
+		this.setState("idle");
+		this.emit("tp-text-to-speech-end", { text: spokenSpeechText(this.text) });
+	}
+
+	private async speakText(started = false): Promise<void> {
 		const globals = this.getSpeechGlobals();
 		const synthesis = globals.speechSynthesis;
 		const Utterance = globals.SpeechSynthesisUtterance;
-		if (synthesis === undefined || Utterance === undefined || this.text === "")
+		if (!synthesis || !Utterance || !this.text) {
+			if (this.playbackActive) {
+				this.playbackActive = false;
+				this.reportError(
+					"Recording unavailable and no speech fallback is available.",
+				);
+			}
 			return;
-		this.stop();
+		}
 		const steps = speechSequence(this.text, this.pauseBetweenLines, {
 			blankLine: this.pausePerBlankLine,
 			comma: this.pauseAfterComma,
@@ -445,7 +662,10 @@ export class TpTextToSpeech extends TpRenderable {
 			colon: this.pauseAfterColon,
 			sentence: this.pauseAfterSentence,
 		});
-		if (!steps.some((step) => "text" in step || "trigger" in step)) return;
+		if (!steps.some((step) => "text" in step || "trigger" in step)) {
+			if (this.playbackActive) this.finishPlayback();
+			return;
+		}
 		const id = this.playbackId;
 		this.playbackActive = true;
 		this.setState("speaking");
@@ -462,16 +682,6 @@ export class TpTextToSpeech extends TpRenderable {
 		if (id !== this.playbackId) return;
 		this.linkedTypewriting?.beginSpeech(this);
 		let index = 0;
-		let started = false;
-		const finish = () => {
-			this.playbackActive = false;
-			this.advancePlayback = null;
-			this.linkedTypewriting?.endSpeech(this);
-			this.setState("idle");
-			this.emit("tp-text-to-speech-end", {
-				text: spokenSpeechText(this.text),
-			});
-		};
 		this.advancePlayback = () => {
 			if (id !== this.playbackId || this.dataset.state === "paused") return;
 			while (index < steps.length) {
@@ -540,7 +750,7 @@ export class TpTextToSpeech extends TpRenderable {
 				synthesis.speak(utterance);
 				return;
 			}
-			finish();
+			this.finishPlayback();
 		};
 		this.advancePlayback();
 	}
@@ -558,7 +768,8 @@ export class TpTextToSpeech extends TpRenderable {
 	/** Pauses speech or a scheduled silence. */
 	public pause(): void {
 		if (!this.playbackActive || this.dataset.state === "paused") return;
-		if (this.pauseTimer !== null) {
+		if (this.recording) this.recording.pause();
+		else if (this.pauseTimer !== null) {
 			clearTimeout(this.pauseTimer);
 			this.pauseTimer = null;
 			this.pauseRemaining = Math.max(
@@ -577,7 +788,8 @@ export class TpTextToSpeech extends TpRenderable {
 		this.emit("tp-text-to-speech-resume", {});
 		if (!this.playbackActive || this.getAttribute("data-state") !== "speaking")
 			return;
-		if (this.utterance) this.getSpeechGlobals().speechSynthesis?.resume();
+		if (this.recording) this.playRecording(this.recording);
+		else if (this.utterance) this.getSpeechGlobals().speechSynthesis?.resume();
 		else if (this.pauseRemaining > 0) this.schedulePause();
 		else this.advancePlayback?.();
 	}
@@ -585,6 +797,9 @@ export class TpTextToSpeech extends TpRenderable {
 	/** Cancels speech, queued segments and scheduled silence. */
 	public stop(): void {
 		const wasActive = this.playbackActive;
+		this.releaseRecording();
+		this.generation?.abort();
+		this.generation = null;
 		this.playbackId++;
 		this.playbackActive = false;
 		this.advancePlayback = null;
@@ -607,6 +822,7 @@ export class TpTextToSpeech extends TpRenderable {
 
 	/** Refreshes component state after resolving its current text. */
 	private async updateText(): Promise<void> {
+		this.clearPreview();
 		this.removeAttribute("data-tp-speech-ready");
 		if (this.playbackActive) this.stop();
 		const token = ++this.updateToken;
@@ -633,8 +849,10 @@ export class TpTextToSpeech extends TpRenderable {
 		this.source.capture();
 		const globals = this.getSpeechGlobals();
 		const supported =
-			globals.speechSynthesis !== undefined &&
-			globals.SpeechSynthesisUtterance !== undefined;
+			this.engine === "kokoro" ||
+			Boolean(this.audio) ||
+			(globals.speechSynthesis !== undefined &&
+				globals.SpeechSynthesisUtterance !== undefined);
 		this.innerHTML = `<fieldset data-tp-speech-ui class="tp-speech-fieldset"><legend></legend>
       <p data-tp-speech-ui class="tp-text-to-speech-text" data-role="text"${this.showText ? "" : " hidden"}></p>
       ${
@@ -661,9 +879,12 @@ export class TpTextToSpeech extends TpRenderable {
 		const liteButton = this.querySelector<HTMLElement>(
 			'[data-action="toggle-speech"]',
 		);
-		liteButton?.toggleAttribute("disabled", !supported || this.text === "");
+		liteButton?.toggleAttribute(
+			"disabled",
+			!supported || (!this.audio && this.text === ""),
+		);
 		liteButton?.addEventListener("click", () => {
-			if (!supported || this.text === "") return;
+			if (!supported || (!this.audio && this.text === "")) return;
 			if (this.playbackActive) this.stop();
 			else void this.speak();
 		});
@@ -682,7 +903,10 @@ export class TpTextToSpeech extends TpRenderable {
 		});
 		this.refreshVoiceMenu();
 		for (const button of this.querySelectorAll<HTMLElement>("tp-button"))
-			button.toggleAttribute("disabled", !supported || this.text === "");
+			button.toggleAttribute(
+				"disabled",
+				!supported || (!this.audio && this.text === ""),
+			);
 		for (const action of ["speak", "pause", "resume", "stop"] as const) {
 			this.querySelector(`[data-action="${action}"]`)?.addEventListener(
 				"click",
@@ -703,26 +927,42 @@ export class TpTextToSpeech extends TpRenderable {
 		);
 	}
 
+	private speechLanguage(): string {
+		return (
+			this.closest("[lang]")?.getAttribute("lang")?.trim() ||
+			this.ownerDocument.defaultView?.navigator.language ||
+			"en"
+		);
+	}
+
 	/** Lists voices in the lang family without changing the author's language. */
 	private refreshVoiceMenu(): void {
 		const menu = this.querySelector(
 			`.tp-speech-fieldset > tp-dropdown[id="${this.settingsId}-menu"] > ul`,
 		);
 		if (!menu) return;
-		const language =
-			this.closest("[lang]")?.getAttribute("lang")?.trim() ||
-			this.ownerDocument.defaultView?.navigator.language ||
-			"en";
+		const language = this.speechLanguage();
 		const family = language.split("-")[0]?.toLowerCase();
-		const voices = (this.getSpeechGlobals().speechSynthesis?.getVoices() ?? [])
-			.filter((voice) => voice.lang.split("-")[0]?.toLowerCase() === family)
-			.sort(
-				(left, right) =>
-					left.name.localeCompare(right.name) ||
-					left.lang.localeCompare(right.lang),
-			);
+		const voices =
+			this.engine === "kokoro"
+				? kokoroVoices(language)
+				: (this.getSpeechGlobals().speechSynthesis?.getVoices() ?? [])
+						.filter(
+							(voice) => voice.lang.split("-")[0]?.toLowerCase() === family,
+						)
+						.sort(
+							(left, right) =>
+								left.name.localeCompare(right.name) ||
+								left.lang.localeCompare(right.lang),
+						);
 		const options = [
-			{ name: "", label: "Automatic (browser default)" },
+			{
+				name: "",
+				label:
+					this.engine === "kokoro"
+						? "Automatic (Kokoro)"
+						: "Automatic (browser default)",
+			},
 			...voices.map((voice) => ({
 				name: voice.name,
 				label: `${voice.name} (${voice.lang})`,
@@ -758,7 +998,9 @@ export class TpTextToSpeech extends TpRenderable {
 		const liteButton = this.querySelector('[data-action="toggle-speech"]');
 		liteButton?.toggleAttribute(
 			"disabled",
-			!this.getSpeechGlobals().speechSynthesis || !this.text,
+			this.engine !== "kokoro" &&
+				!this.audio &&
+				(!this.getSpeechGlobals().speechSynthesis || !this.text),
 		);
 		liteButton?.setAttribute(
 			"name",

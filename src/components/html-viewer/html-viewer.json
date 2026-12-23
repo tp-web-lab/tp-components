@@ -56,6 +56,15 @@
       "default": "false"
     },
     {
+      "name": "show-code",
+      "description": "Initially displays the source code alongside the rendered output.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "URL of the HTML file to load into the viewer.",
       "reflected": false,

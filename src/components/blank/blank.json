@@ -20,6 +20,15 @@
       "default": "\"\""
     },
     {
+      "name": "autocomplete",
+      "description": "Suggests an autofill token to the browser.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
       "name": "closed",
       "description": "Uses an answer-bank destination unless the question overrides the mode.",
       "reflected": true,
@@ -29,9 +38,126 @@
       "default": "false"
     },
     {
+      "name": "copy-code",
+      "description": "Offers copying in compatible fields.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "disabled",
       "description": "Disables interaction.",
       "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "dots",
+      "description": "Marks steps on the numeric slider.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "icon",
+      "description": "Prefix icon for text fields.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "icon-library",
+      "description": "Registered library for the prefix icon.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "label",
+      "description": "Visible label of the open field.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "label-position",
+      "description": "Position of the label relative to the field.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "list",
+      "description": "Identifier of a datalist for number suggestions or ticks.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "lite",
+      "description": "Uses compact field controls.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mathlive",
+      "description": "Offers a visual LaTeX editor in math fields.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "max",
+      "description": "Upper bound for numbers, dates or times.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "min",
+      "description": "Lower bound for numbers, dates or times.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "mode",
+      "description": "Math notation, either latexmath or asciimath.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "multiline",
+      "description": "Allows multiple lines of text or math.",
+      "reflected": false,
       "static": false,
       "inherited": false,
       "type": "boolean",
@@ -54,6 +180,69 @@
       "inherited": false,
       "type": "string",
       "default": "\"…\""
+    },
+    {
+      "name": "preview",
+      "description": "Opens the formula preview in math fields.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "range",
+      "description": "Displays a slider for numeric answers.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "readonly",
+      "description": "Prevents edits to the open answer.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "regexp",
+      "description": "Regular expression for grading a text answer.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "required",
+      "description": "Requires an answer in fields supporting validation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "rows",
+      "description": "Minimum number of lines for multiline fields.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "step",
+      "description": "Increment for numbers, dates or times.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
     },
     {
       "name": "type",

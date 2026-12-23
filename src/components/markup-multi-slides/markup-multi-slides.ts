@@ -17,12 +17,12 @@
  * @summary Multi-page documentation with support for multiple markup languages.
  */
 /**
- * @tp-dependency tp-menu
- * @summary Accessible menu component.
- */
-/**
  * @tp-dependency tp-numberfield
  * @summary Numeric field with an optional native range slider.
+ */
+/**
+ * @tp-dependency tp-slide-control
+ * @summary Presentation mode selector and speaker note controls.
  */
 /**
  * @tp-dependency tp-slide-note
@@ -48,7 +48,7 @@ import "../icon-button/icon-button.js";
 import type { TpComponentStyle } from "../base/base.js";
 import { TpMarkupMultiPages } from "../markup-multi-pages/markup-multi-pages.js";
 import "../numberfield/numberfield.js";
-import "../menu/menu.js";
+import "../slide-control/slide-control.js";
 import "../slide-note/slide-note.js";
 import { TpTextToSpeech } from "../text-to-speech/text-to-speech.js";
 import style from "./markup-multi-slides.css?inline";
@@ -243,7 +243,7 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		if (
 			target instanceof Element &&
 			target.closest(
-				"input, textarea, select, button, a, tp-control, tp-menu, [contenteditable], tp-code-editor, [data-slide-notes-panel], [data-slide-notes]",
+				"input, textarea, select, button, a, tp-control, tp-slide-control, tp-menu, [contenteditable], tp-code-editor, [data-slide-notes-panel], [data-slide-notes]",
 			) !== null
 		)
 			return;
@@ -359,7 +359,6 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 	}
 
 	private syncNavigation(): void {
-		this.syncModeMenu();
 		for (const navigation of this.querySelectorAll(
 			".tp-markup-multi-pages-page-nav",
 		))
@@ -380,9 +379,16 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		const current = links[index];
 		if (!current) {
 			existing?.remove();
+			const layout = this.querySelector(".tp-markup-multi-pages-root");
+			if (layout && !layout.querySelector(":scope > tp-slide-control"))
+				layout.append(this.createSlideControl());
+			this.syncAutoControls();
 			return;
 		}
 
+		this.querySelector(
+			".tp-markup-multi-pages-root > tp-slide-control",
+		)?.remove();
 		this.syncProgress(current.href, index, links.length);
 		this.syncAutomatic();
 
@@ -435,6 +441,7 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 			this.createCounter(),
 			this.createArrow("next", "arrow-right", "Next step or slide"),
 			controller,
+			this.createSlideControl(),
 		);
 
 		navigation.append(range, controls);
@@ -507,7 +514,7 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 			".tp-markup-multi-pages-content > :first-child",
 		);
 		const reader = page?.querySelector(
-			"tp-slide-note, tp-text-to-speech[data-slide-notes]",
+			"tp-slide-note:not(tp-slide-control *), tp-text-to-speech[data-slide-notes]",
 		);
 		const markup =
 			page?.matches(
@@ -529,108 +536,30 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		this.syncAutoControls();
 	}
 
-	private syncModeMenu(): void {
-		const layout = this.querySelector(".tp-markup-multi-pages-root");
-		if (!layout) return;
-		let menu = layout.querySelector<HTMLElement>(
-			":scope > [data-slide-mode-menu]",
-		);
-		if (!menu) {
-			menu = this.ownerDocument.createElement("tp-menu");
-			menu.setAttribute("data-slide-mode-menu", "");
-			menu.className = "tp-markup-multi-slides-mode-menu";
-			menu.setAttribute("orientation", "horizontal");
-			menu.setAttribute("aria-label", "Presentation mode");
-			menu.innerHTML =
-				'<ul><li data-mode="manual">Manual</li><li data-mode="timing">Timing</li><li data-mode="notes">Narration</li><li data-action="toggle-note">Note</li></ul>';
-			menu.addEventListener("tp-menu-item-select", (event) => {
-				const item = (event as CustomEvent<{ item: HTMLElement }>).detail.item;
-				if (item.dataset.action === "toggle-note") {
-					this.toggleNote();
-				} else if (item.dataset.mode === "manual") this.auto = "";
-				else if (
-					item.dataset.mode === "notes" ||
-					item.dataset.mode === "timing"
-				)
-					this.auto = item.dataset.mode;
-				const mode = item.dataset.mode;
-				if (mode === "manual" || mode === "timing" || mode === "notes") {
-					const url = new URL(this.ownerDocument.URL);
-					url.searchParams.set("mode", mode);
-					if (["http:", "https:", "file:"].includes(url.protocol))
-						this.ownerDocument.defaultView?.history.replaceState(
-							this.ownerDocument.defaultView.history.state,
-							"",
-							url,
-						);
-				}
-				this.syncModeMenu();
-			});
-			layout.append(menu);
-		}
-		const selected = this.auto || "manual";
-		for (const item of menu.querySelectorAll<HTMLElement>("[data-mode]")) {
-			if (item.dataset.mode === selected) {
-				if (item.getAttribute("aria-current") !== "true")
-					item.setAttribute("aria-current", "true");
-			} else if (item.hasAttribute("aria-current"))
-				item.removeAttribute("aria-current");
-		}
-		const note = this.querySelector<HTMLElement>(
-			".tp-markup-multi-pages-content tp-slide-note",
-		);
-		const item = menu.querySelector('[data-action="toggle-note"]');
-		item?.setAttribute(
-			"aria-expanded",
-			String(note?.hasAttribute("open") ?? false),
-		);
-		item?.setAttribute("aria-disabled", String(!note));
-		if (note) {
-			if (!note.id) note.id = `${this.ticksId}-note`;
-			item?.setAttribute("aria-controls", note.id);
-		} else item?.removeAttribute("aria-controls");
+	private createSlideControl() {
+		const control = this.ownerDocument.createElement("tp-slide-control");
+		control.dataset.slideModeMenu = "";
+		control.addEventListener("tp-slide-control-change", () => {
+			const mode = control.value;
+			this.auto = mode === "manual" ? "" : mode;
+			const url = new URL(this.ownerDocument.URL);
+			url.searchParams.set("mode", mode);
+			const view = this.ownerDocument.defaultView;
+			if (view && ["http:", "https:", "file:"].includes(url.protocol))
+				view.history.replaceState(view.history.state, "", url);
+			this.syncAutoControls();
+		});
+		return control;
 	}
-
 	private syncAutoControls(): void {
-		const controls = this.querySelector(".tp-markup-multi-slides-controls");
-		if (!controls) return;
-		let buttons = controls.querySelector(".tp-markup-multi-slides-auto");
-		if (!this.auto) {
-			buttons?.remove();
-			return;
-		}
-		if (!buttons) {
-			buttons = this.ownerDocument.createElement("span");
-			buttons.className = "tp-markup-multi-slides-auto";
-			buttons.setAttribute("data-help-group", "Automatic playback");
-			for (const action of ["play", "stop"] as const) {
-				const button = this.ownerDocument.createElement("tp-icon-button");
-				button.dataset.slideAutoAction = action;
-				button.setAttribute("name", action === "play" ? "play" : "stop");
-				button.setAttribute(
-					"label",
-					action === "play" ? "Play automatically" : "Stop automatic playback",
-				);
-				button.addEventListener("click", () => {
-					if (action === "stop") this.stopAuto();
-					else if (this.playback.state === "playing") this.pauseAuto();
-					else this.playAuto();
-				});
-				buttons.append(button);
-			}
-			controls.prepend(buttons);
-		}
-		const play = buttons.querySelector('[data-slide-auto-action="play"]');
-		const playing = this.playback.state === "playing";
-		play?.setAttribute("name", playing ? "pause" : "play");
-		play?.setAttribute(
-			"label",
-			playing ? "Pause automatic playback" : "Play automatically",
+		const control = this.querySelector<
+			HTMLElementTagNameMap["tp-slide-control"]
+		>("tp-slide-control[data-slide-mode-menu]");
+		control?.syncSlides(
+			this.auto || "manual",
+			this.playback.state,
+			this.currentNote,
 		);
-		play?.setAttribute("aria-pressed", String(playing));
-		buttons
-			.querySelector('[data-slide-auto-action="stop"]')
-			?.toggleAttribute("disabled", this.playback.state === "stopped");
 		this.dataset.slidePlayback = this.playback.state;
 	}
 
@@ -674,11 +603,19 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 		return counter;
 	}
 
+	private get currentNote() {
+		const page = this.querySelector(".tp-markup-multi-pages-content");
+		return (
+			page?.querySelector<
+				HTMLElementTagNameMap["tp-slide-note"] | HTMLDetailsElement
+			>(
+				"tp-slide-note:not(tp-slide-control *), details[data-slide-notes-panel]",
+			) ?? null
+		);
+	}
 	/** Shows or hides the note for the current slide. */
 	toggleNote(): void {
-		this.querySelector(
-			".tp-markup-multi-pages-content tp-slide-note",
-		)?.toggleAttribute("open");
+		this.currentNote?.toggleAttribute("open");
 	}
 }
 

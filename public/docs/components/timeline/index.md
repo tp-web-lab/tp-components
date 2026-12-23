@@ -185,9 +185,9 @@ Add `interactive` to browse the same events one at a time. Entries retain their 
 
 ### Initial configuration
 
-- To browse authored entries one at a time, add **`interactive`**.
-- To load a data file, set **`src`** to its URL.
-- To supply data directly, set **`value`** to a JSON or CSV string. Source priority is `src`, `value`, internal script, then description lists.
+- To browse authored entries one at a time, add `interactive`.
+- To load a data file, set `src` to its URL.
+- To supply data directly, set `value` to a JSON or CSV string. Source priority is `src`, `value`, internal script, then description lists.
 - To choose the layout direction, set `orientation` to `horizontal` or `vertical`.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.

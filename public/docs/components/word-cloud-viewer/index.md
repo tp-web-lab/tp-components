@@ -73,8 +73,8 @@ The viewer uses the first available source in this order: **`src` → `value` �
 - To change the outline, set `shape` to `heart`, `cloud`, `triangle`, `square`, `pentagon`, `hexagon`, `puzzle` or `circle`.
 - To choose a word palette, set `color` to a TP color such as `blue`.
 - To choose the background palette, set `bg-color` to a TP color. Use `bg-color=""` for transparency.
-- To resize the words, set `scale` between 0.1 and 4.
-- To vary word orientation, set `rotate` between −90 and 90 degrees.
+- To resize the words, set `scale` to a number between 0.1 and 4.
+- To vary word orientation, set `rotate` to an angle between −90 and 90 degrees.
 - To select a help manifest, set `data-tp-help-src` to its URL.
 - To resolve relative links against another document, set `data-tp-markdown-source` to its URL.
 - To specify the text direction, set `dir` to `ltr`, `rtl` or `auto`.

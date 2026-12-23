@@ -9,6 +9,7 @@ import {
 	importTpComponent,
 	isElementNode,
 } from "./utilities/component-imports.js";
+import { runtimeModuleUrl } from "./utilities/runtime-version.js";
 
 // Replaced from the production bundle graph; development keeps normal imports.
 const preloadManifest = "__TP_DOCUMENT_PRELOADS__";
@@ -26,7 +27,7 @@ function preloadDocument(tagName: string): void {
 		loaderUrl,
 	);
 	for (const file of documentPreloads[tagName] ?? []) {
-		const href = new URL(file, root).href;
+		const href = runtimeModuleUrl(file, root, loaderUrl);
 		if (preloadedUrls.has(href)) continue;
 		preloadedUrls.add(href);
 		const link = document.createElement("link");

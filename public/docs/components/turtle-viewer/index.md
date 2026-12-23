@@ -72,9 +72,9 @@ Javascript API
 - To set the drawing height in SVG units, set `height` to a positive number.
 - To color the drawing background, set `background` to a CSS color.
 - To add a caption, set `label` to the caption text.
-- To label the replay button, set `replay-label`.
-- To label the image export menu, set `save-label`.
-- To choose the image filename, set `download-name`.
+- To label the replay button, set `replay-label` to the button text.
+- To label the image export menu, set `save-label` to the menu text.
+- To choose the image filename, set `download-name` to the filename.
 - To select a help manifest, set `data-tp-help-src` to its URL.
 - To resolve relative links against another document, set `data-tp-markdown-source` to its URL.
 - To specify the text direction, set `dir` to `ltr`, `rtl` or `auto`.

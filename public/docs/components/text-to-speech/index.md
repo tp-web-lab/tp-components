@@ -75,6 +75,8 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 ### Initial configuration
 
+- To play a recording, set `audio` to its URL. If playback fails, the selected engine reads the text.
+- To choose a speech engine, set `engine` to `browser` (default) or `kokoro`.
 - To start reading after the source is loaded when browser policy permits it, add the boolean `autoplay` attribute.
 - To read text from another element, set `for` to that element’s ID.
 - To caption the group of controls, set `legend` to the legend text.
@@ -90,7 +92,7 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To display the source text alongside the playback controls, add the boolean `show-text` attribute.
 - To load a text file, set `src` to its URL.
 - To supply text inline, set `value` to its text.
-- To request a particular speech voice, set `voice` to an installed voice name or a language tag.
+- To request a particular speech voice, set `voice` to a Kokoro voice ID or, for browser speech, an installed voice name or language tag.
 - To adjust the speech volume, set `volume` to a number from 0 to 1.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
@@ -104,6 +106,25 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To activate the focused speech control, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
 
 ### Authoring
+
+#### Compare browser and Kokoro voices
+
+The default engine is `browser`. Select `engine="kokoro"` to try local neural speech. The first reading downloads about 110 MB from Hugging Face and jsDelivr, including the Kokoro model, ONNX Runtime Web, eSpeak NG and voice data. The text is processed on your device. The model is shared by readers on the same page. Generation may take several seconds. A failed generation displays an error so you can tell which engine you heard.
+
+```html
+<tp-text-to-speech engine="kokoro" lang="en-GB" voice="bf_alice"
+  value="Look at the square on the grid."></tp-text-to-speech>
+<tp-text-to-speech engine="kokoro" lang="fr-FR" voice="ff_siwis"
+  value="Regardez le carré sur la grille."></tp-text-to-speech>
+```
+
+This experiment supports up to 1,000 characters per reading. Try `af_heart` or `am_michael` for American English, `bf_alice` or `bm_george` for British English, and `ff_siwis` for French. Kokoro generates a single WAV at 24 kHz. Browser-specific inline voice changes, timed pauses, triggers and word tracking are unavailable during Kokoro playback.
+
+#### Recordings and browser speech
+
+Set `audio` to a recording URL and keep the transcript in `value`, a script or a text file loaded with `src`. For example, `<tp-text-to-speech audio="notes/look.mp3" lang="en-GB" value="Look at the square." show-text></tp-text-to-speech>` plays the recording first. If playback fails, the browser reads the transcript from the beginning when speech synthesis is available. The JavaScript property is `audio`.
+
+Pause, Resume, Stop and volume apply to recordings. Voice selection, inline pauses, triggers and word synchronization apply only to synthesized speech. Record the pauses you want in the audio file.
 
 The source can be supplied through `value`, a `tp/txt` or `tp/text-to-speech` script, direct text, or an external file.
 
@@ -317,7 +338,7 @@ In the Attributes preview, enter `attributes-spoken-text` in the `for` field to 
 
 The same examples are available in every markup language. **Basic usage** reproduces the introductory example. **Attributes** combines the author controls, including show-text, lite and the linked target. **English voices** and **French voices** let you choose a regional variant and compare its voices with the browser's automatic choice. **Synchronized speech** links playback with typewriting; **Read an element** reads an ordinary article without changing its appearance. Voice availability depends on the browser and operating system.
 
-In **English voices** and **French voices**, choose a regional language variant (locale), then a voice and press Speak. The initial `lang` attribute determines the language family: `en` or `en-*` offers available English locales, `fr` or `fr-*` offers available French locales, and so on. **English voices** starts with `lang="en-US"` and **French voices** with `lang="fr-FR"`. The initial locale remains available for Automatic selection even when no matching voice is listed. The voice list is filtered by the selected locale. English and French sample texts are supplied automatically; for other languages, enter your own text in the editable field. Changing the locale or voice stops the current reading without starting another one. Changing locale resets the voice to Automatic. The selected voice name can be reused in the `voice` attribute; choosing Automatic removes that override. The selector is an example helper, not an additional control in the component itself. Its [JavaScript source](examples/voice-comparison.js) is shared by the four markup examples.
+In **English voices** and **French voices**, edit the shared sample once. Press **Speak** under **Browser voice**, then under **Kokoro · AI voice**. Open the settings of either reader to change its voice. Both keep your text when you change the regional variant. Choose **Download WAV** after generation to reuse the clip in a slide note. The examples share a [comparison script](examples/voice-comparison.js).
 
 ::: tp-markup-converter { lite src="/docs/components/text-to-speech/examples/examples.html" }
 :::

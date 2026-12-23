@@ -124,44 +124,13 @@
 	font-variant-numeric: tabular-nums;
 }
 
-.tp-markup-multi-slides-auto {
-	display: inline-flex;
-	align-items: center;
-	border-inline-end: 1px solid var(--tp-brand-fill-soft);
-	margin-inline-end: .25rem;
-	padding-inline-end: .25rem;
-}
-
 .tp-markup-multi-slides-host [data-slide-notes] {
 	font-size: 1rem;
 }
 
-/* Shared presentation controls, inside the deck's color and fullscreen scope. */
-.tp-markup-multi-slides-mode-menu {
-  position: fixed;
-  inset-inline-end: 1rem;
-  inset-block-end: 4.3rem;
-  z-index: 5;
-  padding: .2rem .5rem;
-  max-inline-size: calc(100vw - 2rem);
-  font-size: .75rem;
-  color: var(--tp-brand-text-colorful);
-  background: var(--tp-paper-color);
-  border-radius: .3rem;
-}
-.tp-markup-multi-slides-mode-menu > ul { flex-wrap: wrap; }
-.tp-markup-multi-slides-mode-menu [data-mode] { padding: .15em .4em; border-radius: .25rem; }
-.tp-markup-multi-slides-mode-menu [aria-current="true"] {
-  color: var(--tp-brand-text-on-soft);
-  background: var(--tp-brand-fill-soft);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: .12em;
-  text-underline-offset: .2em;
-}
 .tp-markup-multi-slides-host tp-slide-note:not([open]) { display: none; }
-@media (max-width: 650px) {
-  .tp-markup-multi-slides-mode-menu { inset-block-end: 4rem; font-size: .7rem; }
+.tp-markup-multi-slides-host .tp-markup-multi-pages-root > tp-slide-control {
+ position:absolute; inset-inline-end:.5rem; inset-block-end:.5rem; z-index:2;
 }
 
 /* Content defaults shared by every slide markup language. */

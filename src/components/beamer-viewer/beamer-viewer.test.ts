@@ -12,13 +12,17 @@ it("runs edits, resets the selected source and centers without losing navigation
 		vi.fn(() => 0),
 	);
 	const el = new TpBeamerViewer();
+	el.device = "3:2";
 	el.setAttribute("show-code", "");
 	el.innerHTML = `<script type="tp/beamer">${frame}</script>`;
 	document.body.append(el);
 	await vi.waitFor(() =>
 		expect(el.presentation?.textContent).toContain("First"),
 	);
+	expect(el.presentation?.device).toBe("3:2");
 	el.presentation?.next();
+	el.device = "4:3";
+	expect(el.presentation?.device).toBe("4:3");
 	el.centered = true;
 	expect(el.presentation?.centered).toBe(true);
 	expect(el.presentation?.querySelector("output")?.textContent).toBe("1.2/1");
@@ -29,6 +33,7 @@ it("runs edits, resets the selected source and centers without losing navigation
 		frame.replace("First", "Changed"),
 	);
 	await el.run();
+	expect(el.presentation?.device).toBe("4:3");
 	expect(el.presentation?.textContent).toContain("Changed");
 	el.reset();
 	await vi.waitFor(() =>

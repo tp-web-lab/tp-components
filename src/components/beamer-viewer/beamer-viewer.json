@@ -6,7 +6,7 @@
   "examples": [
     {
       "label": "Example 1",
-      "code": "<tp-beamer-viewer><script type=\"tp/beamer\">\\begin{frame}{Observe}Look.\\pause What changed?\\end{frame}\\begin{frame}{Experiment}Change one variable.\\end{frame}\\begin{frame}{Explain}Compare the results.\\end{frame}</script></tp-beamer-viewer>"
+      "code": "<tp-beamer-viewer>\n  <script type=\"tp/beamer\">\n    \\begin{frame}{Observe}\n      Look.\n      \\pause\n      \\begin{tikzpicture}\n        \\draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};\n        \\draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};\n        \\draw (0.08,1) -- (-0.08,1) node[left] {$1$};\n        \\draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\\x,{\\x*\\x});\n        \\fill[brand] (0,0) circle (2.5pt);\n        \\node at (0,-0.8) {$y=x^2$};\n      \\end{tikzpicture}\n    \\end{frame}\n\n    \\begin{frame}{Experiment}\n      Change one variable.\n      \\pause\n      \\begin{tikzpicture}\n        \\draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};\n        \\draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};\n        \\draw (0.08,1) -- (-0.08,1) node[left] {$1$};\n        \\draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\\x,{\\x*\\x+1});\n        \\fill[danger] (0,1) circle (2.5pt);\n        \\node at (0,-0.8) {$y=x^2+1$};\n      \\end{tikzpicture}\n      \\pause\n      What changed?\n    \\end{frame}\n\n    \\begin{frame}{Explain}\n      Compare the results.\n      \\pause\n      \\begin{columns}\n        \\begin{column}{0.333\\textwidth}\n          \\begin{tikzpicture}\n            \\draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};\n            \\draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};\n            \\draw (0.08,1) -- (-0.08,1) node[left] {$1$};\n            \\draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\\x,{\\x*\\x});\n            \\fill[brand] (0,0) circle (2.5pt);\n            \\node at (0,-0.8) {$y=x^2$};\n          \\end{tikzpicture}\n        \\end{column}\n        \\begin{column}{0.333\\textwidth}\n          \\begin{tikzpicture}\n            \\draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};\n            \\draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};\n            \\draw (0.08,1) -- (-0.08,1) node[left] {$1$};\n            \\draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\\x,{\\x*\\x});\n            \\fill[brand] (0,0) circle (2.5pt);\n            \\draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\\x,{\\x*\\x+1});\n            \\fill[danger] (0,1) circle (2.5pt);\n            \\node at (0,-0.8) {Both curves};\n          \\end{tikzpicture}\n        \\end{column}\n        \\begin{column}{0.333\\textwidth}\n          \\begin{tikzpicture}\n            \\draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};\n            \\draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};\n            \\draw (0.08,1) -- (-0.08,1) node[left] {$1$};\n            \\draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\\x,{\\x*\\x+1});\n            \\fill[danger] (0,1) circle (2.5pt);\n            \\node at (0,-0.8) {$y=x^2+1$};\n          \\end{tikzpicture}\n        \\end{column}\n      \\end{columns}\n      \\pause\n      Adding 1 moves every point of the curve up one unit.\\\\\n      The vertex moves from $(0,0)$ to $(0,1)$, and the parabolic shape stays the same.\n    \\end{frame}\n  </script>\n</tp-beamer-viewer>"
     }
   ],
   "attributes": [
@@ -18,6 +18,15 @@
       "inherited": false,
       "type": "boolean",
       "default": "false"
+    },
+    {
+      "name": "device",
+      "description": "Slide format from tp-screen. The default uses the document aspect ratio or 16:9.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "TpScreenDevice",
+      "default": "\"default\""
     },
     {
       "name": "lite",
@@ -43,6 +52,15 @@
       "reflected": false,
       "static": false,
       "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "show-code",
+      "description": "Initially displays the source code alongside the rendered output.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
       "type": "boolean",
       "default": "false"
     },
@@ -210,7 +228,7 @@
   "userHelp": {
     "displayName": "Beamer viewer",
     "introduction": "The custom `<tp-beamer-viewer>` element displays editable Beamer source alongside an interactive presentation.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"arrow-left\" size=\"2em\"} Previous step or slide | Move back one step. |\n| :tp-icon:{name=\"arrow-right\" size=\"2em\"} Next step or slide | Reveal the next step or slide. |\n| Slide content | Click to advance or right-click to go back. |\n| Slide slider | Select a frame by its position. |\n| :tp-icon:{name=\"cog-transfert\" size=\"2em\"} Controllers | Choose tools for the presentation, including its own fullscreen control. |\n| :tp-icon:{name=\"code\" size=\"2em\"} Show code | Show or hide the editable Beamer source. |\n| :tp-icon:{name=\"eye-outline\" size=\"2em\"} Show output | Show or hide the output. |\n| Example | Select a presentation from the loaded examples. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Show or hide the editor toolbar. |\n| :tp-icon:{name=\"refresh\" size=\"2em\"} Reset | Restore the selected example's initial source. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Run | Render the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate a focused button. |\n| <kbd>Right</kbd>, <kbd>Enter</kbd> or <kbd>Space</kbd> | Advance in the focused presentation. |\n| <kbd>Left</kbd> or <kbd>Backspace</kbd> | Go back one step. |\n| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Move to the previous or next frame. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Return to the first step or reveal the last step. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy and open its help. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Exit fullscreen. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"slide-control\" library=\"components\" size=\"2em\"} Slide controls | Choose Manual, Timing or Narration, or toggle the current note. |\n| :tp-icon:{name=\"arrow-left\" size=\"2em\"} Previous step or slide | Move back one step. |\n| :tp-icon:{name=\"arrow-right\" size=\"2em\"} Next step or slide | Reveal the next step or slide. |\n| Slide content | Click to advance or right-click to go back. |\n| Slide slider | Select a frame by its position. |\n| :tp-icon:{name=\"cog-transfert\" size=\"2em\"} Controllers | Choose tools for the presentation, including its own fullscreen control. |\n| :tp-icon:{name=\"code\" size=\"2em\"} Show code | Show or hide the editable Beamer source. |\n| :tp-icon:{name=\"eye-outline\" size=\"2em\"} Show output | Show or hide the output. |\n| Example | Select a presentation from the loaded examples. |\n| :tp-icon:{name=\"keyboard-f1\" size=\"2em\"} Toggle editor toolbar | Show or hide the editor toolbar. |\n| :tp-icon:{name=\"refresh\" size=\"2em\"} Reset | Restore the selected example's initial source. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Run | Render the current source. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Shift</kbd>+<kbd>Enter</kbd> | Run the current source from the viewer, including while editing code. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between controls. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate a focused button. |\n| <kbd>Right</kbd>, <kbd>Enter</kbd> or <kbd>Space</kbd> | Advance in the focused presentation. |\n| <kbd>Left</kbd> or <kbd>Backspace</kbd> | Go back one step. |\n| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Move to the previous or next frame. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Return to the first step or reveal the last step. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open help for the component under the pointer, falling back to the focused component. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy and open its help. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Esc</kbd> | Exit fullscreen. |",
     "keyboard": [
       {
         "key": "Shift+Enter",

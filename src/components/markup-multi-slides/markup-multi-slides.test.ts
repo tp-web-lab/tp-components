@@ -26,6 +26,7 @@ describe("<tp-markup-multi-slides>", () => {
 		"tp-markdown-multi-slides",
 		"tp-asciidoc-multi-slides",
 		"tp-html-multi-slides",
+		"tp-latex-multi-slides",
 		"tp-restructuredtext-multi-slides",
 	])(
 		"provides presentation modes and current-note controls in %s",
@@ -270,6 +271,7 @@ describe("<tp-markup-multi-slides>", () => {
 			HTMLElementTagNameMap["tp-control"]
 		>('[data-slide-direction="next"] + tp-control');
 		if (!controller) throw new Error("Missing slide controllers");
+		expect(controller.nextElementSibling?.localName).toBe("tp-slide-control");
 		expect(controller.value).toBe("");
 		expect(controller.querySelector("tp-fullscreen")).toBeNull();
 		expect(document.querySelector(controller.anchor)).toBe(presentation);

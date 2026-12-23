@@ -55,6 +55,8 @@ import {
 } from "../markup-viewer/markup-viewer.js";
 import "../beamer/beamer.js";
 
+import { screenDevice, type TpScreenDevice } from "../screen/devices.js";
+
 /**
  * The custom `<tp-beamer-viewer>` element displays editable Beamer source alongside an interactive presentation.
  *
@@ -65,6 +67,7 @@ import "../beamer/beamer.js";
  * @attr {boolean} readonly = false - Prevents source edits while keeping the viewer controls available.
  * @attr {string} src = "" - Comma-separated URLs of Beamer examples.
  * @attr {string} value = "" - Initial Beamer source.
+ * @attr {TpScreenDevice} device = "default" - Slide format from tp-screen. The default uses the document aspect ratio or 16:9.
  * @attr {boolean} centered = false - Center frame content vertically.
  * @attr {boolean} lite = false - Compact viewer controls.
  * @attr {"default" | "lite" | "simple"} mode = "default" - Standard controls, compact controls or just the editor and presentation.
@@ -75,7 +78,79 @@ import "../beamer/beamer.js";
  * @see tp-beamer - Present slides without an editor.
  * @see tp-latex-viewer - Edit general LaTeX documents.
  * @example
- * <tp-beamer-viewer><script type="tp/beamer">\begin{frame}{Observe}Look.\pause What changed?\end{frame}\begin{frame}{Experiment}Change one variable.\end{frame}\begin{frame}{Explain}Compare the results.\end{frame}</script></tp-beamer-viewer>
+ * <tp-beamer-viewer>
+ *   <script type="tp/beamer">
+ *     \begin{frame}{Observe}
+ *       Look.
+ *       \pause
+ *       \begin{tikzpicture}
+ *         \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+ *         \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+ *         \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+ *         \draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x});
+ *         \fill[brand] (0,0) circle (2.5pt);
+ *         \node at (0,-0.8) {$y=x^2$};
+ *       \end{tikzpicture}
+ *     \end{frame}
+ *
+ *     \begin{frame}{Experiment}
+ *       Change one variable.
+ *       \pause
+ *       \begin{tikzpicture}
+ *         \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+ *         \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+ *         \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+ *         \draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x+1});
+ *         \fill[danger] (0,1) circle (2.5pt);
+ *         \node at (0,-0.8) {$y=x^2+1$};
+ *       \end{tikzpicture}
+ *       \pause
+ *       What changed?
+ *     \end{frame}
+ *
+ *     \begin{frame}{Explain}
+ *       Compare the results.
+ *       \pause
+ *       \begin{columns}
+ *         \begin{column}{0.333\textwidth}
+ *           \begin{tikzpicture}
+ *             \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+ *             \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+ *             \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+ *             \draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x});
+ *             \fill[brand] (0,0) circle (2.5pt);
+ *             \node at (0,-0.8) {$y=x^2$};
+ *           \end{tikzpicture}
+ *         \end{column}
+ *         \begin{column}{0.333\textwidth}
+ *           \begin{tikzpicture}
+ *             \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+ *             \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+ *             \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+ *             \draw[brand,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x});
+ *             \fill[brand] (0,0) circle (2.5pt);
+ *             \draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x+1});
+ *             \fill[danger] (0,1) circle (2.5pt);
+ *             \node at (0,-0.8) {Both curves};
+ *           \end{tikzpicture}
+ *         \end{column}
+ *         \begin{column}{0.333\textwidth}
+ *           \begin{tikzpicture}
+ *             \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+ *             \draw[->] (0,-0.4) -- (0,3.8) node[above] {$y$};
+ *             \draw (0.08,1) -- (-0.08,1) node[left] {$1$};
+ *             \draw[danger,very thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x+1});
+ *             \fill[danger] (0,1) circle (2.5pt);
+ *             \node at (0,-0.8) {$y=x^2+1$};
+ *           \end{tikzpicture}
+ *         \end{column}
+ *       \end{columns}
+ *       \pause
+ *       Adding 1 moves every point of the curve up one unit.\\
+ *       The vertex moves from $(0,0)$ to $(0,1)$, and the parabolic shape stays the same.
+ *     \end{frame}
+ *   </script>
+ * </tp-beamer-viewer>
  */
 export class TpBeamerViewer extends TpMarkupViewer<
 	"render",
@@ -90,13 +165,25 @@ export class TpBeamerViewer extends TpMarkupViewer<
 		{ value: "render", label: "Presentation" },
 	] as const;
 	public static override get observedAttributes() {
-		return [...TpMarkupViewer.observedAttributes, "value", "centered"];
+		return [
+			...TpMarkupViewer.observedAttributes,
+			"value",
+			"centered",
+			"device",
+		];
 	}
 	public get value() {
 		return this.getAttribute("value") ?? "";
 	}
 	public set value(value: string) {
 		this.setAttribute("value", value);
+	}
+	/** Slide format override, independent of the current frame and overlay. */
+	public get device(): TpScreenDevice {
+		return screenDevice(this.getAttribute("device"));
+	}
+	public set device(value: TpScreenDevice) {
+		this.setAttribute("device", value);
 	}
 	public get centered() {
 		return this.hasAttribute("centered");
@@ -111,6 +198,10 @@ export class TpBeamerViewer extends TpMarkupViewer<
 			| null;
 	}
 	protected override attributeChangedCallback(name: string) {
+		if (name === "device") {
+			if (this.presentation) this.presentation.device = this.device;
+			return;
+		}
 		if (name === "centered") {
 			if (this.presentation) this.presentation.centered = this.centered;
 			return;
@@ -150,6 +241,7 @@ export class TpBeamerViewer extends TpMarkupViewer<
 		const presentation = document.createElement("tp-beamer");
 		presentation.value = source;
 		presentation.centered = this.centered;
+		presentation.device = this.device;
 		presentation.setAttribute(
 			"data-tp-listing-base",
 			context ?? getComponentSourceBaseUrl(this),

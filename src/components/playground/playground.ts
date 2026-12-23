@@ -121,6 +121,11 @@ const EXAMPLE_GROUP_BY_PLAYGROUND_KIND = new Map<string, string>([
 	["typescript", "ts"],
 ]);
 
+/**
+ * @attr {boolean} lite = false - Opens the compact interface when mode is absent.
+ * @attr {"default" | "lite" | "simple"} mode = "default" - Selects the presentation mode.
+ * @attr {boolean} readonly = false - Prevents source edits while keeping the controls available.
+ */
 export abstract class TpPlayground<
 	TProject extends TpProject = TpProject,
 > extends TpRenderable {

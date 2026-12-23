@@ -1338,3 +1338,33 @@ it("keeps the demo and panel selection when readonly changes", async () => {
 	expect(viewer.querySelector("tp-html-viewer")).toBe(preview);
 	expect(preview?.hasAttribute("readonly")).toBe(true);
 });
+
+it("lists slide note settings from the note, speech and base manifests exactly once", async () => {
+	const manifests = [
+		(await import("../slide-note/slide-note.json")).default,
+		(await import("../text-to-speech/text-to-speech.json")).default,
+		(await import("../base/base.json")).default,
+	];
+	vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+		const api = manifests.find((m) =>
+			String(input).endsWith(`/${m.tagname.slice(3)}.json`),
+		);
+		return api ? Response.json(api) : new Response(null, { status: 404 });
+	});
+	const viewer = await mount(
+		'<tp-component-viewer tag="tp-slide-note"></tp-component-viewer>',
+		"tp-slide-note",
+	);
+	const names = Array.from(
+		viewer.querySelectorAll(
+			'[data-api-table="attributes"] [data-api-column="name"]',
+		),
+		(el) => el.textContent,
+	);
+	expect(names.sort()).toEqual(
+		manifests.flatMap((m) => m.attributes.map((a) => a.name)).sort(),
+	);
+	const controls = viewer.querySelector("[data-component-controls]");
+	expect(controls?.textContent).toContain("autoplay");
+	expect(controls?.textContent).toContain("engine");
+});

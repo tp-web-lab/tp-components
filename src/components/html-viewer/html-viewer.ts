@@ -49,6 +49,7 @@ import {
 	formatHtmlForDisplay,
 	isHtmlVoidTag,
 } from "../../utilities/html-code.js";
+import { runtimeModuleUrl } from "../../utilities/runtime-version.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	getComponentSourceBaseUrl,
@@ -89,7 +90,7 @@ const OUTPUT_MODES: readonly MarkupViewerMode<HtmlViewerMode>[] = [
 const VIEWER_LOADER_COMMENT =
 	"<!-- Added by tp-html-viewer to load custom tp-* elements in the visualisation panel. -->";
 const VIEWER_LOADER_IMPORT = `<script type="module">
-  import '/tp-loader.js';
+  import './tp-loader.js';
 </script>`;
 const VIEWER_LOADER_BLOCK = `${VIEWER_LOADER_COMMENT}
 ${VIEWER_LOADER_IMPORT}`;
@@ -564,7 +565,7 @@ function getRuntimeDistUrl(path: string): string {
 				? new URL("../../", moduleUrl)
 				: new URL("./dist/", getSafeDocumentBaseUrl() ?? window.location.href);
 
-	return new URL(path, distRootUrl).href;
+	return runtimeModuleUrl(path, distRootUrl, moduleUrl);
 }
 
 function getSafeDocumentBaseUrl(): string | null {

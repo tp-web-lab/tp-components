@@ -30,7 +30,7 @@ jobs:
           latex-key: ${{ secrets.TP_LATEX_READ_KEY }}
       - name: Test publication preparation
         working-directory: tp-components
-        run: node --test scripts/prepare-pages.test.mjs
+        run: node --test scripts/prepare-pages.test.mjs scripts/version-pages.test.mjs
       - name: Run unit tests
         working-directory: tp-components
         run: pnpm test
@@ -48,6 +48,9 @@ jobs:
         run: |
           mkdir -p ../runtime/dist ../runtime/scripts
           cp scripts/document-archive.mjs ../runtime/scripts/
+          # Consumers use this standalone build tool without installing our dev dependencies.
+          pnpm exec rolldown scripts/version-pages.mjs --platform node --format esm -o ../runtime/scripts/version-pages.mjs
+          node ../runtime/scripts/version-pages.mjs .pages
           rsync -a --exclude='*.map' dist/ ../runtime/dist/
           cp LICENSE ../runtime/LICENSE
           node -e 'const fs = require("fs"); const p = require("./package.json"); fs.writeFileSync("../runtime/package.json", JSON.stringify({name:p.name,version:p.version,private:true,type:"module",exports:{"./document-archive":p.exports["./document-archive"]}})+"\n"); fs.writeFileSync("../runtime/source.json", JSON.stringify({repository:process.env.GITHUB_REPOSITORY,commit:process.env.GITHUB_SHA})+"\n")'

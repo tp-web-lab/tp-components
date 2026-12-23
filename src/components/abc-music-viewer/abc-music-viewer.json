@@ -74,6 +74,15 @@
       "default": "false"
     },
     {
+      "name": "show-code",
+      "description": "Initially displays the source code alongside the rendered output.",
+      "reflected": true,
+      "static": false,
+      "inherited": true,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
       "name": "src",
       "description": "Comma-separated URLs of external ABC example files.",
       "reflected": false,

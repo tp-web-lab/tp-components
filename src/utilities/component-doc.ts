@@ -2,6 +2,8 @@
  * @module utilities/components/component-doc
  * @summary Reads component documentation without loading the component or its viewer.
  */
+import parentTags from "../components/component-viewer/parent-tags.json";
+
 /** A documented component member. */
 export type TpComponentDocItem = {
 	name: string;
@@ -49,6 +51,31 @@ export async function getComponentDoc(
 		.replace(/^(?!tp-)/, "tp-");
 	if (!/^tp-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag))
 		throw new TypeError("Invalid TP component name.");
+	const api = await loadManifest(tag, apiSrc);
+	const visited = new Set([tag]);
+	const names = new Set(api.attributes.map((item) => item.name));
+	let parent = api.superclass;
+	while (parent && Object.hasOwn(parentTags, parent)) {
+		const parentTag = parentTags[parent as keyof typeof parentTags];
+		if (visited.has(parentTag)) break;
+		visited.add(parentTag);
+		// A standalone deployment may only provide the leaf manifest.
+		const ancestor = await loadManifest(parentTag).catch(() => undefined);
+		if (!ancestor) break;
+		for (const item of ancestor.attributes) {
+			if (names.has(item.name)) continue;
+			names.add(item.name);
+			api.attributes.push({ ...item, inherited: true });
+		}
+		parent = ancestor.superclass;
+	}
+	return api;
+}
+
+async function loadManifest(
+	tag: string,
+	apiSrc?: string | URL,
+): Promise<TpComponentManifest> {
 	const base = globalThis.document?.baseURI ?? import.meta.url;
 	const path = tag.slice(3);
 	const file = `${path}/${path}.json`;
@@ -89,13 +116,9 @@ async function readManifest(
 	throw new Error(`API manifest unavailable for <${tag}>.`);
 }
 
-/** Filters inherited settings in the same way for documentation and editing. */
+/** Returns editable attributes, including those declared by parent components. */
 export function componentAttributes(
 	api: TpComponentManifest,
 ): TpComponentDocItem[] {
-	const inherited =
-		/-multi-(pages|slides)$|-(interpreter|playground|viewer)-question$/.test(
-			api.tagname,
-		);
-	return api.attributes.filter((item) => inherited || !item.inherited);
+	return [...api.attributes];
 }

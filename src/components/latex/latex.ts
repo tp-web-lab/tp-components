@@ -48,6 +48,10 @@ import { fetchSourceFile } from "../../utilities/source-file.js";
  * @summary Displays an inline reference with the corresponding HTML content in a tooltip.
  */
 /**
+ * @tp-dependency tp-slide-control
+ * @summary Presentation mode selector and speaker note controls.
+ */
+/**
  * @tp-dependency tp-theorem
  * @summary Theorems, definitions, examples, remarks and proofs.
  */
@@ -84,6 +88,7 @@ import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../math/math.js";
 import "../icon-button/icon-button.js";
 import "../control/control.js";
+import "../slide-control/slide-control.js";
 import "../numberfield/numberfield.js";
 import "../theorem/theorem.js";
 import "../ref/ref.js";

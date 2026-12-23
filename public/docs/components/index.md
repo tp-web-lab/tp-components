@@ -14,7 +14,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | --- | ---: | --- |
 | [Base](#base) | 2 | Shared foundations used to build higher-level components. |
 | [Controllers](#controllers) | 7 | Direction, color, language, fullscreen, and theme controls. |
-| [Documentations](#documentations) | 33 | Single-page and multi-page documentation renderers and markup blogs. |
+| [Documentations](#documentations) | 35 | Single-page and multi-page documentation renderers and markup blogs. |
 | [Editors](#editors) | 8 | Interactive editors for code, prose, graphs, and spreadsheets. |
 | [Feedbacks](#feedbacks) | 4 | Status, messages, and runtime feedback. |
 | [Files](#files) | 4 | File trees, file systems, includes, and embedded documents. |
@@ -26,12 +26,12 @@ The components in the `tp-components` library are grouped by their primary purpo
 | [Overlays](#overlays) | 9 | Dialogs, menus, popovers, and floating contextual content. |
 | [Pickers](#pickers) | 5 | Visual selection of colors, emoji, formulas, icons, and symbols. |
 | [Plots](#plots) | 8 | Geometric constructions, programmatic drawing and mathematical plotting. |
-| [Programming](#programming) | 45 | Components in the Programming family. |
+| [Programming](#programming) | 50 | Components in the Programming family. |
 | [Questions](#questions) | 27 | Quizzes and programming exercises using viewers or playgrounds. |
 | [Simulators](#simulators) | 10 | Interactive automata, circuits, optics, and query simulations. |
 | [Time](#time) | 4 | Clocks, alarms, timers, and chronometers. |
 | [Utilities](#utilities) | 17 | Reusable interaction and content helpers. |
-| **Total** | **251** | |
+| **Total** | **258** | |
 [Classification of the components in `tp-components` by main themes]
 
 ## Base
@@ -89,6 +89,8 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="restructuredtext-multi-pages" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext-multi-pages>`](restructuredtext-multi-pages/index.md) | Renders a navigable repository with tp-restructuredtext. |
 | <tp-icon name="restructuredtext-multi-slides" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext-multi-slides>`](restructuredtext-multi-slides/index.md) | Navigable repository of reStructuredText slides. |
 | <tp-icon name="restructuredtext-single-page" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext-single-page>`](restructuredtext-single-page/index.md) | Renders one document with tp-restructuredtext. |
+| <tp-icon name="slide-control" library="components" size="1.25em"></tp-icon> [`<tp-slide-control>`](slide-control/index.md) | Selects the playback mode and shows or hides speaker notes. |
+| <tp-icon name="slide-note" library="components" size="1.25em"></tp-icon> [`<tp-slide-note>`](slide-note/index.md) | Presents collapsible speaker notes above a presentation's mode menu. |
 | <tp-icon name="toc" library="components" size="1.25em"></tp-icon> [`<tp-toc>`](toc/index.md) | Table of contents generated from the current page headings. |
 
 ## Editors
@@ -381,7 +383,6 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="math" library="components" size="1.25em"></tp-icon> [`<tp-math>`](math/index.md) | Renders LaTeX or AsciiMath expressions as inline or display-style SVG with [MathJax](https://www.mathjax.org). |
 | <tp-icon name="math-viewer" library="components" size="1.25em"></tp-icon> [`<tp-math-viewer>`](math-viewer/index.md) | Displays editable LaTeX or AsciiMath source alongside its typeset formula. |
 | <tp-icon name="skeleton" library="components" size="1.25em"></tp-icon> [`<tp-skeleton>`](skeleton/index.md) | Renders selected HTML elements as fixed shaded skeleton patterns without executing the source. |
-| <tp-icon name="slide-note" library="components" size="1.25em"></tp-icon> [`<tp-slide-note>`](slide-note/index.md) | Presents collapsible speaker notes above a presentation's mode menu. |
 | <tp-icon name="source" library="components" size="1.25em"></tp-icon> [`<tp-source>`](source/index.md) | Source repository link button. |
 | <tp-icon name="theorem" library="components" size="1.25em"></tp-icon> [`<tp-theorem>`](theorem/index.md) | The custom `<tp-theorem>` element presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references. |
 | <tp-icon name="typewriting" library="components" size="1.25em"></tp-icon> [`<tp-typewriting>`](typewriting/index.md) | Progressively reveals text one letter or one word at a time. |

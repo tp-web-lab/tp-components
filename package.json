@@ -27,6 +27,10 @@
       "types": "./dist/components/component-viewer/component-viewer.d.ts",
       "import": "./dist/components/component-viewer/component-viewer.js"
     },
+    "./components/slide-control/slide-control.js": {
+      "types": "./dist/components/slide-control/slide-control.d.ts",
+      "import": "./dist/components/slide-control/slide-control.js"
+    },
     "./components/sudoku/sudoku.js": {
       "types": "./dist/components/sudoku/sudoku.d.ts",
       "import": "./dist/components/sudoku/sudoku.js"

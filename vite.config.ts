@@ -9,6 +9,7 @@ import { componentApiPlugin } from "./scripts/component-api-plugin.js";
 import { documentPreloadPlugin } from "./scripts/document-preload-plugin.mjs";
 import { standaloneCreditsPlugin } from "./scripts/standalone-credits.js";
 import { componentsSidebarPlugin } from "./scripts/sync-components-sidebar.mjs";
+import { kokoroNotesPlugin } from "./server/kokoro-notes.mjs";
 import { questionAiPlugin } from "./server/question-ai.mjs";
 
 function sanitizeChunkName(name: string): string {
@@ -161,6 +162,7 @@ export default defineConfig({
 		standaloneCreditsPlugin(linkedPackageRoots),
 		documentPreloadPlugin(),
 		questionAiPlugin(),
+		kokoroNotesPlugin(),
 		rewriteDistDemoLoaderPlugin(),
 		copyComponentApiManifestsPlugin(),
 		previewIndexPlugin(),

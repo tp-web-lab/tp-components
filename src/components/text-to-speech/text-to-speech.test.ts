@@ -313,7 +313,74 @@ describe("<tp-text-to-speech>", () => {
 		synthesis.getVoices.mockReturnValue(voices);
 	});
 
-	afterEach(() => vi.unstubAllGlobals());
+	afterEach(() => {
+		vi.restoreAllMocks();
+		vi.unstubAllGlobals();
+	});
+
+	async function recording() {
+		const play = vi
+			.spyOn(HTMLMediaElement.prototype, "play")
+			.mockResolvedValue();
+		const pause = vi
+			.spyOn(HTMLMediaElement.prototype, "pause")
+			.mockImplementation(() => {});
+		vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+		const reader = document.createElement("tp-text-to-speech");
+		reader.audio = "notes/look.mp3";
+		reader.setAttribute("value", "Look");
+		reader.lang = "en-GB";
+		document.body.append(reader);
+		await settle();
+		await reader.speak();
+		const media = play.mock.instances[0] as unknown as HTMLAudioElement;
+		return { reader, media, play, pause };
+	}
+
+	it("plays a recording without speech synthesis and emits one start and end", async () => {
+		vi.stubGlobal("speechSynthesis", undefined);
+		const { reader, media, play, pause } = await recording();
+		expect(media.getAttribute("src")).toBe("notes/look.mp3");
+		expect(
+			reader.querySelector('[data-action="speak"]')?.hasAttribute("disabled"),
+		).toBe(false);
+		const start = vi.fn(),
+			end = vi.fn();
+		reader.addEventListener("tp-text-to-speech-start", start);
+		reader.addEventListener("tp-text-to-speech-end", end);
+		media.dispatchEvent(new Event("playing"));
+		reader.pause();
+		expect(pause).toHaveBeenCalledOnce();
+		expect(reader.dataset.state).toBe("paused");
+		reader.resume();
+		expect(play).toHaveBeenCalledTimes(2);
+		media.dispatchEvent(new Event("playing"));
+		media.dispatchEvent(new Event("ended"));
+		expect(reader.dataset.state).toBe("idle");
+		expect(start).toHaveBeenCalledOnce();
+		expect(end).toHaveBeenCalledOnce();
+	});
+
+	it("falls back once in the note language and ignores stale media events", async () => {
+		const { reader, media } = await recording();
+		media.dispatchEvent(new Event("error"));
+		media.dispatchEvent(new Event("error"));
+		expect(synthesis.speak).toHaveBeenCalledOnce();
+		expect(synthesis.speak.mock.calls[0]?.[0]).toMatchObject({
+			lang: "en-GB",
+			text: "Look",
+		});
+		reader.stop();
+	});
+
+	it("releases a recording on disconnect without starting fallback", async () => {
+		const { reader, media, pause } = await recording();
+		reader.remove();
+		expect(pause).toHaveBeenCalledOnce();
+		expect(media.hasAttribute("src")).toBe(false);
+		media.dispatchEvent(new Event("error"));
+		expect(synthesis.speak).not.toHaveBeenCalled();
+	});
 
 	it("loads an inline script, renders tp-button controls and speaks", async () => {
 		const element = document.createElement("tp-text-to-speech");

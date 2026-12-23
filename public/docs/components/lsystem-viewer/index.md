@@ -71,7 +71,7 @@ The viewer uses the first available source in this order: **`src` â†’ `value` â†
 - To display compact controls, add `lite`.
 - To choose the layout, set `mode` to `default`, `lite` or `simple`.
 - To override the number of rewrites, set `iterations` to an integer from 0 to 12.
-- To change the turn in degrees, set `angle`.
+- To adjust the turn, set `angle` to the angle in degrees.
 - To change the segment length, set `step` to a positive number.
 - To change playback speed, set `interval` to at least 100 milliseconds.
 - To name the preview, set `label` to a short description.

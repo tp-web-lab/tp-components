@@ -15,9 +15,15 @@
  * @tp-dependency tp-button-group
  * @summary Button group component for organizing multiple buttons.
  */
+/**
+ * @tp-dependency tp-textfield
+ * @summary Single-line and automatically growing multiline text field.
+ */
 // tp-docgen:dependencies:end
 
+import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
+import "../textfield/textfield.js";
 import { AudioTranscript } from "./transcript.js";
 import "../button/button.js";
 import type { TpButton } from "../button/button.js";
@@ -30,7 +36,11 @@ import style from "./audio-recorder.css?inline";
  *
  * @summary Records audio for playback, download and optional speech transcription.
  * @attr {string} legend = "Audio recorder" - Caption of the fieldset surrounding the controls.
+ * @attr {string} src = "" - URL of a plain text reading script.
+ * @attr {string} value = "" - Reading script. An empty attribute opens a blank editor.
  * @attr {string} transcript = "" - Safari only (temporary): CSS selector of the element receiving recognized speech; fields receive their value, other elements receive text.
+ * @cssprop [--tp-audio-recorder-script-font-size=1.125rem] Reading script font size.
+ * @cssprop [--tp-audio-recorder-script-max-height=40vh] Maximum height before scrolling.
  * @tagname tp-audio-recorder
  * @event tp-audio-recorder-recorded Emitted when a recording is ready.
  * @eventdetail tp-audio-recorder-recorded { blob: Blob }
@@ -47,7 +57,79 @@ export class TpAudioRecorder extends TpRenderable {
 	];
 
 	public static override get observedAttributes(): string[] {
-		return [...TpRenderable.observedAttributes, "legend", "transcript"];
+		return [
+			...TpRenderable.observedAttributes,
+			"legend",
+			"transcript",
+			"src",
+			"value",
+		];
+	}
+	private readonly source = new TpDeclarativeTextSource(this, {
+		scriptTypes: ["tp/txt"],
+		textContentFallback: true,
+		ignoreSelector: ".tp-speech-fieldset",
+	});
+	private scriptField: HTMLElementTagNameMap["tp-textfield"] | null = null;
+	private scriptVersion = 0;
+	private scriptDirty = true;
+
+	/** Plain text file used to initialize the reading script. */
+	public get src(): string {
+		return this.getAttribute("src") ?? "";
+	}
+	public set src(value: string) {
+		this.setStringAttribute("src", value);
+	}
+	/** Current reading script, including edits made before recording. */
+	public get value(): string {
+		return this.scriptField?.value ?? this.getAttribute("value") ?? "";
+	}
+	public set value(value: string) {
+		this.setAttribute("value", value);
+	}
+
+	private async loadScript(): Promise<void> {
+		const version = ++this.scriptVersion;
+		this.scriptDirty = true;
+		const fieldset = this.status?.parentElement;
+		if (!fieldset) return;
+		fieldset.querySelector("[data-script-error]")?.remove();
+		if (
+			!this.src.trim() &&
+			!this.hasAttribute("value") &&
+			!this.source.inlineSource
+		) {
+			this.scriptField?.remove();
+			this.scriptField = null;
+			this.scriptDirty = false;
+			return;
+		}
+		try {
+			const text = this.src.trim()
+				? await this.source.read()
+				: (this.getAttribute("value") ?? this.source.inlineSource ?? "");
+			if (version !== this.scriptVersion) return;
+			if (!this.scriptField) {
+				const field = document.createElement("tp-textfield");
+				field.multiline = true;
+				field.label = "Text to read";
+				field.setAttribute("placeholder", "Type or paste your notes here…");
+				this.scriptField = field;
+				fieldset.querySelector("legend")?.after(field);
+			}
+			this.scriptField.value = text;
+			this.scriptDirty = false;
+			this.update();
+		} catch {
+			if (version !== this.scriptVersion) return;
+			const error = document.createElement("p");
+			error.dataset.scriptError = "";
+			error.setAttribute("role", "status");
+			error.textContent =
+				"Could not load the reading script. You can still record.";
+			fieldset.querySelector("legend")?.after(error);
+		}
 	}
 	/** CSS selector for the transcript destination. */
 	public get transcript(): string {
@@ -57,6 +139,11 @@ export class TpAudioRecorder extends TpRenderable {
 		this.setAttribute("transcript", value);
 	}
 	protected attributeChangedCallback(name: string): void {
+		if (name === "src" || name === "value") {
+			this.scriptDirty = true;
+			if (this.isConnected && this.status) void this.loadScript();
+			return;
+		}
 		if (name === "legend") {
 			const legend = this.querySelector(":scope > fieldset > legend");
 			if (legend)
@@ -88,18 +175,23 @@ export class TpAudioRecorder extends TpRenderable {
 	protected override connectedCallback(): void {
 		super.connectedCallback();
 		if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
+		this.source.observe(() => void this.loadScript());
 		if (!this.status) this.render();
+		if (this.scriptDirty) void this.loadScript();
 		this.transcription.checkBrowser();
 		window.addEventListener("pagehide", this.onPageHide);
 		this.update();
 	}
 
 	public disconnectedCallback(): void {
+		this.source.disconnect();
+		this.scriptVersion++;
 		window.removeEventListener("pagehide", this.onPageHide);
 		this.release();
 	}
 
 	protected override render(): void {
+		this.source.capture();
 		const controls = document.createElement("tp-button-group");
 		controls.className = "tp-speech-controls";
 		controls.dataset.helpGroup = "Recording";
@@ -160,6 +252,7 @@ export class TpAudioRecorder extends TpRenderable {
 
 	private update(): void {
 		const active = this.recorder !== null;
+		if (this.scriptField) this.scriptField.readOnly = active || this.pending;
 		this.recordButton?.toggleAttribute("disabled", active || this.pending);
 		this.stopButton?.toggleAttribute("disabled", !active);
 		this.clearButton?.toggleAttribute(
@@ -309,3 +402,9 @@ export class TpAudioRecorder extends TpRenderable {
 }
 if (!customElements.get("tp-audio-recorder"))
 	customElements.define("tp-audio-recorder", TpAudioRecorder);
+
+declare global {
+	interface HTMLElementTagNameMap {
+		"tp-audio-recorder": TpAudioRecorder;
+	}
+}

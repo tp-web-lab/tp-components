@@ -37,6 +37,10 @@ it("discovers a component created in another window and adopted into the preview
 
 it.each([
 	[
+		"https://example.test/dist/utilities/component-imports.js?tpv=123-2&other=1",
+		"https://example.test/dist/components/button/button.js?tpv=123-2",
+	],
+	[
 		"https://example.test/src/utilities/component-imports.ts",
 		"https://example.test/src/components/button/button.ts",
 	],

@@ -64,6 +64,81 @@ describe("audio recorder lifecycle", () => {
 		document.body.append(host);
 		return host;
 	}
+	it("keeps the edited script through recording, clearing and reconnecting", async () => {
+		const host = mount();
+		expect(host.querySelector("textarea")).toBeNull();
+		host.value = "";
+		const field = host.querySelector("textarea");
+		if (!field) throw Error("Missing script");
+		field.value = "Look.\nCount the squares.";
+		field.dispatchEvent(new Event("input", { bubbles: true }));
+		expect(host.value).toBe(field.value);
+		expect(getUserMedia).not.toHaveBeenCalled();
+		await host.start();
+		expect(field.readOnly).toBe(true);
+		host.stop();
+		expect(field.readOnly).toBe(false);
+		host.clear();
+		host.remove();
+		document.body.append(host);
+		expect(host.value).toBe("Look.\nCount the squares.");
+		host.removeAttribute("value");
+		expect(host.querySelector("textarea")).toBeNull();
+	});
+
+	it("loads the script from src, value, inline script or direct text", async () => {
+		vi.stubGlobal(
+			"fetch",
+			vi.fn().mockResolvedValue(new Response("External notes")),
+		);
+		const host = document.createElement("tp-audio-recorder");
+		host.innerHTML = 'Direct<script type="tp/txt">Inline notes</script>';
+		host.value = "Initial notes";
+		host.src = "/notes.txt";
+		document.body.append(host);
+		await vi.waitFor(() => expect(host.value).toBe("External notes"));
+		host.removeAttribute("src");
+		expect(host.value).toBe("Initial notes");
+		host.removeAttribute("value");
+		expect(host.value).toBe("Inline notes");
+		const other = document.createElement("tp-audio-recorder");
+		other.textContent = "Direct notes";
+		document.body.append(other);
+		expect(other.value).toBe("Direct notes");
+	});
+
+	it("ignores an old file response after switching to pasted notes", async () => {
+		let resolve!: (value: Response) => void;
+		const response = new Promise<Response>((done) => {
+			resolve = done;
+		});
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(() => response),
+		);
+		const host = mount();
+		host.src = "/slow.txt";
+		host.removeAttribute("src");
+		host.value = "My new notes";
+		const old = new Response("Old notes");
+		resolve(old);
+		await vi.waitFor(() => expect(old.bodyUsed).toBe(true));
+		await flush();
+		expect(host.value).toBe("My new notes");
+	});
+	it("keeps the recorder usable when a script is unavailable", async () => {
+		vi.stubGlobal("fetch", vi.fn().mockRejectedValue(Error("offline")));
+		const host = mount();
+		host.src = "/missing.txt";
+		await vi.waitFor(() =>
+			expect(host.querySelector("[data-script-error]")).toBeTruthy(),
+		);
+		await host.start();
+		expect(getUserMedia).toHaveBeenCalledOnce();
+		host.stop();
+		host.removeAttribute("src");
+		expect(host.querySelector("[data-script-error]")).toBeNull();
+	});
 	it("requests permission only on Record, emits the blob and clears download", async () => {
 		const host = mount();
 		expect(getUserMedia).not.toHaveBeenCalled();

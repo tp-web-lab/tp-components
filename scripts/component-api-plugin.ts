@@ -283,6 +283,9 @@ async function generateComponentApiFile(
 	api.cssproperties = [...cssProperties.values()].sort(compareByName);
 	api.methods = documentMethods(parsed, ancestors);
 	if (
+		["TpPlayground", "TpMarkupViewer", "TpGraphicViewer"].includes(
+			api.superclass,
+		) ||
 		/-multi-(pages|slides)$|-(interpreter|playground|viewer)-question$/.test(
 			componentName,
 		)
@@ -331,7 +334,7 @@ async function generateComponentApiFile(
 	await fs.writeFile(outputPath, nextContent);
 }
 
-/** Document shells and editable questions expose inherited public attributes, excluding TpBase. */
+/** Include declarations from abstract parents that have no standalone manifest. */
 async function documentAttributes(
 	parsed: ParsedSource,
 	seen: Set<string>,

@@ -3,6 +3,8 @@
  * @summary On-demand discovery and loading of TP custom elements.
  */
 
+import { runtimeModuleUrl } from "./runtime-version.js";
+
 /** Targeted component imports, without document observers or startup side effects. */
 const TP_TAG_PREFIX = "tp-";
 const loadedModules = new Set<string>();
@@ -51,7 +53,7 @@ export function getTpComponentModuleUrl(
 		"/",
 	);
 
-	return new URL(modulePath, moduleUrl).href;
+	return runtimeModuleUrl(modulePath, originUrl, originUrl);
 }
 
 function isInternalTpTag(baseName: string): boolean {

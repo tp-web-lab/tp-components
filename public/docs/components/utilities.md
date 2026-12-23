@@ -85,12 +85,6 @@ Utility components supply reusable features such as drag and drop, copying, anim
 :::
 
 ::: tp-center { intrinsic }
-:tp-icon:{name="slide-note" library="components" size="4em" aria-hidden="true"}
-
-[tp-slide-note](slide-note/index.md)
-:::
-
-::: tp-center { intrinsic }
 :tp-icon:{name="source" library="components" size="4em" aria-hidden="true"}
 
 [tp-source](source/index.md)

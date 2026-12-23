@@ -137,3 +137,19 @@ it("reports unavailable speech synthesis", () => {
 		"unavailable",
 	);
 });
+
+it.each(["fr-FR", "en-US"])("shares the edited %s text with Kokoro", (lang) => {
+	document.body.innerHTML = `<tp-text-to-speech id="voice-comparison" lang="${lang}" value="Sample"></tp-text-to-speech>`;
+	setupVoiceComparison();
+	const text = document.querySelector("textarea");
+	if (!text) throw Error("Missing sample");
+	text.value = "Edited sample";
+	text.dispatchEvent(new Event("input"));
+	const readers = Array.from(document.querySelectorAll("tp-text-to-speech"));
+	expect(readers.map((r) => r.getAttribute("value"))).toEqual([
+		"Edited sample",
+		"Edited sample",
+	]);
+	expect(readers[1]?.getAttribute("engine")).toBe("kokoro");
+	expect(readers[1]?.lang).toBe(lang);
+});

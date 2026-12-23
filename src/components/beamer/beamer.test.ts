@@ -18,6 +18,11 @@ it("shares the cursor between arrows, public actions, keys and slider", () => {
 	expect(controls?.value).toBe("");
 	expect(controls?.querySelector("tp-fullscreen")).toBeNull();
 	el.next();
+	const deck = el.querySelector("article");
+	el.device = "4:3";
+	expect(deck?.style.getPropertyValue("--tp-beamer-device-ratio")).toBe("4/3");
+	el.removeAttribute("device");
+	expect(deck?.style.getPropertyValue("--tp-beamer-device-ratio")).toBe("");
 	expect(counter()).toBe("1.2/3");
 	el.centered = true;
 	el.querySelector<HTMLElement>('[label="Next step or slide"]')?.click();
