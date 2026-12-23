@@ -2,6 +2,8 @@
  * @module utilities/code-and-viewers/html-code
  * @summary Utilities for formatting HTML code snippets for display.
  */
+/** HTML void elements must be serialized without an end tag. */
+export declare function isHtmlVoidTag(tag: string): boolean;
 /**
  * Formats raw HTML source for readable display.
  *
