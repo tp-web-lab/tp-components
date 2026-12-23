@@ -15,8 +15,10 @@ function mount(attrs: Record<string, string> = {}) {
 	document.body.append(viewer);
 	return viewer;
 }
-afterEach(() => {
+afterEach(async () => {
 	document.body.replaceChildren();
+	// Let the editor finish its deferred height measurement before jsdom teardown.
+	await new Promise<void>((resolve) => setTimeout(resolve, 0));
 	vi.restoreAllMocks();
 	vi.unstubAllGlobals();
 });

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   dedentRestructuredTextSource,
@@ -8,6 +8,10 @@ import {
 afterEach(() => {
   vi.unstubAllGlobals();
   document.body.innerHTML = '';
+});
+
+afterAll(async () => {
+  await vi.dynamicImportSettled();
 });
 
 async function waitFor(predicate: () => boolean): Promise<void> {

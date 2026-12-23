@@ -209,12 +209,9 @@ describe("tp-fill-blank-question", () => {
 
 			expect(el.querySelector("tp-fill-blank")).not.toBeNull();
 			expect(source).toContain("<dt>Form</dt>");
-			expect(source).toContain(
-				'<input name="blank1" placeholder="go"></input>',
-			);
-			expect(source).toContain(
-				'<input name="blank2" placeholder="forgive"></input>',
-			);
+			expect(source).toContain('<input name="blank1" placeholder="go">');
+			expect(source).toContain('<input name="blank2" placeholder="forgive">');
+			expect(source).not.toContain("</input>");
 			expect(source).not.toContain("<tp-fill-blank>");
 			expect(source).not.toContain("<tp-fill-blank ");
 			expect(source).not.toContain("data-tp-fill-blank");
