@@ -16,6 +16,7 @@
 
 import { dedent } from "../../utilities/code.js";
 import { ensureCodeBlockCopyButtons } from "../../utilities/code-block-copy.js";
+import { isHtmlVoidTag } from "../../utilities/html-code.js";
 import { ensureTableColumnWidths } from "../../utilities/table-column-widths.js";
 import baseStyle from "./base.css?inline";
 import resetStyle from "./tp-reset.css?inline";
@@ -1192,6 +1193,8 @@ export class TpBase extends HTMLElement {
 			);
 		const openTag = [tagName, ...attributes].join(" ");
 
+		if (isHtmlVoidTag(tagName)) return `<${openTag}>`;
+
 		if (this.isContentlessGeneratedComponent(tagName)) {
 			return `<${openTag}></${tagName}>`;
 		}
@@ -1236,6 +1239,8 @@ export class TpBase extends HTMLElement {
 					: `${attribute.name}="${escapeHtml(attribute.value)}"`,
 			);
 		const openTag = [tagName, ...attributes].join(" ");
+
+		if (isHtmlVoidTag(tagName)) return `<${openTag}>`;
 
 		if (this.isContentlessGeneratedComponent(tagName)) {
 			return `<${openTag}></${tagName}>`;

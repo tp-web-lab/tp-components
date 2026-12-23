@@ -770,7 +770,7 @@ describe("<tp-base>", () => {
 			})),
 		);
 		document.body.innerHTML =
-			'<tp-base-fixture data-tp-help-src="/help/fixture.json" tabindex="0"><p>Preview content</p></tp-base-fixture>';
+			'<tp-base-fixture data-tp-help-src="/help/fixture.json" tabindex="0"><p>Preview content<br>Second line<br><br>After a blank line</p></tp-base-fixture>';
 		await flush();
 		const fixture = required(
 			document.querySelector<TpBaseFixture>("tp-base-fixture"),
@@ -827,7 +827,9 @@ describe("<tp-base>", () => {
 				.querySelector("tp-base-fixture"),
 		);
 		expect(clone).not.toBe(fixture);
-		expect(clone.textContent).toContain("Preview content");
+		expect(clone.querySelector("p")?.innerHTML).toBe(
+			"Preview content<br>Second line<br><br>After a blank line",
+		);
 		expect(clone.getAttribute("label")).toBe("At request time");
 		for (const name of ["role", "popover", "style", "lang"]) {
 			expect(clone.hasAttribute(name)).toBe(false);

@@ -22,6 +22,11 @@ const VOID_TAGS = new Set([
 	"wbr",
 ]);
 
+/** HTML void elements must be serialized without an end tag. */
+export function isHtmlVoidTag(tag: string): boolean {
+	return VOID_TAGS.has(tag);
+}
+
 const RAW_TEXT_TAGS = new Set(["script", "style"]);
 const INLINE_TAGS = new Set([
 	"a",
@@ -149,7 +154,7 @@ function serializeInlineNode(node: Node): string {
 	const tag = element.tagName.toLowerCase();
 	const attrs = readAttributes(element);
 	const openTag = attrs === "" ? `<${tag}>` : `<${tag} ${attrs}>`;
-	if (VOID_TAGS.has(tag)) {
+	if (isHtmlVoidTag(tag)) {
 		return openTag;
 	}
 
@@ -178,7 +183,7 @@ function serializeNode(node: Node, level: number, lines: string[]): void {
 	const indent = "  ".repeat(level);
 	const openTag = attrs === "" ? `<${tag}>` : `<${tag} ${attrs}>`;
 
-	if (VOID_TAGS.has(tag)) {
+	if (isHtmlVoidTag(tag)) {
 		lines.push(`${indent}${openTag}`);
 		return;
 	}

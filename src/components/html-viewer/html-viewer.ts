@@ -45,7 +45,10 @@
 import { escapeHtmlAttribute as escapeHtml } from "@tp/tp-utilities/html";
 import { dedent } from "../../utilities/code.js";
 import { componentScriptSelector } from "../../utilities/component-script.js";
-import { formatHtmlForDisplay } from "../../utilities/html-code.js";
+import {
+	formatHtmlForDisplay,
+	isHtmlVoidTag,
+} from "../../utilities/html-code.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import {
 	getComponentSourceBaseUrl,
@@ -90,22 +93,6 @@ const VIEWER_LOADER_IMPORT = `<script type="module">
 </script>`;
 const VIEWER_LOADER_BLOCK = `${VIEWER_LOADER_COMMENT}
 ${VIEWER_LOADER_IMPORT}`;
-const HTML_VOID_TAGS = new Set([
-	"area",
-	"base",
-	"br",
-	"col",
-	"embed",
-	"hr",
-	"img",
-	"input",
-	"link",
-	"meta",
-	"param",
-	"source",
-	"track",
-	"wbr",
-]);
 
 function escapeAttribute(value: string): string {
 	return value
@@ -427,7 +414,7 @@ function serializeViewerSourceNode(node: ChildNode): string {
 			];
 		});
 	const openTag = [tagName, ...attributes].join(" ");
-	if (HTML_VOID_TAGS.has(tagName)) {
+	if (isHtmlVoidTag(tagName)) {
 		return `<${openTag}>`;
 	}
 
