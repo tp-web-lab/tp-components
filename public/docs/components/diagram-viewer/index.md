@@ -29,7 +29,8 @@ value attribute
   <tp-diagram-viewer show-code value="flowchart LR&#10;  Rain --&gt; River&#10;  River --&gt; Sea"></tp-diagram-viewer>
   ```
 
-internal script for inline source. The next tab shows the accepted script type.
+internal HTML
+: Place plain source text directly inside `<tp-diagram-viewer>`. Use the internal script form for source containing HTML markup.
 
 internal script
 : ```html
@@ -62,13 +63,13 @@ The viewer uses the first available source in this order: **`src` â†’ `value` â†
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To load one or more source files, set `src` to a URL or comma-separated URLs.
 - To supply the initial source directly, set `value` to the source text.
 - To open the editor alongside the preview, add `show-code`.
 - To display compact controls, add `lite`.
 - To choose the layout, set `mode` to `default`, `lite` or `simple`.
-- To use Mermaid instead of the default Pele renderer, set `engine="mermaid"`.
+- To use Mermaid instead of the default Pele renderer, set `engine` to `mermaid`.
 - To name the preview, set `label` to a short description.
 - To select a help manifest, set `data-tp-help-src` to its URL.
 - To resolve relative links against another document, set `data-tp-markdown-source` to its URL.

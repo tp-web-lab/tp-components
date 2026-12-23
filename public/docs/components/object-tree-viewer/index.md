@@ -31,6 +31,9 @@ no content
 value attribute
 : Set `value` to a JSON string such as `{"count":3}`.
 
+internal HTML
+: Place plain source text directly inside `<tp-object-tree-viewer>`. Use the internal script form for source containing HTML markup.
+
 internal script
 : Put JSON in a child `script[type="tp/json"]` or `script[type="application/json"]`. The component also accepts `tp/object-tree-viewer` and `tp/tp-object-tree-viewer`.
 
@@ -50,8 +53,8 @@ Javascript API
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
-- Set `value` to the initial JSON source.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
+- To supply the initial source directly, set `value` to the initial JSON source.
 - To open the compact viewer, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To show the source alongside the rendered output on load, add the boolean `show-code` attribute.

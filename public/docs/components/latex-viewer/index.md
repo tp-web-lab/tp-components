@@ -61,7 +61,7 @@ Javascript API
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To run JavaScript supplied by `\wcScript` or `\rawhtml` in the preview iframe, add `allow-script`.
 - To open the compact viewer, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.

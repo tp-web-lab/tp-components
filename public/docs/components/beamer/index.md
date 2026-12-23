@@ -31,6 +31,9 @@ no content
 value attribute
 : Set `value` to a sequence of frames such as `\begin{frame}{Question}Why?\end{frame}`.
 
+internal HTML
+: Place plain source text directly inside `<tp-beamer>`. Use the internal script form for source containing HTML markup.
+
 internal script
 : Use `<script type="tp/beamer">` to preserve TeX commands. The component also accepts `tp/latex` and `tp/tp-beamer`.
 
@@ -48,15 +51,29 @@ Javascript API
 
 ### Initial configuration
 
-- All presentation tools start unchecked. Open **Controllers** beside the arrows and select **Fullscreen** to show the fullscreen button.
-- Add `centered` to center content vertically between the frame title and navigation.
-- Set `--tp-beamer-font-size` to adjust the default 24 px text size. Use `--tp-beamer-fullscreen-font-size` to override automatic fullscreen sizing.
+- To load a presentation, set `src` to the URL of a Beamer file.
+- To supply a presentation directly, set `value` to the Beamer source.
+- To center content vertically between the frame title and navigation, add the boolean `centered` attribute.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
 ### Keyboard shortcuts
 
-Focus the presentation. Press <kbd>Right</kbd> or <kbd>Left</kbd> to step through overlays. Use <kbd>PageDown</kbd> and <kbd>PageUp</kbd> to skip between frames. <kbd>Home</kbd> and <kbd>End</kbd> jump to the beginning and end.
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To advance one step, press <kbd>ArrowRight</kbd>.
+- To go back one step, press <kbd>ArrowLeft</kbd>.
+- To go to the next frame, press <kbd>PageDown</kbd>.
+- To go to the previous frame, press <kbd>PageUp</kbd>.
+- To go to the beginning, press <kbd>Home</kbd>.
+- To go to the end, press <kbd>End</kbd>.
 
 ### Authoring
+
+- All presentation tools start unchecked. Open **Controllers** beside the arrows and select **Fullscreen** to show the fullscreen button.
+- Set `--tp-beamer-font-size` to adjust the default 24 px text size. Use `--tp-beamer-fullscreen-font-size` to override automatic fullscreen sizing.
 
 Supply a full `\documentclass{beamer}` document or just its frames. Use `\pause` to reveal part of a frame. The counter `1.2/3` means the second step of the first frame in a three-frame presentation. Each dot on the slider selects a frame.
 

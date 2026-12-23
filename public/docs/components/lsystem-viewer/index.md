@@ -29,7 +29,8 @@ value attribute
   <tp-lsystem-viewer show-code value="axiom: F&#10;iterations: 3&#10;angle: 60&#10;rule: F =&gt; F+F--F+F"></tp-lsystem-viewer>
   ```
 
-internal script for inline source. The next tab shows the accepted script type.
+internal HTML
+: Place plain source text directly inside `<tp-lsystem-viewer>`. Use the internal script form for source containing HTML markup.
 
 internal script
 : ```html
@@ -63,7 +64,7 @@ The viewer uses the first available source in this order: **`src` â†’ `value` â†
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To load one or more source files, set `src` to a URL or comma-separated URLs.
 - To supply the initial source directly, set `value` to the source text.
 - To open the editor alongside the preview, add `show-code`.

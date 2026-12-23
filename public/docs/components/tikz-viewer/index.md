@@ -31,6 +31,9 @@ no content
 value attribute
 : Set `value` to a drawing command such as `\draw (0,0) circle (1);`.
 
+internal HTML
+: Place plain source text directly inside `<tp-tikz-viewer>`. Use the internal script form for source containing HTML markup.
+
 internal script
 : Put literal TikZ in a child `script[type="tp/tikz"]` to preserve backslashes.
 
@@ -56,10 +59,11 @@ Javascript API
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
-- Set `label` to a short description of the drawing.
-- Set `libraries` to a comma-separated list such as `calc,arrows.meta`.
-- Set `scale` to a positive number to resize the drawing without recompiling it.
+- To supply a drawing directly, set `value` to the TikZ source.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
+- To describe the drawing, set `label` to a short description of the drawing.
+- To load TikZ libraries, set `libraries` to a comma-separated list such as `calc,arrows.meta`.
+- To resize the drawing without recompiling it, set `scale` to a positive number.
 - To open the compact viewer, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To show the source alongside the rendered output on load, add the boolean `show-code` attribute.

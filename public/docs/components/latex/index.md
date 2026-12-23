@@ -58,6 +58,7 @@ Javascript API
 
 ### Initial configuration
 
+- To center Beamer content vertically between the frame title and navigation, add the boolean `centered` attribute.
 - To load a LaTeX document, set `src` to its URL.
 - To supply LaTeX source inline, set `value` to its text.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.

@@ -65,6 +65,7 @@ Javascript API
 
 ### Initial configuration
 
+- To prevent edits to the source, add the boolean `readonly` attribute.
 - To open the compact interface when no mode is specified, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To load a project, set `repository` to the directory path.

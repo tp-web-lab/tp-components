@@ -29,7 +29,8 @@ value attribute
   <tp-xy-plot-viewer show-code value="x-axis = [-6, 6]&#10;y-axis = [-2, 2]&#10;curve Sine = function(x, sin(x))"></tp-xy-plot-viewer>
   ```
 
-internal script for inline source. The next tab shows the accepted script type.
+internal HTML
+: Place plain source text directly inside `<tp-xy-plot-viewer>`. Use the internal script form for source containing HTML markup.
 
 internal script
 : ```html
@@ -62,7 +63,7 @@ The viewer uses the first available source in this order: **`src` â†’ `value` â†
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To load one or more source files, set `src` to a URL or comma-separated URLs.
 - To supply the initial source directly, set `value` to the source text.
 - To open the editor alongside the preview, add `show-code`.

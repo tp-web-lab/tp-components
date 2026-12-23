@@ -54,8 +54,6 @@ Javascript API
 
 ### Initial configuration
 
-- Open **Controllers** to the right of the navigation arrows to choose tools for this presentation. All tools, including **Fullscreen**, start unchecked. The selection stays in effect as you change slides.
-
 - To choose how slides advance automatically, set `auto` to `notes` or `timing`.
 - To retain a legacy brand setting, set `brand` to the legacy preset; use the toolbar to change the appearance.
 - To link the toolbar to the source repository, set `git` to the repository URL.
@@ -86,6 +84,8 @@ Javascript API
 - To select the last slide, press <kbd>End</kbd> on the slide slider.
 
 ### Authoring
+
+- Open **Controllers** to the right of the navigation arrows to choose tools for this presentation. All tools, including **Fullscreen**, start unchecked. The selection stays in effect as you change slides.
 
 ```html
 <tp-html-multi-slides repository="/slides"></tp-html-multi-slides>

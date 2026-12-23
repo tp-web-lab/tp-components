@@ -5,7 +5,8 @@ import "../html-multi-pages/html-multi-pages.js";
 import "../asciidoc-multi-pages/asciidoc-multi-pages.js";
 import "../restructuredtext-multi-pages/restructuredtext-multi-pages.js";
 
-afterEach(() => {
+afterEach(async () => {
+	await vi.dynamicImportSettled();
 	document.body.replaceChildren();
 	vi.unstubAllGlobals();
 });

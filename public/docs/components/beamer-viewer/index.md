@@ -31,10 +31,14 @@ no content
 value attribute
 : Set `value` to a sequence of frames such as `\begin{frame}{Question}Why?\end{frame}`.
 
+internal HTML
+: Place plain source text directly inside `<tp-beamer-viewer>`. Use the internal script form for source containing HTML markup.
+
 internal script
 : Use `<script type="tp/beamer">` to preserve TeX commands. The component also accepts `tp/latex` and `tp/tp-beamer-viewer`.
 
   Separate presentations with lines such as `% !tp-example Motion` and `% !tp-example Outline` in default mode.
+
 external file
 : Load [motion.tex](examples/motion.tex) with `src`. The file takes precedence over `value`, followed by the internal script and direct text.
 
@@ -49,21 +53,34 @@ Javascript API
 
 ### Initial configuration
 
-- All presentation tools start unchecked. Open **Controllers** beside the arrows and select **Fullscreen** to show the fullscreen button.
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
-- Add `centered` to center content vertically between the frame title and navigation.
-- Set `--tp-beamer-font-size` to adjust the default 24 px text size. Use `--tp-beamer-fullscreen-font-size` to override automatic fullscreen sizing.
+- To supply a presentation directly, set `value` to the Beamer source.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
+- To center content vertically between the frame title and navigation, add the boolean `centered` attribute.
 - To open the compact viewer, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To show the source alongside the rendered output on load, add the boolean `show-code` attribute.
 - To load Beamer examples, set `src` to one URL or a comma-separated list of URLs.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
 
 ### Keyboard shortcuts
 
-Focus the presentation. Press <kbd>Right</kbd> or <kbd>Left</kbd> to step through overlays. Use <kbd>PageDown</kbd> and <kbd>PageUp</kbd> to skip between frames. <kbd>Home</kbd> and <kbd>End</kbd> jump to the beginning and end.
-In the editor, press <kbd>Shift</kbd>+<kbd>Enter</kbd> to run the source.
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To advance one step, press <kbd>ArrowRight</kbd>.
+- To go back one step, press <kbd>ArrowLeft</kbd>.
+- To go to the next frame, press <kbd>PageDown</kbd>.
+- To go to the previous frame, press <kbd>PageUp</kbd>.
+- To go to the beginning, press <kbd>Home</kbd>.
+- To go to the end, press <kbd>End</kbd>.
+- To run the source in the editor, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
 
 ### Authoring
+
+- All presentation tools start unchecked. Open **Controllers** beside the arrows and select **Fullscreen** to show the fullscreen button.
+- Set `--tp-beamer-font-size` to adjust the default 24 px text size. Use `--tp-beamer-fullscreen-font-size` to override automatic fullscreen sizing.
 
 Supply a full `\documentclass{beamer}` document or just its frames. Use `\pause` to reveal part of a frame. The counter `1.2/3` means the second step of the first frame in a three-frame presentation. Each dot on the slider selects a frame.
 

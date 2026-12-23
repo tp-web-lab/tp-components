@@ -62,7 +62,7 @@ Javascript API
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To load one or more programs, set `src` to a URL or comma-separated URLs.
 - To supply the initial program directly, set `value` to the Turtle instructions.
 - To open the editor alongside the drawing, add `show-code`.

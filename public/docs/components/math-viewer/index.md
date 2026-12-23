@@ -33,6 +33,9 @@ no content
 value attribute
 : Set `value` to an expression such as `x^2 + y^2 = r^2` without surrounding delimiters.
 
+internal HTML
+: Place plain source text directly inside `<tp-math-viewer>`. Use the internal script form for source containing HTML markup.
+
 internal script
 : Put the expression in a child `script[type="tp/math"]` to preserve backslashes. The viewer also accepts `tp/txt`, `tp/math-viewer` and `tp/tp-math-viewer`.
 
@@ -53,11 +56,11 @@ Javascript API
 
 ### Initial configuration
 
-- Add `readonly` to prevent edits to the source. Readers can still select and copy code and use the viewer controls.
-- Set `value` to the initial expression without delimiters.
-- Set `notation` to `latexmath` (default) or `asciimath` to select the input syntax. The **LaTeXMath ⇄** or **AsciiMath ⇄** toolbar button calls `toggleNotation()` to reinterpret the current source without translating it.
-- Add `displaystyle` to center the expression and use display style.
-- Set `label` to a readable description of the formula.
+- To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
+- To supply the initial source directly, set `value` to the initial expression without delimiters.
+- To choose the input syntax, set `notation` to `latexmath` (default) or `asciimath`. The **LaTeXMath ⇄** or **AsciiMath ⇄** toolbar button calls `toggleNotation()` to reinterpret the current source without translating it.
+- To center the expression and use display style, add the boolean `displaystyle` attribute.
+- To describe the formula, set `label` to a readable description of the formula.
 - To open the compact viewer, add the boolean `lite` attribute.
 - To choose the presentation mode, set `mode` to `default`, `lite` or `simple`.
 - To show the source alongside the rendered output on load, add the boolean `show-code` attribute.
