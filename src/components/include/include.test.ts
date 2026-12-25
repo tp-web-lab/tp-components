@@ -685,13 +685,22 @@ describe("<tp-include>", () => {
 	])("converts %s before dispatching load", async (extension, source) => {
 		vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(source)));
 		const element = document.createElement("tp-include") as TpInclude;
-		const loaded = vi.fn(() =>
-			expect(element.querySelector("strong")?.textContent).toBe("Converted"),
-		);
-		element.addEventListener("tp-include-load", loaded);
+		// Lazy converter imports can outlast the default polling timeout under coverage.
+		const loaded = vi.fn(() => element.querySelector("strong")?.textContent);
+		const ready = new Promise<void>((resolve, reject) => {
+			element.addEventListener("tp-include-load", () => {
+				loaded();
+				resolve();
+			});
+			element.addEventListener("tp-include-error", (event) => {
+				reject(new Error((event as CustomEvent).detail.error));
+			});
+		});
 		element.src = `/notice.${extension}?version=1`;
 		document.body.append(element);
-		await vi.waitFor(() => expect(loaded).toHaveBeenCalledOnce());
+		await ready;
+		expect(loaded).toHaveBeenCalledOnce();
+		expect(loaded).toHaveReturnedWith("Converted");
 	});
 	it("keeps raw markup literal", async () => {
 		vi.stubGlobal(
