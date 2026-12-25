@@ -68,6 +68,8 @@ This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
+Files ending in `.song` display the :tp-icon:{name="metronome" library="components"} metronome icon. Extension matching ignores case.
+
 Use `<tp-file-tree>` as shown below.
 
 ```html

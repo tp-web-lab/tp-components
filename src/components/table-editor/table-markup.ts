@@ -364,6 +364,8 @@ function serializeTableContent(data: TableData, format: TableFormat): string {
 		if (format === "html")
 			return `<tp-math mode="${mode}" value="${escapeTableHtml(source)}"${display ? " displaystyle" : ""}></tp-math>`;
 		if (format === "markdown") {
+			if (!display && !source.includes("`") && source.trim())
+				return `:${mode}:\`${source}\``;
 			const ticks = "`".repeat(
 				Math.max(
 					0,
@@ -507,9 +509,9 @@ function serializeTableContent(data: TableData, format: TableFormat): string {
 		const grid = Array.from({ length: (ys.at(-1) ?? 0) + 1 }, () =>
 			Array<string>((xs.at(-1) ?? 0) + 1).fill(" "),
 		);
-		values.forEach((values, row) => {
-			values.forEach((value, column) => {
-				if (tableCellCovered(data, row, column)) return;
+		for (const [row, rowValues] of values.entries()) {
+			for (const [column, value] of rowValues.entries()) {
+				if (tableCellCovered(data, row, column)) continue;
 				const merge = tableMergeAt(data, row, column);
 				const left = xs[column] ?? 0,
 					right = xs[column + (merge?.colspan ?? 1)] ?? 0;
@@ -526,12 +528,12 @@ function serializeTableContent(data: TableData, format: TableFormat): string {
 					grid[y]?.splice(left, 1, grid[y]?.[left] === "+" ? "+" : "|");
 					grid[y]?.splice(right, 1, grid[y]?.[right] === "+" ? "+" : "|");
 				}
-				value.split("\n").forEach((line, lineIndex) => {
+				for (const [lineIndex, line] of value.split("\n").entries()) {
 					for (let i = 0; i < line.length; i++)
 						grid[top + 1 + lineIndex]?.splice(left + 2 + i, 1, line[i] ?? "");
-				});
-			});
-		});
+				}
+			}
+		}
 		const lines = grid.map((row) => row.join(""));
 		return decorateRst(
 			caption
@@ -543,15 +545,15 @@ function serializeTableContent(data: TableData, format: TableFormat): string {
 	if (format === "markdown") {
 		const row = (values: string[], index: number): string => {
 			let result = "|";
-			values.forEach((value, column) => {
+			for (const [column, value] of values.entries()) {
 				const merge = tableMergeAt(data, index, column);
-				if (merge && column !== merge.column) return;
+				if (merge && column !== merge.column) continue;
 				const content =
 					merge && index !== merge.row
 						? "^^"
 						: `${styled && index >= 0 ? `[${data.cellHorizontalAlignments ? `${horizontal(index, column) === "right" ? "-:" : horizontal(index, column) === "center" ? ":-:" : ":-"},` : ""}${vertical(index, column) === "bottom" ? "v" : vertical(index, column) === "middle" ? "=" : "^"}] ` : ""}${cell(value, index, column)}`;
 				result += ` ${content} ${"|".repeat(merge?.colspan ?? 1)}`;
-			});
+			}
 			return result;
 		};
 		return [

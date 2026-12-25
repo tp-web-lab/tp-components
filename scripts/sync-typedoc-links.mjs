@@ -68,4 +68,4 @@ for (const componentDirectory of readdirSync(componentsRoot)) {
 
 console.log(`Linked ${linked} component pages to the generated TypeDoc API.`);
 
-writeComponentApiMap(componentsRoot, join(root, 'public/api'));
+writeComponentApiMap(componentsRoot, join(root, 'public/api'), docsRoot);

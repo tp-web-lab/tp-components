@@ -1,0 +1,28 @@
+tp-pickers {
+  --tp-pickers-drawer-width: min(52rem, 100vw);
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: var(--tp-toolbar-section-gap, 0.25rem);
+  direction: ltr;
+}
+tp-pickers:is([position="top"], [position="down"]) { flex-direction: column; }
+tp-pickers:is([position="left"], [position="top"]) > tp-toolbar { order: -1; }
+tp-pickers > tp-icon-button { flex: none; min-inline-size: max-content; }
+tp-pickers > tp-toolbar[data-orientation] {
+  position: static;
+  flex: none;
+  inline-size: max-content;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 0;
+  align-self: center;
+  padding: 0;
+  gap: 0;
+  z-index: auto;
+}
+tp-pickers > tp-toolbar[hidden], tp-pickers > tp-toolbar > [data-toolbar-start] > [hidden] { display: none !important; }
+tp-pickers > tp-dropdown { inline-size: max-content; padding: .5rem; background: var(--tp-paper-color); color: var(--tp-text-body); }
+tp-pickers > tp-dropdown > tp-divider { margin-block: .4rem; }
+tp-pickers > tp-dropdown tp-checkbox-list { display: block; margin: 0; --tp-checkbox-list-marker-width: 0px; --tp-checkbox-list-marker-gap: 0px; }
+tp-pickers > tp-dropdown tp-checkbox-list > ul { padding-inline-start: 0; }

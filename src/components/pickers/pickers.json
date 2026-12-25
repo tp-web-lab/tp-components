@@ -1,0 +1,179 @@
+{
+  "tagname": "tp-pickers",
+  "classname": "TpPickers",
+  "superclass": "TpRenderable",
+  "description": "Selects which picker buttons appear beside a menu.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-pickers value=\"emoji,symbol\"></tp-pickers>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "position",
+      "description": "Position of the selected buttons relative to the menu. Top and down arrange them vertically.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"left\" | \"right\" | \"top\" | \"down\"",
+      "default": "\"right\""
+    },
+    {
+      "name": "value",
+      "description": "Comma-separated visible pickers (color, emoji, formula, icon, symbol).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectPickers(value: string): void",
+      "inherited": false,
+      "description": "Selects the visible pickers and reports the resulting selection."
+    },
+    {
+      "name": "toggleColorPicker(): void",
+      "inherited": false,
+      "description": "Opens or closes the color picker."
+    },
+    {
+      "name": "toggleEmojiPicker(): void",
+      "inherited": false,
+      "description": "Opens or closes the emoji picker."
+    },
+    {
+      "name": "toggleFormulaPicker(): void",
+      "inherited": false,
+      "description": "Opens or closes the formula picker."
+    },
+    {
+      "name": "toggleIconPicker(): void",
+      "inherited": false,
+      "description": "Opens or closes the icon picker."
+    },
+    {
+      "name": "toggleMenu(): void",
+      "inherited": false,
+      "description": "Opens or closes the menu and focuses the first checkbox on opening."
+    },
+    {
+      "name": "toggleSymbolPicker(): void",
+      "inherited": false,
+      "description": "Opens or closes the symbol picker."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-pickers-change",
+      "emitted": true,
+      "description": "Emitted when the selection changes through the menu or selection method.",
+      "detail": "{ value: string; pickers: string[] }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-pickers-drawer-width",
+      "default": "min(52rem, 100vw)",
+      "description": "Width of the drawer, default min(52rem, 100vw)."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-checkbox-list",
+      "summary": "Transforms a list into a group of checkboxes."
+    },
+    {
+      "name": "tp-color-picker",
+      "summary": "Viewer for base color tokens defined in `components/base/tp.css`."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-emoji-picker",
+      "summary": "Unicode Emoji 17.0 picker."
+    },
+    {
+      "name": "tp-formula-picker",
+      "summary": "Browses and selects spreadsheet functions."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-icon-picker",
+      "summary": "Icon picker that lists built-in icons from `icon-internal`"
+    },
+    {
+      "name": "tp-symbol-picker",
+      "summary": "HTML named-character symbol picker."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-pickers></tp-pickers>\n  ```\n\nvalue attribute\n: Set `value` to a comma-separated selection.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/pickers/pickers.js\";\n\n  const component = document.createElement(\"tp-pickers\");\n  component.setAttribute(\"value\", \"color,emoji\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Pickers",
+    "introduction": "The custom `<tp-pickers>` element selects which picker buttons appear beside a menu.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"pickers\" library=\"components\" size=\"2em\"} Pickers | Opens or closes the selection dropdown. |\n| All pickers | Shows all pickers when some or none are visible. Hides all when all are visible. A partial check indicates a mixed selection. |\n| Color, Emoji, Formula, Icon, Symbol | Shows or hides the corresponding button in the toolbar beside the menu. Checked choices are visible. |\n| Outside the dropdown | Closes the selection dropdown. |\n| :tp-icon:{name=\"color-picker\" library=\"components\" size=\"2em\"} Color picker | Opens or closes the color picker drawer. |\n| :tp-icon:{name=\"emoji-picker\" library=\"components\" size=\"2em\"} Emoji picker | Opens or closes the emoji picker drawer. |\n| :tp-icon:{name=\"formula-picker\" library=\"components\" size=\"2em\"} Formula picker | Opens or closes the formula picker drawer. |\n| :tp-icon:{name=\"icon-picker\" library=\"components\" size=\"2em\"} Icon picker | Opens or closes the icon picker drawer. |\n| :tp-icon:{name=\"symbol-picker\" library=\"components\" size=\"2em\"} Symbol picker | Opens or closes the symbol picker drawer. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Pickers | Opens or closes the dropdown. Opening focuses All pickers. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Moves between visible controls and checkboxes. |\n| <kbd>Space</kbd> on a checkbox | Shows or hides the corresponding button. All pickers changes the whole selection. |\n| <kbd>Escape</kbd> | Closes the dropdown and returns focus to Pickers. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Space",
+        "description": "Toggles the focused checkbox."
+      },
+      {
+        "key": "Escape",
+        "description": "Closes the selection menu and focuses its trigger."
+      },
+      {
+        "key": "Enter / Space",
+        "description": "Activates the focused button."
+      }
+    ]
+  }
+}

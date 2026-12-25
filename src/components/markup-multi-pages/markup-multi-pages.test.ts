@@ -7,6 +7,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TpCodeEditor } from "../code-editor/code-editor.js";
 import { TpMarkupMultiPages } from "./markup-multi-pages.js";
 
+// jsdom cannot resolve the switcher's mixed rem/% flex-basis when CodeMirror measures the drawer.
+vi.mock("../switcher/switcher.css?inline", () => ({
+	default: "tp-switcher > * { flex-basis: 100%; }",
+}));
+
 function createLocalStorageMock(): Storage {
 	const data = new Map<string, string>();
 	return {
@@ -389,7 +394,7 @@ describe("<tp-markup-multi-pages>", () => {
 		const heading = element.querySelector("main h1");
 		await invoke<Promise<void>>(element, "toggleSourceMode");
 		const editor = element.querySelector(
-			"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+			"tp-drawer[data-role=source-drawer][open] tp-markup-converter",
 		);
 		expect(element.querySelector("main h1")).toBe(heading);
 		expect(element.querySelector("main tp-code-editor")).toBeNull();
@@ -431,9 +436,14 @@ describe("<tp-markup-multi-pages>", () => {
 		document.body.append(element);
 		const title = () => element.querySelector("main h1")?.textContent;
 		await vi.waitFor(() => expect(title()).toBe("Published"));
-		const editor = () =>
-			element.querySelector("tp-drawer tp-code-editor") as TpCodeEditor;
+		const editor = () => {
+			const converter = element.querySelector("tp-drawer tp-markup-converter");
+			return converter?.querySelector(
+				`[data-converter-format="${converter.getAttribute("language")}"] tp-code-editor`,
+			) as TpCodeEditor;
+		};
 		await element.toggleSourceMode();
+		await vi.waitFor(() => expect(editor()).toBeTruthy());
 		editor().setValue("# Applied");
 		await element.playSource();
 		await vi.waitFor(() => expect(title()).toContain("Applied"));
@@ -441,14 +451,14 @@ describe("<tp-markup-multi-pages>", () => {
 		editor().dispatchEvent(new CustomEvent("tp-code-editor-input"));
 		await invoke<Promise<void>>(element, "navigate", "/docs/other.html");
 		await element.toggleSourceMode();
-		expect(editor().getAttribute("value")).toBe("<h1>Other</h1>");
+		await vi.waitFor(() => expect(editor()?.getValue()).toBe("<h1>Other</h1>"));
 		await invoke<Promise<void>>(element, "navigate", "/docs/cover.md");
 		await vi.waitFor(() => expect(title()).toContain("Applied"));
 		await element.toggleSourceMode();
-		expect(editor().getAttribute("value")).toBe("# Pending");
+		await vi.waitFor(() => expect(editor()?.getValue()).toBe("# Pending"));
 		await element.resetSource();
 		expect(title()).toBe("Published");
-		expect(editor().getValue()).toBe("# Original");
+		await vi.waitFor(() => expect(editor()?.getValue()).toBe("# Original"));
 	});
 
 	it("choisit le renderer selon l’extension du fichier", () => {
@@ -498,7 +508,7 @@ describe("<tp-markup-multi-pages>", () => {
 		document.body.append(element);
 		await waitFor(() => element.querySelector("main h1") !== null);
 
-		expect(element.querySelector<HTMLElement>("tp-lang")?.hidden).toBe(true);
+		expect(element.querySelector("tp-lang")).toBeNull();
 	});
 
 	it("affiche les langues déclarées sans rechercher de traductions", async () => {
@@ -511,6 +521,7 @@ describe("<tp-markup-multi-pages>", () => {
 		element.setAttribute("langs", "fr,en");
 		document.body.append(element);
 		await waitFor(() => element.querySelector("main h1") !== null);
+		element.querySelector("tp-control")?.selectControllers("lang");
 		expect(element.querySelector<HTMLElement>("tp-lang")?.hidden).toBe(false);
 		expect(
 			vi
@@ -561,7 +572,7 @@ describe("<tp-markup-multi-pages>", () => {
 		).toBe(false);
 	});
 
-	it("affiche le code AsciiDoc dans un éditeur en lecture seule", async () => {
+	it("opens the converter on the AsciiDoc tab", async () => {
 		mockDocsFetch({
 			"/docs/sidebar.md": "- [Page](page.adoc)",
 			"/docs/cover.md": "# Cover",
@@ -573,18 +584,27 @@ describe("<tp-markup-multi-pages>", () => {
 		element.setAttribute("repository", "/docs");
 		document.body.append(element);
 		await waitFor(() => element.querySelector("main tp-asciidoc") !== null);
-		element.querySelector<HTMLElement>('[data-action="code"]')?.click();
+		element.querySelector("tp-tools")?.selectTools("code");
+		element
+			.querySelector<HTMLElement>("tp-tools tp-code-viewer tp-icon-button")
+			?.click();
 		await waitFor(
 			() =>
 				element.querySelector(
-					"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+					"tp-drawer[data-role=source-drawer][open] tp-markup-converter",
 				) !== null,
 		);
 		const editor = element.querySelector(
-			"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+			"tp-drawer[data-role=source-drawer][open] tp-markup-converter",
 		);
 		expect(editor?.getAttribute("language")).toBe("asciidoc");
-		expect(editor?.hasAttribute("readonly")).toBe(false);
+		await vi.waitFor(() =>
+			expect(
+				editor
+					?.querySelector("[data-converter-formats]")
+					?.getAttribute("selected"),
+			).toBe("1"),
+		);
 		expect(editor?.getAttribute("value")).toBe("= Page\n:showtitle:");
 	});
 
@@ -602,24 +622,33 @@ describe("<tp-markup-multi-pages>", () => {
 		await waitFor(
 			() => element.querySelector("main tp-restructuredtext") !== null,
 		);
-		element.querySelector<HTMLElement>('[data-action="code"]')?.click();
+		element.querySelector("tp-tools")?.selectTools("code");
+		element
+			.querySelector<HTMLElement>("tp-tools tp-code-viewer tp-icon-button")
+			?.click();
 		await waitFor(
 			() =>
 				element.querySelector(
-					"tp-drawer[data-role=source-drawer][open] tp-code-editor .cm-line span",
+					"tp-drawer[data-role=source-drawer][open] tp-markup-converter [data-converter-format=restructuredtext] .cm-line span",
 				) !== null,
 		);
 		const editor = element.querySelector(
-			"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+			"tp-drawer[data-role=source-drawer][open] tp-markup-converter",
 		);
 		expect(editor?.getAttribute("language")).toBe("restructuredtext");
 		expect(editor?.getAttribute("value")).toBe("Page\n====\n\n.. tp-sudoku::");
-		expect(editor?.querySelector(".cm-line span")).toBeTruthy();
-		expect(editor?.querySelector("tp-sudoku")).toBeNull();
+		await vi.waitFor(() =>
+			expect(
+				editor?.querySelector(
+					"[data-converter-format=restructuredtext] .cm-line span",
+				),
+			).toBeTruthy(),
+		);
+		expect(editor?.querySelector("tp-code-editor tp-sudoku")).toBeNull();
 		await invoke<Promise<void>>(element, "navigate", "/docs/cover.md");
 		expect(
 			element.querySelector(
-				"tp-drawer[data-role=source-drawer][open] tp-code-editor",
+				"tp-drawer[data-role=source-drawer][open] tp-markup-converter",
 			),
 		).toBeNull();
 		expect(element.querySelector("main tp-markdown")).not.toBeNull();
@@ -750,7 +779,7 @@ describe("<tp-markup-multi-pages>", () => {
 			element.querySelector(".tp-markup-multi-pages-toolbar-label")
 				?.textContent,
 		).toBe("Guide");
-		expect(element.querySelector("tp-lang")?.getAttribute("langs")).toBe(
+		expect(element.querySelector("tp-control")?.getAttribute("langs")).toBe(
 			"fr,ar",
 		);
 		expect(
@@ -1189,11 +1218,19 @@ describe("<tp-markup-multi-pages>", () => {
 		const toggleSourceMode = vi.fn(async () => {});
 		setInternal(element, "goToCover", goToCover);
 		setInternal(element, "toggleSourceMode", toggleSourceMode);
-		invoke<void>(element, "render");
+		setInternal(
+			element,
+			"initialize",
+			vi.fn(async () => {}),
+		);
+		document.body.append(element);
 
 		element.querySelector<HTMLElement>('[data-action="home"]')?.click();
 		element.querySelector<HTMLElement>('[data-action="menu"]')?.click();
-		element.querySelector<HTMLElement>('[data-action="code"]')?.click();
+		element.querySelector("tp-tools")?.selectTools("code");
+		element
+			.querySelector<HTMLElement>("tp-tools tp-code-viewer tp-icon-button")
+			?.click();
 		await flush();
 
 		expect(goToCover).toHaveBeenCalledOnce();

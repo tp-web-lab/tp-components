@@ -1,0 +1,25 @@
+<tp-html-viewer label="tp-pickers" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Open the emoji or symbol picker and choose another picker from the menu.">
+      <tp-pickers value="emoji,symbol"></tp-pickers>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/pickers/pickers.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-pickers");
+      element1.setAttribute("value", "emoji,symbol");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+
+    <div role="example" label="Buttons on the left" data-description="Change the selection and watch the buttons appear to the left of the menu.">
+      <tp-pickers position="left" value="color,formula,icon"></tp-pickers>
+    </div>
+  </template>
+</tp-html-viewer>

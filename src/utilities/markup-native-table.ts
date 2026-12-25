@@ -145,7 +145,7 @@ export function markupNativeTable(
 	const borders: string[] = [];
 	const merges: NonNullable<TableData["merges"]> = [];
 	const grid: HTMLTableCellElement[][] = [];
-	[...table.rows].forEach((row, r) => {
+	for (const [r, row] of [...table.rows].entries()) {
 		grid[r] ??= [];
 		let c = 0;
 		for (const cell of [...row.cells]) {
@@ -185,16 +185,16 @@ export function markupNativeTable(
 			}
 			c += cell.colSpan;
 		}
-	});
+	}
 	if (grid.length !== table.rows.length) return undefined;
 	if (
 		borders.length &&
 		!["markdown", "asciidoc", "restructuredtext"].includes(format)
 	)
 		return undefined;
-	[...table.rows].forEach((row, r) => {
+	for (const [r, row] of [...table.rows].entries()) {
 		row.replaceChildren(...(grid[r] ?? []));
-	});
+	}
 	// A caption's generated anchor can name the native table. Its bottom
 	// placement is already the shared TP caption presentation.
 	const anchors = [table.id, table.caption?.id].filter(Boolean);
@@ -321,13 +321,26 @@ export function markupNativeTable(
 			content.innerHTML = cell.innerHTML;
 			for (const paragraph of content.querySelectorAll("p.tableblock"))
 				paragraph.removeAttribute("class");
-			const math = content.querySelector("tp-math");
+			const math = content.querySelector(":scope > tp-math:only-child");
 			if (
 				math &&
-				content.textContent?.trim() === math.textContent?.trim() &&
-				!content.querySelector("img,video,audio")
+				[...content.childNodes].every(
+					(node) =>
+						node === math ||
+						(node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()),
+				) &&
+				[...math.attributes].every(
+					(attr) =>
+						["mode", "value"].includes(attr.name) ||
+						(format === "markdown" &&
+							attr.name === "displaystyle" &&
+							math.getAttribute("mode") !== "asciimath"),
+				)
 			) {
-				values.push(math.getAttribute("value") ?? math.textContent ?? "");
+				const value = math.getAttribute("value") ?? math.textContent ?? "";
+				values.push(
+					math.hasAttribute("displaystyle") ? `\\[${value}\\]` : value,
+				);
 				types.push("math");
 				modes.push(
 					math.getAttribute("mode") === "asciimath" ? "asciimath" : "latexmath",

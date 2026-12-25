@@ -27,8 +27,9 @@ export function documentHelpButtons(host: HTMLElement): HTMLElement {
 			],
 			[
 				"Code",
-				"Display the source of the current page; click again to return to the rendered document.",
-				"code",
+				"Open the markup converter on the current page’s original language tab. Click again to close it.",
+				"code-viewer",
+				"components",
 			],
 			[
 				"Calculator",
@@ -45,7 +46,7 @@ export function documentHelpButtons(host: HTMLElement): HTMLElement {
 			[
 				"Source repository (git)",
 				"Open the source repository configured for the document.",
-				"source",
+				"sources",
 				"components",
 			],
 		],

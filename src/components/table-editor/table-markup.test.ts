@@ -67,7 +67,9 @@ it("exports math cells through each markup's mathematical syntax", async () => {
 		serializeTable(mathData, "markdown"),
 	);
 	const md = new DOMParser().parseFromString(markdownHtml, "text/html");
-	expect(md.querySelector("tp-math")?.textContent).toBe(formula);
+	expect(
+		md.querySelector("[data-mathjax-tex]")?.getAttribute("data-mathjax-tex"),
+	).toBe(formula);
 	const adoc = await renderAsciidocToHtml(serializeTable(mathData, "asciidoc"));
 	expect(
 		new DOMParser().parseFromString(adoc, "text/html").querySelector("td")
@@ -293,7 +295,9 @@ it.each(["top", "middle", "bottom"] as const)(
 		expect(
 			doc.querySelectorAll("tbody td")[0]?.querySelectorAll("br"),
 		).toHaveLength(2);
-		expect(doc.querySelector("tp-math")?.textContent).toBe("x^2");
+		expect(
+			doc.querySelector("[data-mathjax-tex]")?.getAttribute("data-mathjax-tex"),
+		).toBe("x^2");
 	},
 );
 

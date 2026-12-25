@@ -5,18 +5,16 @@ afterEach(() => {
 	document.body.replaceChildren();
 	vi.unstubAllGlobals();
 });
-it("places the calculator between Code and annotations and preserves its state", () => {
+it("shares the calculator between the Tools menu and the document API", () => {
 	vi.stubGlobal("fetch", () => new Promise<Response>(() => {}));
 	const docs = new TpMarkupMultiPages();
 	document.body.append(docs);
-	const trigger = docs.querySelector<HTMLElement>('[data-action="calculator"]');
-	if (!trigger) throw new Error("Missing calculator button");
-	expect(trigger.previousElementSibling?.getAttribute("data-action")).toBe(
-		"code",
+	docs.toggleCalculator();
+	const trigger = docs.querySelector<HTMLElement>(
+		'tp-tools tp-icon-button[name="calculator"]',
 	);
-	expect(trigger.nextElementSibling?.localName).toBe("tp-post-it-editor");
-	trigger.click();
-	const drawer = docs.querySelector('tp-drawer[data-role="calculator-drawer"]');
+	if (!trigger) throw new Error("Missing calculator button");
+	const drawer = docs.querySelector("tp-tools > tp-drawer");
 	const field = drawer?.querySelector("tp-textfield");
 	if (!drawer || !field) throw new Error("Missing calculator");
 	expect(drawer.hasAttribute("open")).toBe(true);

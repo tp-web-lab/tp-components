@@ -89,7 +89,14 @@ export function syncChoiceSelect(
 					input.parentElement?.textContent?.replace(/\s+/g, " ").trim() ?? "",
 			)
 			.join(", ") || "Choose…";
-	if (summary) summary.textContent = text;
+	if (summary) {
+		summary.textContent = text;
+		// Copy the selected icon's attributes, leaving its generated SVG to tp-icon.
+		const icon = inputs
+			.find((input) => input.checked && input.type === "radio")
+			?.parentElement?.querySelector("tp-icon[data-tp-choice-icon]");
+		if (icon) summary.prepend(icon.cloneNode(false));
+	}
 	const updateControl = () => {
 		const control = trigger?.querySelector("button");
 		control?.setAttribute("aria-expanded", String(dropdown?.open ?? false));

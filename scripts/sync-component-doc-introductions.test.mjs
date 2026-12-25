@@ -124,7 +124,7 @@ test("content-dependent introductions demonstrate something and are reused verba
 		"save-image",
 		"sidebar",
 		"single-choice-question",
-		"source",
+		"sources",
 		"splitter",
 		"spreadsheet-editor",
 		"sql-notebook",

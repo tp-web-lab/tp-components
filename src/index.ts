@@ -342,6 +342,7 @@ export {
 } from "./components/mathfield/mathfield.js";
 export { TpMemory } from "./components/memory/memory.js";
 export { TpMenu } from "./components/menu/menu.js";
+export { TpMetronomeViewer } from "./components/metronome-viewer/metronome-viewer.js";
 export { TpModal } from "./components/modal/modal.js";
 export {
 	setupTpModalTriggers,
@@ -419,7 +420,7 @@ export { TpSlideControl } from "./components/slide-control/slide-control.js";
 export { TpSlideNote } from "./components/slide-note/slide-note.js";
 export { TpSlider } from "./components/slider/slider.js";
 export { TpSolitaire } from "./components/solitaire/solitaire.js";
-export { TpSource } from "./components/source/source.js";
+export { TpSources } from "./components/sources/sources.js";
 export { TpSpeechToText } from "./components/speech-to-text/speech-to-text.js";
 export { TpSplitter } from "./components/splitter/splitter.js";
 export {
@@ -546,6 +547,7 @@ export {
 	type ChessSide,
 	TpChess,
 } from "./components/chess/chess.js";
+export { TpCodeViewer } from "./components/code-viewer/code-viewer.js";
 export * from "./components/component-api/component-api.js";
 export * from "./components/component-doc/component-doc.js";
 export * from "./components/component-editor/component-editor.js";
@@ -594,6 +596,9 @@ export {
 	TpMarkupConverter,
 } from "./components/markup-converter/markup-converter.js";
 export { TpMask } from "./components/mask/mask.js";
+export { TpMetronome } from "./components/metronome/metronome.js";
+export { TpMetronomePlayer } from "./components/metronome-player/metronome-player.js";
+export { TpMetronomePlaylist } from "./components/metronome-playlist/metronome-playlist.js";
 export { TpMidiPlayer } from "./components/midi-player/midi-player.js";
 export { TpNote } from "./components/note/note.js";
 export { TpOCaml } from "./components/ocaml/ocaml.js";
@@ -604,6 +609,7 @@ export { TpOCamlPlaygroundQuestion } from "./components/ocaml-playground-questio
 export { TpOCamlTracer } from "./components/ocaml-tracer/ocaml-tracer.js";
 export { TpOCamlViewer } from "./components/ocaml-viewer/ocaml-viewer.js";
 export { TpOCamlViewerQuestion } from "./components/ocaml-viewer-question/ocaml-viewer-question.js";
+export { TpPickers } from "./components/pickers/pickers.js";
 export { TpPrologInterpreterQuestion } from "./components/prolog-interpreter-question/prolog-interpreter-question.js";
 export { TpPrologTracer } from "./components/prolog-tracer/prolog-tracer.js";
 export { TpPythonInterpreterQuestion } from "./components/python-interpreter-question/python-interpreter-question.js";
@@ -651,6 +657,7 @@ export {
 } from "./components/theorem/theorem.js";
 export { TpTikz } from "./components/tikz/tikz.js";
 export { TpTikzViewer } from "./components/tikz-viewer/tikz-viewer.js";
+export { TpTools } from "./components/tools/tools.js";
 export { TpTypescriptInterpreterQuestion } from "./components/typescript-interpreter-question/typescript-interpreter-question.js";
 export { TpTypescriptTracer } from "./components/typescript-tracer/typescript-tracer.js";
 export {
@@ -666,5 +673,6 @@ export {
 	type WariSide,
 } from "./components/wari/wari.js";
 export { TpWordCloud } from "./components/word-cloud/word-cloud.js";
+export { TpZipArchive } from "./components/zip-archive/zip-archive.js";
 export * from "./utilities/component-doc.js";
 export type { MarkupConversionOptions } from "./utilities/markup-conversion.js";

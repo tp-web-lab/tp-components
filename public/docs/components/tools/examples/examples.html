@@ -1,0 +1,26 @@
+<tp-html-viewer label="tp-tools" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Try each of the five buttons, then open Tools to hide or restore individual commands.">
+      <tp-tools value="sources,calculator,post-it,code,zip" url="https://github.com/tp-web-lab/tp-components"></tp-tools>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/tools/tools.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-tools");
+      element1.setAttribute("value", "sources,calculator,post-it,code,zip");
+      element1.setAttribute("url", "https://github.com/tp-web-lab/tp-components");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+
+    <div role="example" label="Buttons on the left" data-description="Change the selection and watch the buttons appear to the left of the menu.">
+      <tp-tools position="left" value="calculator,post-it,code,zip"></tp-tools>
+    </div>
+  </template>
+</tp-html-viewer>

@@ -34,18 +34,15 @@ import { numberDocumentHtml } from "@tp/tp-utilities";
 import { escapeHtml } from "@tp/tp-utilities/html";
 import { dedent } from "../../utilities/code.js";
 import { componentScriptLanguage } from "../../utilities/component-script.js";
-import {
-	bindArchiveButton,
-	saveDocumentArchive,
-} from "../../utilities/document-archive.js";
+import { saveDocumentArchive } from "../../utilities/document-archive.js";
 import { DocumentSourceDrawer } from "../../utilities/document-source-editor.js";
 import { fetchSourceFile } from "../../utilities/source-file.js";
 import { resolveComponentSourceUrl } from "../../utilities/source-url.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
-import type { TpDrawer } from "../drawer/drawer.js";
 import type { TpPostItEditor } from "../post-it-editor/post-it-editor.js";
 import { updateDocumentLogo } from "../toolbar/document-logo.js";
 import { updateDocumentNavbar } from "../toolbar/document-navbar.js";
+import { configureDocumentMenus } from "../toolbar/multi-pages-controls.js";
 import style from "./markup-single-page.css?inline";
 
 const STYLE_ID = "tp-markup-single-page-styles";
@@ -123,8 +120,8 @@ function getRenderedEventName(language: TpMarkupSinglePageLanguage): string {
  * @summary Renders one Markdown, AsciiDoc, reStructuredText, LaTeX or HTML document.
  * @tagname tp-markup-single-page
  * @attr {string} src = "" - Source file. The extension selects the renderer.
- * @attr {string | null} toolbar = null - Optional comma-separated controls: zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Empty enables all; absent hides the toolbar.
- * @attr {string} git = "" - Repository URL. Adds a source link before Code when the toolbar is enabled.
+ * @attr {string | null} toolbar = null - Omit to hide the toolbar. An empty value shows two unselected menus. A list preselects commands and disables unlisted tools.
+ * @attr {string} git = "" - Repository URL for Sources in the Tools menu.
  * @attr {string} label = "" - Text displayed in the center of the optional toolbar.
  * @attr {string} langs = "en" - Candidate document languages. The first uses the source directory; others use language subdirectories.
  * @event tp-markup-single-page-rendered Emitted after the selected renderer completes.
@@ -157,7 +154,6 @@ export class TpMarkupSinglePage extends TpRenderable {
 	private renderToken = 0;
 	private toolbarToken = 0;
 	private toolbarElement: HTMLElement | null = null;
-	private calculatorDrawer: TpDrawer | null = null;
 	private readonly sourceDrawer = new DocumentSourceDrawer();
 	private pageUrl = "";
 	private languageToken = 0;
@@ -218,7 +214,7 @@ export class TpMarkupSinglePage extends TpRenderable {
 		}
 	}
 
-	/** Null removes the toolbar; an empty string enables every control. */
+	/** Null removes the toolbar. An empty string shows both menus without a selection. */
 	public get toolbar(): string | null {
 		return this.getAttribute("toolbar");
 	}
@@ -237,25 +233,9 @@ export class TpMarkupSinglePage extends TpRenderable {
 	}
 
 	private updateGit(): void {
-		const toolbar = this.toolbarElement;
-		if (!toolbar) return;
-		let source = toolbar.querySelector<HTMLElementTagNameMap["tp-source"]>(
-			"tp-source[data-action='git']",
-		);
-		if (!this.git.trim()) {
-			source?.remove();
-			return;
-		}
-		if (!source) {
-			source = document.createElement("tp-source");
-			source.setAttribute("section", "start");
-			source.dataset.action = "git";
-			source.url = this.git;
-			(toolbar.querySelector("[data-toolbar-start]") ?? toolbar).prepend(
-				source,
-			);
-		} else source.url = this.git;
-		updateDocumentLogo(toolbar, this.logo, this.logoHref);
+		this.toolbarElement
+			?.querySelector("tp-tools")
+			?.setAttribute("url", this.git);
 	}
 
 	/**
@@ -305,9 +285,6 @@ export class TpMarkupSinglePage extends TpRenderable {
 		this.annotations = null;
 		this.toolbarElement?.remove();
 		this.toolbarElement = null;
-		this.calculatorDrawer?.hide();
-		this.calculatorDrawer?.remove();
-		this.calculatorDrawer = null;
 	}
 
 	private renderToolbar(): void {
@@ -331,59 +308,22 @@ export class TpMarkupSinglePage extends TpRenderable {
 				);
 			return;
 		}
-		const controls = [
-			"zip",
-			"code",
-			"calc",
-			"postit",
-			"clock",
-			"lang",
-			"color",
-			"theme",
-			"screen",
-			"fullscreen",
-		];
-		const selected = new Set(
-			value.trim() === ""
-				? controls
-				: value.split(",").map((name) => name.trim().toLowerCase()),
-		);
 		const toolbar = document.createElement("tp-toolbar");
 		toolbar.className = "tp-markup-single-page-toolbar";
 		toolbar.setAttribute("orientation", "horizontal");
 		this.toolbarElement = toolbar;
-		this.updateGit();
-		for (const name of controls) {
-			if (!selected.has(name)) continue;
-			let control: HTMLElement;
-			if (name === "zip") {
-				control = document.createElement("tp-icon-button");
-				control.setAttribute("color", "currentColor");
-				bindArchiveButton(control, this);
-			} else if (name === "code" || name === "calc") {
-				control = document.createElement("tp-icon-button");
-				control.setAttribute("name", name === "calc" ? "calculator" : "code");
-				control.setAttribute("label", name === "calc" ? "Calculator" : "Code");
-				control.setAttribute("color", "currentColor");
-				if (name === "calc") control.setAttribute("library", "components");
-				control.addEventListener("click", () => {
-					if (name === "calc") this.toggleCalculator();
-					else void this.toggleSource();
-				});
-			} else if (name === "postit") {
-				this.annotations = document.createElement("tp-post-it-editor");
-				this.annotations.setTarget(this.outputElement);
-				this.annotations.setPage(this.pageUrl);
-				control = this.annotations;
-			} else control = document.createElement(`tp-${name}`);
-			if (name === "lang") control.hidden = true;
-			control.dataset.action = name;
-			control.setAttribute(
-				"section",
-				["zip", "code", "calc", "postit"].includes(name) ? "start" : "end",
-			);
-			toolbar.append(control);
-		}
+		const tools = document.createElement("tp-tools");
+		tools.setAttribute("section", "start");
+		tools.setAttribute("url", this.git);
+		const controls = document.createElement("tp-control");
+		controls.setAttribute("section", "end");
+		controls.setAttribute("data-document-controls", "");
+		controls.langs = "";
+		controls.addEventListener("tp-control-change", () => {
+			void this.updateLanguages();
+		});
+		toolbar.append(tools, controls);
+		configureDocumentMenus(toolbar, value);
 		const label = document.createElement("span");
 		label.className = "tp-markup-single-page-toolbar-label";
 		label.setAttribute("section", "center");
@@ -391,6 +331,8 @@ export class TpMarkupSinglePage extends TpRenderable {
 		toolbar.append(label);
 		updateDocumentLogo(toolbar, this.logo, this.logoHref);
 		this.prepend(toolbar);
+		this.annotations = tools.querySelector("tp-post-it-editor");
+		this.annotations?.setPage(this.pageUrl);
 		this.updateNavbar();
 		void this.updateLanguages();
 	}
@@ -441,10 +383,10 @@ export class TpMarkupSinglePage extends TpRenderable {
 
 	private async updateLanguages(): Promise<void> {
 		const token = ++this.languageToken;
-		const control = this.toolbarElement?.querySelector("tp-lang");
+		const control = this.toolbarElement?.querySelector("tp-control");
 		this.languageSources.clear();
 		if (!control) return;
-		control.hidden = true;
+		control.langs = "";
 		const langs = [
 			...new Set(
 				this.langs
@@ -455,6 +397,10 @@ export class TpMarkupSinglePage extends TpRenderable {
 		];
 		const first = langs[0];
 		if (!first || langs.length < 2 || !this.src.trim()) return;
+		if (!control.value.split(",").includes("lang")) {
+			control.langs = langs.join(",");
+			return;
+		}
 		const source = resolveComponentSourceUrl(this, this.src);
 		const directory = new URL(".", source);
 		const parentLanguage =
@@ -491,24 +437,15 @@ export class TpMarkupSinglePage extends TpRenderable {
 		}
 		this.languageSources = available;
 		control.langs = [...available.keys()].join(",");
-		control.hidden = available.size < 2;
 	}
 
 	/** Shows or hides the document calculator. */
 	toggleCalculator(): void {
-		if (!this.calculatorDrawer) {
-			const drawer = document.createElement("tp-drawer") as TpDrawer;
-			drawer.setAttribute("label", "Calculator");
-			drawer.setAttribute("placement", "end");
-			drawer.setAttribute("width", "min(52rem, 100vw)");
-			drawer.dataset.role = "calculator-drawer";
-			drawer.setContent(document.createElement("tp-calculator"));
-			this.append(drawer);
-			this.calculatorDrawer = drawer;
-		}
-		if (this.calculatorDrawer.hasAttribute("open"))
-			this.calculatorDrawer.hide();
-		else this.calculatorDrawer.show();
+		const tools = this.toolbarElement?.querySelector("tp-tools");
+		if (!tools) return;
+		if (!tools.value.split(",").includes("calculator"))
+			tools.value = [tools.value, "calculator"].filter(Boolean).join(",");
+		tools.toggleCalculator();
 	}
 
 	/** Saves the document, draft sources and local resources as a ZIP archive. */

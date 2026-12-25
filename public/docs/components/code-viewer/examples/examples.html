@@ -1,0 +1,28 @@
+<tp-html-viewer label="tp-code-viewer" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Open Code to inspect the paragraph markup.">
+      <p id="sample-code">View the HTML of this paragraph.</p>
+      <tp-code-viewer for="#sample-code"></tp-code-viewer>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/code-viewer/code-viewer.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("p");
+      element1.setAttribute("id", "sample-code");
+      element1.append(document.createTextNode("View the HTML of this paragraph."));
+      example.append(element1);
+      example.append(document.createTextNode("\n"));
+
+      const element2 = document.createElement("tp-code-viewer");
+      element2.setAttribute("for", "#sample-code");
+      example.append(element2);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

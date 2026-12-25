@@ -83,7 +83,7 @@ tp-markdown-multi-pages,
   grid-template-columns: 0 0 minmax(0, 1fr);
 }
 
-.tp-markdown-multi-pages:not([sidebar-open]) [data-tp-splitter-divider] {
+.tp-markdown-multi-pages:not([sidebar-open]) > dl > [data-tp-splitter-divider] {
   display: none;
 }
 
@@ -281,8 +281,8 @@ tp-markdown-multi-pages,
     display: block;
   }
 
-  .tp-markdown-multi-pages [data-tp-splitter-divider],
-  .tp-markdown-multi-pages:not([sidebar-open]) [data-tp-splitter-divider] {
+  .tp-markdown-multi-pages > dl > [data-tp-splitter-divider],
+  .tp-markdown-multi-pages:not([sidebar-open]) > dl > [data-tp-splitter-divider] {
     display: none;
   }
 

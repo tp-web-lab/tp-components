@@ -39,7 +39,7 @@ describe('theme', 'Activate the theme button to change the light or dark appeara
 describe('dir', 'Activate the direction button to change the reading direction of the associated content.');
 describe('lang', 'Open the language menu and choose an available language to navigate to that version of the documentation.');
 describe('fullscreen', 'Activate the fullscreen button to expand the associated content. Activate it again, or use the browser\'s fullscreen exit action, to leave fullscreen.');
-describe('source', 'Activate the repository button to open the source repository. No button is shown when no repository is available.');
+describe('sources', 'Activate the repository button to open the source repository. No button is shown when no repository is available.');
 describe('save-image', 'Activate the save-image button to download the associated image. The browser handles the resulting download.');
 describe('copy-code', 'Activate the copy button to copy the associated text. On code blocks, the button appears at the top right on hover or keyboard focus. A temporary check mark confirms a successful copy.');
 describe('color-picker', 'Select a color to copy its CSS variable reference. You can also focus a color and press Enter or Space.');

@@ -8927,7 +8927,7 @@
       "issues": []
     },
     {
-      "component": "source",
+      "component": "sources",
       "interaction": "focus",
       "loaded": true,
       "present": true,
@@ -8944,7 +8944,7 @@
       "issues": []
     },
     {
-      "component": "source",
+      "component": "sources",
       "interaction": "hover",
       "loaded": true,
       "present": true,
@@ -8961,7 +8961,7 @@
       "issues": []
     },
     {
-      "component": "source",
+      "component": "sources",
       "interaction": "open",
       "loaded": true,
       "present": true,

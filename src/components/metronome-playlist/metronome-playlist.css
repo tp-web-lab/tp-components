@@ -1,0 +1,40 @@
+tp-metronome-playlist {
+  display: block;
+  border: 1px solid var(--tp-neutral-stroke-mid, #b8c2ce);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+tp-metronome-playlist > tp-metronome {
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+}
+tp-metronome-playlist > tp-metronome [data-tp-metronome-song] {
+  max-inline-size: none;
+  min-inline-size: 0;
+}
+tp-metronome-playlist > tp-metronome > [data-tp-metronome-toolbar] > tp-icon-button {
+  align-self: start;
+}
+tp-metronome-playlist > tp-metronome > [data-tp-metronome-output] {
+  grid-row: 2;
+  /* Reserve the counter and one prompt line even while the sheet loads. */
+  min-block-size: calc(1lh + 1.2 * var(--tp-metronome-prompt-size));
+}
+tp-metronome-playlist > tp-metronome > [data-tp-metronome-settings] {
+  grid-area: 3 / 1 / 4 / -2;
+  min-inline-size: 0;
+  margin-block-start: 0;
+}
+tp-metronome-playlist > tp-metronome > tp-icon-button[name="settings"] {
+  grid-area: 3 / -2 / 4 / -1;
+  justify-self: end;
+}
+tp-metronome-playlist > tp-radio-list {
+  margin-block-start: 0.75rem;
+}
+tp-metronome-playlist > [role="status"]:empty {
+  display: none;
+}
+tp-metronome-playlist > [role="status"][data-error] {
+  color: var(--tp-danger-text-colorful, #b42318);
+}

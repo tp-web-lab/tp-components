@@ -32,10 +32,6 @@
 }
 
 
-.tp-markup-single-page-toolbar tp-icon-button:is([data-action="code"], [data-action="calc"]) {
-  --tp-icon-button-size: 2rem;
-  --tp-icon-button-icon-size: 1.15rem;
-}
 
 /* Keep long source lines inside the drawer and scroll the code block itself. */
 tp-drawer[data-role="source-drawer"] > [data-tp-drawer-content] {

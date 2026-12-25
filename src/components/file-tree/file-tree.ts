@@ -234,11 +234,13 @@ function sortFileTreeNodes(nodes: readonly TpFileTreeNode[]): TpFileTreeNode[] {
  *
  * @summary Déduit l’icône d’un fichier depuis son extension.
  * @param path Chemin du fichier.
- * @returns Nom d’icône ou `null`.
+ * @returns File icon name.
  * @internal
  */
-function getFileIconName(path: string): string | null {
+function getFileIconName(path: string): string {
 	const lowerPath = path.toLowerCase();
+
+	if (lowerPath.endsWith(".song")) return "metronome";
 
 	if (lowerPath.endsWith(".abc")) {
 		return "file_type_abc";
@@ -1065,14 +1067,15 @@ export class TpFileTree extends TpRenderable {
 			if (!isDirectoryNode(node)) {
 				const iconName = getFileIconName(node.path);
 
-				if (iconName !== null) {
-					const icon = document.createElement("tp-icon");
-					icon.setAttribute("library", "languages");
-					icon.setAttribute("name", iconName);
-					icon.setAttribute("fallback-icon", "crosshairs-unknown");
-					icon.setAttribute("data-tp-file-tree-icon", "");
-					row.append(icon);
-				}
+				const icon = document.createElement("tp-icon");
+				icon.setAttribute(
+					"library",
+					iconName === "metronome" ? "components" : "languages",
+				);
+				icon.setAttribute("name", iconName);
+				icon.setAttribute("fallback-icon", "crosshairs-unknown");
+				icon.setAttribute("data-tp-file-tree-icon", "");
+				row.append(icon);
 			}
 
 			const label = document.createElement("span");

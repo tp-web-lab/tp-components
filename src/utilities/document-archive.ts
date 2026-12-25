@@ -51,6 +51,14 @@ export async function collectDocumentFiles(
 	options: DocumentFiles,
 ) {
 	const doc = host.ownerDocument;
+	// A viewer may host a self-contained example in an about:srcdoc frame.
+	if (doc.URL === "about:srcdoc" || doc.URL === "about:blank") {
+		const snapshot = doc.documentElement.cloneNode(true) as HTMLElement;
+		for (const node of snapshot.querySelectorAll("[data-tp-generated]"))
+			node.remove();
+		const html = `<!doctype html>\n${snapshot.outerHTML}`;
+		return new Map([["index.html", new TextEncoder().encode(html)]]);
+	}
 	const entry = new URL(doc.URL);
 	entry.hash = "";
 	entry.search = "";

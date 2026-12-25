@@ -30,6 +30,10 @@ it.each(["default", "lite", "simple"])(
 		button?.click();
 		const drawer = viewer.querySelector("tp-drawer[data-language-help]");
 		expect(drawer?.hasAttribute("open")).toBe(true);
+		const grammar = drawer?.querySelector<HTMLAnchorElement>(
+			'a[href$="/components/xy-plot/index.md#appendix-ebnf-grammar"]',
+		);
+		expect(grammar?.target).toBe("_blank");
 		const source = Array.from(
 			viewer.querySelectorAll("tp-drawer pre code"),
 			(block) => block.textContent,

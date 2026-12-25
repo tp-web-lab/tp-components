@@ -26,11 +26,6 @@ for (const match of current.matchAll(/^\| (?:<tp-icon\b[^>]*><\/tp-icon> )?\[`<(
 }
 
 const updatedDescriptions = {
-  'markup-blog': 'Paginated mixed-markup articles with category and tag filters and a reader.',
-  'html-blog': 'Paginated html articles with category and tag filters and a reader.',
-  'markdown-blog': 'Paginated markdown articles with category and tag filters and a reader.',
-  'asciidoc-blog': 'Paginated asciidoc articles with category and tag filters and a reader.',
-  'restructuredtext-blog': 'Paginated restructuredtext articles with category and tag filters and a reader.',
 
   numberfield: 'Numeric field with an optional native range slider.',
   diagram: 'Accessible diagrams rendered from Mermaid source.',
@@ -43,7 +38,9 @@ const updatedDescriptions = {
   restructuredtext: 'reStructuredText rendering component.',
   'restructuredtext-viewer': 'Interactive reStructuredText viewer with editable source and parser outputs.',
   'save-image': 'Downloads an anchored image as SVG, PNG, or WebP.',
-  source: 'Source repository link button.',
+  'code-viewer': 'Open the markup converter on the document’s original language tab.',
+  sources: 'Source repository link button.',
+  'zip-archive': 'Save a document and its local resources as a ZIP archive.',
   toc: 'Table of contents generated from the current page headings.',
   question: 'Semantic base container shared by interactive question components.',
   'multi-choice-question': 'Multiple-choice question with feedback and a solution.',
@@ -54,7 +51,7 @@ const updatedDescriptions = {
 const groupDescriptions = {
   Base: 'Shared foundations used to build higher-level components.',
   Controllers: 'Direction, color, language, fullscreen, and theme controls.',
-  Documentations: 'Single-page and multi-page documentation renderers and markup blogs.',
+  Documentations: 'Component guides, single-page and multi-page documents, references and slides.',
   Editors: 'Interactive editors for code, prose, graphs, and spreadsheets.',
   Feedbacks: 'Status, messages, and runtime feedback.',
   Files: 'File trees, file systems, includes, and embedded documents.',
@@ -71,7 +68,9 @@ const groupDescriptions = {
   References: 'Notes, bibliography, glossary, inline references and generated lists.',
   Simulators: 'Interactive automata, circuits, optics, and query simulations.',
   Time: 'Clocks, alarms, timers, and chronometers.',
+  Math: 'Mathematical expressions, theorems and proofs.',
   Medias: 'Audio and video playback, recording, image comparison, media export and speech tools.',
+  Tools: 'Repository links, calculations, annotations, source views and ZIP downloads.',
   Utilities: 'Reusable interaction and content helpers.',
   Viewers: 'Rendering and inspection of structured content.',
 };
@@ -109,6 +108,7 @@ function componentTag(directory) {
 }
 
 const groups = new Map();
+const listed = new Set();
 let activeGroup = '';
 for (const line of sidebar.split(/\r?\n/)) {
   const groupMatch = /^ {4}- (?:\[([^\]]+)\]\([^)]+\)|(.+))$/.exec(line);
@@ -120,7 +120,8 @@ for (const line of sidebar.split(/\r?\n/)) {
   const componentMatch = /^ {6,}- \[([^\]]+)\]\(components\/([^/]+)\/index\.md\)$/.exec(line);
   if (componentMatch !== null && activeGroup !== '') {
     const directory = componentMatch[2];
-    if (existsSync(join(root, 'src/components', directory))) {
+    if (!listed.has(directory) && existsSync(join(root, 'src/components', directory))) {
+      listed.add(directory);
       groups.get(activeGroup).push({ directory, label: componentMatch[1] });
     }
   }

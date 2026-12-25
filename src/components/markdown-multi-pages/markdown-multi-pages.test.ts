@@ -89,7 +89,21 @@ describe("<tp-markdown-multi-pages>", () => {
 		const page = new TpMarkdownMultiPages();
 		page.setAttribute("numbering", "");
 		document.body.append(page);
-		await waitFor(() => page.querySelector("main h1")?.textContent === "2 Two", 3000);
+		await waitFor(
+			() => page.querySelector("main h1")?.textContent === "2 Two",
+			3000,
+		);
+		expect(page.querySelector("main h1")?.textContent).toBe("2 Two");
+		await page.toggleSourceMode();
+		const converter = page.querySelector("tp-drawer[open] tp-markup-converter");
+		expect(converter?.getAttribute("language")).toBe("markdown");
+		expect(converter?.getAttribute("value")).toBe("# Two");
+		expect(
+			converter
+				?.querySelector("[data-converter-formats]")
+				?.getAttribute("selected"),
+		).toBe("3");
+		await page.toggleSourceMode();
 		expect(page.querySelector("main h1")?.textContent).toBe("2 Two");
 	});
 	it("résout les liens relatifs du contenu depuis le document courant", async () => {
@@ -630,7 +644,7 @@ describe("<tp-markdown-multi-pages>", () => {
 		expect(mobileStyle).toContain("order: 3;");
 	});
 
-	it("ajoute tp-fullscreen à la fin de la section end de la toolbar", () => {
+	it("ajoute tp-control à la fin de la section end de la toolbar", () => {
 		mockViewportWidth(false);
 		const element = createMultiMarkdownShell();
 
@@ -639,14 +653,14 @@ describe("<tp-markdown-multi-pages>", () => {
 				'.tp-markdown-multi-pages-toolbar > [section="end"]',
 			),
 		);
-		const fullscreen = element.querySelector<HTMLElement>("tp-fullscreen");
+		const fullscreen = element.querySelector<HTMLElement>("tp-control");
 
 		expect(fullscreen).toBeTruthy();
 		expect(fullscreen?.getAttribute("section")).toBe("end");
 		expect(endSectionItems.at(-1)).toBe(fullscreen);
 	});
 
-	it("transmet langs au tp-lang de la toolbar", () => {
+	it("transmet langs au tp-control de la toolbar", () => {
 		mockViewportWidth(false);
 		const element = new TpMarkdownMultiPages();
 		element.setAttribute("langs", "en,fr,es,ma,ru,cn");
@@ -657,7 +671,7 @@ describe("<tp-markdown-multi-pages>", () => {
 		shellElement.render();
 
 		const lang = element.querySelector<HTMLElement>(
-			".tp-markdown-multi-pages-toolbar > tp-lang",
+			".tp-markdown-multi-pages-toolbar > tp-control",
 		);
 		expect(lang?.getAttribute("langs")).toBe("en,fr,es,ma,ru,cn");
 
@@ -695,7 +709,7 @@ describe("<tp-markdown-multi-pages>", () => {
 		expect(content?.getAttribute("dir")).toBe("rtl");
 	});
 
-	it("ajoute tp-source dans la section start de la toolbar", () => {
+	it("transmet le dépôt à tp-tools dans la section start de la toolbar", () => {
 		mockViewportWidth(false);
 		const element = new TpMarkdownMultiPages();
 		element.setAttribute("git", "https://github.com/tp-web-lab/tp-components");
@@ -706,7 +720,7 @@ describe("<tp-markdown-multi-pages>", () => {
 		shellElement.render();
 
 		const source = element.querySelector<HTMLElement>(
-			".tp-markdown-multi-pages-toolbar > tp-source",
+			".tp-markdown-multi-pages-toolbar > tp-tools",
 		);
 
 		expect(source).toBeTruthy();
@@ -716,12 +730,10 @@ describe("<tp-markdown-multi-pages>", () => {
 		);
 	});
 
-	it("place le bouton code dans la section start de la toolbar", () => {
+	it("place le menu des outils dans la section start de la toolbar", () => {
 		mockViewportWidth(false);
 		const element = createMultiMarkdownShell();
-		const codeButton = element.querySelector<HTMLElement>(
-			'tp-icon-button[data-action="code"]',
-		);
+		const codeButton = element.querySelector<HTMLElement>("tp-tools");
 
 		expect(codeButton).toBeTruthy();
 		expect(codeButton?.getAttribute("section")).toBe("start");

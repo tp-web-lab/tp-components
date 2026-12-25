@@ -11,8 +11,29 @@
  * const target = getComponentTestTarget("tp-button");
  */
 
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+
+const root = resolve(import.meta.dirname, '..');
+
+/** Component modules with dedicated tests or a registered custom element. */
+export function componentTestNames() {
+  return readdirSync(join(root, 'src/components')).filter((name) => {
+    const module = join(root, 'src/components', name, name + '.ts');
+    return existsSync(module) && (dedicatedTests(name).length > 0 || hasRegistration(name));
+  }).sort();
+}
+
+function hasRegistration(name) {
+  return readFileSync(join(root, 'src/components', name, name + '.ts'), 'utf8').includes('customElements.define(');
+}
+
+export function dedicatedTests(name) {
+  return readdirSync(join(root, 'src/components', name))
+    .filter((file) => file.endsWith('.test.ts') && !/\.(browser|playwright)\.test\.ts$/.test(file))
+    .map((file) => `src/components/${name}/${file}`)
+    .sort();
+}
 
 const componentPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -23,7 +44,6 @@ export function getComponentTestTarget(argument, { requireExamples = false } = {
     throw new Error('Expected one component name, for example: text-to-speech or tp-text-to-speech.');
   }
 
-  const root = resolve(import.meta.dirname, '..');
   const directory = join(root, 'src/components', component);
   if (!existsSync(join(directory, `${component}.ts`))) {
     throw new Error(`Unknown component: tp-${component}`);
@@ -33,10 +53,7 @@ export function getComponentTestTarget(argument, { requireExamples = false } = {
     throw new Error(`tp-${component} has no HTML examples to scan with axe-core.`);
   }
 
-  const tests = readdirSync(directory)
-    .filter((name) => name.endsWith('.test.ts'))
-    .map((name) => `src/components/${component}/${name}`)
-    .sort();
+  const tests = dedicatedTests(component);
   if (!requireExamples && tests.length === 0) {
     throw new Error(`tp-${component} has no dedicated component test file.`);
   }

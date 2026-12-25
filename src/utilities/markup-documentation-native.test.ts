@@ -69,6 +69,7 @@ it.each(cases.filter((example) => example.language !== "restructuredtext"))(
 			example.base,
 		);
 		for (const language of [
+			"html",
 			"asciidoc",
 			"latex",
 			"markdown",
@@ -140,6 +141,12 @@ it("renders a headerless Markdown table without inventing cells", async () => {
 		"markdown",
 		"http://localhost:4173/",
 	);
+	const mathTable = htmlToMarkup(
+		'<table><tr><td><tp-math value="a"></tp-math><tp-math mode="asciimath" value="sqrt(x)"></tp-math></td></tr></table>',
+		"markdown",
+	);
+	expect(mathTable).toContain(":latexmath:`a`");
+	expect(mathTable).toContain(":asciimath:`sqrt(x)`");
 	expect(root.querySelectorAll("th")).toHaveLength(0);
 	expect(root.querySelectorAll("tr")).toHaveLength(2);
 	expect(
@@ -259,3 +266,43 @@ it("keeps merged multiline rich cells in an RST grid table", () => {
 	expect(source).toContain("1,1=left/middle");
 	expect(source).toContain("| **Rich**");
 });
+
+it.each(["html", "markdown", "asciidoc", "restructuredtext", "latex"] as const)(
+	"exports simple document blocks natively in %s",
+	async (language) => {
+		const html =
+			'<p>Before</p><tp-divider></tp-divider><tp-code-editor readonly language="javascript" value="if (x &lt; 2) run();"></tp-code-editor>';
+		const source = htmlToMarkup(html, language);
+		expect(source).not.toMatch(/tp-divider|tp-code-editor|wcTp/);
+		expect(source).toContain(
+			{
+				html: "<hr>",
+				markdown: "---",
+				asciidoc: "'''",
+				restructuredtext: "----",
+				latex: "\\hrule",
+			}[language],
+		);
+		expect(source).toContain(
+			{
+				html: '<code class="language-javascript">',
+				markdown: "```javascript",
+				asciidoc: "[source,javascript",
+				restructuredtext: ".. code:: javascript",
+				latex: "\\begin{lstlisting}",
+			}[language],
+		);
+		expect(
+			htmlToMarkup(
+				'<tp-divider orientation="vertical"></tp-divider><tp-code-editor></tp-code-editor>',
+				language,
+			),
+		).toMatch(/tp-divider|wcTpDivider/);
+		if (language === "restructuredtext") return;
+		const root = document.createElement("template");
+		root.innerHTML = await markupToHtml(source, language, document.baseURI);
+		expect(root.content.querySelector("pre")?.textContent?.trim()).toBe(
+			"if (x < 2) run();",
+		);
+	},
+);

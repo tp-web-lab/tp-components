@@ -1,0 +1,18 @@
+tempo: 120 n # quarter notes per minute
+signature: 5/4 (3+2)
+accentuation: 0.5 # relative volume on beats 2, 3 and 5
+start: 10 # last beat of the second measure
+increment: 5 # default spacing in beats
+fade: 500 # milliseconds
+gap: 1 # blank beats between prompts
+loop: false # set to true to repeat after the final measure
+song: hello world
+words: 
+quel est-ce tourment
+quel est cet ennui
+: 5
+: 
+il est parti
+bien loin d'ici
+pourquoi partir
+si loin d'ici

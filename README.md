@@ -1,6 +1,6 @@
 # TP Components
 
-`@tp/tp-components` provides **266 web components** for interactive technical and educational documents. The documentation includes **1,101 selectable examples**, and Vitest collects **5,467 test cases**.
+`@tp/tp-components` provides **269 web components** for interactive technical and educational documents. The documentation includes **1,108 selectable examples**, and Vitest collects **5,894 test cases**.
 
 Write a puzzle, a programming exercise or a complete course using standard HTML elements that render in the light DOM. The component loader also detects elements added by a running program.
 
@@ -68,6 +68,24 @@ The package root points to `dist/tp-lib.js`, with declarations in
 `dist/index.d.ts`. The `@tp/tp-components/tp-loader` and
 `@tp/tp-components/tp-loader.js` exports point to the same loader. npm publication
 is a separate step; this candidate does not imply registry availability.
+
+### Testing one component
+
+Run `pnpm test:<name>` in `tp-components`, omitting the `tp-` prefix.
+
+```sh
+pnpm test:metronome
+pnpm test:metronome-viewer
+pnpm test:button
+```
+
+Each shortcut runs the component's dedicated Vitest files in `src/components/<name>/`.
+The existing `pnpm test:python-tracer` also runs the tracer's Python and Node tests.
+Use `pnpm test:component tp-metronome` for the generic command.
+
+Include a dedicated `.test.ts` file with each new component. After adding or
+removing a component, run `pnpm sync:component-tests` to refresh
+the shortcuts in `package.json`.
 
 ## Publishing the documentation
 

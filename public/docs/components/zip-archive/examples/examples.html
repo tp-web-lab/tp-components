@@ -1,0 +1,20 @@
+<tp-html-viewer label="tp-zip-archive" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Save the page and its local resources together in a ZIP file.">
+      <tp-zip-archive></tp-zip-archive>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/zip-archive/zip-archive.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-zip-archive");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

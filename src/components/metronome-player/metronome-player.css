@@ -1,0 +1,36 @@
+tp-metronome-player {
+  display: block;
+  container-type: inline-size;
+  --tp-metronome-player-side-width: 25%;
+}
+tp-metronome-player > tp-splitter {
+  border: 1px solid var(--tp-neutral-stroke-mid, #b8c2ce);
+  border-radius: 0.5rem;
+  background: var(--tp-paper-color, Canvas);
+  overflow: clip;
+}
+tp-metronome-player > tp-splitter > tp-sidebar > tp-file-tree {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  overflow: auto;
+}
+tp-metronome-player > tp-splitter > tp-sidebar > tp-metronome-viewer.tp-markup-viewer[data-viewer-mode] {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+@container (max-width: 36rem) {
+  tp-metronome-player > tp-splitter > tp-sidebar {
+    display: block;
+  }
+  tp-metronome-player > tp-splitter > tp-sidebar > [data-tp-splitter-divider] {
+    display: none;
+  }
+  tp-metronome-player > tp-splitter > tp-sidebar > tp-file-tree {
+    border-block-end: 1px solid var(--tp-neutral-stroke-mid, #b8c2ce);
+  }
+}
+tp-metronome-player > [role="status"]:empty { display: none; }
+tp-metronome-player > [role="status"][data-error] {
+  color: var(--tp-danger-text-colorful, #b42318);
+}

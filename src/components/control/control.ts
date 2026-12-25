@@ -37,6 +37,10 @@
  * @summary Fullscreen controller button.
  */
 /**
+ * @tp-dependency tp-icon
+ * @summary SVG icon component with inline, URL, and registry sources.
+ */
+/**
  * @tp-dependency tp-icon-button
  * @summary Accessible icon button component.
  */
@@ -58,6 +62,7 @@
  */
 // tp-docgen:dependencies:end
 
+import { componentChoices } from "../../utilities/selection-toolbar.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import type { TpCheckboxList } from "../checkbox-list/checkbox-list.js";
 import "../checkbox-list/checkbox-list.js";
@@ -152,7 +157,7 @@ export class TpControl extends TpRenderable {
 		this.setAttribute("value", value);
 	}
 	public get langs(): string {
-		return this.getAttribute("langs") || "en";
+		return this.getAttribute("langs") ?? "en";
 	}
 	public set langs(value: string) {
 		this.setAttribute("langs", value);
@@ -200,10 +205,12 @@ export class TpControl extends TpRenderable {
 		this.dropdown.setAttribute("aria-label", "Controllers");
 		this.all = document.createElement("tp-checkbox-list") as TpCheckboxList;
 		this.all.setAttribute("aria-label", "All controllers");
-		this.all.innerHTML = "<ul><li>All controllers</li></ul>";
+		this.all.append(
+			componentChoices([{ name: "control", label: "All controllers" }]),
+		);
 		this.choices = document.createElement("tp-checkbox-list") as TpCheckboxList;
 		this.choices.setAttribute("aria-label", "Individual controllers");
-		this.choices.innerHTML = `<ul>${controllers.map((c) => `<li>${c.label}</li>`).join("")}</ul>`;
+		this.choices.append(componentChoices(controllers));
 		this.dropdown.append(
 			this.all,
 			document.createElement("tp-divider"),
@@ -282,6 +289,17 @@ export class TpControl extends TpRenderable {
 		this.syncTrigger();
 		if (!this.toolbar || !this.all || !this.choices) return;
 		const selected = new Set(this.value.split(",").filter(Boolean));
+		const hideLanguage =
+			this.hasAttribute("data-document-controls") &&
+			this.langs.split(",").filter(Boolean).length < 2;
+		const languageItem =
+			this.choices.querySelectorAll("li")[
+				controllers.findIndex((c) => c.name === "lang")
+			];
+		if (languageItem) languageItem.hidden = hideLanguage;
+		const visibleCount = controllers.length - Number(hideLanguage);
+		const selectedCount =
+			selected.size - Number(hideLanguage && selected.has("lang"));
 		for (const { name } of controllers) {
 			let instance = this.instances.get(name);
 			if (!instance && !selected.has(name)) continue;
@@ -309,7 +327,8 @@ export class TpControl extends TpRenderable {
 					.find(Boolean);
 				zone.insertBefore(instance, following ?? null);
 			}
-			instance.hidden = !selected.has(name);
+			instance.hidden =
+				!selected.has(name) || (name === "lang" && hideLanguage);
 		}
 		const language = this.instances.get("lang");
 		if (language) {
@@ -318,12 +337,12 @@ export class TpControl extends TpRenderable {
 			if (language.getAttribute("repository") !== this.repository)
 				language.setAttribute("repository", this.repository);
 		}
-		this.toolbar.hidden = !selected.size;
-		this.all.value = selected.size === controllers.length ? "1" : "";
+		this.toolbar.hidden = !selectedCount;
+		this.all.value = selectedCount === visibleCount ? "1" : "";
 		const checkbox = this.all.querySelector<HTMLInputElement>("input");
 		if (checkbox)
 			checkbox.indeterminate =
-				selected.size > 0 && selected.size < controllers.length;
+				selectedCount > 0 && selectedCount < visibleCount;
 		this.choices.value = controllers
 			.flatMap((c, i) => (selected.has(c.name) ? [String(i + 1)] : []))
 			.join(",");

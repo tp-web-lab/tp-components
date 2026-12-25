@@ -596,6 +596,7 @@
       ]
     }
   },
+  "tp-code-viewer": {},
   "tp-color": {
     "preset": {
       "values": [
@@ -2050,6 +2051,48 @@
       ]
     }
   },
+  "tp-metronome": {
+    "tempo-unit": {
+      "values": [
+        "1/4",
+        "3/8",
+        "1/8"
+      ]
+    }
+  },
+  "tp-metronome-player": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
+    "tempo-unit": {
+      "values": [
+        "1/4",
+        "3/8",
+        "1/8"
+      ]
+    }
+  },
+  "tp-metronome-playlist": {},
+  "tp-metronome-viewer": {
+    "mode": {
+      "values": [
+        "default",
+        "lite",
+        "simple"
+      ]
+    },
+    "tempo-unit": {
+      "values": [
+        "1/4",
+        "3/8",
+        "1/8"
+      ]
+    }
+  },
   "tp-midi-player": {},
   "tp-modal": {},
   "tp-multi-choice-question": {
@@ -2231,6 +2274,16 @@
         "feedback",
         "solution",
         "both"
+      ]
+    }
+  },
+  "tp-pickers": {
+    "position": {
+      "values": [
+        "left",
+        "right",
+        "top",
+        "down"
       ]
     }
   },
@@ -3070,7 +3123,7 @@
       ]
     }
   },
-  "tp-source": {},
+  "tp-sources": {},
   "tp-speech-to-text": {},
   "tp-splitter": {
     "axis": {
@@ -3440,6 +3493,16 @@
         "bottom",
         "start",
         "end"
+      ]
+    }
+  },
+  "tp-tools": {
+    "position": {
+      "values": [
+        "left",
+        "right",
+        "top",
+        "down"
       ]
     }
   },
@@ -3886,5 +3949,6 @@
       ]
     }
   },
-  "tp-yakazu": {}
+  "tp-yakazu": {},
+  "tp-zip-archive": {}
 }

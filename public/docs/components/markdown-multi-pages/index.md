@@ -90,23 +90,25 @@ Use `<tp-markdown-multi-pages>` as shown below.
 
 #### Configuration
 
-The language selector appears only when `langs` declares at least two distinct comma-separated language codes (for example, `langs="fr,en"`). Without `langs`, or with a single language, it stays hidden. Changes to `langs` update the selector immediately; translation-file availability does not control its visibility.
+Select Language in Controllers to show the language selector when `langs` declares at least two distinct comma-separated language codes (for example, `langs="fr,en"`). Without `langs`, or with a single language, it stays hidden. Changes to `langs` update the selector immediately; translation-file availability does not control its visibility.
 
-The default toolbar places Search, Clock, Language (only when multiple languages are declared), Color, Theme and Fullscreen on the right, and Home, Menu, Save as ZIP, Code, Calculator and Personal annotations on the left, in that order. The document title stays between these groups.
+The toolbar starts with Home, Menu and [Tools](../tools/index.md) on the left. Search and [Controllers](../control/index.md) appear on the right. Both menus start closed with no commands selected. Check one or more entries to display their buttons beside the menu. The title stays between the two groups.
 
 Set `logo="/docs/medias/logos/logo-tp.svg"` to display a `tp-icon` at the start of the toolbar, at the default icon-button size (`2em`). Changing the attribute updates the logo; removing it or setting it to an empty value hides it. The logo is decorative and has no click action. Single-page documents also require the `toolbar` attribute.
 
 #### Toolbar selection
 
-Set `toolbar="home,menu,code,theme,fullscreen"` to select the visible commands. Supported names are `home`, `menu`, `search`, `zip`, `code`, `calc`, `postit`, `clock`, `lang`, `color`, `theme`, `screen` and `fullscreen`. Names are comma-separated and case-insensitive; duplicates and unknown names are ignored. Controls keep their standard order.
+Omit `toolbar` to make every tool available with no initial selection. A nonempty list preselects the named commands and disables unlisted tools. For example, `toolbar="home,menu,code,theme,fullscreen"` enables only Code in Tools and preselects Theme and Fullscreen in Controllers. **All tools** affects only enabled choices. The list does not restrict controller choices.
 
-Use `toolbar="zip"` to show only **Save as ZIP**, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
+Tools accepts `sources`, `calculator`, `post-it`, `code` and `zip`. The aliases `calc` and `postit` also work. Controllers accepts `clock`, `lang`, `dir`, `color`, `theme`, `screen` and `fullscreen`. Names are case-insensitive. Duplicates and unknown names are ignored.
+
+Use `toolbar="zip"` to preselect **Save as ZIP** in Tools, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
 
 **Recommended layout.** Keep all authored content under `public/docs/`, including pages, translations, `figures/`, `data/`, styles and attachments. Use relative links between files. Keep the application entry point `index.html` at the project root.
 
 Add `documentArchive()` from `@tp/tp-components/document-archive` to the Vite plugins to include every file under `public/docs/`, even if no page links to it. For existing layouts, `include` lists top-level public paths and `extraFiles` lists additional published files. Without this inventory the reader follows known document pages and recognizable resource references.
 
-Unlike single-page documents, omitting `toolbar` keeps the complete multi-page toolbar for backward compatibility. An empty value also enables every command; `toolbar="none"` hides all commands. The title, logo and repository link remain available. The language selector additionally requires at least two configured languages. Changing the attribute updates visibility without reloading the current page or resetting the sidebar.
+Omit `toolbar` or leave it empty to restore the default menus. Use `toolbar="none"` to hide the commands while keeping the title and logo. Changing the attribute preserves the current page and sidebar.
 
 #### Local navigation bar
 
@@ -280,28 +282,12 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Button component that supports native button and link rendering.
 -->
 <!--
-@tp-dependency tp-calculator
-@summary Provides a scientific calculator with an editable expression and degree/radian modes.
--->
-<!--
-@tp-dependency tp-clock
-@summary Live clock component with digital or analogic display and date tooltip.
--->
-<!--
-@tp-dependency tp-color
-@summary Brand color preset controller scoped to the containing element.
+@tp-dependency tp-control
+@summary Selects which interface controllers appear in a compact toolbar.
 -->
 <!--
 @tp-dependency tp-divider
 @summary Visual separator for menus, dropdowns, toolbars, and layouts.
--->
-<!--
-@tp-dependency tp-drawer
-@summary Drawer overlay component.
--->
-<!--
-@tp-dependency tp-fullscreen
-@summary Fullscreen controller button.
 -->
 <!--
 @tp-dependency tp-global-listof
@@ -316,24 +302,8 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Accessible icon button component.
 -->
 <!--
-@tp-dependency tp-lang
-@summary Documentation language selector.
--->
-<!--
 @tp-dependency tp-markdown
 @summary Markdown rendering component.
--->
-<!--
-@tp-dependency tp-post-it-editor
-@summary Creates and edits persistent personal annotations attached to document elements.
--->
-<!--
-@tp-dependency tp-screen
-@summary Responsive page preview in selectable device viewports.
--->
-<!--
-@tp-dependency tp-source
-@summary Source repository link button.
 -->
 <!--
 @tp-dependency tp-splitter
@@ -344,12 +314,12 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Single-line and automatically growing multiline text field.
 -->
 <!--
-@tp-dependency tp-theme
-@summary Parent-scoped light/dark/auto theme controller with embedded UI.
--->
-<!--
 @tp-dependency tp-toolbar
 @summary Sticky toolbar with start / center / end sections,
+-->
+<!--
+@tp-dependency tp-tools
+@summary Selects which document tools appear beside a menu.
 -->
 <!--
 @tp-dependency tp-tree
@@ -358,29 +328,23 @@ All tp-components and external tools used by this component are loaded automatic
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
 - [`<tp-button>`](#/components/button/index.md) : Button component that supports native button and link rendering.
-- [`<tp-calculator>`](#/components/calculator/index.md) : Provides a scientific calculator with an editable expression and degree/radian modes.
-- [`<tp-clock>`](#/components/clock/index.md) : Live clock component with digital or analogic display and date tooltip.
-- [`<tp-color>`](#/components/color/index.md) : Brand color preset controller scoped to the containing element.
+- [`<tp-control>`](#/components/control/index.md) : Selects which interface controllers appear in a compact toolbar.
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
-- [`<tp-drawer>`](#/components/drawer/index.md) : Drawer overlay component.
-- [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
 - [`<tp-global-listof>`](#/components/global-listof/index.md) : Lists labelled elements across the pages of a multi-page document, with links to their pages and anchors.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
-- [`<tp-lang>`](#/components/lang/index.md) : Documentation language selector.
 - [`<tp-markdown>`](#/components/markdown/index.md) : Markdown rendering component.
-- [`<tp-post-it-editor>`](#/components/post-it-editor/index.md) : Creates and edits persistent personal annotations attached to document elements.
-- [`<tp-screen>`](#/components/screen/index.md) : Responsive page preview in selectable device viewports.
-- [`<tp-source>`](#/components/source/index.md) : Source repository link button.
 - [`<tp-splitter>`](#/components/splitter/index.md) : Splitter component with two resizable panels.
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
-- [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.
 - [`<tp-toolbar>`](#/components/toolbar/index.md) : Sticky toolbar with start / center / end sections,
+- [`<tp-tools>`](#/components/tools/index.md) : Selects which document tools appear beside a menu.
 - [`<tp-tree>`](#/components/tree/index.md) : Generic tree component for interactive hierarchical editing.
 
 | Loaded on demand | Role |
 | --- | --- |
 | [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
+| [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
+| [`<tp-markup-converter>`](#/components/markup-converter/index.md) | Provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews. |
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
 
 ### External

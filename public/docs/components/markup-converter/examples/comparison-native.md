@@ -8,7 +8,7 @@
 
 | Item | Value |
 | :--- | ---: |
-| Energy | :tp-math:` E=mc^2 `{} |
+| Energy | :latexmath:`E=mc^2` |
 
 ```python
 if ready:

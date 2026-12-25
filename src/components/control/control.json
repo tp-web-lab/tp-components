@@ -123,6 +123,10 @@
       "summary": "Fullscreen controller button."
     },
     {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
       "name": "tp-icon-button",
       "summary": "Accessible icon button component."
     },

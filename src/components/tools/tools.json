@@ -1,0 +1,186 @@
+{
+  "tagname": "tp-tools",
+  "classname": "TpTools",
+  "superclass": "TpRenderable",
+  "description": "Selects which document tools appear beside a menu.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-tools value=\"sources,calculator,post-it,code,zip\" url=\"https://github.com/tp-web-lab/tp-components\"></tp-tools>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "available",
+      "description": "Comma-separated tools readers can select. Omit to allow every tool. An empty list disables all choices.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string | null",
+      "default": "null"
+    },
+    {
+      "name": "for",
+      "description": "CSS selector of the target document. Defaults to the nearest document component or the page.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "position",
+      "description": "Position of the selected buttons relative to the menu. Top and down arrange them vertically.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "\"left\" | \"right\" | \"top\" | \"down\"",
+      "default": "\"right\""
+    },
+    {
+      "name": "url",
+      "description": "Repository URL for Sources, defaulting to the document repository or page URL.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "value",
+      "description": "Comma-separated visible tools (sources, calculator, post-it, code, zip).",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "selectTools(value: string): void",
+      "inherited": false,
+      "description": "Selects the visible tools and reports the resulting selection."
+    },
+    {
+      "name": "toggleCalculator(): void",
+      "inherited": false,
+      "description": "Opens or closes the calculator without losing the current calculation."
+    },
+    {
+      "name": "toggleMenu(): void",
+      "inherited": false,
+      "description": "Opens or closes the menu and focuses the first checkbox on opening."
+    }
+  ],
+  "events": [
+    {
+      "name": "tp-tools-change",
+      "emitted": true,
+      "description": "Emitted when the selection changes through the menu or selection method.",
+      "detail": "{ value: string; tools: string[] }"
+    }
+  ],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-tools-drawer-width",
+      "default": "min(52rem, 100vw)",
+      "description": "Width of the drawer, default min(52rem, 100vw)."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-calculator",
+      "summary": "Provides a scientific calculator with an editable expression and degree/radian modes."
+    },
+    {
+      "name": "tp-checkbox-list",
+      "summary": "Transforms a list into a group of checkboxes."
+    },
+    {
+      "name": "tp-code-viewer",
+      "summary": "Opens the markup converter on the source language of a document."
+    },
+    {
+      "name": "tp-divider",
+      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
+    },
+    {
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
+    },
+    {
+      "name": "tp-dropdown",
+      "summary": "Dropdown menu component."
+    },
+    {
+      "name": "tp-icon",
+      "summary": "SVG icon component with inline, URL, and registry sources."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    },
+    {
+      "name": "tp-post-it-editor",
+      "summary": "Creates and edits persistent personal annotations attached to document elements."
+    },
+    {
+      "name": "tp-sources",
+      "summary": "Source repository link button."
+    },
+    {
+      "name": "tp-toolbar",
+      "summary": "Sticky toolbar with start / center / end sections,"
+    },
+    {
+      "name": "tp-zip-archive",
+      "summary": "Saves a document and its local resources as a zip archive."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-tools></tp-tools>\n  ```\n\nvalue attribute\n: Set `value` to a comma-separated selection.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/tools/tools.js\";\n\n  const component = document.createElement(\"tp-tools\");\n  component.setAttribute(\"value\", \"calculator,code\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "Tools",
+    "introduction": "The custom `<tp-tools>` element selects which document tools appear beside a menu.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"tools\" library=\"components\" size=\"2em\"} Tools | Opens or closes the selection dropdown. |\n| All tools | Select or clear all available tools. A partial check means only some available tools are selected. |\n| Individual checkboxes | Show or hide the corresponding buttons. Dimmed choices are unavailable for this document. |\n| Outside the dropdown | Close the selection menu. |\n| :tp-icon:{name=\"github\" size=\"2em\"} :tp-icon:{name=\"gitlab\" size=\"2em\"} :tp-icon:{name=\"bitbucket\" size=\"2em\"} :tp-icon:{name=\"git\" size=\"2em\"} Sources | Open the source repository in a new tab. The icon reflects the hosting service. |\n| :tp-icon:{name=\"calculator\" library=\"components\" size=\"2em\"} Calculator | Open or close the scientific calculator. Closing it preserves the calculation. |\n| :tp-icon:{name=\"post-it-editor\" library=\"components\" size=\"2em\"} Post-it (Personal annotations) | Open the annotation list to create a note, attach it to the page or find an existing note. |\n| :tp-icon:{name=\"code-viewer\" library=\"components\" size=\"2em\"} Code | Open the markup converter on the original language tab, or close the drawer. Ordinary elements open as HTML. |\n| :tp-icon:{name=\"folder-zip\" size=\"2em\"} ZIP (Save as ZIP) | Save the document and its local resources as a ZIP archive. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on Tools | Opens or closes the dropdown. Opening focuses All tools. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Moves between visible controls and checkboxes. |\n| <kbd>Space</kbd> on a checkbox | Shows or hides the corresponding button. All tools affects only enabled choices. |\n| <kbd>Escape</kbd> | Closes the dropdown and returns focus to Tools. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Space",
+        "description": "Toggles the focused checkbox."
+      },
+      {
+        "key": "Escape",
+        "description": "Closes the selection menu and focuses its trigger."
+      },
+      {
+        "key": "Enter / Space",
+        "description": "Activates the focused button."
+      }
+    ]
+  }
+}

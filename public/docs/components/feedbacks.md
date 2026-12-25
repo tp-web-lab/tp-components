@@ -24,12 +24,6 @@ Feedback components communicate status, contextual messages and runtime output t
 [tp-console](console/index.md)
 :::
 
-::: tp-center { intrinsic }
-:tp-icon:{name="post-it" library="components" size="4em" aria-hidden="true"}
-
-[tp-post-it](post-it/index.md)
-:::
-
 ::::::
 
 <!-- family-introduction:end -->

@@ -203,6 +203,10 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Fullscreen controller button.
 -->
 <!--
+@tp-dependency tp-icon
+@summary SVG icon component with inline, URL, and registry sources.
+-->
+<!--
 @tp-dependency tp-icon-button
 @summary Accessible icon button component.
 -->
@@ -231,6 +235,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
 - [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
+- [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-lang>`](#/components/lang/index.md) : Documentation language selector.
 - [`<tp-screen>`](#/components/screen/index.md) : Responsive page preview in selectable device viewports.

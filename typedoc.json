@@ -8,7 +8,7 @@
   "entryPointStrategy": "expand",
   "tsconfig": "tsconfig.json",
   "out": "public/api",
-  "exclude": ["**/*.test.ts", "**/*.browser.test.ts"],
+  "exclude": ["**/*.test.ts", "**/*.browser.test.ts", "**/components/*-blog/**"],
   "excludeExternals": true,
   "excludePrivate": true,
   "useFirstParagraphOfCommentAsSummary": true,

@@ -90,6 +90,7 @@ it.each(
 			menu?.parentElement?.getAttribute("data-toolbar-end"),
 		).not.toBeNull();
 		expect(menu?.parentElement?.firstElementChild).toBe(menu);
+		expect(menu?.closest("tp-toolbar")).toBe(host.querySelector("tp-toolbar"));
 		const divider = menu?.nextElementSibling;
 		expect(divider?.tagName).toBe("TP-DIVIDER");
 		expect(divider?.getAttribute("orientation")).toBe("vertical");

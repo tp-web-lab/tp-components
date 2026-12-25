@@ -104,6 +104,10 @@ Without `right-sidebar`, place the sidebar first and the main content second. Wi
 <tp-sidebar></tp-sidebar>
 ```
 
+#### Resizing the sidebar
+
+Wrap the sidebar in a [`tp-splitter`](#/components/splitter/index.md#authoring) to let readers drag a central grip. Set `position="25%"` on the splitter to start with a quarter of the available width on the left. The [metronome player](#/components/metronome-player/index.md) demonstrates this layout.
+
 ### Programming
 
 #### From a programming language

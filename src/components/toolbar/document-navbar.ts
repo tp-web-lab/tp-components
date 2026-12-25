@@ -109,7 +109,7 @@ export async function updateDocumentNavbar(
 			divider.dataset.documentNavbarDivider = "";
 			divider.setAttribute("section", "end");
 			divider.setAttribute("orientation", "vertical");
-			const end = toolbar.querySelector("[data-toolbar-end]");
+			const end = toolbar.querySelector(":scope > [data-toolbar-end]");
 			if (end) end.prepend(...controls, divider);
 			else toolbar.prepend(...controls, divider);
 			return;

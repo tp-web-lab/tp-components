@@ -222,6 +222,69 @@ function nativeAttributes(
 		.join(target === "adoc" ? "," : " ");
 }
 
+// Lower simple document components before selecting a serializer. Keep widgets
+// with extra options, external sources or interactive behavior intact.
+function nativeDocumentBlocks(
+	root: DocumentFragment,
+	language: MarkupLanguage,
+): boolean {
+	let changed = false;
+	for (const node of root.querySelectorAll(
+		"tp-divider,tp-toc,tp-code-editor[readonly]",
+	)) {
+		if (node.closest("pre,code,button,nav,tp-menu,tp-toolbar,tp-dropdown"))
+			continue;
+		const doc = root.ownerDocument;
+		if (node.localName === "tp-code-editor") {
+			if (
+				[...node.attributes].some(
+					({ name }) =>
+						!["readonly", "value", "language", "class"].includes(name),
+				) ||
+				[...node.classList].some(
+					(name) => !["tp-dark", "tp-light"].includes(name),
+				)
+			)
+				continue;
+			const script = node.querySelector(":scope > script:only-child");
+			if (node.children.length && (!script || node.hasAttribute("value")))
+				continue;
+			const syntax =
+				node.getAttribute("language") ||
+				script?.getAttribute("type")?.replace(/^tp\//, "") ||
+				"";
+			if (!/^[\w+-]*$/.test(syntax)) continue;
+			const pre = doc.createElement("pre");
+			if (node.className) pre.className = node.className;
+			const code = doc.createElement("code");
+			if (syntax) code.className = `language-${syntax}`;
+			code.textContent =
+				node.getAttribute("value") ?? script?.textContent ?? node.textContent;
+			pre.append(code);
+			node.replaceWith(pre);
+		} else if (!node.children.length && !node.textContent?.trim()) {
+			if (
+				node.localName === "tp-divider" &&
+				[...node.attributes].every(
+					(a) => a.name === "orientation" && a.value === "horizontal",
+				)
+			) {
+				node.replaceWith(doc.createElement("hr"));
+			} else if (
+				node.localName === "tp-toc" &&
+				!node.attributes.length &&
+				language !== "html"
+			) {
+				const nav = doc.createElement("nav");
+				nav.setAttribute("role", "doc-toc");
+				node.replaceWith(nav);
+			} else continue;
+		} else continue;
+		changed = true;
+	}
+	return changed;
+}
+
 /** Serializes an HTML fragment in the requested markup language. */
 export function htmlToMarkup(
 	html: string,
@@ -230,6 +293,15 @@ export function htmlToMarkup(
 ): string {
 	const numbered = document.createElement("template");
 	numbered.innerHTML = html;
+	if (html.includes("data-tp-generated")) {
+		for (const node of numbered.content.querySelectorAll(
+			":is(tp-pickers,tp-tools,tp-code-viewer,tp-zip-archive) > [data-tp-generated]",
+		))
+			node.remove();
+		html = numbered.innerHTML;
+	}
+	if (nativeDocumentBlocks(numbered.content, language))
+		html = numbered.innerHTML;
 	if (normalizeContentTables(numbered.content, language))
 		html = numbered.innerHTML;
 	const numbering = readNumbering(numbered.content);

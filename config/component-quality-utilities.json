@@ -1,7 +1,7 @@
 {
   "components": [
     "animation", "avatar", "avatar-group", "copy-code", "divider", "dragdrop", "compare", "icon",
-    "csv-table", "list-table", "lorem-ipsum", "math", "save-image", "skeleton", "source", "speech-to-text", "text-to-speech", "typewriting"
+    "csv-table", "list-table", "lorem-ipsum", "math", "save-image", "skeleton", "sources", "speech-to-text", "text-to-speech", "typewriting"
   ],
   "testFileCount": 28,
   "targets": {

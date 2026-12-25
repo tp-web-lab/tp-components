@@ -1,0 +1,15 @@
+tp-sources {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+tp-sources[hidden] {
+  display: none;
+}
+
+tp-sources > tp-icon-button {
+  --tp-icon-button-size: 2rem;
+  --tp-icon-button-icon-size: 1.15rem;
+}
+
+

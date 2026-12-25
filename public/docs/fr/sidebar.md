@@ -76,7 +76,7 @@
       - [Minuteur](components/timer/index.md)
     - [Utilitaires](utilities.md)
       - [Icônes](components/icon/index.md)
-      - [Sources](components/source/index.md)
+      - [Sources](components/sources/index.md)
     - [Visionneuses](viewers.md)
       - [Sélecteur de couleurs](components/color-picker/index.md)
       - [Visionneuse HTML](components/html-viewer/index.md)

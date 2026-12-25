@@ -7,11 +7,9 @@ import { escapeHtml } from "@tp/tp-utilities/html";
 import { tryFetchSourceText } from "@tp/tp-utilities/resources";
 import { BookNumbering } from "../../utilities/book-numbering.js";
 import { revealSection } from "../../utilities/collapsible-sections.js";
-import {
-	bindArchiveButton,
-	saveDocumentArchive,
-} from "../../utilities/document-archive.js";
+import { saveDocumentArchive } from "../../utilities/document-archive.js";
 import { DocumentHistory } from "../../utilities/document-history.js";
+import { DocumentSourceDrawer } from "../../utilities/document-source-editor.js";
 import { initialIntegerAttribute } from "../../utilities/initial-layout.js";
 import { preserveReadingHistory } from "../../utilities/multi-pages-reading-history.js";
 import "../global-listof/global-listof.js";
@@ -30,28 +28,12 @@ import {
  * @summary Button component that supports native button and link rendering.
  */
 /**
- * @tp-dependency tp-calculator
- * @summary Provides a scientific calculator with an editable expression and degree/radian modes.
- */
-/**
- * @tp-dependency tp-clock
- * @summary Live clock component with digital or analogic display and date tooltip.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
+ * @tp-dependency tp-control
+ * @summary Selects which interface controllers appear in a compact toolbar.
  */
 /**
  * @tp-dependency tp-divider
  * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
  */
 /**
  * @tp-dependency tp-global-listof
@@ -66,24 +48,8 @@ import {
  * @summary Accessible icon button component.
  */
 /**
- * @tp-dependency tp-lang
- * @summary Documentation language selector.
- */
-/**
  * @tp-dependency tp-markdown
  * @summary Markdown rendering component.
- */
-/**
- * @tp-dependency tp-post-it-editor
- * @summary Creates and edits persistent personal annotations attached to document elements.
- */
-/**
- * @tp-dependency tp-screen
- * @summary Responsive page preview in selectable device viewports.
- */
-/**
- * @tp-dependency tp-source
- * @summary Source repository link button.
  */
 /**
  * @tp-dependency tp-splitter
@@ -94,12 +60,12 @@ import {
  * @summary Single-line and automatically growing multiline text field.
  */
 /**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-/**
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
+ * @tp-dependency tp-tools
+ * @summary Selects which document tools appear beside a menu.
  */
 /**
  * @tp-dependency tp-tree
@@ -114,15 +80,15 @@ import {
 import { followFragment } from "../../utilities/fragment-scroll.js";
 import "../button/button.js";
 import "../icon/icon.js";
+import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import { updateDocumentLogo } from "../toolbar/document-logo.js";
 import { updateDocumentNavbar } from "../toolbar/document-navbar.js";
 import {
 	observeMultiPagesOrientation,
 	updateMultiPagesToolbar,
 } from "../toolbar/multi-pages-controls.js";
-import "../calculator/calculator.js";
-import { type TpComponentStyle, TpRenderable } from "../base/base.js";
-import { TpDrawer } from "../drawer/drawer.js";
+import "../tools/tools.js";
+import "../control/control.js";
 import {
 	DocumentSearch,
 	indexedHeading,
@@ -133,16 +99,9 @@ import {
 	appendSidebarTools,
 	type SidebarTools,
 } from "../markup-multi-pages/sidebar-tools.js";
-import { TpPostItEditor } from "../post-it-editor/post-it-editor.js";
+import type { TpPostItEditor } from "../post-it-editor/post-it-editor.js";
 import "../toolbar/toolbar.js";
 import "../icon-button/icon-button.js";
-import "../clock/clock.js";
-import "../color/color.js";
-import "../lang/lang.js";
-import "../source/source.js";
-import "../fullscreen/fullscreen.js";
-import "../screen/screen.js";
-import "../theme/theme.js";
 import "../tree/tree.js";
 import { initialSplitterPosition } from "../splitter/splitter.js";
 import "../markdown/markdown.js";
@@ -157,16 +116,6 @@ import type {
 
 const STYLE_ID = "tp-markdown-multi-pages-styles";
 
-function wrapAsMarkdownCodeBlock(source: string): string {
-	const fenceRuns = source.match(/`{3,}/g) ?? [];
-	const longestFence = fenceRuns.reduce(
-		(max, run) => Math.max(max, run.length),
-		2,
-	);
-	const fence = "`".repeat(longestFence + 1);
-	return `${fence}markdown\n${source}\n${fence}`;
-}
-
 /**
  * The custom `<tp-markdown-multi-pages>` element presents Markdown documents with navigation between pages.
  *
@@ -178,12 +127,12 @@ function wrapAsMarkdownCodeBlock(source: string): string {
  * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing sidebar.md, cover.md and the linked Markdown pages.
  * @keyboard {Mod+K} Opens the documentation search.
- * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @attr {string | null} toolbar = null - Comma-separated toolbar commands. Defaults to home, menu, tools, search and controls with empty selections. Individual names preselect commands. Use none to hide all commands.
  * @attr {string | null} data-tp-collapsible = null - Heading selector for collapsible sections on every page. A page template overrides this default.
  * @attr {string | null} numbering = null - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
- * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
+ * @attr {string} git = "" - Repository URL for Sources in the Tools menu.
  * @attr {TpMarkdownMultiPagesTheme} theme = "" - Legacy light, dark or auto property. Attribute-driven styling is currently inactive; use the toolbar theme control.
  * @attr {string} brand = "tp-default" - Legacy brand preset property, such as tp-default. Attribute-driven styling is currently inactive; use the toolbar color control.
  *  @cssprop [--tp-markdown-multi-pages-sidebar-width=12rem] Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter.
@@ -232,11 +181,11 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	private contentElement: HTMLElement | null = null;
 	private currentHref = "";
 	private annotations: TpPostItEditor | null = null;
-	private calculatorDrawer: TpDrawer | null = null;
+
 	private currentSource = "";
 	private readonly bookNumbering = new BookNumbering(this);
 	private navigatingHref = "";
-	private sourceMode = false;
+	private readonly sourceDrawer = new DocumentSourceDrawer();
 	private pageLinks: TpMarkdownMultiPagesPageLink[] = [];
 	private pageNavigationElement: HTMLElement | null = null;
 
@@ -252,12 +201,9 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		this.render();
 		this.stopOrientationObserver?.();
 		this.stopOrientationObserver = observeMultiPagesOrientation(this);
-		if (this.contentElement) {
-			this.annotations = new TpPostItEditor();
-			this.annotations.setAttribute("section", "start");
-			this.annotations.setTarget(this.contentElement);
-			this.querySelector('[data-action="calculator"]')?.after(this.annotations);
-		}
+		this.annotations = this.querySelector(
+			"tp-tools[section=start] tp-post-it-editor",
+		);
 		// this.applyBrand();
 		this.stopSidebarTracking?.();
 		if (this.sidebarElement)
@@ -286,6 +232,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	}
 
 	public disconnectedCallback(): void {
+		this.sourceDrawer.dispose();
 		this.documentSearch?.dispose();
 		this.stopReadingHistory?.();
 		this.stopReadingHistory = null;
@@ -297,9 +244,9 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		this.stopFragmentScroll = null;
 		this.stopOrientationObserver?.();
 		this.stopOrientationObserver = null;
-		this.annotations?.dispose();
+
 		this.annotations = null;
-		this.calculatorDrawer = null;
+
 		this.contentElement?.removeEventListener("click", this.handleContentClick);
 		window.removeEventListener("hashchange", this.handleHashChange);
 	}
@@ -307,6 +254,13 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	protected attributeChangedCallback(name: string): void {
 		if (!this.isConnected) return;
 
+		if (name === "git") {
+			this.querySelector("tp-tools[section=start]")?.setAttribute(
+				"url",
+				this.git,
+			);
+			return;
+		}
 		if (name === "toolbar") {
 			updateMultiPagesToolbar(this);
 			return;
@@ -448,7 +402,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		}
 	}
 
-	/** Selects toolbar controls; null restores the full default toolbar. */
+	/** Selects toolbar controls; null restores the two empty selection menus. */
 	public get toolbar(): string | null {
 		return this.getAttribute("toolbar");
 	}
@@ -458,8 +412,8 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	}
 
 	private applyLangs(): void {
-		const langElement = this.querySelector("tp-lang");
-		if (langElement instanceof HTMLElement) {
+		const control = this.querySelector("tp-control");
+		if (control) {
 			const langs = [
 				...new Set(
 					this.langs
@@ -468,11 +422,9 @@ export class TpMarkdownMultiPages extends TpRenderable {
 						.filter(Boolean),
 				),
 			];
-			langElement.setAttribute("langs", langs.join(","));
-			langElement.hidden = langs.length < 2;
+			control.setAttribute("langs", langs.join(","));
 		}
 		this.applyDocumentLocale();
-		updateMultiPagesToolbar(this);
 	}
 
 	private applyDocumentLocale(): void {
@@ -530,23 +482,16 @@ export class TpMarkdownMultiPages extends TpRenderable {
 	}
 
 	protected override render(): void {
+		this.sourceDrawer.dispose();
 		this.innerHTML = `
       <div class="tp-markdown-multi-pages-root">
         <tp-toolbar class="tp-markdown-multi-pages-toolbar" orientation="horizontal" placement="top">
           <tp-icon-button section="start" color="currentColor" data-action="home" name="home" label="Home"></tp-icon-button>
           <tp-icon-button section="start" color="currentColor" data-action="menu" name="menu" label="Menu"></tp-icon-button>
-          <tp-icon-button section="start" color="currentColor" data-action="zip"></tp-icon-button>
-          <tp-icon-button section="start" color="currentColor" data-action="code" name="code" label="Code"></tp-icon-button>
-          <tp-icon-button section="start" color="currentColor" data-action="calculator" name="calculator" library="components" label="Calculator"></tp-icon-button>
-          <tp-source section="start" url="${escapeHtml(this.git)}"></tp-source>
+          <tp-tools section="start" url="${escapeHtml(this.git)}"></tp-tools>
           <span class="tp-markdown-multi-pages-toolbar-label" section="center">${escapeHtml(this.label)}</span>
           <span section="end" data-action="search" class="tp-document-search"></span>
-          <tp-clock section="end"></tp-clock>
-          <tp-lang hidden section="end" langs="${escapeHtml(this.langs)}"></tp-lang>
-          <tp-color section="end" data-role="brand"></tp-color>
-          <tp-theme section="end"></tp-theme>
-          <tp-screen section="end"></tp-screen>
-          <tp-fullscreen section="end"></tp-fullscreen>
+          <tp-control section="end" data-document-controls langs="${escapeHtml(this.langs)}"></tp-control>
         </tp-toolbar>
         <tp-splitter class="tp-markdown-multi-pages" axis="horizontal" position="${initialSplitterPosition(this, "--tp-markdown-multi-pages-sidebar-position", "20%")}" storage-key="tp-markdown-multi-pages-sidebar">
           <dl>
@@ -568,10 +513,6 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			this.logoHref,
 		);
 
-		this.querySelector('[data-action="calculator"]')?.addEventListener(
-			"click",
-			() => this.toggleCalculator(),
-		);
 		this.sidebarElement = this.querySelector('[data-role="sidebar"]');
 		this.contentElement = this.querySelector('[data-role="content"]');
 		this.applyLangs();
@@ -597,38 +538,25 @@ export class TpMarkdownMultiPages extends TpRenderable {
 				void this.toggleMenu();
 			},
 		);
-		const archive = this.querySelector<HTMLElement>('[data-action="zip"]');
-		if (archive) bindArchiveButton(archive, this);
-		this.querySelector('[data-action="code"]')?.addEventListener(
-			"click",
-			() => {
-				void this.toggleSourceMode();
-			},
-		);
 	}
 
 	/** Saves the whole document, including chapters not yet visited, as a ZIP archive. */
 	public async saveArchive(): Promise<void> {
 		const sources = this.getGlobalListPages().map((page) => page.href);
 		sources.push(this.currentHref, this.sidebarHref, this.coverHref);
-		await saveDocumentArchive(this, { sources });
+		await saveDocumentArchive(this, {
+			sources,
+			drafts: this.sourceDrawer.drafts(),
+		});
 	}
 
 	/** Shows or hides the document calculator. */
 	toggleCalculator(): void {
-		if (!this.calculatorDrawer) {
-			const drawer = new TpDrawer();
-			drawer.setAttribute("label", "Calculator");
-			drawer.setAttribute("placement", "end");
-			drawer.setAttribute("width", "min(52rem, 100vw)");
-			drawer.dataset.role = "calculator-drawer";
-			drawer.setContent(document.createElement("tp-calculator"));
-			this.append(drawer);
-			this.calculatorDrawer = drawer;
-		}
-		if (this.calculatorDrawer.hasAttribute("open"))
-			this.calculatorDrawer.hide();
-		else this.calculatorDrawer.show();
+		const tools = this.querySelector("tp-tools");
+		if (!tools) return;
+		if (!tools.value.split(",").includes("calculator"))
+			tools.value = [tools.value, "calculator"].filter(Boolean).join(",");
+		tools.toggleCalculator();
 	}
 
 	private applyInitialSidebarState(): void {
@@ -770,7 +698,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		const { href: documentHref, fragment } = this.splitHrefFragment(
 			this.resolveDocumentHref(href),
 		);
-		if (!force && this.currentHref === documentHref && !this.sourceMode) {
+		if (!force && this.currentHref === documentHref) {
 			this.scrollToFragment(fragment);
 			return;
 		}
@@ -793,7 +721,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 			if (this.navigatingHref !== documentHref) return;
 			this.currentHref = documentHref;
 			this.currentSource = source;
-			this.sourceMode = false;
+			this.sourceDrawer.hide();
 
 			content.replaceChildren(viewer);
 			this.annotations?.setPage(
@@ -820,7 +748,7 @@ export class TpMarkdownMultiPages extends TpRenderable {
 
 		this.currentHref = href;
 		this.currentSource = source;
-		this.sourceMode = false;
+		this.sourceDrawer.hide();
 
 		const markdownViewer = document.createElement("tp-markdown");
 		const inlineScript = document.createElement("script");
@@ -831,37 +759,15 @@ export class TpMarkdownMultiPages extends TpRenderable {
 		this.updateCurrentLink(href);
 	}
 
-	/** Switches between the document and its editable source. */
+	/** Opens or closes the markup converter on the current Markdown chapter. */
 	async toggleSourceMode(): Promise<void> {
-		const content = this.contentElement;
-		if (content === null || this.currentHref === "") return;
-
-		this.sourceMode = !this.sourceMode;
-		this.annotations?.setPage("");
-
-		if (this.sourceMode) {
-			if (this.currentSource === "") {
-				this.currentSource = (await this.fetchText(this.currentHref)) ?? "";
-			}
-			const markdownViewer = document.createElement("tp-markdown");
-			const inlineScript = document.createElement("script");
-			inlineScript.type = "tp/markdown";
-			inlineScript.textContent = wrapAsMarkdownCodeBlock(this.currentSource);
-			markdownViewer.append(inlineScript);
-			content.replaceChildren(markdownViewer);
-			return;
-		}
-
-		content.replaceChildren(
-			await this.bookNumbering.prepare(
-				this.createMarkdownViewer(this.currentHref),
-				this.currentHref,
-			),
+		if (!this.contentElement || !this.currentHref) return;
+		await this.sourceDrawer.toggle(
+			this,
+			this.currentHref,
+			"markdown",
+			() => this.currentSource,
 		);
-		this.annotations?.setPage(
-			new URL(this.currentHref, this.ownerDocument.baseURI).href,
-		);
-		this.renderPageNavigation(this.currentHref);
 	}
 
 	/** Applies publication numbering before indexing a page's references. */

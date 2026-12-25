@@ -1,0 +1,180 @@
+{
+  "tagname": "tp-metronome-player",
+  "classname": "TpMetronomePlayer",
+  "superclass": "TpRenderable",
+  "description": "Lets you browse a song directory and rehearse the selected song with a metronome.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-metronome-player dir-songs=\"/docs/components/metronome-player/examples/songs\"></tp-metronome-player>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "accentuation",
+      "description": "Relative volume of weak beats in a grouped meter.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "0.5"
+    },
+    {
+      "name": "dir-songs",
+      "description": "URL of the song directory.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "lite",
+      "description": "Use compact viewer controls.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "mode",
+      "description": "Viewer presentation.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"default\" | \"lite\" | \"simple\"",
+      "default": "\"default\""
+    },
+    {
+      "name": "readonly",
+      "description": "Prevent source edits in the viewer.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "show-code",
+      "description": "Open the source editor on load.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "song",
+      "description": "Override the song title in the prompt sheet.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "src",
+      "description": "Initial source URL or comma-separated URLs.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    },
+    {
+      "name": "tempo-unit",
+      "description": "Override the tempo unit in the prompt sheet.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "\"1/4\" | \"3/8\" | \"1/8\"",
+      "default": "\"1/4\""
+    },
+    {
+      "name": "value",
+      "description": "Initial prompt sheet text.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "openSong(path: string): void",
+      "inherited": false,
+      "description": "Open a listed song by its tree path, such as /Practice/Verse.song."
+    },
+    {
+      "name": "reloadSongs(): Promise<void>",
+      "inherited": false,
+      "description": "Load the directory again, discarding any older request."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    },
+    {
+      "name": "--tp-metronome-player-side-width",
+      "default": "25%",
+      "description": "Initial percentage of the player width reserved for the song tree."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-file-tree",
+      "summary": "Displays an interactive file and folder tree."
+    },
+    {
+      "name": "tp-metronome-viewer",
+      "summary": "Lets you edit a prompt sheet and rehearse with a metronome."
+    },
+    {
+      "name": "tp-sidebar",
+      "summary": "Sidebar layout component."
+    },
+    {
+      "name": "tp-splitter",
+      "summary": "Splitter component with two resizable panels."
+    }
+  ],
+  "credits": [
+    {
+      "name": "tp-utilities",
+      "url": "https://www.npmjs.com/package/@tp/tp-utilities",
+      "summary": "Shared parsers, games and rendering utilities."
+    }
+  ],
+  "initialContent": "::::: tp-tabs\nno content\n: The viewer starts empty. Select a file in the song tree to display it.\n\nvalue attribute\n: ```html\n  <tp-metronome-player dir-songs=\"/docs/components/metronome-player/examples/songs\"\n    value=\"song: Warm-up&#10;tempo: 90\"></tp-metronome-player>\n  ```\n\ninternal script\n: ```html\n  <tp-metronome-player dir-songs=\"/docs/components/metronome-player/examples/songs\">\n    <script type=\"tp/metronome\">\n      song: Warm-up\n      tempo: 90\n    </script>\n  </tp-metronome-player>\n  ```\n\nexternal file\n: ```html\n  <tp-metronome-player dir-songs=\"/docs/components/metronome-player/examples/songs\"\n    src=\"/docs/components/metronome-player/examples/songs/Warm-up.song\"></tp-metronome-player>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/metronome-player/metronome-player.js\";\n\n  const player = document.createElement(\"tp-metronome-player\");\n  player.dirSongs = \"/docs/components/metronome-player/examples/songs\";\n  document.body.append(player);\n  ```\n:::::\n\nThe initial viewer source comes from `src`, then `value`, then the internal script. Selecting a file replaces the current source. Save edits before switching songs.",
+  "userHelp": {
+    "displayName": "Metronome player",
+    "introduction": "The custom `<tp-metronome-player>` element lets you browse a song directory and rehearse the selected song with a metronome.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| Drag the center grip | Adjust the width of the song tree while keeping the current song open. |\n| Folder arrow | Expand or collapse the folder. |\n| Song file | Stop the previous song and load the selected file in the viewer. Choose Play to start. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>←</kbd> / <kbd>→</kbd> on the divider | Adjust the width by one percentage point. Hold <kbd>Shift</kbd> for ten points. |\n| <kbd>Home</kbd> / <kbd>End</kbd> on the divider | Move to the minimum or maximum width. |\n| <kbd>↑</kbd> / <kbd>↓</kbd> | Move between visible entries. |\n| <kbd>←</kbd> / <kbd>→</kbd> | Collapse or expand a folder, or move to the parent or first child. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the focused song. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": []
+  }
+}

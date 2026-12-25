@@ -1349,7 +1349,12 @@ const componentGroups = [
 	},
 	{
 		label: "Audio and music",
-		tags: ["tp-abc-music-viewer", "tp-midi-player", "tp-text-to-speech"],
+		tags: [
+			"tp-abc-music-viewer",
+			"tp-metronome-viewer",
+			"tp-midi-player",
+			"tp-text-to-speech",
+		],
 	},
 	{ label: "Programming", tags: ["tp-code-editor", "tp-sql-viewer"] },
 	{

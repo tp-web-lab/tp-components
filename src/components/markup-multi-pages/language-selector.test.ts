@@ -34,34 +34,26 @@ for (const Component of [
 						`:scope > [data-toolbar-${section}] > [section="${section}"]`,
 					) ?? []),
 				].map((node) => node.getAttribute("data-action") || node.localName);
-			expect(names("end")).toEqual([
-				"search",
-				"tp-clock",
-				"tp-lang",
-				"tp-color",
-				"tp-theme",
-				"tp-screen",
-				"tp-fullscreen",
-			]);
-			expect(names("start")).toEqual([
-				"home",
-				"menu",
-				"zip",
-				"code",
-				"calculator",
-				"tp-post-it-editor",
-				"tp-source",
-			]);
+			expect(names("end")).toEqual(["search", "tp-control"]);
+			expect(names("start")).toEqual(["home", "menu", "tp-tools"]);
+			const tools = toolbar?.querySelector("tp-tools");
+			const controls = toolbar?.querySelector("tp-control");
+			expect(tools?.value).toBe("");
+			expect(controls?.value).toBe("");
+			expect(
+				toolbar?.querySelector("tp-dropdown[open],tp-drawer[open]"),
+			).toBeNull();
+			expect(toolbar?.querySelector("tp-post-it-editor")?.hidden).toBe(true);
+			tools?.selectTools("calculator,post-it,zip");
+			expect(toolbar?.querySelector("tp-post-it-editor")?.hidden).toBe(false);
 			expect(
 				toolbar?.querySelector("tp-post-it-editor tp-icon-button"),
 			).not.toBeNull();
 			const button = toolbar?.querySelector<HTMLElement>(
-				'[data-action="calculator"]',
+				'tp-tools tp-icon-button[name="calculator"]',
 			);
 			button?.click();
-			const drawer = element.querySelector(
-				'tp-drawer[data-role="calculator-drawer"]',
-			);
+			const drawer = element.querySelector("tp-tools > tp-drawer");
 			expect(drawer?.hasAttribute("open")).toBe(true);
 			const calculator = drawer?.querySelector("tp-calculator");
 			expect(calculator).not.toBeNull();
@@ -70,14 +62,12 @@ for (const Component of [
 			button?.click();
 			expect(drawer?.querySelector("tp-calculator")).toBe(calculator);
 			const save = vi.spyOn(element, "saveArchive").mockResolvedValue();
-			const zip = toolbar?.querySelector<HTMLElement>(
-				'tp-icon-button[name="folder-zip"]',
-			);
+			const zip = toolbar?.querySelector<HTMLElement>("tp-zip-archive");
 			element.toolbar = "code";
 			expect(zip?.hidden).toBe(true);
 			element.toolbar = "zip";
 			expect(zip?.hidden).toBe(false);
-			zip?.click();
+			zip?.querySelector<HTMLElement>("tp-icon-button")?.click();
 			expect(save).toHaveBeenCalledOnce();
 		});
 		it("updates visibility and choices only from distinct declared languages", () => {
@@ -87,6 +77,7 @@ for (const Component of [
 			).mockResolvedValue();
 			const element = new Component();
 			document.body.append(element);
+			element.querySelector("tp-control")?.selectControllers("lang");
 			const selector = element.querySelector<HTMLElement>("tp-lang");
 			expect(selector).not.toBeNull();
 			expect(selector?.hidden).toBe(true);

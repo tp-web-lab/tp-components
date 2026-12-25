@@ -119,7 +119,7 @@ export class TpSplitter extends TpRenderable {
 	 * @summary API documentation summary.
 	 * @internal
 	 */
-	private dlEl: HTMLDListElement | null = null;
+	private panelsEl: HTMLElement | null = null;
 
 	/**
 	 * @summary API documentation summary.
@@ -302,13 +302,19 @@ export class TpSplitter extends TpRenderable {
 	 * @internal
 	 */
 	private ensureStructure(): void {
+		const sidebar = this.querySelector<HTMLElement>(":scope > tp-sidebar");
+		if (sidebar) {
+			this.panelsEl = sidebar;
+			this.ensureDivider(sidebar, sidebar.lastElementChild);
+			return;
+		}
 		const dl = this.querySelector("dl");
 		if (!(dl instanceof HTMLDListElement)) {
 			return;
 		}
 
-		this.dlEl = dl;
-		this.dlEl.setAttribute("role", "presentation");
+		this.panelsEl = dl;
+		this.panelsEl.setAttribute("role", "presentation");
 
 		const entries = Array.from(dl.children);
 		let startPanel: HTMLElement | null = null;
@@ -356,6 +362,10 @@ export class TpSplitter extends TpRenderable {
 			endPanel.setAttribute("data-tp-splitter-label", endLabel);
 		}
 
+		this.ensureDivider(dl, null);
+	}
+
+	private ensureDivider(container: HTMLElement, before: Element | null): void {
 		if (this.dividerEl === null) {
 			const divider = document.createElement("div");
 			divider.setAttribute("data-tp-splitter-divider", "");
@@ -374,7 +384,8 @@ export class TpSplitter extends TpRenderable {
 			});
 
 			this.dividerEl = divider;
-			dl.append(divider);
+			divider.dataset.tpGenerated = "";
+			container.insertBefore(divider, before);
 		}
 	}
 
@@ -386,6 +397,7 @@ export class TpSplitter extends TpRenderable {
 		this.setAttribute("data-dragging", "true");
 		window.addEventListener("pointermove", this.handlePointerMove);
 		window.addEventListener("pointerup", this.handlePointerUp);
+		window.addEventListener("pointercancel", this.handlePointerUp);
 	}
 
 	/**
@@ -396,6 +408,7 @@ export class TpSplitter extends TpRenderable {
 		this.removeAttribute("data-dragging");
 		window.removeEventListener("pointermove", this.handlePointerMove);
 		window.removeEventListener("pointerup", this.handlePointerUp);
+		window.removeEventListener("pointercancel", this.handlePointerUp);
 	}
 
 	/**
@@ -403,7 +416,7 @@ export class TpSplitter extends TpRenderable {
 	 * @internal
 	 */
 	protected override render(): void {
-		if (this.dlEl === null) {
+		if (this.panelsEl === null) {
 			return;
 		}
 
@@ -441,11 +454,11 @@ export class TpSplitter extends TpRenderable {
 	 * @internal
 	 */
 	private updatePositionFromPointer(event: PointerEvent): void {
-		if (this.dlEl === null) {
+		if (this.panelsEl === null) {
 			return;
 		}
 
-		const rect = this.dlEl.getBoundingClientRect();
+		const rect = this.panelsEl.getBoundingClientRect();
 
 		if (this.axis === "horizontal") {
 			const relativeX = event.clientX - rect.left;

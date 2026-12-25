@@ -31,6 +31,37 @@ policy["LaTeX array and tabularx comparison"] = {};
 policy["LaTeX AMS equations comparison"] = {};
 policy["LaTeX multilingual quotations comparison"] = {};
 
+// Only component syntax counts here. CSS classes, data attributes and
+// directive options with a tp- prefix are not custom elements.
+function unexpectedComponents(name, language, source) {
+  const pattern = {
+    html: /<(tp-[\w-]+)(?=[\s>])/g,
+    markdown: /(?:^\s*:+ |:)(tp-[\w-]+)(?=[:\s{]|$)/gm,
+    asciidoc: /\[(tp-[\w-]+)(?=[,%\]])/g,
+    restructuredtext: /^(?:\.\. role:: [^(]+\(|\s*\.\. |\s*:)(tp-[\w-]+)(?=::|\)|:`)/gm,
+    latex: /\\wc(Tp[A-Z][a-zA-Z]*)/g,
+  }[language];
+  const allowed = new Set();
+  // HTML has no source notation for TeX/AsciiMath or numbered code listings.
+  if (language === "html") allowed.add("tp-math");
+  if (language === "html" && name === "LaTeX code listings comparison") allowed.add("tp-code-editor");
+  if (language === "latex" && name === "Math and code comparison")
+    source = source.replace(/\\wcTpMath\*?(?=\[[^\]]*mode=\{?asciimath\b)/g, "");
+  if (language !== "latex" && name === "LaTeX theorems and references comparison") allowed.add("tp-theorem");
+  if (language !== "latex" && ["LaTeX core math environments comparison", "LaTeX AMS equations comparison"].includes(name)) {
+    for (const tag of ["tp-math", "tp-equanum", "tp-ref"]) allowed.add(tag);
+  }
+  if (name === "Index components comparison" || (language !== "latex" && name === "LaTeX indexes comparison")) {
+    for (const tag of ["tp-ref", "tp-listof", "tp-index"]) allowed.add(tag);
+  }
+  const found = new Set();
+  for (const match of source.matchAll(pattern)) {
+    const tag = match[1].replace(/[A-Z]/g, (letter, index) => (index ? "-" : "") + letter.toLowerCase());
+    if (!allowed.has(tag)) found.add(tag);
+  }
+  return [...found];
+}
+
 /** Allowed native-output exceptions by document example and language. */
 export const nativePolicy = policy;
 /**
@@ -42,7 +73,8 @@ export const nativePolicy = policy;
  */
 export function unexpectedNativeFallbacks(name, language, source) {
   if (!(name in policy)) return ["Missing native-syntax policy"];
-  if (language === "html") return [];
+  const components = unexpectedComponents(name, language, source);
+  if (language === "html") return components;
   // These are native constructs, despite sharing a name with an HTML element.
   if (language === "asciidoc") source = source.replace(/^\s*\[source,[\w+-]+(?:,[^\]]*)?\]\s*$/gm, "");
   if (language === "restructuredtext") source = source.replace(/^\s*\.\. (?:figure::\s+\S.*|table::.*)$/gm, "");
@@ -55,7 +87,7 @@ export function unexpectedNativeFallbacks(name, language, source) {
         ? [new RegExp(`^\\s*\\[(${names})(?=,|\\])`, "gm")]
         : [new RegExp(`^\\s*\\.\\. (?:html-)?(${names})::`, "gm")];
   const allowed = new Set((policy[name][language] || "").split(" "));
-  return [...new Set(patterns.flatMap(pattern => [...source.matchAll(pattern)].map(match => match[1].toLowerCase())))].filter(tag => new RegExp(`^(?:${names})$`).test(tag) && !allowed.has(tag));
+  return components.concat([...new Set(patterns.flatMap(pattern => [...source.matchAll(pattern)].map(match => match[1].toLowerCase())))].filter(tag => new RegExp(`^(?:${names})$`).test(tag) && !allowed.has(tag)));
 }
 
 nativePolicy["LaTeX text environments comparison"] = {markdown:"div table tbody tr td", asciidoc:"div table tbody tr td", restructuredtext:"table tbody tr td"};

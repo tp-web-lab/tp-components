@@ -39,7 +39,7 @@
     },
     {
       "name": "git",
-      "description": "Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.",
+      "description": "Repository URL for Sources in the Tools menu.",
       "reflected": true,
       "static": false,
       "inherited": true,
@@ -129,7 +129,7 @@
     },
     {
       "name": "toolbar",
-      "description": "Comma-separated controls: home, menu, search, zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.",
+      "description": "Comma-separated toolbar commands. Defaults to home, menu, tools, search and controls with empty selections. Individual names preselect commands. Use none to hide all commands.",
       "reflected": true,
       "static": false,
       "inherited": true,

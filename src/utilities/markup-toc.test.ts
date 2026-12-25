@@ -13,6 +13,10 @@ it("keeps an automatic TOC in native target syntax", async () => {
 	] as const) {
 		const converted = htmlToMarkup(html, language);
 		expect(converted).toContain(directive);
+		expect(htmlToMarkup("<tp-toc></tp-toc>", language)).toContain(directive);
+		expect(htmlToMarkup("<tp-toc brand></tp-toc>", language)).toMatch(
+			/tp-toc|wcTpToc/,
+		);
 		if (language === "restructuredtext") continue; // Docutils runs in the browser audit.
 		const rendered = await markupToHtml(converted, language, document.baseURI);
 		const root = document.createElement("div");

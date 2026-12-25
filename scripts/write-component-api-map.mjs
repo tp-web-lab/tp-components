@@ -2,12 +2,12 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export function writeComponentApiMap(componentsRoot, apiRoot) {
+export function writeComponentApiMap(componentsRoot, apiRoot, docsRoot) {
   const pages = readdirSync(join(apiRoot, 'classes'));
   const map = {};
   for (const directory of readdirSync(componentsRoot)) {
     const path = join(componentsRoot, directory, `${directory}.json`);
-    if (!existsSync(path)) continue;
+    if (!existsSync(path) || !existsSync(join(docsRoot, directory, 'index.md'))) continue;
     const manifest = JSON.parse(readFileSync(path, 'utf8'));
     if (!manifest.tagname || !manifest.classname) continue;
     const page = pages.find(page => page.endsWith(`.${manifest.classname}.html`));

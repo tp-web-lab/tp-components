@@ -98,6 +98,7 @@
   justify-content: flex-end;
 }
 
+tp-metronome-viewer .tp-markup-viewer-start-controls,
 .tp-markup-viewer-editor-actions {
   display: flex;
   align-items: center;
@@ -237,6 +238,16 @@ tp-object-tree-viewer[data-layout="source"] .tp-markup-viewer-output-actions,
 .tp-markup-viewer[data-layout='source'] .tp-markup-viewer-end,
 .tp-markup-viewer[data-layout='output'] .tp-markup-viewer-start {
   display: none;
+}
+
+tp-metronome-viewer .tp-markup-viewer-start-controls > [role="alert"]:empty {
+  display: none;
+}
+
+tp-metronome-viewer .tp-markup-viewer-start-controls > [role="alert"],
+tp-metronome-viewer > .tp-markup-viewer-error,
+tp-metronome-viewer > .tp-markup-viewer-error > code {
+  color: var(--tp-danger-text-colorful, #b42318);
 }
 
 .tp-markup-viewer-error {

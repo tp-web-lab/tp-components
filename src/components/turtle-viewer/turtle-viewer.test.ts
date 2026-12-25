@@ -88,6 +88,12 @@ it("recovers from invalid instructions in simple mode", async () => {
 		expect(v.querySelector("tp-turtle [role=alert]")).toBeTruthy(),
 	);
 	v.showLanguageHelp();
+	const grammar = v
+		.querySelector("tp-drawer[open]")
+		?.querySelector<HTMLAnchorElement>(
+			'a[href$="/components/turtle/index.md#turtle-language-and-grammar"]',
+		);
+	expect(grammar?.target).toBe("_blank");
 	const programs = v.querySelectorAll("tp-drawer[open] pre code");
 	expect(programs).toHaveLength(5);
 	for (const [index, count] of [4, 3, 3, 6, 12].entries()) {

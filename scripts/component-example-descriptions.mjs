@@ -18,6 +18,8 @@ import { describeAttributeControl } from "./interactive-attribute-examples.mjs";
 
 /** Editorial objectives for the existing examples; no descriptions are inferred from titles alone. */
 const basic = {
+ "metronome-player": "Open a song in the Practice folder and choose Play. Select another file to change the title and prompts.",
+ "metronome-playlist": "Choose a song from the flat list and press Play. Select another song to stop playback and load its settings.",
  "python-tracer": "Load the Students Python program, record execution and navigate its variables and shared object references.",
  "ocaml": "Wait for the OCaml engine to load, then run the prefilled expression.",
  "ocaml-playground": "Run the OCaml project and compare its typed results with the source.",
@@ -227,7 +229,7 @@ const basic = {
 	slider: "Scroll horizontally to reveal any of the four content panels that do not fit in the available width.",
 	solitaire:
 		"Play the card layout using the game’s available moves and controls.",
-	source: "Activate the source link to open the configured repository.",
+	sources: "Activate the source link to open the configured repository.",
 	"speech-to-text":
 		"Start recognition, allow microphone access when requested and speak to inspect the transcript in a supported browser.",
 	splitter: "Drag the divider to resize the two adjacent panels.",
@@ -448,7 +450,7 @@ const additional = {
 	lang: "Inspect the standalone language controller and its available choices.",
 	"prose-editor":
 		"Inspect the editor example demonstrating initialization from an external HTML file.",
-	source:
+	sources:
 		"Compare source links for GitHub, GitLab and a generic Git repository.",
 };
 

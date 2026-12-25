@@ -2,41 +2,56 @@
  * @module components/toolbar/multi-pages-controls
  */
 
+/** Apply the document allowlist to Tools while leaving controller choices independent. */
+export function configureDocumentMenus(
+	toolbar: HTMLElement,
+	commands: string | null,
+) {
+	const value = commands?.trim() ?? "";
+	const selected = value
+		? new Set(value.split(",").map((name) => name.trim().toLowerCase()))
+		: null;
+	const tools = toolbar.querySelector("tp-tools");
+	const controls = toolbar.querySelector("tp-control");
+	const aliases: Record<string, string> = {
+		calc: "calculator",
+		postit: "post-it",
+		source: "sources",
+	};
+	const requested = Array.from(
+		selected ?? [],
+		(name) => aliases[name] ?? name,
+	).join(",");
+	if (tools) {
+		if (selected) tools.setAttribute("available", requested);
+		else tools.removeAttribute("available");
+		tools.value = requested;
+		tools.hidden = !!selected && !selected.has("tools") && !tools.value;
+	}
+	if (controls) {
+		controls.value = requested;
+		controls.hidden =
+			!!selected &&
+			!selected.has("controls") &&
+			!selected.has("control") &&
+			!controls.value;
+	}
+	return selected;
+}
+
 /** Select document toolbar commands without rebuilding the current page. */
 export function updateMultiPagesToolbar(host: HTMLElement): void {
 	const toolbar = host.querySelector("tp-toolbar");
 	if (!toolbar) return;
-	const value = host.getAttribute("toolbar")?.trim() ?? "";
-	const selected = value
-		? new Set(value.split(",").map((name) => name.trim().toLowerCase()))
-		: null;
-	const selectors: Record<string, string> = {
-		home: '[data-action="home"]',
-		search: '[data-action="search"]',
-		menu: '[data-action="menu"]',
-		zip: '[data-action="zip"]',
-		code: '[data-action="code"]',
-		calc: '[data-action="calculator"]',
-		postit: "tp-post-it-editor[section]",
-		clock: "tp-clock[section]",
-		lang: "tp-lang[section]",
-		color: "tp-color[section]",
-		theme: "tp-theme[section]",
-		screen: "tp-screen[section]",
-		fullscreen: "tp-fullscreen[section]",
-	};
-	const languages = new Set(
-		(host.getAttribute("langs") ?? "")
-			.split(",")
-			.map((lang) => lang.trim().toLowerCase())
-			.filter(Boolean),
+	const selected = configureDocumentMenus(
+		toolbar,
+		host.getAttribute("toolbar"),
 	);
-	for (const [name, selector] of Object.entries(selectors)) {
-		const control = toolbar.querySelector<HTMLElement>(selector);
-		if (control)
-			control.hidden =
-				(selected !== null && !selected.has(name)) ||
-				(name === "lang" && languages.size < 2);
+	for (const name of ["home", "menu", "search"]) {
+		const button = toolbar.querySelector<HTMLElement>(
+			`[data-action="${name}"]`,
+		);
+		if (button) button.hidden = !!selected && !selected.has(name);
 	}
 	const descriptions: Record<string, [string, string]> = {
 		'[data-action="home"]': [
@@ -47,42 +62,13 @@ export function updateMultiPagesToolbar(host: HTMLElement): void {
 			"Menu",
 			"Show or hide the table of contents used to choose a page.",
 		],
-		'[data-action="zip"]': [
-			"Save as ZIP",
-			"Save the document sources and local resources as a ZIP archive.",
+		"tp-tools[section]": [
+			"Tools",
+			"Choose which document tools appear on the left.",
 		],
-		'[data-action="code"]': [
-			"Code",
-			"Display the source of the current page; click again to return to the rendered document.",
-		],
-		'[data-action="calculator"]': [
-			"Calculator",
-			"Open or close the scientific calculator without leaving the current page. Previous calculations are retained.",
-		],
-		"tp-post-it-editor[section]": [
-			"Personal annotations",
-			"Open your personal notes to add a note attached to a page element or find an existing annotation.",
-		],
-		"tp-source[section]": ["Source repository", "Open the source repository."],
-		"tp-lang[section]": [
-			"Language",
-			"Switch to the selected translation of the documentation.",
-		],
-		"tp-color[section]": [
-			"Color",
-			"Choose the accent color used by the document controls and highlighted elements.",
-		],
-		"tp-theme[section]": [
-			"Theme",
-			"Choose a light or dark appearance, or follow the system setting with the automatic theme.",
-		],
-		"tp-screen[section]": [
-			"Screen",
-			"Preview the layout at a phone, tablet or desktop screen size; choose default to restore the available window size.",
-		],
-		"tp-fullscreen[section]": [
-			"Fullscreen",
-			"Expand the document to fill the screen, or return to the normal window.",
+		"tp-control[section]": [
+			"Controllers",
+			"Choose which interface controls appear on the right.",
 		],
 	};
 	for (const [selector, [label, description]] of Object.entries(descriptions)) {

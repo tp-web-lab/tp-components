@@ -136,12 +136,19 @@ export abstract class TpMarkupViewer<
 	/** Restores the selected example's initial source. */
 	private resetResponse: (() => void) | null = null;
 	private pendingSource: string | undefined;
-	private updateResponse: ((source: string) => Promise<void>) | null = null;
+	private updateResponse:
+		| ((source: string, refresh: boolean) => Promise<void>)
+		| null = null;
 
 	/** Replaces the editable source and refreshes the preview without replacing the editor. */
 	public async setValue(source: string): Promise<void> {
 		this.pendingSource = source;
-		await this.updateResponse?.(source);
+		await this.updateResponse?.(source, true);
+	}
+
+	/** Reflect a live preview edit without recreating the running component. */
+	protected syncPreviewSource(source: string): void {
+		void this.updateResponse?.(source, false);
 	}
 
 	/** Returns the current editable source, including unsaved preview changes. */
@@ -618,10 +625,10 @@ export abstract class TpMarkupViewer<
 			editorToolbarButton?.addEventListener("click", () => {
 				void this.toggleEditorToolbar();
 			});
-			this.updateResponse = async (source) => {
+			this.updateResponse = async (source, refresh) => {
 				currentExample.source = source;
 				if (editor?.getValue() !== source) editor?.setValue(source);
-				await updateOutput();
+				if (refresh) await updateOutput();
 			};
 			this.runAction = async () => {
 				if (

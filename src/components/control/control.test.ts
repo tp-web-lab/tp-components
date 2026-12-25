@@ -31,12 +31,25 @@ describe("tp-control", () => {
 			":scope > tp-dropdown input",
 		);
 		expect(checks).toHaveLength(8);
+		const icons = control.querySelectorAll<HTMLElement>(
+			':scope > tp-dropdown label > input + span > tp-icon[library="components"][aria-hidden="true"]',
+		);
+		expect(Array.from(icons, (icon) => icon.getAttribute("name"))).toEqual([
+			"control",
+			"clock",
+			"lang",
+			"dir",
+			"color",
+			"theme",
+			"screen",
+			"fullscreen",
+		]);
 		expect(checks[0]?.indeterminate).toBe(true);
 		expect(checks[4]?.checked).toBe(true);
 		expect(checks[5]?.checked).toBe(true);
 		checks[3]?.click();
 		expect(control.value).toBe("dir,color,theme");
-		checks[0]?.click();
+		icons[0]?.click();
 		expect(control.value).toBe("clock,lang,dir,color,theme,screen,fullscreen");
 		expect(checks[0]?.checked).toBe(true);
 		expect(checks[0]?.indeterminate).toBe(false);

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import calloutCatalog from "../../../public/docs/components/callout/examples/examples.html?raw";
 import calloutPage from "../../../public/docs/components/callout/index.md?raw";
+import metronomeCatalog from "../../../public/docs/components/metronome/examples/examples.html?raw";
 import {
 	htmlToMarkup,
 	markupLanguageFromPath,
@@ -155,6 +156,62 @@ describe("tp-markup-converter", () => {
 		expect(
 			fetcher.mock.calls.filter(([url]) => String(url).endsWith("start.md")),
 		).toHaveLength(1);
+	});
+	it("renders the metronome Javascript API module in the LaTeX preview", async () => {
+		const converter = document.createElement("tp-markup-converter");
+		converter.src = "/docs/components/metronome/examples/examples.html";
+		converter.setAttribute("lite", "");
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(async () => new Response(metronomeCatalog)),
+		);
+		document.body.append(converter);
+		await converter.getMarkup();
+		const select = converter.querySelector<HTMLSelectElement>(
+			"select[data-converter-example]",
+		);
+		if (!select) throw new Error("Missing example selector");
+		select.selectedIndex = 1;
+		select.dispatchEvent(new Event("change"));
+		expect(await converter.getMarkup("latex")).toContain(
+			"\\wcScript[type={module}]",
+		);
+		const viewer = converter.querySelector("tp-latex-viewer");
+		if (!viewer) throw new Error("Missing LaTeX viewer");
+		const panel = viewer.closest("[data-converter-format]");
+		if (!panel) throw new Error("Missing LaTeX panel");
+		const panels = Array.from(
+			converter.querySelectorAll("[data-converter-format]"),
+		);
+		converter
+			.querySelector("tp-tabs[data-converter-formats]")
+			?.setAttribute("selected", String(panels.indexOf(panel)));
+		await vi.waitFor(
+			() => {
+				const doc = new DOMParser().parseFromString(
+					viewer.querySelector("iframe")?.srcdoc ?? "",
+					"text/html",
+				);
+				const script = doc.querySelector(
+					'.tp-latex-output script[type="module"]',
+				);
+				expect(script?.textContent).toContain('createElement("tp-metronome")');
+				expect(script?.textContent).toContain(
+					'setAttribute("signature", "4/4")',
+				);
+			},
+			{ timeout: 2500 },
+		);
+	});
+	it("keeps script execution disabled for ordinary LaTeX input", async () => {
+		const converter = create(
+			String.raw`\wcScript[type={module}]|console.log(1)|`,
+			"latex",
+		);
+		await converter.getMarkup();
+		expect(
+			converter.querySelector("tp-latex-viewer")?.hasAttribute("allow-script"),
+		).toBe(false);
 	});
 	it("renders the callout documentation catalog from one HTML source", async () => {
 		const section =

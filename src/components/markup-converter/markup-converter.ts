@@ -115,6 +115,7 @@ import type { TpHtmlViewer } from "../html-viewer/html-viewer.js";
 import style from "./markup-converter.css?inline";
 
 type ConverterExample = {
+	allowScript?: boolean;
 	description?: string;
 	label: string;
 	source: string;
@@ -178,7 +179,7 @@ function documentExamples(
  *
  * | Formula | Image |
  * | :--- | :--- |
- * | :tp-math:`E = mc^2`{mode="latexmath"} | ![Canoe](/medias/image/canoe.svg){width=160} |
+ * | :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |
  * [Science and illustration]
  * </script></tp-markup-converter>
  */
@@ -311,6 +312,18 @@ export class TpMarkupConverter extends TpRenderable {
 		);
 	}
 	private async readExamples(signal: AbortSignal): Promise<ConverterExample[]> {
+		// A page can contain example blocks which belong to the document itself.
+		if (!this.src && this.hasAttribute("data-document-source")) {
+			return [
+				{
+					source: this.value,
+					language: normalizeMarkupLanguage(this.language),
+					base: this.dataset.documentSource || this.baseURI,
+					filename: this.filename,
+					label: "Document",
+				},
+			];
+		}
 		if (!this.src)
 			return documentExamples(
 				this.value,
@@ -332,15 +345,31 @@ export class TpMarkupConverter extends TpRenderable {
 			if (!response.ok)
 				throw new Error(`Unable to load document (${response.status}).`);
 			const label = url.pathname.split("/").pop() || "document";
-			examples.push(
-				...documentExamples(
-					await response.text(),
-					markupLanguageFromPath(url.href),
-					url.href,
-					label.replace(/\.[^.]+$/, ""),
-					label,
-				),
+			const source = await response.text();
+			const language = markupLanguageFromPath(url.href);
+			const entries = documentExamples(
+				source,
+				language,
+				url.href,
+				label.replace(/\.[^.]+$/, ""),
+				label,
 			);
+			// Only inherit the explicit opt-in of same-origin documentation catalogs.
+			if (
+				language === "html" &&
+				url.origin === location.origin &&
+				/\/docs\/components\/[^/]+\/examples\/examples\.html$/.test(
+					url.pathname,
+				) &&
+				new DOMParser()
+					.parseFromString(source, "text/html")
+					.querySelector(
+						"body > tp-html-viewer[allow-script]:only-child > template",
+					)
+			) {
+				for (const entry of entries) entry.allowScript = true;
+			}
+			examples.push(...entries);
 		}
 		return examples;
 	}
@@ -378,6 +407,14 @@ export class TpMarkupConverter extends TpRenderable {
 				({ source, base, language } = active);
 				this.filename = active.filename;
 			}
+			// Do not block access to the original page on a parser or an external include.
+			const showOriginal = !edit && this.hasAttribute("data-document-source");
+			if (showOriginal) {
+				this.loadedLanguage = language;
+				this.sourceBase = base;
+				this.outputs.set(language, source);
+				this.render();
+			}
 			const html = extractMarkupIncludes(source, language).includes.length
 				? undefined
 				: await markupToHtml(source, language, base);
@@ -407,7 +444,8 @@ export class TpMarkupConverter extends TpRenderable {
 				this.originalBase = base;
 			}
 			this.loadedLanguage = language;
-			if (edit) this.syncEditors();
+			if (edit || showOriginal)
+				this.syncEditors(showOriginal ? language : undefined);
 			else {
 				const tabs = this.querySelector("tp-tabs[data-converter-formats]");
 				const selectedTab =
@@ -431,7 +469,7 @@ export class TpMarkupConverter extends TpRenderable {
 		} catch (error) {
 			if (revision !== this.revision || !this.isConnected) return;
 			this.loadError = error;
-			if (!edit) {
+			if (!edit && !this.hasAttribute("data-document-source")) {
 				this.originalOutputs.clear();
 				this.innerHTML = '<p data-converter-status role="status"></p>';
 				this.addExampleSelector(this);
@@ -531,6 +569,11 @@ export class TpMarkupConverter extends TpRenderable {
 				`tp-${language}-viewer`,
 			) as TpHtmlViewer;
 			viewer.setAttribute("lite", "");
+			if (
+				language === "latex" &&
+				this.examples[this.selectedExample]?.allowScript
+			)
+				viewer.setAttribute("allow-script", "");
 			viewer.toggleAttribute("show-code", this.hasAttribute("show-code"));
 			viewer.setAttribute("data-converter-viewer", "");
 			viewer.setAttribute("data-tp-source", this.sourceBase || this.baseURI);
@@ -618,7 +661,7 @@ export class TpMarkupConverter extends TpRenderable {
 		await this.ready;
 		if (this.loadError) throw this.loadError;
 	}
-	private syncEditors(): void {
+	private syncEditors(preserve?: MarkupLanguage): void {
 		const sourceLabel = this.querySelector("[data-converter-source]");
 		if (sourceLabel) sourceLabel.innerHTML = this.sourceLabel();
 		const status = this.querySelector<HTMLElement>("[data-converter-status]");
@@ -632,6 +675,7 @@ export class TpMarkupConverter extends TpRenderable {
 			const language = normalizeMarkupLanguage(
 				panel.dataset.converterFormat ?? "html",
 			);
+			if (language === preserve) continue;
 			const viewer = panel.querySelector<TpHtmlViewer>(
 				"[data-converter-viewer]",
 			);

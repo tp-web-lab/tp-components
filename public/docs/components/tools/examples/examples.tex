@@ -1,0 +1,28 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpTools[value={sources,calculator,post-it,code,zip},url=https://github.com/tp-web-lab/tp-components]{}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/tools/tools.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-tools");
+element1.setAttribute("value", "sources,calculator,post-it,code,zip");
+element1.setAttribute("url", "https://github.com/tp-web-lab/tp-components");
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}
+
+% !tp-example Buttons on the left
+\documentclass{article}
+\begin{document}
+\wcTpTools[position=left,value={calculator,post-it,code,zip}]{}
+\end{document}

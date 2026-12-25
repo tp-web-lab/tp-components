@@ -222,13 +222,13 @@ export const exampleRefinements = {
 				'<p>Save the heart below as an image.</p><tp-icon id="named-download-heart" name="heart" size="4em" aria-label="Heart"></tp-icon><tp-save-image anchor="#named-download-heart" name="image-download" filename="named-heart"></tp-save-image>',
 		},
 	],
-	source: [
+	sources: [
 		{
 			label: "Repository providers",
 			description:
 				"Compare source links for GitHub, GitLab and a generic Git address. The generic example address is illustrative.",
 			source:
-				'<p>GitHub</p><tp-source url="https://github.com/tp-web-lab/tp-components"></tp-source><p>GitLab</p><tp-source url="https://gitlab.com"></tp-source><p>Generic Git address (illustrative)</p><tp-source url="https://example.com/project.git"></tp-source>',
+				'<p>GitHub</p><tp-sources url="https://github.com/tp-web-lab/tp-components"></tp-sources><p>GitLab</p><tp-sources url="https://gitlab.com"></tp-sources><p>Generic Git address (illustrative)</p><tp-sources url="https://example.com/project.git"></tp-sources>',
 		},
 	],
 	tabs: [

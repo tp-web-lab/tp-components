@@ -115,6 +115,7 @@ describe("cheat sheet conversion regressions", () => {
 	it("uses native display mathematics and preserves it on import", async () => {
 		const html =
 			'<p>Formula:</p><tp-math displaystyle value="\\frac{a}{b}"></tp-math>';
+		expect(htmlToMarkup(html, "latex")).toContain(String.raw`\[\frac{a}{b}\]`);
 		const code = htmlToMarkup(html, "markdown");
 		expect(code).toContain("```latexmath");
 		expect(code).not.toContain(":tp-math");

@@ -22,7 +22,6 @@ let synchronized = 0;
 
 function introductoryHtml(directory, tag) {
   const documentationPath = join(docsRoot, directory, 'index.md');
-  if (!existsSync(documentationPath)) return `<${tag}></${tag}>`;
 
   const markdown = readFileSync(documentationPath, 'utf8');
   if (markdown.includes('<!-- tp-docgen:page-layout:v2 -->')) return readFileSync(join(docsRoot, directory, 'examples/introduction.html'), 'utf8').trim();
@@ -41,7 +40,7 @@ function introductoryHtml(directory, tag) {
 
 for (const directory of readdirSync(componentsRoot)) {
   const sourcePath = join(componentsRoot, directory, `${directory}.ts`);
-  if (!existsSync(sourcePath)) continue;
+  if (!existsSync(sourcePath) || !existsSync(join(docsRoot, directory, 'index.md'))) continue;
 
   let source = readFileSync(sourcePath, 'utf8');
   const originalSource = source;

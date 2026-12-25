@@ -1,0 +1,30 @@
+<tp-html-viewer label="tp-metronome" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Start the metronome and listen for the higher click every four beats.">
+      <tp-metronome tempo="120" signature="4/4"></tp-metronome>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/metronome/metronome.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-metronome");
+      element1.setAttribute("tempo", "120");
+      element1.setAttribute("signature", "4/4");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+
+    <div role="example" label="Triple meter" data-description="Start the slower pulse and count three clicks between successive measure starts.">
+      <tp-metronome tempo="90" signature="3/4"></tp-metronome>
+    </div>
+
+    <div role="example" label="Singing prompts" data-description="Press Play to see each French phrase fade as a single block. After eight measures, the count-in and prompts repeat until you press Stop.">
+      <tp-metronome src="/docs/components/metronome/examples/prompts.song"></tp-metronome>
+    </div>
+  </template>
+</tp-html-viewer>

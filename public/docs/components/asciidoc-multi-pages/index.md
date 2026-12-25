@@ -92,21 +92,23 @@ Use `<tp-asciidoc-multi-pages>` as shown below.
 
 #### Configuration
 
-The language selector appears only when `langs` declares at least two distinct comma-separated language codes (for example, `langs="fr,en"`). Without `langs`, or with a single language, it stays hidden. Changes to `langs` update the selector immediately; translation-file availability does not control its visibility.
+Select Language in Controllers to show the language selector when `langs` declares at least two distinct comma-separated language codes (for example, `langs="fr,en"`). Without `langs`, or with a single language, it stays hidden. Changes to `langs` update the selector immediately; translation-file availability does not control its visibility.
 
-The default toolbar places Search, Clock, Language (only when multiple languages are declared), Color, Theme and Fullscreen on the right, and Home, Menu, Save as ZIP, Code, Calculator and Personal annotations on the left, in that order. The document title stays between these groups.
+The toolbar starts with Home, Menu and [Tools](../tools/index.md) on the left. Search and [Controllers](../control/index.md) appear on the right. Both menus start closed with no commands selected. Check one or more entries to display their buttons beside the menu. The title stays between the two groups.
 
 #### Toolbar selection
 
-Set `toolbar="home,menu,code,theme,fullscreen"` to select the visible commands. Supported names are `home`, `menu`, `search`, `zip`, `code`, `calc`, `postit`, `clock`, `lang`, `color`, `theme`, `screen` and `fullscreen`. Names are comma-separated and case-insensitive; duplicates and unknown names are ignored. Controls keep their standard order.
+Omit `toolbar` to make every tool available with no initial selection. A nonempty list preselects the named commands and disables unlisted tools. For example, `toolbar="home,menu,code,theme,fullscreen"` enables only Code in Tools and preselects Theme and Fullscreen in Controllers. **All tools** affects only enabled choices. The list does not restrict controller choices.
 
-Use `toolbar="zip"` to show only **Save as ZIP**, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
+Tools accepts `sources`, `calculator`, `post-it`, `code` and `zip`. The aliases `calc` and `postit` also work. Controllers accepts `clock`, `lang`, `dir`, `color`, `theme`, `screen` and `fullscreen`. Names are case-insensitive. Duplicates and unknown names are ignored.
+
+Use `toolbar="zip"` to preselect **Save as ZIP** in Tools, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
 
 **Recommended layout.** Keep all authored content under `public/docs/`, including pages, translations, `figures/`, `data/`, styles and attachments. Use relative links between files. Keep the application entry point `index.html` at the project root.
 
 Add `documentArchive()` from `@tp/tp-components/document-archive` to the Vite plugins to include every file under `public/docs/`, even if no page links to it. For existing layouts, `include` lists top-level public paths and `extraFiles` lists additional published files. Without this inventory the reader follows known document pages and recognizable resource references.
 
-Unlike single-page documents, omitting `toolbar` keeps the complete multi-page toolbar for backward compatibility. An empty value also enables every command; `toolbar="none"` hides all commands. The title, logo and repository link remain available. The language selector additionally requires at least two configured languages. Changing the attribute updates visibility without reloading the current page or resetting the sidebar.
+Omit `toolbar` or leave it empty to restore the default menus. Use `toolbar="none"` to hide the commands while keeping the title and logo. Changing the attribute preserves the current page and sidebar.
 
 #### Local navigation bar
 

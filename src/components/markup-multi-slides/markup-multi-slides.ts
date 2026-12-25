@@ -171,7 +171,7 @@ export class TpMarkupMultiSlides extends TpMarkupMultiPages {
 			return;
 		if (
 			target.closest(
-				".tp-markup-multi-pages-content, .tp-markup-multi-pages-sidebar a, [data-slide-direction], .tp-markup-multi-slides-navigation tp-numberfield, [data-action=home], [data-action=code]",
+				".tp-markup-multi-pages-content, .tp-markup-multi-pages-sidebar a, [data-slide-direction], .tp-markup-multi-slides-navigation tp-numberfield, [data-action=home], tp-tools tp-code-viewer",
 			)
 		)
 			this.stopAuto();

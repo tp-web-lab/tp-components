@@ -57,6 +57,14 @@ it.each(["markdown", "html"] as const)(
 			"utf8",
 		);
 		const content = examples.content.querySelector("template")?.content;
+		if (language === "markdown") {
+			const guide = readFileSync(
+				"public/docs/components/markup-converter/index.md",
+				"utf8",
+			);
+			const rendered = await markupToHtml(guide, "markdown", document.baseURI);
+			expect(htmlToMarkup(rendered, "latex")).not.toContain(":tp-math:");
+		}
 		const label = language === "markdown" ? "Basic usage" : "HTML source";
 		const source =
 			content?.querySelector(`[label="${label}"] script`)?.textContent ?? "";
@@ -66,6 +74,8 @@ it.each(["markdown", "html"] as const)(
 			document.baseURI,
 		);
 		const converted = htmlToMarkup(html, "latex");
+		expect(converted).toContain(String.raw`\(E = mc^2\)`);
+		expect(converted).not.toMatch(/tp-math|\\wcTpMath/);
 		expect(converted).not.toContain("\\centering");
 		expect(converted).toContain("\\caption{Science and illustration}");
 		const root = document.createElement("div");

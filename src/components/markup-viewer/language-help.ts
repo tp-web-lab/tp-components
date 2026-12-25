@@ -50,14 +50,33 @@ const references: Record<string, readonly [string, string][]> = {
 	],
 };
 
+const grammars: Record<string, [string, string]> = {
+	"tp-metronome-viewer": [
+		"Prompt sheet grammar (EBNF)",
+		"prompt-sheet-grammar-ebnf",
+	],
+	"tp-turtle-viewer": [
+		"Turtle language and grammar",
+		"turtle-language-and-grammar",
+	],
+	"tp-xy-plot-viewer": ["XY plot grammar (EBNF)", "appendix-ebnf-grammar"],
+};
+
 function referenceLinks(tag: string): string {
-	const links = [
-		[
-			`${tag} documentation`,
-			`https://tp-web-lab.github.io/tp-components/#/components/${tag.slice(3)}/index.md`,
-		],
-		...(references[tag] ?? []),
+	const base = "https://tp-web-lab.github.io/tp-components/#/components/";
+	const viewer = tag.slice(3);
+	const grammar = grammars[tag];
+	const links: [string, string][] = [
+		[`${tag} documentation`, `${base}${viewer}/index.md`],
 	];
+	if (grammar) {
+		const [label, anchor] = grammar;
+		links.push([
+			label,
+			`${base}${viewer.replace(/-viewer$/, "")}/index.md#${anchor}`,
+		]);
+	}
+	links.push(...(references[tag] ?? []));
 	return `<section><h3>References</h3><ul>${links.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join("")}</ul></section>`;
 }
 

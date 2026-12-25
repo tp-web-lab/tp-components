@@ -100,7 +100,7 @@ it("lists annotated document controllers and owned footer navigation without the
 	const host = document.createElement("tp-test-document");
 	host.innerHTML = `<tp-toolbar>
  <tp-color data-help-label="Color" data-help-description="Choose an accent color." data-help-group="Toolbar — right"><tp-icon-button label="Choose glaz" name="palette"></tp-icon-button></tp-color>
- <tp-source hidden data-help-description="Open repository." data-help-label="Repository"></tp-source>
+ <tp-sources hidden data-help-description="Open repository." data-help-label="Repository"></tp-sources>
  </tp-toolbar>
  <main data-role="content"><tp-markdown>
  <tp-button>Author button</tp-button>

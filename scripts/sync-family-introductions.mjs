@@ -16,7 +16,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 const descriptions = {
   Base: "Base components provide the shared foundations for building web components and interactive questions with consistent behavior.",
   Controllers: "Controller components let users adjust interface preferences such as language, direction, colors and theme, or switch to fullscreen.",
-  Documentations: "Documentation components turn HTML and markup documents into single-page or multi-page reading experiences and blogs with filtered, paginated article lists.",
+  Documentations: "Create component guides, publish single-page or multi-page documents, manage references and present slides.",
+  "Documentations/Components": "Explore a component’s API, read its documentation, edit its attributes and try examples in the viewer.",
+  "Documentations/Multi-pages": "Organize a collection of pages with shared navigation, search and document tools.",
+  "Documentations/Single page": "Display a document on one page with an optional toolbar.",
   Editors: "Editor components let users create and modify code, rich text, graphs and spreadsheets through specialized editing interfaces.",
   Feedbacks: "Feedback components communicate status, contextual messages and runtime output to help users understand what is happening.",
   Files: "File components organize file resources, include external content and embed documents within a page.",
@@ -36,8 +39,10 @@ const descriptions = {
   Simulators: "Simulator components let users construct and explore interactive models of automata, circuits, optics, Petri nets and relational queries.",
   Slides: "Slide components transform markup documents into navigable presentations with controls for moving between slides.",
   Time: "Time components display the current time, measure elapsed time, count down durations and signal alarms.",
+  Math: "Display formulas inline or on separate lines, and organize mathematical statements and proofs with titles, numbering and references.",
   Medias: "Media components play, record and save audio or video, compare images, and convert between speech and text.",
-  Utilities: "Utility components supply reusable features such as drag and drop, copying, animation, icons and mathematical notation.",
+  Tools: "Use tp-tools to choose which buttons appear in a document toolbar. Readers can open the source repository, perform calculations, add notes, inspect the document source or download a ZIP archive.",
+  Utilities: "Utility components supply reusable features such as drag and drop, copying, animation and icons.",
   Viewers: "Viewer components render source content and expose tools for inspecting, editing or executing it according to its language or format.",
 };
 
@@ -46,9 +51,12 @@ let sidebar = readFileSync(sidebarPath, "utf8");
 const groups = [];
 let active;
 let parent;
+let documentationSubgroup;
+const documentationLinks = [];
 for (const line of sidebar.split("\n")) {
   const family = /^ {4}- (?:\[([^\]]+)\]\(([^)]+)\)|(.+))$/.exec(line);
   if (family) {
+    documentationSubgroup = undefined;
     const title = family[1] ?? family[3];
     parent = title;
     if (!descriptions[title]) { active = undefined; continue; }
@@ -58,12 +66,22 @@ for (const line of sidebar.split("\n")) {
     sidebar = sidebar.replace(line, `    - [${title}](${path})`);
   }
   const subgroup = /^ {6}- \[([^\]]+)\]\((components\/[^/]+\.md)\)$/.exec(line);
+  if (parent === "Documentations" && subgroup) {
+    documentationSubgroup = undefined;
+    documentationLinks.push(`[${subgroup[1]}](${subgroup[2].slice("components/".length)})`);
+    const description = descriptions[`${parent}/${subgroup[1]}`];
+    if (description) {
+      documentationSubgroup = { title: subgroup[1], path: subgroup[2], description, components: [] };
+      groups.push(documentationSubgroup);
+    }
+  }
   if (parent === "Questions" && subgroup) {
     const title = subgroup[1];
     active = { title, path: subgroup[2], description: descriptions[`Questions/${title}`] ?? descriptions[title], components: [] };
     groups.push(active);
   }
   const component = /^ {6,}- \[[^\]]+\]\(components\/([^/]+)\/index\.md\)$/.exec(line);
+  if (component && documentationSubgroup) documentationSubgroup.components.push(component[1]);
   if (component && active) active.components.push(component[1]);
 }
 
@@ -83,7 +101,7 @@ for (const { title, path, components, description } of groups) {
   });
   const content = title === "Questions"
     ? "- [Quizzes](quizzes.md): choices, matching and fill-in-the-blank exercises.\n- [Playgrounds](playground-questions.md): exercises using a full project workspace.\n- [Viewers](viewer-questions.md): programming and markup exercises using a compact source viewer.\n\nAll questions inherit [TpQuestion](question/index.md). Programming questions use [TpPlaygroundQuestion](playground-question/index.md), and markup questions use [TpMarkupViewerQuestion](markup-viewer-question/index.md). These generic bases share submission and feedback handling through TpEditorQuestion; concrete tags select the language and interface."
-    : `:::::: tp-grid { min-width="10rem" gap="1.5rem" }\n\n${entries.join("\n\n")}\n\n::::::`;
+    : (title === "Documentations" ? `${documentationLinks.join(" · ")}\n\n` : "") + `:::::: tp-grid { min-width="10rem" gap="1.5rem" }\n\n${entries.join("\n\n")}\n\n::::::`;
   const next = `# ${title}\n\n::: tp-callout { variant="info" style="margin-bottom: 2em" }\n${description ?? descriptions[title]}\n:::\n\n${content}\n\n${marker}\n${preserved ? `\n${preserved.replaceAll("](components/", "](")}\n` : ""}`;
   if (next !== old) writeFileSync(target, next);
 }

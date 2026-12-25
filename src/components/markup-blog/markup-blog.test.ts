@@ -15,7 +15,7 @@ afterEach(() => {
 async function fixture(type = "html"): Promise<TpMarkupBlog> {
 	const template = document.createElement("template");
 	template.innerHTML = readFileSync(
-		`public/docs/components/${type}-blog/examples/introduction.html`,
+		`src/components/markup-blog/fixtures/${type}.html`,
 		"utf8",
 	);
 	const blog = template.content.firstElementChild as TpMarkupBlog;
@@ -75,7 +75,7 @@ it("combines filters, resets pagination, clamps pages and preserves list state a
 });
 it("resolves external article and image paths against their respective sources", async () => {
 	const index = readFileSync(
-		"public/docs/components/html-blog/examples/articles.html",
+		"src/components/markup-blog/fixtures/articles.html",
 		"utf8",
 	);
 	const fetcher = vi.fn(async (url: string | URL | Request) => ({
