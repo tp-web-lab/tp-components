@@ -59,11 +59,11 @@ it("grades the 19 general.md answers with mixed fields and a lazy math engine", 
 	const source = readFileSync("public/docs/exercises/general.md", "utf8");
 	document.body.innerHTML = await renderMarkdownToHtml(source);
 	const question = document.querySelector("tp-fill-blank-question");
-	expect(question).not.toBeNull();
-	expect(question?.querySelectorAll("tp-mathfield")).toHaveLength(12);
-	expect(question?.querySelectorAll("tp-mathfield[mathlive]")).toHaveLength(12);
+	if (!question) throw new Error("Missing question");
+	expect(question.querySelectorAll("tp-mathfield")).toHaveLength(12);
+	expect(question.querySelectorAll("tp-mathfield[mathlive]")).toHaveLength(12);
 	expect(loaded).not.toHaveBeenCalled();
-	const root = question?.querySelector("tp-fill-blank");
+	const root = question.querySelector("tp-fill-blank");
 	if (!root) throw new Error("Missing form");
 	const fields = getBlankFields(root);
 	expect(fields).toHaveLength(19);
@@ -88,11 +88,11 @@ it("grades the 19 general.md answers with mixed fields and a lazy math engine", 
 		"décroissante",
 		"croissante",
 	];
-	fields.forEach((field, index) => {
+	for (const [index, field] of fields.entries()) {
 		field.value = values[index] ?? "";
-	});
-	submit();
-	await vi.waitFor(() => expect(output()).toContain("19/19"));
+	}
+	await question.submit();
+	expect(output()).toContain("19/19");
 	expect(
 		document.querySelector('[data-tp-expected-answer="11"]')?.textContent,
 	).toBe("Expected answer: dérivée seconde");
@@ -102,8 +102,8 @@ it("grades the 19 general.md answers with mixed fields and a lazy math engine", 
 	).toHaveLength(19);
 	if (!fields[2]) throw new Error("Missing variable field");
 	fields[2].value = "X";
-	submit();
-	await vi.waitFor(() => expect(output()).toContain("18/19"));
+	await question.submit();
+	expect(output()).toContain("18/19");
 	document.querySelector<HTMLElement>('[data-action="reset"]')?.click();
 	expect(fields.every((field) => field.value === "")).toBe(true);
 });
