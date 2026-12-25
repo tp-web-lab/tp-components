@@ -52,7 +52,9 @@ it("numbers songs by title across folders and opens the corresponding file", asy
 		"Summer (A/Verse.song)",
 		"Summer (B/Verse.song)",
 	]);
-	expect(fetch).toHaveBeenCalledTimes(5);
+	await vi.waitFor(() => expect(metronome.song).toBe("Autumn: Waltz"));
+	expect(metronome.playing).toBe(false);
+	expect(list.querySelector("input")?.checked).toBe(true);
 	const button = (name: string) =>
 		metronome.querySelector<HTMLButtonElement>(
 			`[data-tp-metronome-toolbar] tp-icon-button[name="${name}"] button`,
@@ -73,8 +75,6 @@ it("numbers songs by title across folders and opens the corresponding file", asy
 			':scope > [data-tp-metronome-output] + tp-icon-button[name="settings"]',
 		),
 	).toBeTruthy();
-	expect(previous.disabled).toBe(true);
-	next.click();
 	expect(list.value).toBe("1");
 	expect(previous.disabled).toBe(true);
 	next.click();

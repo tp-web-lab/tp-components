@@ -76,8 +76,8 @@ The viewer uses the first available source in this order: **`src` → `value` �
 ### Initial configuration
 
 - To override the BPM unit in the prompt sheet, set `tempo-unit` to `1/4` (quarter), `3/8` (dotted quarter) or `1/8` (eighth).
-- Use `song="Rehearsal"` to display a title next to the metronome icon. This overrides the `song:` line in the prompt sheet.
-- To override the prompt sheet’s volume for beats between group starts, set `accentuation` from `0` to `1`.
+- To display a title next to the metronome icon, set `song` to the title. This overrides the `song:` line in the prompt sheet.
+- To override the prompt sheet’s volume for beats between group starts, set `accentuation` to a value from `0` to `1`.
 - To prevent edits to the source, add the boolean `readonly` attribute. Readers can still select and copy code and use the viewer controls.
 - To load one or more source files, set `src` to a URL or comma-separated URLs.
 - To supply the initial source directly, set `value` to the source text.

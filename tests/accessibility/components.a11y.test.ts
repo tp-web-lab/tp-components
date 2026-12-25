@@ -34,6 +34,12 @@ for (const component of components.filter(
 		// Unicode catalogues render thousands of controls in both documentation examples.
 		if (["emoji-picker", "symbol-picker"].includes(component))
 			testInfo.setTimeout(180_000);
+		// Firefox can spend more than two minutes scanning these examples with axe on CI.
+		if (
+			testInfo.project.name === "firefox" &&
+			["markup-converter", "python", "tikz"].includes(component)
+		)
+			testInfo.setTimeout(240_000);
 		const markup = readFileSync(
 			join(examplesRoot, component, "examples/examples.html"),
 			"utf8",

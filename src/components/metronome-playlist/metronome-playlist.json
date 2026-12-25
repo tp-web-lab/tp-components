@@ -49,7 +49,7 @@
     {
       "name": "reloadSongs(): Promise<void>",
       "inherited": false,
-      "description": "Refresh the directory and clear the current selection."
+      "description": "Refresh the directory and select the first song without starting playback."
     }
   ],
   "events": [],
@@ -94,7 +94,7 @@
   "userHelp": {
     "displayName": "Metronome playlist",
     "introduction": "The custom `<tp-metronome-playlist>` element lists songs from a directory and its subdirectories in one list for rehearsal with a metronome.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"previous\"} Previous song | Stop playback and load the preceding song. Unavailable before or at the first song. |\n| :tp-icon:{name=\"next\"} Next song | Stop playback and load the following song, starting with the first if none is selected. Unavailable at the last song. |\n| Song name | Stop playback and load the selected song. Choose Play on the metronome to start. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>↑</kbd> / <kbd>↓</kbd> | Select the previous or next song. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on a toolbar button | Activate the focused button. |\n| <kbd>Space</kbd> in the song list | Select the focused song. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"previous\"} Previous song | Stop playback and load the preceding song. Unavailable at the first song. |\n| :tp-icon:{name=\"next\"} Next song | Stop playback and load the following song. Unavailable at the last song. |\n| Song name | Stop playback and load the selected song. Choose Play on the metronome to start. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>↑</kbd> / <kbd>↓</kbd> | Select the previous or next song. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> on a toolbar button | Activate the focused button. |\n| <kbd>Space</kbd> in the song list | Select the focused song. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

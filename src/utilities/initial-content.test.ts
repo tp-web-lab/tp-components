@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { initialContentLabels } from "../test-helpers/component-initial-content-labels.js";
 import { renderMarkdownToHtml } from "./markdown-source.js";
 
 const docs = "public/docs/components";
@@ -11,16 +12,6 @@ const components = readdirSync(docs).filter(
 		(existsSync(manifestPath(name)) ||
 			/^### Initial content$/m.test(readFileSync(pagePath(name), "utf8"))),
 );
-const fiveTabs = new Set([
-	"code-viewer",
-	"metronome",
-	"metronome-player",
-	"metronome-playlist",
-	"pickers",
-	"tools",
-	"zip-archive",
-]);
-
 it.each(components)(
 	"%s documents initial content in one tab list",
 	async (name) => {
@@ -36,15 +27,7 @@ it.each(components)(
 		const lists = doc.querySelectorAll("tp-tabs > dl");
 		expect(lists).toHaveLength(1);
 		const tabs = lists.item(0);
-		const labels = [
-			"no content",
-			"value attribute",
-			// Some pages omit the internal HTML tab.
-			...(fiveTabs.has(name) ? [] : ["internal html"]),
-			"internal script",
-			"external file",
-			"javascript api",
-		];
+		const labels = initialContentLabels(name);
 		expect(Array.from(tabs.children, (node) => node.tagName)).toEqual(
 			labels.flatMap(() => ["DT", "DD"]),
 		);

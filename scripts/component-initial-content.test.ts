@@ -2,22 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { renderMarkdownToHtml } from "../src/components/markdown/markdown.js";
+import { initialContentLabels } from "../src/test-helpers/component-initial-content-labels.js";
 import { documentedComponents } from "./standardize-component-examples.mjs";
 import {
 	sections,
 	shortcutIntroduction,
 } from "./sync-component-doc-layout.mjs";
 
-const expectedLabels = [
-	"no content",
-	"value attribute",
-	"internal HTML",
-	"internal script",
-	"external file",
-	"Javascript API",
-];
-
-test("every viewer exposes the six documented initial content modes in order", async () => {
+test("every component exposes its documented initial content modes in order", async () => {
 	for (const name of documentedComponents()) {
 		const api = JSON.parse(
 			readFileSync(`src/components/${name}/${name}.json`, "utf8"),
@@ -37,9 +29,7 @@ test("every viewer exposes the six documented initial content modes in order", a
 			template.content.querySelectorAll("tp-tabs > dl > dt"),
 			(node) => node.textContent?.trim().toLowerCase(),
 		);
-		expect(labels, name).toEqual(
-			expectedLabels.map((label) => label.toLowerCase()),
-		);
+		expect(labels, name).toEqual(initialContentLabels(name));
 		for (const panel of template.content.querySelectorAll("tp-tabs > dl > dd"))
 			expect(panel.textContent?.trim(), name).toBeTruthy();
 	}
@@ -201,7 +191,7 @@ test("every component documents initial content modes and each configurable attr
 		expect(
 			labels.map((label) => label.textContent?.toLowerCase()),
 			name,
-		).toEqual(expectedLabels.map((label) => label.toLowerCase()));
+		).toEqual(initialContentLabels(name));
 		expect(
 			Array.from(tabs?.children ?? []).map((node) => node.tagName),
 			name,
@@ -211,7 +201,7 @@ test("every component documents initial content modes and each configurable attr
 				(node) => node.tagName,
 			),
 			name,
-		).toEqual(expectedLabels.flatMap(() => ["DT", "DD"]));
+		).toEqual(initialContentLabels(name).flatMap(() => ["DT", "DD"]));
 		for (const label of labels) {
 			const panel = label.nextElementSibling;
 			expect(panel?.tagName, name).toBe("DD");

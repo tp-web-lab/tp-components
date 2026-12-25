@@ -52,7 +52,9 @@ it("matches every Initial configuration instruction to one viewer attribute", as
 		const data = files.get(name);
 		return data ? new Response(data) : new Response(null, { status: 404 });
 	});
-	for (const name of files.keys()) {
+	// Keep all manifests available for inheritance, including classes without a guide.
+	for (const name of readdirSync("public/docs/components")) {
+		if (!files.has(name)) continue;
 		const page = readFileSync(
 			`public/docs/components/${name}/index.md`,
 			"utf8",

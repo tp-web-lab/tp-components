@@ -211,8 +211,14 @@ test("built-in logos retain readable letters and graphics in the library and too
 			for (const theme of ["light", "dark"]) {
 				scope.className = `${brand} tp-${theme}`;
 				scope.style.backgroundColor = "var(--tp-paper-color)";
-				// Toolbar controls inherit the native 100 ms color transition.
-				await new Promise((resolve) => setTimeout(resolve, 150));
+				// Measure the settled theme, even if a busy browser starts the transition late.
+				await new Promise((resolve) => requestAnimationFrame(resolve));
+				await Promise.allSettled(
+					scope
+						.getAnimations({ subtree: true })
+						.filter((animation) => animation instanceof CSSTransition)
+						.map((animation) => animation.finished),
+				);
 				for (const [index, icon] of icons.entries()) {
 					const name = icon.getAttribute("name");
 					const paper = getComputedStyle(scope).backgroundColor;

@@ -87,13 +87,13 @@ The shared reader uses the first available source in this order: **`src` → `va
 - To choose the first prompt beat, set `start` to a positive integer counting from 1. The default is the last beat of measure two.
 - To repeat the entire sequence after the final measure, add the boolean `loop` attribute. Looping is off by default.
 - To leave blank beats between prompts, set `gap` to a nonnegative integer (default 1). Use `0` for no blank beat.
-- To adjust the duration of each fade, set `fade` in milliseconds (default 500). Use `0` for instant changes.
+- To adjust the duration of each fade, set `fade` to a duration in milliseconds (default 500). Use `0` for instant changes.
 - To space prompts evenly, set `increment` to the number of beats between them. The default is one measure.
-- Use `song="Rehearsal"` to display a title next to the metronome icon. This overrides the `song:` line in the prompt sheet.
-- To set the number of tempo units per minute, use `tempo` (1–600, default 120).
-- Choose the BPM unit with `tempo-unit`. Use `1/4` for a quarter note (default), `3/8` for a dotted quarter or `1/8` for an eighth note.
-- To set the measure, use `signature` (default `4/4`). The numerator sets the number of clicks (1–99). The denominator sets the note value (1, 2, 4, 8, 16, 32 or 64). In `6/8`, six eighth-note clicks form a measure, with a higher, louder first click.
-- To adjust the volume between group starts, set `accentuation` from `0` to `1` (default `0.5`). It has no effect on ungrouped measures.
+- To display a title next to the metronome icon, set `song` to the title. This overrides the `song:` line in the prompt sheet.
+- To set the number of tempo units per minute, set `tempo` to a number from 1 to 600 (default 120).
+- To choose the BPM unit, set `tempo-unit` to `1/4` for a quarter note (default), `3/8` for a dotted quarter or `1/8` for an eighth note.
+- To set the measure, set `signature` to a time signature (default `4/4`). The numerator sets the number of clicks (1–99). The denominator sets the note value (1, 2, 4, 8, 16, 32 or 64). In `6/8`, six eighth-note clicks form a measure, with a higher, louder first click.
+- To adjust the volume between group starts, set `accentuation` to a value from `0` to `1` (default `0.5`). It has no effect on ungrouped measures.
 - To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
 - To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
 - To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.

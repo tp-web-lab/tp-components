@@ -59,17 +59,17 @@ Javascript API
 
 <kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
 
-The playlist has no dedicated shortcuts. Use the arrow keys in the song list to select a song.
+- To select the previous or next song in the focused list, press <kbd>↑</kbd>/<kbd>↓</kbd>.
 
 ### Authoring
 
 Use the [same song directory as the metronome player](#/components/metronome-player/index.md#song-directory). On static sites, include an `index.json` array of relative file paths. Otherwise, the server must provide HTML directory listings.
 
-The playlist reads each sheet’s `song:` title, sorts the titles alphabetically and numbers them from 1. Identical titles include their relative paths. If a sheet has no title or cannot be read, the list uses the file name without the `.song` or `.txt` extension. Selecting a title stops playback and loads the corresponding sheet. Use **Previous song** and **Next song** in the metronome toolbar to move through the numbered list. With no selection, **Next song** loads the first song. Navigation stops at either end. Choose **Play** to begin.
+The playlist reads each sheet’s `song:` title, sorts the titles alphabetically and numbers them from 1. Identical titles include their relative paths. If a sheet has no title or cannot be read, the list uses the file name without the `.song` or `.txt` extension. Selecting a title stops playback and loads the corresponding sheet. Use **Previous song** and **Next song** in the metronome toolbar to move through the numbered list. The first song in alphabetical order is selected automatically without starting playback. Navigation stops at either end. Choose **Play** to begin.
 
 ### Programming
 
-Call `await playlist.reloadSongs()` to refresh the list and clear the selection. Call `playlist.openSong("/Practice/Count in five.song")` to load a listed song. Use `playlist.previousSong()` and `playlist.nextSong()` to navigate in playlist order.
+Call `await playlist.reloadSongs()` to refresh the list and select its first song. Call `playlist.openSong("/Practice/Count in five.song")` to load a listed song. Use `playlist.previousSong()` and `playlist.nextSong()` to navigate in playlist order.
 
 #### From a programming language
 

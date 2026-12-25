@@ -142,7 +142,7 @@ export class TpMetronomePlaylist extends TpRenderable {
 		if (previous !== value && this.isConnected && this.contains(this.metronome))
 			void this.reloadSongs();
 	}
-	/** Refresh the directory and clear the current selection. */
+	/** Refresh the directory and select the first song without starting playback. */
 	async reloadSongs(): Promise<void> {
 		this.request?.abort();
 		const controller = new AbortController();
@@ -206,7 +206,8 @@ export class TpMetronomePlaylist extends TpRenderable {
 		this.paths = entries.map(([path]) => path);
 		this.choices = choices;
 		this.append(choices);
-		this.syncNavigation();
+		const first = this.paths[0];
+		if (first) this.openSong(first);
 	}
 	private syncNavigation() {
 		const position = Number(this.choices?.value || 0);

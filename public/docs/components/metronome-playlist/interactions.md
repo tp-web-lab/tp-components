@@ -4,8 +4,8 @@
 
 | Control or gesture | Result |
 | --- | --- |
-| :tp-icon:{name="previous"} Previous song | Stop playback and load the preceding song. Unavailable before or at the first song. |
-| :tp-icon:{name="next"} Next song | Stop playback and load the following song, starting with the first if none is selected. Unavailable at the last song. |
+| :tp-icon:{name="previous"} Previous song | Stop playback and load the preceding song. Unavailable at the first song. |
+| :tp-icon:{name="next"} Next song | Stop playback and load the following song. Unavailable at the last song. |
 | Song name | Stop playback and load the selected song. Choose Play on the metronome to start. |
 
 #### Keyboard interactions
