@@ -1,0 +1,2 @@
+import{t as e}from"../chunks/drawer.js";function t(t,n,r){let i=new e;return i.dataset.tpGenerated=``,i.setAttribute(`label`,n),i.setAttribute(`placement`,`end`),i.setAttribute(`width`,`var(--${t.localName}-drawer-width)`),i.setContent(r),t.append(i),i}export{t as commandDrawer};
+//# sourceMappingURL=command-drawer.js.map

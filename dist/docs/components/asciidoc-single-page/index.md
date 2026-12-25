@@ -106,17 +106,17 @@ Javascript API
 
 Use `label="My document"` to display a title in the center of the toolbar. Its default is an empty string. Changing or removing the label updates only the title, without reloading the document or closing its tools. Without a toolbar, the label is not displayed.
 
-The toolbar is hidden by default. Add `toolbar` (or `toolbar=""`) to display all available controls, or give a comma-separated selection. The toolbar updates immediately without reloading the document. Unknown names and duplicates are ignored.
+Omit `toolbar` to hide the toolbar. Add `toolbar` or `toolbar=""` to show [Tools](../tools/index.md) on the left and [Controllers](../control/index.md) on the right, with both menus closed and no buttons selected. A nonempty list preselects commands and disables every unlisted tool. **All tools** changes only enabled choices. Controller choices remain independent.
 
 ```html
 <tp-asciidoc-single-page src="guide.adoc" toolbar="code,calc,postit,theme,fullscreen" label="My document"></tp-asciidoc-single-page>
 ```
 
-Set `git="https://github.com/owner/repository"` to add a repository button at the start of the toolbar, before Code. It opens the repository in a new tab. This button is independent of the selection in `toolbar`; an absent or empty `git` hides it. Without a toolbar, no repository button is displayed.
+Set `git="https://github.com/owner/repository"` to choose the destination of Sources. Include `sources` when specifying a nonempty toolbar list.
 
-The left group contains `zip`, `code`, `calc`, `postit`; the right group contains `clock`, `lang`, `color`, `theme`, `fullscreen`, in that order regardless of the order in the attribute. Code opens the source editor. Calculator opens a separate drawer.
+Tools accepts `sources`, `calculator` (or `calc`), `post-it` (or `postit`), `code` and `zip`. Controllers accepts `clock`, `lang`, `dir`, `color`, `theme`, `screen` and `fullscreen`. Each menu appears when the list includes its name (`tools` or `controls`) or one of its commands.
 
-Use `toolbar="zip"` to show only **Save as ZIP**, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
+Use `toolbar="zip"` to enable only **Save as ZIP** in Tools, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
 
 **Recommended layout.** Keep all authored content under `public/docs/`, including pages, translations, `figures/`, `data/`, styles and attachments. Use relative links between files. Keep the application entry point `index.html` at the project root.
 

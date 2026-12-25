@@ -106,23 +106,23 @@ Javascript API
 
 Use `label="My document"` to display a title in the center of the toolbar. Its default is an empty string. Changing or removing the label updates only the title, without reloading the document or closing its tools. Without a toolbar, the label is not displayed.
 
-The toolbar is hidden by default. Add `toolbar` (or `toolbar=""`) to display all available controls, or give a comma-separated selection. The toolbar updates immediately without reloading the document. Unknown names and duplicates are ignored.
+Omit `toolbar` to hide the toolbar. Add `toolbar` or `toolbar=""` to show [Tools](../tools/index.md) on the left and [Controllers](../control/index.md) on the right, with both menus closed and no buttons selected. A nonempty list preselects commands and disables every unlisted tool. **All tools** changes only enabled choices. Controller choices remain independent.
 
 ```html
 <tp-markup-single-page src="guide.md" toolbar="code,calc,postit,theme,fullscreen" label="My document"></tp-markup-single-page>
 ```
 
-Set `git="https://github.com/owner/repository"` to add a repository button at the start of the toolbar, before Code. It opens the repository in a new tab. This button is independent of the selection in `toolbar`; an absent or empty `git` hides it. Without a toolbar, no repository button is displayed.
+Set `git="https://github.com/owner/repository"` to choose the destination of Sources. Include `sources` when specifying a nonempty toolbar list.
 
-The left group contains `zip`, `code`, `calc`, `postit`; the right group contains `clock`, `lang`, `color`, `theme`, `fullscreen`, in that order regardless of the order in the attribute. Code opens the source editor. Calculator opens a separate drawer.
+Tools accepts `sources`, `calculator` (or `calc`), `post-it` (or `postit`), `code` and `zip`. Controllers accepts `clock`, `lang`, `dir`, `color`, `theme`, `screen` and `fullscreen`. Each menu appears when the list includes its name (`tools` or `controls`) or one of its commands.
 
-Use `toolbar="zip"` to show only **Save as ZIP**, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
+Use `toolbar="zip"` to enable only **Save as ZIP** in Tools, or `toolbar="zip,code"` for both source commands. The public method `saveArchive()` opens the same file picker. The archive preserves local paths and includes the entry page, document sources, pending edits and local resources. External sites and the TP runtime are excluded.
 
 **Recommended layout.** Keep all authored content under `public/docs/`, including pages, translations, `figures/`, `data/`, styles and attachments. Use relative links between files. Keep the application entry point `index.html` at the project root.
 
 Add `documentArchive()` from `@tp/tp-components/document-archive` to the Vite plugins to include every file under `public/docs/`, even if no page links to it. For existing layouts, `include` lists top-level public paths and `extraFiles` lists additional published files. Without this inventory the reader follows known document pages and recognizable resource references.
 
-Select **Code** to edit the original source in a side drawer. **Play** renders the draft in the page using its original language, even when the published page is pre-rendered HTML. **Reset** restores the original source and the published view. **Save as** saves a local copy of the current draft without changing the site.
+Select **Code** to open the [markup converter](../markup-converter/index.md) in a side drawer. The selected tab matches the original source language. **Play** renders the draft in the page using its original language, even when the published page is pre-rendered HTML. **Reset** restores the original source and the published view. **Files → Export as** saves a local copy in the chosen format.
 
 Closing the drawer keeps your edits. Drafts and applied previews are stored separately for each page until you reload the document. Use `playSource()` and `resetSource()` for the same actions from JavaScript.
 
@@ -267,21 +267,14 @@ All tp-components and external tools used by this component are loaded automatic
 | Loaded on demand | Role |
 | --- | --- |
 | [`<tp-asciidoc>`](#/components/asciidoc/index.md) | Semantic AsciiDoc rendering component. |
-| [`<tp-calculator>`](#/components/calculator/index.md) | Provides a scientific calculator with an editable expression and degree/radian modes. |
-| [`<tp-clock>`](#/components/clock/index.md) | Live clock component with digital or analogic display and date tooltip. |
 | [`<tp-code-editor>`](#/components/code-editor/index.md) | CodeMirror-based code editor component. |
-| [`<tp-color>`](#/components/color/index.md) | Brand color preset controller scoped to the containing element. |
-| [`<tp-drawer>`](#/components/drawer/index.md) | Drawer overlay component. |
-| [`<tp-fullscreen>`](#/components/fullscreen/index.md) | Fullscreen controller button. |
-| [`<tp-lang>`](#/components/lang/index.md) | Documentation language selector. |
+| [`<tp-control>`](#/components/control/index.md) | Selects which interface controllers appear in a compact toolbar. |
 | [`<tp-latex>`](#/components/latex/index.md) | Renders LaTeX documents and Beamer presentations with interactive components, MathJax formulas and TikZ figures. |
 | [`<tp-markdown>`](#/components/markdown/index.md) | Markdown rendering component. |
-| [`<tp-post-it-editor>`](#/components/post-it-editor/index.md) | Creates and edits persistent personal annotations attached to document elements. |
+| [`<tp-markup-converter>`](#/components/markup-converter/index.md) | Provides bidirectional document conversion between HTML, [tp-asciidoc](http://127.0.0.1:4323/), [tp-latex](http://127.0.0.1:4325/), [tp-markdown](http://127.0.0.1:4322/) and [tp-restructuredtext](http://127.0.0.1:4324/), with editable code and rendered previews. |
 | [`<tp-restructuredtext>`](#/components/restructuredtext/index.md) | reStructuredText rendering component. |
-| [`<tp-screen>`](#/components/screen/index.md) | Responsive page preview in selectable device viewports. |
-| [`<tp-source>`](#/components/source/index.md) | Source repository link button. |
-| [`<tp-theme>`](#/components/theme/index.md) | Parent-scoped light/dark/auto theme controller with embedded UI. |
 | [`<tp-toolbar>`](#/components/toolbar/index.md) | Sticky toolbar with start / center / end sections, |
+| [`<tp-tools>`](#/components/tools/index.md) | Selects which document tools appear beside a menu. |
 
 ### External
 

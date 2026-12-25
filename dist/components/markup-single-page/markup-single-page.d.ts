@@ -10,8 +10,8 @@ export type TpMarkupSinglePageLanguage = "html" | "markdown" | "asciidoc" | "res
  * @summary Renders one Markdown, AsciiDoc, reStructuredText, LaTeX or HTML document.
  * @tagname tp-markup-single-page
  * @attr {string} src = "" - Source file. The extension selects the renderer.
- * @attr {string | null} toolbar = null - Optional comma-separated controls: zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Empty enables all; absent hides the toolbar.
- * @attr {string} git = "" - Repository URL. Adds a source link before Code when the toolbar is enabled.
+ * @attr {string | null} toolbar = null - Omit to hide the toolbar. An empty value shows two unselected menus. A list preselects commands and disables unlisted tools.
+ * @attr {string} git = "" - Repository URL for Sources in the Tools menu.
  * @attr {string} label = "" - Text displayed in the center of the optional toolbar.
  * @attr {string} langs = "en" - Candidate document languages. The first uses the source directory; others use language subdirectories.
  * @event tp-markup-single-page-rendered Emitted after the selected renderer completes.
@@ -37,7 +37,6 @@ export declare class TpMarkupSinglePage extends TpRenderable {
     private renderToken;
     private toolbarToken;
     private toolbarElement;
-    private calculatorDrawer;
     private readonly sourceDrawer;
     private pageUrl;
     private languageToken;
@@ -58,7 +57,7 @@ export declare class TpMarkupSinglePage extends TpRenderable {
     /** Removes annotation listeners and floating notes when detached. */
     disconnectedCallback(): void;
     protected attributeChangedCallback(name: string): void;
-    /** Null removes the toolbar; an empty string enables every control. */
+    /** Null removes the toolbar. An empty string shows both menus without a selection. */
     get toolbar(): string | null;
     set toolbar(value: string | null);
     get git(): string;

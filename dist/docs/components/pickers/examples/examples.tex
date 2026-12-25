@@ -1,0 +1,27 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpPickers[value={emoji,symbol}]{}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/pickers/pickers.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-pickers");
+element1.setAttribute("value", "emoji,symbol");
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}
+
+% !tp-example Buttons on the left
+\documentclass{article}
+\begin{document}
+\wcTpPickers[position=left,value={color,formula,icon}]{}
+\end{document}

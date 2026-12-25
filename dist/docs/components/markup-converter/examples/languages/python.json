@@ -10,7 +10,7 @@
     {
       "path": "/main.py",
       "language": "python",
-      "content": "from js import document\n\nmarkup = '''<tp-markup-converter><script type=\"tp/markdown\">\n# Workshop\n\nA **practical** introduction to markup.\n\n| Formula | Image |\n| :--- | :--- |\n| :tp-math:`E = mc^2`{mode=\"latexmath\"} | ![Canoe](/medias/image/canoe.svg){width=160} |\n[Science and illustration]\n</script></tp-markup-converter>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
+      "content": "from js import document\n\nmarkup = '''<tp-markup-converter><script type=\"tp/markdown\">\n# Workshop\n\nA **practical** introduction to markup.\n\n| Formula | Image |\n| :--- | :--- |\n| :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |\n[Science and illustration]\n</script></tp-markup-converter>'''\nexample = document.createRange().createContextualFragment(markup)\ndocument.getElementById(\"example\").replaceChildren(example)\n"
     }
   ]
 }

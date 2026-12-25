@@ -22,7 +22,6 @@ The middle column lists eager internal dependencies, including imports through s
 | [tp-alarm](#/components/alarm/index.md) | `tp-icon`, `tp-icon-button` | No additional reuse candidate identified in this review. |
 | [tp-animation](#/components/animation/index.md) | — | No additional reuse candidate identified in this review. |
 | [tp-asciidoc](#/components/asciidoc/index.md) | — | Consider `tp-callout` around the formatted error diagnostic. Preserve escaping, line breaks and alert announcements. |
-| [tp-asciidoc-blog](#/components/asciidoc-blog/index.md) | `tp-markup-blog` | No additional reuse candidate identified in this review. |
 | [tp-asciidoc-multi-pages](#/components/asciidoc-multi-pages/index.md) | `tp-markup-multi-pages` | No additional reuse candidate identified in this review. |
 | [tp-asciidoc-multi-slides](#/components/asciidoc-multi-slides/index.md) | `tp-markup-multi-slides` | No additional reuse candidate identified in this review. |
 | [tp-asciidoc-playground](#/components/asciidoc-playground/index.md) | `tp-button`, `tp-code-editor`, `tp-console`, `tp-drawer`, `tp-dropdown`, `tp-filesystem`, `tp-fullscreen`, `tp-icon`, `tp-icon-button`, `tp-iframe`, `tp-menu`, `tp-splitter`, `tp-switcher`, `tp-tabs`, `tp-toolbar` | No additional reuse candidate identified in this review. |
@@ -101,7 +100,6 @@ The middle column lists eager internal dependencies, including imports through s
 | [tp-graph-query-tree](#/components/graph-query-tree/index.md) | `tp-graph-editor` | Inherits the graph editor toolbars. |
 | [tp-graph-sequential-circuit](#/components/graph-sequential-circuit/index.md) | `tp-graph-logical-circuit`, `tp-icon-button` | Inherits the graph editor toolbars. |
 | [tp-grid](#/components/grid/index.md) | — | No additional reuse candidate identified in this review. |
-| [tp-html-blog](#/components/html-blog/index.md) | `tp-markup-blog` | No additional reuse candidate identified in this review. |
 | [tp-html-multi-pages](#/components/html-multi-pages/index.md) | `tp-markup-multi-pages` | No additional reuse candidate identified in this review. |
 | [tp-html-multi-slides](#/components/html-multi-slides/index.md) | `tp-markup-multi-slides` | No additional reuse candidate identified in this review. |
 | [tp-html-playground](#/components/html-playground/index.md) | `tp-button`, `tp-code-editor`, `tp-console`, `tp-drawer`, `tp-dropdown`, `tp-filesystem`, `tp-fullscreen`, `tp-icon`, `tp-icon-button`, `tp-iframe`, `tp-menu`, `tp-splitter`, `tp-switcher`, `tp-tabs`, `tp-toolbar` | No additional reuse candidate identified in this review. |
@@ -139,16 +137,14 @@ The middle column lists eager internal dependencies, including imports through s
 | [tp-lsystem](#/components/lsystem/index.md) | `tp-button`, `tp-button-group`, `tp-callout`, `tp-save-image` | No additional reuse candidate identified in this review. |
 | [tp-map](#/components/map/index.md) | `tp-button-group`, `tp-callout`, `tp-icon-button`, `tp-xy-plot` | No additional reuse candidate identified in this review. |
 | [tp-markdown](#/components/markdown/index.md) | — | Consider `tp-callout` around the formatted error diagnostic. Preserve escaping, line breaks and alert announcements. |
-| [tp-markdown-blog](#/components/markdown-blog/index.md) | `tp-markup-blog` | No additional reuse candidate identified in this review. |
-| [tp-markdown-multi-pages](#/components/markdown-multi-pages/index.md) | `tp-button`, `tp-calculator`, `tp-clock`, `tp-color`, `tp-divider`, `tp-drawer`, `tp-fullscreen`, `tp-global-listof`, `tp-icon`, `tp-icon-button`, `tp-lang`, `tp-markdown`, `tp-post-it-editor`, `tp-screen`, `tp-source`, `tp-splitter`, `tp-textfield`, `tp-theme`, `tp-toolbar`, `tp-tree` | No additional reuse candidate identified in this review. |
+| [tp-markdown-multi-pages](#/components/markdown-multi-pages/index.md) | `tp-button`, `tp-calculator`, `tp-clock`, `tp-color`, `tp-divider`, `tp-drawer`, `tp-fullscreen`, `tp-global-listof`, `tp-icon`, `tp-icon-button`, `tp-lang`, `tp-markdown`, `tp-post-it-editor`, `tp-screen`, `tp-sources`, `tp-splitter`, `tp-textfield`, `tp-theme`, `tp-toolbar`, `tp-tree` | No additional reuse candidate identified in this review. |
 | [tp-markdown-multi-slides](#/components/markdown-multi-slides/index.md) | `tp-markup-multi-slides` | No additional reuse candidate identified in this review. |
 | [tp-markdown-playground](#/components/markdown-playground/index.md) | `tp-button`, `tp-code-editor`, `tp-console`, `tp-drawer`, `tp-dropdown`, `tp-filesystem`, `tp-fullscreen`, `tp-icon`, `tp-icon-button`, `tp-iframe`, `tp-menu`, `tp-splitter`, `tp-switcher`, `tp-tabs`, `tp-toolbar` | No additional reuse candidate identified in this review. |
 | [tp-markdown-single-page](#/components/markdown-single-page/index.md) | `tp-markup-single-page` | No additional reuse candidate identified in this review. |
 | [tp-markdown-viewer](#/components/markdown-viewer/index.md) | `tp-divider`, `tp-fullscreen`, `tp-html-viewer`, `tp-icon`, `tp-icon-button`, `tp-markdown`, `tp-object-tree`, `tp-switcher`, `tp-toolbar` | Uses the shared viewer toolbar. |
 | [tp-markdown-viewer-question](#/components/markdown-viewer-question/index.md) | `tp-console`, `tp-iframe`, `tp-markdown-viewer`, `tp-question` | No additional reuse candidate identified in this review. |
-| [tp-markup-blog](#/components/markup-blog/index.md) | `tp-button`, `tp-radio-list` | No additional reuse candidate identified in this review. |
 | [tp-markup-converter](#/components/markup-converter/index.md) | `tp-asciidoc-viewer`, `tp-color`, `tp-divider`, `tp-dropdown`, `tp-fullscreen`, `tp-html-viewer`, `tp-icon`, `tp-icon-button`, `tp-latex-viewer`, `tp-markdown-viewer`, `tp-menu`, `tp-restructuredtext-viewer`, `tp-tabs`, `tp-theme`, `tp-toolbar` | No additional reuse candidate identified in this review. |
-| [tp-markup-multi-pages](#/components/markup-multi-pages/index.md) | `tp-button`, `tp-calculator`, `tp-clock`, `tp-color`, `tp-divider`, `tp-drawer`, `tp-fullscreen`, `tp-global-listof`, `tp-icon`, `tp-icon-button`, `tp-lang`, `tp-post-it-editor`, `tp-screen`, `tp-source`, `tp-splitter`, `tp-textfield`, `tp-theme`, `tp-toolbar`, `tp-tree` | No additional reuse candidate identified in this review. |
+| [tp-markup-multi-pages](#/components/markup-multi-pages/index.md) | `tp-button`, `tp-calculator`, `tp-clock`, `tp-color`, `tp-divider`, `tp-drawer`, `tp-fullscreen`, `tp-global-listof`, `tp-icon`, `tp-icon-button`, `tp-lang`, `tp-post-it-editor`, `tp-screen`, `tp-sources`, `tp-splitter`, `tp-textfield`, `tp-theme`, `tp-toolbar`, `tp-tree` | No additional reuse candidate identified in this review. |
 | [tp-markup-multi-slides](#/components/markup-multi-slides/index.md) | `tp-icon-button`, `tp-markup-multi-pages`, `tp-menu`, `tp-numberfield`, `tp-slide-note`, `tp-text-to-speech` | No additional reuse candidate identified in this review. |
 | [tp-markup-single-page](#/components/markup-single-page/index.md) | `tp-button`, `tp-divider`, `tp-icon`, `tp-icon-button` | No additional reuse candidate identified in this review. |
 | [tp-mask](#/components/mask/index.md) | — | No additional reuse candidate identified in this review. |
@@ -198,7 +194,6 @@ The middle column lists eager internal dependencies, including imports through s
 | [tp-radio-list](#/components/radio-list/index.md) | — | Native form controls supply input, focus and editing semantics. |
 | [tp-ref](#/components/ref/index.md) | `tp-biblio`, `tp-button`, `tp-equanum`, `tp-glossary`, `tp-index`, `tp-note`, `tp-tooltip` | No additional reuse candidate identified in this review. |
 | [tp-restructuredtext](#/components/restructuredtext/index.md) | — | Consider `tp-callout` around the formatted error diagnostic. Preserve escaping, line breaks and alert announcements. |
-| [tp-restructuredtext-blog](#/components/restructuredtext-blog/index.md) | `tp-markup-blog` | No additional reuse candidate identified in this review. |
 | [tp-restructuredtext-multi-pages](#/components/restructuredtext-multi-pages/index.md) | `tp-markup-multi-pages` | No additional reuse candidate identified in this review. |
 | [tp-restructuredtext-multi-slides](#/components/restructuredtext-multi-slides/index.md) | `tp-markup-multi-slides` | No additional reuse candidate identified in this review. |
 | [tp-restructuredtext-playground](#/components/restructuredtext-playground/index.md) | `tp-button`, `tp-code-editor`, `tp-console`, `tp-drawer`, `tp-dropdown`, `tp-filesystem`, `tp-fullscreen`, `tp-icon`, `tp-icon-button`, `tp-iframe`, `tp-menu`, `tp-splitter`, `tp-switcher`, `tp-tabs`, `tp-toolbar` | No additional reuse candidate identified in this review. |
@@ -223,7 +218,7 @@ The middle column lists eager internal dependencies, including imports through s
 | [tp-slider](#/components/slider/index.md) | — | No additional reuse candidate identified in this review. |
 | [tp-slope-simulator](#/components/slope-simulator/index.md) | `tp-badge`, `tp-button`, `tp-code-editor`, `tp-dropdown`, `tp-icon-button`, `tp-numberfield`, `tp-radio-list`, `tp-toolbar` | Profile editor commands use `tp-toolbar`. The movable point retains slider semantics. |
 | [tp-solitaire](#/components/solitaire/index.md) | `tp-chronometer`, `tp-color`, `tp-divider`, `tp-dragdrop`, `tp-drawer`, `tp-dropdown`, `tp-fullscreen`, `tp-icon`, `tp-icon-button`, `tp-theme`, `tp-toolbar` | Uses the shared game header. |
-| [tp-source](#/components/source/index.md) | `tp-icon-button` | No additional reuse candidate identified in this review. |
+| [tp-sources](#/components/sources/index.md) | `tp-icon-button` | No additional reuse candidate identified in this review. |
 | [tp-speech-to-text](#/components/speech-to-text/index.md) | `tp-audio-recorder`, `tp-button`, `tp-button-group`, `tp-stack`, `tp-textfield` | No additional reuse candidate identified in this review. |
 | [tp-splitter](#/components/splitter/index.md) | — | No additional reuse candidate identified in this review. |
 | [tp-spreadsheet-editor](#/components/spreadsheet-editor/index.md) | `tp-color`, `tp-dropdown`, `tp-formula-picker`, `tp-fullscreen`, `tp-icon`, `tp-icon-button`, `tp-menu`, `tp-theme`, `tp-toolbar` | Clipboard commands serialize selections, exported markup or icon representations. A `tp-copy-code` migration would need a target exposing that exact text. |

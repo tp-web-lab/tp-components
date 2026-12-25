@@ -1697,7 +1697,8 @@ pre { overflow-x: auto; max-inline-size: 100%; }
 
 /* A section following content keeps the same heading gap as a flat document.
    Section wrappers are semantic; their first heading is not a document start. */
-section:not(:nth-child(1 of :not(style, script, template, link, meta, span:empty, a:empty, div[id]:empty))) >
+/* Generated indexes keep the same spacing as tp-listof. */
+section:where(:not([data-latex-index])):not(:nth-child(1 of :not(style, script, template, link, meta, span:empty, a:empty, div[id]:empty))) >
 :is(h1, h2, h3, h4, h5, h6, details[data-tp-collapsible-section]):nth-child(1 of :not(style, script, template, link, meta, span:empty, a:empty, div[id]:empty)) {
 	margin-block-start: var(--tp-content-spacing);
 }

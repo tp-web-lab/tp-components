@@ -1,0 +1,76 @@
+{
+  "tagname": "tp-zip-archive",
+  "classname": "TpZipArchive",
+  "superclass": "TpRenderable",
+  "description": "Saves a document and its local resources as a ZIP archive.",
+  "examples": [
+    {
+      "label": "Example 1",
+      "code": "<tp-zip-archive></tp-zip-archive>"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "for",
+      "description": "CSS selector of the target document. Defaults to the nearest document component or the page.",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "string",
+      "default": "\"\""
+    }
+  ],
+  "methods": [
+    {
+      "name": "help(): Promise<void>",
+      "inherited": true,
+      "description": "Opens generated component help."
+    },
+    {
+      "name": "openHelpHierarchy(): Promise<void>",
+      "inherited": true,
+      "description": "Opens the contextual help chooser for this component and its containing components."
+    },
+    {
+      "name": "saveArchive(): Promise<void>",
+      "inherited": false,
+      "description": "Saves the target document using its archive API or the page archive service."
+    }
+  ],
+  "events": [],
+  "cssproperties": [
+    {
+      "name": "--tp-base-help-check-size",
+      "default": "1em",
+      "description": "Size of the selected entry checkmark in contextual help."
+    },
+    {
+      "name": "--tp-base-help-drawer-width",
+      "default": "75%",
+      "description": "Width of the contextual help drawer."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "tp-base",
+      "summary": "Shared base class for tp-* components."
+    },
+    {
+      "name": "tp-icon-button",
+      "summary": "Accessible icon button component."
+    }
+  ],
+  "credits": [],
+  "initialContent": "::::: tp-tabs\nno content\n: ```html\n  <tp-zip-archive></tp-zip-archive>\n  ```\n\nvalue attribute\n: This button does not read a value.\n\ninternal script\n: This component does not read its initial content from an internal script.\n\nexternal file\n: This component does not load its initial content from an external file.\n\nJavascript API\n: ```js\n  import \"/components/zip-archive/zip-archive.js\";\n\n  const component = document.createElement(\"tp-zip-archive\");\n  document.body.append(component);\n  ```\n:::::",
+  "userHelp": {
+    "displayName": "ZIP archive",
+    "introduction": "The custom `<tp-zip-archive>` element saves a document and its local resources as a ZIP archive.",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"folder-zip\" size=\"2em\"} Save as ZIP | Saves the document and local resources, including unvisited chapters for multi-page documents. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activates the focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "keyboard": [
+      {
+        "key": "Enter / Space",
+        "description": "Activates the focused button."
+      }
+    ]
+  }
+}

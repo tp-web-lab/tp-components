@@ -15,7 +15,7 @@ A **practical** introduction to markup.
 
 | Formula | Image |
 | :--- | :--- |
-| :tp-math:`E = mc^2`{mode="latexmath"} | ![Canoe](/medias/image/canoe.svg){width=160} |
+| :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |
 [Science and illustration]
 </script></tp-markup-converter>
 ```
@@ -68,7 +68,7 @@ Javascript API
   const component = document.createElement("tp-markup-converter");
   const script = document.createElement("script");
   script.setAttribute("type", "tp/markdown");
-  script.textContent = "# Workshop\n\nA **practical** introduction to markup.\n\n| Formula | Image |\n| :--- | :--- |\n| :tp-math:`E = mc^2`{mode=\"latexmath\"} | ![Canoe](/medias/image/canoe.svg){width=160} |\n[Science and illustration]";
+  script.textContent = "# Workshop\n\nA **practical** introduction to markup.\n\n| Formula | Image |\n| :--- | :--- |\n| :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |\n[Science and illustration]";
   component.append(script);
   document.body.append(component);
   ```
@@ -123,7 +123,9 @@ Use the same syntax as the source language’s viewer:
 
 With `src="intro.md,appendix.html"`, named blocks from both files appear in file order. A file without named blocks contributes one example labeled with its filename.
 
-#### Numbered equations and previews
+#### Formulas and numbered equations
+
+The Markdown role `` :latexmath:`E = mc^2` `` produces the inline LaTeX formula `\(E = mc^2\)`, including inside a table cell. A fenced `latexmath` block produces display math with `\[` and `\]`. Code listings preserve their original syntax.
 
 `tp-equanum` with a single LaTeX `tp-math` exports to native `equation`, `tag` and `label`; `tp-ref href="=…"` exports to `ref` or `eqref`. Native LaTeX equation labels become preview definitions in HTML, keeping MathJax tags intact. Aligned groups preserve all row labels and numbers; each align, alignat, flalign, gather or eqnarray reference previews only its labelled row. Markdown, AsciiDoc and reStructuredText retain the preview association in TP custom-element syntax. Complex wrappers, AsciiMath, duplicated scoped keys and targets without recoverable native source keep custom-element notation rather than losing their behavior.
 

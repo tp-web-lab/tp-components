@@ -1,0 +1,1 @@
+import"../metronome-viewer/metronome-viewer.js";import{t as e}from"../../chunks/metronome-player2.js";export{e as TpMetronomePlayer};

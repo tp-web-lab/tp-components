@@ -3,7 +3,7 @@
 <li><a href="#/modules/components_xy-plot.html">components/xy-plot</a></li>
 <li><a href="#/classes/components_xy-plot.TpXYPlot.html" aria-current="page">TpXYPlot</a></li></ul>
 <h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Class"><use href="assets/icons.svg#icon-128"></use></svg>TpXYPlot</h1></div><tp-accordion data-document-sections open-indexes="5"><dl><dt><h2 id="overview">Overview</h2></dt><dd><div class="tsd-typography"><p>The custom <code>&lt;tp-xy-plot&gt;</code> element plots functions, points and curves on labelled coordinate axes.</p>
-</div><section class="tsd-panel tsd-hierarchy" data-refl="49895">
+</div><section class="tsd-panel tsd-hierarchy" data-refl="50428">
 <h3 id="hierarchy">Hierarchy (<a href="#/hierarchy.html#components/xy-plot.TpXYPlot">View Summary</a>)</h3>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="#/classes/components_base.TpRenderable.html" class="tsd-signature-type tsd-kind-class">TpRenderable</a>
@@ -12,7 +12,7 @@
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
-<h3 class="tsd-anchor-link" id="example">Example<a href="#/classes/components_xy-plot.TpXYPlot.html#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><pre><code class="ts"><span class="hl-2">&lt;</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">xy</span><span class="hl-2">-</span><span class="hl-9">plot</span><span class="hl-2"> </span><span class="hl-9">label</span><span class="hl-2">=</span><span class="hl-7">"Functions"</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-9">script</span><span class="hl-2"> </span><span class="hl-9">type</span><span class="hl-2">=</span><span class="hl-7">"tp/xy-plot"</span><span class="hl-2">&gt;</span><br><span class="hl-9">label</span><span class="hl-2"> = </span><span class="hl-7">"Functions"</span><br><span class="hl-9">x</span><span class="hl-2">-</span><span class="hl-9">axis</span><span class="hl-2"> = [-</span><span class="hl-14">10</span><span class="hl-2">, </span><span class="hl-14">10</span><span class="hl-2">]</span><br><span class="hl-9">y</span><span class="hl-2">-</span><span class="hl-9">axis</span><span class="hl-2"> = [-</span><span class="hl-14">5</span><span class="hl-2">, </span><span class="hl-14">5</span><span class="hl-2">]</span><br><span class="hl-9">curve</span><span class="hl-2"> </span><span class="hl-6">Sine</span><span class="hl-2"> = </span><span class="hl-8">function</span><span class="hl-2">(</span><span class="hl-9">x</span><span class="hl-2">, 2*</span><span class="hl-9">sin</span><span class="hl-2">(</span><span class="hl-9">x</span><span class="hl-2">))</span><br><span class="hl-6">curve</span><span class="hl-2"> </span><span class="hl-6">Line</span><span class="hl-2"> = </span><span class="hl-6">function</span><span class="hl-2">(</span><span class="hl-9">x</span><span class="hl-2">, </span><span class="hl-9">x</span><span class="hl-2">/2)</span><br><span class="hl-2">&lt;/</span><span class="hl-10">script</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;/</span><span class="hl-10">tp</span><span class="hl-2">-</span><span class="hl-10">xy</span><span class="hl-2">-</span><span class="hl-10">plot</span><span class="hl-2">&gt;</span>
+<h3 class="tsd-anchor-link" id="example">Example<a href="#/classes/components_xy-plot.TpXYPlot.html#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><pre><code class="ts"><span class="hl-2">&lt;</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">xy</span><span class="hl-2">-</span><span class="hl-9">plot</span><span class="hl-2"> </span><span class="hl-9">label</span><span class="hl-2">=</span><span class="hl-7">"Functions"</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-9">script</span><span class="hl-2"> </span><span class="hl-9">type</span><span class="hl-2">=</span><span class="hl-7">"tp/xy-plot"</span><span class="hl-2">&gt;</span><br><span class="hl-9">label</span><span class="hl-2"> = </span><span class="hl-7">"Functions"</span><br><span class="hl-9">x</span><span class="hl-2">-</span><span class="hl-9">axis</span><span class="hl-2"> = [-</span><span class="hl-15">10</span><span class="hl-2">, </span><span class="hl-15">10</span><span class="hl-2">]</span><br><span class="hl-9">y</span><span class="hl-2">-</span><span class="hl-9">axis</span><span class="hl-2"> = [-</span><span class="hl-15">5</span><span class="hl-2">, </span><span class="hl-15">5</span><span class="hl-2">]</span><br><span class="hl-9">curve</span><span class="hl-2"> </span><span class="hl-6">Sine</span><span class="hl-2"> = </span><span class="hl-8">function</span><span class="hl-2">(</span><span class="hl-9">x</span><span class="hl-2">, 2*</span><span class="hl-9">sin</span><span class="hl-2">(</span><span class="hl-9">x</span><span class="hl-2">))</span><br><span class="hl-6">curve</span><span class="hl-2"> </span><span class="hl-6">Line</span><span class="hl-2"> = </span><span class="hl-6">function</span><span class="hl-2">(</span><span class="hl-9">x</span><span class="hl-2">, </span><span class="hl-9">x</span><span class="hl-2">/2)</span><br><span class="hl-2">&lt;/</span><span class="hl-10">script</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;/</span><span class="hl-10">tp</span><span class="hl-2">-</span><span class="hl-10">xy</span><span class="hl-2">-</span><span class="hl-10">plot</span><span class="hl-2">&gt;</span>
 </code><button type="button">Copy</button></pre>
 
 </div></div>
@@ -21,7 +21,7 @@
 <h3 id="from-a-programming-language">From a programming language</h3>
 <p>All six languages run entirely in your browser. Select a language to try the Basic usage example.</p><tp-tabs><dl><dt>JavaScript</dt><dd><tp-javascript-viewer src="../../docs/components/xy-plot/examples/languages/javascript.json"></tp-javascript-viewer></dd><dt>OCaml</dt><dd><tp-ocaml-viewer src="../../docs/components/xy-plot/examples/languages/ocaml.json"></tp-ocaml-viewer></dd><dt>Prolog</dt><dd><tp-prolog-viewer src="../../docs/components/xy-plot/examples/languages/prolog.json"></tp-prolog-viewer></dd><dt>Python</dt><dd><tp-python-viewer src="../../docs/components/xy-plot/examples/languages/python.json"></tp-python-viewer></dd><dt>Scheme</dt><dd><tp-scheme-viewer src="../../docs/components/xy-plot/examples/languages/scheme.json"></tp-scheme-viewer></dd><dt>TypeScript</dt><dd><tp-typescript-viewer src="../../docs/components/xy-plot/examples/languages/typescript.json"></tp-typescript-viewer></dd></dl></tp-tabs></section></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L106">tp-components/src/components/xy-plot/xy-plot.ts:106</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L106">tp-components/src/components/xy-plot/xy-plot.ts:106</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#/classes/components_xy-plot.TpXYPlot.html#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -30,7 +30,7 @@
 <div class="tsd-description"><dl><dt>Returns</dt><dd><a href="#/classes/components_xy-plot.TpXYPlot.html" class="tsd-signature-type tsd-kind-class">TpXYPlot</a></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#constructor">constructor</a></p>
 <ul>
-<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L106">tp-components/src/components/xy-plot/xy-plot.ts:106</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
+<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L106">tp-components/src/components/xy-plot/xy-plot.ts:106</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="componentstyle">  <span>component<wbr>Style</span><a href="#/classes/components_xy-plot.TpXYPlot.html#componentstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge></div>
 <div class="tsd-signature"><span class="tsd-kind-property">componentStyle</span><span class="tsd-signature-symbol">:</span> <a href="#/types/components_base.TpComponentStyle.html" class="tsd-signature-type tsd-kind-type-alias">TpComponentStyle</a><span class="tsd-signature-symbol"> = ...</span></div>
@@ -38,7 +38,7 @@
 </div><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#componentstyle">componentStyle</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L107">tp-components/src/components/xy-plot/xy-plot.ts:107</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L107">tp-components/src/components/xy-plot/xy-plot.ts:107</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="axis"><span>axis</span><a href="#/classes/components_xy-plot.TpXYPlot.html#axis" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -47,13 +47,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Visible axes and associated ticks.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">"none"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"both"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"horizontal"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"vertical"</span></dd><dt class="tsd-anchor-link" id="attr">Attr<a href="#/classes/components_xy-plot.TpXYPlot.html#attr" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>axis</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L173">tp-components/src/components/xy-plot/xy-plot.ts:173</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L173">tp-components/src/components/xy-plot/xy-plot.ts:173</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="axisaxis-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">axis</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">XYGrid</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">XYGrid</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L176">tp-components/src/components/xy-plot/xy-plot.ts:176</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L176">tp-components/src/components/xy-plot/xy-plot.ts:176</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="grid"><span>grid</span><a href="#/classes/components_xy-plot.TpXYPlot.html#grid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -62,13 +62,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Visible grid directions.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">"none"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"both"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"horizontal"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"vertical"</span></dd><dt class="tsd-anchor-link" id="attr-1">Attr<a href="#/classes/components_xy-plot.TpXYPlot.html#attr-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>grid</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L166">tp-components/src/components/xy-plot/xy-plot.ts:166</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L166">tp-components/src/components/xy-plot/xy-plot.ts:166</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="gridgrid-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">grid</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">XYGrid</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">XYGrid</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L169">tp-components/src/components/xy-plot/xy-plot.ts:169</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L169">tp-components/src/components/xy-plot/xy-plot.ts:169</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="label"><span>label</span><a href="#/classes/components_xy-plot.TpXYPlot.html#label" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -76,13 +76,13 @@
 <div class="tsd-signature" id="labellabel"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">label</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L270">tp-components/src/components/xy-plot/xy-plot.ts:270</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L270">tp-components/src/components/xy-plot/xy-plot.ts:270</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="labellabel-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">label</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L273">tp-components/src/components/xy-plot/xy-plot.ts:273</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L273">tp-components/src/components/xy-plot/xy-plot.ts:273</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="nolegend"><span>no<wbr>Legend</span><a href="#/classes/components_xy-plot.TpXYPlot.html#nolegend" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -91,13 +91,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Whether curve legends are hidden.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd><dt class="tsd-anchor-link" id="attr-2">Attr<a href="#/classes/components_xy-plot.TpXYPlot.html#attr-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>no-legend</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L180">tp-components/src/components/xy-plot/xy-plot.ts:180</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L180">tp-components/src/components/xy-plot/xy-plot.ts:180</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="nolegendnolegend-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">noLegend</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L183">tp-components/src/components/xy-plot/xy-plot.ts:183</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L183">tp-components/src/components/xy-plot/xy-plot.ts:183</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="settings"><span>settings</span><a href="#/classes/components_xy-plot.TpXYPlot.html#settings" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -106,13 +106,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Whether interactive settings are shown below the graph.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd><dt class="tsd-anchor-link" id="attr-3">Attr<a href="#/classes/components_xy-plot.TpXYPlot.html#attr-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>settings</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L152">tp-components/src/components/xy-plot/xy-plot.ts:152</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L152">tp-components/src/components/xy-plot/xy-plot.ts:152</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="settingssettings-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">settings</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L155">tp-components/src/components/xy-plot/xy-plot.ts:155</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L155">tp-components/src/components/xy-plot/xy-plot.ts:155</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="observedattributes"><span>observed<wbr>Attributes</span><a href="#/classes/components_xy-plot.TpXYPlot.html#observedattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">static</tp-badge></div>
 <ul class="tsd-signatures">
@@ -127,7 +127,7 @@ these via spread when they also want to react to <code>dir</code> and <code>lang
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
 <p>Overrides TpRenderable.observedAttributes</p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L266">tp-components/src/components/xy-plot/xy-plot.ts:266</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L266">tp-components/src/components/xy-plot/xy-plot.ts:266</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="anim"><span>anim</span><a href="#/classes/components_xy-plot.TpXYPlot.html#anim" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -136,14 +136,14 @@ these via spread when they also want to react to <code>dir</code> and <code>lang
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>With no argument, returns the reveal sequence as text (JSON for grouped steps). With names, replaces it from comma-separated names, JSON or a step array; the setter returns no value.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L190">tp-components/src/components/xy-plot/xy-plot.ts:190</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L190">tp-components/src/components/xy-plot/xy-plot.ts:190</a></li></ul></aside></div></li>
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="anim-2"><span class="tsd-kind-call-signature">anim</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">names</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">XYAnimationStep</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_xy-plot.TpXYPlot.html#anim-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>With no argument, returns the reveal sequence as text (JSON for grouped steps). With names, replaces it from comma-separated names, JSON or a step array; the setter returns no value.</p>
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">names</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">XYAnimationStep</span><span class="tsd-signature-symbol">[]</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L194">tp-components/src/components/xy-plot/xy-plot.ts:194</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L194">tp-components/src/components/xy-plot/xy-plot.ts:194</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="applydefinition"><span>apply<wbr>Definition</span><a href="#/classes/components_xy-plot.TpXYPlot.html#applydefinition" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -152,7 +152,7 @@ these via spread when they also want to react to <code>dir</code> and <code>lang
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Applies the definition draft and reports errors without replacing the last valid graph.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1108">tp-components/src/components/xy-plot/xy-plot.ts:1108</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1108">tp-components/src/components/xy-plot/xy-plot.ts:1108</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="attributechangedcallback"><span>attribute<wbr>Changed<wbr>Callback</span><a href="#/classes/components_xy-plot.TpXYPlot.html#attributechangedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -166,7 +166,7 @@ attribute changes.</p>
 <li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#attributechangedcallback">attributeChangedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L308">tp-components/src/components/xy-plot/xy-plot.ts:308</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L308">tp-components/src/components/xy-plot/xy-plot.ts:308</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="capturehelpsource"><span>capture<wbr>Help<wbr>Source</span><a href="#/classes/components_xy-plot.TpXYPlot.html#capturehelpsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -175,7 +175,7 @@ attribute changes.</p>
 <div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#capturehelpsource">captureHelpSource</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L1104">tp-components/src/components/base/base.ts:1104</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L1104">tp-components/src/components/base/base.ts:1104</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="closezoom"><span>close<wbr>Zoom</span><a href="#/classes/components_xy-plot.TpXYPlot.html#closezoom" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -184,7 +184,7 @@ attribute changes.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Closes the enlarged graph.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1093">tp-components/src/components/xy-plot/xy-plot.ts:1093</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1093">tp-components/src/components/xy-plot/xy-plot.ts:1093</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="connectedcallback"><span>connected<wbr>Callback</span><a href="#/classes/components_xy-plot.TpXYPlot.html#connectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -200,7 +200,7 @@ attribute changes.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#connectedcallback">connectedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L289">tp-components/src/components/xy-plot/xy-plot.ts:289</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L289">tp-components/src/components/xy-plot/xy-plot.ts:289</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="disconnectedcallback"><span>disconnected<wbr>Callback</span><a href="#/classes/components_xy-plot.TpXYPlot.html#disconnectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -208,7 +208,7 @@ attribute changes.</p>
 <div class="tsd-signature tsd-anchor-link" id="disconnectedcallback-1"><span class="tsd-kind-call-signature">disconnectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_xy-plot.TpXYPlot.html#disconnectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L301">tp-components/src/components/xy-plot/xy-plot.ts:301</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L301">tp-components/src/components/xy-plot/xy-plot.ts:301</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensurebasestyles"><span>ensure<wbr>Base<wbr>Styles</span><a href="#/classes/components_xy-plot.TpXYPlot.html#ensurebasestyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -219,7 +219,7 @@ attribute changes.</p>
 <li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurebasestyles">ensureBaseStyles</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L560">tp-components/src/components/base/base.ts:560</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L560">tp-components/src/components/base/base.ts:560</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensurecomponentstyles"><span>ensure<wbr>Component<wbr>Styles</span><a href="#/classes/components_xy-plot.TpXYPlot.html#ensurecomponentstyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -229,7 +229,7 @@ attribute changes.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurecomponentstyles">ensureComponentStyles</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L99">tp-components/src/components/base/base.ts:99</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L99">tp-components/src/components/base/base.ts:99</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensureglobalstyle"><span>ensure<wbr>Global<wbr>Style</span><a href="#/classes/components_xy-plot.TpXYPlot.html#ensureglobalstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -248,7 +248,7 @@ if it does not already exist.</p>
 <li><span><span class="tsd-kind-parameter">refresh</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensureglobalstyle">ensureGlobalStyle</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L579">tp-components/src/components/base/base.ts:579</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L579">tp-components/src/components/base/base.ts:579</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="exportsvg"><span>export<wbr>Svg</span><a href="#/classes/components_xy-plot.TpXYPlot.html#exportsvg" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -257,7 +257,7 @@ if it does not already exist.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Exports the displayed graph with its current viewport, visibility and theme colors.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L803">tp-components/src/components/xy-plot/xy-plot.ts:803</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L803">tp-components/src/components/xy-plot/xy-plot.ts:803</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getbooleanattribute"><span>get<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_xy-plot.TpXYPlot.html#getbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -275,7 +275,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span><p>Boolean value of the attribute.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getbooleanattribute">getBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L615">tp-components/src/components/base/base.ts:615</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L615">tp-components/src/components/base/base.ts:615</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getclosestskippingcontainers"><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span><a href="#/classes/components_xy-plot.TpXYPlot.html#getclosestskippingcontainers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -290,7 +290,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Matching ancestor, or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getclosestskippingcontainers">getClosestSkippingContainers</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L713">tp-components/src/components/base/base.ts:713</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L713">tp-components/src/components/base/base.ts:713</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getstringattribute"><span>get<wbr>String<wbr>Attribute</span><a href="#/classes/components_xy-plot.TpXYPlot.html#getstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -306,7 +306,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><p>Attribute value or fallback value.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getstringattribute">getStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L649">tp-components/src/components/base/base.ts:649</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L649">tp-components/src/components/base/base.ts:649</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="gotoend"><span>go<wbr>To<wbr>End</span><a href="#/classes/components_xy-plot.TpXYPlot.html#gotoend" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -315,7 +315,7 @@ if it does not already exist.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Reveals all objects in the reveal sequence.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L232">tp-components/src/components/xy-plot/xy-plot.ts:232</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L232">tp-components/src/components/xy-plot/xy-plot.ts:232</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="gotostart"><span>go<wbr>To<wbr>Start</span><a href="#/classes/components_xy-plot.TpXYPlot.html#gotostart" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -324,7 +324,7 @@ if it does not already exist.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Hides all objects in the reveal sequence.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L227">tp-components/src/components/xy-plot/xy-plot.ts:227</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L227">tp-components/src/components/xy-plot/xy-plot.ts:227</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="help"><span>help</span><a href="#/classes/components_xy-plot.TpXYPlot.html#help" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -337,7 +337,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#help">help</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L300">tp-components/src/components/base/base.ts:300</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L300">tp-components/src/components/base/base.ts:300</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="loadfile"><span>load<wbr>File</span><a href="#/classes/components_xy-plot.TpXYPlot.html#loadfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -346,7 +346,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Chooses and validates a graph definition file. Requires a user gesture in browsers that restrict file dialogs.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1123">tp-components/src/components/xy-plot/xy-plot.ts:1123</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1123">tp-components/src/components/xy-plot/xy-plot.ts:1123</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="next"><span>next</span><a href="#/classes/components_xy-plot.TpXYPlot.html#next" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -355,7 +355,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Reveals the next object; stops at the end.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L242">tp-components/src/components/xy-plot/xy-plot.ts:242</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L242">tp-components/src/components/xy-plot/xy-plot.ts:242</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="openfiles"><span>open<wbr>Files</span><a href="#/classes/components_xy-plot.TpXYPlot.html#openfiles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -364,7 +364,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens or closes the graph definition files menu.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1118">tp-components/src/components/xy-plot/xy-plot.ts:1118</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1118">tp-components/src/components/xy-plot/xy-plot.ts:1118</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="openhelphierarchy"><span>open<wbr>Help<wbr>Hierarchy</span><a href="#/classes/components_xy-plot.TpXYPlot.html#openhelphierarchy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -374,7 +374,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#openhelphierarchy">openHelpHierarchy</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L319">tp-components/src/components/base/base.ts:319</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L319">tp-components/src/components/base/base.ts:319</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="openzoom"><span>open<wbr>Zoom</span><a href="#/classes/components_xy-plot.TpXYPlot.html#openzoom" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -383,7 +383,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Opens the enlarged graph dialog.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1138">tp-components/src/components/xy-plot/xy-plot.ts:1138</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1138">tp-components/src/components/xy-plot/xy-plot.ts:1138</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="panview"><span>pan<wbr>View</span><a href="#/classes/components_xy-plot.TpXYPlot.html#panview" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -394,7 +394,7 @@ the Vite component API plugin. A custom URL can be provided with
 <li><span><span class="tsd-kind-parameter">horizontal</span>: <span class="tsd-signature-type">number</span></span></li>
 <li><span><span class="tsd-kind-parameter">vertical</span>: <span class="tsd-signature-type">number</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L492">tp-components/src/components/xy-plot/xy-plot.ts:492</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L492">tp-components/src/components/xy-plot/xy-plot.ts:492</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="previous"><span>previous</span><a href="#/classes/components_xy-plot.TpXYPlot.html#previous" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -403,7 +403,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Hides the last revealed object; stops at the start.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L237">tp-components/src/components/xy-plot/xy-plot.ts:237</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L237">tp-components/src/components/xy-plot/xy-plot.ts:237</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="queryelement"><span>query<wbr>Element</span><a href="#/classes/components_xy-plot.TpXYPlot.html#queryelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -420,7 +420,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Found element or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#queryelement">queryElement</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L694">tp-components/src/components/base/base.ts:694</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L694">tp-components/src/components/base/base.ts:694</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="redo"><span>redo</span><a href="#/classes/components_xy-plot.TpXYPlot.html#redo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -429,7 +429,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Restores the next graph definition.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1073">tp-components/src/components/xy-plot/xy-plot.ts:1073</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1073">tp-components/src/components/xy-plot/xy-plot.ts:1073</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="removeattributes"><span>remove<wbr>Attributes</span><a href="#/classes/components_xy-plot.TpXYPlot.html#removeattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -442,7 +442,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#removeattributes">removeAttributes</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L679">tp-components/src/components/base/base.ts:679</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L679">tp-components/src/components/base/base.ts:679</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="render"><span>render</span><a href="#/classes/components_xy-plot.TpXYPlot.html#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -452,7 +452,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#render">render</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1025">tp-components/src/components/xy-plot/xy-plot.ts:1025</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1025">tp-components/src/components/xy-plot/xy-plot.ts:1025</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reset"><span>reset</span><a href="#/classes/components_xy-plot.TpXYPlot.html#reset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -461,7 +461,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Restores the initially loaded graph and its settings.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1098">tp-components/src/components/xy-plot/xy-plot.ts:1098</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1098">tp-components/src/components/xy-plot/xy-plot.ts:1098</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resetsource"><span>reset<wbr>Source</span><a href="#/classes/components_xy-plot.TpXYPlot.html#resetsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -470,7 +470,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Restores the definition draft from the displayed graph.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1103">tp-components/src/components/xy-plot/xy-plot.ts:1103</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1103">tp-components/src/components/xy-plot/xy-plot.ts:1103</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resetzoom"><span>reset<wbr>Zoom</span><a href="#/classes/components_xy-plot.TpXYPlot.html#resetzoom" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -479,7 +479,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Restores the original graph viewport.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1088">tp-components/src/components/xy-plot/xy-plot.ts:1088</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1088">tp-components/src/components/xy-plot/xy-plot.ts:1088</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="save"><span>save</span><a href="#/classes/components_xy-plot.TpXYPlot.html#save" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -488,7 +488,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Saves the definition draft to its current file or asks for a destination.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1128">tp-components/src/components/xy-plot/xy-plot.ts:1128</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1128">tp-components/src/components/xy-plot/xy-plot.ts:1128</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="saveas"><span>save<wbr>As</span><a href="#/classes/components_xy-plot.TpXYPlot.html#saveas" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -497,7 +497,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Asks for a destination and saves the graph definition draft.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1133">tp-components/src/components/xy-plot/xy-plot.ts:1133</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1133">tp-components/src/components/xy-plot/xy-plot.ts:1133</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="setbooleanattribute"><span>set<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_xy-plot.TpXYPlot.html#setbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -518,7 +518,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setbooleanattribute">setBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L631">tp-components/src/components/base/base.ts:631</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L631">tp-components/src/components/base/base.ts:631</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setdata"><span>set<wbr>Data</span><a href="#/classes/components_xy-plot.TpXYPlot.html#setdata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -528,7 +528,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">data</span>: <a href="#/interfaces/components_xy-plot.TpXYPlotData.html" class="tsd-signature-type tsd-kind-interface">TpXYPlotData</a></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L330">tp-components/src/components/xy-plot/xy-plot.ts:330</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L330">tp-components/src/components/xy-plot/xy-plot.ts:330</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="setstringattribute"><span>set<wbr>String<wbr>Attribute</span><a href="#/classes/components_xy-plot.TpXYPlot.html#setstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -545,7 +545,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setstringattribute">setStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L663">tp-components/src/components/base/base.ts:663</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L663">tp-components/src/components/base/base.ts:663</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="toggleeditortoolbar"><span>toggle<wbr>Editor<wbr>Toolbar</span><a href="#/classes/components_xy-plot.TpXYPlot.html#toggleeditortoolbar" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -554,7 +554,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Shows or hides the graph definition editor toolbar.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1113">tp-components/src/components/xy-plot/xy-plot.ts:1113</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1113">tp-components/src/components/xy-plot/xy-plot.ts:1113</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="togglesource"><span>toggle<wbr>Source</span><a href="#/classes/components_xy-plot.TpXYPlot.html#togglesource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -563,7 +563,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Shows or hides the graph definition.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L766">tp-components/src/components/xy-plot/xy-plot.ts:766</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L766">tp-components/src/components/xy-plot/xy-plot.ts:766</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="togglezoomsource"><span>toggle<wbr>Zoom<wbr>Source</span><a href="#/classes/components_xy-plot.TpXYPlot.html#togglezoomsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -572,7 +572,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Shows or hides the definition in the enlarged graph.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L734">tp-components/src/components/xy-plot/xy-plot.ts:734</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L734">tp-components/src/components/xy-plot/xy-plot.ts:734</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="undo"><span>undo</span><a href="#/classes/components_xy-plot.TpXYPlot.html#undo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -581,7 +581,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Restores the preceding graph definition.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1068">tp-components/src/components/xy-plot/xy-plot.ts:1068</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1068">tp-components/src/components/xy-plot/xy-plot.ts:1068</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="zoomin"><span>zoom<wbr>In</span><a href="#/classes/components_xy-plot.TpXYPlot.html#zoomin" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -590,7 +590,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Increases the graph viewport magnification.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1078">tp-components/src/components/xy-plot/xy-plot.ts:1078</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1078">tp-components/src/components/xy-plot/xy-plot.ts:1078</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="zoomout"><span>zoom<wbr>Out</span><a href="#/classes/components_xy-plot.TpXYPlot.html#zoomout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -599,7 +599,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Decreases the graph viewport magnification.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/xy-plot/xy-plot.ts#L1083">tp-components/src/components/xy-plot/xy-plot.ts:1083</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/xy-plot/xy-plot.ts#L1083">tp-components/src/components/xy-plot/xy-plot.ts:1083</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#/classes/components_xy-plot.TpXYPlot.html#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-index-list"><a href="#/classes/components_xy-plot.TpXYPlot.html#constructor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>

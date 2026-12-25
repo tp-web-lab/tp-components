@@ -110,6 +110,17 @@ Javascript API
 
 Declare two panels in a definition list, labelled `start` and `end`. Use `axis="horizontal"` for side-by-side panels (the default), or `axis="vertical"` for stacked panels. Give vertical splitters a height so the divider has room to move. A panel can contain another splitter with its own axis and position.
 
+For a resizable [sidebar](#/components/sidebar/index.md), place a single `tp-sidebar` with two children inside the splitter. The grip appears between the children. The splitter controls the width of the first panel.
+
+```html
+<tp-splitter position="25%">
+  <tp-sidebar>
+    <nav>Song list</nav>
+    <section>Selected song</section>
+  </tp-sidebar>
+</tp-splitter>
+```
+
 `storage-key` is the name of an entry in the browser's `localStorage`, not a file path. When set, it saves the position after resizing and restores it when the component is loaded again, including after a page reload. Its default is the empty string (`""`): nothing is saved or restored, so the empty field in Attributes is intentional. Use a distinct key for each independent splitter, such as `workspace-main-split`; reusing a key makes splitters read the same saved position. A saved position takes precedence over the declared `position`. If browser storage is unavailable, resizing still works without persistence.
 
 ```html

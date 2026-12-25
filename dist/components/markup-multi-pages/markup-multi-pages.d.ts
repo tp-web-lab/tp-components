@@ -13,28 +13,12 @@ import { type GlobalListPage } from "../../utilities/global-listof.js";
  * @summary Button component that supports native button and link rendering.
  */
 /**
- * @tp-dependency tp-calculator
- * @summary Provides a scientific calculator with an editable expression and degree/radian modes.
- */
-/**
- * @tp-dependency tp-clock
- * @summary Live clock component with digital or analogic display and date tooltip.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
+ * @tp-dependency tp-control
+ * @summary Selects which interface controllers appear in a compact toolbar.
  */
 /**
  * @tp-dependency tp-divider
  * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-drawer
- * @summary Drawer overlay component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
  */
 /**
  * @tp-dependency tp-global-listof
@@ -49,22 +33,6 @@ import { type GlobalListPage } from "../../utilities/global-listof.js";
  * @summary Accessible icon button component.
  */
 /**
- * @tp-dependency tp-lang
- * @summary Documentation language selector.
- */
-/**
- * @tp-dependency tp-post-it-editor
- * @summary Creates and edits persistent personal annotations attached to document elements.
- */
-/**
- * @tp-dependency tp-screen
- * @summary Responsive page preview in selectable device viewports.
- */
-/**
- * @tp-dependency tp-source
- * @summary Source repository link button.
- */
-/**
  * @tp-dependency tp-splitter
  * @summary Splitter component with two resizable panels.
  */
@@ -73,12 +41,12 @@ import { type GlobalListPage } from "../../utilities/global-listof.js";
  * @summary Single-line and automatically growing multiline text field.
  */
 /**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-/**
  * @tp-dependency tp-toolbar
  * @summary Sticky toolbar with start / center / end sections,
+ */
+/**
+ * @tp-dependency tp-tools
+ * @summary Selects which document tools appear beside a menu.
  */
 /**
  * @tp-dependency tp-tree
@@ -92,15 +60,9 @@ import "../button/button.js";
 import "../icon/icon.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../toolbar/toolbar.js";
-import "../calculator/calculator.js";
+import "../tools/tools.js";
+import "../control/control.js";
 import "../icon-button/icon-button.js";
-import "../clock/clock.js";
-import "../color/color.js";
-import "../lang/lang.js";
-import "../source/source.js";
-import "../fullscreen/fullscreen.js";
-import "../screen/screen.js";
-import "../theme/theme.js";
 import "../tree/tree.js";
 import type { TpMarkupMultiPagesTheme } from "./markup-multi-pages.types.js";
 export type TpMarkupMultiPagesLanguage = "html" | "markdown" | "asciidoc" | "restructuredtext" | "latex";
@@ -115,12 +77,12 @@ export type TpMarkupMultiPagesLanguage = "html" | "markdown" | "asciidoc" | "res
  * @cssprop [--tp-sidebar-expanded-width=unset] Width measured for the expanded navigation sidebar.
  * @attr {string} repository = "/docs" - Root path containing the sidebar, cover and linked documents. The component selects the corresponding HTML, Markdown, AsciiDoc or reStructuredText files.
  * @keyboard {Mod+K} Opens the documentation search.
- * @attr {string | null} toolbar = null - Comma-separated controls: home, menu, search, zip, code, calc, postit, clock, lang, color, theme, screen, fullscreen. Absent or empty keeps all controls; none hides commands. Updates immediately.
+ * @attr {string | null} toolbar = null - Comma-separated toolbar commands. Defaults to home, menu, tools, search and controls with empty selections. Individual names preselect commands. Use none to hide all commands.
  * @attr {string | null} data-tp-collapsible = null - Heading selector for collapsible sections on every page. A page template overrides this default.
  * @attr {string | null} numbering = null - Shared JSON numbering rules applied in sidebar order. An empty attribute enables the built-in series.
  * @attr {boolean} menu = false - Opens the navigation sidebar when present; the toolbar Menu button toggles this attribute.
  * @attr {string} label = "" - Title displayed in the center of the document toolbar.
- * @attr {string} git = "" - Repository URL assigned to the toolbar source link when the document shell is created. Set before connecting the component.
+ * @attr {string} git = "" - Repository URL for Sources in the Tools menu.
  * @attr {TpMarkupMultiPagesTheme} theme = "" - Legacy light, dark or auto property. Attribute-driven styling is currently inactive; use the toolbar theme control.
  * @attr {string} brand = "tp-default" - Legacy brand preset property, such as tp-default. Attribute-driven styling is currently inactive; use the toolbar color control.
  *  @cssprop [--tp-markup-multi-pages-sidebar-width=12rem] Width of the overlay navigation sidebar on narrow screens, capped at 85% of its container; desktop sizing is controlled by the splitter.
@@ -142,7 +104,6 @@ export declare class TpMarkupMultiPages extends TpRenderable {
     private currentHref;
     /** Shared page-scoped personal annotation editor. */
     private annotations;
-    private calculatorDrawer;
     private currentSource;
     private archiveSidebar;
     private readonly bookNumbering;
@@ -188,7 +149,7 @@ export declare class TpMarkupMultiPages extends TpRenderable {
     get menu(): boolean;
     set menu(value: boolean);
     private applyLabel;
-    /** Selects toolbar controls; null restores the full default toolbar. */
+    /** Selects toolbar controls; null restores the two empty selection menus. */
     get toolbar(): string | null;
     set toolbar(value: string | null);
     private applyLangs;

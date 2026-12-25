@@ -1,0 +1,22 @@
+<tp-html-viewer label="tp-metronome-player" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Open a song in the Practice folder and choose Play. Select another file to change the title and prompts.">
+      <tp-metronome-player dir-songs="/docs/components/metronome-player/examples/songs"></tp-metronome-player>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/metronome/metronome.js";
+      import "/components/metronome-player/metronome-player.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-metronome-player");
+      element1.setAttribute("dir-songs", "/docs/components/metronome-player/examples/songs");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

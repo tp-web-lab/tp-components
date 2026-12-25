@@ -3,7 +3,7 @@
 <li><a href="#/modules/components_base.html">components/base</a></li>
 <li><a href="#/classes/components_base.TpRenderable.html" aria-current="page">TpRenderable</a></li></ul>
 <h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Class"><use href="assets/icons.svg#icon-128"></use></svg>TpRenderable</h1><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">abstract</tp-badge></div></div><tp-accordion data-document-sections open-indexes="5"><dl><dt><h2 id="overview">Overview</h2></dt><dd><div class="tsd-typography"><p>Shared rendering contract for components that manage their own presentation.</p>
-</div><section class="tsd-panel tsd-hierarchy" data-refl="2841">
+</div><section class="tsd-panel tsd-hierarchy" data-refl="2773">
 <h3 id="hierarchy">Hierarchy (<a href="#/hierarchy.html#components/base.TpRenderable">View Summary</a>)</h3>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="#/classes/components_base.TpBase.html" class="tsd-signature-type tsd-kind-class">TpBase</a>
@@ -39,6 +39,7 @@
 <li class="tsd-hierarchy-item"><a href="#/classes/components_cluster.TpCluster.html" class="tsd-signature-type tsd-kind-class">TpCluster</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_code-comment.TpCodeComment.html" class="tsd-signature-type tsd-kind-class">TpCodeComment</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_code-editor.TpCodeEditor.html" class="tsd-signature-type tsd-kind-class">TpCodeEditor</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_code-viewer.TpCodeViewer.html" class="tsd-signature-type tsd-kind-class">TpCodeViewer</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_color.TpColor.html" class="tsd-signature-type tsd-kind-class">TpColor</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_color-picker.TpColorPicker.html" class="tsd-signature-type tsd-kind-class">TpColorPicker</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_compare.TpCompare.html" class="tsd-signature-type tsd-kind-class">TpCompare</a></li>
@@ -98,7 +99,6 @@
 <li class="tsd-hierarchy-item"><a href="#/classes/components_map.TpMap.html" class="tsd-signature-type tsd-kind-class">TpMap</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_markdown.TpMarkdown.html" class="tsd-signature-type tsd-kind-class">TpMarkdown</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_markdown-multi-pages.TpMarkdownMultiPages.html" class="tsd-signature-type tsd-kind-class">TpMarkdownMultiPages</a></li>
-<li class="tsd-hierarchy-item"><a href="#/classes/components_markup-blog.TpMarkupBlog.html" class="tsd-signature-type tsd-kind-class">TpMarkupBlog</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_markup-converter.TpMarkupConverter.html" class="tsd-signature-type tsd-kind-class">TpMarkupConverter</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_markup-multi-pages.TpMarkupMultiPages.html" class="tsd-signature-type tsd-kind-class">TpMarkupMultiPages</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_markup-single-page.TpMarkupSinglePage.html" class="tsd-signature-type tsd-kind-class">TpMarkupSinglePage</a></li>
@@ -110,12 +110,16 @@
 <li class="tsd-hierarchy-item"><a href="#/classes/components_mathfield.TpMathfield.html" class="tsd-signature-type tsd-kind-class">TpMathfield</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_memory.TpMemory.html" class="tsd-signature-type tsd-kind-class">TpMemory</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_menu.TpMenu.html" class="tsd-signature-type tsd-kind-class">TpMenu</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_metronome.TpMetronome.html" class="tsd-signature-type tsd-kind-class">TpMetronome</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_metronome-player.TpMetronomePlayer.html" class="tsd-signature-type tsd-kind-class">TpMetronomePlayer</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_metronome-playlist.TpMetronomePlaylist.html" class="tsd-signature-type tsd-kind-class">TpMetronomePlaylist</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_midi-player.TpMidiPlayer.html" class="tsd-signature-type tsd-kind-class">TpMidiPlayer</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_notebook.TpNotebook.html" class="tsd-signature-type tsd-kind-class">TpNotebook</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_numberfield.TpNumberfield.html" class="tsd-signature-type tsd-kind-class">TpNumberfield</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_object-tree.TpObjectTree.html" class="tsd-signature-type tsd-kind-class">TpObjectTree</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_ocaml-tracer.TpOCamlTracer.html" class="tsd-signature-type tsd-kind-class">TpOCamlTracer</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_overlay.TpOverlayElement.html" class="tsd-signature-type tsd-kind-class">TpOverlayElement</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_pickers.TpPickers.html" class="tsd-signature-type tsd-kind-class">TpPickers</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_playground.TpPlayground.html" class="tsd-signature-type tsd-kind-class">TpPlayground</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_post-it.TpPostIt.html" class="tsd-signature-type tsd-kind-class">TpPostIt</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_post-it-editor.TpPostItEditor.html" class="tsd-signature-type tsd-kind-class">TpPostItEditor</a></li>
@@ -138,7 +142,7 @@
 <li class="tsd-hierarchy-item"><a href="#/classes/components_slider.TpSlider.html" class="tsd-signature-type tsd-kind-class">TpSlider</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_slope-simulator.TpSlopeSimulator.html" class="tsd-signature-type tsd-kind-class">TpSlopeSimulator</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_solitaire.TpSolitaire.html" class="tsd-signature-type tsd-kind-class">TpSolitaire</a></li>
-<li class="tsd-hierarchy-item"><a href="#/classes/components_source.TpSource.html" class="tsd-signature-type tsd-kind-class">TpSource</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_sources.TpSources.html" class="tsd-signature-type tsd-kind-class">TpSources</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_speech-to-text.TpSpeechToText.html" class="tsd-signature-type tsd-kind-class">TpSpeechToText</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_splitter.TpSplitter.html" class="tsd-signature-type tsd-kind-class">TpSplitter</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_spreadsheet-editor.TpSpreadsheetEditor.html" class="tsd-signature-type tsd-kind-class">TpSpreadsheetEditor</a></li>
@@ -160,6 +164,7 @@
 <li class="tsd-hierarchy-item"><a href="#/classes/components_timer.TpTimer.html" class="tsd-signature-type tsd-kind-class">TpTimer</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_toc.TpToc.html" class="tsd-signature-type tsd-kind-class">TpToc</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_toolbar.TpToolbar.html" class="tsd-signature-type tsd-kind-class">TpToolbar</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_tools.TpTools.html" class="tsd-signature-type tsd-kind-class">TpTools</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_tree.TpTree.html" class="tsd-signature-type tsd-kind-class">TpTree</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_turtle.TpTurtle.html" class="tsd-signature-type tsd-kind-class">TpTurtle</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_typescript-tracer.TpTypescriptTracer.html" class="tsd-signature-type tsd-kind-class">TpTypescriptTracer</a></li>
@@ -168,10 +173,11 @@
 <li class="tsd-hierarchy-item"><a href="#/classes/components_wari.TpWari.html" class="tsd-signature-type tsd-kind-class">TpWari</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_word-cloud.TpWordCloud.html" class="tsd-signature-type tsd-kind-class">TpWordCloud</a></li>
 <li class="tsd-hierarchy-item"><a href="#/classes/components_xy-plot.TpXYPlot.html" class="tsd-signature-type tsd-kind-class">TpXYPlot</a></li>
-<li class="tsd-hierarchy-item"><a href="#/classes/components_yakazu.TpYakazu.html" class="tsd-signature-type tsd-kind-class">TpYakazu</a></li></ul></li></ul></li></ul></section><section class="tsd-panel tsd-comment">
+<li class="tsd-hierarchy-item"><a href="#/classes/components_yakazu.TpYakazu.html" class="tsd-signature-type tsd-kind-class">TpYakazu</a></li>
+<li class="tsd-hierarchy-item"><a href="#/classes/components_zip-archive.TpZipArchive.html" class="tsd-signature-type tsd-kind-class">TpZipArchive</a></li></ul></li></ul></li></ul></section><section class="tsd-panel tsd-comment">
 </section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L1349">tp-components/src/components/base/base.ts:1349</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L1349">tp-components/src/components/base/base.ts:1349</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#/classes/components_base.TpRenderable.html#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -180,7 +186,7 @@
 <div class="tsd-description"><dl><dt>Returns</dt><dd><a href="#/classes/components_base.TpRenderable.html" class="tsd-signature-type tsd-kind-class">TpRenderable</a></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#constructor">constructor</a></p>
 <ul>
-<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L1349">tp-components/src/components/base/base.ts:1349</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
+<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L1349">tp-components/src/components/base/base.ts:1349</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="componentstyle">   <span>component<wbr>Style</span><a href="#/classes/components_base.TpRenderable.html#componentstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">optional</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <div class="tsd-signature"><span class="tsd-kind-property">componentStyle</span><span class="tsd-signature-symbol">?:</span> <a href="#/types/components_base.TpComponentStyle.html" class="tsd-signature-type tsd-kind-type-alias">TpComponentStyle</a></div>
@@ -188,7 +194,7 @@
 </div><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#componentstyle">componentStyle</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L75">tp-components/src/components/base/base.ts:75</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L75">tp-components/src/components/base/base.ts:75</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="observedattributes"><span>observed<wbr>Attributes</span><a href="#/classes/components_base.TpRenderable.html#observedattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -203,7 +209,7 @@ these via spread when they also want to react to <code>dir</code> and <code>lang
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from TpBase.observedAttributes</p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L152">tp-components/src/components/base/base.ts:152</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L152">tp-components/src/components/base/base.ts:152</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="attributechangedcallback"><span>attribute<wbr>Changed<wbr>Callback</span><a href="#/classes/components_base.TpRenderable.html#attributechangedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -225,7 +231,7 @@ attribute changes.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#attributechangedcallback">attributeChangedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L546">tp-components/src/components/base/base.ts:546</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L546">tp-components/src/components/base/base.ts:546</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="capturehelpsource"><span>capture<wbr>Help<wbr>Source</span><a href="#/classes/components_base.TpRenderable.html#capturehelpsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -234,7 +240,7 @@ attribute changes.</p>
 <div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#capturehelpsource">captureHelpSource</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L1104">tp-components/src/components/base/base.ts:1104</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L1104">tp-components/src/components/base/base.ts:1104</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="connectedcallback"><span>connected<wbr>Callback</span><a href="#/classes/components_base.TpRenderable.html#connectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -250,7 +256,7 @@ attribute changes.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#connectedcallback">connectedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L168">tp-components/src/components/base/base.ts:168</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L168">tp-components/src/components/base/base.ts:168</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensurebasestyles"><span>ensure<wbr>Base<wbr>Styles</span><a href="#/classes/components_base.TpRenderable.html#ensurebasestyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -261,7 +267,7 @@ attribute changes.</p>
 <li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#ensurebasestyles">ensureBaseStyles</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L560">tp-components/src/components/base/base.ts:560</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L560">tp-components/src/components/base/base.ts:560</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensurecomponentstyles"><span>ensure<wbr>Component<wbr>Styles</span><a href="#/classes/components_base.TpRenderable.html#ensurecomponentstyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -271,7 +277,7 @@ attribute changes.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#ensurecomponentstyles">ensureComponentStyles</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L99">tp-components/src/components/base/base.ts:99</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L99">tp-components/src/components/base/base.ts:99</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensureglobalstyle"><span>ensure<wbr>Global<wbr>Style</span><a href="#/classes/components_base.TpRenderable.html#ensureglobalstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -290,7 +296,7 @@ if it does not already exist.</p>
 <li><span><span class="tsd-kind-parameter">refresh</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#ensureglobalstyle">ensureGlobalStyle</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L579">tp-components/src/components/base/base.ts:579</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L579">tp-components/src/components/base/base.ts:579</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getbooleanattribute"><span>get<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_base.TpRenderable.html#getbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -308,7 +314,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span><p>Boolean value of the attribute.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#getbooleanattribute">getBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L615">tp-components/src/components/base/base.ts:615</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L615">tp-components/src/components/base/base.ts:615</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getclosestskippingcontainers"><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span><a href="#/classes/components_base.TpRenderable.html#getclosestskippingcontainers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -323,7 +329,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Matching ancestor, or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#getclosestskippingcontainers">getClosestSkippingContainers</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L713">tp-components/src/components/base/base.ts:713</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L713">tp-components/src/components/base/base.ts:713</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getstringattribute"><span>get<wbr>String<wbr>Attribute</span><a href="#/classes/components_base.TpRenderable.html#getstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -339,7 +345,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><p>Attribute value or fallback value.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#getstringattribute">getStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L649">tp-components/src/components/base/base.ts:649</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L649">tp-components/src/components/base/base.ts:649</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="help"><span>help</span><a href="#/classes/components_base.TpRenderable.html#help" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -352,7 +358,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#help">help</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L300">tp-components/src/components/base/base.ts:300</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L300">tp-components/src/components/base/base.ts:300</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="openhelphierarchy"><span>open<wbr>Help<wbr>Hierarchy</span><a href="#/classes/components_base.TpRenderable.html#openhelphierarchy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -362,7 +368,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#openhelphierarchy">openHelpHierarchy</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L319">tp-components/src/components/base/base.ts:319</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L319">tp-components/src/components/base/base.ts:319</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="queryelement"><span>query<wbr>Element</span><a href="#/classes/components_base.TpRenderable.html#queryelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -379,7 +385,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Found element or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#queryelement">queryElement</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L694">tp-components/src/components/base/base.ts:694</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L694">tp-components/src/components/base/base.ts:694</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="removeattributes"><span>remove<wbr>Attributes</span><a href="#/classes/components_base.TpRenderable.html#removeattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -392,7 +398,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#removeattributes">removeAttributes</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L679">tp-components/src/components/base/base.ts:679</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L679">tp-components/src/components/base/base.ts:679</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="render"> <span>render</span><a href="#/classes/components_base.TpRenderable.html#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">abstract</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -401,7 +407,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Updates the light DOM when the component’s own lifecycle or state requires it.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L1351">tp-components/src/components/base/base.ts:1351</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L1351">tp-components/src/components/base/base.ts:1351</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="setbooleanattribute"><span>set<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_base.TpRenderable.html#setbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -422,7 +428,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#setbooleanattribute">setBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L631">tp-components/src/components/base/base.ts:631</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L631">tp-components/src/components/base/base.ts:631</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="setstringattribute"><span>set<wbr>String<wbr>Attribute</span><a href="#/classes/components_base.TpRenderable.html#setstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -439,7 +445,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpBase.html">TpBase</a>.<a href="#/classes/components_base.TpBase.html#setstringattribute">setStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L663">tp-components/src/components/base/base.ts:663</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L663">tp-components/src/components/base/base.ts:663</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#/classes/components_base.TpRenderable.html#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-index-list"><a href="#/classes/components_base.TpRenderable.html#constructor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>

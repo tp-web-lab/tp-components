@@ -2,58 +2,6 @@
  * @module components/control
  * @summary Selects which interface controllers appear in a compact toolbar.
  */
-/**
- * @tp-dependency tp-base
- * @summary Shared base class for tp-* components.
- */
-/**
- * @tp-dependency tp-checkbox-list
- * @summary Transforms a list into a group of checkboxes.
- */
-/**
- * @tp-dependency tp-clock
- * @summary Live clock component with digital or analogic display and date tooltip.
- */
-/**
- * @tp-dependency tp-color
- * @summary Brand color preset controller scoped to the containing element.
- */
-/**
- * @tp-dependency tp-dir
- * @summary Reading-direction controller (`ltr`/`rtl`/`auto`) with embedded UI.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
- */
-/**
- * @tp-dependency tp-fullscreen
- * @summary Fullscreen controller button.
- */
-/**
- * @tp-dependency tp-icon-button
- * @summary Accessible icon button component.
- */
-/**
- * @tp-dependency tp-lang
- * @summary Documentation language selector.
- */
-/**
- * @tp-dependency tp-screen
- * @summary Responsive page preview in selectable device viewports.
- */
-/**
- * @tp-dependency tp-theme
- * @summary Parent-scoped light/dark/auto theme controller with embedded UI.
- */
-/**
- * @tp-dependency tp-toolbar
- * @summary Sticky toolbar with start / center / end sections,
- */
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 import "../checkbox-list/checkbox-list.js";
 import "../dropdown/dropdown.js";

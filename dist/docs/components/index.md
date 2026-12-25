@@ -14,24 +14,26 @@ The components in the `tp-components` library are grouped by their primary purpo
 | --- | ---: | --- |
 | [Base](#base) | 2 | Shared foundations used to build higher-level components. |
 | [Controllers](#controllers) | 7 | Direction, color, language, fullscreen, and theme controls. |
-| [Documentations](#documentations) | 35 | Single-page and multi-page documentation renderers and markup blogs. |
+| [Documentations](#documentations) | 35 | Component guides, single-page and multi-page documents, references and slides. |
 | [Editors](#editors) | 8 | Interactive editors for code, prose, graphs, and spreadsheets. |
-| [Feedbacks](#feedbacks) | 4 | Status, messages, and runtime feedback. |
+| [Feedbacks](#feedbacks) | 3 | Status, messages, and runtime feedback. |
 | [Files](#files) | 4 | File trees, file systems, includes, and embedded documents. |
 | [Forms](#forms) | 13 | Buttons and reusable form controls. |
 | [Games](#games) | 18 | Puzzle and game activities. |
-| [Layouts](#layouts) | 20 | Page structure, spacing, alignment, and responsive composition. |
+| [Layouts](#layouts) | 21 | Page structure, spacing, alignment, and responsive composition. |
 | [Markup Languages](#markup-languages) | 5 | Markup-language rendering components. |
-| [Medias](#medias) | 12 | Audio and video playback, recording, image comparison, media export and speech tools. |
+| [Math](#math) | 2 | Mathematical expressions, theorems and proofs. |
+| [Medias](#medias) | 11 | Audio and video playback, recording, image comparison, media export and speech tools. |
 | [Overlays](#overlays) | 9 | Dialogs, menus, popovers, and floating contextual content. |
-| [Pickers](#pickers) | 5 | Visual selection of colors, emoji, formulas, icons, and symbols. |
+| [Pickers](#pickers) | 6 | Visual selection of colors, emoji, formulas, icons, and symbols. |
 | [Plots](#plots) | 8 | Geometric constructions, programmatic drawing and mathematical plotting. |
-| [Programming](#programming) | 50 | Components in the Programming family. |
+| [Programming](#programming) | 54 | Components in the Programming family. |
 | [Questions](#questions) | 27 | Quizzes and programming exercises using viewers or playgrounds. |
 | [Simulators](#simulators) | 10 | Interactive automata, circuits, optics, and query simulations. |
 | [Time](#time) | 4 | Clocks, alarms, timers, and chronometers. |
-| [Utilities](#utilities) | 17 | Reusable interaction and content helpers. |
-| **Total** | **258** | |
+| [Tools](#tools) | 6 | Repository links, calculations, annotations, source views and ZIP downloads. |
+| [Utilities](#utilities) | 12 | Reusable interaction and content helpers. |
+| **Total** | **265** | |
 [Classification of the components in `tp-components` by main themes]
 
 ## Base
@@ -57,16 +59,19 @@ The components in the `tp-components` library are grouped by their primary purpo
 
 | Component | Description |
 | --- | --- |
-| <tp-icon name="asciidoc-blog" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-blog>`](asciidoc-blog/index.md) | Paginated asciidoc articles with category and tag filters and a reader. |
 | <tp-icon name="asciidoc-multi-pages" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-multi-pages>`](asciidoc-multi-pages/index.md) | Renders a navigable repository with tp-asciidoc. |
 | <tp-icon name="asciidoc-multi-slides" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-multi-slides>`](asciidoc-multi-slides/index.md) | Navigable repository of AsciiDoc slides. |
 | <tp-icon name="asciidoc-single-page" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-single-page>`](asciidoc-single-page/index.md) | Renders one document with tp-asciidoc. |
+| <tp-icon name="beamer" library="components" size="1.25em"></tp-icon> [`<tp-beamer>`](beamer/index.md) | The custom `<tp-beamer>` element displays a Beamer presentation with slide and overlay navigation. |
 | <tp-icon name="biblio" library="components" size="1.25em"></tp-icon> [`<tp-biblio>`](biblio/index.md) | Defines a hidden bibliography entry for reference tooltips and generated lists. |
 | <tp-icon name="bibtex" library="components" size="1.25em"></tp-icon> [`<tp-bibtex>`](bibtex/index.md) | The custom `<tp-bibtex>` element converts BibTeX or CSL-JSON entries into tp-biblio or standard LaTeX bibliography source code. |
+| <tp-icon name="component-api" library="components" size="1.25em"></tp-icon> [`<tp-component-api>`](component-api/index.md) | The custom `<tp-component-api>` element displays the generated TypeDoc page for a component. |
+| <tp-icon name="component-doc" library="components" size="1.25em"></tp-icon> [`<tp-component-doc>`](component-doc/index.md) | The custom `<tp-component-doc>` element displays the reference for a component or one selected section. |
+| <tp-icon name="component-editor" library="components" size="1.25em"></tp-icon> [`<tp-component-editor>`](component-editor/index.md) | The custom `<tp-component-editor>` element lets authors configure a component and preview their changes. |
+| <tp-icon name="component-viewer" library="components" size="1.25em"></tp-icon> [`<tp-component-viewer>`](component-viewer/index.md) | The custom `<tp-component-viewer>` element documents a component and lets readers try its attributes on a live example. |
 | <tp-icon name="equanum" library="components" size="1.25em"></tp-icon> [`<tp-equanum>`](equanum/index.md) | The custom `<tp-equanum>` element associates an equation with its number and reference previews. |
 | <tp-icon name="global-listof" library="components" size="1.25em"></tp-icon> [`<tp-global-listof>`](global-listof/index.md) | The custom `<tp-global-listof>` element lists labelled elements across the pages of a multi-page document, with links to their pages and anchors. |
 | <tp-icon name="glossary" library="components" size="1.25em"></tp-icon> [`<tp-glossary>`](glossary/index.md) | Defines a hidden glossary entry for reference tooltips and generated lists. |
-| <tp-icon name="html-blog" library="components" size="1.25em"></tp-icon> [`<tp-html-blog>`](html-blog/index.md) | Paginated html articles with category and tag filters and a reader. |
 | <tp-icon name="html-multi-pages" library="components" size="1.25em"></tp-icon> [`<tp-html-multi-pages>`](html-multi-pages/index.md) | Renders a navigable repository as native browser HTML. |
 | <tp-icon name="html-multi-slides" library="components" size="1.25em"></tp-icon> [`<tp-html-multi-slides>`](html-multi-slides/index.md) | Navigable repository of native HTML slides. |
 | <tp-icon name="html-single-page" library="components" size="1.25em"></tp-icon> [`<tp-html-single-page>`](html-single-page/index.md) | Inserts one HTML document using the browser renderer. |
@@ -75,17 +80,14 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="latex-multi-slides" library="components" size="1.25em"></tp-icon> [`<tp-latex-multi-slides>`](latex-multi-slides/index.md) | The custom `<tp-latex-multi-slides>` element presents LaTeX documents as a slide deck. |
 | <tp-icon name="latex-single-page" library="components" size="1.25em"></tp-icon> [`<tp-latex-single-page>`](latex-single-page/index.md) | The custom `<tp-latex-single-page>` element displays a single LaTeX document. |
 | <tp-icon name="listof" library="components" size="1.25em"></tp-icon> [`<tp-listof>`](listof/index.md) | Builds a list of reference entries or links to labelled document elements. |
-| <tp-icon name="markdown-blog" library="components" size="1.25em"></tp-icon> [`<tp-markdown-blog>`](markdown-blog/index.md) | Paginated markdown articles with category and tag filters and a reader. |
 | <tp-icon name="markdown-multi-pages" library="components" size="1.25em"></tp-icon> [`<tp-markdown-multi-pages>`](markdown-multi-pages/index.md) | Renders a navigable repository of Markdown pages. |
 | <tp-icon name="markdown-multi-slides" library="components" size="1.25em"></tp-icon> [`<tp-markdown-multi-slides>`](markdown-multi-slides/index.md) | Navigable repository of Markdown slides. |
 | <tp-icon name="markdown-single-page" library="components" size="1.25em"></tp-icon> [`<tp-markdown-single-page>`](markdown-single-page/index.md) | Renders one document with tp-markdown |
-| <tp-icon name="markup-blog" library="components" size="1.25em"></tp-icon> [`<tp-markup-blog>`](markup-blog/index.md) | Paginated mixed-markup articles with category and tag filters and a reader. |
 | <tp-icon name="markup-multi-pages" library="components" size="1.25em"></tp-icon> [`<tp-markup-multi-pages>`](markup-multi-pages/index.md) | Renders navigable Markdown, AsciiDoc, reStructuredText and HTML pages, inspired by [docsify](https://docsify.js.org/). |
 | <tp-icon name="markup-multi-slides" library="components" size="1.25em"></tp-icon> [`<tp-markup-multi-slides>`](markup-multi-slides/index.md) | Multi-format pages as a responsive slide deck. |
 | <tp-icon name="markup-single-page" library="components" size="1.25em"></tp-icon> [`<tp-markup-single-page>`](markup-single-page/index.md) | Renders one Markdown, AsciiDoc, reStructuredText or HTML document. |
 | <tp-icon name="note" library="components" size="1.25em"></tp-icon> [`<tp-note>`](note/index.md) | Defines a hidden HTML note for reference tooltips and generated lists. |
 | <tp-icon name="ref" library="components" size="1.25em"></tp-icon> [`<tp-ref>`](ref/index.md) | Displays an inline reference with the corresponding HTML content in a tooltip. |
-| <tp-icon name="restructuredtext-blog" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext-blog>`](restructuredtext-blog/index.md) | Paginated restructuredtext articles with category and tag filters and a reader. |
 | <tp-icon name="restructuredtext-multi-pages" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext-multi-pages>`](restructuredtext-multi-pages/index.md) | Renders a navigable repository with tp-restructuredtext. |
 | <tp-icon name="restructuredtext-multi-slides" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext-multi-slides>`](restructuredtext-multi-slides/index.md) | Navigable repository of reStructuredText slides. |
 | <tp-icon name="restructuredtext-single-page" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext-single-page>`](restructuredtext-single-page/index.md) | Renders one document with tp-restructuredtext. |
@@ -113,7 +115,6 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="badge" library="components" size="1.25em"></tp-icon> [`<tp-badge>`](badge/index.md) | Compact status label. |
 | <tp-icon name="callout" library="components" size="1.25em"></tp-icon> [`<tp-callout>`](callout/index.md) | Highlighted contextual content block. |
 | <tp-icon name="console" library="components" size="1.25em"></tp-icon> [`<tp-console>`](console/index.md) | Visual console for playground output. |
-| <tp-icon name="post-it" library="components" size="1.25em"></tp-icon> [`<tp-post-it>`](post-it/index.md) | Draggable and collapsible post-it. |
 
 ## Files
 
@@ -180,6 +181,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="grid" library="components" size="1.25em"></tp-icon> [`<tp-grid>`](grid/index.md) | Auto-fit responsive grid with configurable minimum column width and gap. |
 | <tp-icon name="inline" library="components" size="1.25em"></tp-icon> [`<tp-inline>`](inline/index.md) | Inline flex layout component. |
 | <tp-icon name="menu" library="components" size="1.25em"></tp-icon> [`<tp-menu>`](menu/index.md) | Turns a nested list into a keyboard-accessible menu. |
+| <tp-icon name="object-tree" library="components" size="1.25em"></tp-icon> [`<tp-object-tree>`](object-tree/index.md) | Specialized tree for inspecting JavaScript values. |
 | <tp-icon name="sidebar" library="components" size="1.25em"></tp-icon> [`<tp-sidebar>`](sidebar/index.md) | Two-column sidebar and content layout. |
 | <tp-icon name="slider" library="components" size="1.25em"></tp-icon> [`<tp-slider>`](slider/index.md) | Horizontally scrollable row with configurable item width, gap, and scrollbar. |
 | <tp-icon name="splitter" library="components" size="1.25em"></tp-icon> [`<tp-splitter>`](splitter/index.md) | Splitter layout with two resizable panels. |
@@ -200,16 +202,23 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="markup-converter" library="components" size="1.25em"></tp-icon> [`<tp-markup-converter>`](markup-converter/index.md) | The custom `<tp-markup-converter>` element converts documents between HTML, AsciiDoc, LaTeX, Markdown and reStructuredText with source and rendered previews. |
 | <tp-icon name="restructuredtext" library="components" size="1.25em"></tp-icon> [`<tp-restructuredtext>`](restructuredtext/index.md) | reStructuredText rendering component. |
 
+## Math
+
+| Component | Description |
+| --- | --- |
+| <tp-icon name="math" library="components" size="1.25em"></tp-icon> [`<tp-math>`](math/index.md) | Renders LaTeX or AsciiMath expressions as inline or display-style SVG with [MathJax](https://www.mathjax.org). |
+| <tp-icon name="theorem" library="components" size="1.25em"></tp-icon> [`<tp-theorem>`](theorem/index.md) | The custom `<tp-theorem>` element presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references. |
+
 ## Medias
 
 | Component | Description |
 | --- | --- |
 | <tp-icon name="abc-music" library="components" size="1.25em"></tp-icon> [`<tp-abc-music>`](abc-music/index.md) | Displays a tune in ABC notation as scalable sheet music with optional playback. |
-| <tp-icon name="abc-music-viewer" library="components" size="1.25em"></tp-icon> [`<tp-abc-music-viewer>`](abc-music-viewer/index.md) | Provides an interactive ABC notation editor with a sheet music preview and optional playback. |
 | <tp-icon name="audio-playlist" library="components" size="1.25em"></tp-icon> [`<tp-audio-playlist>`](audio-playlist/index.md) | Plays a list of audio tracks sequentially or in shuffled order. |
 | <tp-icon name="audio-recorder" library="components" size="1.25em"></tp-icon> [`<tp-audio-recorder>`](audio-recorder/index.md) | Records microphone audio locally for replay and download. |
 | <tp-icon name="carousel" library="components" size="1.25em"></tp-icon> [`<tp-carousel>`](carousel/index.md) | The custom `<tp-carousel>` element displays images one at a time in a horizontal or vertical carousel. |
 | <tp-icon name="compare" library="components" size="1.25em"></tp-icon> [`<tp-compare>`](compare/index.md) | Before-and-after images comparison. |
+| <tp-icon name="metronome" library="components" size="1.25em"></tp-icon> [`<tp-metronome>`](metronome/index.md) | Plays regular clicks with an accented first beat. |
 | <tp-icon name="midi-player" library="components" size="1.25em"></tp-icon> [`<tp-midi-player>`](midi-player/index.md) | Plays MIDI files in the browser with adjustable tempo, instrument and transposition. |
 | <tp-icon name="save-audio" library="components" size="1.25em"></tp-icon> [`<tp-save-audio>`](save-audio/index.md) | Saves audio as MP3, OGG or WAV through an associated component. |
 | <tp-icon name="save-image" library="components" size="1.25em"></tp-icon> [`<tp-save-image>`](save-image/index.md) | Downloads an anchored image as SVG, PNG, or WebP. |
@@ -239,6 +248,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="emoji-picker" library="components" size="1.25em"></tp-icon> [`<tp-emoji-picker>`](emoji-picker/index.md) | Unicode Emoji 17.0 picker. |
 | <tp-icon name="formula-picker" library="components" size="1.25em"></tp-icon> [`<tp-formula-picker>`](formula-picker/index.md) | Excel-compatible function picker. |
 | <tp-icon name="icon-picker" library="components" size="1.25em"></tp-icon> [`<tp-icon-picker>`](icon-picker/index.md) | Picker for predefined icons. |
+| <tp-icon name="pickers" library="components" size="1.25em"></tp-icon> [`<tp-pickers>`](pickers/index.md) | The custom `<tp-pickers>` element selects which picker buttons appear beside a menu. |
 | <tp-icon name="symbol-picker" library="components" size="1.25em"></tp-icon> [`<tp-symbol-picker>`](symbol-picker/index.md) | HTML5 symbol picker. |
 
 ## Plots
@@ -258,8 +268,10 @@ The components in the `tp-components` library are grouped by their primary purpo
 
 | Component | Description |
 | --- | --- |
+| <tp-icon name="abc-music-viewer" library="components" size="1.25em"></tp-icon> [`<tp-abc-music-viewer>`](abc-music-viewer/index.md) | Provides an interactive ABC notation editor with a sheet music preview and optional playback. |
 | <tp-icon name="asciidoc-playground" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-playground>`](asciidoc-playground/index.md) | AsciiDoc project playground |
 | <tp-icon name="asciidoc-viewer" library="components" size="1.25em"></tp-icon> [`<tp-asciidoc-viewer>`](asciidoc-viewer/index.md) | Interactive AsciiDoc viewer with editable source and parser outputs. |
+| <tp-icon name="beamer-viewer" library="components" size="1.25em"></tp-icon> [`<tp-beamer-viewer>`](beamer-viewer/index.md) | The custom `<tp-beamer-viewer>` element displays editable Beamer source alongside an interactive presentation. |
 | <tp-icon name="diagram-viewer" library="components" size="1.25em"></tp-icon> [`<tp-diagram-viewer>`](diagram-viewer/index.md) | Lets you edit diagrams and compare Pele and Mermaid renderings. |
 | <tp-icon name="html-playground" library="components" size="1.25em"></tp-icon> [`<tp-html-playground>`](html-playground/index.md) | HTML project playground. |
 | <tp-icon name="html-viewer" library="components" size="1.25em"></tp-icon> [`<tp-html-viewer>`](html-viewer/index.md) | Interactive HTML viewer with editable source, live rendering, and DOM inspection. |
@@ -273,8 +285,9 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="lsystem-viewer" library="components" size="1.25em"></tp-icon> [`<tp-lsystem-viewer>`](lsystem-viewer/index.md) | Lets you edit rewriting rules and preview L-system fractals. |
 | <tp-icon name="markdown-playground" library="components" size="1.25em"></tp-icon> [`<tp-markdown-playground>`](markdown-playground/index.md) | Markdown project playground. |
 | <tp-icon name="markdown-viewer" library="components" size="1.25em"></tp-icon> [`<tp-markdown-viewer>`](markdown-viewer/index.md) | Interactive Markdown viewer with editable source and parser outputs. |
+| <tp-icon name="math-viewer" library="components" size="1.25em"></tp-icon> [`<tp-math-viewer>`](math-viewer/index.md) | Displays editable LaTeX or AsciiMath source alongside its typeset formula. |
+| <tp-icon name="metronome-viewer" library="components" size="1.25em"></tp-icon> [`<tp-metronome-viewer>`](metronome-viewer/index.md) | Lets you edit a prompt sheet and rehearse with a metronome. |
 | <tp-icon name="notebook" library="components" size="1.25em"></tp-icon> [`<tp-notebook>`](notebook/index.md) | Interactive notebook combining editable markup cells and executable programming-language cells. |
-| <tp-icon name="object-tree" library="components" size="1.25em"></tp-icon> [`<tp-object-tree>`](object-tree/index.md) | Specialized tree for inspecting JavaScript values. |
 | <tp-icon name="object-tree-viewer" library="components" size="1.25em"></tp-icon> [`<tp-object-tree-viewer>`](object-tree-viewer/index.md) | Displays editable JSON alongside an interactive tree. |
 | <tp-icon name="ocaml" library="components" size="1.25em"></tp-icon> [`<tp-ocaml>`](ocaml/index.md) | The custom `<tp-ocaml>` element provides an interactive OCaml interpreter. |
 | <tp-icon name="ocaml-notebook" library="components" size="1.25em"></tp-icon> [`<tp-ocaml-notebook>`](ocaml-notebook/index.md) | The custom `<tp-ocaml-notebook>` element combines written explanations and executable OCaml code in an interactive notebook. |
@@ -301,6 +314,8 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="sql-notebook" library="components" size="1.25em"></tp-icon> [`<tp-sql-notebook>`](sql-notebook/index.md) | Interactive notebook combining markup and executable SQL cells. |
 | <tp-icon name="sql-playground" library="components" size="1.25em"></tp-icon> [`<tp-sql-playground>`](sql-playground/index.md) | SQL project playground. |
 | <tp-icon name="sql-viewer" library="components" size="1.25em"></tp-icon> [`<tp-sql-viewer>`](sql-viewer/index.md) | Displays and runs one SQL example in a compact interface. |
+| <tp-icon name="tikz-viewer" library="components" size="1.25em"></tp-icon> [`<tp-tikz-viewer>`](tikz-viewer/index.md) | The custom `<tp-tikz-viewer>` element displays editable TikZ source alongside its drawing. |
+| <tp-icon name="turtle-viewer" library="components" size="1.25em"></tp-icon> [`<tp-turtle-viewer>`](turtle-viewer/index.md) | The custom `<tp-turtle-viewer>` element lets you edit Turtle programs and preview their drawings. |
 | <tp-icon name="typescript" library="components" size="1.25em"></tp-icon> [`<tp-typescript>`](typescript/index.md) | The custom `<tp-typescript>` element provides an interactive TypeScript interpreter. |
 | <tp-icon name="typescript-notebook" library="components" size="1.25em"></tp-icon> [`<tp-typescript-notebook>`](typescript-notebook/index.md) | Interactive notebook combining markup and executable Typescript cells. |
 | <tp-icon name="typescript-playground" library="components" size="1.25em"></tp-icon> [`<tp-typescript-playground>`](typescript-playground/index.md) | TypeScript project playground. |
@@ -365,6 +380,17 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="clock" library="components" size="1.25em"></tp-icon> [`<tp-clock>`](clock/index.md) | The custom `<tp-clock>` Live clock component with digital or analogic display and date tooltip. |
 | <tp-icon name="timer" library="components" size="1.25em"></tp-icon> [`<tp-timer>`](timer/index.md) | Countdown timer with stop control and optional ring. |
 
+## Tools
+
+| Component | Description |
+| --- | --- |
+| <tp-icon name="calculator" library="components" size="1.25em"></tp-icon> [`<tp-calculator>`](calculator/index.md) | Calculate arithmetic and scientific expressions using the keypad or an editable expression field. |
+| <tp-icon name="code-viewer" library="components" size="1.25em"></tp-icon> [`<tp-code-viewer>`](code-viewer/index.md) | Open the markup converter on the document’s original language tab. |
+| <tp-icon name="post-it" library="components" size="1.25em"></tp-icon> [`<tp-post-it>`](post-it/index.md) | Draggable and collapsible post-it. |
+| <tp-icon name="sources" library="components" size="1.25em"></tp-icon> [`<tp-sources>`](sources/index.md) | Source repository link button. |
+| <tp-icon name="tools" library="components" size="1.25em"></tp-icon> [`<tp-tools>`](tools/index.md) | The custom `<tp-tools>` element selects which document tools appear beside a menu. |
+| <tp-icon name="zip-archive" library="components" size="1.25em"></tp-icon> [`<tp-zip-archive>`](zip-archive/index.md) | Save a document and its local resources as a ZIP archive. |
+
 ## Utilities
 
 | Component | Description |
@@ -372,7 +398,6 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="animation" library="components" size="1.25em"></tp-icon> [`<tp-animation>`](animation/index.md) | Applies an animation to a target element with [`animate.css`](https://animate.style) for animation names and the [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Web_Animations_API_Concepts) for playback control. |
 | <tp-icon name="avatar" library="components" size="1.25em"></tp-icon> [`<tp-avatar>`](avatar/index.md) | Displays an image, initials or an icon in a circle or square. |
 | <tp-icon name="avatar-group" library="components" size="1.25em"></tp-icon> [`<tp-avatar-group>`](avatar-group/index.md) | Groups tp-avatar elements with configurable overlap, stacking order and orientation. |
-| <tp-icon name="calculator" library="components" size="1.25em"></tp-icon> [`<tp-calculator>`](calculator/index.md) | Calculate arithmetic and scientific expressions using the keypad or an editable expression field. |
 | <tp-icon name="copy-code" library="components" size="1.25em"></tp-icon> [`<tp-copy-code>`](copy-code/index.md) | Copies the textual content of a target component to the clipboard. |
 | <tp-icon name="csv-table" library="components" size="1.25em"></tp-icon> [`<tp-csv-table>`](csv-table/index.md) | Creates an HTML table from CSV text or a CSV file. |
 | <tp-icon name="divider" library="components" size="1.25em"></tp-icon> [`<tp-divider>`](divider/index.md) | Horizontal or vertical visual separator. |
@@ -380,11 +405,7 @@ The components in the `tp-components` library are grouped by their primary purpo
 | <tp-icon name="icon" library="components" size="1.25em"></tp-icon> [`<tp-icon>`](icon/index.md) | TODO |
 | <tp-icon name="list-table" library="components" size="1.25em"></tp-icon> [`<tp-list-table>`](list-table/index.md) | Creates an HTML table from ordered or unordered lists while preserving cell content. |
 | <tp-icon name="lorem-ipsum" library="components" size="1.25em"></tp-icon> [`<tp-lorem-ipsum>`](lorem-ipsum/index.md) | Generates placeholder sentences, titles, paragraphs or lists. |
-| <tp-icon name="math" library="components" size="1.25em"></tp-icon> [`<tp-math>`](math/index.md) | Renders LaTeX or AsciiMath expressions as inline or display-style SVG with [MathJax](https://www.mathjax.org). |
-| <tp-icon name="math-viewer" library="components" size="1.25em"></tp-icon> [`<tp-math-viewer>`](math-viewer/index.md) | Displays editable LaTeX or AsciiMath source alongside its typeset formula. |
 | <tp-icon name="skeleton" library="components" size="1.25em"></tp-icon> [`<tp-skeleton>`](skeleton/index.md) | Renders selected HTML elements as fixed shaded skeleton patterns without executing the source. |
-| <tp-icon name="source" library="components" size="1.25em"></tp-icon> [`<tp-source>`](source/index.md) | Source repository link button. |
-| <tp-icon name="theorem" library="components" size="1.25em"></tp-icon> [`<tp-theorem>`](theorem/index.md) | The custom `<tp-theorem>` element presents theorems, lemmas, propositions, corollaries, definitions, examples, remarks and proofs with optional titles, numbering and references. |
 | <tp-icon name="typewriting" library="components" size="1.25em"></tp-icon> [`<tp-typewriting>`](typewriting/index.md) | Progressively reveals text one letter or one word at a time. |
 
 [`tp-components` component library]

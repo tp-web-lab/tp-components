@@ -116,7 +116,7 @@ import "../restructuredtext-viewer/restructuredtext-viewer.js";
  *
  * | Formula | Image |
  * | :--- | :--- |
- * | :tp-math:`E = mc^2`{mode="latexmath"} | ![Canoe](/medias/image/canoe.svg){width=160} |
+ * | :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |
  * [Science and illustration]
  * </script></tp-markup-converter>
  */

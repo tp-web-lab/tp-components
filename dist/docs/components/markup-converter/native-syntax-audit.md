@@ -1,6 +1,10 @@
 # Native syntax audit
 
-The documentation now contains 29 examples. The earlier full-corpus check covered 26 examples in five language views (104 conversions and 26 original sources); the additional core-math comparison has its own five-language check described below. The original source remains unchanged. Generated code is checked separately from its rendered appearance.
+The audit covers 31 examples in five languages, with 124 conversions and 31 unchanged original sources. It checks the generated syntax separately from the rendered appearance.
+
+Simple horizontal separators use native rules. Plain read-only listings use HTML `pre` and `code`, Markdown fences, AsciiDoc source blocks, LaTeX `lstlisting` or the reStructuredText `code` directive. An unconfigured `tp-toc` uses each text format’s automatic contents syntax. HTML keeps the component to build the links dynamically.
+
+Inline formulas in tables follow the same rules as formulas in paragraphs. HTML retains `tp-math` to render TeX or AsciiMath source. LaTeX accepts TeX directly and keeps AsciiMath in a component. Markdown uses the parser’s dedicated `latexmath` and `asciimath` roles.
 
 Headings, ordinary formatting, numbered lists, links, image dimensions, figures and representable tables use the target parser's native syntax. Parser-generated classes and wrappers do not justify a fallback. Named LaTeX anchors use `\hypertarget`; first-level headings use `\chapter*` with the `report` document class.
 
@@ -23,6 +27,9 @@ The example inventory below distinguishes native syntax, TP options on native st
 | Native reStructuredText comparison | RST alias anchors use adjacent native targets. Markdown uses the TP aliases heading attribute; AsciiDoc uses native inline targets in the heading. The list, image and table are native. |
 | Media and subtitles comparison | Native media syntax retains multiple sources and subtitle tracks through TP sources/tracks options, including their order, language, label and default selection. No standard-element fallback remains. |
 | Merged table comparison | Markdown and AsciiDoc keep widths, merges and individual alignments in native tables with TP width options. LaTeX uses tblr. RST uses a native grid table with TP cell-alignments and width options, including the merged cell and multiline rich text. |
+| Native comments comparison | Each writer preserves comments in its own syntax. Component names inside comments are literal text. |
+| Index components comparison | Scoped definitions, descriptions and silent references need component metadata. |
+| LaTeX text environments comparison | Explicit containers preserve minipage dimensions and tabbing layout. |
 | LaTeX indexes comparison | Native imakeidx commands are reconstructed from semantic section/span metadata. Other languages use native lists, links and attributed span/role syntax; a section directive preserves the index definition. TP empty-span options retain invisible occurrence markers without raw HTML. |
 | LaTeX core math environments comparison | Inline math, displaymath, eqnarray and eqnarray* retain formulas, display mode, resolved numbers and links in all five languages. Native math syntax is used; inline/display delimiters may replace the equivalent LaTeX environment names. |
 | Math and code comparison | AsciiMath retains its mathematical TP component in LaTeX. The explicit local code theme uses the TP theme option on native lstlisting; no standard HTML-element fallback remains. |
@@ -38,7 +45,7 @@ The example inventory below distinguishes native syntax, TP options on native st
 | LaTeX multilingual quotations comparison | No standard-element fallback remains. Markdown uses attributed spans/blocks, AsciiDoc named attributes, RST generic roles and native-block metadata, and LaTeX Babel/csquotes with TP attributes where needed. The example covers English, French, German, Spanish, Italian, Portuguese and Dutch, with three nesting levels. Language scopes, punctuation, quotation metadata and block emphasis are retained. |
 
 
-The automated policy rejects any additional standard HTML-element directive in these examples unless it is explicitly reviewed. The browser audit also parses the RST inputs and compares headings, tables, horizontal positions and code presentation in both themes. Its detailed report includes all generated sources.
+The automated policy checks for unexpected TP components and rejects additional standard HTML-element directives in these examples unless it is explicitly reviewed. The browser audit also parses the RST inputs and compares headings, tables, horizontal positions and code presentation in both themes. Its detailed report includes all generated sources.
 
 ## Native syntax improvements
 

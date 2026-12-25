@@ -73,6 +73,12 @@ Viewer components render source content and expose tools for inspecting, editing
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="metronome-viewer" library="components" size="4em" aria-hidden="true"}
+
+[tp-metronome-viewer](metronome-viewer/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="object-tree-viewer" library="components" size="4em" aria-hidden="true"}
 
 [tp-object-tree-viewer](object-tree-viewer/index.md)

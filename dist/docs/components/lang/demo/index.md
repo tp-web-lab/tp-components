@@ -84,7 +84,7 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Responsive page preview in selectable device viewports.
 -->
 <!--
-@tp-dependency tp-source
+@tp-dependency tp-sources
 @summary Source repository link button.
 -->
 <!--
@@ -122,7 +122,7 @@ All tp-components and external tools used by this component are loaded automatic
 - [`<tp-lang>`](#/components/lang/index.md) : Documentation language selector.
 - [`<tp-post-it-editor>`](#/components/post-it-editor/index.md) : Creates and edits persistent personal annotations attached to document elements.
 - [`<tp-screen>`](#/components/screen/index.md) : Responsive page preview in selectable device viewports.
-- [`<tp-source>`](#/components/source/index.md) : Source repository link button.
+- [`<tp-sources>`](#/components/sources/index.md) : Source repository link button.
 - [`<tp-splitter>`](#/components/splitter/index.md) : Splitter component with two resizable panels.
 - [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 - [`<tp-theme>`](#/components/theme/index.md) : Parent-scoped light/dark/auto theme controller with embedded UI.

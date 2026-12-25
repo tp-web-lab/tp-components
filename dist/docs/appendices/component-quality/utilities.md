@@ -22,7 +22,7 @@ The 28 dedicated test files were executed; failures are recorded above. 18 of 18
 | `tp-math` | 9 | 100% | 100% | 100% | 97.72% | Target met |
 | `tp-save-image` | 16 | 97.82% | 95.91% | 91.42% | 89.83% | Target met |
 | `tp-skeleton` | 13 | 100% | 97.43% | 100% | 90.9% | Target met |
-| `tp-source` | 10 | 100% | 97.77% | 100% | 90% | Target met |
+| `tp-sources` | 10 | 100% | 97.77% | 100% | 90% | Target met |
 | `tp-speech-to-text` | 9 | 100% | 99.31% | 100% | 83.58% | Target met |
 | `tp-text-to-speech` | 33 | 100% | 98.05% | 100% | 88.09% | Target met |
 | `tp-typewriting` | 8 | 100% | 100% | 100% | 97.89% | Target met |

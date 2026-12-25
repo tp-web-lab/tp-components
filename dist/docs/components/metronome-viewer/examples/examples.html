@@ -1,0 +1,23 @@
+<tp-html-viewer label="tp-metronome-viewer" allow-script preserve-source>
+  <template>
+    <div role="example" label="Basic usage" data-description="Change the phrases, choose Run and start the metronome. Save the sheet and load it again to rehearse.">
+      <tp-metronome-viewer show-code src="/docs/components/metronome/examples/prompts.song"></tp-metronome-viewer>
+    </div>
+
+    <div role="example" label="Javascript API" data-description="Create the Basic usage example entirely with JavaScript and explicit component imports. Run the example to obtain the same content and interactions without the autoloader.">
+      <script type="module">
+      import "/components/metronome/metronome.js";
+      import "/components/metronome-viewer/metronome-viewer.js";
+
+      const example = document.createDocumentFragment();
+
+      const element1 = document.createElement("tp-metronome-viewer");
+      element1.setAttribute("show-code", "");
+      element1.setAttribute("src", "/docs/components/metronome/examples/prompts.song");
+      example.append(element1);
+
+      document.body.append(example);
+      </script>
+    </div>
+  </template>
+</tp-html-viewer>

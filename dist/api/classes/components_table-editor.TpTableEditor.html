@@ -3,7 +3,7 @@
 <li><a href="#/modules/components_table-editor.html">components/table-editor</a></li>
 <li><a href="#/classes/components_table-editor.TpTableEditor.html" aria-current="page">TpTableEditor</a></li></ul>
 <h1><svg class="tsd-kind-icon" viewBox="0 0 24 24" role="img" aria-label="Class"><use href="assets/icons.svg#icon-128"></use></svg>TpTableEditor</h1></div><tp-accordion data-document-sections open-indexes="5"><dl><dt><h2 id="overview">Overview</h2></dt><dd><div class="tsd-typography"><p>The custom <code>&lt;tp-table-editor&gt;</code> element builds and edits tables and exports them as markup, spreadsheet data or images.</p>
-</div><section class="tsd-panel tsd-hierarchy" data-refl="43968">
+</div><section class="tsd-panel tsd-hierarchy" data-refl="44410">
 <h3 id="hierarchy">Hierarchy (<a href="#/hierarchy.html#components/table-editor.TpTableEditor">View Summary</a>)</h3>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="#/classes/components_base.TpRenderable.html" class="tsd-signature-type tsd-kind-class">TpRenderable</a>
@@ -12,7 +12,7 @@
 
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
-<h3 class="tsd-anchor-link" id="example">Example<a href="#/classes/components_table-editor.TpTableEditor.html#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><pre><code class="ts"><span class="hl-2">&lt;</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">table</span><span class="hl-2">-</span><span class="hl-9">editor</span><span class="hl-2"> </span><span class="hl-9">caption</span><span class="hl-2">=</span><span class="hl-7">"Workshop schedule"</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;</span><span class="hl-10">table</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-10">thead</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-9">Session</span><span class="hl-2">&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-6">Duration</span><span class="hl-2"> (</span><span class="hl-9">min</span><span class="hl-2">)&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-9">Date</span><span class="hl-2">&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-9">Formula</span><span class="hl-2">&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">thead</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-10">tbody</span><span class="hl-2">&gt;</span><br><span class="hl-2">      &lt;</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2">&gt;</span><span class="hl-9">Introduction</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"number"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-14">20</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"date"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-14">2026</span><span class="hl-2">-</span><span class="hl-14">11</span><span class="hl-2">-</span><span class="hl-14">14</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"math"</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">script</span><span class="hl-2"> </span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"tp/latex"</span><span class="hl-2">&gt;\</span><span class="hl-9">begin</span><span class="hl-2">{</span><span class="hl-9">pmatrix</span><span class="hl-2">}</span><span class="hl-14">1</span><span class="hl-2"> &amp; </span><span class="hl-14">2</span><span class="hl-2"> &amp; </span><span class="hl-14">3</span><span class="hl-2"> \\ </span><span class="hl-14">4</span><span class="hl-2"> &amp; </span><span class="hl-14">5</span><span class="hl-2"> &amp; </span><span class="hl-14">6</span><span class="hl-2"> \\ </span><span class="hl-14">7</span><span class="hl-2"> &amp; </span><span class="hl-14">8</span><span class="hl-2"> &amp; </span><span class="hl-14">9</span><span class="hl-2">\</span><span class="hl-9">end</span><span class="hl-2">{</span><span class="hl-9">pmatrix</span><span class="hl-2">}&lt;/</span><span class="hl-9">script</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">td</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">tr</span><span class="hl-2">&gt;</span><br><span class="hl-2">      &lt;</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2">&gt;</span><span class="hl-9">Practice</span><span class="hl-2">&lt;</span><span class="hl-9">br</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">br</span><span class="hl-2">&gt;</span><span class="hl-9">Guided</span><span class="hl-2"> </span><span class="hl-9">exercises</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"number"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-14">40</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"date"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-14">2026</span><span class="hl-2">-</span><span class="hl-14">11</span><span class="hl-2">-</span><span class="hl-14">15</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"math"</span><span class="hl-2">&gt;</span><span class="hl-12">E</span><span class="hl-2"> = </span><span class="hl-9">mc</span><span class="hl-2">^</span><span class="hl-14">2</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">tr</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;/</span><span class="hl-9">tbody</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;/</span><span class="hl-9">table</span><span class="hl-2">&gt;</span><br><span class="hl-2">&lt;/</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">table</span><span class="hl-2">-</span><span class="hl-9">editor</span><span class="hl-2">&gt;</span>
+<h3 class="tsd-anchor-link" id="example">Example<a href="#/classes/components_table-editor.TpTableEditor.html#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><pre><code class="ts"><span class="hl-2">&lt;</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">table</span><span class="hl-2">-</span><span class="hl-9">editor</span><span class="hl-2"> </span><span class="hl-9">caption</span><span class="hl-2">=</span><span class="hl-7">"Workshop schedule"</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;</span><span class="hl-10">table</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-10">thead</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-9">Session</span><span class="hl-2">&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-6">Duration</span><span class="hl-2"> (</span><span class="hl-9">min</span><span class="hl-2">)&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-9">Date</span><span class="hl-2">&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">th</span><span class="hl-2">&gt;</span><span class="hl-9">Formula</span><span class="hl-2">&lt;/</span><span class="hl-9">th</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">thead</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;</span><span class="hl-10">tbody</span><span class="hl-2">&gt;</span><br><span class="hl-2">      &lt;</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2">&gt;</span><span class="hl-9">Introduction</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"number"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-15">20</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"date"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-15">2026</span><span class="hl-2">-</span><span class="hl-15">11</span><span class="hl-2">-</span><span class="hl-15">14</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"math"</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">script</span><span class="hl-2"> </span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"tp/latex"</span><span class="hl-2">&gt;\</span><span class="hl-9">begin</span><span class="hl-2">{</span><span class="hl-9">pmatrix</span><span class="hl-2">}</span><span class="hl-15">1</span><span class="hl-2"> &amp; </span><span class="hl-15">2</span><span class="hl-2"> &amp; </span><span class="hl-15">3</span><span class="hl-2"> \\ </span><span class="hl-15">4</span><span class="hl-2"> &amp; </span><span class="hl-15">5</span><span class="hl-2"> &amp; </span><span class="hl-15">6</span><span class="hl-2"> \\ </span><span class="hl-15">7</span><span class="hl-2"> &amp; </span><span class="hl-15">8</span><span class="hl-2"> &amp; </span><span class="hl-15">9</span><span class="hl-2">\</span><span class="hl-9">end</span><span class="hl-2">{</span><span class="hl-9">pmatrix</span><span class="hl-2">}&lt;/</span><span class="hl-9">script</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">td</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">tr</span><span class="hl-2">&gt;</span><br><span class="hl-2">      &lt;</span><span class="hl-10">tr</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2">&gt;</span><span class="hl-9">Practice</span><span class="hl-2">&lt;</span><span class="hl-9">br</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">br</span><span class="hl-2">&gt;</span><span class="hl-9">Guided</span><span class="hl-2"> </span><span class="hl-9">exercises</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"number"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-15">40</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"date"</span><span class="hl-2"> </span><span class="hl-10">style</span><span class="hl-2">=</span><span class="hl-7">"vertical-align:middle"</span><span class="hl-2">&gt;</span><span class="hl-15">2026</span><span class="hl-2">-</span><span class="hl-15">11</span><span class="hl-2">-</span><span class="hl-15">15</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;</span><span class="hl-10">td</span><span class="hl-2"> </span><span class="hl-10">data</span><span class="hl-2">-</span><span class="hl-10">type</span><span class="hl-2">=</span><span class="hl-7">"math"</span><span class="hl-2">&gt;</span><span class="hl-12">E</span><span class="hl-2"> = </span><span class="hl-9">mc</span><span class="hl-2">^</span><span class="hl-15">2</span><span class="hl-2">&lt;/</span><span class="hl-9">td</span><span class="hl-2">&gt;&lt;/</span><span class="hl-10">tr</span><span class="hl-2">&gt;</span><br><span class="hl-2">    &lt;/</span><span class="hl-9">tbody</span><span class="hl-2">&gt;</span><br><span class="hl-2">  &lt;/</span><span class="hl-9">table</span><span class="hl-2">&gt;</span><br><span class="hl-2">&lt;/</span><span class="hl-9">tp</span><span class="hl-2">-</span><span class="hl-9">table</span><span class="hl-2">-</span><span class="hl-9">editor</span><span class="hl-2">&gt;</span>
 </code><button type="button">Copy</button></pre>
 
 </div></div>
@@ -21,7 +21,7 @@
 <h3 id="from-a-programming-language">From a programming language</h3>
 <p>All six languages run entirely in your browser. Select a language to try the Basic usage example.</p><tp-tabs><dl><dt>JavaScript</dt><dd><tp-javascript-viewer src="../../docs/components/table-editor/examples/languages/javascript.json"></tp-javascript-viewer></dd><dt>OCaml</dt><dd><tp-ocaml-viewer src="../../docs/components/table-editor/examples/languages/ocaml.json"></tp-ocaml-viewer></dd><dt>Prolog</dt><dd><tp-prolog-viewer src="../../docs/components/table-editor/examples/languages/prolog.json"></tp-prolog-viewer></dd><dt>Python</dt><dd><tp-python-viewer src="../../docs/components/table-editor/examples/languages/python.json"></tp-python-viewer></dd><dt>Scheme</dt><dd><tp-scheme-viewer src="../../docs/components/table-editor/examples/languages/scheme.json"></tp-scheme-viewer></dd><dt>TypeScript</dt><dd><tp-typescript-viewer src="../../docs/components/table-editor/examples/languages/typescript.json"></tp-typescript-viewer></dd></dl></tp-tabs></section></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L334">tp-components/src/components/table-editor/table-editor.ts:334</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L334">tp-components/src/components/table-editor/table-editor.ts:334</a></li></ul></aside></dd><dt><h2 class="tsd-anchor-link" id="constructors-1">Constructors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-external">
 <h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#/classes/components_table-editor.TpTableEditor.html#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-external">
@@ -30,7 +30,7 @@
 <div class="tsd-description"><dl><dt>Returns</dt><dd><a href="#/classes/components_table-editor.TpTableEditor.html" class="tsd-signature-type tsd-kind-class">TpTableEditor</a></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#constructor">constructor</a></p>
 <ul>
-<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L334">tp-components/src/components/table-editor/table-editor.ts:334</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
+<li>Class declared in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L334">tp-components/src/components/table-editor/table-editor.ts:334</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="properties-1">Properties</h2></dt><dd><section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="componentstyle">  <span>component<wbr>Style</span><a href="#/classes/components_table-editor.TpTableEditor.html#componentstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">static</tp-badge><tp-badge outlined="" variant="brand">readonly</tp-badge></div>
 <div class="tsd-signature"><span class="tsd-kind-property">componentStyle</span><span class="tsd-signature-symbol">:</span> <a href="#/types/components_base.TpComponentStyle.html" class="tsd-signature-type tsd-kind-type-alias">TpComponentStyle</a><span class="tsd-signature-symbol"> = ...</span></div>
@@ -38,7 +38,7 @@
 </div><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#componentstyle">componentStyle</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L335">tp-components/src/components/table-editor/table-editor.ts:335</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L335">tp-components/src/components/table-editor/table-editor.ts:335</a></li></ul></aside></section></section></dd><dt><h2 class="tsd-anchor-link" id="accessors-1">Accessors</h2></dt><dd><section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="caption"><span>caption</span><a href="#/classes/components_table-editor.TpTableEditor.html#caption" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -47,13 +47,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Caption included in the table and exports.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd><dt class="tsd-anchor-link" id="attr">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>caption</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L416">tp-components/src/components/table-editor/table-editor.ts:416</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L416">tp-components/src/components/table-editor/table-editor.ts:416</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="captioncaption-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">caption</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L419">tp-components/src/components/table-editor/table-editor.ts:419</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L419">tp-components/src/components/table-editor/table-editor.ts:419</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="columns"><span>columns</span><a href="#/classes/components_table-editor.TpTableEditor.html#columns" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -62,13 +62,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Current number of columns.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">number</span></dd><dt class="tsd-anchor-link" id="attr-1">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>columns</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L394">tp-components/src/components/table-editor/table-editor.ts:394</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L394">tp-components/src/components/table-editor/table-editor.ts:394</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="columnscolumns-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">columns</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">number</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L399">tp-components/src/components/table-editor/table-editor.ts:399</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L399">tp-components/src/components/table-editor/table-editor.ts:399</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="format"><span>format</span><a href="#/classes/components_table-editor.TpTableEditor.html#format" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -77,13 +77,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Current export format.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">"html"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"markdown"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"restructuredtext"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"asciidoc"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"latex"</span></dd><dt class="tsd-anchor-link" id="attr-2">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>format</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L403">tp-components/src/components/table-editor/table-editor.ts:403</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L403">tp-components/src/components/table-editor/table-editor.ts:403</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="formatformat-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">format</span><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">"html"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"markdown"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"restructuredtext"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"asciidoc"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"latex"</span><span class="tsd-signature-symbol">,</span><br><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">"html"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"markdown"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"restructuredtext"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"asciidoc"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"latex"</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L412">tp-components/src/components/table-editor/table-editor.ts:412</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L412">tp-components/src/components/table-editor/table-editor.ts:412</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="heading"><span>heading</span><a href="#/classes/components_table-editor.TpTableEditor.html#heading" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -92,13 +92,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Whether the first row contains column headings.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd><dt class="tsd-anchor-link" id="attr-3">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>heading</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L423">tp-components/src/components/table-editor/table-editor.ts:423</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L423">tp-components/src/components/table-editor/table-editor.ts:423</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="headingheading-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">heading</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L426">tp-components/src/components/table-editor/table-editor.ts:426</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L426">tp-components/src/components/table-editor/table-editor.ts:426</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="noheader"><span>no<wbr>Header</span><a href="#/classes/components_table-editor.TpTableEditor.html#noheader" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -107,13 +107,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Whether the first row contains ordinary data.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd><dt class="tsd-anchor-link" id="attr-4">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>no-header</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L431">tp-components/src/components/table-editor/table-editor.ts:431</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L431">tp-components/src/components/table-editor/table-editor.ts:431</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="noheadernoheader-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">noHeader</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L434">tp-components/src/components/table-editor/table-editor.ts:434</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L434">tp-components/src/components/table-editor/table-editor.ts:434</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="readonly"><span>readonly</span><a href="#/classes/components_table-editor.TpTableEditor.html#readonly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -122,13 +122,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Prevents interactive changes.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd><dt class="tsd-anchor-link" id="attr-5">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>readonly</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L438">tp-components/src/components/table-editor/table-editor.ts:438</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L438">tp-components/src/components/table-editor/table-editor.ts:438</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="readonlyreadonly-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">readonly</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L441">tp-components/src/components/table-editor/table-editor.ts:441</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L441">tp-components/src/components/table-editor/table-editor.ts:441</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="rows"><span>rows</span><a href="#/classes/components_table-editor.TpTableEditor.html#rows" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -137,13 +137,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Current number of rows, including the header.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">number</span></dd><dt class="tsd-anchor-link" id="attr-6">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>rows</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L385">tp-components/src/components/table-editor/table-editor.ts:385</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L385">tp-components/src/components/table-editor/table-editor.ts:385</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="rowsrows-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">rows</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">number</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L390">tp-components/src/components/table-editor/table-editor.ts:390</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L390">tp-components/src/components/table-editor/table-editor.ts:390</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="src"><span>src</span><a href="#/classes/components_table-editor.TpTableEditor.html#src" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -152,13 +152,13 @@
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>URL of the table to import.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd><dt class="tsd-anchor-link" id="attr-7">Attr<a href="#/classes/components_table-editor.TpTableEditor.html#attr-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></dt><dd><p>src</p></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L445">tp-components/src/components/table-editor/table-editor.ts:445</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L445">tp-components/src/components/table-editor/table-editor.ts:445</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="srcsrc-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">src</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description"><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L448">tp-components/src/components/table-editor/table-editor.ts:448</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L448">tp-components/src/components/table-editor/table-editor.ts:448</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="observedattributes"><span>observed<wbr>Attributes</span><a href="#/classes/components_table-editor.TpTableEditor.html#observedattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">static</tp-badge></div>
 <ul class="tsd-signatures">
@@ -173,7 +173,7 @@ these via spread when they also want to react to <code>dir</code> and <code>lang
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></dd></dl><aside class="tsd-sources">
 <p>Overrides TpRenderable.observedAttributes</p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L371">tp-components/src/components/table-editor/table-editor.ts:371</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L371">tp-components/src/components/table-editor/table-editor.ts:371</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 class="tsd-anchor-link" id="methods-1">Methods</h2></dt><dd><section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addcolumn"><span>add<wbr>Column</span><a href="#/classes/components_table-editor.TpTableEditor.html#addcolumn" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -183,7 +183,7 @@ these via spread when they also want to react to <code>dir</code> and <code>lang
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">position</span>: <span class="tsd-signature-type">"before"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"after"</span><span class="tsd-signature-symbol"> = "after"</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1018">tp-components/src/components/table-editor/table-editor.ts:1018</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1018">tp-components/src/components/table-editor/table-editor.ts:1018</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="addrow"><span>add<wbr>Row</span><a href="#/classes/components_table-editor.TpTableEditor.html#addrow" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -193,7 +193,7 @@ these via spread when they also want to react to <code>dir</code> and <code>lang
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">position</span>: <span class="tsd-signature-type">"before"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"after"</span><span class="tsd-signature-symbol"> = "after"</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L977">tp-components/src/components/table-editor/table-editor.ts:977</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L977">tp-components/src/components/table-editor/table-editor.ts:977</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="attributechangedcallback"><span>attribute<wbr>Changed<wbr>Callback</span><a href="#/classes/components_table-editor.TpTableEditor.html#attributechangedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -209,7 +209,7 @@ attribute changes.</p>
 <li><span><span class="tsd-kind-parameter">newValue</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#attributechangedcallback">attributeChangedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L668">tp-components/src/components/table-editor/table-editor.ts:668</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L668">tp-components/src/components/table-editor/table-editor.ts:668</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="capturehelpsource"><span>capture<wbr>Help<wbr>Source</span><a href="#/classes/components_table-editor.TpTableEditor.html#capturehelpsource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -218,7 +218,7 @@ attribute changes.</p>
 <div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#capturehelpsource">captureHelpSource</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L1104">tp-components/src/components/base/base.ts:1104</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L1104">tp-components/src/components/base/base.ts:1104</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="connectedcallback"><span>connected<wbr>Callback</span><a href="#/classes/components_table-editor.TpTableEditor.html#connectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -234,7 +234,7 @@ attribute changes.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#connectedcallback">connectedCallback</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L519">tp-components/src/components/table-editor/table-editor.ts:519</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L519">tp-components/src/components/table-editor/table-editor.ts:519</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="copy"><span>copy</span><a href="#/classes/components_table-editor.TpTableEditor.html#copy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -243,7 +243,7 @@ attribute changes.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Copies the selected markup; returns false if clipboard access fails.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1290">tp-components/src/components/table-editor/table-editor.ts:1290</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1290">tp-components/src/components/table-editor/table-editor.ts:1290</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deletecolumn"><span>delete<wbr>Column</span><a href="#/classes/components_table-editor.TpTableEditor.html#deletecolumn" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -252,7 +252,7 @@ attribute changes.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Removes the selected column, preserving at least one column.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1054">tp-components/src/components/table-editor/table-editor.ts:1054</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1054">tp-components/src/components/table-editor/table-editor.ts:1054</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deleterow"><span>delete<wbr>Row</span><a href="#/classes/components_table-editor.TpTableEditor.html#deleterow" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -261,7 +261,7 @@ attribute changes.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Removes the selected row, preserving at least one row.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1041">tp-components/src/components/table-editor/table-editor.ts:1041</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1041">tp-components/src/components/table-editor/table-editor.ts:1041</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deletetable"><span>delete<wbr>Table</span><a href="#/classes/components_table-editor.TpTableEditor.html#deletetable" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -270,7 +270,7 @@ attribute changes.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Removes the complete table; Undo restores its cells and settings.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L817">tp-components/src/components/table-editor/table-editor.ts:817</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L817">tp-components/src/components/table-editor/table-editor.ts:817</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="disconnectedcallback"><span>disconnected<wbr>Callback</span><a href="#/classes/components_table-editor.TpTableEditor.html#disconnectedcallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -278,7 +278,7 @@ attribute changes.</p>
 <div class="tsd-signature tsd-anchor-link" id="disconnectedcallback-1"><span class="tsd-kind-call-signature">disconnectedCallback</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#/classes/components_table-editor.TpTableEditor.html#disconnectedcallback-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description"><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L508">tp-components/src/components/table-editor/table-editor.ts:508</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L508">tp-components/src/components/table-editor/table-editor.ts:508</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="download"><span>download</span><a href="#/classes/components_table-editor.TpTableEditor.html#download" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -287,7 +287,7 @@ attribute changes.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Saves the current markup after choosing a filename; cancellation leaves files unchanged.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1303">tp-components/src/components/table-editor/table-editor.ts:1303</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1303">tp-components/src/components/table-editor/table-editor.ts:1303</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="downloadspreadsheet"><span>download<wbr>Spreadsheet</span><a href="#/classes/components_table-editor.TpTableEditor.html#downloadspreadsheet" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -297,7 +297,7 @@ attribute changes.</p>
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">format</span>: <span class="tsd-signature-type">"json"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"csv"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"xlsx"</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1321">tp-components/src/components/table-editor/table-editor.ts:1321</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1321">tp-components/src/components/table-editor/table-editor.ts:1321</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensurebasestyles"><span>ensure<wbr>Base<wbr>Styles</span><a href="#/classes/components_table-editor.TpTableEditor.html#ensurebasestyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -308,7 +308,7 @@ attribute changes.</p>
 <li><span><span class="tsd-kind-parameter">targetDocument</span>: <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol"> = document</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurebasestyles">ensureBaseStyles</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L560">tp-components/src/components/base/base.ts:560</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L560">tp-components/src/components/base/base.ts:560</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensurecomponentstyles"><span>ensure<wbr>Component<wbr>Styles</span><a href="#/classes/components_table-editor.TpTableEditor.html#ensurecomponentstyles" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -318,7 +318,7 @@ attribute changes.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensurecomponentstyles">ensureComponentStyles</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L99">tp-components/src/components/base/base.ts:99</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L99">tp-components/src/components/base/base.ts:99</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="ensureglobalstyle"><span>ensure<wbr>Global<wbr>Style</span><a href="#/classes/components_table-editor.TpTableEditor.html#ensureglobalstyle" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -337,7 +337,7 @@ if it does not already exist.</p>
 <li><span><span class="tsd-kind-parameter">refresh</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#ensureglobalstyle">ensureGlobalStyle</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L579">tp-components/src/components/base/base.ts:579</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L579">tp-components/src/components/base/base.ts:579</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="exportsvg"><span>export<wbr>Svg</span><a href="#/classes/components_table-editor.TpTableEditor.html#exportsvg" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -346,7 +346,7 @@ if it does not already exist.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns the rendered HTML table as a standalone SVG, including formulas and computed theme styles.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1364">tp-components/src/components/table-editor/table-editor.ts:1364</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1364">tp-components/src/components/table-editor/table-editor.ts:1364</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="extendselection"><span>extend<wbr>Selection</span><a href="#/classes/components_table-editor.TpTableEditor.html#extendselection" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -359,7 +359,7 @@ if it does not already exist.</p>
 <li><span><span class="tsd-kind-parameter">row</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span></li>
 <li><span><span class="tsd-kind-parameter">column</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L2003">tp-components/src/components/table-editor/table-editor.ts:2003</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L2003">tp-components/src/components/table-editor/table-editor.ts:2003</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getbooleanattribute"><span>get<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_table-editor.TpTableEditor.html#getbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -377,7 +377,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span><p>Boolean value of the attribute.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getbooleanattribute">getBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L615">tp-components/src/components/base/base.ts:615</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L615">tp-components/src/components/base/base.ts:615</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getcelltype"><span>get<wbr>Cell<wbr>Type</span><a href="#/classes/components_table-editor.TpTableEditor.html#getcelltype" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -388,7 +388,7 @@ if it does not already exist.</p>
 <li><span><span class="tsd-kind-parameter">row</span>: <span class="tsd-signature-type">number</span></span></li>
 <li><span><span class="tsd-kind-parameter">column</span>: <span class="tsd-signature-type">number</span></span></li></ul></dd><dt>Returns</dt><dd><a href="#/types/components_table-editor_table-markup.TableCellType.html" class="tsd-signature-type tsd-kind-type-alias">TableCellType</a></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1072">tp-components/src/components/table-editor/table-editor.ts:1072</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1072">tp-components/src/components/table-editor/table-editor.ts:1072</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getclosestskippingcontainers"><span>get<wbr>Closest<wbr>Skipping<wbr>Containers</span><a href="#/classes/components_table-editor.TpTableEditor.html#getclosestskippingcontainers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -403,7 +403,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Matching ancestor, or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getclosestskippingcontainers">getClosestSkippingContainers</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L713">tp-components/src/components/base/base.ts:713</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L713">tp-components/src/components/base/base.ts:713</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getdata"><span>get<wbr>Data</span><a href="#/classes/components_table-editor.TpTableEditor.html#getdata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -412,7 +412,7 @@ if it does not already exist.</p>
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Returns an independent snapshot of the table.</p>
 </div><dl><dt>Returns</dt><dd><a href="#/interfaces/components_table-editor_table-markup.TableData.html" class="tsd-signature-type tsd-kind-interface">TableData</a></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L763">tp-components/src/components/table-editor/table-editor.ts:763</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L763">tp-components/src/components/table-editor/table-editor.ts:763</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getmarkup"><span>get<wbr>Markup</span><a href="#/classes/components_table-editor.TpTableEditor.html#getmarkup" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -422,7 +422,7 @@ if it does not already exist.</p>
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">format</span>: <span class="tsd-signature-type">"html"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"markdown"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"restructuredtext"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"asciidoc"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"latex"</span><span class="tsd-signature-symbol"> = ...</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L775">tp-components/src/components/table-editor/table-editor.ts:775</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L775">tp-components/src/components/table-editor/table-editor.ts:775</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getmarkupasync"><span>get<wbr>Markup<wbr>Async</span><a href="#/classes/components_table-editor.TpTableEditor.html#getmarkupasync" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -432,7 +432,7 @@ if it does not already exist.</p>
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">format</span>: <span class="tsd-signature-type">"html"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"markdown"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"restructuredtext"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"asciidoc"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"latex"</span><span class="tsd-signature-symbol"> = ...</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L788">tp-components/src/components/table-editor/table-editor.ts:788</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L788">tp-components/src/components/table-editor/table-editor.ts:788</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getstringattribute"><span>get<wbr>String<wbr>Attribute</span><a href="#/classes/components_table-editor.TpTableEditor.html#getstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -448,7 +448,7 @@ if it does not already exist.</p>
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">string</span><p>Attribute value or fallback value.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#getstringattribute">getStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L649">tp-components/src/components/base/base.ts:649</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L649">tp-components/src/components/base/base.ts:649</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="help"><span>help</span><a href="#/classes/components_table-editor.TpTableEditor.html#help" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -461,7 +461,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#help">help</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L300">tp-components/src/components/base/base.ts:300</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L300">tp-components/src/components/base/base.ts:300</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="importfile"><span>import<wbr>File</span><a href="#/classes/components_table-editor.TpTableEditor.html#importfile" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -471,7 +471,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">file</span>: <span class="tsd-signature-type">File</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L2512">tp-components/src/components/table-editor/table-editor.ts:2512</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L2512">tp-components/src/components/table-editor/table-editor.ts:2512</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="inserttable"><span>insert<wbr>Table</span><a href="#/classes/components_table-editor.TpTableEditor.html#inserttable" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -482,7 +482,7 @@ the Vite component API plugin. A custom URL can be provided with
 <li><span><span class="tsd-kind-parameter">rows</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 3</span></span></li>
 <li><span><span class="tsd-kind-parameter">columns</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 3</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L800">tp-components/src/components/table-editor/table-editor.ts:800</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L800">tp-components/src/components/table-editor/table-editor.ts:800</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="mergecells"><span>merge<wbr>Cells</span><a href="#/classes/components_table-editor.TpTableEditor.html#mergecells" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -495,7 +495,7 @@ the Vite component API plugin. A custom URL can be provided with
 <li><span><span class="tsd-kind-parameter">endRow</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span></li>
 <li><span><span class="tsd-kind-parameter">endColumn</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L824">tp-components/src/components/table-editor/table-editor.ts:824</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L824">tp-components/src/components/table-editor/table-editor.ts:824</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="opencellmenu"><span>open<wbr>Cell<wbr>Menu</span><a href="#/classes/components_table-editor.TpTableEditor.html#opencellmenu" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -508,7 +508,7 @@ the Vite component API plugin. A custom URL can be provided with
 <li><span><span class="tsd-kind-parameter">x</span>: <span class="tsd-signature-type">number</span></span></li>
 <li><span><span class="tsd-kind-parameter">y</span>: <span class="tsd-signature-type">number</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1215">tp-components/src/components/table-editor/table-editor.ts:1215</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1215">tp-components/src/components/table-editor/table-editor.ts:1215</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="openhelphierarchy"><span>open<wbr>Help<wbr>Hierarchy</span><a href="#/classes/components_table-editor.TpTableEditor.html#openhelphierarchy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -518,7 +518,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#openhelphierarchy">openHelpHierarchy</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L319">tp-components/src/components/base/base.ts:319</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L319">tp-components/src/components/base/base.ts:319</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="queryelement"><span>query<wbr>Element</span><a href="#/classes/components_table-editor.TpTableEditor.html#queryelement" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -535,7 +535,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><a class="tsd-signature-type tsd-kind-type-parameter" href="#/classes/components_abc-music.TpAbcMusic.html#queryelementt">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><p>Found element or <code>null</code>.</p></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#queryelement">queryElement</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L694">tp-components/src/components/base/base.ts:694</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L694">tp-components/src/components/base/base.ts:694</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="redo"><span>redo</span><a href="#/classes/components_table-editor.TpTableEditor.html#redo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -544,7 +544,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Reapplies the last undone table edit.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1275">tp-components/src/components/table-editor/table-editor.ts:1275</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1275">tp-components/src/components/table-editor/table-editor.ts:1275</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="removeattributes"><span>remove<wbr>Attributes</span><a href="#/classes/components_table-editor.TpTableEditor.html#removeattributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -557,7 +557,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#removeattributes">removeAttributes</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L679">tp-components/src/components/base/base.ts:679</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L679">tp-components/src/components/base/base.ts:679</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="render"><span>render</span><a href="#/classes/components_table-editor.TpTableEditor.html#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected">
@@ -567,7 +567,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Overrides <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#render">render</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1463">tp-components/src/components/table-editor/table-editor.ts:1463</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1463">tp-components/src/components/table-editor/table-editor.ts:1463</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reset"><span>reset</span><a href="#/classes/components_table-editor.TpTableEditor.html#reset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -576,7 +576,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Restores the initial table; the reset can be undone.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1283">tp-components/src/components/table-editor/table-editor.ts:1283</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1283">tp-components/src/components/table-editor/table-editor.ts:1283</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resizecolumn"><span>resize<wbr>Column</span><a href="#/classes/components_table-editor.TpTableEditor.html#resizecolumn" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -587,7 +587,7 @@ the Vite component API plugin. A custom URL can be provided with
 <li><span><span class="tsd-kind-parameter">column</span>: <span class="tsd-signature-type">number</span></span></li>
 <li><span><span class="tsd-kind-parameter">width</span>: <span class="tsd-signature-type">number</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L2042">tp-components/src/components/table-editor/table-editor.ts:2042</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L2042">tp-components/src/components/table-editor/table-editor.ts:2042</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="setbooleanattribute"><span>set<wbr>Boolean<wbr>Attribute</span><a href="#/classes/components_table-editor.TpTableEditor.html#setbooleanattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -608,7 +608,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setbooleanattribute">setBooleanAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L631">tp-components/src/components/base/base.ts:631</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L631">tp-components/src/components/base/base.ts:631</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setcelltype"><span>set<wbr>Cell<wbr>Type</span><a href="#/classes/components_table-editor.TpTableEditor.html#setcelltype" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -620,7 +620,7 @@ the Vite component API plugin. A custom URL can be provided with
 <li><span><span class="tsd-kind-parameter">column</span>: <span class="tsd-signature-type">number</span></span></li>
 <li><span><span class="tsd-kind-parameter">type</span>: <a href="#/types/components_table-editor_table-markup.TableCellType.html" class="tsd-signature-type tsd-kind-type-alias">TableCellType</a></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1085">tp-components/src/components/table-editor/table-editor.ts:1085</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1085">tp-components/src/components/table-editor/table-editor.ts:1085</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setcolumnalignment"><span>set<wbr>Column<wbr>Alignment</span><a href="#/classes/components_table-editor.TpTableEditor.html#setcolumnalignment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -630,7 +630,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">alignment</span>: <a href="#/types/components_table-editor_table-markup.TableAlignment.html" class="tsd-signature-type tsd-kind-type-alias">TableAlignment</a></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1138">tp-components/src/components/table-editor/table-editor.ts:1138</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1138">tp-components/src/components/table-editor/table-editor.ts:1138</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setdata"><span>set<wbr>Data</span><a href="#/classes/components_table-editor.TpTableEditor.html#setdata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -640,7 +640,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">cells</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">[]</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L767">tp-components/src/components/table-editor/table-editor.ts:767</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L767">tp-components/src/components/table-editor/table-editor.ts:767</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="setstringattribute"><span>set<wbr>String<wbr>Attribute</span><a href="#/classes/components_table-editor.TpTableEditor.html#setstringattribute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3><div class="tp-api-member-badges"><tp-badge outlined="" variant="brand">protected</tp-badge><tp-badge outlined="" variant="brand">internal</tp-badge><tp-badge outlined="" variant="brand">inherited</tp-badge></div>
 <ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
@@ -657,7 +657,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <p>Inherited from <a href="#/classes/components_base.TpRenderable.html">TpRenderable</a>.<a href="#/classes/components_base.TpRenderable.html#setstringattribute">setStringAttribute</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/base/base.ts#L663">tp-components/src/components/base/base.ts:663</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/base/base.ts#L663">tp-components/src/components/base/base.ts:663</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setverticalalignment"><span>set<wbr>Vertical<wbr>Alignment</span><a href="#/classes/components_table-editor.TpTableEditor.html#setverticalalignment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -667,7 +667,7 @@ the Vite component API plugin. A custom URL can be provided with
 </div><dl><dt class="tsd-parameters-title">Parameters</dt><dd><ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">alignment</span>: <a href="#/types/components_table-editor_table-markup.TableVerticalAlignment.html" class="tsd-signature-type tsd-kind-type-alias">TableVerticalAlignment</a></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1158">tp-components/src/components/table-editor/table-editor.ts:1158</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1158">tp-components/src/components/table-editor/table-editor.ts:1158</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="splitcell"><span>split<wbr>Cell</span><a href="#/classes/components_table-editor.TpTableEditor.html#splitcell" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -678,7 +678,7 @@ the Vite component API plugin. A custom URL can be provided with
 <li><span><span class="tsd-kind-parameter">row</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span></li>
 <li><span><span class="tsd-kind-parameter">column</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span></li></ul></dd><dt>Returns</dt><dd><span class="tsd-signature-type">boolean</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L843">tp-components/src/components/table-editor/table-editor.ts:843</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L843">tp-components/src/components/table-editor/table-editor.ts:843</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="undo"><span>undo</span><a href="#/classes/components_table-editor.TpTableEditor.html#undo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -687,7 +687,7 @@ the Vite component API plugin. A custom URL can be provided with
 <div class="tsd-description"><div class="tsd-comment tsd-typography"><p>Undoes the last table edit.</p>
 </div><dl><dt>Returns</dt><dd><span class="tsd-signature-type">void</span></dd></dl><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2a5d221d269d3ecb4cbdce122d2bfaf3bcfb54ce/src/components/table-editor/table-editor.ts#L1267">tp-components/src/components/table-editor/table-editor.ts:1267</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
+<li>Defined in <a href="https://github.com/tp-web-lab/tp-components/blob/2684740028744246e50ed1d2df1df6b49f256d70/src/components/table-editor/table-editor.ts#L1267">tp-components/src/components/table-editor/table-editor.ts:1267</a></li></ul></aside></div></li></ul></section></section></dd><dt><h2 id="index">Index</h2></dt><dd><section class="tsd-index-panel"><div class="tsd-accordion-details">
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#/classes/components_table-editor.TpTableEditor.html#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-index-list"><a href="#/classes/components_table-editor.TpTableEditor.html#constructor" class="tsd-index-link tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>

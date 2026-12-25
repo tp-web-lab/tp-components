@@ -57,6 +57,8 @@ export declare abstract class TpMarkupViewer<TMode extends string, TContext = un
     private updateResponse;
     /** Replaces the editable source and refreshes the preview without replacing the editor. */
     setValue(source: string): Promise<void>;
+    /** Reflect a live preview edit without recreating the running component. */
+    protected syncPreviewSource(source: string): void;
     /** Returns the current editable source, including unsaved preview changes. */
     getValue(): string;
     /** Restores the selected example and refreshes its preview. */

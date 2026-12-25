@@ -1,0 +1,2 @@
+function e(e){let t=e.getAttribute(`for`)?.trim();if(t)try{let n=e.ownerDocument.querySelector(t);if(n)return n}catch{return e.ownerDocument.body}for(let t=e.parentElement;t;t=t.parentElement)if(t.localName.endsWith(`-multi-pages`)||t.localName.endsWith(`-multi-slides`)||t.localName.endsWith(`-single-page`))return t;return e.ownerDocument.body}export{e as documentTarget};
+//# sourceMappingURL=document-target.js.map

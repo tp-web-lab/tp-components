@@ -115,7 +115,7 @@ Each queue groups components where the static review still detects a specific ri
 - Reduced-motion review: None identified.
 - Focus-indicator review: None identified.
 - Small-text review: [`tp-avatar`](../../components/avatar/index.md)
-- Missing detected component test coverage: [`tp-asciidoc-blog`](../../components/asciidoc-blog/index.md), [`tp-component-api`](../../components/component-api/index.md), [`tp-javascript-interpreter-question`](../../components/javascript-interpreter-question/index.md), [`tp-markdown-blog`](../../components/markdown-blog/index.md), [`tp-ocaml-interpreter-question`](../../components/ocaml-interpreter-question/index.md), [`tp-ocaml-notebook`](../../components/ocaml-notebook/index.md), [`tp-ocaml-playground-question`](../../components/ocaml-playground-question/index.md), [`tp-ocaml-viewer`](../../components/ocaml-viewer/index.md), [`tp-ocaml-viewer-question`](../../components/ocaml-viewer-question/index.md), [`tp-prolog-interpreter-question`](../../components/prolog-interpreter-question/index.md), [`tp-python-interpreter-question`](../../components/python-interpreter-question/index.md), [`tp-restructuredtext-blog`](../../components/restructuredtext-blog/index.md), [`tp-scheme-notebook`](../../components/scheme-notebook/index.md), [`tp-scheme-playground-question`](../../components/scheme-playground-question/index.md), [`tp-scheme-viewer`](../../components/scheme-viewer/index.md), [`tp-scheme-viewer-question`](../../components/scheme-viewer-question/index.md)
+- Missing detected component test coverage: [`tp-component-api`](../../components/component-api/index.md), [`tp-javascript-interpreter-question`](../../components/javascript-interpreter-question/index.md), [`tp-ocaml-interpreter-question`](../../components/ocaml-interpreter-question/index.md), [`tp-ocaml-notebook`](../../components/ocaml-notebook/index.md), [`tp-ocaml-playground-question`](../../components/ocaml-playground-question/index.md), [`tp-ocaml-viewer`](../../components/ocaml-viewer/index.md), [`tp-ocaml-viewer-question`](../../components/ocaml-viewer-question/index.md), [`tp-prolog-interpreter-question`](../../components/prolog-interpreter-question/index.md), [`tp-python-interpreter-question`](../../components/python-interpreter-question/index.md), [`tp-scheme-notebook`](../../components/scheme-notebook/index.md), [`tp-scheme-playground-question`](../../components/scheme-playground-question/index.md), [`tp-scheme-viewer`](../../components/scheme-viewer/index.md), [`tp-scheme-viewer-question`](../../components/scheme-viewer-question/index.md)
 
 ## Future components
 
@@ -135,7 +135,6 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-alarm`](../../components/alarm/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-animation`](../../components/animation/index.md) | Detailed | Yes | ARIA, keyboard handling, pointer handling | browser and human validation |
 | [`tp-asciidoc`](../../components/asciidoc/index.md) | Static | Yes | ARIA | browser and human validation |
-| [`tp-asciidoc-blog`](../../components/asciidoc-blog/index.md) | Detailed | No | no component-owned interaction detected | no detected test coverage |
 | [`tp-asciidoc-multi-pages`](../../components/asciidoc-multi-pages/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-asciidoc-multi-slides`](../../components/asciidoc-multi-slides/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-asciidoc-playground`](../../components/asciidoc-playground/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
@@ -220,7 +219,6 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-graph-query-tree`](../../components/graph-query-tree/index.md) | Static | Yes | native or library controls | browser and human validation |
 | [`tp-graph-sequential-circuit`](../../components/graph-sequential-circuit/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-grid`](../../components/grid/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
-| [`tp-html-blog`](../../components/html-blog/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-html-multi-pages`](../../components/html-multi-pages/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-html-multi-slides`](../../components/html-multi-slides/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-html-playground`](../../components/html-playground/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
@@ -259,14 +257,12 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-lsystem`](../../components/lsystem/index.md) | Detailed | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-map`](../../components/map/index.md) | Detailed | Yes | ARIA, keyboard handling, pointer handling | browser and human validation |
 | [`tp-markdown`](../../components/markdown/index.md) | Static | Yes | ARIA | browser and human validation |
-| [`tp-markdown-blog`](../../components/markdown-blog/index.md) | Detailed | No | no component-owned interaction detected | no detected test coverage |
 | [`tp-markdown-multi-pages`](../../components/markdown-multi-pages/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-markdown-multi-slides`](../../components/markdown-multi-slides/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-markdown-playground`](../../components/markdown-playground/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-markdown-single-page`](../../components/markdown-single-page/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-markdown-viewer`](../../components/markdown-viewer/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-markdown-viewer-question`](../../components/markdown-viewer-question/index.md) | Detailed | Yes | no component-owned interaction detected | browser and human validation |
-| [`tp-markup-blog`](../../components/markup-blog/index.md) | Detailed | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-markup-converter`](../../components/markup-converter/index.md) | Detailed | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-markup-multi-pages`](../../components/markup-multi-pages/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-markup-multi-slides`](../../components/markup-multi-slides/index.md) | Static | Yes | native or library controls, ARIA, keyboard handling, pointer handling | browser and human validation |
@@ -323,7 +319,6 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-radio-list`](../../components/radio-list/index.md) | Static | Yes | native or library controls, ARIA | browser and human validation |
 | [`tp-ref`](../../components/ref/index.md) | Detailed | Yes | native or library controls, pointer handling | browser and human validation |
 | [`tp-restructuredtext`](../../components/restructuredtext/index.md) | Static | Yes | native or library controls, ARIA | browser and human validation |
-| [`tp-restructuredtext-blog`](../../components/restructuredtext-blog/index.md) | Detailed | No | no component-owned interaction detected | no detected test coverage |
 | [`tp-restructuredtext-multi-pages`](../../components/restructuredtext-multi-pages/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-restructuredtext-multi-slides`](../../components/restructuredtext-multi-slides/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
 | [`tp-restructuredtext-playground`](../../components/restructuredtext-playground/index.md) | Static | Yes | no component-owned interaction detected | browser and human validation |
@@ -348,7 +343,7 @@ A new interactive component is not considered accessibility-reviewed until its d
 | [`tp-slider`](../../components/slider/index.md) | Static | Yes | keyboard handling | browser and human validation |
 | [`tp-slope-simulator`](../../components/slope-simulator/index.md) | Detailed | Yes | native or library controls, ARIA, keyboard handling, pointer handling | browser and human validation |
 | [`tp-solitaire`](../../components/solitaire/index.md) | Static | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
-| [`tp-source`](../../components/source/index.md) | Static | Yes | native or library controls, pointer handling | browser and human validation |
+| [`tp-sources`](../../components/sources/index.md) | Static | Yes | native or library controls, pointer handling | browser and human validation |
 | [`tp-speech-to-text`](../../components/speech-to-text/index.md) | Detailed | Yes | native or library controls, ARIA, pointer handling | browser and human validation |
 | [`tp-splitter`](../../components/splitter/index.md) | Detailed | Yes | ARIA, keyboard handling, pointer handling | browser and human validation |
 | [`tp-spreadsheet-editor`](../../components/spreadsheet-editor/index.md) | Static | Yes | native or library controls, ARIA, keyboard handling, pointer handling | browser and human validation |

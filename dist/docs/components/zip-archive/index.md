@@ -1,0 +1,130 @@
+<!-- tp-docgen:page-layout:v2 -->
+<!-- -->
+# <tp-icon name="zip-archive" library="components" size="1.25em"></tp-icon> ZIP archive
+
+<tp-toc position="end" expand-all></tp-toc>
+
+The custom `<tp-zip-archive>` element saves a document and its local resources as a ZIP archive.
+
+<!-- tp-docgen:introduction:start -->
+<tp-zip-archive></tp-zip-archive>
+<!-- tp-docgen:introduction:end -->
+
+<!-- -->
+## Component viewer
+
+<tp-component-viewer tag="tp-zip-archive" src="/docs/components/zip-archive/examples/introduction.html"></tp-component-viewer>
+
+<!-- -->
+## Usage
+
+### Initial content
+
+::::: tp-tabs
+no content
+: ```html
+  <tp-zip-archive></tp-zip-archive>
+  ```
+
+value attribute
+: This button does not read a value.
+
+internal script
+: This component does not read its initial content from an internal script.
+
+external file
+: This component does not load its initial content from an external file.
+
+Javascript API
+: ```js
+  import "/components/zip-archive/zip-archive.js";
+
+  const component = document.createElement("tp-zip-archive");
+  document.body.append(component);
+  ```
+:::::
+
+### Initial configuration
+
+- To choose a document, set `for` to its CSS selector. By default the nearest page component or the current page is used.
+- To use a specific API manifest for component help, set `data-tp-help-src` to the manifest URL.
+- To resolve relative help links against a source document, set `data-tp-markdown-source` to the document URL.
+- To control the text direction, set `dir` to `ltr`, `rtl` or `auto`.
+- To identify the language of the component content, set `lang` to a language tag such as `fr`.
+
+### Keyboard shortcuts
+
+<kbd>Mod</kbd> means <kbd>Ctrl</kbd> on Windows and Linux, or <kbd>Cmd</kbd> on macOS.
+
+- To activate the button, press <kbd>Enter</kbd>/<kbd>Space</kbd>.
+
+### Authoring
+
+Add the following markup to your document.
+
+```html
+<tp-zip-archive></tp-zip-archive>
+```
+
+### Programming
+
+#### Importing
+
+::: tp-tabs
+script
+: Autoloading:
+
+  ```html
+  <script type="module" src="tp-loader.js"></script>
+  ```
+
+  Cherry picking:
+
+  ```html
+  <script type="module" src="/path/to/components/zip-archive/zip-archive.js"></script>
+  ```
+
+import
+: ```js
+  import "/path/to/components/zip-archive/zip-archive.js";
+  ```
+
+bundle
+: ```js
+  import "@tp/tp-components/components/zip-archive/zip-archive.js";
+  ```
+:::
+
+<!-- -->
+## Examples
+
+::: tp-markup-converter { lite src="/docs/components/zip-archive/examples/examples.html" }
+:::
+
+<!-- -->
+<!-- tp-docgen:dependencies:start -->
+## Dependencies
+
+All tp-components and external tools used by this component are loaded automatically by this component if they have not already been loaded by another component.
+
+### Internal
+
+<!--
+@tp-dependency tp-base
+@summary Shared base class for tp-* components.
+-->
+<!--
+@tp-dependency tp-icon-button
+@summary Accessible icon button component.
+-->
+
+- [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
+- [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
+
+### External
+
+<!--
+@summary No external dependency.
+-->
+No external dependency
+<!-- tp-docgen:dependencies:end -->

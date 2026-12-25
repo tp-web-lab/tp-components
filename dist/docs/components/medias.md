@@ -37,6 +37,24 @@ Media components play, record and save audio or video, browse and compare images
 :::
 
 ::: tp-center { intrinsic }
+:tp-icon:{name="metronome" library="components" size="4em" aria-hidden="true"}
+
+[tp-metronome](metronome/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="metronome-player" library="components" size="4em" aria-hidden="true"}
+
+[tp-metronome-player](metronome-player/index.md)
+:::
+
+::: tp-center { intrinsic }
+:tp-icon:{name="metronome-playlist" library="components" size="4em" aria-hidden="true"}
+
+[tp-metronome-playlist](metronome-playlist/index.md)
+:::
+
+::: tp-center { intrinsic }
 :tp-icon:{name="midi-player" library="components" size="4em" aria-hidden="true"}
 
 [tp-midi-player](midi-player/index.md)

@@ -18,7 +18,7 @@
 
                | Formula | Image |
                | :--- | :--- |
-               | :tp-math:`E = mc^2`{mode="latexmath"} | ![Canoe](/medias/image/canoe.svg){width=160} |
+               | :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |
                [Science and illustration]
 
       .. example:: Javascript API
@@ -34,7 +34,7 @@
 
             const element2 = document.createElement("script");
             element2.setAttribute("type", "tp/markdown");
-            element2.textContent = "\n# Workshop\n\nA **practical** introduction to markup.\n\n| Formula | Image |\n| :--- | :--- |\n| :tp-math:`E = mc^2`{mode=\"latexmath\"} | ![Canoe](/medias/image/canoe.svg){width=160} |\n[Science and illustration]\n";
+            element2.textContent = "\n# Workshop\n\nA **practical** introduction to markup.\n\n| Formula | Image |\n| :--- | :--- |\n| :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |\n[Science and illustration]\n";
             element1.append(element2);
             example.append(element1);
 
@@ -53,7 +53,7 @@
 
                | Formula | Image |
                | :--- | :--- |
-               | :tp-math:`E = mc^2`{mode="latexmath"} | ![Canoe](/medias/image/canoe.svg){width=160} |
+               | :latexmath:`E = mc^2` | ![Canoe](/medias/image/canoe.svg){width=160} |
                [Science and illustration]
 
       .. example:: HTML source

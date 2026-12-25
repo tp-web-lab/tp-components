@@ -45,7 +45,7 @@ export declare class TpSplitter extends TpRenderable {
      * @summary API documentation summary.
      * @internal
      */
-    private dlEl;
+    private panelsEl;
     /**
      * @summary API documentation summary.
      * @internal
@@ -139,6 +139,7 @@ export declare class TpSplitter extends TpRenderable {
      * @internal
      */
     private ensureStructure;
+    private ensureDivider;
     /**
      * @summary API documentation summary.
      * @internal

@@ -6,13 +6,15 @@ The toolbar is optional. The interactions below are available only when the corr
 
 | Control or gesture | Result |
 | --- | --- |
+| :tp-icon:{name="tools" library="components" size="2em"} Tools | Show or hide document tools. Disabled choices stay unavailable when selecting All tools. |
+| :tp-icon:{name="cog-transfert" size="2em"} Controllers | Choose which interface controls to show on the right. |
 | Local navigation link (right of the toolbar) | Open the linked document or website. The local navigation stays available when changing pages in a multipage document. |
-| :tp-icon:{name="source" library="components" size="2em"} Source repository | Open the linked Git repository in a new tab. |
+| :tp-icon:{name="github" size="2em"} :tp-icon:{name="gitlab" size="2em"} :tp-icon:{name="bitbucket" size="2em"} :tp-icon:{name="git" size="2em"} Source repository | Open the linked Git repository in a new tab. |
 | :tp-icon:{name="folder-zip" size="2em"} Save as ZIP | Choose a filename and save the document sources and local resources in one archive. |
-| :tp-icon:{name="code" size="2em"} Code | Open or close the source editor without losing the draft. |
+| :tp-icon:{name="code-viewer" library="components" size="2em"} Code | Open the markup converter on the original language tab. Closing the drawer keeps the draft. |
 | <!-- button --> Play (source drawer) | Render the draft in the current page. |
 | <!-- button --> Reset (source drawer) | Restore the original code and page. |
-| <!-- button --> Save as (source editor) | Save the current draft to a local file. |
+| <!-- button --> Files → Export as (markup converter) | Save a local copy in the chosen format. |
 | :tp-icon:{name="calculator" library="components" size="2em"} Calculator | Open or close the scientific calculator. |
 | Clock | Read the time; hover to display the date. |
 | :tp-icon:{name="lang" library="components" size="2em"} Language | Select an available translation of this document. |

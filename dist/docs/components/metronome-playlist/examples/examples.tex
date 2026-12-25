@@ -1,0 +1,22 @@
+% !tp-example Basic usage
+\documentclass{article}
+\begin{document}
+\wcTpMetronomePlaylist[dir-songs=/docs/components/metronome-player/examples/songs]{}
+\end{document}
+
+% !tp-example Javascript API
+\documentclass{article}
+\begin{document}
+\wcScript[type=module]|
+import "/components/metronome/metronome.js";
+import "/components/metronome-playlist/metronome-playlist.js";
+
+const example = document.createDocumentFragment();
+
+const element1 = document.createElement("tp-metronome-playlist");
+element1.setAttribute("dir-songs", "/docs/components/metronome-player/examples/songs");
+example.append(element1);
+
+document.body.append(example);
+|
+\end{document}

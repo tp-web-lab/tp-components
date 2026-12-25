@@ -11,13 +11,13 @@ Welcome to the `tp-components` documentation
 :::
 ::::: center
 :::: tp-badge {variant=brand outlined}
-Components <tp-divider orientation="vertical"></tp-divider> 266
+Components <tp-divider orientation="vertical"></tp-divider> 269
 ::::
 :::: tp-badge {variant=brand outlined}
-Examples <tp-divider orientation="vertical"></tp-divider> 1103
+Examples <tp-divider orientation="vertical"></tp-divider> 1108
 ::::
 :::: tp-badge {variant=brand outlined}
-Tests <tp-divider orientation="vertical"></tp-divider> 5489
+Tests <tp-divider orientation="vertical"></tp-divider> 5894
 ::::
 :::::
 
@@ -95,7 +95,7 @@ footer
 ::::: center { intrinsic }
 Jacques Tisseau with Github Copilot and openAI GPT-6.3
 
-Update 2026/12/23
+Update 2026/12/25
 
 [European Union Public Licence v. 1.2](https://eupl.eu/1.2/en/)
 :::::
