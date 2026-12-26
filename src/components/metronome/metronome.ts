@@ -8,16 +8,8 @@
  * @summary Shared base class for tp-* components.
  */
 /**
- * @tp-dependency tp-checkbox-list
- * @summary Transforms a list into a group of checkboxes.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
+ * @tp-dependency tp-drawer
+ * @summary Drawer overlay component.
  */
 /**
  * @tp-dependency tp-fullscreen
@@ -40,19 +32,23 @@
  * @summary Transforms a list into a group of radio buttons.
  */
 /**
+ * @tp-dependency tp-textfield
+ * @summary Single-line and automatically growing multiline text field.
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
 // tp-docgen:dependencies:end
 
 import { TpDeclarativeTextSource } from "../../utilities/declarative-text-source.js";
-import { SelectionMenu } from "../../utilities/selection-toolbar.js";
+import { TpDrawer } from "../drawer/drawer.js";
 import style from "./metronome.css?inline";
 import {
 	fadeMilliseconds,
-	gapBeats,
 	isTempoUnit,
 	type Meter,
+	nonnegativeInteger,
 	type PromptSheet,
 	parseAccentuation,
 	parsePrompts,
@@ -66,24 +62,58 @@ import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 import "../numberfield/numberfield.js";
 import "../radio-list/radio-list.js";
+import "../textfield/textfield.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
 
-const settingsChoices = [
-	{ name: "timer", label: "Tempo" },
-	{ name: "music-note-quarter", label: "Unit" },
-	{ name: "format-list-numbered", label: "Signature" },
-	{ name: "volume-high", label: "Accentuation" },
-	{ name: "numeric-1", label: "Tick" },
-	{ name: "loop", label: "Loop" },
-	{ name: "fullscreen", label: "Fullscreen" },
+const timingSettings = [
+	{
+		key: "start",
+		label: "Start",
+		title: "Count-in in ticks",
+		parse: nonnegativeInteger,
+	},
+	{
+		key: "increment",
+		label: "Increment",
+		title: "Default ticks between phrases",
+		parse: positiveInteger,
+	},
+	{
+		key: "fade",
+		label: "Fade",
+		title: "Fade-out duration in milliseconds",
+		parse: fadeMilliseconds,
+	},
+	{
+		key: "gap",
+		label: "Gap",
+		title: "Blank ticks before the next preview",
+		parse: nonnegativeInteger,
+	},
+] as const;
+type TimingSetting = (typeof timingSettings)[number]["key"];
+
+let nextSettingsId = 0;
+const settingNames = [
+	"tempo",
+	"unit",
+	"signature",
+	"groups",
+	"accentuation",
+	"anticipation",
+	...timingSettings.map(({ key }) => key),
+	"tick",
+	"loop",
+	"fullscreen",
 ];
-const settingNames = settingsChoices.map(({ label }) => label.toLowerCase());
 
 export type MetronomeSetting =
+	| TimingSetting
 	| "tempo"
 	| "tempo-unit"
 	| "signature"
 	| "accentuation"
+	| "anticipation"
 	| "loop";
 
 const unitNames = Object.keys(tempoUnits) as TempoUnit[];
@@ -110,15 +140,16 @@ const clicks = {
  * @attr {string} signature = "4/4" - Time signature, with one click per denominator unit.
  * @attr {string} value = "" - Plain text prompt sheet with optional settings.
  * @attr {string} src = "" - URL of an external plain text prompt sheet.
- * @attr {number} start = 8 - First prompt beat, counting from one. Defaults to the last beat of the second measure.
+ * @attr {number} anticipation = 2 - Show the next phrase in gray one or two ticks before singing.
+ * @attr {number} start = 8 - Count-in length in ticks. Defaults to two complete measures. Use 0 to start on the first click.
  * @attr {boolean} loop = false - Repeat the prompt sheet including its count-in after the final measure.
  * @attr {number} gap = 1 - Number of blank beats between prompts. Use 0 for no gap.
- * @attr {number} fade = 500 - Duration of each prompt fade in milliseconds. Use 0 for instant changes.
+ * @attr {number} fade = 500 - Duration of the prompt fade-out in milliseconds. Use 0 to disable it.
  * @attr {number} increment = 4 - Default beat count between prompts. Defaults to one measure.
- * @cssprop [--tp-metronome-accentuation-width=18em] Width of the accentuation slider including its label.
+ * @cssprop [--tp-metronome-accentuation-width=100%] Width of the accentuation slider including its label.
  * @cssprop [--tp-metronome-icon-size=2em] Size of the metronome icon.
  * @cssprop [--tp-metronome-prompt-size=clamp(2em, 8vw, 5em)] Size of the current singing prompt.
- * @cssprop [--tp-metronome-tempo-width=10em] Width of the tempo control including its BPM label.
+ * @cssprop [--tp-metronome-tempo-width=100%] Width of the tempo control including its BPM label.
  * @example
  * <tp-metronome tempo="120" signature="4/4"></tp-metronome>
  */
@@ -146,21 +177,28 @@ export class TpMetronome extends TpRenderable {
 	private promptIndex = -1;
 	private promptBeat = 0;
 	private prompt?: HTMLElement;
-	private entrance?: Animation;
 	private exit?: Animation;
 	private position?: HTMLElement;
 	private context: AudioContext | null = null;
 	private timer?: number;
-	private indicatorTimer?: number;
+	private readonly indicatorTimers = new Set<number>();
 	private lastTime: number | null = null;
 	private nextTime = 0;
 	private beat = 0;
 	private button?: HTMLElement;
 	private loopButton?: HTMLElement;
-	private settingsMenu?: SelectionMenu;
+	private settingsDrawer?: TpDrawer;
+	private drawerError?: HTMLElement;
 	private settings?: HTMLElement;
+	private readonly timingFields = new Map<
+		TimingSetting,
+		HTMLElementTagNameMap["tp-numberfield"]
+	>();
 	private tempoField?: HTMLElementTagNameMap["tp-numberfield"];
+	private groupsField?: HTMLElementTagNameMap["tp-textfield"];
+	private groupsError = "";
 	private accentField?: HTMLElementTagNameMap["tp-numberfield"];
+	private anticipationMenu?: HTMLElementTagNameMap["tp-radio-list"];
 	private unitMenu?: HTMLElementTagNameMap["tp-radio-list"];
 	private signatureMenu?: HTMLElementTagNameMap["tp-radio-list"];
 	private readonly signatures = [
@@ -194,6 +232,7 @@ export class TpMetronome extends TpRenderable {
 			"song",
 			"accentuation",
 			"start",
+			"anticipation",
 			"increment",
 			"fade",
 			"gap",
@@ -225,10 +264,22 @@ export class TpMetronome extends TpRenderable {
 	public set src(value: string) {
 		this.setAttribute("src", value);
 	}
-	/** First prompt beat, counted from one. */
+	/** Number of ticks of advance notice before a phrase is sung. */
+	public get anticipation(): number {
+		const value = this.getAttribute("anticipation");
+		return value === "2"
+			? 2
+			: value === "1"
+				? 1
+				: (this.sheet.anticipation ?? 2);
+	}
+	public set anticipation(value: number) {
+		this.setAttribute("anticipation", String(value));
+	}
+	/** Count-in length in ticks, with the first click at tick zero. */
 	public get start(): number {
 		return (
-			positiveInteger(this.getAttribute("start")) ??
+			nonnegativeInteger(this.getAttribute("start")) ??
 			this.sheet.start ??
 			2 * this.meter.beats
 		);
@@ -251,13 +302,13 @@ export class TpMetronome extends TpRenderable {
 
 	/** Number of blank beats before the next prompt. */
 	public get gap(): number {
-		return gapBeats(this.getAttribute("gap")) ?? this.sheet.gap ?? 1;
+		return nonnegativeInteger(this.getAttribute("gap")) ?? this.sheet.gap ?? 1;
 	}
 	public set gap(value: number) {
 		this.setAttribute("gap", String(value));
 	}
 
-	/** Duration of each fade in milliseconds. */
+	/** Duration of the fade-out in milliseconds. */
 	public get fade(): number {
 		return (
 			fadeMilliseconds(this.getAttribute("fade")) ?? this.sheet.fade ?? 500
@@ -281,13 +332,14 @@ export class TpMetronome extends TpRenderable {
 
 	private async loadSheet(): Promise<void> {
 		this.request?.abort();
-		this.settingsMenu?.menu.hide();
+		this.settingsDrawer?.hide();
 		this.source.disconnect();
 		this.source.observe(() => void this.loadSheet());
 		if (this.playing) this.stop();
 		this.sheet = { words: [] };
 		this.loopDisabled = false;
 		this.sheetError = "";
+		this.groupsError = "";
 		const request = new AbortController();
 		this.request = request;
 		try {
@@ -311,18 +363,32 @@ export class TpMetronome extends TpRenderable {
 	}
 
 	private resetPrompts(): void {
-		this.clearFades();
+		this.cancelFadeOut();
 		this.promptIndex = -1;
 		this.promptBeat = 0;
-		if (this.prompt) this.prompt.textContent = "";
+		if (this.prompt) {
+			this.prompt.textContent = "";
+			this.prompt.removeAttribute("data-preview");
+		}
 		if (this.position) this.position.textContent = "";
 	}
 
+	// A phrase specifies its own onset relative to the preceding phrase.
+	// A rest instead reserves its duration, then the next phrase can begin.
+	private promptDuration(index: number): number {
+		const current = this.sheet.words[index];
+		const next = this.sheet.words[index + 1];
+		const delay = next?.text ? next.beats : undefined;
+		if (current && !current.text)
+			return (current.beats ?? this.increment) + (delay ?? 0);
+		return delay ?? this.increment;
+	}
+
 	private get nextPromptBeat(): number {
+		const first = this.sheet.words[0];
 		return this.promptIndex < 0
-			? this.start
-			: this.promptBeat +
-					(this.sheet.words[this.promptIndex]?.increment ?? this.increment);
+			? this.start + (first?.text ? (first.beats ?? 0) : 0)
+			: this.promptBeat + this.promptDuration(this.promptIndex);
 	}
 
 	private canAnimatePrompt(): boolean {
@@ -332,10 +398,8 @@ export class TpMetronome extends TpRenderable {
 		);
 	}
 
-	private clearFades(): void {
-		this.entrance?.cancel();
+	private cancelFadeOut(): void {
 		this.exit?.cancel();
-		this.entrance = undefined;
 		this.exit = undefined;
 	}
 
@@ -343,7 +407,10 @@ export class TpMetronome extends TpRenderable {
 	private get promptEndBeat(): number {
 		const next = this.nextPromptBeat;
 		if (this.promptIndex + 1 >= this.sheet.words.length) return next;
-		return Math.max(this.promptBeat + 1, next - this.gap);
+		const lead = this.sheet.words[this.promptIndex + 1]?.text
+			? this.anticipation
+			: 0;
+		return Math.max(this.promptBeat + 1, next - lead - this.gap);
 	}
 
 	private scheduleFadeOut(remainingMs: number): void {
@@ -351,6 +418,7 @@ export class TpMetronome extends TpRenderable {
 		this.exit = undefined;
 		if (
 			!this.prompt?.textContent ||
+			this.prompt.hasAttribute("data-preview") ||
 			!this.fade ||
 			remainingMs <= 0 ||
 			!this.canAnimatePrompt()
@@ -381,8 +449,18 @@ export class TpMetronome extends TpRenderable {
 			return;
 		let next = this.nextPromptBeat;
 		if (tick < next) {
-			if (this.promptIndex >= 0 && tick >= this.promptEndBeat) {
-				this.clearFades();
+			// Keep the singing cursor on the current phrase until the singing beat.
+			if (this.promptIndex >= 0 && tick < this.promptEndBeat) return;
+			const upcoming = words[this.promptIndex + 1];
+			if (upcoming?.text && next - tick <= this.anticipation) {
+				if (this.prompt.hasAttribute("data-preview")) return;
+				this.cancelFadeOut();
+				this.prompt.setAttribute("data-preview", "");
+				this.prompt.textContent = upcoming.text;
+				this.position.textContent = `${this.promptIndex + 2}/${words.length}`;
+			} else {
+				this.cancelFadeOut();
+				this.prompt.removeAttribute("data-preview");
 				this.prompt.textContent = "";
 			}
 			return;
@@ -390,19 +468,15 @@ export class TpMetronome extends TpRenderable {
 		do {
 			this.promptIndex++;
 			this.promptBeat = next;
-			next += words[this.promptIndex]?.increment ?? this.increment;
+			next += this.promptDuration(this.promptIndex);
 		} while (this.promptIndex < words.length && tick >= next);
 		const current = words[this.promptIndex];
-		this.clearFades();
+		this.cancelFadeOut();
 		const visibleMs = (this.promptEndBeat - tick) * this.clickInterval * 1000;
-		this.prompt.textContent = current && visibleMs > 0 ? current.text : "";
-		if (this.prompt.textContent && this.fade > 0 && this.canAnimatePrompt()) {
-			this.entrance = this.prompt.animate([{ opacity: 0 }, { opacity: 1 }], {
-				duration: Math.min(this.fade, visibleMs / 2),
-				easing: "ease-in-out",
-			});
-			this.scheduleFadeOut(visibleMs);
-		}
+		this.prompt.removeAttribute("data-preview");
+		const text = current && visibleMs > 0 ? current.text : "";
+		if (this.prompt.textContent !== text) this.prompt.textContent = text;
+		this.scheduleFadeOut(visibleMs);
 		this.position.textContent = current
 			? `${this.promptIndex + 1}/${words.length}`
 			: "";
@@ -476,7 +550,7 @@ export class TpMetronome extends TpRenderable {
 			icon.setAttribute("aria-hidden", "true");
 			const field = document.createElement("tp-numberfield");
 			field.label = "BPM";
-			field.setAttribute("label-position", "end");
+			field.labelPosition = "start";
 			field.setAttribute("min", "1");
 			field.setAttribute("max", "600");
 			const updateTempo = () => {
@@ -528,7 +602,26 @@ export class TpMetronome extends TpRenderable {
 			accent.addEventListener("input", updateAccent);
 			accent.addEventListener("change", updateAccent);
 			this.accentField = accent;
+			this.anticipationMenu = this.createMenu(
+				"Anticipation",
+				["1 tick", "2 ticks"],
+				this.anticipation - 1,
+				(index) => {
+					if (index + 1 !== this.anticipation)
+						this.changeSetting("anticipation", index + 1);
+				},
+			);
 			this.signatureMenu = this.createSignatureMenu();
+			const groups = document.createElement("tp-textfield");
+			groups.label = "Groups";
+			groups.labelPosition = "start";
+			groups.placeholder = "3+2";
+			groups.clearable = true;
+			groups.title =
+				"Enter group sizes separated by +. Clear to remove grouping.";
+			groups.addEventListener("input", () => this.updateGroups(groups.value));
+			groups.addEventListener("change", () => this.updateGroups(groups.value));
+			this.groupsField = groups;
 			this.indicator = document.createElement("strong");
 			this.indicator.setAttribute("aria-hidden", "true");
 			this.button = document.createElement("tp-icon-button");
@@ -543,33 +636,71 @@ export class TpMetronome extends TpRenderable {
 			this.loopButton.addEventListener("click", () => this.toggleLoop());
 			this.error = document.createElement("span");
 			this.error.setAttribute("role", "status");
-			this.settings = document.createElement("span");
+			const drawer = new TpDrawer();
+			this.settingsDrawer = drawer;
+			drawer.id = `tp-metronome-settings-${++nextSettingsId}`;
+			drawer.label = "Metronome settings";
+			drawer.setAttribute("role", "dialog");
+			drawer.setAttribute("aria-label", drawer.label);
+			drawer.outsideClick = true;
+			drawer.setAttribute("data-tp-generated", "");
+			const trigger = document.createElement("tp-icon-button");
+			trigger.name = "settings";
+			trigger.label = "Settings";
+			trigger.dataset.helpDescription = "Open the metronome settings drawer.";
+			trigger.addEventListener("click", () => this.toggleSettings());
+			drawer.ignoreOutsideClickFor = [trigger];
+			const syncTrigger = () => {
+				for (const target of [trigger, trigger.querySelector("button")]) {
+					target?.setAttribute("aria-expanded", String(drawer.open));
+					target?.setAttribute("aria-controls", drawer.id);
+					target?.setAttribute("aria-haspopup", "dialog");
+				}
+			};
+			drawer.addEventListener("tp-drawer-toggle", () => {
+				syncTrigger();
+				if (drawer.open)
+					drawer
+						.querySelector<HTMLButtonElement>("[data-tp-drawer-close] button")
+						?.focus({ preventScroll: true });
+				else if (drawer.contains(document.activeElement))
+					trigger.querySelector("button")?.focus({ preventScroll: true });
+			});
+			const tick = document.createElement("label");
+			const showTick = document.createElement("input");
+			showTick.type = "checkbox";
+			this.indicator.hidden = true;
+			showTick.addEventListener("change", () => {
+				if (this.indicator) this.indicator.hidden = !showTick.checked;
+			});
+			tick.append(showTick, " Show tick");
+			const fullscreen = document.createElement("tp-fullscreen");
+			this.dataset.tpMetronomeId = drawer.id;
+			fullscreen.anchor = `[data-tp-metronome-id="${drawer.id}"]`;
+			fullscreen.addEventListener("click", () => drawer.hide());
+			this.settings = document.createElement("div");
 			this.settings.setAttribute("data-tp-metronome-settings", "");
-			this.settings.hidden = true;
 			this.settings.append(
 				field,
 				this.unitMenu,
 				this.signatureMenu,
+				groups,
 				accent,
-				this.indicator,
+				this.anticipationMenu,
+				...timingSettings.map((setting) => this.createTimingField(setting)),
+				tick,
 				this.loopButton,
-				document.createElement("tp-fullscreen"),
+				fullscreen,
 			);
-			this.settingsMenu = new SelectionMenu(
-				this,
-				"Settings",
-				settingNames,
-				settingsChoices,
-				() => this.toggleSettings(),
-				(value) => this.showSettings(value),
-				"tp",
-			);
+			this.drawerError = document.createElement("div");
+			this.drawerError.setAttribute("role", "status");
+			drawer.setContent([this.settings, this.drawerError]);
 			const heading = document.createElement("span");
 			heading.setAttribute("data-tp-metronome-heading", "");
 			this.songTitle = document.createElement("span");
 			this.songTitle.setAttribute("data-tp-metronome-song", "");
 			heading.append(icon, this.songTitle);
-			group.append(heading, this.settingsMenu.trigger, this.button);
+			group.append(heading, trigger, this.button);
 			this.prompt = document.createElement("span");
 			this.prompt.setAttribute("data-tp-metronome-prompt", "");
 			this.prompt.setAttribute("aria-live", "polite");
@@ -578,17 +709,16 @@ export class TpMetronome extends TpRenderable {
 			const output = document.createElement("span");
 			output.setAttribute("data-tp-generated", "");
 			output.setAttribute("data-tp-metronome-output", "");
-			output.append(this.error, this.position, this.prompt);
-			this.settings.setAttribute("data-tp-generated", "");
-			this.append(group, this.settings, output, this.settingsMenu.menu);
-			this.showSettings("");
+			output.append(this.error, this.indicator, this.position, this.prompt);
+			this.append(group, output, drawer);
+			syncTrigger();
 		}
 		void this.loadSheet();
 	}
 	/** @internal */
 	public disconnectedCallback(): void {
 		this.request?.abort();
-		this.settingsMenu?.menu.hide();
+		this.settingsDrawer?.hide();
 		this.source.disconnect();
 		this.stop();
 	}
@@ -611,7 +741,14 @@ export class TpMetronome extends TpRenderable {
 			return;
 		}
 		if (name === "signature") {
+			const previousLabel = this.signatureLabel;
 			this.attributeMeter = parseSignature(value?.trim() ?? "");
+			this.groupsError = "";
+			if (previousLabel === this.signatureLabel) {
+				// Changing accents alone must not restart the measure.
+				this.render();
+				return;
+			}
 			this.beat = 0;
 		}
 		if (name === "song" || name === "accentuation") {
@@ -631,10 +768,10 @@ export class TpMetronome extends TpRenderable {
 		if (this.context && this.lastTime !== null && this.prompt?.textContent) {
 			const end = this.promptEndBeat;
 			const deadline =
-				end <= this.totalBeats
+				end < this.totalBeats
 					? this.lastTime
-					: this.nextTime + (end - this.totalBeats - 1) * this.clickInterval;
-			this.scheduleFadeOut((deadline - this.context.currentTime) * 1000);
+					: this.nextTime + (end - this.totalBeats) * this.clickInterval;
+			this.scheduleFadeOut(this.outputDelay(this.context, deadline));
 		}
 		this.render();
 	}
@@ -646,6 +783,7 @@ export class TpMetronome extends TpRenderable {
 
 	/** Starts the new meter on the next unscheduled click. */
 	public setSignature(value: string): void {
+		if (value !== this.signature) this.beat = 0;
 		this.signature = value;
 	}
 
@@ -669,16 +807,61 @@ export class TpMetronome extends TpRenderable {
 		);
 	}
 
+	private get signatureLabel(): string {
+		const { beats, denominator } = this.meter;
+		return `${beats}/${denominator}`;
+	}
+
+	private createTimingField({
+		key,
+		label,
+		title,
+		parse,
+	}: (typeof timingSettings)[number]) {
+		const field = document.createElement("tp-numberfield");
+		field.label = label;
+		field.labelPosition = "start";
+		field.title = title;
+		field.min = key === "increment" ? "1" : "0";
+		field.step = key === "fade" ? "any" : "1";
+		field.value = String(this[key]);
+		const update = () => {
+			const value = parse(field.value);
+			if (value !== undefined && value !== this[key])
+				this.changeSetting(key, value);
+		};
+		field.addEventListener("input", update);
+		field.addEventListener("change", () => {
+			update();
+			field.value = String(this[key]);
+		});
+		this.timingFields.set(key, field);
+		return field;
+	}
+
+	private updateGroups(value: string): void {
+		const groups = value.trim().replace(/\s*\+\s*/g, "+");
+		const signature = groups
+			? `${this.signatureLabel} (${groups})`
+			: this.signatureLabel;
+		this.groupsError = parseSignature(signature)
+			? ""
+			: `Invalid groups. Enter positive integers separated by + adding up to ${this.meter.beats}.`;
+		if (!this.groupsError && signature !== this.signature)
+			this.changeSetting("signature", signature);
+		else this.render();
+	}
+
 	private createSignatureMenu() {
-		if (!this.signatures.includes(this.signature))
-			this.signatures.push(this.signature);
+		if (!this.signatures.includes(this.signatureLabel))
+			this.signatures.push(this.signatureLabel);
 		return this.createMenu(
 			"Signature",
 			this.signatures,
-			this.signatures.indexOf(this.signature),
+			this.signatures.indexOf(this.signatureLabel),
 			(index) => {
 				const value = this.signatures[index];
-				if (value && value !== this.signature)
+				if (value && value !== this.signatureLabel)
 					this.changeSetting("signature", value);
 			},
 		);
@@ -729,7 +912,8 @@ export class TpMetronome extends TpRenderable {
 	/** Stops playback and resets the beat counter. */
 	public stop(): void {
 		window.clearTimeout(this.timer);
-		window.clearTimeout(this.indicatorTimer);
+		for (const timer of this.indicatorTimers) window.clearTimeout(timer);
+		this.indicatorTimers.clear();
 		const context = this.context;
 		this.lastTime = null;
 		this.context = null;
@@ -740,22 +924,27 @@ export class TpMetronome extends TpRenderable {
 		this.render();
 	}
 
-	/** Opens or closes the settings checklist. */
+	/** Opens all settings or closes the drawer. */
 	public toggleSettings(): void {
-		this.settingsMenu?.toggle();
+		if (this.settingsDrawer?.open) this.settingsDrawer.hide();
+		else this.showSettings();
 	}
 
-	/** Selects visible controls by comma-separated name. An empty string hides all controls. */
-	public showSettings(value: string): void {
-		if (!this.settingsMenu || !this.settings) return;
-		const selected = this.settingsMenu.syncSelection(value);
-		this.settings.hidden = selected.length === 0;
+	/** Opens all settings or a comma-separated subset. An empty string closes the drawer. */
+	public showSettings(value = settingNames.join(",")): void {
+		if (!this.settingsDrawer || !this.settings) return;
+		const selected = new Set(value.split(/[\s,]+/));
+		if (!settingNames.some((name) => selected.has(name))) {
+			this.settingsDrawer.hide();
+			return;
+		}
 		Array.from(this.settings.children).forEach((control, index) => {
 			control.toggleAttribute(
 				"hidden",
-				!selected.includes(settingNames[index] ?? ""),
+				!selected.has(settingNames[index] ?? ""),
 			);
 		});
+		this.settingsDrawer.show();
 	}
 
 	/** Toggles fullscreen for this metronome and its prompts. */
@@ -805,17 +994,30 @@ export class TpMetronome extends TpRenderable {
 		const words = this.sheet.words;
 		if (!words.length) return false;
 		const completed = this.totalBeats - (this.beat % count);
-		if (this.promptIndex >= words.length)
-			return this.promptBeat <= completed + 1;
+		if (this.promptIndex >= words.length) return this.promptBeat <= completed;
 		let end = this.nextPromptBeat;
 		for (
 			let index = this.promptIndex + 1;
-			index < words.length && end <= completed + 1;
+			index < words.length && end <= completed;
 			index++
 		) {
-			end += words[index]?.increment ?? this.increment;
+			end += this.promptDuration(index);
 		}
-		return end <= completed + 1;
+		return end <= completed;
+	}
+
+	// The audio clock runs ahead of the sound reaching the output device.
+	// Map the scheduled click to the performance clock when the browser can.
+	private outputDelay(context: AudioContext, time: number): number {
+		const stamp = context.getOutputTimestamp?.();
+		const renderDelay = time * 1000 - context.currentTime * 1000;
+		if (stamp?.contextTime && stamp.performanceTime) {
+			const deadline =
+				stamp.performanceTime + time * 1000 - stamp.contextTime * 1000;
+			return Math.ceil(Math.max(renderDelay, deadline - performance.now()));
+		}
+		const latency = (context.baseLatency ?? 0) + (context.outputLatency ?? 0);
+		return Math.ceil(renderDelay + latency * 1000);
 	}
 
 	// Schedule on the audio clock. Skip missed beats after a throttled timer.
@@ -824,7 +1026,7 @@ export class TpMetronome extends TpRenderable {
 		const now = context.currentTime;
 		const interval = this.clickInterval;
 		const { beats: count, groupStarts } = this.meter;
-		if (this.nextTime < now - 0.05) {
+		if (this.nextTime < now - 0.05 && !this.hasFinishedMeasure(count)) {
 			const missed = Math.ceil((now - this.nextTime) / interval);
 			this.nextTime += missed * interval;
 			this.beat += missed;
@@ -833,7 +1035,7 @@ export class TpMetronome extends TpRenderable {
 		const finished = this.hasFinishedMeasure(count);
 		if (finished && !this.loop) {
 			// Let the final click ring for its full beat without queuing a downbeat.
-			const remaining = Math.round((this.nextTime - now) * 1000);
+			const remaining = this.outputDelay(context, this.nextTime);
 			if (remaining <= 0) this.stop();
 			else
 				this.timer = window.setTimeout(
@@ -861,15 +1063,21 @@ export class TpMetronome extends TpRenderable {
 						: clicks.weak;
 			const gain = groupStarts && click === clicks.weak ? this.accentuation : 1;
 			if (gain > 0) this.clickSound(context, time, click, gain);
-			const tick = ++this.totalBeats;
-			this.indicatorTimer = window.setTimeout(
+			// The first click is tick 0. Musical beat numbers remain one-based for accents.
+			const tick = this.totalBeats++;
+			const timer = window.setTimeout(
 				() => {
+					this.indicatorTimers.delete(timer);
 					if (finished) this.resetPrompts();
-					if (this.indicator) this.indicator.textContent = String(beat);
+					if (this.indicator)
+						this.indicator.textContent = String(
+							this.sheet.words.length ? tick : beat - 1,
+						);
 					this.displayPrompt(tick);
 				},
-				Math.round((time - now) * 1000),
+				this.outputDelay(context, time),
 			);
+			this.indicatorTimers.add(timer);
 			this.beat = beat;
 			this.nextTime += interval;
 		}
@@ -900,6 +1108,11 @@ export class TpMetronome extends TpRenderable {
 
 	private attributeError(): string {
 		if (
+			this.hasAttribute("anticipation") &&
+			!["1", "2"].includes(this.getAttribute("anticipation") ?? "")
+		)
+			return "Invalid anticipation. Choose 1 or 2 ticks.";
+		if (
 			this.hasAttribute("tempo-unit") &&
 			!isTempoUnit(this.getAttribute("tempo-unit"))
 		)
@@ -918,7 +1131,9 @@ export class TpMetronome extends TpRenderable {
 		if (
 			!this.button ||
 			!this.tempoField ||
+			!this.groupsField ||
 			!this.accentField ||
+			!this.anticipationMenu ||
 			!this.unitMenu ||
 			!this.signatureMenu ||
 			!this.indicator ||
@@ -926,18 +1141,28 @@ export class TpMetronome extends TpRenderable {
 		)
 			return;
 		if (this.songTitle) this.songTitle.textContent = this.song;
-		this.error.textContent = this.sheetError || this.attributeError();
+		this.error.textContent =
+			this.sheetError || this.attributeError() || this.groupsError;
+		if (this.drawerError) this.drawerError.textContent = this.groupsError;
+		const groups = this.meter.groups ?? "";
+		if (!this.groupsError && this.groupsField.value !== groups)
+			this.groupsField.value = groups;
 		this.syncLoopButton();
 		if (this.prompt) this.prompt.hidden = !this.sheet.words.length;
+		for (const [key, field] of this.timingFields) {
+			if (field.value !== String(this[key])) field.value = String(this[key]);
+		}
 		if (Number(this.tempoField.value) !== this.tempo)
 			this.tempoField.value = String(this.tempo);
 		if (Number(this.accentField.value) !== this.accentuation)
 			this.accentField.value = String(this.accentuation);
+		if (this.anticipationMenu.value !== String(this.anticipation))
+			this.anticipationMenu.setAttribute("value", String(this.anticipation));
 		this.unitMenu.dataset.tpTempoUnit = this.tempoUnit;
 		const unitIndex = String(unitNames.indexOf(this.tempoUnit) + 1);
 		if (this.unitMenu.value !== unitIndex)
 			this.unitMenu.setAttribute("value", unitIndex);
-		const index = this.signatures.indexOf(this.signature);
+		const index = this.signatures.indexOf(this.signatureLabel);
 		if (index < 0) {
 			const menu = this.createSignatureMenu();
 			menu.hidden = this.signatureMenu.hidden;

@@ -159,6 +159,25 @@ it("previews grouped signatures, shows validation errors and respects an attribu
 	expect(preview()?.accentuation).toBe(0);
 	viewer.removeAttribute("accentuation");
 	expect(preview()?.accentuation).toBe(0.25);
+	const groups = preview()?.querySelector("tp-textfield");
+	const input = groups?.querySelector("input");
+	if (!groups || !input) throw Error("Missing groups field");
+	const draft = "signature: 5/4 (3+2) # keep\nwords:\nDraft";
+	viewer.querySelector("tp-code-editor")?.setValue(draft);
+	input.value = "2+2";
+	input.dispatchEvent(new Event("input", { bubbles: true }));
+	expect(preview()?.signature).toBe("5/4 (3+2)");
+	expect(preview()?.querySelector("[role=status]")?.textContent).toContain(
+		"Invalid groups",
+	);
+	expect(viewer.getValue()).toBe(draft);
+	input.value = "2 + 3";
+	input.dispatchEvent(new Event("input", { bubbles: true }));
+	expect(viewer.getValue()).toBe(draft.replace("3+2", "2+3"));
+	expect(preview()?.querySelector("[role=status]")?.textContent).toBe("");
+	groups.clear();
+	expect(viewer.getValue()).toBe(draft.replace(" (3+2)", ""));
+	expect(preview()?.signature).toBe("5/4");
 });
 
 it("passes the tempo unit to the preview and restores the sheet setting", async () => {
@@ -167,13 +186,17 @@ it("passes the tempo unit to the preview and restores the sheet setting", async 
 	const preview = () => viewer.querySelector("tp-metronome");
 	expect(preview()?.tempoUnit).toBe("3/8");
 	expect(preview()?.querySelector("tp-numberfield[range]")).toBeTruthy();
+	viewer.setAttribute("anticipation", "1");
+	expect(preview()?.anticipation).toBe(1);
+	viewer.removeAttribute("anticipation");
+	expect(preview()?.anticipation).toBe(2);
 	viewer.setAttribute("tempo-unit", "1/8");
 	expect(preview()?.tempoUnit).toBe("1/8");
 	viewer.removeAttribute("tempo-unit");
 	expect(preview()?.tempoUnit).toBe("3/8");
 });
 
-it("updates the draft from all four controls without replacing the live preview", async () => {
+it("updates the draft from the toolbar without replacing the live preview", async () => {
 	const viewer = await mount();
 	await viewer.setValue("tempo: 120 n\nsignature: 5/4 (3+2)\nwords:\nOriginal");
 	const metronome = viewer.querySelector("tp-metronome");
@@ -185,8 +208,10 @@ it("updates the draft from all four controls without replacing the live preview"
 	const number =
 		metronome.querySelector<HTMLInputElement>("input[type=number]");
 	const range = metronome.querySelector<HTMLInputElement>("input[type=range]");
-	const [unit, signature] = metronome.querySelectorAll("tp-radio-list");
-	if (!number || !range || !unit || !signature) throw Error("Missing controls");
+	const [unit, signature, anticipation] =
+		metronome.querySelectorAll("tp-radio-list");
+	if (!number || !range || !unit || !signature || !anticipation)
+		throw Error("Missing controls");
 	number.value = "85";
 	number.dispatchEvent(new Event("input", { bubbles: true }));
 	expect(editor.getValue()).toContain("  tempo : 85 n  # keep");
@@ -195,10 +220,35 @@ it("updates the draft from all four controls without replacing the live preview"
 	range.value = "0.7";
 	range.dispatchEvent(new Event("input", { bubbles: true }));
 	signature.selectChoice(6);
+	anticipation.selectChoice(1);
 	expect(viewer.querySelector("tp-metronome")).toBe(metronome);
 	expect(editor.getValue()).toBe(
-		"  tempo : 85 np  # keep\nsignature: 4/4\naccentuation: 0.7\nwords:\nDraft\ntempo: 5\n: 5",
+		"  tempo : 85 np  # keep\nsignature: 4/4\naccentuation: 0.7\nanticipation: 1\nwords:\nDraft\ntempo: 5\n: 5",
 	);
+	editor.setValue("start: 10 # keep\nfade: 500\nwords:\nDraft\ngap: 5");
+	const editTiming = (label: string, value: string) => {
+		const input = metronome.querySelector<HTMLInputElement>(
+			`tp-numberfield[label="${label}"] input`,
+		);
+		if (!input) throw Error(`Missing ${label} field`);
+		input.value = value;
+		input.dispatchEvent(new Event("input", { bubbles: true }));
+		input.dispatchEvent(new Event("change", { bubbles: true }));
+		return input.value;
+	};
+	editTiming("Start", "0");
+	editTiming("Increment", "7");
+	editTiming("Fade", "125.5");
+	editTiming("Gap", "0");
+	expect(editTiming("Increment", "0")).toBe("7");
+	expect(editTiming("Gap", "-1")).toBe("0");
+	expect(editor.getValue()).toBe(
+		"start: 0 # keep\nfade: 125.5\nincrement: 7\ngap: 0\nwords:\nDraft\ngap: 5",
+	);
+	expect(viewer.querySelector("tp-metronome")).toBe(metronome);
+	editor.setValue("anticipation: 1 # keep\nwords:\nDraft");
+	anticipation.selectChoice(2);
+	expect(editor.getValue()).toBe("anticipation: 2 # keep\nwords:\nDraft");
 	viewer.reset();
 	await vi.waitFor(() => expect(viewer.getValue()).toBe("tempo: 120"));
 });
@@ -243,13 +293,7 @@ it("updates the existing loop setting without losing comments or pending edits",
 	if (!button || !editor) throw Error("Missing Loop control or source editor");
 	const draft = "loop : true  # repeat\nwords:\nDraft\nloop: 5";
 	editor.setValue(draft);
-	preview?.toggleSettings();
-	const loopChoice = preview?.querySelectorAll<HTMLInputElement>(
-		":scope > tp-dropdown input",
-	)[6];
-	if (!loopChoice) throw Error("Missing Loop checkbox");
-	loopChoice.click();
-	preview?.toggleSettings();
+	preview?.showSettings("loop");
 	expect(editor.getValue()).toBe(draft);
 	expect(preview?.loop).toBe(true);
 	expect(button.closest("[hidden]")).toBeNull();

@@ -59,20 +59,21 @@ tempo: 120 n
 signature: 5/4 (3+2)
 accentuation: 0.5
 start: 10
+anticipation: 2
 increment: 5
 fade: 500
 gap: 1
 loop: false
 words:
-  First verse: 8
-  Chorus</code></pre>
+  First verse: 0
+  Chorus: 8</code></pre>
 <p>After the tempo, use <code>q</code> or <code>n</code> for a quarter, <code>dq</code> or <code>np</code> for a dotted quarter, and <code>e</code> or <code>c</code> for an eighth. For example, <code>tempo: 60 np</code> counts 60 dotted quarters per minute.</p>
-<p>Alternatively, choose <code>tempo-unit: 1/4</code> (quarter, default), <code>3/8</code> (dotted quarter) or <code>1/8</code> (eighth). In 6/8 at 60 dotted quarters per minute, three clicks take one second. The first phrase appears on beat <code>start</code>, counting from 1. By default it appears on the final beat of the second measure.</p>
-<p>In <code>5/4 (3+2)</code>, beat 1 has the strongest, brightest click and beat 4 has a secondary accent. Set <code>accentuation</code> from 0 (silent) to 1 (normal) for other beats. The default is 0.5. Omit the groups for ordinary playback.</p>
-<p>Each line below <code>words</code> is one phrase. An optional beat count after the colon overrides <code>increment</code> for that phrase. The default is one measure.</p>
-<p>Use <code>: 5</code> for five beats without words or <code>:</code> for the default number of beats. The clicks continue.</p>
-<p>Set <code>fade</code> in milliseconds and <code>gap</code> in beats with no visible prompt. Enable <code>loop</code> to repeat from the count-in.</p>
-<p>Choose Run to apply editor changes. Open Settings next to Play and check the tools to show in the toolbar. Tick displays the current beat. During playback, BPM, Unit, Signature, Accentuation and Loop update the editable source automatically. Choose Save as to keep your changes.</p>
+<p>Alternatively, choose <code>tempo-unit: 1/4</code> (quarter, default), <code>3/8</code> (dotted quarter) or <code>1/8</code> (eighth). In 6/8 at 60 dotted quarters per minute, three clicks take one second. The first click is tick 0. <code>start</code> counts full ticks before singing (default: two measures). Set <code>start: 0</code> for no count-in. The words appear in gray <code>anticipation</code> ticks earlier (1 or 2, default 2) and switch to the normal text color on the singing beat.</p>
+<p>In <code>5/4 (3+2)</code>, beat 1 has the strongest, brightest click and beat 4 has a secondary accent. Set <code>accentuation</code> from 0 (silent) to 1 (normal) for other beats. The default is 0.5. In Settings, enter <code>3+2</code> in Groups without parentheses. Clear the field for ordinary playback.</p>
+<p>Each line below <code>words</code> is one phrase. The first phrase defaults to offset 0. Each later number counts beats from the previous singing onset to this one. Omit it to use <code>increment</code> (one measure by default).</p>
+<p>Use <code>: 5</code> for five beats without singing or <code>:</code> for the default number of beats. The clicks continue.</p>
+<p>Set <code>fade</code> for the fade-out in milliseconds and <code>gap</code> in beats with no visible prompt. Enable <code>loop</code> to repeat from the count-in.</p>
+<p>Choose Run to apply editor changes. Open the Settings drawer next to Play. Changes apply immediately. Show tick displays the song tick from zero, or the tick within the measure without lyrics. During playback, BPM, Unit, Signature, Groups, Accentuation, Anticipation, Start, Increment, Fade, Gap and Loop update the editable source automatically. Choose Save as to keep your changes.</p>
 </article>`;
 
 /**
@@ -86,6 +87,7 @@ words:
  * @cssprop [--tp-metronome-viewer-language-help-width=min(34rem, 100vw)] Width of the syntax cheat sheet.
  * @cssprop [--tp-metronome-viewer-panel-gap=0] Space between the editor and preview.
  * @cssprop [--tp-metronome-viewer-panel-threshold=60rem] Width below which panels stack.
+ * @attr {number} anticipation = 2 - Override the gray preview duration in ticks (1 or 2).
  * @attr {string} song = "" - Override the song title in the prompt sheet.
  * @attr {"1/4" | "3/8" | "1/8"} tempo-unit = "1/4" - Override the tempo unit in the prompt sheet.
  * @attr {number} accentuation = 0.5 - Relative volume of weak beats in a grouped meter, from 0 (silent) to 1 (normal).
@@ -106,13 +108,19 @@ export class TpMetronomeViewer extends TpGraphicViewer {
 		return "Metronome";
 	}
 
-	protected readonly options = ["accentuation", "tempo-unit", "song"];
+	protected readonly options = [
+		"accentuation",
+		"tempo-unit",
+		"song",
+		"anticipation",
+	];
 	static override get observedAttributes() {
 		return [
 			...TpGraphicViewer.observedAttributes,
 			"song",
 			"accentuation",
 			"tempo-unit",
+			"anticipation",
 		];
 	}
 	private loadButton?: HTMLElement;

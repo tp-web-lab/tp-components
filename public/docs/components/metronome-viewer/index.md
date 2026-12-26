@@ -26,7 +26,7 @@ no content
 
 value attribute
 : ```html
-  <tp-metronome-viewer show-code value="tempo: 120&#10;signature: 4/4&#10;words:&#10;  Verse: 8&#10;  Chorus"></tp-metronome-viewer>
+  <tp-metronome-viewer show-code value="tempo: 120&#10;signature: 4/4&#10;words:&#10;  Verse: 0&#10;  Chorus: 8"></tp-metronome-viewer>
   ```
 
 internal HTML
@@ -37,8 +37,8 @@ internal HTML
     tempo: 120
     signature: 4/4
     words:
-      Verse: 8
-      Chorus
+      Verse: 0
+      Chorus: 8
   </tp-metronome-viewer>
   ```
 
@@ -49,8 +49,8 @@ internal script
       tempo: 120
       signature: 4/4
       words:
-        Verse: 8
-        Chorus
+        Verse: 0
+        Chorus: 8
     </script>
   </tp-metronome-viewer>
   ```
@@ -66,7 +66,7 @@ Javascript API
 
   const viewer = document.createElement("tp-metronome-viewer");
   viewer.setAttribute("show-code", "");
-  viewer.value = "tempo: 120\nsignature: 4/4\nwords:\n  Verse: 8\n  Chorus";
+  viewer.value = "tempo: 120\nsignature: 4/4\nwords:\n  Verse: 0\n  Chorus: 8";
   document.body.append(viewer);
   ```
 :::::
@@ -75,6 +75,7 @@ The viewer uses the first available source in this order: **`src` â†’ `value` â†
 
 ### Initial configuration
 
+- To preview lyrics in gray before singing, set `anticipation` to `2` ticks (default) or `1` tick. The attribute overrides the song setting.
 - To override the BPM unit in the prompt sheet, set `tempo-unit` to `1/4` (quarter), `3/8` (dotted quarter) or `1/8` (eighth).
 - To display a title next to the metronome icon, set `song` to the title. This overrides the `song:` line in the prompt sheet.
 - To override the prompt sheetâ€™s volume for beats between group starts, set `accentuation` to a value from `0` to `1`.
@@ -97,19 +98,21 @@ The viewer uses the first available source in this order: **`src` â†’ `value` â†
 
 ### Authoring
 
-Write one phrase per line below `words:`. A number after the last colon gives the beat count before the next phrase. See [Metronome](#/components/metronome/index.md) for all settings. The metronome icon opens a quick reference.
+Write one phrase per line below `words:`. The first click is tick 0. The first phrase starts at `start` plus its offset (default 0). Each subsequent number counts beats from the previous singing onset to this phrase. See [Metronome](#/components/metronome/index.md) for all settings. The metronome icon opens a quick reference.
 
 Add `song: Rehearsal` before `words:` to show the title beside the metronome icon.
 
 Write `tempo: 120 dq` or `tempo: 120 np` for dotted quarters per minute. Use `q` or `n` for quarter notes (default), and `e` or `c` for eighth notes. You can also specify `tempo-unit: 3/8` separately.
 
-Open **Settings** next to **Play** in the preview and check the tools you want to see. Choosing visible tools leaves the source unchanged. Looping is off by default. Changing **BPM**, **Unit**, **Signature**, **Accentuation** or **Loop** in the preview updates the editable source immediately, even when **Code** is closed. Playback continues. The viewer preserves comments, lyrics and the language of tempo abbreviations. In read-only mode the controls affect playback only.
+Open the **Settings** drawer next to **Play** in the preview. Looping is off by default. Changing **BPM**, **Unit**, **Signature**, **Groups**, **Accentuation**, **Anticipation**, **Start**, **Increment**, **Fade**, **Gap** or **Loop** in the preview updates the editable source immediately, even when **Code** is closed. Playback continues. The viewer preserves comments, lyrics and the language of tempo abbreviations. In read-only mode the controls affect playback only.
+
+Enter `3+2` in **Groups** with **Signature** set to `5/4`. The editor writes `signature: 5/4 (3+2)`. Clear **Groups** to return to `signature: 5/4`.
 
 Set `signature: 5/4 (3+2)` to give beat 1 the strongest accent and beat 4 a secondary accent. Set `accentuation: 0.5` to play the other beats at half their usual gain, `0` to mute them or `1` for normal volume. Group sizes must add up to the numerator. Without groups, playback is unchanged.
 
-Use `: 5` on its own line for five beats without words. A lone `:` uses `increment`, which defaults to one measure. The clicks continue throughout.
+Set `anticipation: 2` to see each phrase in gray two ticks before singing. Use `: 5` on its own line for five beats without singing. A lone `:` uses `increment`, which defaults to one measure. The clicks continue throughout.
 
-Select **Run** to apply your edits, then **Start metronome** in the preview to rehearse. Check **Fullscreen** in **Settings**, then click the fullscreen button in the preview to enlarge the prompts. **Reset** restores the original example.
+Select **Run** to apply your edits, then **Start metronome** in the preview to rehearse. Click **Fullscreen** in the **Settings** drawer to enlarge the prompts. **Reset** restores the original example.
 
 **Save as** saves the current editor text as a UTF-8 `.song` file, including edits made since the last run. **Load** replaces the editor text with a local `.song` or legacy `.txt` file and refreshes the preview without starting playback. Save your changes before loading another file. In read-only mode you can still save a copy.
 

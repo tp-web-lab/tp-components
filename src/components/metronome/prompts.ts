@@ -6,17 +6,23 @@ export type PromptSheet = {
 	signature?: Meter;
 	accentuation?: number;
 	start?: number;
+	anticipation?: 1 | 2;
 	increment?: number;
 	fade?: number;
 	gap?: number;
 	loop?: boolean;
-	words: { text: string; increment?: number }[];
+	words: {
+		text: string;
+		/** Delay before singing, or duration for a rest. */
+		beats?: number;
+	}[];
 };
 
 export type Meter = {
 	signature: string;
 	beats: number;
 	denominator: number;
+	groups?: string;
 	groupStarts?: Set<number>;
 };
 
@@ -65,15 +71,16 @@ export function parseSignature(signature: string): Meter | undefined {
 	const beats = Number(match[1]);
 	const denominator = Number(match[2]);
 	if (!match[3]) return { signature, beats, denominator };
+	const groups = match[3].replace(/\s/g, "");
 	const groupStarts = new Set<number>();
 	let sum = 0;
-	for (const size of match[3].split("+")) {
+	for (const size of groups.split("+")) {
 		groupStarts.add(sum + 1);
 		sum += Number(size);
 		if (sum > beats) return undefined;
 	}
 	return sum === beats
-		? { signature, beats, denominator, groupStarts }
+		? { signature, beats, denominator, groups, groupStarts }
 		: undefined;
 }
 
@@ -88,8 +95,8 @@ export function positiveInteger(value: string | null): number | undefined {
 	return Number.isSafeInteger(n) && n > 0 ? n : undefined;
 }
 
-/** Number of blank beats between successive prompts. */
-export function gapBeats(value: string | null): number | undefined {
+/** Count-in, first offset and gap may all be zero. */
+export function nonnegativeInteger(value: string | null): number | undefined {
 	if (!value?.trim()) return undefined;
 	const beats = Number(value);
 	return Number.isSafeInteger(beats) && beats >= 0 ? beats : undefined;
@@ -114,9 +121,12 @@ export function parsePrompts(source: string): PromptSheet {
 		if (words) {
 			const match = /^(.*?):\s*([+-]?\d+(?:\.\d+)?)$/.exec(line);
 			const text = line === ":" ? "" : (match?.[1] ?? line).trim();
-			const increment = positiveInteger(match?.[2] ?? null);
-			if (match && !increment) throw invalid("prompt increment");
-			sheet.words.push({ text, increment });
+			const firstPhrase = text !== "" && sheet.words.length === 0;
+			const beats = (firstPhrase ? nonnegativeInteger : positiveInteger)(
+				match?.[2] ?? null,
+			);
+			if (match && beats === undefined) throw invalid("prompt increment");
+			sheet.words.push({ text, beats });
 			continue;
 		}
 		const separator = line.indexOf(":");
@@ -167,10 +177,15 @@ export function parsePrompts(source: string): PromptSheet {
 				if (!/^(true|false)$/i.test(value)) throw invalid(key);
 				sheet.loop = value.toLowerCase() === "true";
 				break;
+			case "anticipation":
+				if (value !== "1" && value !== "2") throw invalid(key);
+				sheet.anticipation = value === "2" ? 2 : 1;
+				break;
+			case "start":
 			case "gap": {
-				const gap = gapBeats(value);
-				if (gap === undefined) throw invalid(key);
-				sheet.gap = gap;
+				const count = nonnegativeInteger(value);
+				if (count === undefined) throw invalid(key);
+				sheet[key] = count;
 				break;
 			}
 			case "fade": {
@@ -179,7 +194,6 @@ export function parsePrompts(source: string): PromptSheet {
 				sheet.fade = fade;
 				break;
 			}
-			case "start":
 			case "increment": {
 				const count = positiveInteger(value);
 				if (!count) throw invalid(key);

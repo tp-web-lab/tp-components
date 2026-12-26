@@ -30,7 +30,7 @@ value attribute
 : Use line breaks or `&#10;` between prompts.
 
   ```html
-  <tp-metronome value="words:&#10;  quel ... tourment: 5&#10;  quel ... ennui"></tp-metronome>
+  <tp-metronome value="words:&#10;  quel ... tourment: 0&#10;  quel ... ennui"></tp-metronome>
   ```
 
 internal script
@@ -45,7 +45,7 @@ internal script
       gap: 1
       loop: false
       words:
-        quel ... tourment: 5
+        quel ... tourment: 0
         quel ... ennui: 5
         quel est-ce tourment
         quel est cet ennui
@@ -73,7 +73,7 @@ Javascript API
   component.fade = 500;
   component.gap = 1;
   component.loop = true;
-  component.value = "words:\n  quel ... tourment: 5\n  quel ... ennui";
+  component.value = "words:\n  quel ... tourment: 0\n  quel ... ennui";
   document.body.append(component);
   ```
 :::
@@ -82,12 +82,13 @@ The shared reader uses the first available source in this order: **`src` → `va
 
 ### Initial configuration
 
+- To preview lyrics in gray before singing, set `anticipation` to `2` ticks (default) or `1` tick. The attribute overrides the song setting.
 - To supply a prompt sheet directly, set `value` to its text.
 - To load prompts from a file, set `src` to its URL.
-- To choose the first prompt beat, set `start` to a positive integer counting from 1. The default is the last beat of measure two.
+- To set the count-in, set `start` to a nonnegative number of whole ticks. The default is two complete measures. Use `0` to start on the first click.
 - To repeat the entire sequence after the final measure, add the boolean `loop` attribute. Looping is off by default.
 - To leave blank beats between prompts, set `gap` to a nonnegative integer (default 1). Use `0` for no blank beat.
-- To adjust the duration of each fade, set `fade` to a duration in milliseconds (default 500). Use `0` for instant changes.
+- To adjust the fade-out duration, set `fade` to a duration in milliseconds (default 500). Use `0` for instant changes.
 - To space prompts evenly, set `increment` to the number of beats between them. The default is one measure.
 - To display a title next to the metronome icon, set `song` to the title. This overrides the `song:` line in the prompt sheet.
 - To set the number of tempo units per minute, set `tempo` to a number from 1 to 600 (default 120).
@@ -105,11 +106,13 @@ This component has no dedicated keyboard shortcuts.
 
 ### Authoring
 
-Open **Settings** next to **Play** and check the tools you want to see. **Tick** shows the current beat. **All settings** shows or hides all seven tools. The tools stay in the toolbar when you close the menu. You can also call `showSettings("tempo,tick,loop")` or `showSettings("")` to hide them all.
+Open **Settings** next to **Play** to adjust the metronome in a side drawer. Changes take effect as you edit. Press <kbd>Esc</kbd> or close the drawer to return to the song. **Show tick** displays a counter starting at 0. With lyrics, the counter resets on each loop. Without lyrics, it resets on each measure.
 
-Change **BPM**, **Unit** or **Signature** while the metronome plays. Drag the **Accentuation** slider to adjust weak beats in steps of 0.1 from 0 to 1. A new signature starts a fresh measure on the next unscheduled click.
+Call `showSettings()` to open the full drawer, `showSettings("start,increment,fade,gap")` to show only timing fields or `showSettings("")` to close it.
 
-Check **Fullscreen** in **Settings**, then click the fullscreen button to center the current prompt horizontally and vertically on the screen. The controls remain available during playback. Press <kbd>Esc</kbd> or choose **Exit fullscreen** to return to the page.
+Change **BPM**, **Unit** or **Signature** while the metronome plays. Drag the **Accentuation** slider to adjust weak beats in steps of 0.1 from 0 to 1. Choose **Anticipation** to preview the next phrase one or two ticks early. The singing beat stays the same. A new signature starts a fresh measure on the next unscheduled click.
+
+In **Settings**, click **Fullscreen** to center the current prompt horizontally and vertically on the screen. The controls remain available during playback. Press <kbd>Esc</kbd> or choose **Exit fullscreen** to return to the page.
 
 #### Tempo unit
 
@@ -131,6 +134,8 @@ At 60 dotted quarters per minute, each group of three eighth notes lasts one sec
 
 #### Grouping beats
 
+Use **Groups** in **Settings**. For a 5/4 measure, type `3+2` or `2+3` without parentheses. A valid edit changes the accents without restarting the current measure. Invalid input leaves the last valid grouping in effect. Clear the field to remove the groups.
+
 Use parentheses to divide a measure into groups. The first beat of the measure has the loudest, brightest click. Each subsequent group starts with a lower, softer click that still stands out from the remaining beats. Group sizes must be positive integers whose sum equals the numerator.
 
 ```html
@@ -141,6 +146,8 @@ In `5/4 (3+2)`, beats **1** and **4** start groups. Beats 2, 3 and 5 play at hal
 
 #### Singing prompts
 
+Adjust phrase timing in the **Settings** drawer. **Start** sets the count-in and applies from the next cycle if singing has already started. **Increment** sets the default spacing in ticks. Explicit phrase offsets take priority. **Fade** sets the fade-out in milliseconds and **Gap** sets the blank ticks before the next preview.
+
 Write optional settings before `words:`. Attributes override matching settings in the text. Each line is one prompt. All words in a phrase appear and fade together, even when the phrase wraps onto multiple lines. Use `#` for comments. A positive integer after the final colon sets the number of beats **from this prompt to the next**.
 
 ```text
@@ -148,13 +155,14 @@ song: Rehearsal
 tempo: 120 n
 signature: 5/4 (3+2)
 accentuation: 0.5
-start: 10       # last beat of measure two
+start: 10       # two complete measures before singing
+anticipation: 2 # preview two ticks earlier
 increment: 5    # default spacing
 fade: 500       # milliseconds
 gap: 1          # blank beats between prompts
 loop: false     # set to true to repeat the count-in and prompts
 words:
-  quel ... tourment: 5
+  quel ... tourment: 0
   quel ... ennui: 5
   quel est-ce tourment
   quel est cet ennui
@@ -162,11 +170,13 @@ words:
   il est ... ici
 ```
 
-Press Play and count the very first click as beat 1. The prompts appear on beats 10, 15, 20, 25, 30 and 35. The first phrase finishes fading out on beat 14. The display stays blank for one beat before the next phrase fades in on beat 15. Both fades shorten if needed. A longer gap shortens the current prompt without moving the next cue. Each prompt keeps at least one beat, and the final prompt keeps its full duration. The counter advances even when the phrase repeats. With reduced motion enabled, the words change instantly. The last phrase finishes fading out on beat 40. With `loop: true`, beat 41 is the first beat of the next cycle. The first phrase returns on beat 50.
+The first click is tick 0. In 5/4 the first two measures cover ticks 0–4 and 5–9. At 120 BPM the first phrase appears in gray at tick 8 (4 seconds) and turns black at tick 10 (5 seconds), on the downbeat of the third measure. Tick 12 is blank. The second phrase appears in gray at tick 13 and turns black at tick 15. With `anticipation: 1`, the previews start at ticks 9 and 14. The singing ticks remain 10, 15, 20, 25, 30 and 35.
 
-To keep the metronome clicking without showing words, write `: 5` for five beats or `:` for the default duration (`increment`, or one measure if omitted). Empty lines are ignored.
+The gap comes before the next preview. If time is short, the gap and then the preview shrink to keep at least one singing beat. No preview can precede the first click. The preview stays a constant gray and changes color instantly on the singing beat. Only the end of a phrase fades out. This fade shortens to fit and is disabled with reduced motion. The final phrase keeps its full duration and ends at tick 40. With `loop: true`, that click becomes tick 0 of the next cycle. Singing resumes ten ticks later.
 
-Use `loop: false` or omit the setting to stop at the end of the last measure. The HTML `loop` attribute enables repetition even if the sheet says `loop: false`. Check **Loop** in **Settings** to display the button. Click the button to toggle repetition during playback. When highlighted, the sequence repeats. Switching it off lets the current sequence finish. Press Stop to end playback at any time. Without prompts, the metronome runs continuously.
+To keep the metronome clicking without singing, write `: 5` for five beats or `:` for the default duration (`increment`, or one measure if omitted). The next preview may appear during the last ticks of this rest. Empty lines are ignored.
+
+Use `loop: false` or omit the setting to stop at the end of the last measure. The HTML `loop` attribute enables repetition even if the sheet says `loop: false`. Click **Loop** in **Settings** to toggle repetition during playback. When highlighted, the sequence repeats. Switching it off lets the current sequence finish. Press Stop to end playback at any time. Without prompts, the metronome runs continuously.
 
 Set `--tp-metronome-prompt-size` to adjust the large text for your reading distance.
 
@@ -186,7 +196,8 @@ setting     = "song",         ":", [ text ]
             | "tempo-unit",   ":", ( "1/4" | "3/8" | "1/8" )
             | "signature",    ":", meter
             | "accentuation", ":", decimal
-            | "start",        ":", positive
+            | "start",        ":", integer
+            | "anticipation", ":", ( "1" | "2" )
             | "increment",    ":", positive
             | "fade",         ":", decimal
             | "gap",          ":", integer
@@ -198,7 +209,7 @@ denominator = "1" | "2" | "4" | "8" | "16" | "32" | "64" ;
 groups      = "(", count, { "+", count }, ")" ;
 count       = nonzero, [ digit ] ;
 
-prompt      = phrase, [ ":", positive ] | ":", [ positive ] ;
+prompt      = phrase, [ ":", integer ] | ":", [ positive ] ;
 phrase      = ? nonempty text after removing any final beat count, except a lone colon ? ;
 text        = ? one or more characters other than # or a line break ? ;
 positive    = { "0" }, nonzero, { digit } ;
@@ -220,25 +231,27 @@ Settings are optional and can appear in any order. If a setting occurs more than
 | `tempo-unit` | Quarter (`1/4`), dotted quarter (`3/8`) or eighth (`1/8`) | `1/4` |
 | `signature` | Numerator 1–99. Group sizes must add up to the numerator. | `4/4` |
 | `accentuation` | Weak beat volume from 0 to 1 in grouped measures | 0.5 |
-| `start` | Beat number of the first prompt, counting from 1 | Last beat of the second measure |
-| `increment` | Positive number of whole beats between prompts | One measure |
-| `fade` | Nonnegative duration in milliseconds for each fade | 500 |
-| `gap` | Whole beats without text before the next prompt | 1 |
+| `start` | Complete ticks before the first phrase offset | Two measures |
+| `anticipation` | Ticks of gray preview before singing (1 or 2) | 2 |
+| `increment` | Positive number of whole beats between phrase starts | One measure |
+| `fade` | Nonnegative duration in milliseconds for the fade-out | 500 |
+| `gap` | Whole beats without text before the next preview | 1 |
 | `loop` | `true` or `false` | `false` |
 
 A suffix on `tempo` and a separate `tempo-unit` line both set the unit. The last explicit unit wins. A bare `tempo` changes only the speed.
 
 **Reading prompt lines**
 
-| Line after `words:` | What appears | Beats until the next prompt |
+| Line after `words:` | What appears | Timing |
 | --- | --- | --- |
-| `First verse` | First verse | `increment` |
-| `Verse: repeat: 8` | Verse: repeat | 8 |
+| `First verse: 0` | First verse | On `start` |
+| `Second verse` | Second verse | `increment` beats after the first verse |
+| `Verse: repeat: 8` | Verse: repeat | 8 beats after the previous phrase starts |
 | `: 5` | Nothing | 5 |
 | `:` | Nothing | `increment` |
 | Empty line or comment | No new prompt | No beats added |
 
-Only a final colon followed by a number sets a duration. The number must be a positive whole number. A lone colon reserves a blank interval while the clicks continue. In the [sample file](examples/prompts.song), `song: hello world` sets the title and the two consecutive blank prompts reserve ten beats.
+A number after the last colon sets the singing time of the phrase on that line. The first offset is relative to `start` and defaults to zero. Later offsets are positive whole numbers relative to the start of the preceding phrase. For example, with `start: 10`, offsets of 0, 5 and 3 give singing ticks 10, 15 and 18. After a rest, the next phrase starts when the rest ends unless an explicit offset adds more beats. A lone colon reserves a blank interval while the clicks continue. In the [sample file](examples/prompts.song), `song: herediya` sets the title and the two consecutive blank prompts reserve ten beats.
 
 ### Programming
 
@@ -331,16 +344,8 @@ All tp-components and external tools used by this component are loaded automatic
 @summary Shared base class for tp-* components.
 -->
 <!--
-@tp-dependency tp-checkbox-list
-@summary Transforms a list into a group of checkboxes.
--->
-<!--
-@tp-dependency tp-divider
-@summary Visual separator for menus, dropdowns, toolbars, and layouts.
--->
-<!--
-@tp-dependency tp-dropdown
-@summary Dropdown menu component.
+@tp-dependency tp-drawer
+@summary Drawer overlay component.
 -->
 <!--
 @tp-dependency tp-fullscreen
@@ -362,16 +367,19 @@ All tp-components and external tools used by this component are loaded automatic
 @tp-dependency tp-radio-list
 @summary Transforms a list into a group of radio buttons.
 -->
+<!--
+@tp-dependency tp-textfield
+@summary Single-line and automatically growing multiline text field.
+-->
 
 - [`<tp-base>`](#/components/base/index.md) : Shared base class for tp-* components.
-- [`<tp-checkbox-list>`](#/components/checkbox-list/index.md) : Transforms a list into a group of checkboxes.
-- [`<tp-divider>`](#/components/divider/index.md) : Visual separator for menus, dropdowns, toolbars, and layouts.
-- [`<tp-dropdown>`](#/components/dropdown/index.md) : Dropdown menu component.
+- [`<tp-drawer>`](#/components/drawer/index.md) : Drawer overlay component.
 - [`<tp-fullscreen>`](#/components/fullscreen/index.md) : Fullscreen controller button.
 - [`<tp-icon>`](#/components/icon/index.md) : SVG icon component with inline, URL, and registry sources.
 - [`<tp-icon-button>`](#/components/icon-button/index.md) : Accessible icon button component.
 - [`<tp-numberfield>`](#/components/numberfield/index.md) : Numeric field with an optional native range slider.
 - [`<tp-radio-list>`](#/components/radio-list/index.md) : Transforms a list into a group of radio buttons.
+- [`<tp-textfield>`](#/components/textfield/index.md) : Single-line and automatically growing multiline text field.
 
 ### External
 

@@ -60,6 +60,7 @@ The initial viewer source comes from `src`, then `value`, then the internal scri
 
 ### Initial configuration
 
+- To preview lyrics in gray before singing, set `anticipation` to `2` ticks (default) or `1` tick. The attribute overrides the song setting.
 - To populate the song tree, set `dir-songs` to the URL of a directory containing [metronome prompt sheets](#/components/metronome/index.md#prompt-sheet-grammar-ebnf).
 - To override the BPM unit in the prompt sheet, set `tempo-unit` to `1/4` (quarter), `3/8` (dotted quarter) or `1/8` (eighth).
 - To display a title next to the metronome icon, set `song` to the title. This overrides the `song:` line in the prompt sheet.
@@ -83,6 +84,8 @@ The initial viewer source comes from `src`, then `value`, then the internal scri
 
 ### Authoring
 
+The player and playlist share the same example directory. Select `prompts.song` in the player or **herediya** in the playlist to rehearse the same song.
+
 #### Song directory
 
 Use the `.song` extension for UTF-8 prompt sheets. The file tree marks these files with the metronome icon. Existing `.txt` sheets still open.
@@ -91,6 +94,7 @@ The player first requests `index.json` in the song directory. On static hosting,
 
 ```json
 [
+  "prompts.song",
   "Warm-up.song",
   "Practice/Count in five.song",
   "Practice/Quiet beats.song"

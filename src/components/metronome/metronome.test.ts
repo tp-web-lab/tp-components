@@ -86,7 +86,7 @@ describe("tp-metronome", () => {
 		expect(title?.textContent).toBe("");
 	});
 
-	it("selects individual or all controls without restarting playback", () => {
+	it("opens the settings drawer, filters fields and preserves playback", () => {
 		const panel = element.querySelector<HTMLElement>(
 			"[data-tp-metronome-settings]",
 		);
@@ -100,58 +100,39 @@ describe("tp-metronome", () => {
 			),
 		).toBeTruthy();
 		expect(element.loop).toBe(false);
-		expect(panel.hidden).toBe(true);
+		const drawer = panel.closest("tp-drawer");
+		if (!drawer) throw Error("Missing settings drawer");
+		expect(drawer.hasAttribute("open")).toBe(false);
 		expect(button.getAttribute("aria-expanded")).toBe("false");
 		element.play();
 		button.click();
 		expect(button.getAttribute("aria-expanded")).toBe("true");
-		expect(panel.hidden).toBe(true);
-		const checks = element.querySelectorAll<HTMLInputElement>(
-			":scope > tp-dropdown input",
-		);
-		expect(checks).toHaveLength(8);
-		const [all, tempo, , signature, , , loop] = checks;
-		if (!all || !tempo || !signature || !loop)
-			throw Error("Missing checkboxes");
-		tempo.click();
-		loop.click();
-		expect(element.loop).toBe(false);
-		expect(panel.hidden).toBe(false);
-		expect(all.indeterminate).toBe(true);
+		expect(drawer.hasAttribute("open")).toBe(true);
 		const visible = () =>
 			Array.from(panel.children).filter(
 				(control) => !control.hasAttribute("hidden"),
 			);
-		expect(visible()).toEqual([
-			panel.firstElementChild,
-			panel.querySelector('[name="loop"]'),
-		]);
+		expect(visible()).toHaveLength(13);
+		const tick = panel.querySelector<HTMLInputElement>("input[type=checkbox]");
+		tick?.click();
+		expect(element.querySelector("strong")?.hidden).toBe(false);
 		element.toggleSettings();
 		expect(button.getAttribute("aria-expanded")).toBe("false");
-		expect(visible()).toHaveLength(2);
-		element.signature = "13/8 (3+3+3+4)";
-		expect(visible()).toHaveLength(2);
-		button.click();
-		all.click();
-		expect(all.indeterminate).toBe(false);
-		expect(visible()).toHaveLength(7);
-		expect(Array.from(panel.children, (child) => child.localName)).toEqual([
-			"tp-numberfield",
-			"tp-radio-list",
-			"tp-radio-list",
-			"tp-numberfield",
-			"strong",
-			"tp-icon-button",
-			"tp-fullscreen",
-		]);
-		all.click();
-		expect(panel.hidden).toBe(true);
 		element.showSettings("signature,fullscreen");
-		expect(signature.checked).toBe(true);
 		expect(visible().map((control) => control.localName)).toEqual([
 			"tp-radio-list",
 			"tp-fullscreen",
 		]);
+		element.signature = "13/8 (3+3+3+4)";
+		expect(visible()).toHaveLength(2);
+		drawer
+			.querySelector<HTMLButtonElement>("[data-tp-drawer-close] button")
+			?.click();
+		expect(drawer.hasAttribute("open")).toBe(false);
+		button.click();
+		expect(visible()).toHaveLength(13);
+		element.showSettings("");
+		expect(drawer.hasAttribute("open")).toBe(false);
 		expect(element.playing).toBe(true);
 	});
 
@@ -171,7 +152,7 @@ describe("tp-metronome", () => {
 				expect(timbres[index]).toBe("sine");
 				expect(peaks[index]).toBe(index % beats === 0 ? 0.35 : 0.22);
 			}
-			expect(element.querySelector("strong")?.textContent).toBe("1");
+			expect(element.querySelector("strong")?.textContent).toBe("0");
 		},
 	);
 
@@ -181,11 +162,17 @@ describe("tp-metronome", () => {
 		expect(element.increment).toBe(5);
 		expect(element.accentuation).toBe(0.5);
 		await Promise.resolve();
+		const menu = element.querySelector("tp-radio-list[label=Signature]");
+		if (!menu) throw Error("Missing signature menu");
 		expect(
-			element.querySelector(
-				"tp-radio-list[label='Signature'] [data-tp-choice-select]",
-			)?.textContent,
-		).toContain("5/4 (3+2)");
+			menu.querySelector("[data-tp-choice-select]")?.textContent,
+		).toContain("5/4");
+		expect(menu.textContent).not.toContain("(3+2)");
+		const labels = Array.from(menu.querySelectorAll("li"), (item) =>
+			item.textContent?.trim(),
+		);
+		expect(labels.filter((label) => label === "5/4")).toHaveLength(1);
+		expect(element.signature).toBe("5/4 (3+2)");
 		element.play();
 		vi.advanceTimersByTime(4500);
 		const bar = [0.52, 0.11, 0.11, 0.31, 0.11];
@@ -193,6 +180,21 @@ describe("tp-metronome", () => {
 		expect(clicks.slice(0, 5).map((click) => click.frequency)).toEqual([
 			1500, 900, 900, 1200, 900,
 		]);
+		element.showSettings("groups");
+		const groups = element.querySelector("tp-textfield");
+		const input = groups?.querySelector("input");
+		if (!groups || !input) throw Error("Missing groups field");
+		expect(groups.hidden).toBe(false);
+		expect(groups.value).toBe("3+2");
+		vi.advanceTimersByTime(600);
+		input.value = "2+3";
+		input.dispatchEvent(new Event("input", { bubbles: true }));
+		expect(element.signature).toBe("5/4 (2+3)");
+		vi.advanceTimersByTime(1400);
+		expect(clicks.slice(10).map((click) => click.frequency)).toEqual([
+			1500, 900, 1200, 900,
+		]);
+		expect(close).not.toHaveBeenCalled();
 	});
 
 	it("keeps the measure distinct from group starts even with weak beats at full gain", () => {
@@ -215,7 +217,7 @@ describe("tp-metronome", () => {
 			"signature: 5/4 (3+2)\naccentuation: 0\nstart: 2\ngap: 0\nwords:\nFirst\nNext";
 		element.play();
 		vi.advanceTimersByTime(500);
-		expect(element.querySelector("strong")?.textContent).toBe("2");
+		expect(element.querySelector("strong")?.textContent).toBe("1");
 		expect(
 			element.querySelector("[data-tp-metronome-prompt]")?.textContent,
 		).toBe("First");
@@ -334,16 +336,54 @@ describe("tp-metronome", () => {
 		expect(close).not.toHaveBeenCalled();
 	});
 
-	it("counts dotted quarters in 6/8 and advances prompts by eighth notes", () => {
+	it("switches from gray on the audible eighth-note tick in 6/8 with output latency", () => {
+		vi.stubGlobal(
+			"AudioContext",
+			class extends TestAudio {
+				outputLatency = 0.04;
+				getOutputTimestamp() {
+					return {
+						contextTime: Math.max(0, (Date.now() - 40) / 1000),
+						performanceTime: performance.now(),
+					};
+				}
+			},
+		);
 		element.value =
-			"tempo: 60\ntempo-unit: 3/8\nsignature: 6/8 (3+3)\nstart: 4\nwords:\nSecond group: 3";
+			"tempo: 60\ntempo-unit: 3/8\nsignature: 6/8 (3+3)\nstart: 2\nincrement: 3\nwords:\nSecond group: 1";
 		expect(element.tempoUnit).toBe("3/8");
 		element.play();
-		vi.advanceTimersByTime(999);
+		expect(element.anticipation).toBe(2);
+		element.showSettings("anticipation,tick");
+		const menu = element.querySelector<HTMLElementTagNameMap["tp-radio-list"]>(
+			"tp-radio-list[label=Anticipation]",
+		);
+		if (!menu) throw Error("Missing anticipation menu");
+		expect(menu.hidden).toBe(false);
+		expect(menu.value).toBe("2");
+		menu.selectChoice(1);
+		expect(element.anticipation).toBe(1);
+		menu.selectChoice(2);
+		expect(element.anticipation).toBe(2);
+		vi.advanceTimersByTime(373);
 		const prompt = () =>
 			element.querySelector("[data-tp-metronome-prompt]")?.textContent;
 		expect(prompt()).toBe("");
 		vi.advanceTimersByTime(1);
+		const display = element.querySelector("[data-tp-metronome-prompt]");
+		expect(prompt()).toBe("Second group");
+		expect(display?.hasAttribute("data-preview")).toBe(true);
+		vi.advanceTimersByTime(626);
+		// The click has been rendered at 1 s, but has not reached the output yet.
+		expect(display?.hasAttribute("data-preview")).toBe(true);
+		vi.advanceTimersByTime(39);
+		const tick = element.querySelector("[data-tp-metronome-output] strong");
+		expect(tick?.textContent).toBe("2");
+		expect(display?.hasAttribute("data-preview")).toBe(true);
+		vi.advanceTimersByTime(1);
+		expect(tick?.textContent).toBe("3");
+		expect(clicks[3]?.time).toBeCloseTo(1);
+		expect(display?.hasAttribute("data-preview")).toBe(false);
 		expect(prompt()).toBe("Second group");
 		vi.advanceTimersByTime(1000);
 		expect(clicks).toHaveLength(6);
@@ -496,7 +536,7 @@ describe("tp-metronome", () => {
 	});
 	it("synchronizes custom signatures and restores an invalid tempo edit", async () => {
 		element.setTempo(90);
-		element.setSignature("11/16");
+		element.setSignature("11/16 (3+3+3+2)");
 		await Promise.resolve();
 		const input = element.querySelector("tp-numberfield input");
 		if (!(input instanceof HTMLInputElement)) throw new Error("Missing input");
@@ -506,6 +546,10 @@ describe("tp-metronome", () => {
 				"tp-radio-list[label='Signature'] [data-tp-choice-select]",
 			)?.textContent,
 		).toContain("11/16");
+		expect(
+			element.querySelector("tp-radio-list[label=Signature]")?.textContent,
+		).not.toContain("(3+3+3+2)");
+		expect(element.signature).toBe("11/16 (3+3+3+2)");
 		input.value = "0";
 		input.dispatchEvent(new Event("change", { bubbles: true }));
 		expect(input.value).toBe("90");
@@ -539,12 +583,13 @@ describe("tp-metronome", () => {
 		expect(element.playing).toBe(false);
 		expect(element.textContent).toContain("Audio unavailable");
 	});
-	it("displays repeated words and phrases exactly on the requested beats", () => {
+	it("previews repeated phrases and marks the exact singing beats", () => {
 		element.value = `tempo : 120
 signature : 5/4
+anticipation: 1
 words : # cues
-  tourment: 10 # hold for two measures
-  ennui : 5
+  tourment:0 # on start
+  ennui : 10
   tourment # default
   ennui
   loin d'ici
@@ -569,30 +614,37 @@ words : # cues
 		vi.advanceTimersByTime(4499);
 		expect(prompt()).toBe("");
 		for (const [tick, text, index, end] of [
-			[10, "tourment", 1, 19],
-			[20, "ennui", 2, 23],
+			[10, "tourment", 1, 18],
+			[20, "ennui", 2, 22],
 			[25, "tourment", 3, 26],
-			[30, "ennui", 4, 34],
-			[35, "loin d'ici", 5, 39],
+			[30, "ennui", 4, 33],
+			[35, "loin d'ici", 5, 38],
 			[40, "loin d'ici", 6, 45],
 		] as const) {
 			vi.advanceTimersByTime((tick - 1) * 500 - Date.now() - 1);
 			expect(prompt()).toBe("");
 			vi.advanceTimersByTime(1);
 			expect(prompt()).toBe(text);
+			expect(display.hasAttribute("data-preview")).toBe(true);
+			expect(animate).toHaveBeenCalledTimes(index - 1);
+			vi.advanceTimersByTime(499);
+			expect(display.hasAttribute("data-preview")).toBe(true);
+			vi.advanceTimersByTime(1);
+			expect(prompt()).toBe(text);
+			expect(element.querySelector("strong")?.textContent).toBe(String(tick));
+			expect(clicks[tick]).toEqual({ time: tick / 2, frequency: 1500 });
+			expect(display.hasAttribute("data-preview")).toBe(false);
 			expect(
 				element.querySelector("[data-tp-metronome-position]")?.textContent,
 			).toBe(`${index}/6`);
-			const entrance = animate.mock.calls.at(-2);
 			const exit = animate.mock.calls.at(-1);
-			expect(entrance?.[0]).toEqual([{ opacity: 0 }, { opacity: 1 }]);
 			expect(exit?.[0]).toEqual([{ opacity: 1 }, { opacity: 0 }]);
 			const visible = (end - tick) * 500;
 			const duration = Math.min(element.fade, visible / 2);
-			expect(entrance?.[1].duration).toBe(duration);
 			expect(exit?.[1]).toMatchObject({ duration, delay: visible - duration });
 			vi.advanceTimersByTime(visible - 1);
 			expect(prompt()).toBe(text);
+			expect(element.playing).toBe(true);
 			vi.advanceTimersByTime(1);
 			expect(prompt()).toBe("");
 			if (index === 1) {
@@ -603,11 +655,7 @@ words : # cues
 			if (index === 3) element.removeAttribute("gap");
 			if (index === 2) element.fade = 4000;
 		}
-		expect(element.playing).toBe(true);
-		vi.advanceTimersByTime(499);
-		expect(element.playing).toBe(true);
 		expect(clicks).toHaveLength(45);
-		vi.advanceTimersByTime(1);
 		expect(element.playing).toBe(false);
 		expect(close).toHaveBeenCalledOnce();
 		expect(
@@ -623,7 +671,7 @@ words : # cues
 		element.remove();
 		element = document.createElement("tp-metronome");
 		element.innerHTML =
-			'<script type="tp/metronome">tempo: 60\nsignature: 3/4\nstart: 3\nincrement: 2\nfade: 720 # ms\ngap: 2 # beats\nwords:\n  One\n  Two: 4\n  Three</script>';
+			'<script type="tp/metronome">tempo: 60\nsignature: 3/4\nstart: 3\nincrement: 2\nanticipation: 1\nfade: 720 # ms\ngap: 2 # beats\nwords:\n  One\n  Two\n  Three: 4</script>';
 		document.body.append(element);
 		expect(element.tempo).toBe(60);
 		expect(element.start).toBe(3);
@@ -646,14 +694,26 @@ words : # cues
 		expect(element.gap).toBe(2);
 		element.setAttribute("gap", "1");
 		expect(element.gap).toBe(1);
-		element.start = 1;
+		element.anticipation = 2;
+		expect(element.anticipation).toBe(2);
+		element.removeAttribute("anticipation");
+		expect(element.anticipation).toBe(1);
+		element.showSettings("start,increment,fade,gap");
+		const fields = Array.from(
+			element.querySelectorAll("tp-numberfield"),
+		).filter((field) => !field.hidden);
+		expect(fields.map((field) => field.value)).toEqual(["3", "2", "720", "1"]);
+		element.start = 0;
 		element.increment = 3;
+		expect(fields.map((field) => field.value)).toEqual(["0", "3", "720", "1"]);
 		element.play();
 		vi.advanceTimersByTime(1);
 		expect(prompt()).toContain("One");
 		element.tempo = 120;
-		vi.advanceTimersByTime(1000);
+		vi.advanceTimersByTime(500);
 		expect(prompt()).toBe("");
+		vi.advanceTimersByTime(500);
+		expect(display.hasAttribute("data-preview")).toBe(true);
 		vi.advanceTimersByTime(500);
 		expect(prompt()).toContain("Two");
 		element.removeAttribute("gap");
@@ -676,7 +736,7 @@ words : # cues
 			'<script type="tp/metronome">tempo: 90\nwords:\n  Inline</script>';
 		vi.stubGlobal(
 			"fetch",
-			vi.fn(async () => new Response("tempo: 150\nstart: 1\nwords:\n  File")),
+			vi.fn(async () => new Response("tempo: 150\nstart: 0\nwords:\n  File")),
 		);
 		element.value = "tempo: 100\nwords:\n  Value";
 		element.src = "/cues.txt";
@@ -693,7 +753,7 @@ words : # cues
 	it("accepts a late script and treats prompts as plain text", async () => {
 		const script = document.createElement("script");
 		script.type = "tp/metronome";
-		script.textContent = "start: 1\nwords:\n  <b>Hello</b>";
+		script.textContent = "start: 0\nwords:\n  <b>Hello</b>";
 		element.append(script);
 		await Promise.resolve();
 		element.play();
@@ -704,11 +764,11 @@ words : # cues
 	});
 	it("repeats complete phrases and the count-in without an extra beat or audio restart", async () => {
 		element.value = `signature: 3/4
-start: 2
+start: 1
 loop: true # repeat
 gap: 0
 words:
-  quel ... tourment: 2
+  quel ... tourment: 0
   il est parti...loin d'ici: 2`;
 		const prompt = () =>
 			element.querySelector("[data-tp-metronome-prompt]")?.textContent;
@@ -747,11 +807,15 @@ words:
 		vi.advanceTimersByTime(1000);
 		expect(prompt()).toBe("il est parti...loin d'ici");
 		vi.advanceTimersByTime(1500);
-		expect(prompt()).toBe("");
+		expect(prompt()).toBe("quel ... tourment");
+		expect(
+			element.querySelector("[data-tp-metronome-prompt][data-preview]"),
+		).toBeTruthy();
 		expect(clicks.map((click) => click.time)).toEqual([
 			0, 0.5, 1, 1.5, 2, 2.5, 3,
 		]);
 		expect(clicks[6]?.frequency).toBe(1500);
+		expect(element.querySelector("strong")?.textContent).toBe("0");
 		expect(close).not.toHaveBeenCalled();
 		vi.advanceTimersByTime(500);
 		expect(prompt()).toBe("quel ... tourment");
@@ -777,7 +841,7 @@ words:
 		element.setAttribute("loop", "");
 		expect(button?.getAttribute("aria-pressed")).toBe("true");
 		element.value =
-			"start: 1\nloop: false\nwords:\n  Part 1:  two words ... here: 4";
+			"start: 0\nloop: false\nwords:\n  Part 1:  two words ... here: 0";
 		element.play();
 		vi.advanceTimersByTime(1999);
 		const prompt = element.querySelector("[data-tp-metronome-prompt]");
@@ -795,23 +859,25 @@ words:
 		"keeps clicking through explicit and default blank prompts (increment %i)",
 		(increment) => {
 			element.value = `tempo: 120
-start: 1
+start: 0
 gap: 0
 increment: ${increment}
 words:
-  Before: 1
+  Before: 0
   : 5
   : # default duration
 
   After`;
 			const display = element.querySelector("[data-tp-metronome-prompt]");
 			element.play();
-			vi.advanceTimersByTime(1);
+			vi.advanceTimersByTime((increment - 1) * 500 + 1);
 			expect(display?.textContent).toBe("Before");
 			for (let beat = 0; beat < 5 + increment; beat++) {
 				vi.advanceTimersByTime(500);
-				expect(display?.textContent).toBe("");
-				expect(clicks.at(-1)?.time).toBe((beat + 1) / 2);
+				const preview = beat >= 3 + increment;
+				expect(display?.textContent).toBe(preview ? "After" : "");
+				expect(display?.hasAttribute("data-preview")).toBe(preview);
+				expect(clicks.at(-1)?.time).toBe((beat + increment) / 2);
 			}
 			vi.advanceTimersByTime(500);
 			expect(display?.textContent).toBe("After");
@@ -819,7 +885,7 @@ words:
 	);
 
 	it("rejects zero increments and recovers when the source changes", () => {
-		element.value = "words:\n  Hello: 0";
+		element.value = "words:\n  Hello: 0\n  World: 0";
 		expect(element.querySelector("[role=status]")?.textContent).toContain(
 			"increment",
 		);
@@ -827,11 +893,16 @@ words:
 		expect(element.querySelector("[role=status]")?.textContent).toContain(
 			"fade",
 		);
+		element.value = "anticipation: 3\nwords:\n  Hello";
+		expect(element.querySelector("[role=status]")?.textContent).toContain(
+			"anticipation",
+		);
 		element.value = "gap: -1\nwords:\n  Hello";
 		expect(element.querySelector("[role=status]")?.textContent).toContain(
 			"gap",
 		);
-		element.value = "start: 1\nfade: 0\ngap: 0\nwords:\n  Hello: 3\n  World";
+		element.value =
+			"start: 0\nanticipation: 1\nfade: 0\ngap: 0\nwords:\n  Hello: 0\n  World: 3";
 		expect(element.gap).toBe(0);
 		expect(element.fade).toBe(0);
 		const animate = vi.fn();
@@ -841,19 +912,24 @@ words:
 		element.play();
 		vi.advanceTimersByTime(1);
 		expect(element.textContent).toContain("Hello");
-		vi.advanceTimersByTime(1498);
+		expect(display.hasAttribute("data-preview")).toBe(false);
+		expect(element.querySelector("strong")?.textContent).toBe("0");
+		vi.advanceTimersByTime(998);
 		expect(display.textContent).toBe("Hello");
 		vi.advanceTimersByTime(1);
 		expect(display.textContent).toBe("World");
+		expect(display.hasAttribute("data-preview")).toBe(true);
+		vi.advanceTimersByTime(500);
+		expect(display.hasAttribute("data-preview")).toBe(false);
 		expect(animate).not.toHaveBeenCalled();
-		// World starts on beat 4 and occupies beats 4–7. Beat 8 completes the bar.
+		// World occupies ticks 3–6. Tick 7 completes the bar.
 		vi.advanceTimersByTime(2000);
 		expect(display.textContent).toBe("");
 		expect(element.playing).toBe(true);
 		vi.advanceTimersByTime(500);
 		expect(element.playing).toBe(false);
 		expect(clicks).toHaveLength(8);
-		element.value = "start: 1\nwords:\n  Full bar: 4";
+		element.value = "start: 0\nwords:\n  Full bar: 0";
 		element.play();
 		vi.advanceTimersByTime(2000);
 		expect(element.playing).toBe(false);

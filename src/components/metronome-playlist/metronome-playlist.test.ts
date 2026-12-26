@@ -53,6 +53,10 @@ it("numbers songs by title across folders and opens the corresponding file", asy
 		"Summer (B/Verse.song)",
 	]);
 	await vi.waitFor(() => expect(metronome.song).toBe("Autumn: Waltz"));
+	playlist.setAttribute("anticipation", "1");
+	expect(metronome.anticipation).toBe(1);
+	playlist.removeAttribute("anticipation");
+	expect(metronome.anticipation).toBe(2);
 	expect(metronome.playing).toBe(false);
 	expect(list.querySelector("input")?.checked).toBe(true);
 	const button = (name: string) =>

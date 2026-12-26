@@ -67,6 +67,7 @@ function fallbackTitle(path: string) {
  *
  * @summary Lists songs from a directory and its subdirectories in one list for rehearsal with a metronome.
  * @tagname tp-metronome-playlist
+ * @attr {number} anticipation = 2 - Override the gray preview duration in ticks (1 or 2).
  * @attr {string} dir-songs = "" - URL of the song directory.
  * @see tp-metronome-player - Browse folders and edit song files in a viewer.
  * @example
@@ -78,7 +79,7 @@ export class TpMetronomePlaylist extends TpRenderable {
 		cssText: style,
 	};
 	static override get observedAttributes() {
-		return ["dir-songs", "data-tp-markdown-source"];
+		return ["dir-songs", "data-tp-markdown-source", "anticipation"];
 	}
 	private readonly metronome = document.createElement("tp-metronome");
 	private readonly previous = document.createElement("tp-icon-button");
@@ -135,10 +136,15 @@ export class TpMetronomePlaylist extends TpRenderable {
 		this.request?.abort();
 	}
 	protected override attributeChangedCallback(
-		_name: string,
+		name: string,
 		previous: string | null,
 		value: string | null,
 	) {
+		if (name === "anticipation") {
+			if (value === null) this.metronome.removeAttribute(name);
+			else this.metronome.setAttribute(name, value);
+			return;
+		}
 		if (previous !== value && this.isConnected && this.contains(this.metronome))
 			void this.reloadSongs();
 	}

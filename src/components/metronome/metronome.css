@@ -6,17 +6,48 @@ tp-metronome {
   column-gap: 0.6em;
   container-type: inline-size;
   font-variant-numeric: tabular-nums;
-  --tp-metronome-tempo-width: 10em;
+  --tp-metronome-tempo-width: 100%;
   --tp-metronome-prompt-size: clamp(2em, 8vw, 5em);
 }
 
-tp-metronome > [data-tp-generated] > tp-numberfield:not([range]) {
-  --tp-numberfield-inline-size: var(--tp-metronome-tempo-width);
+tp-metronome [data-tp-metronome-settings] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-tp-metronome > [data-tp-generated] > tp-numberfield[range] {
-  --tp-numberfield-inline-size: var(--tp-metronome-accentuation-width, 18em);
-  max-inline-size: 100%;
+tp-metronome [data-tp-metronome-settings] > :is(tp-numberfield, tp-textfield, tp-radio-list) {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+tp-metronome [data-tp-metronome-settings] :is([data-tp-textfield-label], [data-tp-numberfield-label], tp-radio-list[data-tp-choice-label-position="start"]) {
+  grid-template-columns: 6.8em minmax(0, 1fr);
+  column-gap: 0.75em;
+}
+
+tp-metronome [data-tp-metronome-settings] > tp-numberfield[label="BPM"] {
+  inline-size: min(100%, var(--tp-metronome-tempo-width));
+}
+
+tp-metronome [data-tp-metronome-settings] > tp-numberfield[range] {
+  inline-size: min(100%, var(--tp-metronome-accentuation-width, 100%));
+}
+
+tp-metronome [data-tp-metronome-settings] > tp-numberfield[label="Start"] {
+  border-block-start: 1px solid var(--tp-neutral-stroke-soft);
+  padding-block-start: 0.75rem;
+}
+
+tp-metronome [data-tp-metronome-settings] > [hidden] {
+  display: none !important;
+}
+
+tp-metronome [data-tp-metronome-settings] + [role="status"] {
+  color: var(--tp-danger-text-colorful);
 }
 
 tp-metronome > [data-tp-metronome-toolbar] {
@@ -43,38 +74,15 @@ tp-metronome > [data-tp-metronome-toolbar] > tp-icon-button[name="settings"] {
   grid-column: 3;
 }
 
-tp-metronome > [data-tp-metronome-settings] {
-  grid-area: 1 / 2;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.6em;
-}
-
-tp-metronome > [data-tp-metronome-settings][hidden] {
-  display: none;
-}
-
-@container (max-width: 35em) {
-  tp-metronome > [data-tp-metronome-settings] {
-    grid-area: 2 / 1 / auto / -1;
-    margin-block-start: 0.6em;
-  }
-}
-
 tp-metronome > [data-tp-metronome-output] {
   grid-column: 1 / -1;
   text-align: center;
 }
 
-tp-metronome > [data-tp-generated] > tp-radio-list[select] {
-  margin: 0;
-}
-
 tp-metronome > [data-tp-generated] > strong {
   text-align: center;
   min-inline-size: 2ch;
+  margin-inline-end: 0.75em;
   color: var(--tp-brand-text-colorful, currentColor);
 }
 
@@ -86,12 +94,18 @@ tp-metronome [data-tp-metronome-prompt]:not([hidden]) {
   display: block;
   min-inline-size: 0;
   min-block-size: 1.2em;
+  transition: none;
+  color: light-dark(var(--tp-neutral-950), var(--tp-neutral-50));
   font-size: var(--tp-metronome-prompt-size);
   line-height: 1.2;
   font-weight: 700;
   text-align: center;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+tp-metronome [data-tp-metronome-prompt][data-preview] {
+  color: light-dark(var(--tp-neutral-200), var(--tp-neutral-500));
 }
 
 tp-metronome [data-tp-metronome-position]:empty {
@@ -126,26 +140,3 @@ tp-metronome [data-tp-choice-icon] {
   margin-inline-end: 0.3em;
   vertical-align: middle;
 }
-
-tp-metronome > [data-tp-metronome-settings] > [hidden] {
-  display: none !important;
-}
-
-tp-metronome > tp-dropdown {
-  inline-size: max-content;
-  max-block-size: calc(100dvh - 1rem);
-  overflow-y: auto;
-  padding: .5rem;
-  background: var(--tp-paper-color);
-  color: var(--tp-text-body);
-  border-color: var(--tp-neutral-stroke-mid);
-}
-
-tp-metronome > tp-dropdown > tp-divider { margin-block: .4rem; }
-tp-metronome > tp-dropdown tp-checkbox-list {
-  display: block;
-  margin: 0;
-  --tp-checkbox-list-marker-width: 0px;
-  --tp-checkbox-list-marker-gap: 0px;
-}
-tp-metronome > tp-dropdown tp-checkbox-list > ul { padding-inline-start: 0; }
