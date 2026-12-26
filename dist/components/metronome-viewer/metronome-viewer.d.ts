@@ -51,6 +51,7 @@ import { TpGraphicViewer } from "../markup-viewer/graphic-viewer.js";
  * @cssprop [--tp-metronome-viewer-language-help-width=min(34rem, 100vw)] Width of the syntax cheat sheet.
  * @cssprop [--tp-metronome-viewer-panel-gap=0] Space between the editor and preview.
  * @cssprop [--tp-metronome-viewer-panel-threshold=60rem] Width below which panels stack.
+ * @attr {number} anticipation = 2 - Override the gray preview duration in ticks (1 or 2).
  * @attr {string} song = "" - Override the song title in the prompt sheet.
  * @attr {"1/4" | "3/8" | "1/8"} tempo-unit = "1/4" - Override the tempo unit in the prompt sheet.
  * @attr {number} accentuation = 0.5 - Relative volume of weak beats in a grouped meter, from 0 (silent) to 1 (normal).

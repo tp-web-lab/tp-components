@@ -31,6 +31,7 @@ import "../sidebar/sidebar.js";
  *
  * @summary Lets you browse a song directory and rehearse the selected song with a metronome.
  * @tagname tp-metronome-player
+ * @attr {number} anticipation = 2 - Override the gray preview duration in ticks (1 or 2).
  * @attr {string} dir-songs = "" - URL of the song directory.
  * @attr {string} song = "" - Override the song title in the prompt sheet.
  * @attr {"1/4" | "3/8" | "1/8"} tempo-unit = "1/4" - Override the tempo unit in the prompt sheet.

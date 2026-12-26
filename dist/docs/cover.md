@@ -95,7 +95,7 @@ footer
 ::::: center { intrinsic }
 Jacques Tisseau with Github Copilot and openAI GPT-6.3
 
-Update 2026/12/25
+Update 2026/12/26
 
 [European Union Public Licence v. 1.2](https://eupl.eu/1.2/en/)
 :::::

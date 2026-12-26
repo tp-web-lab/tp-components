@@ -49,6 +49,7 @@ Javascript API
 
 ### Initial configuration
 
+- To preview lyrics in gray before singing, set `anticipation` to `2` ticks (default) or `1` tick. The attribute overrides the song setting.
 - To list songs from all subdirectories, set `dir-songs` to the URL of a directory containing [metronome prompt sheets](#/components/metronome/index.md#prompt-sheet-grammar-ebnf).
 - To select a help manifest, set `data-tp-help-src` to its URL.
 - To resolve relative links against another document, set `data-tp-markdown-source` to its URL.
@@ -62,6 +63,8 @@ Javascript API
 - To select the previous or next song in the focused list, press <kbd>↑</kbd>/<kbd>↓</kbd>.
 
 ### Authoring
+
+The player and playlist share the same example directory. Select `prompts.song` in the player or **herediya** in the playlist to rehearse the same song.
 
 Use the [same song directory as the metronome player](#/components/metronome-player/index.md#song-directory). On static sites, include an `index.json` array of relative file paths. Otherwise, the server must provide HTML directory listings.
 

@@ -20,6 +20,15 @@
       "default": "0.5"
     },
     {
+      "name": "anticipation",
+      "description": "Override the gray preview duration in ticks (1 or 2).",
+      "reflected": false,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "2"
+    },
+    {
       "name": "dir-songs",
       "description": "URL of the song directory.",
       "reflected": true,

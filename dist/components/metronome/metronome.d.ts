@@ -7,16 +7,8 @@
  * @summary Shared base class for tp-* components.
  */
 /**
- * @tp-dependency tp-checkbox-list
- * @summary Transforms a list into a group of checkboxes.
- */
-/**
- * @tp-dependency tp-divider
- * @summary Visual separator for menus, dropdowns, toolbars, and layouts.
- */
-/**
- * @tp-dependency tp-dropdown
- * @summary Dropdown menu component.
+ * @tp-dependency tp-drawer
+ * @summary Drawer overlay component.
  */
 /**
  * @tp-dependency tp-fullscreen
@@ -39,17 +31,44 @@
  * @summary Transforms a list into a group of radio buttons.
  */
 /**
+ * @tp-dependency tp-textfield
+ * @summary Single-line and automatically growing multiline text field.
+ */
+/**
  * @credit tp-utilities https://www.npmjs.com/package/@tp/tp-utilities
  * @summary Shared parsers, games and rendering utilities.
  */
-import { type TempoUnit } from "./prompts.js";
+import { fadeMilliseconds, nonnegativeInteger, positiveInteger, type TempoUnit } from "./prompts.js";
 import "../fullscreen/fullscreen.js";
 import "../icon-button/icon-button.js";
 import "../icon/icon.js";
 import "../numberfield/numberfield.js";
 import "../radio-list/radio-list.js";
+import "../textfield/textfield.js";
 import { type TpComponentStyle, TpRenderable } from "../base/base.js";
-export type MetronomeSetting = "tempo" | "tempo-unit" | "signature" | "accentuation" | "loop";
+declare const timingSettings: readonly [{
+    readonly key: "start";
+    readonly label: "Start";
+    readonly title: "Count-in in ticks";
+    readonly parse: typeof nonnegativeInteger;
+}, {
+    readonly key: "increment";
+    readonly label: "Increment";
+    readonly title: "Default ticks between phrases";
+    readonly parse: typeof positiveInteger;
+}, {
+    readonly key: "fade";
+    readonly label: "Fade";
+    readonly title: "Fade-out duration in milliseconds";
+    readonly parse: typeof fadeMilliseconds;
+}, {
+    readonly key: "gap";
+    readonly label: "Gap";
+    readonly title: "Blank ticks before the next preview";
+    readonly parse: typeof nonnegativeInteger;
+}];
+type TimingSetting = (typeof timingSettings)[number]["key"];
+export type MetronomeSetting = TimingSetting | "tempo" | "tempo-unit" | "signature" | "accentuation" | "anticipation" | "loop";
 /**
  * The custom `<tp-metronome>` element marks a steady pulse and accents the first beat of each measure.
  *
@@ -64,15 +83,16 @@ export type MetronomeSetting = "tempo" | "tempo-unit" | "signature" | "accentuat
  * @attr {string} signature = "4/4" - Time signature, with one click per denominator unit.
  * @attr {string} value = "" - Plain text prompt sheet with optional settings.
  * @attr {string} src = "" - URL of an external plain text prompt sheet.
- * @attr {number} start = 8 - First prompt beat, counting from one. Defaults to the last beat of the second measure.
+ * @attr {number} anticipation = 2 - Show the next phrase in gray one or two ticks before singing.
+ * @attr {number} start = 8 - Count-in length in ticks. Defaults to two complete measures. Use 0 to start on the first click.
  * @attr {boolean} loop = false - Repeat the prompt sheet including its count-in after the final measure.
  * @attr {number} gap = 1 - Number of blank beats between prompts. Use 0 for no gap.
- * @attr {number} fade = 500 - Duration of each prompt fade in milliseconds. Use 0 for instant changes.
+ * @attr {number} fade = 500 - Duration of the prompt fade-out in milliseconds. Use 0 to disable it.
  * @attr {number} increment = 4 - Default beat count between prompts. Defaults to one measure.
- * @cssprop [--tp-metronome-accentuation-width=18em] Width of the accentuation slider including its label.
+ * @cssprop [--tp-metronome-accentuation-width=100%] Width of the accentuation slider including its label.
  * @cssprop [--tp-metronome-icon-size=2em] Size of the metronome icon.
  * @cssprop [--tp-metronome-prompt-size=clamp(2em, 8vw, 5em)] Size of the current singing prompt.
- * @cssprop [--tp-metronome-tempo-width=10em] Width of the tempo control including its BPM label.
+ * @cssprop [--tp-metronome-tempo-width=100%] Width of the tempo control including its BPM label.
  * @example
  * <tp-metronome tempo="120" signature="4/4"></tp-metronome>
  */
@@ -89,21 +109,25 @@ export declare class TpMetronome extends TpRenderable {
     private promptIndex;
     private promptBeat;
     private prompt?;
-    private entrance?;
     private exit?;
     private position?;
     private context;
     private timer?;
-    private indicatorTimer?;
+    private readonly indicatorTimers;
     private lastTime;
     private nextTime;
     private beat;
     private button?;
     private loopButton?;
-    private settingsMenu?;
+    private settingsDrawer?;
+    private drawerError?;
     private settings?;
+    private readonly timingFields;
     private tempoField?;
+    private groupsField?;
+    private groupsError;
     private accentField?;
+    private anticipationMenu?;
     private unitMenu?;
     private signatureMenu?;
     private readonly signatures;
@@ -121,7 +145,10 @@ export declare class TpMetronome extends TpRenderable {
     /** External prompt sheet URL. */
     get src(): string;
     set src(value: string);
-    /** First prompt beat, counted from one. */
+    /** Number of ticks of advance notice before a phrase is sung. */
+    get anticipation(): number;
+    set anticipation(value: number);
+    /** Count-in length in ticks, with the first click at tick zero. */
     get start(): number;
     set start(value: number);
     /** Whether to repeat the count-in and prompts after the last measure. */
@@ -130,7 +157,7 @@ export declare class TpMetronome extends TpRenderable {
     /** Number of blank beats before the next prompt. */
     get gap(): number;
     set gap(value: number);
-    /** Duration of each fade in milliseconds. */
+    /** Duration of the fade-out in milliseconds. */
     get fade(): number;
     set fade(value: number);
     /** Default number of beats until the following prompt. */
@@ -138,9 +165,10 @@ export declare class TpMetronome extends TpRenderable {
     set increment(value: number);
     private loadSheet;
     private resetPrompts;
+    private promptDuration;
     private get nextPromptBeat();
     private canAnimatePrompt;
-    private clearFades;
+    private cancelFadeOut;
     private get promptEndBeat();
     private scheduleFadeOut;
     private displayPrompt;
@@ -172,16 +200,19 @@ export declare class TpMetronome extends TpRenderable {
     setSignature(value: string): void;
     private changeSetting;
     private notifySetting;
+    private get signatureLabel();
+    private createTimingField;
+    private updateGroups;
     private createSignatureMenu;
     private createMenu;
     /** Starts playback on the first beat. Call from a user gesture. */
     play(): void;
     /** Stops playback and resets the beat counter. */
     stop(): void;
-    /** Opens or closes the settings checklist. */
+    /** Opens all settings or closes the drawer. */
     toggleSettings(): void;
-    /** Selects visible controls by comma-separated name. An empty string hides all controls. */
-    showSettings(value: string): void;
+    /** Opens all settings or a comma-separated subset. An empty string closes the drawer. */
+    showSettings(value?: string): void;
     /** Toggles fullscreen for this metronome and its prompts. */
     toggleFullscreen(): Promise<void>;
     /** Starts or stops playback. */
@@ -192,6 +223,7 @@ export declare class TpMetronome extends TpRenderable {
     private fail;
     private begin;
     private hasFinishedMeasure;
+    private outputDelay;
     private schedule;
     private clickSound;
     private attributeError;
@@ -202,3 +234,4 @@ declare global {
         "tp-metronome": TpMetronome;
     }
 }
+export {};

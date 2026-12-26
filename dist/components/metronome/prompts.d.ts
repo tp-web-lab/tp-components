@@ -6,19 +6,22 @@ export type PromptSheet = {
     signature?: Meter;
     accentuation?: number;
     start?: number;
+    anticipation?: 1 | 2;
     increment?: number;
     fade?: number;
     gap?: number;
     loop?: boolean;
     words: {
         text: string;
-        increment?: number;
+        /** Delay before singing, or duration for a rest. */
+        beats?: number;
     }[];
 };
 export type Meter = {
     signature: string;
     beats: number;
     denominator: number;
+    groups?: string;
     groupStarts?: Set<number>;
 };
 /** Duration of one BPM pulse in whole notes. */
@@ -51,8 +54,8 @@ export declare function isTempoUnit(value: string | null): value is TempoUnit;
 export declare function parseSignature(signature: string): Meter | undefined;
 export declare function parseAccentuation(value: string | null): number | undefined;
 export declare function positiveInteger(value: string | null): number | undefined;
-/** Number of blank beats between successive prompts. */
-export declare function gapBeats(value: string | null): number | undefined;
+/** Count-in, first offset and gap may all be zero. */
+export declare function nonnegativeInteger(value: string | null): number | undefined;
 /** A zero duration switches prompts instantly. */
 export declare function fadeMilliseconds(value: string | null): number | undefined;
 /** Parse the line-oriented format without treating repeated phrases as mapping keys. */

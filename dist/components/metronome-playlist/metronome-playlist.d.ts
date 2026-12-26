@@ -28,6 +28,7 @@ import "../radio-list/radio-list.js";
  *
  * @summary Lists songs from a directory and its subdirectories in one list for rehearsal with a metronome.
  * @tagname tp-metronome-playlist
+ * @attr {number} anticipation = 2 - Override the gray preview duration in ticks (1 or 2).
  * @attr {string} dir-songs = "" - URL of the song directory.
  * @see tp-metronome-player - Browse folders and edit song files in a viewer.
  * @example
@@ -51,7 +52,7 @@ export declare class TpMetronomePlaylist extends TpRenderable {
     protected render(): void;
     /** @internal */
     disconnectedCallback(): void;
-    protected attributeChangedCallback(_name: string, previous: string | null, value: string | null): void;
+    protected attributeChangedCallback(name: string, previous: string | null, value: string | null): void;
     /** Refresh the directory and select the first song without starting playback. */
     reloadSongs(): Promise<void>;
     private showSongs;

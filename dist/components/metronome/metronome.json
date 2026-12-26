@@ -20,8 +20,17 @@
       "default": "0.5"
     },
     {
+      "name": "anticipation",
+      "description": "Show the next phrase in gray one or two ticks before singing.",
+      "reflected": true,
+      "static": false,
+      "inherited": false,
+      "type": "number",
+      "default": "2"
+    },
+    {
       "name": "fade",
-      "description": "Duration of each prompt fade in milliseconds. Use 0 for instant changes.",
+      "description": "Duration of the prompt fade-out in milliseconds. Use 0 to disable it.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -84,7 +93,7 @@
     },
     {
       "name": "start",
-      "description": "First prompt beat, counting from one. Defaults to the last beat of the second measure.",
+      "description": "Count-in length in ticks. Defaults to two complete measures. Use 0 to start on the first click.",
       "reflected": true,
       "static": false,
       "inherited": false,
@@ -146,9 +155,9 @@
       "description": "Updates the pulse rate without stopping playback."
     },
     {
-      "name": "showSettings(value: string): void",
+      "name": "showSettings(value = settingNames.join(\",\")): void",
       "inherited": false,
-      "description": "Selects visible controls by comma-separated name. An empty string hides all controls."
+      "description": "Opens all settings or a comma-separated subset. An empty string closes the drawer."
     },
     {
       "name": "stop(): void",
@@ -173,7 +182,7 @@
     {
       "name": "toggleSettings(): void",
       "inherited": false,
-      "description": "Opens or closes the settings checklist."
+      "description": "Opens all settings or closes the drawer."
     }
   ],
   "events": [
@@ -197,7 +206,7 @@
     },
     {
       "name": "--tp-metronome-accentuation-width",
-      "default": "18em",
+      "default": "100%",
       "description": "Width of the accentuation slider including its label."
     },
     {
@@ -212,7 +221,7 @@
     },
     {
       "name": "--tp-metronome-tempo-width",
-      "default": "10em",
+      "default": "100%",
       "description": "Width of the tempo control including its BPM label."
     }
   ],
@@ -222,16 +231,8 @@
       "summary": "Shared base class for tp-* components."
     },
     {
-      "name": "tp-checkbox-list",
-      "summary": "Transforms a list into a group of checkboxes."
-    },
-    {
-      "name": "tp-divider",
-      "summary": "Visual separator for menus, dropdowns, toolbars, and layouts."
-    },
-    {
-      "name": "tp-dropdown",
-      "summary": "Dropdown menu component."
+      "name": "tp-drawer",
+      "summary": "Drawer overlay component."
     },
     {
       "name": "tp-fullscreen",
@@ -252,6 +253,10 @@
     {
       "name": "tp-radio-list",
       "summary": "Transforms a list into a group of radio buttons."
+    },
+    {
+      "name": "tp-textfield",
+      "summary": "Single-line and automatically growing multiline text field."
     }
   ],
   "credits": [
@@ -261,11 +266,11 @@
       "summary": "Shared parsers, games and rendering utilities."
     }
   ],
-  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-metronome tempo=\"120\" signature=\"4/4\"></tp-metronome>\n  ```\n\nvalue attribute\n: Use line breaks or `&#10;` between prompts.\n\n  ```html\n  <tp-metronome value=\"words:&#10;  quel ... tourment: 5&#10;  quel ... ennui\"></tp-metronome>\n  ```\n\ninternal script\n: ```html\n  <tp-metronome>\n    <script type=\"tp/metronome\">\n      tempo: 120\n      signature: 5/4\n      start: 10\n      increment: 5\n      fade: 500\n      gap: 1\n      loop: false\n      words:\n        quel ... tourment: 5\n        quel ... ennui: 5\n        quel est-ce tourment\n        quel est cet ennui\n        il est parti...loin d'ici\n        il est ... ici\n    </script>\n  </tp-metronome>\n  ```\n\nexternal file\n: Load a [plain text prompt sheet](examples/prompts.song).\n\n  ```html\n  <tp-metronome loop fade=\"750\" gap=\"2\" src=\"/docs/components/metronome/examples/prompts.song\"></tp-metronome>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/metronome/metronome.js\";\n\n  const component = document.createElement(\"tp-metronome\");\n  component.signature = \"5/4\";\n  component.start = 10;\n  component.increment = 5;\n  component.fade = 500;\n  component.gap = 1;\n  component.loop = true;\n  component.value = \"words:\\n  quel ... tourment: 5\\n  quel ... ennui\";\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
+  "initialContent": "::: tp-tabs\nno content\n: ```html\n  <tp-metronome tempo=\"120\" signature=\"4/4\"></tp-metronome>\n  ```\n\nvalue attribute\n: Use line breaks or `&#10;` between prompts.\n\n  ```html\n  <tp-metronome value=\"words:&#10;  quel ... tourment: 0&#10;  quel ... ennui\"></tp-metronome>\n  ```\n\ninternal script\n: ```html\n  <tp-metronome>\n    <script type=\"tp/metronome\">\n      tempo: 120\n      signature: 5/4\n      start: 10\n      increment: 5\n      fade: 500\n      gap: 1\n      loop: false\n      words:\n        quel ... tourment: 0\n        quel ... ennui: 5\n        quel est-ce tourment\n        quel est cet ennui\n        il est parti...loin d'ici\n        il est ... ici\n    </script>\n  </tp-metronome>\n  ```\n\nexternal file\n: Load a [plain text prompt sheet](examples/prompts.song).\n\n  ```html\n  <tp-metronome loop fade=\"750\" gap=\"2\" src=\"/docs/components/metronome/examples/prompts.song\"></tp-metronome>\n  ```\n\nJavascript API\n: ```js\n  import \"/components/metronome/metronome.js\";\n\n  const component = document.createElement(\"tp-metronome\");\n  component.signature = \"5/4\";\n  component.start = 10;\n  component.increment = 5;\n  component.fade = 500;\n  component.gap = 1;\n  component.loop = true;\n  component.value = \"words:\\n  quel ... tourment: 0\\n  quel ... ennui\";\n  document.body.append(component);\n  ```\n:::\n\nThe shared reader uses the first available source in this order: **`src` → `value` → internal script → direct or predefined content**.",
   "userHelp": {
     "displayName": "Metronome",
     "introduction": "The custom `<tp-metronome>` element marks a steady pulse and accents the first beat of each measure.",
-    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"settings\" size=\"2em\"} Settings | Check Tempo, Unit, Signature, Accentuation, Tick, Loop or Fullscreen to show individual tools. Use All settings to show or hide all seven. All are hidden by default. |\n| BPM | Type a tempo or use the arrows to change the pulse during playback. |\n| Unit | Choose a quarter note, dotted quarter or eighth note as the BPM unit. |\n| Accentuation | Drag to adjust the relative volume of weak beats in grouped measures from 0 to 1 in steps of 0.1. |\n| Signature | Choose a time signature to start a new measure without stopping. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Start metronome | Start the pulse from beat one. After the final measure, playback stops or repeats from the count-in when looping is enabled. |\n| :tp-icon:{name=\"stop\" size=\"2em\"} Stop metronome | Stop the pulse, clear the prompt and reset both counters. |\n| :tp-icon:{name=\"loop\" size=\"2em\"} Loop | Turn repetition on or off before or during playback. When highlighted, repeat the count-in and prompts after the final measure. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Enlarge the prompts or return to the page without interrupting playback. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Esc</kbd> | Close the settings menu or leave fullscreen. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>↑</kbd> / <kbd>↓</kbd> | Adjust BPM or accentuation, or move through the open unit or signature menu. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
+    "interactions": "#### Mouse interactions\n\n| Control or gesture | Result |\n| --- | --- |\n| :tp-icon:{name=\"settings\" size=\"2em\"} Settings | Open the settings drawer. Changes apply immediately and closing the drawer keeps them. |\n| Show tick | Show or hide the counter next to the phrase number. |\n| BPM | Type a tempo or use the arrows to change the pulse during playback. |\n| Unit | Choose a quarter note, dotted quarter or eighth note as the BPM unit. |\n| Start | Set the number of count-in ticks. Use 0 to begin immediately. |\n| Increment | Set the default spacing between sung phrases in whole ticks (at least 1). |\n| Fade | Set the fade-out in milliseconds. Use 0 to disable it. |\n| Gap | Set the number of blank ticks before the next preview. |\n| Anticipation | Choose 1 or 2 ticks of gray preview. The text changes instantly on the singing beat. |\n| Accentuation | Drag to adjust the relative volume of weak beats in grouped measures from 0 to 1 in steps of 0.1. |\n| Groups | Enter group sizes such as `3+2` whose sum equals the numerator. Clear the field to remove grouping. |\n| Signature | Choose a time signature to start a new measure without stopping. The menu shows only the fraction. Groups in the source still control the accents. |\n| :tp-icon:{name=\"play\" size=\"2em\"} Start metronome | Start the pulse from tick 0. After the final measure, playback stops or repeats from the count-in when looping is enabled. |\n| :tp-icon:{name=\"stop\" size=\"2em\"} Stop metronome | Stop the pulse, clear the prompt and reset both counters. |\n| :tp-icon:{name=\"loop\" size=\"2em\"} Loop | Turn repetition on or off before or during playback. When highlighted, repeat the count-in and prompts after the final measure. |\n| :tp-icon:{name=\"fullscreen\" size=\"2em\"} :tp-icon:{name=\"fullscreen-exit\" size=\"2em\"} Fullscreen / Exit fullscreen | Enlarge the prompts or return to the page without interrupting playback. |\n\n#### Keyboard interactions\n\n| Key or gesture | Result |\n| --- | --- |\n| <kbd>Esc</kbd> | Close the settings drawer or leave fullscreen. |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Move between the available controls. |\n| <kbd>↑</kbd> / <kbd>↓</kbd> | Adjust BPM, accentuation or the selected timing value, or move through the open unit, signature or anticipation menu. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the focused button. |\n| <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |\n| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |",
     "keyboard": []
   }
 }

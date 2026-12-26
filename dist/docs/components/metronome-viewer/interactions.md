@@ -15,8 +15,9 @@
 | :tp-icon:{name="fullscreen" size="2em"} :tp-icon:{name="fullscreen-exit" size="2em"} Fullscreen / Exit fullscreen | Expand the entire component to fullscreen or return to its normal size. |
 | :tp-icon:{name="language-html" library="tp" size="2em"} Rendered HTML | Display the preview. |
 | :tp-icon:{name="code" library="tp" size="2em"} Generated HTML | Inspect the HTML that reproduces the preview. |
-| :tp-icon:{name="settings" size="2em"} Settings | Check Tempo, Unit, Signature, Accentuation, Tick, Loop or Fullscreen to show individual tools. Use All settings to show or hide all seven. All are hidden by default. |
-| BPM, Unit, Signature, Accentuation and Loop | Update playback and the editable prompt sheet together. In read-only mode the source stays unchanged. |
+| :tp-icon:{name="settings" size="2em"} Settings | Open the settings drawer. Changes apply immediately and closing the drawer keeps them. |
+| Show tick | Show or hide the counter next to the phrase number. |
+| BPM, Unit, Signature, Groups, Accentuation, Anticipation, Start, Increment, Fade, Gap and Loop | Update playback and the editable prompt sheet together. In read-only mode the source stays unchanged. |
 | Example selector | Switch between the available source files. |
 
 #### Keyboard interactions
@@ -28,4 +29,4 @@
 | Focused controls | Use each control’s standard keyboard interaction.  |
 | <kbd>Ctrl</kbd>+<kbd>?</kbd> | Open User Help for the component under the pointer, or the focused component if none is hovered. Include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>?</kbd> | Choose a component from the hierarchy under the pointer, or around the focused component, then open its help. <kbd>Alt</kbd> is <kbd>Option</kbd> on macOS; include <kbd>Shift</kbd> if needed to type <kbd>?</kbd>. |
-| <kbd>Esc</kbd> | Close the settings menu, close the cheat sheet or exit fullscreen. |
+| <kbd>Esc</kbd> | Close the settings drawer, close the cheat sheet or exit fullscreen. |
